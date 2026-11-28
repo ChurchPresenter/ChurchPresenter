@@ -411,6 +411,51 @@ class CrashReporterStartupTest {
         assertEquals(EXIT_CODE_FATAL_CRASH, exitCode, "only the shell-folder bridge is the known case")
     }
 
+    private fun metalSurfaceRefusal() = OutOfMemoryError("can't create offscreen surface").apply {
+        stackTrace = arrayOf(
+            StackTraceElement("sun.java2d.metal.MTLSurfaceData", "initSurfaceNow", null, -1),
+            StackTraceElement("sun.java2d.metal.MTLSurfaceData\$1", "run", null, -1),
+            StackTraceElement("sun.java2d.metal.MTLRenderQueue\$QueueFlusher", "run", null, -1),
+            StackTraceElement("java.lang.Thread", "run", null, -1),
+        )
+    }
+
+    @Test
+    fun `a window back buffer Metal refuses is reported but does not end the process`() {
+        // Sentry CHURCH-PRESENTER-DESKTOP-1M8
+        startUp(analyticsReportingEnabled = false)
+        val handler = assertNotNull(handler)
+
+        handler.uncaughtException(Thread.currentThread(), metalSurfaceRefusal())
+
+        assertNull(exitCode, "a refused back buffer must not end the process")
+        val logs = crashDir.listFiles()?.filter { it.name.startsWith("crash_") }.orEmpty()
+        assertEquals(1, logs.size)
+        assertTrue(logs.single().name.endsWith("_error.txt"), "an error, not a fatal crash")
+        assertTrue(logs.single().readText().contains("(recovered)"))
+    }
+
+    @Test
+    fun `an out of memory error from anywhere else still ends the process`() {
+        startUp(analyticsReportingEnabled = false)
+        val handler = assertNotNull(handler)
+
+        handler.uncaughtException(Thread.currentThread(), OutOfMemoryError("can't create offscreen surface"))
+
+        assertEquals(EXIT_CODE_FATAL_CRASH, exitCode)
+    }
+
+    @Test
+    fun `the displays context lists the screens and no windows when none is showing`() {
+        val context = CrashReporter.displaysContext()
+
+        if (context.isNotEmpty()) {
+            assertEquals(0, context["window_count"])
+            assertEquals("", context["windows"])
+            assertTrue(context.containsKey("screens"))
+        }
+    }
+
     @Test
     fun `the same exception type from anywhere else still ends the process`() {
         // The guard is the clipboard peer, not the exception type and not the wording: recovering
