@@ -11,6 +11,8 @@ import io.sentry.SpanStatus
 import io.sentry.protocol.Feedback
 import io.sentry.protocol.Message
 import io.sentry.protocol.User
+import java.awt.GraphicsEnvironment
+import java.awt.Window
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -59,6 +61,10 @@ private const val WINDOWS_SHELL_FOLDER = "sun.awt.shell.Win32ShellFolder"
 private const val FILE_CHOOSER_PANE = "sun.swing.FilePane"
 
 private const val METAL_GRAPHICS_CONFIG = "sun.java2d.metal.MTLGraphicsConfig"
+
+private const val METAL_SURFACE_DATA = "sun.java2d.metal.MTLSurfaceData"
+
+private const val DISPLAYS_CONTEXT = "displays"
 
 /**
  * What the reporter says this build is: the version it stamps on a crash log and a Sentry event,
@@ -237,6 +243,12 @@ object CrashReporter {
         }
 
         setUncaughtHandler { thread, throwable ->
+            if (isGpuSurfaceRefused(throwable)) {
+                setContext(DISPLAYS_CONTEXT, displaysContext())
+                reportException(throwable, context = "Thread: ${thread.name} (recovered)")
+                throwable.printStackTrace()
+                return@setUncaughtHandler
+            }
             if (isRecoverableInteraction(throwable)) {
                 // Logged where a crash would be, so it is still there to find, but neither reported
                 // as a crash nor allowed to reach the exit below.
@@ -897,6 +909,44 @@ object CrashReporter {
             (throwable is InternalError && throwable.thrownFrom { it.startsWith(WINDOWS_SHELL_FOLDER) }) ||
             (throwable is NullPointerException && throwable.thrownFrom { it.startsWith(FILE_CHOOSER_PANE) }) ||
             (throwable is ArithmeticException && throwable.thrownFrom { it == METAL_GRAPHICS_CONFIG })
+
+    /**
+     * The JDK's macOS Metal pipeline refusing a window's back buffer: `MTLLayer.replaceSurfaceData`
+     * asks for a texture the size of the window times the display's scale whenever a window is shown,
+     * resized or moved to another display, and `MTLSurfaceData.initSurfaceNow` throws
+     * `OutOfMemoryError("can't create offscreen surface")` when the GPU will not allocate it. The JDK
+     * catches this on its volatile-image and cached-image paths but not on the window's, so it reaches
+     * the event thread's handler. The event thread survives it: the render queue's lock is released in
+     * a `finally`, the window keeps its previous buffer, and the next resize or display change asks
+     * again (Sentry CHURCH-PRESENTER-DESKTOP-1M8). Reported as an error, with [displaysContext], rather
+     * than ending the process mid-service.
+     */
+    internal fun isGpuSurfaceRefused(throwable: Throwable): Boolean =
+        throwable is OutOfMemoryError && throwable.thrownFrom { it == METAL_SURFACE_DATA }
+
+    /**
+     * Each screen's bounds and scale and each showing window's size in device pixels, so a refused
+     * back buffer can be told apart: a window past the GPU's largest texture, or a GPU out of memory.
+     */
+    internal fun displaysContext(): Map<String, Any> = try {
+        val screens = GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.map { device ->
+            val config = device.defaultConfiguration
+            val b = config.bounds
+            "${b.width}x${b.height}@${b.x},${b.y} scale ${config.defaultTransform.scaleX}"
+        }
+        val windows = Window.getWindows().filter { it.isShowing }.map { window ->
+            val scale = window.graphicsConfiguration?.defaultTransform?.scaleX ?: 1.0
+            val pixels = "${(window.width * scale).toInt()}x${(window.height * scale).toInt()}"
+            "${window.javaClass.simpleName} ${window.width}x${window.height} ($pixels px)"
+        }
+        mapOf(
+            "screens" to screens.joinToString("; "),
+            "windows" to windows.joinToString("; "),
+            "window_count" to windows.size,
+        )
+    } catch (_: Exception) {
+        emptyMap()
+    }
 
     private fun Throwable.thrownFrom(matches: (className: String) -> Boolean): Boolean =
         stackTrace.any { frame -> matches(frame.className) }
