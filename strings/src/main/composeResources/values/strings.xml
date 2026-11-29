@@ -4227,6 +4227,8 @@
     <string name="calendar_join_replaces">Phones paired with it will stop syncing too, and you'll plan from the main computer's calendar instead.</string>
     <string name="calendar_join_failed">Couldn't join. Check the code and the internet connection.</string>
     <string name="server_url_copy">Copy</string>
+    <string name="server_url_next_address">Show the next network address</string>
+    <string name="server_url_interface">Network: %1$s</string>
     <string name="max_media_upload_minutes">≈ %1$d min of HD video</string>
     <string name="max_media_upload_under_minute">≈ under a minute of HD video</string>
     <string name="remote_clients_tab_allowed">Allowed</string>

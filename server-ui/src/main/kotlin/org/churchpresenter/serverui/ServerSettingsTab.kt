@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -43,10 +44,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.ServerAddress
 import org.churchpresenter.server.requestRestart
 import org.churchpresenter.server.requestStart
 import org.churchpresenter.server.requestStop
 import org.churchpresenter.server.updateApiKey
+import org.churchpresenter.server.updateDisplayHost
 import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updateMaxMediaUploadMb
 import org.churchpresenter.settings.AppSettings
@@ -84,7 +87,9 @@ import org.churchpresenter.strings.generated.resources.server_restart
 import org.churchpresenter.strings.generated.resources.server_running
 import org.churchpresenter.strings.generated.resources.server_stopped
 import org.churchpresenter.strings.generated.resources.server_url_copy
+import org.churchpresenter.strings.generated.resources.server_url_interface
 import org.churchpresenter.strings.generated.resources.server_url_label
+import org.churchpresenter.strings.generated.resources.server_url_next_address
 import org.churchpresenter.strings.generated.resources.show_qr_code
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyButton
@@ -259,6 +264,11 @@ private fun ServerCard(
                     serverUrl = serverUrl,
                     copyText = copyText,
                     apiKey = if (settings.serverSettings.apiKeyEnabled && apiKeyText.isNotBlank()) apiKeyText else null,
+                    addresses = rememberServerAddresses(companionServer.devMode, serverUrl),
+                    onHostPicked = { host ->
+                        companionServer.updateDisplayHost(host)
+                        onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(serverHost = host)) }
+                    },
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -362,7 +372,14 @@ private fun ServerHostField(
 
 /** The address people actually copy, first: the URL in a monospace well, and its QR beside it. */
 @Composable
-private fun ServerUrlRow(serverUrl: String, copyText: (String) -> Unit, apiKey: String?) {
+private fun ServerUrlRow(
+    serverUrl: String,
+    copyText: (String) -> Unit,
+    apiKey: String?,
+    addresses: List<ServerAddress>,
+    onHostPicked: (String) -> Unit,
+) {
+    val shownHost = remember(serverUrl) { parseServerUrlHostPort(serverUrl).first }
     var showConnectionQrDialog by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FieldHeading(stringResource(Res.string.server_url_label))
@@ -377,6 +394,15 @@ private fun ServerUrlRow(serverUrl: String, copyText: (String) -> Unit, apiKey: 
                         .fillMaxWidth()
                         .sunken(AppShape(8.dp), elevationPalette())
                         .padding(horizontal = 12.dp, vertical = 9.dp),
+                )
+            }
+            if (addresses.size > 1) {
+                TooltipIconButton(
+                    painter = rememberVectorPainter(Icons.Outlined.SwapHoriz),
+                    text = stringResource(Res.string.server_url_next_address),
+                    onClick = { onHostPicked(nextHostOverride(addresses, shownHost)) },
+                    iconSize = 18.dp,
+                    buttonSize = 36.dp,
                 )
             }
             KeyButton(
@@ -399,6 +425,9 @@ private fun ServerUrlRow(serverUrl: String, copyText: (String) -> Unit, apiKey: 
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(Res.string.show_qr_code), style = MaterialTheme.typography.labelMedium)
             }
+        }
+        addresses.firstOrNull { it.host == shownHost }?.let { shown ->
+            DimText(stringResource(Res.string.server_url_interface, shown.interfaceName), small = true)
         }
     }
     if (showConnectionQrDialog) {

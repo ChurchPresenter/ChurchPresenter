@@ -610,7 +610,7 @@ class CompanionServer(
     private val _isRunning = MutableStateFlow(false)
     val isRunning: StateFlow<Boolean> = _isRunning.asStateFlow()
 
-    private val _serverUrl = MutableStateFlow("")
+    internal val _serverUrl = MutableStateFlow("")
     val serverUrl: StateFlow<String> = _serverUrl.asStateFlow()
 
     val tunnelManager = TunnelManager()
