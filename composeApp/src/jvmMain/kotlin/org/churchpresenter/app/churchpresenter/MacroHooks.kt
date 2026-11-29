@@ -165,6 +165,6 @@ internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowCo
             onCancelAsk = hooks.onCancelAsk,
             onOpenBuilder = hooks.onOpenBuilder,
         ),
-        modifier = Modifier.padding(horizontal = 8.dp),
+        modifier = Modifier.padding(horizontal = 4.dp),
     )
 }

@@ -20,6 +20,19 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.TextUnit
+import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -112,25 +125,32 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
     }
 }
 
+/** The library's groups, each folded to its header until opened, its actions under it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit) {
+    var openGroups by remember { mutableStateOf(emptySet<MacroActionGroup>()) }
     ScrollingColumn(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier.fillMaxWidth(),
     ) {
         MacroActionGroup.entries.forEach { group ->
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(
-                    stringResource(group.title),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 0.6.sp,
-                    color = groupInk(group),
-                )
+            val open = group in openGroups
+            FoldHeader(
+                open = open,
+                onToggle = { openGroups = if (it) openGroups + group else openGroups - group },
+                title = stringResource(group.title),
+                count = group.kinds.size.toString(),
+                ink = groupInk(group),
+                fontSize = 10.sp,
+                letterSpacing = 0.6.sp,
+                modifier = Modifier.height(GROUP_HEADER_HEIGHT),
+            )
+            if (open) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp),
+                    modifier = Modifier.padding(start = 20.dp, top = 2.dp, bottom = 6.dp),
                 ) {
                     group.kinds.forEach { kind ->
                         val label = stringResource(kind.label)
@@ -140,6 +160,48 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit) {
                 }
             }
         }
+    }
+}
+
+/** A header that folds what is under it: a chevron, its [title] in [ink], and a [count] at the end. */
+@Composable
+@Suppress("LongParameterList")
+private fun FoldHeader(
+    open: Boolean,
+    onToggle: (Boolean) -> Unit,
+    title: String,
+    count: String,
+    ink: Color,
+    fontSize: TextUnit,
+    letterSpacing: TextUnit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = AppShape(5.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .keyboardFocusRing(shape)
+            .clip(shape)
+            .toggleable(value = open, role = Role.Switch, onValueChange = onToggle)
+            .padding(horizontal = 4.dp),
+    ) {
+        Icon(
+            Icons.Outlined.ExpandMore,
+            contentDescription = null,
+            tint = ink,
+            modifier = Modifier.size(14.dp).rotate(if (open) 0f else COLLAPSED_ROTATION),
+        )
+        Text(
+            title,
+            fontSize = fontSize,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = letterSpacing,
+            color = ink,
+            modifier = Modifier.weight(1f),
+        )
+        Text(count, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.outline)
     }
 }
 
@@ -166,3 +228,5 @@ private fun LibraryChip(label: String, description: String, onClick: () -> Unit)
 }
 
 private val CHIP_HEIGHT = 26.dp
+private val GROUP_HEADER_HEIGHT = 26.dp
+private const val COLLAPSED_ROTATION = -90f
