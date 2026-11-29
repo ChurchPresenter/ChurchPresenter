@@ -5222,7 +5222,7 @@
     <string name="macro_builder_run_from_schedule">Schedule item</string>
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Its key in the Macros deck, and the shortcut above.</string>
-    <string name="macro_builder_run_from_schedule_hint">Open a schedule item\'s Actions and add Run a macro, picking this one. It runs when that item goes live.</string>
+    <string name="macro_builder_run_from_schedule_hint">Open a schedule item's Actions and add Run a macro, picking this one. It runs when that item goes live.</string>
     <string name="macro_builder_run_from_companion_hint">In Companion, have a button send POST %1$s/api/macro/%2$s, or run it by name over the WebSocket.</string>
     <string name="macro_builder_summary">%1$d steps · about %2$d s</string>
     <string name="macro_builder_steps">Steps</string>
@@ -5234,7 +5234,7 @@
     <string name="macro_builder_drag_step">Drag to reorder step %1$d</string>
     <string name="macro_builder_option_ask">Ask before running</string>
     <string name="macro_builder_option_deck">Show in Macros deck</string>
-    <string name="macro_builder_option_once">Don\'t run twice at once</string>
+    <string name="macro_builder_option_once">Don't run twice at once</string>
     <string name="macro_builder_step_header">STEP %1$d · %2$s</string>
     <string name="macro_builder_pick_step">Pick a step to change it.</string>
     <string name="macro_builder_no_fields">This step needs nothing more.</string>

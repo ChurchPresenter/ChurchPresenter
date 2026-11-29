@@ -21,10 +21,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Bolt
@@ -185,9 +183,9 @@ private fun DeckKeys(state: MacroDeckState, actions: MacroDeckActions) {
         )
         return
     }
-    Column(
+    ScrollingColumn(
         verticalArrangement = Arrangement.spacedBy(9.dp),
-        modifier = Modifier.heightIn(max = DECK_MAX_HEIGHT).verticalScroll(rememberScrollState()).padding(2.dp),
+        modifier = Modifier.heightIn(max = DECK_MAX_HEIGHT).padding(2.dp),
     ) {
         shown.chunked(KEYS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {

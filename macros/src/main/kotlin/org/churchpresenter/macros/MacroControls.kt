@@ -1,5 +1,13 @@
 package org.churchpresenter.macros
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -108,3 +116,33 @@ private val WHEEL = listOf(
     Color(0xFFEF5350), Color(0xFFE2A53B), Color(0xFFC9B445), Color(0xFF3FA679),
     Color(0xFF47B3C9), Color(0xFF5B8DEF), Color(0xFFA77BF3), Color(0xFFD96A8A), Color(0xFFEF5350),
 )
+
+/**
+ * A column that scrolls, with the app's scrollbar along its right edge and a gutter kept clear for
+ * it, so nothing sits under the bar.
+ */
+@Composable
+internal fun ScrollingColumn(
+    modifier: Modifier = Modifier,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val state = rememberScrollState()
+    Box(modifier) {
+        Column(
+            verticalArrangement = verticalArrangement,
+            modifier = Modifier.fillMaxWidth().verticalScroll(state).padding(end = SCROLLBAR_GUTTER),
+            content = content,
+        )
+        // Sized to the content, not the space offered: a bar that filled the height would stretch the
+        // column to all it may have -- the deck to the whole sidebar.
+        Box(Modifier.matchParentSize()) {
+            VerticalScrollbar(
+                adapter = rememberScrollbarAdapter(state),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+            )
+        }
+    }
+}
+
+private val SCROLLBAR_GUTTER = 12.dp

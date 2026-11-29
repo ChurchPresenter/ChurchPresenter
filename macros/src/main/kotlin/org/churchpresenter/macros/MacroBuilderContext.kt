@@ -14,6 +14,4 @@ class MacroBuilderContext(
     val onRun: (Macro) -> Unit,
     /** Opens Keyboard Shortcuts, or null where it cannot be opened from here. */
     val onOpenShortcuts: (() -> Unit)? = null,
-    /** Opens the MIDI & OSC setup, or null when there is none. */
-    val onOpenControl: (() -> Unit)? = null,
 )

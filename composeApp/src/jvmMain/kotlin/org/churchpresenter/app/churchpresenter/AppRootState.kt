@@ -207,7 +207,6 @@ internal class AppRootState(
     // The Macro Builder (dev mode only): open, and whether it opened on a new macro.
     var showMacroBuilder by mutableStateOf(false)
     var macroBuilderStartsNew by mutableStateOf(false)
-    var showControlDialog by mutableStateOf(false)
 
     // The macro running now, step by step; the last one that finished; one waiting to be confirmed.
     var macroRun by mutableStateOf<MacroRunStatus?>(null)

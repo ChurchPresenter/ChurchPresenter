@@ -23,10 +23,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -93,9 +91,9 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Column(
+        ScrollingColumn(
             verticalArrangement = Arrangement.spacedBy(STEP_GAP),
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
             if (macro.actions.isEmpty()) {
                 Text(
@@ -155,7 +153,7 @@ private fun StepRow(model: MacroBuilderModel, index: Int, action: Action, rows: 
                     if (by != 0) model.moveStep(index, index + by)
                     by != 0
                 }
-                .padding(horizontal = 10.dp),
+                .padding(start = 10.dp, end = 6.dp),
         ) {
             val handle = stringResource(Res.string.macro_builder_drag_step, index + 1)
             Icon(
@@ -199,9 +197,10 @@ private fun StepRow(model: MacroBuilderModel, index: Int, action: Action, rows: 
                     )
                 }
             }
+            // Inside the card, at its end, as the design has it.
+            val delete = stringResource(Res.string.macro_builder_delete_step, index + 1, title)
+            DeleteStepButton(delete) { model.removeStep(index) }
         }
-        val delete = stringResource(Res.string.macro_builder_delete_step, index + 1, title)
-        DeleteStepButton(delete) { model.removeStep(index) }
     }
 }
 

@@ -49,7 +49,6 @@ import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.control_open
 import org.churchpresenter.strings.generated.resources.macro_builder_delete
 import org.churchpresenter.strings.generated.resources.macro_builder_export
 import org.churchpresenter.strings.generated.resources.macro_builder_import
@@ -130,7 +129,7 @@ internal fun MacroBuilderContent(
                 MacroBuilderAside(model, context.rows, Modifier.width(ASIDE_WIDTH).fillMaxHeight())
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            BuilderFooter(model, context.onOpenControl, onSave, onDismiss)
+            BuilderFooter(model, onSave, onDismiss)
         }
     }
 }
@@ -197,7 +196,6 @@ private fun BuilderHeader(model: MacroBuilderModel) {
 @Composable
 private fun BuilderFooter(
     model: MacroBuilderModel,
-    onOpenControl: (() -> Unit)?,
     onSave: (List<Macro>) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -210,9 +208,6 @@ private fun BuilderFooter(
         // Not built yet: Test run on Preview -- runs on the preview only, the screens untouched.
         GhostButton(shape = AppShape(9.dp), onClick = model::deleteSelected, enabled = model.selected != null) {
             Text(stringResource(Res.string.macro_builder_delete), color = MaterialTheme.colorScheme.error)
-        }
-        onOpenControl?.let { open ->
-            GhostButton(shape = AppShape(9.dp), onClick = open) { Text(stringResource(Res.string.control_open)) }
         }
         Box(Modifier.weight(1f))
         GhostButton(shape = AppShape(9.dp), onClick = onDismiss) {

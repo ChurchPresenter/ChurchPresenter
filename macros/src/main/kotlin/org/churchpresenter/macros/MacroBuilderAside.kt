@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -117,9 +115,9 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit) {
-    Column(
+    ScrollingColumn(
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+        modifier = modifier.fillMaxWidth(),
     ) {
         MacroActionGroup.entries.forEach { group ->
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {

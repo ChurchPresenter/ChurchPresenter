@@ -51,7 +51,7 @@ internal fun AppRootState.macroHooks() = MacroHooks(
     onOpenBuilder = ::openMacroBuilder,
 )
 
-/** The Macro Builder window and the MIDI & OSC dialog it opens -- dev mode only. */
+/** The Macro Builder window, and Ask before running's question when the deck is hidden -- dev mode only. */
 @Composable
 internal fun MainWindowScope.MacroWindows() = with(root) {
     if (!devMode) return@with
@@ -70,7 +70,6 @@ internal fun MainWindowScope.MacroWindows() = with(root) {
                 running = macroRun,
                 onRun = ::runMacro,
                 onOpenShortcuts = { showKeyboardShortcutsDialog = true },
-                onOpenControl = { showControlDialog = true },
             ),
             onSave = { macros ->
                 appSettings = appSettings.copy(macros = macros)
@@ -93,10 +92,6 @@ internal fun MainWindowScope.MacroWindows() = with(root) {
             },
         )
     }
-    ControlSetup(showControlDialog, controlHub, appSettings, currentScheduleItems, { change ->
-        appSettings = change(appSettings)
-        settingsManager.saveSettings(appSettings)
-    }) { showControlDialog = false }
 }
 
 /**

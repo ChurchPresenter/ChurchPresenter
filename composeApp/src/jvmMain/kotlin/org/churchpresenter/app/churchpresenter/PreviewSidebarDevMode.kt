@@ -6,17 +6,7 @@ import androidx.compose.foundation.layout.FlowRowScope
 import org.churchpresenter.strings.generated.resources.preview_mode
 import org.churchpresenter.strings.generated.resources.dev_mode_only
 import androidx.compose.material.icons.outlined.Preview
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
-import org.churchpresenter.dialogs.ControlPanelData
-import org.churchpresenter.dialogs.ControlPanelActions
-import org.churchpresenter.dialogs.ControlDialog
-import org.churchpresenter.controlin.MidiPorts
 import org.churchpresenter.controlin.ControlHub
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.Dispatchers
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.collectAsState
 import org.churchpresenter.strings.generated.resources.tooltip_macros
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -45,7 +35,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.Macro
 import org.jetbrains.compose.resources.stringResource
 
@@ -136,38 +125,6 @@ internal fun MacrosButton(showControl: SidebarShowControl) {
         label = stringResource(Res.string.tooltip_macros),
         onClick = { showControl.macros.onOpenBuilder(false) },
         modifier = Modifier.testTag(MACROS_BUTTON_TAG),
-    )
-}
-
-/** The MIDI & OSC dialog over [hub]: the devices there are, how the ports stand, Learn, and saving. */
-@Composable
-internal fun ControlSetup(
-    visible: Boolean,
-    hub: ControlHub,
-    appSettings: AppSettings,
-    scheduleRows: List<ScheduleItem>,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    val status by hub.status.collectAsState()
-    val learning by hub.isLearning.collectAsState()
-    // A learned trigger arrives on the device's thread; it is handed to the dialog on the UI's.
-    val uiScope = rememberCoroutineScope()
-    // Asking the system for its devices can block, so it is done off the UI thread, once per opening.
-    val devices by produceState(emptyList<String>() to emptyList(), visible) {
-        if (visible) value = withContext(Dispatchers.IO) { MidiPorts.inputNames() to MidiPorts.outputNames() }
-    }
-    ControlDialog(
-        isVisible = visible,
-        settings = appSettings.control,
-        data = ControlPanelData(status, devices.first, devices.second, scheduleRows),
-        actions = ControlPanelActions(
-            isLearning = learning,
-            onLearn = { onTrigger -> hub.learn { trigger -> uiScope.launch { onTrigger(trigger) } } },
-            onCancelLearn = hub::cancelLearn,
-            onSave = { saved -> onSettingsChange { it.copy(control = saved) } },
-        ),
-        onDismiss = onDismiss,
     )
 }
 
