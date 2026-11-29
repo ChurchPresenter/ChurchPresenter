@@ -30,6 +30,7 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_bible_translation
 import org.churchpresenter.strings.generated.resources.bible_cross_references_enable
+import org.churchpresenter.strings.generated.resources.bible_left_off_show
 import org.churchpresenter.strings.generated.resources.bible_verse_auto_scroll
 import org.churchpresenter.strings.generated.resources.bible_abbreviation_short
 import org.churchpresenter.strings.generated.resources.bible_custom_name
@@ -424,6 +425,17 @@ private fun MiscellaneousSection(
                 },
                 controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_verse_auto_scroll),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            LabeledCheckbox(
+                checked = settings.bibleSettings.showLeftOffNote,
+                onCheckedChange = { enabled ->
+                    onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(showLeftOffNote = enabled)) }
+                },
+                controlModifier = Modifier.size(24.dp),
+                label = stringResource(Res.string.bible_left_off_show),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,

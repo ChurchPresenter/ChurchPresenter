@@ -153,7 +153,14 @@ object ReferenceWatcher {
         // side, which no test covered because that session's MT garbled the word. A real German
         // citation keeps its number in reach and still passes the gate.
         "judas" to 65,
+        // "Число их было тьмы тем" — "number" as a word is also the stem of "Числа" (Numbers).
+        "число" to 4, "числе" to 4, "числу" to 4, "числом" to 4,
     )
+
+    // "откр" abbreviates Откровение and also opens a family of verbs (открой, откройте, открываем —
+    // "to open"), which are spoken right beside a chapter number or another book's name. The
+    // abbreviation is therefore taken only as written; the spelled-out name has its own longer stem.
+    private val ABBREVIATION_ONLY_STEMS: Set<String> = setOf(BookResolver.stemOf("откр"))
 
     // Some ambiguous words are ambiguous in EVERY inflected form — "бытие"/"бытия"/"бытием"/"бытии"
     // all mean "being/existence" as ordinary vocabulary exactly as often as they cite Genesis, no
@@ -167,16 +174,11 @@ object ReferenceWatcher {
     // being") slipped through the exact-token gate and cleared a sticky chapter mid-sermon.
     internal val AMBIGUOUS_BOOK_STEMS: Map<String, Int> = mapOf(
         BookResolver.stemOf("бытие") to 1,
-        // "откр" is an abbreviation alias for Откровение, and it is also the prefix of a whole family
-        // of ordinary verbs (открыть/открой/открыл/открывает — "to open"). The stem
-        // over-extension gate cannot separate them: the stem is only 4 chars, so the common forms sit
-        // 1-2 chars past it, inside the allowance for a normal grammatical ending. Real trace:
-        // "...чтобы сердце открой." flipped the sticky book to Revelation mid-sermon
-        // (sticky-log-S12). Costs no real citation — a spelled-out
-        // "Откровении" resolves through the longer "откровен" stem (resolveStem takes the longest
-        // match), and the abbreviation itself is only ever spoken next to a chapter number.
-        BookResolver.stemOf("откр") to 66,
     )
+
+    /** A word that reaches a book only through the stem it happens to share with it. */
+    private fun isOrdinaryStemWord(tok: String, stem: String): Boolean =
+        stem in ABBREVIATION_ONLY_STEMS && tok != stem
 
     private sealed interface Atom {
         data class Book(val num: Int) : Atom
@@ -443,7 +445,8 @@ object ReferenceWatcher {
             val connective = tok in RANGE_WORDS || tok in LIST_WORDS
             val structural = separator || keyword || connective
             if (structural || isNumberRatherThanBook(tok)) return null
-            val match = BookResolver.resolveStem(tok) ?: return null
+            val match = BookResolver.resolveStem(tok)?.takeUnless { isOrdinaryStemWord(tok, it.stem) }
+                ?: return null
             // Over-extension gate: a token much longer than the alias stem it matched is
             // usually ordinary vocabulary sharing a prefix ("открылся"→"откр",
             // "повторить"→a Deuteronomy stem), not an inflected book name — real

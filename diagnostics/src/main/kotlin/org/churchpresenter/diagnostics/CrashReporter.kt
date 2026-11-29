@@ -167,7 +167,6 @@ object CrashReporter {
     /** Set once by [initialize]; the default is what an uninitialised reporter stamps. */
     @Volatile
     private var build: BuildIdentity = BuildIdentity()
-    private const val MAX_AGE_DAYS = 30L
     private const val CRASH_THRESHOLD = 2 // disable video backgrounds after this many consecutive crashes
 
     /** True if the previous run crashed (lock file wasn't cleaned up). */
@@ -1036,7 +1035,7 @@ object CrashReporter {
 
     internal fun cleanOldLogs() {
         try {
-            val cutoff = System.currentTimeMillis() - (MAX_AGE_DAYS * 24 * 60 * 60 * 1000)
+            val cutoff = LogRetention.cutoff() ?: return
             crashDir.listFiles()?.forEach { file ->
                 val ours = file.name.startsWith("crash_") || file.name.startsWith("hs_err_pid")
                 if (file.isFile && ours && file.lastModified() < cutoff) {

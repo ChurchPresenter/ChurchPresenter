@@ -41,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -68,7 +69,6 @@ import org.churchpresenter.strings.generated.resources.bible_next_verse_speed_to
 import org.churchpresenter.strings.generated.resources.bible_stt_auto_follow
 import org.churchpresenter.strings.generated.resources.bible_stt_auto_follow_hint
 import org.churchpresenter.strings.generated.resources.bible_stt_clear
-import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_tooltip
 import org.churchpresenter.strings.generated.resources.bible_stt_engine_connecting
 import org.churchpresenter.strings.generated.resources.bible_stt_engine_stt_down
 import org.churchpresenter.strings.generated.resources.bible_stt_engine_unavailable
@@ -101,7 +101,7 @@ import org.churchpresenter.strings.generated.resources.stt_status_not_connected
 import org.churchpresenter.strings.generated.resources.stt_status_reconnecting
 import org.churchpresenter.strings.generated.resources.stt_status_unreachable
 import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
+import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -354,7 +354,10 @@ private fun DetectionList(
                 .padding(end = 10.dp)
         ) {
             detections.forEachIndexed { idx, ref ->
-                DetectionRow(ref, idx == selectedIndex, markerColor, onDetectionClick, onDetectionDoubleClick, idx)
+                // Keyed, so an open version popover stays with its detection as new ones arrive above.
+                key(ref.key) {
+                    DetectionRow(ref, idx == selectedIndex, markerColor, onDetectionClick, onDetectionDoubleClick, idx)
+                }
             }
         }
         if (detections.size > DETECTION_VISIBLE_ROWS) {
@@ -387,7 +390,8 @@ private fun DetectionRow(
             .drawBehind {
                 if (isSelected) drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
             }
-            .initialPassCombinedClickable(
+            // Final pass, so the version button inside the row keeps its own click.
+            .finalPassCombinedClickable(
                 onClick = { onDetectionClick(idx) },
                 onDoubleClick = { onDetectionDoubleClick(idx) }
             )
@@ -410,25 +414,7 @@ private fun DetectionRow(
             modifier = Modifier.weight(1f)
         )
 
-        ref.detectedVersion?.let { version ->
-            Spacer(Modifier.width(6.dp))
-            TooltipArea(tooltip = {
-                Surface(shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Text(
-                        text = stringResource(Res.string.bible_stt_detected_version_tooltip),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(8.dp)
-                    )
-                }
-            }) {
-                Text(
-                    text = version,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
-            }
-        }
+        ref.detectedVersion?.let { DetectedVersion(it) }
     }
 }
 

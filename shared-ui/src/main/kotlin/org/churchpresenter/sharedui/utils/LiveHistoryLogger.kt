@@ -31,7 +31,7 @@ data class LiveHistoryEntry(
  * `~/.churchpresenter/bible-stt-logs/live-content-<suffix>.jsonl` beside [TrainingDataLogger]'s
  * files and under the same rules: the suffix is the STT session id ([TrainingDataLogger.sessionId],
  * shared so the two never disagree) or else the process-start timestamp, each file opens with one
- * session header line, and [TrainingDataLogger.cleanupOldLogsOnce] sweeps it after 30 days.
+ * session header line, and [TrainingDataLogger.cleanupOldLogsOnce] sweeps it when it expires.
  *
  * Content setters fire on every call even when nothing changed, so a line is only written when it
  * differs from the previous line in the same file.

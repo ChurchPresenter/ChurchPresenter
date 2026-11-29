@@ -9,6 +9,7 @@ group = "engine"
 extra["coverageExcludes"] = listOf("**/ComposableSingletons*")
 
 dependencies {
+    implementation(projects.diagnostics)
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.netty)
     implementation(libs.ktor.server.websockets)

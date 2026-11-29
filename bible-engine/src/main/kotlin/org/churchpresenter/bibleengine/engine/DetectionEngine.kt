@@ -51,6 +51,7 @@ data class ScriptureEvent(
     val detectedVersion: String? = null,
     val detectedVersionId: String? = null,
     val detectedVersionConfidence: Double? = null,
+    val detectedVersionShares: List<Int> = emptyList(),
     // ── Diagnostics (logged for training; not used by the UI) ──
     val tier: Int? = null,             // explicit-ref tier (1/2); null for reverse/continuation
     val bm25Score: Double? = null,     // reverse: top BM25 score

@@ -127,6 +127,7 @@ internal fun MainWindowScope.AppMenuBar() {
             // Shows it whether or not it has been seen, like Replay intro.
             onOpenWickIntro = { helperState.replayIntro = true },
             onOpenBibleEditor = { showBibleEditorWindow = true },
+            onOpenLogRetention = { showLogRetentionDialog = true },
         )
     }
 }

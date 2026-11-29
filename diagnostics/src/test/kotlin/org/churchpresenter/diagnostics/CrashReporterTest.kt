@@ -423,6 +423,27 @@ class CrashReporterTest {
     }
 
     @Test
+    fun `crash reports are kept as long as the retention says`() {
+        val day = 24L * 60 * 60 * 1000
+        val saved = LogRetention.days
+        try {
+            LogRetention.days = 90
+            val within = crashFile("crash_within.txt", ageMs = 40 * day)
+            val past = crashFile("crash_past.txt", ageMs = 100 * day)
+            CrashReporter.cleanOldLogs()
+            assertTrue(within.exists())
+            assertFalse(past.exists())
+
+            LogRetention.days = 0
+            val ancient = crashFile("crash_ancient.txt", ageMs = 4_000 * day)
+            CrashReporter.cleanOldLogs()
+            assertTrue(ancient.exists(), "kept forever means nothing is swept")
+        } finally {
+            LogRetention.days = saved
+        }
+    }
+
+    @Test
     fun `scrubEvent redacts a home path from the event message and formatted text`() {
         val event = SentryEvent()
         event.message = Message().apply {

@@ -1,6 +1,7 @@
 package org.churchpresenter.bibleengine.version
 
 import org.churchpresenter.bibleengine.Config
+import org.churchpresenter.bibleengine.bible.fileNameKey
 import java.io.File
 
 /**
@@ -80,9 +81,9 @@ object VersionCorpusLoader {
         }.getOrNull().orEmpty()
         // Priority entries are relative paths (`ENG/King James/kjv.spb`) or, for a file at the root
         // or from an older stored setting, bare names — accept both, same as SpbLoader.loadSelected.
-        val priority = priorityFiles.map { it.replace('\\', '/') }.toSet()
+        val priority = priorityFiles.map(::fileNameKey).toSet()
         fun isPriority(f: File) =
-            f.toRelativeString(root).replace('\\', '/') in priority || f.name in priority
+            fileNameKey(f.toRelativeString(root)) in priority || fileNameKey(f.name) in priority
         val files = (all.filter(::isPriority) + all.filterNot(::isPriority))
             .take(Config.versionMaxCorpusBibles)
         if (files.isEmpty()) return files

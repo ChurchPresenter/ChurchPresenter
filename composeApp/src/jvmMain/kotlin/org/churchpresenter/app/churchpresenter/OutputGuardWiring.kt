@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.diagnostics.LogRetention
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -172,11 +173,14 @@ internal fun relaunchCommand(
 }
 
 /** Starts the guard, its output going to a log in its folder. */
-private fun startGuardProcess(files: GuardFiles): Process =
-    ProcessBuilder(guardCommand(files.dir))
+private fun startGuardProcess(files: GuardFiles): Process {
+    val log = File(files.dir, "guard.log")
+    LogRetention.archive(log)
+    return ProcessBuilder(guardCommand(files.dir))
         .redirectErrorStream(true)
-        .redirectOutput(File(files.dir, "guard.log"))
+        .redirectOutput(log)
         .start()
+}
 
 private val guardJson = Json { ignoreUnknownKeys = true }
 
