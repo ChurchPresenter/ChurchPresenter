@@ -17,6 +17,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.schedule.ActionChoices
 import org.churchpresenter.schedule.BibleChoice
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
+import org.churchpresenter.settings.languageLabel
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.sharedui.utils.defaultSongLanguageName
 import org.churchpresenter.bible.bibleDisplayNames
 import org.churchpresenter.profiles.FileManager
 import org.churchpresenter.settings.macroNamed
@@ -70,6 +75,18 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
         },
         searchBible = { query -> bibleSearchFlow.tryEmit(query) },
         showPassage = { reference -> helperShowReferenceFlow.tryEmit(reference) },
+        showSong = { query ->
+            val song = findHelperSong(helperSongs, query)
+            song?.let {
+                remoteSelectSongFlow.tryEmit(RemoteSongSelection(it.asScheduleItem(), goLive = true, source = "macro"))
+            }
+            song != null
+        },
+        // The tab is opened first: the command waits in its channel until the tab is there to take it.
+        songCommand = { command ->
+            helperSelectTabFlow.tryEmit(Tabs.SONGS)
+            songCommands.trySend(command)
+        },
         log = { Log.warn(SHOW_CONTROL_TAG, it) },
     ),
 )
@@ -136,8 +153,14 @@ internal fun MainWindowScope.rememberActionChoices(): ActionChoices {
                 .map { (fileName, name) -> BibleChoice(fileName, name) }
         }
     }
-    return remember(settings, lowerThirds, obsScenes, bibles) {
-        actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes).copy(bibles = bibles)
+    val songs = root.helperSongs
+    val songbooks = remember(songs) { songs.map { it.songbook }.filter { it.isNotBlank() }.distinct().sorted() }
+    val songLanguages = List(MAX_SONG_TRANSLATIONS) { slot ->
+        settings.songSettings.languageLabel(slot).ifBlank { defaultSongLanguageName(slot) }
+    }
+    return remember(settings, lowerThirds, obsScenes, bibles, songbooks, songLanguages) {
+        actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes)
+            .copy(bibles = bibles, songbooks = songbooks, songLanguages = songLanguages)
     }
 }
 

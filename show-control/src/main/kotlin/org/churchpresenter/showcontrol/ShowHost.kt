@@ -30,6 +30,13 @@ interface ShowHost {
     suspend fun swapBibles()
     suspend fun searchBible(query: String)
     suspend fun showPassage(reference: String)
+    suspend fun showSong(query: String)
+    suspend fun searchSongs(query: String)
+    suspend fun songSection(forward: Boolean)
+    suspend fun songTitle()
+    suspend fun songLanguageOrder(languages: List<Int>)
+    suspend fun cycleSongLanguage(forward: Boolean)
+    suspend fun filterSongbook(songbook: String)
 
     /** The actions of the macro called [name], or null when there is none. */
     fun macro(name: String): List<Action>?

@@ -157,6 +157,41 @@ sealed interface Action {
     @SerialName("passage")
     data class ShowPassage(val reference: String = "") : Action
 
+    /** Puts a song live, found by [query]: its number or its title, as the helper finds one. */
+    @Serializable
+    @SerialName("song")
+    data class ShowSong(val query: String = "") : Action
+
+    /** Searches the Songs tab for [query], as if typed in its search box; nothing goes live. */
+    @Serializable
+    @SerialName("songSearch")
+    data class SearchSongs(val query: String = "") : Action
+
+    /** Steps the Songs tab to the next section of its song, or the previous one, as its keys do. */
+    @Serializable
+    @SerialName("songSection")
+    data class SongSection(val forward: Boolean = true) : Action
+
+    /** Puts the selected song's title slide live. */
+    @Serializable
+    @SerialName("songTitle")
+    data object SongTitle : Action
+
+    /** Sets the order a song's languages are shown in, by slot -- `0` the primary. */
+    @Serializable
+    @SerialName("songLanguageOrder")
+    data class SongLanguageOrder(val languages: List<Int> = emptyList()) : Action
+
+    /** Turns the selected song's languages a place: the next one first, or the previous one. */
+    @Serializable
+    @SerialName("songLanguageCycle")
+    data class CycleSongLanguage(val forward: Boolean = true) : Action
+
+    /** Shows only [songbook] in the Songs tab's list; blank shows every songbook. */
+    @Serializable
+    @SerialName("songbook")
+    data class FilterSongbook(val songbook: String = "") : Action
+
     /** Waits before the next action in the list. */
     @Serializable
     @SerialName("wait")

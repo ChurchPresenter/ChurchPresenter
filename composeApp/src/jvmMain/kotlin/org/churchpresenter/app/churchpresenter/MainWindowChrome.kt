@@ -350,6 +350,7 @@ private fun MainWindowScope.remoteControlFlows(): RemoteControlFlows = with(root
         selectTabFlow = helperSelectTabFlow,
         showReferenceFlow = helperShowReferenceFlow,
         bibleSearchFlow = bibleSearchFlow,
+        songCommandFlow = songCommandFlow,
     )
 }
 

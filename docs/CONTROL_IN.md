@@ -134,6 +134,13 @@ this build does not know is kept and skipped.
 | `bibleSwap` | -- | Swaps the top two translations of the Bible stack |
 | `bibleSearch` | `query` | Searches the Bible tab: a reference goes there, words list what matches |
 | `passage` | `reference` (`Psalm 23:1-6`) | Puts that passage live from the Bible tab |
+| `song` | `query` (a number or a title) | Puts that song live |
+| `songSearch` | `query` | Searches the Songs tab, as if typed in its search box |
+| `songSection` | `forward` (true or false) | Steps the Songs tab to the next or previous section |
+| `songTitle` | -- | Puts the selected song's title slide live |
+| `songLanguageOrder` | `languages` (slots, `0` the primary) | Sets the order a song's languages are shown in |
+| `songLanguageCycle` | `forward` (true or false) | Turns the selected song's languages a place |
+| `songbook` | `songbook` (blank for all) | Shows only that songbook in the Songs tab's list |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
 

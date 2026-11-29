@@ -25,6 +25,9 @@ import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.languageDisplayOrder
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
+import org.churchpresenter.songs.SongCommand
 import org.churchpresenter.settings.fillMessage
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
@@ -64,6 +67,10 @@ internal data class ShowOutlets(
     val searchBible: (String) -> Unit = {},
     /** Puts a passage, as typed, live from the Bible tab. */
     val showPassage: (String) -> Unit = {},
+    /** Puts the song [query] finds live; false when none does. */
+    val showSong: (query: String) -> Boolean = { false },
+    /** Opens the Songs tab and hands it [SongCommand]. */
+    val songCommand: (SongCommand) -> Unit = {},
     val log: (message: String) -> Unit = {},
 )
 
@@ -237,6 +244,32 @@ internal class AppShowHost(
         require(reference.isNotBlank()) { "No passage named" }
         outlets.showPassage(reference.trim())
     }
+
+    override suspend fun showSong(query: String) {
+        require(query.isNotBlank()) { "No song named" }
+        require(outlets.showSong(query.trim())) { "No song $query" }
+    }
+
+    override suspend fun searchSongs(query: String) = outlets.songCommand(SongCommand.Search(query.trim()))
+
+    override suspend fun songSection(forward: Boolean) = outlets.songCommand(SongCommand.Section(forward))
+
+    override suspend fun songTitle() = outlets.songCommand(SongCommand.TitleSlide)
+
+    override suspend fun songLanguageOrder(languages: List<Int>) {
+        if (languages.isEmpty()) return
+        val placed = languages.filter { it in 0 until MAX_SONG_TRANSLATIONS }.distinct()
+        require(
+            outlets.changeSettings { s ->
+                val order = placed + s.songSettings.languageDisplayOrder().filterNot { it in placed }
+                s.copy(songSettings = s.songSettings.copy(languageOrder = order))
+            },
+        ) { "The Settings window is open" }
+    }
+
+    override suspend fun cycleSongLanguage(forward: Boolean) = outlets.songCommand(SongCommand.CycleLanguage(forward))
+
+    override suspend fun filterSongbook(songbook: String) = outlets.songCommand(SongCommand.Songbook(songbook))
 
     override fun macro(name: String): List<Action>? = outlets.macro(name)
 

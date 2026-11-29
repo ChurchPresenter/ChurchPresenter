@@ -16,6 +16,7 @@ import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_search
+import org.churchpresenter.strings.generated.resources.action_field_song
 import org.churchpresenter.strings.generated.resources.action_field_passage
 import org.churchpresenter.strings.generated.resources.action_field_group
 import org.churchpresenter.strings.generated.resources.action_field_layer
@@ -71,6 +72,14 @@ fun RowActionFields(
             is Action.Media -> MediaPicker(action, onChange)
             is Action.SelectTab -> TabPicker(action, onChange)
             is Action.BibleOrder -> BibleOrderFields(action, choices.bibles, onChange)
+            is Action.ShowSong -> TextField(stringResource(Res.string.action_field_song), action.query, WIDE) {
+                onChange(action.copy(query = it))
+            }
+            is Action.SearchSongs -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
+                onChange(action.copy(query = it))
+            }
+            is Action.SongLanguageOrder -> SongLanguageOrderFields(action, choices.songLanguages, onChange)
+            is Action.FilterSongbook -> SongbookPicker(action, choices.songbooks, onChange)
             is Action.SearchBible -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
                 onChange(action.copy(query = it))
             }

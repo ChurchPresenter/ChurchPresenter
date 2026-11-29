@@ -4146,6 +4146,15 @@
     <string name="action_swap_bibles">Swap top two Bibles</string>
     <string name="action_search_bible">Search Bible</string>
     <string name="action_show_passage">Show passage</string>
+    <string name="action_show_song">Show song</string>
+    <string name="action_search_songs">Search songs</string>
+    <string name="action_next_section">Next section</string>
+    <string name="action_previous_section">Previous section</string>
+    <string name="action_song_title">Show song title</string>
+    <string name="action_song_language_order">Set song language order</string>
+    <string name="action_next_song_language">Next song language</string>
+    <string name="action_previous_song_language">Previous song language</string>
+    <string name="action_filter_songbook">Filter songbook</string>
     <string name="action_wait">Wait</string>
     <string name="action_macro">Run a macro</string>
     <string name="action_unknown">From a newer version</string>
@@ -4178,6 +4187,10 @@
     <string name="action_field_bible_none">None</string>
     <string name="action_field_search">Search</string>
     <string name="action_field_passage">Passage</string>
+    <string name="action_field_song">Song number or title</string>
+    <string name="action_field_language_n">Language %1$d</string>
+    <string name="action_field_songbook">Songbook</string>
+    <string name="action_field_all_songbooks">All songbooks</string>
     <string name="action_field_key">Key</string>
     <string name="action_key_downstream">Downstream</string>
     <string name="action_key_upstream">Upstream</string>
@@ -5264,6 +5277,7 @@
     <string name="macro_group_schedule">SCHEDULE</string>
     <string name="macro_group_navigation">NAVIGATION</string>
     <string name="macro_group_bible">BIBLE</string>
+    <string name="macro_group_songs">SONGS</string>
     <string name="macro_builder_add_tab_step">Add a Switch tab step</string>
     <string name="macro_group_flow">FLOW</string>
     <string name="macro_group_integrations">INTEGRATIONS</string>

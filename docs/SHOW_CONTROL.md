@@ -121,6 +121,13 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `bibleSwap` | -- | Swaps the top two translations of the Bible stack |
 | `bibleSearch` | query | Searches the Bible tab: a reference goes there, words list what matches |
 | `passage` | reference | Puts that passage live from the Bible tab |
+| `song` | number or title | Puts that song live |
+| `songSearch` | query | Searches the Songs tab, as if typed in its search box |
+| `songSection` | forward or back | Steps the Songs tab to the next or previous section |
+| `songTitle` | -- | Puts the selected song's title slide live |
+| `songLanguageOrder` | languages, in order | Sets the order a song's languages are shown in |
+| `songLanguageCycle` | forward or back | Turns the selected song's languages a place |
+| `songbook` | songbook | Shows only that songbook in the Songs tab's list |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
 

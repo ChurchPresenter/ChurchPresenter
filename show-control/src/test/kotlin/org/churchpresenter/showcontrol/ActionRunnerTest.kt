@@ -75,6 +75,13 @@ class ActionRunnerTest {
         override suspend fun swapBibles() = note("bibleSwap")
         override suspend fun searchBible(query: String) = note("bibleSearch:$query")
         override suspend fun showPassage(reference: String) = note("passage:$reference")
+        override suspend fun showSong(query: String) = note("song:$query")
+        override suspend fun searchSongs(query: String) = note("songSearch:$query")
+        override suspend fun songSection(forward: Boolean) = note("songSection:$forward")
+        override suspend fun songTitle() = note("songTitle")
+        override suspend fun songLanguageOrder(languages: List<Int>) = note("songLanguageOrder:$languages")
+        override suspend fun cycleSongLanguage(forward: Boolean) = note("songLanguageCycle:$forward")
+        override suspend fun filterSongbook(songbook: String) = note("songbook:$songbook")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
             errors += action to error.message.orEmpty()
@@ -100,7 +107,9 @@ class ActionRunnerTest {
                 Action.AtemKey(keyer = 2), Action.AtemMacro(1), Action.CompanionPress("S", 5), Action.NextItem,
                 Action.PreviousItem, Action.SelectTab("SONGS"), Action.BibleOrder(listOf("a.spb", "b.spb")),
                 Action.CycleBible(forward = false), Action.SwapBibles,
-                Action.SearchBible("love"), Action.ShowPassage("Psalm 23:1-6"),
+                Action.SearchBible("love"), Action.ShowPassage("Psalm 23:1-6"), Action.ShowSong("123"),
+                Action.SearchSongs("grace"), Action.SongSection(forward = false), Action.SongTitle,
+                Action.SongLanguageOrder(listOf(1, 0)), Action.CycleSongLanguage(), Action.FilterSongbook("Hymns"),
             ),
         )
         assertEquals(
@@ -110,7 +119,8 @@ class ActionRunnerTest {
                 "message:Hi[]null", "prop:Logo=true", "prop:Badge=null", "lowerThird:Pastor", "timer:duration/0/",
                 "media:STOP", "obs:Wide", "atemKey:false/0/2=true", "atemMacro:1", "companion:S//5", "next", "previous",
                 "tab:SONGS", "bibleOrder:a.spb,b.spb", "bibleCycle:false", "bibleSwap",
-                "bibleSearch:love", "passage:Psalm 23:1-6",
+                "bibleSearch:love", "passage:Psalm 23:1-6", "song:123", "songSearch:grace", "songSection:false",
+                "songTitle", "songLanguageOrder:[1, 0]", "songLanguageCycle:true", "songbook:Hymns",
             ).map { "$it@0" },
             host.calls,
         )

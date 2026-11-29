@@ -116,7 +116,10 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
             action !is Action.NextItem &&
             action !is Action.PreviousItem &&
             action !is Action.CycleBible &&
-            action !is Action.SwapBibles
+            action !is Action.SwapBibles &&
+            action !is Action.SongSection &&
+            action !is Action.SongTitle &&
+            action !is Action.CycleSongLanguage
         if (hasFields) {
             RowActionFields(action, LocalActionChoices.current, rows) { changed -> model.changeStep(step, changed) }
         } else {

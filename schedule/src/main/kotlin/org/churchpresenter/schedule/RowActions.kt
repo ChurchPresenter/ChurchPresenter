@@ -31,6 +31,16 @@ import org.churchpresenter.strings.generated.resources.action_previous_bible
 import org.churchpresenter.strings.generated.resources.action_swap_bibles
 import org.churchpresenter.strings.generated.resources.action_search_bible
 import org.churchpresenter.strings.generated.resources.action_show_passage
+import org.churchpresenter.strings.generated.resources.action_show_song
+import org.churchpresenter.strings.generated.resources.action_search_songs
+import org.churchpresenter.strings.generated.resources.action_next_section
+import org.churchpresenter.strings.generated.resources.action_previous_section
+import org.churchpresenter.strings.generated.resources.action_song_title
+import org.churchpresenter.strings.generated.resources.action_song_language_order
+import org.churchpresenter.strings.generated.resources.action_next_song_language
+import org.churchpresenter.strings.generated.resources.action_previous_song_language
+import org.churchpresenter.strings.generated.resources.action_filter_songbook
+import org.churchpresenter.strings.generated.resources.action_field_all_songbooks
 import org.churchpresenter.strings.generated.resources.action_prop
 import org.churchpresenter.strings.generated.resources.action_take
 import org.churchpresenter.strings.generated.resources.action_timer
@@ -69,6 +79,9 @@ data class ActionChoices(
     val companion: List<CompanionChoice> = emptyList(),
     val macros: List<String> = emptyList(),
     val bibles: List<BibleChoice> = emptyList(),
+    val songbooks: List<String> = emptyList(),
+    /** What each song language is called, by slot -- `0` the primary. */
+    val songLanguages: List<String> = emptyList(),
     val onOpen: () -> Unit = {},
 )
 
@@ -111,6 +124,15 @@ enum class ActionKind(val label: StringResource) {
     SWAP_BIBLES(Res.string.action_swap_bibles),
     SEARCH_BIBLE(Res.string.action_search_bible),
     SHOW_PASSAGE(Res.string.action_show_passage),
+    SHOW_SONG(Res.string.action_show_song),
+    SEARCH_SONGS(Res.string.action_search_songs),
+    NEXT_SECTION(Res.string.action_next_section),
+    PREVIOUS_SECTION(Res.string.action_previous_section),
+    SONG_TITLE(Res.string.action_song_title),
+    SONG_LANGUAGE_ORDER(Res.string.action_song_language_order),
+    NEXT_SONG_LANGUAGE(Res.string.action_next_song_language),
+    PREVIOUS_SONG_LANGUAGE(Res.string.action_previous_song_language),
+    FILTER_SONGBOOK(Res.string.action_filter_songbook),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
 }
@@ -143,6 +165,15 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.SWAP_BIBLES -> Action.SwapBibles
     ActionKind.SEARCH_BIBLE -> Action.SearchBible()
     ActionKind.SHOW_PASSAGE -> Action.ShowPassage()
+    ActionKind.SHOW_SONG -> Action.ShowSong()
+    ActionKind.SEARCH_SONGS -> Action.SearchSongs()
+    ActionKind.NEXT_SECTION -> Action.SongSection(forward = true)
+    ActionKind.PREVIOUS_SECTION -> Action.SongSection(forward = false)
+    ActionKind.SONG_TITLE -> Action.SongTitle
+    ActionKind.SONG_LANGUAGE_ORDER -> Action.SongLanguageOrder(choices.songLanguages.indices.take(2).toList())
+    ActionKind.NEXT_SONG_LANGUAGE -> Action.CycleSongLanguage(forward = true)
+    ActionKind.PREVIOUS_SONG_LANGUAGE -> Action.CycleSongLanguage(forward = false)
+    ActionKind.FILTER_SONGBOOK -> Action.FilterSongbook(choices.songbooks.firstOrNull().orEmpty())
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
 }
@@ -175,6 +206,13 @@ val Action.kind: ActionKind?
         Action.SwapBibles -> ActionKind.SWAP_BIBLES
         is Action.SearchBible -> ActionKind.SEARCH_BIBLE
         is Action.ShowPassage -> ActionKind.SHOW_PASSAGE
+        is Action.ShowSong -> ActionKind.SHOW_SONG
+        is Action.SearchSongs -> ActionKind.SEARCH_SONGS
+        is Action.SongSection -> if (forward) ActionKind.NEXT_SECTION else ActionKind.PREVIOUS_SECTION
+        Action.SongTitle -> ActionKind.SONG_TITLE
+        is Action.SongLanguageOrder -> ActionKind.SONG_LANGUAGE_ORDER
+        is Action.CycleSongLanguage -> if (forward) ActionKind.NEXT_SONG_LANGUAGE else ActionKind.PREVIOUS_SONG_LANGUAGE
+        is Action.FilterSongbook -> ActionKind.FILTER_SONGBOOK
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
         is Action.Unknown -> null
@@ -216,6 +254,12 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         }
         is Action.SearchBible -> action.query
         is Action.ShowPassage -> action.reference
+        is Action.ShowSong -> action.query
+        is Action.SearchSongs -> action.query
+        is Action.SongLanguageOrder -> LocalActionChoices.current.songLanguages.let { names ->
+            action.languages.joinToString(" → ") { names.getOrNull(it) ?: (it + 1).toString() }
+        }
+        is Action.FilterSongbook -> action.songbook.ifBlank { stringResource(Res.string.action_field_all_songbooks) }
         is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }
             ?.let { stringResource(it.labelRes) } ?: action.tab
         is Action.Media -> stringResource(

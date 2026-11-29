@@ -14,6 +14,7 @@ import org.churchpresenter.strings.generated.resources.macro_group_overlays
 import org.churchpresenter.strings.generated.resources.macro_group_schedule
 import org.churchpresenter.strings.generated.resources.macro_group_navigation
 import org.churchpresenter.strings.generated.resources.macro_group_bible
+import org.churchpresenter.strings.generated.resources.macro_group_songs
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -70,6 +71,17 @@ enum class MacroActionGroup(
         ),
         // Not built yet: Show / hide reference, Next / previous verse, Set operator view.
     ),
+    SONGS(
+        Res.string.macro_group_songs,
+        Color(0xFF8FD6E8),
+        Color(0xFF1E3540),
+        listOf(
+            ActionKind.SHOW_SONG, ActionKind.SEARCH_SONGS, ActionKind.FILTER_SONGBOOK, ActionKind.SONG_TITLE,
+            ActionKind.NEXT_SECTION, ActionKind.PREVIOUS_SECTION, ActionKind.SONG_LANGUAGE_ORDER,
+            ActionKind.NEXT_SONG_LANGUAGE, ActionKind.PREVIOUS_SONG_LANGUAGE,
+        ),
+        // Not built yet: Go to verse, Go to chorus, Go to bridge, Next line.
+    ),
     NAVIGATION(
         Res.string.macro_group_navigation,
         Color(0xFF9FB8F5),
@@ -93,7 +105,6 @@ enum class MacroActionGroup(
         // vMix function, MIDI note, Send OSC, Send HTTP request.
     ),
     // Groups not built yet:
-    // SONGS: Go to verse, Go to chorus, Go to bridge, Next line, Set song language, Show song title.
     // PRESENTATION & PICTURES: Next slide, Previous slide, Go to slide #, Start slideshow,
     //   Stop slideshow, Shuffle gallery.
     // SCREENS & PROFILES: Switch profile, Assign profile to screen, Screen on / off,

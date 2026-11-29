@@ -1,5 +1,11 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.songs.SongCommand
+
+import kotlinx.coroutines.flow.receiveAsFlow
+
+import kotlinx.coroutines.channels.Channel
+
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.macros.MacroRunStatus
 import org.churchpresenter.telemetry.LibraryTally
@@ -177,6 +183,13 @@ internal class AppRootState(
 
     /** What a Search Bible action asks the Bible tab to search for, as typed in its search box. */
     val bibleSearchFlow = MutableSharedFlow<String>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
+
+    /**
+     * What show-control steps ask of the Songs tab. A channel, not a shared flow: the step opens the
+     * tab first, and what it sends waits there until the tab has come on screen to collect it.
+     */
+    val songCommands = Channel<SongCommand>(Channel.BUFFERED)
+    val songCommandFlow = songCommands.receiveAsFlow()
 
     // What the automation engine last put on screen, or null once it blanked. The engine yields
     // to a hand on the controls: if the outputs show something other than this -- a Schedule row

@@ -128,6 +128,13 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         Action.SwapBibles -> swapBibles()
         is Action.SearchBible -> searchBible(action.query)
         is Action.ShowPassage -> showPassage(action.reference)
+        is Action.ShowSong -> showSong(action.query)
+        is Action.SearchSongs -> searchSongs(action.query)
+        is Action.SongSection -> songSection(action.forward)
+        Action.SongTitle -> songTitle()
+        is Action.SongLanguageOrder -> songLanguageOrder(action.languages)
+        is Action.CycleSongLanguage -> cycleSongLanguage(action.forward)
+        is Action.FilterSongbook -> filterSongbook(action.songbook)
         is Action.Wait, is Action.RunMacro, is Action.Unknown -> Unit
     }
 }

@@ -48,6 +48,13 @@ class ActionSerializerTest {
         Action.SwapBibles,
         Action.SearchBible("love"),
         Action.ShowPassage("Psalm 23:1-6"),
+        Action.ShowSong("123"),
+        Action.SearchSongs("grace"),
+        Action.SongSection(forward = false),
+        Action.SongTitle,
+        Action.SongLanguageOrder(listOf(1, 0)),
+        Action.CycleSongLanguage(forward = false),
+        Action.FilterSongbook("Hymns"),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
     )
@@ -66,6 +73,7 @@ class ActionSerializerTest {
             "set", "preview", "take", "clear", "clearAll", "clearGroup", "holdScreen", "message", "prop", "lowerThird",
             "timer", "media", "obsScene", "atemKey", "atemMacro", "companion", "next", "previous", "wait", "macro",
             "tab", "bibleOrder", "bibleCycle", "bibleSwap", "bibleSearch", "passage",
+            "song", "songSearch", "songSection", "songTitle", "songLanguageOrder", "songLanguageCycle", "songbook",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

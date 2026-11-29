@@ -92,6 +92,7 @@ internal fun MainDesktopScope.SongsTabPane() {
         isPresenting = slideContent == Presenting.LYRICS,
         // Likewise :songs' seam.
         playCounts = remember(statisticsManager) { statisticsManager?.let { SongPlayCounts(it::getSongPlayCount) } },
-        dialogDismissSignal = dialogDismissSignal
+        dialogDismissSignal = dialogDismissSignal,
+        commands = flows.songCommandFlow,
     )
 }

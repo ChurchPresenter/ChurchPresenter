@@ -1,5 +1,9 @@
 package org.churchpresenter.songs
 
+import androidx.compose.runtime.LaunchedEffect
+
+import kotlinx.coroutines.flow.Flow
+
 import androidx.compose.ui.window.WindowPlacement
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import androidx.compose.foundation.layout.padding
@@ -79,6 +83,8 @@ fun SongsTab(
     isPresenting: Boolean = false,
     playCounts: SongPlayCounts? = null,
     dialogDismissSignal: Int = 0,
+    /** What show-control steps ask of the tab, carried out as they arrive. */
+    commands: Flow<SongCommand>? = null,
 ) {
     // Edit Song Dialog state (pure UI state — fine to keep here)
     val dialogs = rememberSongDialogRequests()
@@ -135,6 +141,7 @@ fun SongsTab(
         ScheduleSelection(selectedSongItem, selectedSongItemVersion, selectedSongItemAction, selectedSongItemSource),
         dialogDismissSignal,
     )
+    LaunchedEffect(commands) { commands?.collect { controller.run(it) } }
     controller.SongsTabPanes(modifier)
     controller.SongEditorDialogs()
     controller.DeleteSongDialog()
