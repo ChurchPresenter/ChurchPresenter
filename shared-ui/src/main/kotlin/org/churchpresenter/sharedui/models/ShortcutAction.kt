@@ -381,17 +381,26 @@ enum class ShortcutAction(
 /** A macro key's default: Ctrl+Alt with [key] -- Control+Option on a Mac. */
 private fun macroKey(key: Key): List<KeyChord> = listOf(KeyChord.of(key, ctrl = true, alt = true))
 
+/*
+ * The lists below are lazy: the enum's entries call [macroKey], which loads this file's class while
+ * the entries are still being made, so a list built eagerly here would hold nulls.
+ */
+
 /** The Run Macro keys, slot 1 first. */
-val MACRO_ACTIONS: List<ShortcutAction> = listOf(
-    ShortcutAction.MACRO_1, ShortcutAction.MACRO_2, ShortcutAction.MACRO_3,
-    ShortcutAction.MACRO_4, ShortcutAction.MACRO_5, ShortcutAction.MACRO_6,
-    ShortcutAction.MACRO_7, ShortcutAction.MACRO_8, ShortcutAction.MACRO_9,
-    ShortcutAction.MACRO_10, ShortcutAction.MACRO_11, ShortcutAction.MACRO_12,
-)
+val MACRO_ACTIONS: List<ShortcutAction> by lazy {
+    listOf(
+        ShortcutAction.MACRO_1, ShortcutAction.MACRO_2, ShortcutAction.MACRO_3,
+        ShortcutAction.MACRO_4, ShortcutAction.MACRO_5, ShortcutAction.MACRO_6,
+        ShortcutAction.MACRO_7, ShortcutAction.MACRO_8, ShortcutAction.MACRO_9,
+        ShortcutAction.MACRO_10, ShortcutAction.MACRO_11, ShortcutAction.MACRO_12,
+    )
+}
 
 /** The keys that fire the first nine clear groups, in the order the groups are listed. */
-val CLEAR_GROUP_ACTIONS: List<ShortcutAction> = listOf(
-    ShortcutAction.CLEAR_GROUP_1, ShortcutAction.CLEAR_GROUP_2, ShortcutAction.CLEAR_GROUP_3,
-    ShortcutAction.CLEAR_GROUP_4, ShortcutAction.CLEAR_GROUP_5, ShortcutAction.CLEAR_GROUP_6,
-    ShortcutAction.CLEAR_GROUP_7, ShortcutAction.CLEAR_GROUP_8, ShortcutAction.CLEAR_GROUP_9,
-)
+val CLEAR_GROUP_ACTIONS: List<ShortcutAction> by lazy {
+    listOf(
+        ShortcutAction.CLEAR_GROUP_1, ShortcutAction.CLEAR_GROUP_2, ShortcutAction.CLEAR_GROUP_3,
+        ShortcutAction.CLEAR_GROUP_4, ShortcutAction.CLEAR_GROUP_5, ShortcutAction.CLEAR_GROUP_6,
+        ShortcutAction.CLEAR_GROUP_7, ShortcutAction.CLEAR_GROUP_8, ShortcutAction.CLEAR_GROUP_9,
+    )
+}

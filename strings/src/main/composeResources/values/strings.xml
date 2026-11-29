@@ -5174,7 +5174,7 @@
     <string name="shortcut_description_stop_macro">Stop running macro</string>
     <string name="shortcut_description_open_macro_builder">Open Macro Builder</string>
     <string name="macros_deck_show">Show Macros deck</string>
-    <string name="macros_deck_show_hint">A key for each macro under the live preview, to run it with one click.</string>
+    <string name="macros_deck_show_hint">A key for each macro along the bottom of the main window, to run it with one click.</string>
     <string name="macros_deck_collapse">Collapse Macros</string>
     <string name="macros_deck_expand">Expand Macros</string>
     <string name="macros_deck_running_dot">A macro is running</string>
@@ -5196,6 +5196,7 @@
     <string name="macro_builder_export">Export</string>
     <string name="macro_builder_import_failed">Those macros could not be read.</string>
     <string name="macro_builder_list_title">MACROS · %1$d</string>
+    <string name="macro_builder_list_hint">Drag to reorder. Position sets the deck order and the shortcut.</string>
     <string name="macro_builder_new">New macro</string>
     <string name="macro_builder_delete">Delete macro</string>
     <string name="macro_builder_untitled">New macro</string>

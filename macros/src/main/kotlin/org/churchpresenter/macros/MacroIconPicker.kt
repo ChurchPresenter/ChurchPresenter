@@ -44,7 +44,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.macro_builder_choose_icon
-import org.churchpresenter.strings.generated.resources.macro_builder_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_icon_count
 import org.churchpresenter.strings.generated.resources.macro_builder_no_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_search_icons
@@ -65,32 +64,29 @@ internal fun MacroIconPicker(icon: String, color: Color, onPick: (String) -> Uni
     val vector = remember(icon) { MacroIcons.icon(icon) }
     val noIcon = stringResource(Res.string.macro_builder_no_icon)
     val choose = stringResource(Res.string.macro_builder_choose_icon)
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        MacroFieldLabel(stringResource(Res.string.macro_builder_icon))
-        Box {
-            KeyButton(
-                shape = AppShape(7.dp),
-                onClick = { open = true },
-                modifier = Modifier.semantics { contentDescription = choose },
-            ) {
-                Icon(
-                    vector ?: Icons.Outlined.Block,
-                    contentDescription = null,
-                    tint = color,
-                    modifier = Modifier.size(20.dp),
-                )
-                Text(
-                    if (vector != null) iconLabel(icon) else noIcon,
-                    fontSize = 12.sp,
-                    modifier = Modifier.padding(horizontal = 6.dp),
-                )
-                Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
-            }
-            AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                IconGrid(icon) { picked ->
-                    onPick(picked)
-                    open = false
-                }
+    Box {
+        KeyButton(
+            shape = AppShape(7.dp),
+            onClick = { open = true },
+            modifier = Modifier.semantics { contentDescription = choose },
+        ) {
+            Icon(
+                vector ?: Icons.Outlined.Block,
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                if (vector != null) iconLabel(icon) else noIcon,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 6.dp),
+            )
+            Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
+        }
+        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            IconGrid(icon) { picked ->
+                onPick(picked)
+                open = false
             }
         }
     }

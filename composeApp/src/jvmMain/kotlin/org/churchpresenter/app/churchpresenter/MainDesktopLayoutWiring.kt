@@ -51,6 +51,11 @@ internal fun MainDesktopScope.panelSlots() = MainDesktopPanelSlots(
             ),
             currentTab = currentTab,
             tabContent = { tab -> TabContentPane(tab) },
+            bottomBar = if (live.devMode && appSettings.showMacrosDeck) {
+                { MacroStripPane(appSettings, live.showControlFor(scheduleViewModel.scheduleItems)) }
+            } else {
+                null
+            },
         )
     },
     previewSidebar = { geometry -> PreviewSidebarPane(geometry) },

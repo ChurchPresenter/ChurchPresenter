@@ -6,7 +6,9 @@ import org.churchpresenter.macros.slotKeyLabel
 import org.churchpresenter.macros.MacroDeckState
 import org.churchpresenter.macros.MacroDeckActions
 import org.churchpresenter.macros.MacroDeckRuns
-import org.churchpresenter.macros.MacroDeck
+import org.churchpresenter.macros.MacroStrip
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,7 +71,6 @@ internal fun MainWindowScope.MacroWindows() = with(root) {
                 serverUrl = serverUrl,
                 running = macroRun,
                 onRun = ::runMacro,
-                onOpenShortcuts = { showKeyboardShortcutsDialog = true },
             ),
             onSave = { macros ->
                 appSettings = appSettings.copy(macros = macros)
@@ -140,26 +141,20 @@ internal fun AppRootState.openMacroBuilder(startNew: Boolean) {
 private fun macroRunKey(id: String) = "macro:$id"
 
 /**
- * The Macros deck under the live preview (dev mode only, and only once Settings → System shows it):
- * a key per macro, what is running, Stop, and the macro waiting for Ask before running.
+ * The Macros strip along the bottom of the main screen (dev mode only, and only once Settings → System
+ * shows it): a key per macro, what is running, Stop, and the macro waiting for Ask before running.
  */
 @Composable
-internal fun SidebarMacroDeck(
-    appSettings: AppSettings,
-    showControl: SidebarShowControl,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowControl) {
     val hooks = showControl.macros
     val shortcuts = remember(appSettings.keyboardShortcutSettings) {
         ShortcutMap.from(appSettings.keyboardShortcutSettings)
     }
     val keyLabels = appSettings.macros.associate { it.id to slotKeyLabel(shortcuts, it.keySlot) }
-    MacroDeck(
+    MacroStrip(
         state = MacroDeckState(
             macros = appSettings.macros,
             runs = MacroDeckRuns(hooks.running(), hooks.lastRun(), hooks.asking()),
-            expanded = appSettings.macrosDeckExpanded,
             rows = showControl.rows,
             keyLabels = keyLabels,
         ),
@@ -168,9 +163,8 @@ internal fun SidebarMacroDeck(
             onStop = hooks.onStop,
             onConfirm = hooks.onConfirm,
             onCancelAsk = hooks.onCancelAsk,
-            onExpandedChange = { open -> onSettingsChange { it.copy(macrosDeckExpanded = open) } },
             onOpenBuilder = hooks.onOpenBuilder,
         ),
-        modifier = modifier,
+        modifier = Modifier.padding(horizontal = 8.dp),
     )
 }

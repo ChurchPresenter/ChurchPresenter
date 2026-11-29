@@ -6,7 +6,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -31,16 +29,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.settings.MACRO_KEY_SLOTS
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.macro_builder_click_to_test
 import org.churchpresenter.strings.generated.resources.macro_builder_name
 import org.churchpresenter.strings.generated.resources.macro_builder_option_ask
 import org.churchpresenter.strings.generated.resources.macro_builder_option_deck
 import org.churchpresenter.strings.generated.resources.macro_builder_option_once
-import org.churchpresenter.strings.generated.resources.macro_builder_preview
 import org.churchpresenter.strings.generated.resources.macro_builder_run_from
 import org.churchpresenter.strings.generated.resources.macro_builder_run_from_button
 import org.churchpresenter.strings.generated.resources.macro_builder_run_from_button_hint
@@ -48,17 +43,10 @@ import org.churchpresenter.strings.generated.resources.macro_builder_run_from_co
 import org.churchpresenter.strings.generated.resources.macro_builder_run_from_companion_hint
 import org.churchpresenter.strings.generated.resources.macro_builder_run_from_schedule
 import org.churchpresenter.strings.generated.resources.macro_builder_run_from_schedule_hint
-import org.churchpresenter.strings.generated.resources.macro_builder_shortcut
-import org.churchpresenter.strings.generated.resources.macro_builder_shortcuts_link
-import org.churchpresenter.strings.generated.resources.macro_builder_slot
-import org.churchpresenter.strings.generated.resources.macro_builder_slot_none
-import org.churchpresenter.strings.generated.resources.macro_builder_slot_taken
 import org.churchpresenter.strings.generated.resources.macro_builder_summary
 import org.churchpresenter.strings.generated.resources.macro_builder_test
 import org.churchpresenter.strings.generated.resources.macro_builder_untitled
-import org.churchpresenter.strings.generated.resources.macros_deck_step
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.theme.components.RaisedCheckbox
 import org.churchpresenter.theme.components.SegmentTrack
 import org.churchpresenter.theme.components.SegmentTrackItem
@@ -96,18 +84,6 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = modifier.background(MaterialTheme.colorScheme.surface).padding(horizontal = 20.dp, vertical = 16.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Bottom) {
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.weight(1f)) {
-                MacroFieldLabel(stringResource(Res.string.macro_builder_name))
-                SettingsTextField(
-                    value = macro.name,
-                    onValueChange = { name -> model.edit { it.copy(name = name) } },
-                    placeholder = { Text(stringResource(Res.string.macro_builder_untitled)) },
-                    fillWidth = true,
-                )
-            }
-            ShortcutPicker(model, macro, context)
-        }
         LookCard(model, macro, index, context)
         RunFromRow(macro, context.serverUrl)
         MacroBuilderSteps(model, context.rows, Modifier.weight(1f))
@@ -115,18 +91,26 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
     }
 }
 
-/** The icon, the color and the preview key, together on one card as the design has them. */
+/** The name, the icon, the color and the key, together on one card as the design has them. */
 @Composable
 private fun LookCard(model: MacroBuilderModel, macro: Macro, index: Int, context: MacroBuilderContext) {
     val shape = RoundedCornerShape(10.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(22.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier.fillMaxWidth().clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
+        SettingsTextField(
+            value = macro.name,
+            onValueChange = { name -> model.edit { it.copy(name = name) } },
+            label = stringResource(Res.string.macro_builder_name),
+            placeholder = { Text(stringResource(Res.string.macro_builder_untitled)) },
+            fillWidth = true,
+            modifier = Modifier.fillMaxWidth(NAME_WIDTH_FRACTION),
+        )
         MacroIconPicker(macro.icon, macroColor(macro, index)) { icon -> model.edit { it.copy(icon = icon) } }
         ColorChooser(macro, index) { hex -> model.edit { it.copy(color = hex) } }
         Spacer(Modifier.weight(1f))
@@ -134,75 +118,20 @@ private fun LookCard(model: MacroBuilderModel, macro: Macro, index: Int, context
     }
 }
 
-@Composable
-private fun ShortcutPicker(model: MacroBuilderModel, macro: Macro, context: MacroBuilderContext) {
-    val none = stringResource(Res.string.macro_builder_slot_none)
-    val options = listOf("0" to none) + (1..MACRO_KEY_SLOTS).map { slot ->
-        val key = slotKeyLabel(context.shortcuts, slot)
-        val owner = model.drafts.firstOrNull { it.keySlot == slot && it.id != macro.id }
-        val label = if (owner != null) {
-            stringResource(Res.string.macro_builder_slot_taken, slot, key, owner.name)
-        } else {
-            stringResource(Res.string.macro_builder_slot, slot, key)
-        }
-        slot.toString() to label
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.width(SHORTCUT_WIDTH)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            MacroFieldLabel(stringResource(Res.string.macro_builder_shortcut))
-            Spacer(Modifier.weight(1f))
-            context.onOpenShortcuts?.let { open ->
-                Text(
-                    stringResource(Res.string.macro_builder_shortcuts_link) + " ↗",
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.keyboardFocusRing(AppShape(4.dp)).clickable(role = Role.Button, onClick = open),
-                )
-            }
-        }
-        DropdownSelector(
-            label = "",
-            value = macro.keySlot.toString(),
-            options = options,
-            onValueChange = { model.setKeySlot(it.toIntOrNull() ?: 0) },
-            compact = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
+/** The macro's key as the Macros strip shows it: pressed, it runs the macro to test it. */
 @Composable
 private fun PreviewKey(macro: Macro, index: Int, context: MacroBuilderContext) {
     val running = context.running?.takeIf { it.macroId == macro.id }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp), horizontalAlignment = Alignment.End) {
-            MacroFieldLabel(stringResource(Res.string.macro_builder_preview))
-            Text(
-                if (running != null) {
-                    stringResource(Res.string.macros_deck_step, running.step + 1, running.steps)
-                } else {
-                    stringResource(Res.string.macro_builder_click_to_test)
-                },
-                fontSize = 11.sp,
-                color = if (running != null) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-            )
-        }
-        val name = macro.name.ifBlank { stringResource(Res.string.macro_builder_untitled) }
-        MacroKey(
-            name = name,
-            icon = macro.icon,
-            color = macroColor(macro, index),
-            keyLabel = slotKeyLabel(context.shortcuts, macro.keySlot),
-            progress = running?.progress,
-            onClick = { context.onRun(macro) },
-            clickLabel = stringResource(Res.string.macro_builder_test, name),
-            modifier = Modifier.width(PREVIEW_KEY_WIDTH),
-        )
-    }
+    val name = macro.name.ifBlank { stringResource(Res.string.macro_builder_untitled) }
+    MacroStripKey(
+        name = name,
+        icon = macro.icon,
+        color = macroColor(macro, index),
+        keyLabel = slotKeyLabel(context.shortcuts, macro.keySlot),
+        progress = running?.progress,
+        onClick = { context.onRun(macro) },
+        clickLabel = stringResource(Res.string.macro_builder_test, name),
+    )
 }
 
 @Composable
@@ -297,6 +226,7 @@ internal fun MacroFieldLabel(text: String) {
     )
 }
 
-private val SHORTCUT_WIDTH = 250.dp
-private val PREVIEW_KEY_WIDTH = 96.dp
 private val SEGMENT_HEIGHT = 28.dp
+
+/** The name field's share of the card's width. */
+private const val NAME_WIDTH_FRACTION = 1f / 3

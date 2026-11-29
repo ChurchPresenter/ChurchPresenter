@@ -28,6 +28,9 @@ import org.churchpresenter.strings.generated.resources.action_timer
 import org.churchpresenter.strings.generated.resources.action_unknown
 import org.churchpresenter.strings.generated.resources.action_wait
 import org.churchpresenter.strings.generated.resources.action_wait_seconds
+import org.churchpresenter.strings.generated.resources.action_media_pause
+import org.churchpresenter.strings.generated.resources.action_media_play
+import org.churchpresenter.strings.generated.resources.action_media_stop
 import org.churchpresenter.strings.generated.resources.action_hold_mode_black
 import org.churchpresenter.strings.generated.resources.action_hold_mode_freeze
 import org.churchpresenter.strings.generated.resources.action_hold_screen
@@ -172,6 +175,13 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.Wait -> stringResource(Res.string.action_wait_seconds, action.seconds.secondsText())
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
+        is Action.Media -> stringResource(
+            when (action.command) {
+                MediaCommand.PLAY -> Res.string.action_media_play
+                MediaCommand.PAUSE -> Res.string.action_media_pause
+                MediaCommand.STOP -> Res.string.action_media_stop
+            },
+        )
         else -> ""
     }
 

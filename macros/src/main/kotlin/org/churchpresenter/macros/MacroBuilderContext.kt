@@ -12,6 +12,4 @@ class MacroBuilderContext(
     val serverUrl: String,
     val running: MacroRunStatus?,
     val onRun: (Macro) -> Unit,
-    /** Opens Keyboard Shortcuts, or null where it cannot be opened from here. */
-    val onOpenShortcuts: (() -> Unit)? = null,
 )

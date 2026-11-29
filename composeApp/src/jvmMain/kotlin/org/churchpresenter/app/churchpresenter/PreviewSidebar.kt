@@ -178,9 +178,6 @@ internal fun PreviewSidebar(
                 onDoneEditing = { editingPreviewLayout = false },
                 isRelease = BuildConfig.IS_RELEASE,
             )
-            if (state.showControl.devMode && appSettings.showMacrosDeck) {
-                SidebarMacroDeck(appSettings, state.showControl, onSettingsChange, Modifier.padding(top = 8.dp))
-            }
             QuickBackgroundTray(
                 backgrounds = appSettings.quickBackgrounds,
                 // A quick background is a full-screen background: its tile is a picture of the
