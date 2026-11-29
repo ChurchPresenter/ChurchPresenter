@@ -48,6 +48,11 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ActionKind
 import org.churchpresenter.schedule.LocalActionChoices
 import org.churchpresenter.schedule.RowActionFields
+import org.churchpresenter.schedule.SWITCHABLE_TABS
+import org.churchpresenter.sharedui.models.labelRes
+import org.churchpresenter.strings.generated.resources.macro_builder_add_tab_step
+import org.churchpresenter.theme.components.AppDropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import org.churchpresenter.schedule.kind
 import org.churchpresenter.schedule.newAction
 import org.churchpresenter.showcontrol.Action
@@ -75,7 +80,11 @@ internal fun MacroBuilderAside(model: MacroBuilderModel, rows: List<ScheduleItem
         StepEditor(model, rows)
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         MacroFieldLabel(stringResource(Res.string.macro_builder_library))
-        Library(Modifier.weight(1f)) { kind -> model.addStep(newAction(kind, choices, rows)) }
+        Library(
+            Modifier.weight(1f),
+            onAdd = { kind -> model.addStep(newAction(kind, choices, rows)) },
+            onAddAction = model::addStep,
+        )
     }
 }
 
@@ -128,7 +137,7 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
 /** The library's groups, each folded to its header until opened, its actions under it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit) {
+private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction: (Action) -> Unit) {
     var openGroups by remember { mutableStateOf(emptySet<MacroActionGroup>()) }
     ScrollingColumn(
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -153,9 +162,13 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit) {
                     modifier = Modifier.padding(start = 20.dp, top = 2.dp, bottom = 6.dp),
                 ) {
                     group.kinds.forEach { kind ->
-                        val label = stringResource(kind.label)
-                        val add = stringResource(Res.string.macro_builder_add_action, label)
-                        LibraryChip(label, add) { onAdd(kind) }
+                        if (kind == ActionKind.SELECT_TAB) {
+                            TabChip(stringResource(kind.label), onAddAction)
+                        } else {
+                            val label = stringResource(kind.label)
+                            val add = stringResource(Res.string.macro_builder_add_action, label)
+                            LibraryChip(label, add) { onAdd(kind) }
+                        }
                     }
                 }
             }
@@ -205,9 +218,29 @@ private fun FoldHeader(
     }
 }
 
-/** One action in the library: a small raised key that adds it as a step. */
+/** The Switch tab chip: it opens the tabs, and the one picked is added as a step showing it. */
 @Composable
-private fun LibraryChip(label: String, description: String, onClick: () -> Unit) {
+private fun TabChip(label: String, onAdd: (Action) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        LibraryChip(label, stringResource(Res.string.macro_builder_add_tab_step), dropdown = true) { open = true }
+        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            SWITCHABLE_TABS.forEach { tab ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(tab.labelRes), fontSize = 12.sp) },
+                    onClick = {
+                        open = false
+                        onAdd(Action.SelectTab(tab.name))
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** One action in the library: a small raised key that adds it as a step, or opens a [dropdown] to. */
+@Composable
+private fun LibraryChip(label: String, description: String, dropdown: Boolean = false, onClick: () -> Unit) {
     val shape = AppShape(6.dp)
     val palette = elevationPalette()
     val interaction = remember { MutableInteractionSource() }
@@ -223,7 +256,17 @@ private fun LibraryChip(label: String, description: String, onClick: () -> Unit)
             .semantics { contentDescription = description }
             .padding(horizontal = 9.dp),
     ) {
-        Text(label, fontSize = 11.5.sp, maxLines = 1, color = palette.key.ink)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, fontSize = 11.5.sp, maxLines = 1, color = palette.key.ink)
+            if (dropdown) {
+                Icon(
+                    Icons.Outlined.ExpandMore,
+                    contentDescription = null,
+                    tint = palette.key.ink,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
     }
 }
 

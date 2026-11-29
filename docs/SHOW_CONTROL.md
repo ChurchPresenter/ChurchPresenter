@@ -115,6 +115,7 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `atemMacro` | macro index | Runs an ATEM macro (a new `:atem` command) |
 | `companion` | connection, button, placement | Presses a button on a Companion Satellite surface |
 | `next` / `previous` | -- | Goes live with the next or previous schedule row |
+| `tab` | tab | Shows that tab of the main window |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
 

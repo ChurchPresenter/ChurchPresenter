@@ -128,6 +128,7 @@ this build does not know is kept and skipped.
 | `companion` | `connection`, `button`, `placement` (`TAB`, `LEFT_SIDEBAR`, `RIGHT_SIDEBAR`, or blank for any) | Presses a button on a Companion Satellite surface |
 | `next` | -- | Goes live with the next schedule row |
 | `previous` | -- | Goes live with the previous schedule row |
+| `tab` | `tab` (`BIBLE`, `SONGS`, …) | Shows that tab of the main window |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
 

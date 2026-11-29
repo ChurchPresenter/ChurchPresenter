@@ -42,6 +42,7 @@ class ActionSerializerTest {
         Action.CompanionPress("conn1", 4, "LEFT_SIDEBAR"),
         Action.NextItem,
         Action.PreviousItem,
+        Action.SelectTab("SONGS"),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
     )
@@ -59,6 +60,7 @@ class ActionSerializerTest {
         val pinned = setOf(
             "set", "preview", "take", "clear", "clearAll", "clearGroup", "holdScreen", "message", "prop", "lowerThird",
             "timer", "media", "obsScene", "atemKey", "atemMacro", "companion", "next", "previous", "wait", "macro",
+            "tab",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

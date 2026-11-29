@@ -26,6 +26,7 @@ import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.fillMessage
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.showcontrol.ShowHost
@@ -54,6 +55,8 @@ internal data class ShowOutlets(
     /** Runs [block] on the configured ATEM switcher. */
     val atem: suspend (block: suspend (AtemClient) -> Unit) -> Unit = {},
     val macro: (String) -> List<Action>? = { null },
+    /** Shows [Tabs] in the main window. */
+    val selectTab: (Tabs) -> Unit = {},
     val log: (message: String) -> Unit = {},
 )
 
@@ -193,6 +196,11 @@ internal class AppShowHost(
     private suspend fun step(row: ScheduleItem) {
         outlets.goLive(row, 1)
         outlets.rowActions(row, currentChainDepth())
+    }
+
+    override suspend fun selectTab(tab: String) {
+        val known = requireNotNull(Tabs.entries.firstOrNull { it.name == tab }) { "No tab $tab" }
+        outlets.selectTab(known)
     }
 
     override fun macro(name: String): List<Action>? = outlets.macro(name)

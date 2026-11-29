@@ -12,6 +12,7 @@ import org.churchpresenter.strings.generated.resources.macro_group_integrations
 import org.churchpresenter.strings.generated.resources.macro_group_media
 import org.churchpresenter.strings.generated.resources.macro_group_overlays
 import org.churchpresenter.strings.generated.resources.macro_group_schedule
+import org.churchpresenter.strings.generated.resources.macro_group_navigation
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -57,6 +58,12 @@ enum class MacroActionGroup(
         Color(0xFF3A3320),
         listOf(ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS),
         // Not built yet: Add item, Mark item done.
+    ),
+    NAVIGATION(
+        Res.string.macro_group_navigation,
+        Color(0xFF9FB8F5),
+        Color(0xFF232C44),
+        listOf(ActionKind.SELECT_TAB),
     ),
     FLOW(
         Res.string.macro_group_flow,

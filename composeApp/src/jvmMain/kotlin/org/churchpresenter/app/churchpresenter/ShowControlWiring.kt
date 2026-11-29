@@ -54,6 +54,7 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
         companion = ::pressCompanionButton,
         atem = { block -> runOnAtem(appSettings.atemSettings, block) },
         macro = { name -> appSettings.macros.macroNamed(name)?.actions },
+        selectTab = { tab -> helperSelectTabFlow.tryEmit(tab) },
         log = { Log.warn(SHOW_CONTROL_TAG, it) },
     ),
 )

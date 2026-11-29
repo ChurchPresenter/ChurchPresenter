@@ -127,6 +127,11 @@ sealed interface Action {
     @SerialName("previous")
     data object PreviousItem : Action
 
+    /** Shows the main window's [tab], named as the app's tabs are (`BIBLE`, `SONGS`). */
+    @Serializable
+    @SerialName("tab")
+    data class SelectTab(val tab: String) : Action
+
     /** Waits before the next action in the list. */
     @Serializable
     @SerialName("wait")

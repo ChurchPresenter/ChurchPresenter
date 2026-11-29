@@ -122,6 +122,7 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.CompanionPress -> companion(action)
         Action.NextItem -> next()
         Action.PreviousItem -> previous()
+        is Action.SelectTab -> selectTab(action.tab)
         is Action.Wait, is Action.RunMacro, is Action.Unknown -> Unit
     }
 }

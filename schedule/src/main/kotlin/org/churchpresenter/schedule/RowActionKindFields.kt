@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
+import org.churchpresenter.sharedui.models.labelRes
+import org.churchpresenter.strings.generated.resources.action_field_tab
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_button
 import org.churchpresenter.strings.generated.resources.action_field_connection
@@ -56,6 +58,16 @@ internal fun MessageFields(action: Action.Message, messages: List<MessageChoice>
     TextField(stringResource(Res.string.action_field_duration), action.durationSeconds?.toString().orEmpty(), MEDIUM) {
         onChange(action.copy(durationSeconds = it.filter(Char::isDigit).toIntOrNull()))
     }
+}
+
+/** The tab to show: every tab the main window can have, by its name there. */
+@Composable
+internal fun TabPicker(action: Action.SelectTab, onChange: (Action) -> Unit) {
+    Picker(
+        stringResource(Res.string.action_field_tab),
+        action.tab,
+        SWITCHABLE_TABS.map { it.name to stringResource(it.labelRes) },
+    ) { onChange(action.copy(tab = it)) }
 }
 
 @Composable

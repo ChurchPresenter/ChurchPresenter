@@ -67,6 +67,7 @@ fun RowActionFields(
             }
             is Action.Timer -> TimerFields(action, onChange)
             is Action.Media -> MediaPicker(action, onChange)
+            is Action.SelectTab -> TabPicker(action, onChange)
             is Action.ObsScene -> NamePicker(Res.string.action_field_scene, action.scene, choices.obsScenes) {
                 onChange(action.copy(scene = it))
             }

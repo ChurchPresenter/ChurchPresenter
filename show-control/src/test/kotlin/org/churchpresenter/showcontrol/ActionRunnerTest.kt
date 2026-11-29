@@ -68,6 +68,7 @@ class ActionRunnerTest {
             note("next")
         }
         override suspend fun previous() = note("previous")
+        override suspend fun selectTab(tab: String) = note("tab:$tab")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
             errors += action to error.message.orEmpty()
@@ -91,7 +92,7 @@ class ActionRunnerTest {
                 Action.Prop("Badge"),
                 Action.LowerThird("Pastor"), Action.Timer(), Action.Media(MediaCommand.STOP), Action.ObsScene("Wide"),
                 Action.AtemKey(keyer = 2), Action.AtemMacro(1), Action.CompanionPress("S", 5), Action.NextItem,
-                Action.PreviousItem,
+                Action.PreviousItem, Action.SelectTab("SONGS"),
             ),
         )
         assertEquals(
@@ -100,6 +101,7 @@ class ActionRunnerTest {
                 "holdScreen:2/blank/true",
                 "message:Hi[]null", "prop:Logo=true", "prop:Badge=null", "lowerThird:Pastor", "timer:duration/0/",
                 "media:STOP", "obs:Wide", "atemKey:false/0/2=true", "atemMacro:1", "companion:S//5", "next", "previous",
+                "tab:SONGS",
             ).map { "$it@0" },
             host.calls,
         )

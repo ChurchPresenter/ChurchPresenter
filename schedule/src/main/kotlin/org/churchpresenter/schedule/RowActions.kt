@@ -6,6 +6,8 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_atem_key
 import org.churchpresenter.strings.generated.resources.action_atem_macro
@@ -22,6 +24,7 @@ import org.churchpresenter.strings.generated.resources.action_next
 import org.churchpresenter.strings.generated.resources.action_obs_scene
 import org.churchpresenter.strings.generated.resources.action_preview
 import org.churchpresenter.strings.generated.resources.action_previous
+import org.churchpresenter.strings.generated.resources.action_select_tab
 import org.churchpresenter.strings.generated.resources.action_prop
 import org.churchpresenter.strings.generated.resources.action_take
 import org.churchpresenter.strings.generated.resources.action_timer
@@ -68,6 +71,9 @@ val LocalActionChoices = staticCompositionLocalOf { ActionChoices() }
  */
 val LocalShowControlEnabled = staticCompositionLocalOf { false }
 
+/** The tabs a Switch tab action can show -- the crossword is hidden until unlocked, so it is left out. */
+val SWITCHABLE_TABS: List<Tabs> = Tabs.entries - Tabs.CROSSWORD
+
 /** Each kind of action the editor can add, in the order its menu offers them. */
 enum class ActionKind(val label: StringResource) {
     OBS_SCENE(Res.string.action_obs_scene),
@@ -88,6 +94,7 @@ enum class ActionKind(val label: StringResource) {
     TAKE(Res.string.action_take),
     NEXT(Res.string.action_next),
     PREVIOUS(Res.string.action_previous),
+    SELECT_TAB(Res.string.action_select_tab),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
 }
@@ -113,6 +120,7 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.TAKE -> Action.Take()
     ActionKind.NEXT -> Action.NextItem
     ActionKind.PREVIOUS -> Action.PreviousItem
+    ActionKind.SELECT_TAB -> Action.SelectTab(Tabs.BIBLE.name)
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
 }
@@ -139,6 +147,7 @@ val Action.kind: ActionKind?
         is Action.Take -> ActionKind.TAKE
         Action.NextItem -> ActionKind.NEXT
         Action.PreviousItem -> ActionKind.PREVIOUS
+        is Action.SelectTab -> ActionKind.SELECT_TAB
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
         is Action.Unknown -> null
@@ -175,6 +184,8 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.Wait -> stringResource(Res.string.action_wait_seconds, action.seconds.secondsText())
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
+        is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }
+            ?.let { stringResource(it.labelRes) } ?: action.tab
         is Action.Media -> stringResource(
             when (action.command) {
                 MediaCommand.PLAY -> Res.string.action_media_play

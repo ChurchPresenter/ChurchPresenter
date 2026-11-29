@@ -4139,6 +4139,7 @@
     <string name="action_companion">Press a Companion button</string>
     <string name="action_next">Next row</string>
     <string name="action_previous">Previous row</string>
+    <string name="action_select_tab">Switch tab</string>
     <string name="action_wait">Wait</string>
     <string name="action_macro">Run a macro</string>
     <string name="action_unknown">From a newer version</string>
@@ -4166,6 +4167,7 @@
     <string name="action_media_pause">Pause</string>
     <string name="action_media_stop">Stop</string>
     <string name="action_field_scene">Scene</string>
+    <string name="action_field_tab">Tab</string>
     <string name="action_field_key">Key</string>
     <string name="action_key_downstream">Downstream</string>
     <string name="action_key_upstream">Upstream</string>
@@ -5250,6 +5252,8 @@
     <string name="macro_group_overlays">OVERLAYS</string>
     <string name="macro_group_media">MEDIA</string>
     <string name="macro_group_schedule">SCHEDULE</string>
+    <string name="macro_group_navigation">NAVIGATION</string>
+    <string name="macro_builder_add_tab_step">Add a Switch tab step</string>
     <string name="macro_group_flow">FLOW</string>
     <string name="macro_group_integrations">INTEGRATIONS</string>
 </resources>

@@ -24,6 +24,7 @@ interface ShowHost {
     suspend fun companion(action: Action.CompanionPress)
     suspend fun next()
     suspend fun previous()
+    suspend fun selectTab(tab: String)
 
     /** The actions of the macro called [name], or null when there is none. */
     fun macro(name: String): List<Action>?
