@@ -29,6 +29,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.stt_connect_on_startup
+import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup
 import org.churchpresenter.strings.generated.resources.bible_engine_detect
 import org.churchpresenter.strings.generated.resources.bible_engine_host
 import org.churchpresenter.strings.generated.resources.server_port
@@ -40,6 +42,7 @@ import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.BibleEngineSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
@@ -115,6 +118,7 @@ internal fun STTSettingsDialogContent(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                SttStartupFields(sttSettings, onSettingsChange)
                 STTTabViewFields(sttSettings.tab, onSettingsChange)
                 BibleEngineFields(engine, onSettingsChange)
                 Spacer(Modifier.height(4.dp))
@@ -132,6 +136,36 @@ internal fun STTSettingsDialogContent(
             }
         }
     }
+
+/** Captions on startup: connect to the server when the app starts, and then put captions on air. */
+@Composable
+private fun ColumnScope.SttStartupFields(
+    stt: STTSettings,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+) {
+    LabeledCheckbox(
+        checked = stt.connectOnStartup,
+        onCheckedChange = { on ->
+            onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(connectOnStartup = on)) }
+        },
+        label = stringResource(Res.string.stt_connect_on_startup),
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.onSurface,
+        spacing = 4.dp,
+    )
+    AnimatedVisibility(visible = stt.connectOnStartup) {
+        LabeledCheckbox(
+            checked = stt.goLiveOnStartup,
+            onCheckedChange = { on ->
+                onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(goLiveOnStartup = on)) }
+            },
+            label = stringResource(Res.string.stt_go_live_on_startup),
+            modifier = Modifier.fillMaxWidth().padding(start = 24.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            spacing = 4.dp,
+        )
+    }
+}
 
 /** Scripture detection (the Bible Lookup Engine): whether it runs, its help mode and its address. */
 @Composable

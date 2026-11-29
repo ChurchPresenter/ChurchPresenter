@@ -2230,6 +2230,8 @@
 
     <!-- STT tab -->
     <string name="stt_server_url">STT Server URL</string>
+    <string name="stt_connect_on_startup">Connect to the captions server when ChurchPresenter starts</string>
+    <string name="stt_go_live_on_startup">Then put captions on air</string>
     <string name="stt_disconnect">Disconnect</string>
     <string name="stt_connect">Connect</string>
     <string name="stt_go_live">Go Live</string>

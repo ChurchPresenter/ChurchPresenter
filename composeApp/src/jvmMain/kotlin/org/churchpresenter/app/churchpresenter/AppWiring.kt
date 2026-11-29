@@ -15,6 +15,9 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import org.jetbrains.skia.Image
 import androidx.compose.ui.input.key.type
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import org.churchpresenter.liveoutput.shouldShowPresenterWindowFor
+import org.churchpresenter.settings.STTSettings
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -58,6 +61,28 @@ internal fun AppRootState.SettingsDrivenEffects() {
         }
     }
     CompanionSatelliteWiring(appSettings, companionSatelliteViewModel, lastReconciled)
+}
+
+/**
+ * Captions on startup: dial the captions server when [STTSettings.connectOnStartup] is on, and put
+ * captions on air once, the first time that connection comes up, when [STTSettings.goLiveOnStartup]
+ * is on too. Go Live goes the same way as the STT tab's button. The connection keeps its own retries.
+ */
+@Composable
+internal fun AppRootState.SttStartupWiring() {
+    val stt = appSettings.sttSettings
+    LaunchedEffect(stt.connectOnStartup, stt.serverUrl) {
+        if (shouldConnectSttOnStartup(stt)) sttManager.connect(stt.serverUrl)
+    }
+    var wentLive by remember { mutableStateOf(false) }
+    val connected = sttManager.connected.value
+    LaunchedEffect(connected, stt.goLiveOnStartup) {
+        if (shouldGoLiveOnStartup(stt, connected, presenterManager.isLive(Presenting.STT), wentLive)) {
+            wentLive = true
+            presenterManager.previewBus.present(Presenting.STT)
+            if (shouldShowPresenterWindowFor(Presenting.STT)) presenterManager.setShowPresenterWindow(true)
+        }
+    }
 }
 
 /**

@@ -441,6 +441,7 @@ private fun ApplicationScope.ChurchPresenterApp(
         }
         SettingsDrivenEffects()
         InstanceLinkFollowerWiring()
+        SttStartupWiring()
         MirroredBackgroundsWiring()
         val effectiveAppSettings = rememberEffectiveAppSettings()
         val tunnelStatus by companionServer.tunnelManager.status.collectAsState()
