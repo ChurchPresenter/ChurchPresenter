@@ -269,6 +269,14 @@ object Config {
     // negative evidence the scores go negative, where a ratio is meaningless (-4/-8 = 0.5; 6/-2 = -3).
     var versionMinMargin = 2.0
 
+    // Most versions named together when they sit within versionMinMargin of the leader (near
+    // relatives such as KJV and its updated edition). More than this is not an answer.
+    var versionMaxNamed = 3
+
+    // How many points of evidence separate versions by a factor of e in the percentages shown beside
+    // them. Provisional: no recording says which version was truly read, so it is not calibrated.
+    var versionShareScale = 1.0
+
     // Margin required to REPLACE a standing answer with a different version — deliberately above
     // versionMinMargin. The answer is sticky (a preacher reads one bible for a whole service and
     // moves between passages freely), so changing what the operator is already looking at should

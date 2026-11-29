@@ -8,14 +8,15 @@ import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.Icon
@@ -62,6 +63,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.RaisedFilterChip
 
+/** The narrowest the "Left off" note gets before the buttons wrap below it. */
+private val LEFT_OFF_MIN_WIDTH = 220.dp
+
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun BibleVerseHeader(
@@ -82,6 +86,7 @@ internal fun BibleVerseHeader(
     onAddToSchedule: () -> Unit,
     onGoLive: () -> Unit,
     showLabel: Boolean = true,
+    leftOff: BibleLeftOffNote? = null,
 ) {
     val holdLiveStr = stringResource(Res.string.hold_live)
     val verseSelectionHint = stringResource(Res.string.bible_verse_selection_hint)
@@ -102,8 +107,19 @@ internal fun BibleVerseHeader(
         // Without the label the spacer keeps the actions right-aligned, as the label's weight did.
         // Its own vertical padding is lost inside the 48dp row and only shows when a narrow card
         // wraps the buttons below it, where it keeps the label off the card's top edge.
-        if (showLabel) {
-            BibleListHeaderLabel(stringResource(Res.string.verse), Modifier.weight(1f).padding(vertical = 7.dp))
+        val verseLabel = stringResource(Res.string.verse)
+        if (leftOff != null) {
+            // The label and the note wrap together, so the label never ends up alone on a line.
+            Row(
+                modifier = Modifier.weight(1f).widthIn(min = LEFT_OFF_MIN_WIDTH),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (showLabel) BibleListHeaderLabel(verseLabel)
+                BibleLeftOffField(leftOff, Modifier.weight(1f).padding(vertical = 3.dp))
+            }
+        } else if (showLabel) {
+            BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = 7.dp))
         } else Spacer(Modifier.weight(1f))
 
         if (crossRefsVisible) {

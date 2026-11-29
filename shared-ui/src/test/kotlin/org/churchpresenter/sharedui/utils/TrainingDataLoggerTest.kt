@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.utils
 
+import org.churchpresenter.diagnostics.LogRetention
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonNull
@@ -394,6 +395,29 @@ newline""",
 
         assertTrue(unrelated.exists(), "a non-log file must not be swept")
         assertTrue(oddJsonl.exists(), "a .jsonl without a known prefix must not be swept")
+    }
+
+    @Test
+    fun `logs kept longer survive until their own age`() {
+        logDir.mkdirs()
+        val saved = LogRetention.days
+        try {
+            LogRetention.days = 90
+            val within = writeAged("live-references-40.jsonl", daysOld = 40)
+            val past = writeAged("live-references-100.jsonl", daysOld = 100)
+            resetCleanupLatch()
+            TrainingDataLogger.cleanupOldLogsOnce()
+            assertTrue(within.exists())
+            assertTrue(!past.exists())
+
+            LogRetention.days = 0
+            val ancient = writeAged("snapshot-ancient.db", daysOld = 4_000)
+            resetCleanupLatch()
+            TrainingDataLogger.cleanupOldLogsOnce()
+            assertTrue(ancient.exists(), "kept forever means nothing is swept")
+        } finally {
+            LogRetention.days = saved
+        }
     }
 
     @Test

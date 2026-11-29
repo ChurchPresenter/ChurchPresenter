@@ -3,6 +3,7 @@ package org.churchpresenter.bibleengine
 import org.churchpresenter.bibleengine.version.VersionCorpusLoader
 import java.io.File
 import java.nio.file.Files
+import java.text.Normalizer
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -130,6 +131,18 @@ class VersionCorpusLoaderTest {
         val corpus = VersionCorpusLoader.load(priorityFiles = listOf("ENG/King James/kjv.spb"))
 
         assertEquals(listOf("KJV"), corpus.labels.map { it.take(3) })
+    }
+
+    @Test
+    fun `a priority name is honoured in either Unicode form`() {
+        val composed = "RUS_\u041d\u042b\u0419.spb"
+        spb("ENG_A.spb", "AAA", "alpha")
+        spb(Normalizer.normalize(composed, Normalizer.Form.NFD), "ZZZ", "zulu")
+        Config.versionMaxCorpusBibles = 1
+
+        val corpus = VersionCorpusLoader.load(priorityFiles = listOf(composed))
+
+        assertEquals(listOf("ZZZ"), corpus.labels.map { it.take(3) })
     }
 
     @Test

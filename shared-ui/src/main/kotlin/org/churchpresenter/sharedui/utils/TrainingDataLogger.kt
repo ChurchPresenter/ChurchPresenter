@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.utils
 
+import org.churchpresenter.diagnostics.LogRetention
 import java.io.File
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -23,12 +24,11 @@ import java.util.concurrent.atomic.AtomicBoolean
  * (`live-references-YYYY-MM-DD_HH-mm-ss.jsonl`) — zero behaviour change. The target is chosen lazily
  * per write, so a detection-driven go-live always lands in the session-keyed file once STT has spoken.
  *
- * Files older than [MAX_AGE_DAYS] are deleted once per process (size control — see CrashReporter for
+ * Files past [LogRetention.days] are deleted once per process (size control — see CrashReporter for
  * the same pattern). All writes are best-effort: errors are swallowed, never thrown into the UI path.
  */
 object TrainingDataLogger {
 
-    private const val MAX_AGE_DAYS = 30L
     private const val LIVE_REF_PREFIX = "live-references-"
     private const val OUTCOME_PREFIX = "suggestion-outcomes-"
     private const val FLAG_PREFIX = "operator-flags-"
@@ -133,7 +133,7 @@ object TrainingDataLogger {
     }
 
     /**
-     * Deletes dated training-data logs older than [MAX_AGE_DAYS]. Runs at most once per process
+     * Deletes dated training-data logs past [LogRetention.days]. Runs at most once per process
      * (first write triggers it). Mirrors CrashReporter's age-based cleanup. Best-effort.
      * Also sweeps the `.db` snapshots `STTManager`'s
      * "Help Dev" capture writes into this same folder — they bypass this object's own write path
@@ -141,9 +141,9 @@ object TrainingDataLogger {
      * (idempotent either way; whichever of the two runs first each process wins).
      */
     fun cleanupOldLogsOnce() {
-        if (!cleanedUp.compareAndSet(false, true)) return
+        val cutoff = LogRetention.cutoff()
+        if (cutoff == null || !cleanedUp.compareAndSet(false, true)) return
         runCatching {
-            val cutoff = System.currentTimeMillis() - MAX_AGE_DAYS * 24 * 60 * 60 * 1000
             logDir.listFiles()?.forEach { file ->
                 val n = file.name
                 val dated = file.isFile && (

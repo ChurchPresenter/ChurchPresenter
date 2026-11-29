@@ -361,6 +361,12 @@ data class BibleSettings(
     val crossReferencesEnabled: Boolean = true,
     val crossReferencesPanel: Boolean = false,
 
+    /** Whether the Bible tab shows the "Left off" note above the verses. One per install. */
+    val showLeftOffNote: Boolean = false,
+
+    /** Where a weekly study stopped, as typed on the Bible tab: the same whatever book or Bible is open. */
+    val leftOffNote: String = "",
+
     /** Whether picking a verse near the bottom of the verse list scrolls the next verses into view. */
     val verseAutoScroll: Boolean = true,
 

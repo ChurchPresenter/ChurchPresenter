@@ -1,6 +1,7 @@
 package org.churchpresenter.bibleengine.bible
 
 import org.churchpresenter.bibleengine.Config
+import org.churchpresenter.diagnostics.Log
 import java.io.File
 import java.io.IOException
 
@@ -20,6 +21,8 @@ private const val VERSE_ROW_FIELDS = 5
 private const val SCRIPT_SAMPLE_VERSES = 200
 
 private const val SEPARATOR = "-----"
+
+private const val TAG = "SpbLoader"
 
 object SpbLoader {
 
@@ -64,11 +67,13 @@ object SpbLoader {
             return emptyList()
         }
         val spbFiles = root.walk().filter { it.isFile && it.name.endsWith(".spb") }.toList()
-        val byPath = spbFiles.associateBy { it.toRelativeString(root).replace('\\', '/') }
-        val byName = spbFiles.associateBy { it.name }
+        val byPath = spbFiles.associateBy { fileNameKey(it.toRelativeString(root)) }
+        val byName = spbFiles.associateBy { fileNameKey(it.name) }
         val seenIds = mutableMapOf<String, Int>()
-        return fileNames.distinct().mapNotNull { name ->
-            (byPath[name.replace('\\', '/')] ?: byName[name])?.let { file -> parseUsable(file, seenIds) }
+        return fileNames.distinctBy(::fileNameKey).mapNotNull { name ->
+            val file = byPath[fileNameKey(name)] ?: byName[fileNameKey(name)]
+            if (file == null) Log.warn(TAG, "Selected bible not found, so not searched: $name")
+            file?.let { parseUsable(it, seenIds) }
         }
     }
 

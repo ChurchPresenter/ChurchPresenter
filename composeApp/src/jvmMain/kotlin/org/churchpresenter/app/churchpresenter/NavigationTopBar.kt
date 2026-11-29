@@ -94,6 +94,7 @@ import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.menu_developer_log_retention
 
 @Composable
 fun FrameWindowScope.NavigationTopBar(
@@ -146,6 +147,7 @@ fun FrameWindowScope.NavigationTopBar(
     onOpenStoryPrompt: () -> Unit = {},
     onOpenWickIntro: () -> Unit = {},
     onOpenBibleEditor: () -> Unit = {},
+    onOpenLogRetention: () -> Unit = {},
 ) {
     val fileLabel = stringResource(Res.string.menu_file)
     val fileMnemonic = fileLabel.firstOrNull() ?: 'F'
@@ -186,6 +188,7 @@ fun FrameWindowScope.NavigationTopBar(
                     onSetDevWindowAlwaysOnTop, isSimulatingMissingOutputs, onSetSimulatingMissingOutputs,
                 ),
                 onOpenStyleEditor, onOpenMemoryMonitor, onOpenStoryPrompt, onOpenWickIntro, onOpenBibleEditor,
+                onOpenLogRetention,
             )
         }
     }
@@ -484,6 +487,7 @@ private fun MenuBarScope.DeveloperMenu(
     onOpenStoryPrompt: () -> Unit,
     onOpenWickIntro: () -> Unit,
     onOpenBibleEditor: () -> Unit,
+    onOpenLogRetention: () -> Unit,
 ) {
     Menu(stringResource(Res.string.menu_developer), mnemonic = 'D') {
         Menu(stringResource(Res.string.menu_developer_display), mnemonic = 'S') {
@@ -508,5 +512,6 @@ private fun MenuBarScope.DeveloperMenu(
         Item(stringResource(Res.string.menu_developer_story_prompt), onClick = onOpenStoryPrompt)
         Item(stringResource(Res.string.menu_developer_wick_intro), onClick = onOpenWickIntro)
         Item(stringResource(Res.string.menu_developer_bible_editor), onClick = onOpenBibleEditor)
+        Item(stringResource(Res.string.menu_developer_log_retention), onClick = onOpenLogRetention)
     }
 }
