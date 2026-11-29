@@ -50,6 +50,8 @@ fun MacroStripKey(
     name: String,
     icon: String,
     color: Color,
+    /** The key's background, or null for the theme's own key. */
+    background: Color?,
     keyLabel: String,
     progress: Float?,
     onClick: () -> Unit,
@@ -66,7 +68,7 @@ fun MacroStripKey(
         ),
         modifier = modifier,
     ) {
-        StripKeyFace(name, icon, color, progress, onClick, clickLabel)
+        StripKeyFace(name, icon, color, background, progress, onClick, clickLabel)
     }
 }
 
@@ -76,6 +78,7 @@ private fun StripKeyFace(
     name: String,
     icon: String,
     color: Color,
+    background: Color?,
     progress: Float?,
     onClick: () -> Unit,
     clickLabel: String,
@@ -88,7 +91,12 @@ private fun StripKeyFace(
     val vector = remember(icon) { MacroIcons.icon(icon) }
     val palette = elevationPalette()
     // The theme's own raised key -- tinted with the macro's color while it runs, pressed in.
-    val fill = if (running) palette.tinted(lerp(palette.key.bottom, color, RUNNING_TINT), Color.White) else palette.key
+    val base = background ?: palette.key.bottom
+    val fill = when {
+        running -> palette.tinted(lerp(base, color, RUNNING_TINT), Color.White)
+        background != null -> palette.tinted(background, Color.White)
+        else -> palette.key
+    }
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier

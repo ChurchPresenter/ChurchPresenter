@@ -173,6 +173,7 @@ private fun StripKeys(state: MacroDeckState, actions: MacroDeckActions, modifier
                 name = macro.name,
                 icon = macro.icon,
                 color = macroColor(macro, index),
+                background = macroBackground(macro),
                 keyLabel = state.keyLabels[macro.id].orEmpty(),
                 progress = running?.progress,
                 onClick = { actions.onRun(macro) },

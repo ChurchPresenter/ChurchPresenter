@@ -6,7 +6,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -28,41 +30,74 @@ import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.macro_builder_color_named
 import org.churchpresenter.strings.generated.resources.macro_builder_custom_color
+import org.churchpresenter.strings.generated.resources.macro_builder_background_default
+import org.churchpresenter.strings.generated.resources.macro_builder_background_named
+import org.churchpresenter.strings.generated.resources.macro_builder_custom_background
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 
-/** The macro's color: its hex beside the label, the swatches and the custom color wheel. */
+/** Which of the macro's two colors the custom color picker is open for. */
+private enum class ColorTarget { ICON, BACKGROUND }
+
+/**
+ * The macro's two colors, a row of swatches each: its icon's color on top, its key's background
+ * under it -- that row led by the theme's own key, under an empty slot so the colors line up in
+ * columns -- each ending in the custom color wheel.
+ */
 @Composable
-internal fun ColorChooser(macro: Macro, index: Int, onPick: (String) -> Unit) {
-    var custom by remember { mutableStateOf(false) }
-    val current = macroColor(macro, index)
-    val currentHex = macro.colorHex(index)
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        MACRO_SWATCHES.forEach { hex ->
-            val color = parseMacroColor(hex) ?: Color.Gray
-            Swatch(
-                color,
-                selected = color == current,
-                label = stringResource(Res.string.macro_builder_color_named, hex),
-            ) {
-                onPick(hex)
+internal fun ColorChooser(
+    macro: Macro,
+    index: Int,
+    onPickColor: (String) -> Unit,
+    onPickBackground: (String) -> Unit,
+) {
+    var custom by remember { mutableStateOf<ColorTarget?>(null) }
+    val colorHex = macro.colorHex(index)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The slot over the background's Default, so each color sits over the same background.
+            Spacer(Modifier.size(SWATCH))
+            MACRO_SWATCHES.forEach { hex ->
+                Swatch(
+                    parseMacroColor(hex) ?: Color.Gray,
+                    selected = hex.equals(colorHex, ignoreCase = true),
+                    label = stringResource(Res.string.macro_builder_color_named, hex),
+                ) { onPickColor(hex) }
             }
+            CustomColorSwatch(
+                selected = MACRO_SWATCHES.none { it.equals(colorHex, ignoreCase = true) },
+                label = stringResource(Res.string.macro_builder_custom_color),
+            ) { custom = ColorTarget.ICON }
         }
-        CustomColorSwatch(
-            selected = MACRO_SWATCHES.none { it.equals(currentHex, ignoreCase = true) },
-            label = stringResource(Res.string.macro_builder_custom_color),
-        ) { custom = true }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Swatch(
+                elevationPalette().key.bottom,
+                selected = macro.background.isBlank(),
+                label = stringResource(Res.string.macro_builder_background_default),
+            ) { onPickBackground("") }
+            MACRO_SWATCHES.forEach { hex ->
+                Swatch(
+                    parseMacroColor(hex) ?: Color.Gray,
+                    selected = hex.equals(macro.background, ignoreCase = true),
+                    label = stringResource(Res.string.macro_builder_background_named, hex),
+                ) { onPickBackground(hex) }
+            }
+            CustomColorSwatch(
+                selected = macro.background.isNotBlank() &&
+                    MACRO_SWATCHES.none { it.equals(macro.background, ignoreCase = true) },
+                label = stringResource(Res.string.macro_builder_custom_background),
+            ) { custom = ColorTarget.BACKGROUND }
+        }
     }
-    if (custom) {
+    custom?.let { target ->
         ColorPickerDialog(
-            initialHex = currentHex,
-            onDismiss = { custom = false },
+            initialHex = if (target == ColorTarget.ICON) colorHex else macro.background.ifBlank { colorHex },
+            onDismiss = { custom = null },
             onColorSelected = { picked ->
-                onPick(picked.uppercase())
-                custom = false
+                val hex = picked.uppercase()
+                if (target == ColorTarget.ICON) onPickColor(hex) else onPickBackground(hex)
+                custom = null
             },
         )
     }

@@ -17,8 +17,10 @@ data class Macro(
     val actions: List<Action> = emptyList(),
     /** The Material icon its key shows, by name (`Church`, `MusicNote`), or blank for none. */
     val icon: String = "",
-    /** Its color, `#RRGGBB`, or blank for the one its place in the list gives it. */
+    /** Its icon's color, `#RRGGBB`, or blank for the one its place in the list gives it. */
     val color: String = "",
+    /** Its key's background, `#RRGGBB`, or blank for the theme's own key. */
+    val background: String = "",
     /** The Run Macro key slot (1 to [MACRO_KEY_SLOTS]) that runs it, or 0 for none. */
     val keySlot: Int = 0,
     /** Whether it has a key in the Macros deck. */

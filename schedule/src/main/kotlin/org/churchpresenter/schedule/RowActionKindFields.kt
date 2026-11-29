@@ -46,7 +46,7 @@ internal fun MessageFields(action: Action.Message, messages: List<MessageChoice>
     ) { onChange(action.copy(template = it, tokens = emptyMap())) }
     val template = messages.firstOrNull { it.name == action.template }
     if (action.template.isBlank()) {
-        TextField(stringResource(Res.string.action_field_text), action.text, WIDE) { onChange(action.copy(text = it)) }
+        TextField(stringResource(Res.string.action_field_text), action.text, FULL) { onChange(action.copy(text = it)) }
     }
     template?.tokens?.forEach { token ->
         TextField(token, action.tokens[token].orEmpty()) {

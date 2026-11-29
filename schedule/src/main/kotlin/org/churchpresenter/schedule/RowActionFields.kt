@@ -3,6 +3,7 @@ package org.churchpresenter.schedule
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -139,7 +140,9 @@ internal fun TextField(label: String, value: String, width: Dp = NARROW, onChang
         value = value,
         onValueChange = onChange,
         label = label,
-        modifier = Modifier.width(width).testTag(rowActionFieldTag(label)),
+        fillWidth = width == FULL,
+        modifier = (if (width == FULL) Modifier.fillMaxWidth() else Modifier.width(width))
+            .testTag(rowActionFieldTag(label)),
     )
 }
 
@@ -162,4 +165,7 @@ internal fun rowActionFieldTag(label: String) = "row_action_field_$label"
 private val NARROW = 72.dp
 internal val MEDIUM = 110.dp
 internal val WIDE = 220.dp
+
+/** A field that takes its whole line. */
+internal val FULL = Dp.Unspecified
 internal const val TIME_CHARS = 5

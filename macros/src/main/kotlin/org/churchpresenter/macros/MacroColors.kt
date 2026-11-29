@@ -13,6 +13,9 @@ val MACRO_SWATCHES: List<String> get() = MACRO_COLORS
 fun macroColor(macro: Macro, index: Int): Color =
     parseMacroColor(macro.colorHex(index)) ?: Utils.parseHexColor(MACRO_COLORS.first())
 
+/** [macro]'s key background, or null for the theme's own key. */
+fun macroBackground(macro: Macro): Color? = parseMacroColor(macro.background)
+
 /** [hex] (`#RRGGBB`) as a color, or null for one that is not a color. */
 fun parseMacroColor(hex: String): Color? =
     if (HEX.matches(hex.trim())) Utils.parseHexColor(hex.trim()) else null

@@ -5214,6 +5214,9 @@
     <string name="macro_builder_color">Color</string>
     <string name="macro_builder_custom_color">Custom color</string>
     <string name="macro_builder_color_named">Color %1$s</string>
+    <string name="macro_builder_background_named">Background %1$s</string>
+    <string name="macro_builder_background_default">Default background</string>
+    <string name="macro_builder_custom_background">Custom background</string>
     <string name="macro_builder_preview">Preview</string>
     <string name="macro_builder_click_to_test">Click to test</string>
     <string name="macro_builder_test_done">Test finished</string>

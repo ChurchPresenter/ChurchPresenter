@@ -112,7 +112,12 @@ private fun LookCard(model: MacroBuilderModel, macro: Macro, index: Int, context
             modifier = Modifier.fillMaxWidth(NAME_WIDTH_FRACTION),
         )
         MacroIconPicker(macro.icon, macroColor(macro, index)) { icon -> model.edit { it.copy(icon = icon) } }
-        ColorChooser(macro, index) { hex -> model.edit { it.copy(color = hex) } }
+        ColorChooser(
+            macro,
+            index,
+            onPickColor = { hex -> model.edit { it.copy(color = hex) } },
+            onPickBackground = { hex -> model.edit { it.copy(background = hex) } },
+        )
         Spacer(Modifier.weight(1f))
         PreviewKey(macro, index, context)
     }
@@ -127,6 +132,7 @@ private fun PreviewKey(macro: Macro, index: Int, context: MacroBuilderContext) {
         name = name,
         icon = macro.icon,
         color = macroColor(macro, index),
+        background = macroBackground(macro),
         keyLabel = slotKeyLabel(context.shortcuts, macro.keySlot),
         progress = running?.progress,
         onClick = { context.onRun(macro) },
