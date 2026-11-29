@@ -15,6 +15,8 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.action_field_search
+import org.churchpresenter.strings.generated.resources.action_field_passage
 import org.churchpresenter.strings.generated.resources.action_field_group
 import org.churchpresenter.strings.generated.resources.action_field_layer
 import org.churchpresenter.strings.generated.resources.action_field_macro
@@ -68,6 +70,15 @@ fun RowActionFields(
             is Action.Timer -> TimerFields(action, onChange)
             is Action.Media -> MediaPicker(action, onChange)
             is Action.SelectTab -> TabPicker(action, onChange)
+            is Action.BibleOrder -> BibleOrderFields(action, choices.bibles, onChange)
+            is Action.SearchBible -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
+                onChange(action.copy(query = it))
+            }
+            is Action.ShowPassage -> TextField(
+                stringResource(Res.string.action_field_passage),
+                action.reference,
+                WIDE,
+            ) { onChange(action.copy(reference = it)) }
             is Action.ObsScene -> NamePicker(Res.string.action_field_scene, action.scene, choices.obsScenes) {
                 onChange(action.copy(scene = it))
             }

@@ -4140,6 +4140,12 @@
     <string name="action_next">Next row</string>
     <string name="action_previous">Previous row</string>
     <string name="action_select_tab">Switch tab</string>
+    <string name="action_bible_order">Set Bible order</string>
+    <string name="action_next_bible">Next Bible</string>
+    <string name="action_previous_bible">Previous Bible</string>
+    <string name="action_swap_bibles">Swap top two Bibles</string>
+    <string name="action_search_bible">Search Bible</string>
+    <string name="action_show_passage">Show passage</string>
     <string name="action_wait">Wait</string>
     <string name="action_macro">Run a macro</string>
     <string name="action_unknown">From a newer version</string>
@@ -4168,6 +4174,10 @@
     <string name="action_media_stop">Stop</string>
     <string name="action_field_scene">Scene</string>
     <string name="action_field_tab">Tab</string>
+    <string name="action_field_bible_n">Bible %1$d</string>
+    <string name="action_field_bible_none">None</string>
+    <string name="action_field_search">Search</string>
+    <string name="action_field_passage">Passage</string>
     <string name="action_field_key">Key</string>
     <string name="action_key_downstream">Downstream</string>
     <string name="action_key_upstream">Upstream</string>
@@ -5253,6 +5263,7 @@
     <string name="macro_group_media">MEDIA</string>
     <string name="macro_group_schedule">SCHEDULE</string>
     <string name="macro_group_navigation">NAVIGATION</string>
+    <string name="macro_group_bible">BIBLE</string>
     <string name="macro_builder_add_tab_step">Add a Switch tab step</string>
     <string name="macro_group_flow">FLOW</string>
     <string name="macro_group_integrations">INTEGRATIONS</string>

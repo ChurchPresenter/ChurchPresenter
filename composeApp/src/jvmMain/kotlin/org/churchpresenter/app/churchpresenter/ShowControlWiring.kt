@@ -16,6 +16,9 @@ import androidx.compose.runtime.remember
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.schedule.ActionChoices
+import org.churchpresenter.schedule.BibleChoice
+import org.churchpresenter.bible.bibleDisplayNames
+import org.churchpresenter.profiles.FileManager
 import org.churchpresenter.settings.macroNamed
 import java.io.File
 import androidx.compose.runtime.snapshotFlow
@@ -55,6 +58,18 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
         atem = { block -> runOnAtem(appSettings.atemSettings, block) },
         macro = { name -> appSettings.macros.macroNamed(name)?.actions },
         selectTab = { tab -> helperSelectTabFlow.tryEmit(tab) },
+        // As the helper does: the Settings window writes its own copy back on OK, which would undo this.
+        changeSettings = { change ->
+            if (showOptionsDialog) {
+                false
+            } else {
+                appSettings = change(appSettings)
+                settingsManager.saveSettings(appSettings)
+                true
+            }
+        },
+        searchBible = { query -> bibleSearchFlow.tryEmit(query) },
+        showPassage = { reference -> helperShowReferenceFlow.tryEmit(reference) },
         log = { Log.warn(SHOW_CONTROL_TAG, it) },
     ),
 )
@@ -110,8 +125,19 @@ internal fun MainWindowScope.rememberActionChoices(): ActionChoices {
         value = withContext(Dispatchers.IO) { lowerThirdPresetNames(File(folder)) }
     }
     val obsScenes = root.obsManager.scenes.value
-    return remember(settings, lowerThirds, obsScenes) {
-        actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes)
+    val bible = settings.bibleSettings
+    val customNames = bible.customNames()
+    // Naming a Bible reads its file's header, so it is done off the event thread.
+    val bibles by produceState(emptyList<BibleChoice>(), bible.storageDirectory, customNames) {
+        value = withContext(Dispatchers.IO) {
+            // The files in the Bible folder, as Settings → Bible lists them.
+            val files = FileManager().getBibleFilesInDirectory(bible.storageDirectory)
+            bibleDisplayNames(bible.storageDirectory, files, customNames)
+                .map { (fileName, name) -> BibleChoice(fileName, name) }
+        }
+    }
+    return remember(settings, lowerThirds, obsScenes, bibles) {
+        actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes).copy(bibles = bibles)
     }
 }
 

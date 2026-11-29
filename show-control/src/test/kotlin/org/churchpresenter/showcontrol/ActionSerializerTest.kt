@@ -43,6 +43,11 @@ class ActionSerializerTest {
         Action.NextItem,
         Action.PreviousItem,
         Action.SelectTab("SONGS"),
+        Action.BibleOrder(listOf("kjv.spb", "rst.spb")),
+        Action.CycleBible(forward = false),
+        Action.SwapBibles,
+        Action.SearchBible("love"),
+        Action.ShowPassage("Psalm 23:1-6"),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
     )
@@ -60,7 +65,7 @@ class ActionSerializerTest {
         val pinned = setOf(
             "set", "preview", "take", "clear", "clearAll", "clearGroup", "holdScreen", "message", "prop", "lowerThird",
             "timer", "media", "obsScene", "atemKey", "atemMacro", "companion", "next", "previous", "wait", "macro",
-            "tab",
+            "tab", "bibleOrder", "bibleCycle", "bibleSwap", "bibleSearch", "passage",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

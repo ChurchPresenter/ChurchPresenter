@@ -116,6 +116,11 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `companion` | connection, button, placement | Presses a button on a Companion Satellite surface |
 | `next` / `previous` | -- | Goes live with the next or previous schedule row |
 | `tab` | tab | Shows that tab of the main window |
+| `bibleOrder` | translations, in order | Sets the Bible stack to those translations, in that order |
+| `bibleCycle` | forward or back | Turns the Bible stack a place: the next or previous translation on top |
+| `bibleSwap` | -- | Swaps the top two translations of the Bible stack |
+| `bibleSearch` | query | Searches the Bible tab: a reference goes there, words list what matches |
+| `passage` | reference | Puts that passage live from the Bible tab |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
 

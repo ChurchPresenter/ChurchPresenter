@@ -129,6 +129,11 @@ this build does not know is kept and skipped.
 | `next` | -- | Goes live with the next schedule row |
 | `previous` | -- | Goes live with the previous schedule row |
 | `tab` | `tab` (`BIBLE`, `SONGS`, …) | Shows that tab of the main window |
+| `bibleOrder` | `translations` (file names, in order) | Sets the Bible stack to those translations, in that order |
+| `bibleCycle` | `forward` (true or false) | Turns the Bible stack a place: the next or previous translation on top |
+| `bibleSwap` | -- | Swaps the top two translations of the Bible stack |
+| `bibleSearch` | `query` | Searches the Bible tab: a reference goes there, words list what matches |
+| `passage` | `reference` (`Psalm 23:1-6`) | Puts that passage live from the Bible tab |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
 

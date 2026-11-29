@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.sharedui.models.Tabs
 import androidx.compose.runtime.withFrameNanos
 import org.churchpresenter.bibletab.goLiveWithReference
+import org.churchpresenter.bibletab.searchFor
 import org.churchpresenter.songs.ScheduleSongAction
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -155,6 +156,15 @@ internal fun MainDesktopScope.TrailingEffects() {
             selectTab(Tabs.BIBLE)
             repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
             bibleViewModel.goLiveWithReference(reference)
+        }
+    }
+
+    // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
+    LaunchedEffect(flows.bibleSearchFlow) {
+        flows.bibleSearchFlow?.collect { query ->
+            selectTab(Tabs.BIBLE)
+            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
+            bibleViewModel.searchFor(query)
         }
     }
 

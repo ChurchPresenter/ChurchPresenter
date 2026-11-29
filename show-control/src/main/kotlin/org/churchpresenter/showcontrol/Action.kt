@@ -132,6 +132,31 @@ sealed interface Action {
     @SerialName("tab")
     data class SelectTab(val tab: String) : Action
 
+    /** Sets the Bible stack to [translations], file names in the order they are shown. */
+    @Serializable
+    @SerialName("bibleOrder")
+    data class BibleOrder(val translations: List<String> = emptyList()) : Action
+
+    /** Turns the Bible stack a place: the next translation on top, or the previous one. */
+    @Serializable
+    @SerialName("bibleCycle")
+    data class CycleBible(val forward: Boolean = true) : Action
+
+    /** Swaps the top two translations of the Bible stack. */
+    @Serializable
+    @SerialName("bibleSwap")
+    data object SwapBibles : Action
+
+    /** Searches the Bible tab for [query]: a reference goes there, words list what matches. */
+    @Serializable
+    @SerialName("bibleSearch")
+    data class SearchBible(val query: String = "") : Action
+
+    /** Puts the passage [reference] -- `Psalm 23:1-6` -- live from the Bible tab. */
+    @Serializable
+    @SerialName("passage")
+    data class ShowPassage(val reference: String = "") : Action
+
     /** Waits before the next action in the list. */
     @Serializable
     @SerialName("wait")

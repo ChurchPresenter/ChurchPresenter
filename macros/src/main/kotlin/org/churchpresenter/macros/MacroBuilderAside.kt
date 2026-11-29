@@ -114,7 +114,9 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
         val step = model.step
         val hasFields = action.kind != null && action !is Action.ClearAll &&
             action !is Action.NextItem &&
-            action !is Action.PreviousItem
+            action !is Action.PreviousItem &&
+            action !is Action.CycleBible &&
+            action !is Action.SwapBibles
         if (hasFields) {
             RowActionFields(action, LocalActionChoices.current, rows) { changed -> model.changeStep(step, changed) }
         } else {

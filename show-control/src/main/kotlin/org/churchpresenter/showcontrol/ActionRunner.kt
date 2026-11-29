@@ -123,6 +123,11 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         Action.NextItem -> next()
         Action.PreviousItem -> previous()
         is Action.SelectTab -> selectTab(action.tab)
+        is Action.BibleOrder -> bibleOrder(action.translations)
+        is Action.CycleBible -> cycleBible(action.forward)
+        Action.SwapBibles -> swapBibles()
+        is Action.SearchBible -> searchBible(action.query)
+        is Action.ShowPassage -> showPassage(action.reference)
         is Action.Wait, is Action.RunMacro, is Action.Unknown -> Unit
     }
 }

@@ -175,6 +175,9 @@ internal class AppRootState(
     /** References the helper asks the Bible tab to put live, as typed: "John 3:16". */
     val helperShowReferenceFlow = MutableSharedFlow<String>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
 
+    /** What a Search Bible action asks the Bible tab to search for, as typed in its search box. */
+    val bibleSearchFlow = MutableSharedFlow<String>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
+
     // What the automation engine last put on screen, or null once it blanked. The engine yields
     // to a hand on the controls: if the outputs show something other than this -- a Schedule row
     // clicked, a song sent from the Songs tab -- a due cue is skipped rather than fired over the

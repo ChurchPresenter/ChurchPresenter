@@ -204,3 +204,9 @@ internal fun BibleViewModel.selectSearchResult(result: BibleSearch) {
         refreshFilteredLists()
     }
 }
+
+/** Searches for [query] as if typed in the search box and Enter pressed: a reference goes there, words list matches. */
+fun BibleViewModel.searchFor(query: String) {
+    onSmartQueryChanged(query)
+    submitSmartQuery()
+}

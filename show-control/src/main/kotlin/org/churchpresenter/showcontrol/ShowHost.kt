@@ -25,6 +25,11 @@ interface ShowHost {
     suspend fun next()
     suspend fun previous()
     suspend fun selectTab(tab: String)
+    suspend fun bibleOrder(translations: List<String>)
+    suspend fun cycleBible(forward: Boolean)
+    suspend fun swapBibles()
+    suspend fun searchBible(query: String)
+    suspend fun showPassage(reference: String)
 
     /** The actions of the macro called [name], or null when there is none. */
     fun macro(name: String): List<Action>?

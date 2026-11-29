@@ -349,6 +349,7 @@ private fun MainWindowScope.remoteControlFlows(): RemoteControlFlows = with(root
         remotePresentationGotoFlow = companionServer.onPresentationGoto,
         selectTabFlow = helperSelectTabFlow,
         showReferenceFlow = helperShowReferenceFlow,
+        bibleSearchFlow = bibleSearchFlow,
     )
 }
 

@@ -69,6 +69,12 @@ class ActionRunnerTest {
         }
         override suspend fun previous() = note("previous")
         override suspend fun selectTab(tab: String) = note("tab:$tab")
+        override suspend fun bibleOrder(translations: List<String>) =
+            note("bibleOrder:${translations.joinToString(",")}")
+        override suspend fun cycleBible(forward: Boolean) = note("bibleCycle:$forward")
+        override suspend fun swapBibles() = note("bibleSwap")
+        override suspend fun searchBible(query: String) = note("bibleSearch:$query")
+        override suspend fun showPassage(reference: String) = note("passage:$reference")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
             errors += action to error.message.orEmpty()
@@ -92,7 +98,9 @@ class ActionRunnerTest {
                 Action.Prop("Badge"),
                 Action.LowerThird("Pastor"), Action.Timer(), Action.Media(MediaCommand.STOP), Action.ObsScene("Wide"),
                 Action.AtemKey(keyer = 2), Action.AtemMacro(1), Action.CompanionPress("S", 5), Action.NextItem,
-                Action.PreviousItem, Action.SelectTab("SONGS"),
+                Action.PreviousItem, Action.SelectTab("SONGS"), Action.BibleOrder(listOf("a.spb", "b.spb")),
+                Action.CycleBible(forward = false), Action.SwapBibles,
+                Action.SearchBible("love"), Action.ShowPassage("Psalm 23:1-6"),
             ),
         )
         assertEquals(
@@ -101,7 +109,8 @@ class ActionRunnerTest {
                 "holdScreen:2/blank/true",
                 "message:Hi[]null", "prop:Logo=true", "prop:Badge=null", "lowerThird:Pastor", "timer:duration/0/",
                 "media:STOP", "obs:Wide", "atemKey:false/0/2=true", "atemMacro:1", "companion:S//5", "next", "previous",
-                "tab:SONGS",
+                "tab:SONGS", "bibleOrder:a.spb,b.spb", "bibleCycle:false", "bibleSwap",
+                "bibleSearch:love", "passage:Psalm 23:1-6",
             ).map { "$it@0" },
             host.calls,
         )

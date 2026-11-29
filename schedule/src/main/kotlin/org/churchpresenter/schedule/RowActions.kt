@@ -25,6 +25,12 @@ import org.churchpresenter.strings.generated.resources.action_obs_scene
 import org.churchpresenter.strings.generated.resources.action_preview
 import org.churchpresenter.strings.generated.resources.action_previous
 import org.churchpresenter.strings.generated.resources.action_select_tab
+import org.churchpresenter.strings.generated.resources.action_bible_order
+import org.churchpresenter.strings.generated.resources.action_next_bible
+import org.churchpresenter.strings.generated.resources.action_previous_bible
+import org.churchpresenter.strings.generated.resources.action_swap_bibles
+import org.churchpresenter.strings.generated.resources.action_search_bible
+import org.churchpresenter.strings.generated.resources.action_show_passage
 import org.churchpresenter.strings.generated.resources.action_prop
 import org.churchpresenter.strings.generated.resources.action_take
 import org.churchpresenter.strings.generated.resources.action_timer
@@ -46,6 +52,9 @@ data class MessageChoice(val name: String, val tokens: List<String> = emptyList(
 /** A Companion Satellite connection the editor offers: its id, which the action keeps, and its name. */
 data class CompanionChoice(val id: String, val name: String)
 
+/** A Bible translation the editor offers: its file name, which the action keeps, and its name. */
+data class BibleChoice(val fileName: String, val name: String)
+
 /**
  * What the row-action editor offers to pick from: the app's saved clear groups, messages, props
  * and lower thirds, and what OBS and Companion have. The app provides it through
@@ -59,6 +68,7 @@ data class ActionChoices(
     val obsScenes: List<String> = emptyList(),
     val companion: List<CompanionChoice> = emptyList(),
     val macros: List<String> = emptyList(),
+    val bibles: List<BibleChoice> = emptyList(),
     val onOpen: () -> Unit = {},
 )
 
@@ -95,6 +105,12 @@ enum class ActionKind(val label: StringResource) {
     NEXT(Res.string.action_next),
     PREVIOUS(Res.string.action_previous),
     SELECT_TAB(Res.string.action_select_tab),
+    BIBLE_ORDER(Res.string.action_bible_order),
+    NEXT_BIBLE(Res.string.action_next_bible),
+    PREVIOUS_BIBLE(Res.string.action_previous_bible),
+    SWAP_BIBLES(Res.string.action_swap_bibles),
+    SEARCH_BIBLE(Res.string.action_search_bible),
+    SHOW_PASSAGE(Res.string.action_show_passage),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
 }
@@ -121,6 +137,12 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.NEXT -> Action.NextItem
     ActionKind.PREVIOUS -> Action.PreviousItem
     ActionKind.SELECT_TAB -> Action.SelectTab(Tabs.BIBLE.name)
+    ActionKind.BIBLE_ORDER -> Action.BibleOrder(choices.bibles.take(2).map { it.fileName })
+    ActionKind.NEXT_BIBLE -> Action.CycleBible(forward = true)
+    ActionKind.PREVIOUS_BIBLE -> Action.CycleBible(forward = false)
+    ActionKind.SWAP_BIBLES -> Action.SwapBibles
+    ActionKind.SEARCH_BIBLE -> Action.SearchBible()
+    ActionKind.SHOW_PASSAGE -> Action.ShowPassage()
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
 }
@@ -148,6 +170,11 @@ val Action.kind: ActionKind?
         Action.NextItem -> ActionKind.NEXT
         Action.PreviousItem -> ActionKind.PREVIOUS
         is Action.SelectTab -> ActionKind.SELECT_TAB
+        is Action.BibleOrder -> ActionKind.BIBLE_ORDER
+        is Action.CycleBible -> if (forward) ActionKind.NEXT_BIBLE else ActionKind.PREVIOUS_BIBLE
+        Action.SwapBibles -> ActionKind.SWAP_BIBLES
+        is Action.SearchBible -> ActionKind.SEARCH_BIBLE
+        is Action.ShowPassage -> ActionKind.SHOW_PASSAGE
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
         is Action.Unknown -> null
@@ -184,6 +211,11 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.Wait -> stringResource(Res.string.action_wait_seconds, action.seconds.secondsText())
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
+        is Action.BibleOrder -> LocalActionChoices.current.bibles.let { bibles ->
+            action.translations.joinToString(" → ") { bibleName(bibles, it) }
+        }
+        is Action.SearchBible -> action.query
+        is Action.ShowPassage -> action.reference
         is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }
             ?.let { stringResource(it.labelRes) } ?: action.tab
         is Action.Media -> stringResource(
@@ -195,6 +227,10 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         )
         else -> ""
     }
+
+/** What [bibles] call the Bible in [fileName], or the file name where they name none. */
+private fun bibleName(bibles: List<BibleChoice>, fileName: String): String =
+    bibles.firstOrNull { it.fileName == fileName }?.name ?: fileName
 
 /** [this] seconds as typed: whole seconds without a point. */
 internal fun Double.secondsText(): String = if (this % 1.0 == 0.0) toLong().toString() else toString()

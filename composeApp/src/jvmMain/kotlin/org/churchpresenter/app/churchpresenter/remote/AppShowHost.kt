@@ -24,6 +24,7 @@ import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.fillMessage
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
@@ -57,6 +58,12 @@ internal data class ShowOutlets(
     val macro: (String) -> List<Action>? = { null },
     /** Shows [Tabs] in the main window. */
     val selectTab: (Tabs) -> Unit = {},
+    /** Saves [change] to the settings; false when it cannot be made now -- the Settings window is open. */
+    val changeSettings: ((AppSettings) -> AppSettings) -> Boolean = { false },
+    /** Searches the Bible tab for what was typed. */
+    val searchBible: (String) -> Unit = {},
+    /** Puts a passage, as typed, live from the Bible tab. */
+    val showPassage: (String) -> Unit = {},
     val log: (message: String) -> Unit = {},
 )
 
@@ -201,6 +208,34 @@ internal class AppShowHost(
     override suspend fun selectTab(tab: String) {
         val known = requireNotNull(Tabs.entries.firstOrNull { it.name == tab }) { "No tab $tab" }
         outlets.selectTab(known)
+    }
+
+    override suspend fun bibleOrder(translations: List<String>) {
+        // Only the translations whose files are there: a step can outlive a Bible that was removed.
+        val present = withContext(Dispatchers.IO) {
+            val folder = settings().bibleSettings.storageDirectory
+            translations.filter { File(folder, it).isFile }
+        }
+        changeBibles { it.orderedAs(present) }
+    }
+
+    override suspend fun cycleBible(forward: Boolean) = changeBibles { it.cycled(forward) }
+
+    override suspend fun swapBibles() = changeBibles { it.topTwoSwapped() }
+
+    private fun changeBibles(change: (BibleSettings) -> BibleSettings) =
+        require(outlets.changeSettings { it.copy(bibleSettings = change(it.bibleSettings)) }) {
+            "The Settings window is open"
+        }
+
+    override suspend fun searchBible(query: String) {
+        require(query.isNotBlank()) { "Nothing to search for" }
+        outlets.searchBible(query.trim())
+    }
+
+    override suspend fun showPassage(reference: String) {
+        require(reference.isNotBlank()) { "No passage named" }
+        outlets.showPassage(reference.trim())
     }
 
     override fun macro(name: String): List<Action>? = outlets.macro(name)

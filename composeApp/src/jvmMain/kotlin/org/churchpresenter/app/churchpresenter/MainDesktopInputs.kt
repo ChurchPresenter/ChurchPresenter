@@ -135,6 +135,8 @@ data class RemoteControlFlows(
     val selectTabFlow: Flow<Tabs>? = null,
     /** References the helper asks the Bible tab to put live, read as its search box reads them. */
     val showReferenceFlow: Flow<String>? = null,
+    /** What a Search Bible action searches the Bible tab for. */
+    val bibleSearchFlow: Flow<String>? = null,
 )
 
 /** This instance's side of an Instance Link, as a follower, a controller or a primary. */
