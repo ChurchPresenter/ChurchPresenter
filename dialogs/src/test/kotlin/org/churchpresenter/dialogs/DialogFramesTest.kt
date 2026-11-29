@@ -79,11 +79,6 @@ class DialogFramesTest {
     }
 
     @Test
-    fun `the macros dialog`() = opens("Macros") { f ->
-        MacrosDialog(true, emptyList(), emptyList(), {}, {}, f.dismiss, frame = f.frame)
-    }
-
-    @Test
     fun `the clear groups dialog`() = opens("Clear groups") { f ->
         ClearGroupsDialog(true, emptyList(), {}, {}, f.dismiss, frame = f.frame, layers = CLEARABLE_LAYERS)
     }
@@ -264,7 +259,6 @@ class DialogFramesTest {
         asksForNothing { f ->
             MessageDialog(false, emptyList(), {}, null, {}, {}, f.dismiss, frame = f.frame)
             PropsDialog(false, emptyList(), {}, emptySet(), { _, _ -> }, { null }, f.dismiss, frame = f.frame)
-            MacrosDialog(false, emptyList(), emptyList(), {}, {}, f.dismiss, frame = f.frame)
             ClearGroupsDialog(false, emptyList(), {}, {}, f.dismiss, frame = f.frame, layers = CLEARABLE_LAYERS)
             AddLabelDialog(false, f.dismiss, { _, _, _ -> }, frame = f.frame)
             KeyboardShortcutsDialog(false, AppSettings(), {}, onDismiss = f.dismiss, frame = f.frame)

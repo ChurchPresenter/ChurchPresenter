@@ -1,0 +1,101 @@
+package org.churchpresenter.macros
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.schedule.ActionKind
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.macro_group_display
+import org.churchpresenter.strings.generated.resources.macro_group_flow
+import org.churchpresenter.strings.generated.resources.macro_group_integrations
+import org.churchpresenter.strings.generated.resources.macro_group_media
+import org.churchpresenter.strings.generated.resources.macro_group_overlays
+import org.churchpresenter.strings.generated.resources.macro_group_schedule
+import org.jetbrains.compose.resources.StringResource
+
+/**
+ * The Macro Builder's action library: what a step can do, in the groups the design lays out, each
+ * with its color. Only actions the app can run are listed; the rest of the design's library is kept
+ * below each group as a comment, to add as the show-control vocabulary grows.
+ */
+enum class MacroActionGroup(
+    val title: StringResource,
+    /** Its text color, and the badge's text. */
+    val color: Color,
+    /** The badge behind a step of this group, dark in every theme as the design has it. */
+    val badge: Color,
+    val kinds: List<ActionKind>,
+) {
+    DISPLAY(
+        Res.string.macro_group_display,
+        Color(0xFF8FC7F7),
+        Color(0xFF1F3346),
+        listOf(ActionKind.CLEAR, ActionKind.CLEAR_GROUP, ActionKind.CLEAR_ALL, ActionKind.HOLD_SCREEN, ActionKind.PROP),
+        // Not built yet: Show verse, Show song, Show image, Show slide, Show web page, Show canvas,
+        // Clear text, keep background, Release screens, Fade to black, Logo screen.
+    ),
+    OVERLAYS(
+        Res.string.macro_group_overlays,
+        Color(0xFF7FE0BF),
+        Color(0xFF1F3A31),
+        listOf(ActionKind.LOWER_THIRD, ActionKind.MESSAGE, ActionKind.TIMER),
+        // Not built yet: Hide lower third, Show announcement, Hide announcement, Countdown until,
+        // Stop timer, Show clock, Show Q&A question, Live captions on / off.
+    ),
+    MEDIA(
+        Res.string.macro_group_media,
+        Color(0xFFC9A0F5),
+        Color(0xFF2A2440),
+        listOf(ActionKind.MEDIA),
+        // Not built yet: Play file, Play network URL, Seek to, Loop on / off, Mute, Set volume,
+        // Fade volume.
+    ),
+    SCHEDULE(
+        Res.string.macro_group_schedule,
+        Color(0xFFE0C58A),
+        Color(0xFF3A3320),
+        listOf(ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS),
+        // Not built yet: Add item, Mark item done.
+    ),
+    FLOW(
+        Res.string.macro_group_flow,
+        Color(0xFFCFCFCF),
+        Color(0xFF333333),
+        listOf(ActionKind.WAIT, ActionKind.MACRO),
+        // Not built yet: Wait for media end, Wait for key press, Wait until time, Stop other macros,
+        // Confirm with operator.
+    ),
+    INTEGRATIONS(
+        Res.string.macro_group_integrations,
+        Color(0xFFF0B46A),
+        Color(0xFF3A2A1A),
+        listOf(ActionKind.OBS_SCENE, ActionKind.ATEM_KEY, ActionKind.ATEM_MACRO, ActionKind.COMPANION),
+        // Not built yet: ATEM cut, ATEM auto, ATEM set preview, OBS start / stop stream,
+        // vMix function, MIDI note, Send OSC, Send HTTP request.
+    ),
+    // Groups not built yet:
+    // BIBLE: Set screen translation, Swap top / bottom, Set operator view, Next translation,
+    //   Next verse, Previous verse, Show passage range, Toggle reference.
+    // SONGS: Go to verse, Go to chorus, Go to bridge, Next line, Set song language, Show song title.
+    // PRESENTATION & PICTURES: Next slide, Previous slide, Go to slide #, Start slideshow,
+    //   Stop slideshow, Shuffle gallery.
+    // SCREENS & PROFILES: Switch profile, Assign profile to screen, Screen on / off,
+    //   Blackout one screen, NDI output on / off, Browser output on / off, Identify screens.
+    // LOGIC: If / Else, Set variable, Increment variable, Repeat, Wait for event, Random choice.
+    // SCRIPT: Run script, Show notification, Write to service log, Play sound cue.
+    ;
+
+    companion object {
+        /** The group [kind] is listed under. */
+        fun of(kind: ActionKind?): MacroActionGroup =
+            entries.firstOrNull { kind in it.kinds } ?: FLOW
+    }
+}
+
+/** [group]'s text color on the page: the design's on a dark theme, darkened enough to read on a light one. */
+@Composable
+internal fun groupInk(group: MacroActionGroup): Color =
+    if (elevationPalette().isDark) group.color else lerp(group.color, Color.Black, LIGHT_THEME_DARKEN)
+
+private const val LIGHT_THEME_DARKEN = 0.5f

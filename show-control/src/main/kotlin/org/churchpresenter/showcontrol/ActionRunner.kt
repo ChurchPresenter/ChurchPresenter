@@ -21,11 +21,17 @@ class ActionRunner(private val host: ShowHost, private val scope: CoroutineScope
 
     /**
      * Runs [actions] under [key], cancelling what was still running under it first. [chainDepth] is
-     * how many row-action lists led to this one -- see [ChainDepth].
+     * how many row-action lists led to this one -- see [ChainDepth]. [onStep] is told the index of
+     * each of [actions] as it starts.
      */
-    fun run(actions: List<Action>, key: String = ANONYMOUS, chainDepth: Int = 0): Job = synchronized(runs) {
+    fun run(
+        actions: List<Action>,
+        key: String = ANONYMOUS,
+        chainDepth: Int = 0,
+        onStep: (Int) -> Unit = {},
+    ): Job = synchronized(runs) {
         if (key != ANONYMOUS) runs.remove(key)?.cancel()
-        val job = scope.launch(ChainDepth(chainDepth)) { perform(actions) }
+        val job = scope.launch(ChainDepth(chainDepth)) { perform(actions, onStep = onStep) }
         if (key != ANONYMOUS) {
             runs[key] = job
             job.invokeOnCompletion { synchronized(runs) { if (runs[key] === job) runs.remove(key) } }
@@ -46,9 +52,10 @@ class ActionRunner(private val host: ShowHost, private val scope: CoroutineScope
     /** Whether a run is going under [key]. */
     fun isRunning(key: String): Boolean = synchronized(runs) { runs[key]?.isActive == true }
 
-    /** Runs [actions] here, in order; [depth] is how many macros deep this list is. */
-    suspend fun perform(actions: List<Action>, depth: Int = 0) {
-        for (action in actions) {
+    /** Runs [actions] here, in order; [depth] is how many macros deep this list is; [onStep] as for [run]. */
+    suspend fun perform(actions: List<Action>, depth: Int = 0, onStep: (Int) -> Unit = {}) {
+        for ((index, action) in actions.withIndex()) {
+            onStep(index)
             when (action) {
                 is Action.Wait -> delay((action.seconds.coerceAtLeast(0.0) * MILLIS_PER_SECOND).toLong())
                 is Action.RunMacro -> runMacro(action, depth)

@@ -39,14 +39,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.dialogs.MacrosDialog
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.Macro
@@ -119,48 +116,32 @@ internal fun PreviewModeToggle(on: Boolean, onChange: (Boolean) -> Unit) {
 internal const val DEV_MODE_BOX_TAG = "preview_dev_mode_box"
 internal const val PREVIEW_MODE_TOGGLE_TAG = "preview_mode_toggle"
 
-/** What the sidebar's show-control buttons need: the schedule's rows, running a macro, and the MIDI/OSC hub. */
+/** What the sidebar's show-control buttons need: the schedule's rows, running a macro, and the macros' state. */
 internal class SidebarShowControl(
     val rows: List<ScheduleItem> = emptyList(),
     val onRunMacro: (Macro) -> Unit = {},
     val controlHub: ControlHub? = null,
     /** Dev mode: the Dev mode only box, and what is in it, is drawn. */
     val devMode: Boolean = false,
+    /** The macro running, the one asking, Stop and the Macro Builder -- for the deck and the button. */
+    val macros: MacroHooks = MacroHooks(),
 )
 
-/** Opens the Macros dialog: the named action lists, to run or edit. */
+/** Opens the Macro Builder: the named action lists, to run or edit. */
 @Composable
-internal fun MacrosButton(
-    appSettings: AppSettings,
-    showControl: SidebarShowControl,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-) {
-    var open by remember { mutableStateOf(false) }
-    var controlOpen by remember { mutableStateOf(false) }
+internal fun MacrosButton(showControl: SidebarShowControl) {
     LiveToolButton(
         tool = LiveTool.MACROS,
         painter = rememberVectorPainter(Icons.Outlined.PlayCircle),
         label = stringResource(Res.string.tooltip_macros),
-        onClick = { open = true },
+        onClick = { showControl.macros.onOpenBuilder(false) },
         modifier = Modifier.testTag(MACROS_BUTTON_TAG),
     )
-    MacrosDialog(
-        isVisible = open,
-        macros = appSettings.macros,
-        rows = showControl.rows,
-        onMacrosChange = { macros -> onSettingsChange { it.copy(macros = macros) } },
-        onRun = showControl.onRunMacro,
-        onDismiss = { open = false },
-        onOpenControl = showControl.controlHub?.let { { controlOpen = true } },
-    )
-    showControl.controlHub?.let { hub ->
-        ControlSetup(controlOpen, hub, appSettings, showControl.rows, onSettingsChange) { controlOpen = false }
-    }
 }
 
 /** The MIDI & OSC dialog over [hub]: the devices there are, how the ports stand, Learn, and saving. */
 @Composable
-private fun ControlSetup(
+internal fun ControlSetup(
     visible: Boolean,
     hub: ControlHub,
     appSettings: AppSettings,
@@ -194,4 +175,4 @@ internal const val MACROS_BUTTON_TAG = "preview_macros"
 
 /** What the sidebar's show-control buttons need from the main screen, over [rows] of the schedule. */
 internal fun LiveOutputCallbacks.showControlFor(rows: List<ScheduleItem>) =
-    SidebarShowControl(rows, onRunMacro, controlHub, devMode)
+    SidebarShowControl(rows, onRunMacro, controlHub, devMode, macroHooks)

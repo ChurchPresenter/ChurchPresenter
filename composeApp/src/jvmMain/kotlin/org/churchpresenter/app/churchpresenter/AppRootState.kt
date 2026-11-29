@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.settings.Macro
+import org.churchpresenter.macros.MacroRunStatus
 import org.churchpresenter.telemetry.LibraryTally
 import org.churchpresenter.signage.tab.SignageController
 import org.churchpresenter.core.models.songs.SongItem
@@ -201,6 +203,16 @@ internal class AppRootState(
     var showStatisticsDialog by mutableStateOf(false)
     var showInstanceLinkDialog by mutableStateOf(false)
     var showKeyboardShortcutsDialog by mutableStateOf(false)
+
+    // The Macro Builder (dev mode only): open, and whether it opened on a new macro.
+    var showMacroBuilder by mutableStateOf(false)
+    var macroBuilderStartsNew by mutableStateOf(false)
+    var showControlDialog by mutableStateOf(false)
+
+    // The macro running now, step by step; the last one that finished; one waiting to be confirmed.
+    var macroRun by mutableStateOf<MacroRunStatus?>(null)
+    var lastMacroRun by mutableStateOf<String?>(null)
+    var askingMacro by mutableStateOf<Macro?>(null)
     var showCustomizeThemeDialog by mutableStateOf(false)
     var showAboutDialog by mutableStateOf(false)
     var showContactDialog by mutableStateOf(false)

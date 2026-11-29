@@ -37,8 +37,8 @@ class ShortcutActionDefaultsTest {
         // here so it can be given one; Take and the two screen holds are left for each operator to bind, on
         // the controller or key they use. The tenth quick-background slot has no key left to take:
         // one to nine are spent on the first nine slots and Ctrl+0 on the reset, so it ships
-        // unbound rather than claiming a two-handed chord nobody asked for. The macro and clear-group slots
-        // are an operator's own: which macro sits in slot 1 is theirs to decide, and so is its key.
+        // unbound rather than claiming a two-handed chord nobody asked for. The clear-group slots are an
+        // operator's own; the macro slots ship on Ctrl+Alt and a digit, as the Macro Builder lays them out.
         val unbound = ShortcutAction.entries.filter { it.defaults.isEmpty() }
 
         assertEquals(
@@ -48,7 +48,7 @@ class ShortcutActionDefaultsTest {
                 ShortcutAction.HOLD_ALL_SCREENS,
                 ShortcutAction.RELEASE_ALL_SCREENS,
                 ShortcutAction.QUICK_BACKGROUND_10,
-            ) + MACRO_ACTIONS + CLEAR_GROUP_ACTIONS,
+            ) + CLEAR_GROUP_ACTIONS,
             unbound,
         )
     }
@@ -130,7 +130,10 @@ class ShortcutActionDefaultsTest {
     fun `only Take and the macro slots are dev only`() {
         val devOnly = ShortcutAction.entries.filter { it.devOnly }.toSet()
 
-        assertEquals(setOf(ShortcutAction.TAKE) + MACRO_ACTIONS, devOnly)
+        assertEquals(
+            setOf(ShortcutAction.TAKE, ShortcutAction.STOP_MACRO, ShortcutAction.OPEN_MACRO_BUILDER) + MACRO_ACTIONS,
+            devOnly,
+        )
         assertTrue(!ShortcutAction.SAVE_SCHEDULE.devOnly)
         assertTrue(CLEAR_GROUP_ACTIONS.none { it.devOnly }, "the clear groups are in production")
     }

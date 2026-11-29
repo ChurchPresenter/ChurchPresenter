@@ -21,7 +21,6 @@ class HiddenDialogsTest {
                 Text("host")
                 MessageDialog(false, emptyList(), {}, null, {}, {}, {})
                 PropsDialog(false, emptyList(), {}, emptySet(), { _, _ -> }, { null }, {})
-                MacrosDialog(false, emptyList(), emptyList(), {}, {}, {})
                 ClearGroupsDialog(false, emptyList(), {}, {}, {}, layers = CLEARABLE_LAYERS)
                 AddLabelDialog(false, {}, { _, _, _ -> })
                 KeyboardShortcutsDialog(false, AppSettings(), {}, onDismiss = {})

@@ -36,7 +36,7 @@ import org.jetbrains.compose.resources.stringResource
 /** The fields of [action] that say what it does -- none for one that needs nothing, like Take. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun RowActionFields(
+fun RowActionFields(
     action: Action,
     choices: ActionChoices,
     rows: List<ScheduleItem>,

@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.schedule.ActionChoices
-import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.macroNamed
 import java.io.File
 import androidx.compose.runtime.snapshotFlow
@@ -76,12 +75,6 @@ internal fun AppRootState.runRowActionsNow(item: ScheduleItem, chainDepth: Int =
     if (!devMode) return
     val actions = currentScheduleActions.currentActions()[item.id].orEmpty()
     runRowActionsChained(item.id, actions, chainDepth) { list, key, depth -> showRunner.run(list, key, depth) }
-}
-
-/** Runs [macro]'s actions; pressing it again while it is still going starts it over. */
-internal fun AppRootState.runMacro(macro: Macro) {
-    if (!devMode) return
-    showRunner.run(macro.actions, "macro:${macro.id}")
 }
 
 /** Hands [actions] to [run], keyed by [item]'s id, once [item] reaches the air -- see [PreviewBus.onAir]. */

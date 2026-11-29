@@ -48,6 +48,8 @@ data class LiveOutputCallbacks(
     val onRunMacro: (Macro) -> Unit = {},
     /** The MIDI and OSC ports, for the dialog that sets them up and learns triggers. */
     val controlHub: ControlHub? = null,
+    /** The macro running, the one asking, Stop and the Macro Builder -- for the Macros deck. */
+    val macroHooks: MacroHooks = MacroHooks(),
     /** Dev mode: the features not ready for production are offered -- see `AppRootState.devMode`. */
     val devMode: Boolean = false,
     /** Goes up each time the Bible editor saves, so the Bible tab loads the corrections. */

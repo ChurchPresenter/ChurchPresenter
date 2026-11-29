@@ -2,6 +2,13 @@ package org.churchpresenter.sharedui.models
 
 import androidx.compose.ui.input.key.Key
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.shortcut_category_macros
+import org.churchpresenter.strings.generated.resources.shortcut_scope_macros_hint
+import org.churchpresenter.strings.generated.resources.shortcut_description_macro_10
+import org.churchpresenter.strings.generated.resources.shortcut_description_macro_11
+import org.churchpresenter.strings.generated.resources.shortcut_description_macro_12
+import org.churchpresenter.strings.generated.resources.shortcut_description_stop_macro
+import org.churchpresenter.strings.generated.resources.shortcut_description_open_macro_builder
 import org.churchpresenter.strings.generated.resources.shortcut_category_bible
 import org.churchpresenter.strings.generated.resources.shortcut_category_canvas
 import org.churchpresenter.strings.generated.resources.shortcut_category_global
@@ -129,7 +136,10 @@ enum class ShortcutScope(val titleRes: StringResource, val hintRes: StringResour
     PICTURES(Res.string.shortcut_category_pictures, Res.string.shortcut_scope_pictures_hint),
     PRESENTATION(Res.string.shortcut_category_presentation, Res.string.shortcut_scope_presentation_hint),
     MEDIA(Res.string.shortcut_category_media, Res.string.shortcut_scope_media_hint),
-    CANVAS(Res.string.shortcut_category_canvas, Res.string.shortcut_scope_canvas_hint);
+    CANVAS(Res.string.shortcut_category_canvas, Res.string.shortcut_scope_canvas_hint),
+
+    /** The macro keys: answered by the root handler, as [GLOBAL] is, and listed on their own. */
+    MACROS(Res.string.shortcut_category_macros, Res.string.shortcut_scope_macros_hint);
 
     /**
      * Whether a binding in this scope competes with one in [other].
@@ -141,10 +151,11 @@ enum class ShortcutScope(val titleRes: StringResource, val hintRes: StringResour
      * [TABS] is checked by every tab handler, so it competes with every tab scope as well.
      */
     fun overlaps(other: ShortcutScope): Boolean =
-        this == other || this == GLOBAL || other == GLOBAL ||
+        this == other || isGlobal || other.isGlobal ||
             (this == TABS && other.isTab) || (other == TABS && isTab)
 
-    private val isTab: Boolean get() = this != MENU && this != GLOBAL && this != TABS
+    private val isGlobal: Boolean get() = this == GLOBAL || this == MACROS
+    private val isTab: Boolean get() = this != MENU && !isGlobal && this != TABS
 }
 
 /**
@@ -331,17 +342,25 @@ enum class ShortcutAction(
     QUICK_BACKGROUND_10(ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_10,
         emptyList()),
 
-    // Run the macro / fire the clear group in that place in its list in Settings. Unbound until
-    // someone picks a key.
-    MACRO_1(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_1, emptyList()),
-    MACRO_2(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_2, emptyList()),
-    MACRO_3(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_3, emptyList()),
-    MACRO_4(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_4, emptyList()),
-    MACRO_5(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_5, emptyList()),
-    MACRO_6(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_6, emptyList()),
-    MACRO_7(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_7, emptyList()),
-    MACRO_8(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_8, emptyList()),
-    MACRO_9(ShortcutScope.GLOBAL, Res.string.shortcut_description_macro_9, emptyList()),
+    // Run the macro set to that slot in the Macro Builder: Ctrl+Alt (⌃⌥) and 1-9, 0, - and =.
+    MACRO_1(ShortcutScope.MACROS, Res.string.shortcut_description_macro_1, macroKey(Key.One)),
+    MACRO_2(ShortcutScope.MACROS, Res.string.shortcut_description_macro_2, macroKey(Key.Two)),
+    MACRO_3(ShortcutScope.MACROS, Res.string.shortcut_description_macro_3, macroKey(Key.Three)),
+    MACRO_4(ShortcutScope.MACROS, Res.string.shortcut_description_macro_4, macroKey(Key.Four)),
+    MACRO_5(ShortcutScope.MACROS, Res.string.shortcut_description_macro_5, macroKey(Key.Five)),
+    MACRO_6(ShortcutScope.MACROS, Res.string.shortcut_description_macro_6, macroKey(Key.Six)),
+    MACRO_7(ShortcutScope.MACROS, Res.string.shortcut_description_macro_7, macroKey(Key.Seven)),
+    MACRO_8(ShortcutScope.MACROS, Res.string.shortcut_description_macro_8, macroKey(Key.Eight)),
+    MACRO_9(ShortcutScope.MACROS, Res.string.shortcut_description_macro_9, macroKey(Key.Nine)),
+    MACRO_10(ShortcutScope.MACROS, Res.string.shortcut_description_macro_10, macroKey(Key.Zero)),
+    MACRO_11(ShortcutScope.MACROS, Res.string.shortcut_description_macro_11, macroKey(Key.Minus)),
+    MACRO_12(ShortcutScope.MACROS, Res.string.shortcut_description_macro_12, macroKey(Key.Equals)),
+    STOP_MACRO(ShortcutScope.MACROS, Res.string.shortcut_description_stop_macro, macroKey(Key.Period)),
+    OPEN_MACRO_BUILDER(ShortcutScope.MACROS, Res.string.shortcut_description_open_macro_builder,
+        listOf(KeyChord.of(Key.M, ctrl = true, shift = true))),
+
+    // Clear group shortcuts: fire the clear group in that place in its list in Settings. Unbound
+    // until someone picks a key.
     CLEAR_GROUP_1(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_1, emptyList()),
     CLEAR_GROUP_2(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_2, emptyList()),
     CLEAR_GROUP_3(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_3, emptyList()),
@@ -356,14 +375,18 @@ enum class ShortcutAction(
      * Whether this belongs to a feature that is not ready for production yet: it is offered, and
      * answers its key, only in dev mode (AGENT.md, "Dev mode only").
      */
-    val devOnly: Boolean get() = this == TAKE || this in MACRO_ACTIONS
+    val devOnly: Boolean get() = this == TAKE || scope == ShortcutScope.MACROS
 }
 
-/** The keys that run the first nine macros, in the order the macros are listed. */
+/** A macro key's default: Ctrl+Alt with [key] -- Control+Option on a Mac. */
+private fun macroKey(key: Key): List<KeyChord> = listOf(KeyChord.of(key, ctrl = true, alt = true))
+
+/** The Run Macro keys, slot 1 first. */
 val MACRO_ACTIONS: List<ShortcutAction> = listOf(
     ShortcutAction.MACRO_1, ShortcutAction.MACRO_2, ShortcutAction.MACRO_3,
     ShortcutAction.MACRO_4, ShortcutAction.MACRO_5, ShortcutAction.MACRO_6,
     ShortcutAction.MACRO_7, ShortcutAction.MACRO_8, ShortcutAction.MACRO_9,
+    ShortcutAction.MACRO_10, ShortcutAction.MACRO_11, ShortcutAction.MACRO_12,
 )
 
 /** The keys that fire the first nine clear groups, in the order the groups are listed. */

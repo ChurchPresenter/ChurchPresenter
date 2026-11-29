@@ -66,7 +66,7 @@ val LocalActionChoices = staticCompositionLocalOf { ActionChoices() }
 val LocalShowControlEnabled = staticCompositionLocalOf { false }
 
 /** Each kind of action the editor can add, in the order its menu offers them. */
-internal enum class ActionKind(val label: StringResource) {
+enum class ActionKind(val label: StringResource) {
     OBS_SCENE(Res.string.action_obs_scene),
     ATEM_KEY(Res.string.action_atem_key),
     ATEM_MACRO(Res.string.action_atem_macro),
@@ -91,7 +91,7 @@ internal enum class ActionKind(val label: StringResource) {
 
 /** A new action of [kind], aimed at the first thing [choices] and [rows] offer for it. */
 @Suppress("CyclomaticComplexMethod") // One branch per kind of action, by design.
-internal fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>): Action = when (kind) {
+fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>): Action = when (kind) {
     ActionKind.OBS_SCENE -> Action.ObsScene(choices.obsScenes.firstOrNull().orEmpty())
     ActionKind.ATEM_KEY -> Action.AtemKey(downstream = true)
     ActionKind.ATEM_MACRO -> Action.AtemMacro(0)
@@ -116,7 +116,7 @@ internal fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<Sche
 
 /** The kind of [this], or null for one from a newer build. */
 @Suppress("CyclomaticComplexMethod") // One branch per action, by design.
-internal val Action.kind: ActionKind?
+val Action.kind: ActionKind?
     get() = when (this) {
         is Action.ObsScene -> ActionKind.OBS_SCENE
         is Action.AtemKey -> ActionKind.ATEM_KEY
@@ -145,7 +145,14 @@ internal val Action.kind: ActionKind?
 @Composable
 internal fun actionSummary(action: Action, rows: List<ScheduleItem>): String {
     val kind = stringResource(action.kind?.label ?: Res.string.action_unknown)
-    val detail = when (action) {
+    val detail = actionDetail(action, rows)
+    return if (detail.isBlank()) kind else "$kind: $detail"
+}
+
+/** What [action] names -- its scene, preset, row, layer or wait -- or blank for one that names nothing. */
+@Composable
+fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
+    when (action) {
         is Action.ObsScene -> action.scene
         is Action.LowerThird -> action.preset
         is Action.Message -> action.template.ifBlank { action.text }
@@ -167,8 +174,6 @@ internal fun actionSummary(action: Action, rows: List<ScheduleItem>): String {
         is Action.RunMacro -> action.name
         else -> ""
     }
-    return if (detail.isBlank()) kind else "$kind: $detail"
-}
 
 /** [this] seconds as typed: whole seconds without a point. */
 internal fun Double.secondsText(): String = if (this % 1.0 == 0.0) toLong().toString() else toString()
@@ -178,6 +183,6 @@ internal fun ScheduleItem.isContent(): Boolean =
     this !is ScheduleItem.LabelItem && this !is ScheduleItem.CueItem
 
 /** The layers an action can clear, as the live show names them, bottom to top. */
-internal val ROW_ACTION_LAYERS = listOf("MEDIA", "SLIDE", "CAPTIONS", "GRAPHICS", "PROPS", "ANNOUNCEMENTS", "MESSAGES")
+val ROW_ACTION_LAYERS = listOf("MEDIA", "SLIDE", "CAPTIONS", "GRAPHICS", "PROPS", "ANNOUNCEMENTS", "MESSAGES")
 
 private const val DEFAULT_TIMER_SECONDS = 300

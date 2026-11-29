@@ -252,3 +252,7 @@ include(":server-ui")
 // The app's dialogs and small windows -- About, Contact Us, keyboard shortcuts, the remote and
 // show-control dialogs. Depended on by :composeApp.
 include(":dialogs")
+
+// Macros: the Macros deck under the live preview, the Macro Builder window and the icons a macro's
+// key can show. Depended on by :composeApp.
+include(":macros")

@@ -203,6 +203,7 @@ private fun MainWindowScope.liveOutputCallbacks(): LiveOutputCallbacks = with(ro
         onRowActions = { item, actions -> runRowActions(item, actions) },
         onRunMacro = ::runMacro,
         controlHub = controlHub,
+        macroHooks = macroHooks(),
         devMode = devMode,
         bibleEditsRevision = bibleEditsRevision,
         onVerseSelected = { verses -> presenterManager.previewBus.forVerses(verses).setSelectedVerses(verses) },

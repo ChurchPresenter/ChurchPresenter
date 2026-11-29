@@ -239,7 +239,10 @@ internal fun KeyboardShortcutsDialogContent(
                                 .padding(start = 14.dp, end = 20.dp, bottom = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            ShortcutRows(filter, visible, shortcuts, conflicts, ::editOverrides)
+                            ShortcutRows(
+                                filter, visible, shortcuts, conflicts, ::editOverrides,
+                                macroOwners = macroOwners(currentSettings.macros),
+                            )
                         }
                         VerticalScrollbar(
                             adapter = rememberScrollbarAdapter(listScroll),
