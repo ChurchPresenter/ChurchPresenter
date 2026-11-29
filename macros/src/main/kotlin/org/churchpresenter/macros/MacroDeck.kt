@@ -1,6 +1,11 @@
 package org.churchpresenter.macros
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.TooltipArea
+import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
+import androidx.compose.ui.unit.DpOffset
+import org.churchpresenter.theme.components.ControlTooltip
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +21,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -51,7 +55,6 @@ import org.churchpresenter.strings.generated.resources.macros_deck_running
 import org.churchpresenter.strings.generated.resources.macros_deck_step
 import org.churchpresenter.strings.generated.resources.macros_deck_stop
 import org.churchpresenter.strings.generated.resources.macros_run
-import org.churchpresenter.strings.generated.resources.macros_title
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
@@ -111,7 +114,6 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.weight(1f),
             ) {
-                StripTitle()
                 StripKeys(state, actions, Modifier.weight(1f, fill = false))
                 StripStatus(state, actions)
             }
@@ -124,29 +126,8 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
                     )
                 }
             }
-            val builder = stringResource(Res.string.macros_deck_open_builder)
-            SmallKey(
-                onClick = { actions.onOpenBuilder(false) },
-                height = 28.dp,
-                description = builder,
-                modifier = Modifier.width(28.dp),
-            ) {
-                Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
-            }
+            BuilderKey { actions.onOpenBuilder(false) }
         }
-    }
-}
-
-@Composable
-private fun StripTitle() {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Icon(
-            Icons.Outlined.Bolt,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(15.dp),
-        )
-        Text(stringResource(Res.string.macros_title), fontSize = 13.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -242,7 +223,27 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     }
 }
 
+/** The pen that opens the Macro Builder, named in a tooltip above it. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun BuilderKey(onClick: () -> Unit) {
+    val builder = stringResource(Res.string.macros_deck_open_builder)
+    TooltipArea(
+        tooltip = { ControlTooltip(builder) },
+        tooltipPlacement = TooltipPlacement.ComponentRect(
+            anchor = Alignment.TopCenter,
+            alignment = Alignment.TopCenter,
+            offset = DpOffset(0.dp, -TOOLTIP_GAP),
+        ),
+    ) {
+        SmallKey(onClick = onClick, height = 28.dp, description = builder, modifier = Modifier.width(28.dp)) {
+            Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
+        }
+    }
+}
+
 private val STRIP_HEIGHT = 64.dp
+private val TOOLTIP_GAP = 6.dp
 private val STRIP_RADIUS = 10.dp
 private val STATUS_MAX_WIDTH = 260.dp
 private val RUNNING_GREEN = Color(0xFF3FD08A)

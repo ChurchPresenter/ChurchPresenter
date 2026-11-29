@@ -165,6 +165,7 @@ internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowCo
             onCancelAsk = hooks.onCancelAsk,
             onOpenBuilder = hooks.onOpenBuilder,
         ),
-        modifier = Modifier.padding(horizontal = 4.dp),
+        // 4dp over the tab's own 4dp below its panels: the 8dp its panels keep between them.
+        modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),
     )
 }
