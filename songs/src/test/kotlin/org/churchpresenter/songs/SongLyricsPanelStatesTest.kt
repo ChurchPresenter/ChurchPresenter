@@ -49,10 +49,10 @@ class SongLyricsPanelStatesTest {
     }
 
     @Test
-    fun `a search matching nothing says there are no lyrics rather than no database`() = songsTab { _, _ ->
+    fun `a search matching nothing says the song was not found rather than no database`() = songsTab { _, _ ->
         search("zzzz-nothing")
 
-        assertTrue(shows("No lyrics available for this song"), rendered().toString())
+        assertTrue(shows("No song found for \"zzzz-nothing\""), rendered().toString())
         assertFalse(shows("No Song Database Configured"))
     }
 

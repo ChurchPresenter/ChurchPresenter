@@ -56,8 +56,9 @@ class SongsFilteringTest {
         ),
     )
 
+    /** The songs the query matched -- none while it found nothing, whatever the list keeps showing. */
     private val SongsViewModel.titles: List<String>
-        get() = filteredSongItems.value.map { it.title }
+        get() = if (searchNotFound.value) emptyList() else filteredSongItems.value.map { it.title }
 
     // ── Baseline ────────────────────────────────────────────────────────────────
 
@@ -232,7 +233,8 @@ class SongsFilteringTest {
         val vm = vmWith(*defaultCatalog)
         vm.updateFilterType(Constants.CONTAINS)
         vm.updateSearchQuery("no such song exists")
-        assertTrue(vm.filteredSongItems.value.isEmpty())
+        assertTrue(vm.searchNotFound.value, "the search reports that it found nothing")
+        assertEquals(5, vm.filteredSongItems.value.size, "and the list keeps the songs it showed")
     }
 
     @Test
@@ -331,7 +333,7 @@ class SongsFilteringTest {
         assertEquals(listOf("Amazing Grace"), vm.titles)
 
         vm.updateSearchQuery("Amazing")
-        assertTrue(vm.filteredSongItems.value.isEmpty(), "a partial title must not match exactly")
+        assertTrue(vm.searchNotFound.value, "a partial title must not match exactly")
     }
 
     @Test

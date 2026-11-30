@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
@@ -368,3 +369,8 @@ private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit
     if (themeMode == null) MaterialTheme(content = content)
     else ChurchPresenterTheme(themeMode = themeMode, content = content)
 }
+
+/** Whether the tab says, in its not-found banner, that [query] found no song. */
+fun ComposeUiTest.showsNotFound(query: String): Boolean =
+    onAllNodes(hasText("No song found for \"$query\""))
+        .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()

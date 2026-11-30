@@ -338,6 +338,7 @@ private fun SongsTabController.SongLyricsSide(row: RowScope) = with(row) {
         selectedSectionIndex = selectedSectionIndex,
         selectedLineIndex = viewModel.selectedLineIndex.value,
         searchQuery = searchQuery,
+        searchNotFound = viewModel.searchNotFound.value,
         searchFieldFocused = searchFieldFocused,
         isPresenting = isPresenting,
         live = live,

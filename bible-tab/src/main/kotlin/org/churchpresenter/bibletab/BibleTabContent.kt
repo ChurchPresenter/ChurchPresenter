@@ -44,6 +44,7 @@ import org.churchpresenter.strings.generated.resources.bible_no_results_book
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
 import org.churchpresenter.sharedui.composables.FocusLostBanner
 import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
+import org.churchpresenter.sharedui.composables.SearchNotFoundBanner
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.moveBibleTranslation
 import org.churchpresenter.settings.swapBibleTranslations
@@ -146,20 +147,13 @@ internal fun ColumnScope.BibleTabContent(
                 },
             )
         } else if (isSearchMode && searchQuery.isNotEmpty()) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = if (scopeBook == null) {
-                        stringResource(Res.string.bible_no_results_bible, searchQuery)
-                    } else {
-                        stringResource(Res.string.bible_no_results_book, searchQuery, scopeBook)
-                    },
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            // Nothing found: the browser stays where it was, and the banner above it says so.
+            val notFound = if (scopeBook == null) {
+                stringResource(Res.string.bible_no_results_bible, searchQuery)
+            } else {
+                stringResource(Res.string.bible_no_results_book, searchQuery, scopeBook)
             }
+            BibleBrowser(viewModel, tab, focusRescue, showBibleList, notFound)
         } else {
             BibleBrowser(viewModel, tab, focusRescue, showBibleList)
         }
@@ -304,6 +298,8 @@ private fun ColumnScope.BibleBrowser(
     tab: BibleTabScope,
     focusRescue: FocusLostRescueState,
     showBibleList: Boolean,
+    /** What a search that found nothing says, in the banner's place; null when there is none. */
+    notFound: String? = null,
 ) {
     with(tab) {
         val crossRefCountStr = stringResource(Res.string.bible_cross_references_count)
@@ -311,7 +307,7 @@ private fun ColumnScope.BibleBrowser(
 
         // No top gap of its own: the search card above already ends in an 8dp margin, which
         // matches the banner's 8dp below.
-        KeyboardBanner(viewModel, focusRescue)
+        KeyboardBanner(viewModel, focusRescue, notFound)
 
         // Provided rather than passed: the verse row that draws it is five levels down.
         CompositionLocalProvider(
@@ -406,12 +402,18 @@ private fun ColumnScope.BibleBrowser(
  * keys have been lost, else the search banner, lit while the caret is in the search box.
  */
 @Composable
-private fun BibleTabScope.KeyboardBanner(viewModel: BibleViewModel, focusRescue: FocusLostRescueState) {
+private fun BibleTabScope.KeyboardBanner(
+    viewModel: BibleViewModel,
+    focusRescue: FocusLostRescueState,
+    notFound: String?,
+) {
     // One place, always filled, so the lists under it never move: the focus rescue when the keys
     // have been lost, else the search banner -- lit while the caret is in the search box, the
     // other way the step keys stand down, and greyed out otherwise.
     if (focusRescue.bannerVisible) {
         FocusLostBanner(focusRescue, stringResource(Res.string.tab_focus_lost), topPadding = 0.dp)
+    } else if (notFound != null) {
+        SearchNotFoundBanner(notFound, topPadding = 0.dp)
     } else {
         SearchKeyboardBanner(
             somethingLive = currentIsPresenting,

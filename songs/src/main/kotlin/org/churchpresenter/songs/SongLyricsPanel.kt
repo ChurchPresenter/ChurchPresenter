@@ -11,6 +11,7 @@ import org.churchpresenter.sharedui.utils.defaultSongLanguageName
 import org.churchpresenter.settings.languageLabel
 import org.churchpresenter.settings.panelLanguageSlots
 import org.churchpresenter.sharedui.composables.OrderShown
+import org.churchpresenter.strings.generated.resources.song_search_not_found
 import org.churchpresenter.strings.generated.resources.song_language_panel_hint
 import org.churchpresenter.strings.generated.resources.song_language_panel_shown
 import org.churchpresenter.strings.generated.resources.profile_box_languages
@@ -66,6 +67,7 @@ import org.churchpresenter.theme.onLiveColor
 import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.composables.FocusHintBanner
 import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
+import org.churchpresenter.sharedui.composables.SearchNotFoundBanner
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.labelOrUnbound
@@ -134,6 +136,8 @@ internal fun RowScope.SongLyricsPanel(
     searchQuery: String,
     /** True while the caret is in the song search box, which is what the hint banner below says. */
     searchFieldFocused: Boolean,
+    /** True while [searchQuery] matches no song: the banner says so in yellow. */
+    searchNotFound: Boolean,
     isPresenting: Boolean,
     live: SongLiveState,
     dialogs: SongDialogRequests,
@@ -252,6 +256,8 @@ internal fun RowScope.SongLyricsPanel(
                 ),
                 onClick = onBackToLiveSong,
             )
+        } else if (searchNotFound) {
+            SearchNotFoundBanner(stringResource(Res.string.song_search_not_found, searchQuery.trim()))
         } else {
             SearchKeyboardBanner(
                 somethingLive = isPresenting,

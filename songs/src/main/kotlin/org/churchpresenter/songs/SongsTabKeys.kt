@@ -53,7 +53,8 @@ internal fun SongsTabController.handleKey(keyEvent: KeyEvent, shortcuts: Shortcu
 private fun SongsTabController.handleSearchKey(keyEvent: KeyEvent, shortcuts: ShortcutMap): Boolean =
     when {
         shortcuts.matches(ShortcutAction.GO_LIVE, keyEvent) -> {
-            if (goLiveSelected()) tabFocusRequester.requestFocus()
+            // A search that found nothing must not send whichever song happens to be highlighted.
+            if (!viewModel.searchNotFound.value && goLiveSelected()) tabFocusRequester.requestFocus()
             true
         }
         keyEvent.key == Key.DirectionUp -> { browseSongs(forward = false); true }

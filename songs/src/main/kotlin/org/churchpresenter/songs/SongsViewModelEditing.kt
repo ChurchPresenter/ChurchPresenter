@@ -182,6 +182,8 @@ fun SongsViewModel.deleteSong(song: SongItem): Boolean {
 fun SongsViewModel.addCurrentSongToSchedule(
     onAdd: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit
 ): Boolean {
+    // A search that found nothing leaves the list showing other songs: none of them was asked for.
+    if (searchNotFoundState.value) return false
     val items = filteredSongItemsState.value
     val idx = selectedSongIndexState.value
     if (idx < 0 || idx >= items.size) return false

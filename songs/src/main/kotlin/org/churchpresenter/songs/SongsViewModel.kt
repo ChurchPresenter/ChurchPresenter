@@ -68,6 +68,14 @@ class SongsViewModel(
 
     val searchQuery: State<String> = searchQueryState
 
+    /**
+     * True while the search box holds a query that matches no song. The list then keeps the songs it
+     * showed without the query, rather than going blank, and the tab says the song was not found.
+     */
+    internal val searchNotFoundState = mutableStateOf(false)
+
+    val searchNotFound: State<Boolean> = searchNotFoundState
+
     internal val selectedSongbookState = mutableStateOf("")
 
     val selectedSongbook: State<String> = selectedSongbookState

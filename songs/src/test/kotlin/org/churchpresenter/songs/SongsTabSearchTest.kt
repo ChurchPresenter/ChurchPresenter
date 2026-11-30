@@ -69,13 +69,10 @@ class SongsTabSearchTest {
     }
 
     @Test
-    fun `a query matching nothing empties the list rather than showing everything`() = songsTab { _, _ ->
+    fun `a query matching nothing keeps the list and says the song was not found`() = songsTab { _, _ ->
         search("Zzzzz No Such Song")
-        assertEquals(
-            emptyList(),
-            listedTitles(),
-            "a failed search must not silently fall back to the full library",
-        )
+        assertEquals(4, listedTitles().size, "the list does not go blank")
+        assertTrue(showsNotFound("Zzzzz No Such Song"), "and the banner says nothing matched")
     }
 
     @Test
@@ -117,7 +114,7 @@ class SongsTabSearchTest {
         // Only the ends are trimmed. A doubled space in the middle is a different query, so this
         // still finds nothing — trimming must not quietly become "normalise all whitespace".
         search("Amazing  Grace")
-        assertEquals(emptyList(), listedTitles(), "the inner double space is part of what was asked for")
+        assertTrue(showsNotFound("Amazing  Grace"), "the inner double space is part of what was asked for")
     }
 
     @Test
@@ -138,7 +135,7 @@ class SongsTabSearchTest {
         assertEquals(Constants.STARTS_WITH, vm.filterType.value)
 
         search("Vision")
-        assertEquals(emptyList(), listedTitles(), "\"Vision\" is mid-title, not a start, in Starts With mode")
+        assertTrue(showsNotFound("Vision"), "\"Vision\" is mid-title, not a start, in Starts With mode")
 
         search("Be Thou")
         assertEquals(listOf("Be Thou My Vision"), listedTitles())
@@ -154,7 +151,7 @@ class SongsTabSearchTest {
         assertEquals(Constants.EXACT_MATCH, vm.filterType.value)
 
         search("Amazing")
-        assertEquals(emptyList(), listedTitles(), "a partial title must not match in Exact Match mode")
+        assertTrue(showsNotFound("Amazing"), "a partial title must not match in Exact Match mode")
 
         search("Amazing Grace")
         assertEquals(listOf("Amazing Grace"), listedTitles())

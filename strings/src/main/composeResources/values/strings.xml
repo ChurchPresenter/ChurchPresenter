@@ -5030,4 +5030,5 @@
     <string name="song_editor_slides">Slides</string>
     <string name="song_editor_ok">OK</string>
     <string name="song_editor_no_preview">Type the words on the left and the selected slide shows here as the projector will show it.</string>
+    <string name="song_search_not_found">No song found for "%1$s"</string>
 </resources>

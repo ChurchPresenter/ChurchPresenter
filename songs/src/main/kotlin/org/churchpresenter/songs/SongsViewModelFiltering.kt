@@ -32,41 +32,13 @@ internal fun SongsViewModel.applyFilters() {
     // mid-service. Only the ends are trimmed; whitespace inside a title is still significant, so
     // "Be Thou  My Vision" and "Be Thou My Vision" remain different queries.
     val query = searchQueryState.value.trim()
-    if (isNumberQuery(query)) {
-        // Digits alone are a song number: matching them against titles and lyrics as well
-        // would bury song 48 under every hymn with "48" somewhere in its words.
-        filtered = when (filterTypeState.value) {
-            Constants.CONTAINS -> filtered.filter { it.number.contains(query) }
-            Constants.STARTS_WITH -> filtered.filter { it.number.startsWith(query) }
-            Constants.EXACT_MATCH -> filtered.filter { it.number.trim() == query }
-            else -> filtered
-        }
-    } else if (query.isNotEmpty()) {
-        filtered = when (filterTypeState.value) {
-            Constants.CONTAINS -> {
-                // The lyrics are cached lowercased: a plain contains is many times faster over a
-                // whole library than an ignoreCase one, which compared it char by char per keystroke.
-                val lowerQuery = query.lowercase()
-                filtered.filter { song ->
-                    song.searchTitles().any { "${song.number}. $it".contains(query, ignoreCase = true) } ||
-                        song.alias.contains(query, ignoreCase = true) ||
-                        searchLyricsOf(song).contains(lowerQuery)
-                }
-            }
-            Constants.STARTS_WITH -> filtered.filter { song ->
-                song.number.startsWith(query, ignoreCase = true) ||
-                    song.alias.startsWith(query, ignoreCase = true) ||
-                    song.searchTitles().any { it.startsWith(query, ignoreCase = true) }
-            }
-            Constants.EXACT_MATCH -> filtered.filter { song ->
-                song.number.trim().equals(query, ignoreCase = true) ||
-                    song.alias.trim().equals(query, ignoreCase = true) ||
-                    song.searchTitles().any { it.trim().equals(query, ignoreCase = true) }
-            }
-            else -> filtered
-        }
-    }
+    val beforeQuery = filtered
+    filtered = matchingQuery(filtered, query)
 
+    // Nothing matches: the list stays as it was without the query, and the tab says so, rather
+    // than the list emptying as if the library had gone.
+    searchNotFoundState.value = query.isNotEmpty() && filtered.isEmpty() && beforeQuery.isNotEmpty()
+    if (searchNotFoundState.value) filtered = beforeQuery
     filteredSongsListState.value = filtered
 
     // Adjust selected index if needed
@@ -102,7 +74,7 @@ internal fun SongsViewModel.applyFilters() {
  * Blanks are dropped rather than matched: a language that carries lyrics but no title of its
  * own would otherwise make an empty query-shaped match on the [Constants.EXACT_MATCH] path.
  */
-private fun SongItem.searchTitles(): List<String> =
+internal fun SongItem.searchTitles(): List<String> =
     (listOf(title) + extraTranslations().map { it.title }).filter { it.isNotBlank() }
 
 internal fun SongsViewModel.searchLyricsOf(song: SongItem): String {

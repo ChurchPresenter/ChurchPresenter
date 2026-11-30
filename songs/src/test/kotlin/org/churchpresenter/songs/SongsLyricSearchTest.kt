@@ -80,7 +80,8 @@ class SongsLyricSearchTest {
 
     private fun SongsViewModel.search(query: String): List<String> {
         updateSearchQuery(query)
-        return filteredSongItems.value.map { it.title }
+        // A query that finds nothing keeps the list as it was; it matched none of it.
+        return if (searchNotFound.value) emptyList() else filteredSongItems.value.map { it.title }
     }
 
     @Test
