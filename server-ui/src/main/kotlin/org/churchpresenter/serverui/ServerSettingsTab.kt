@@ -382,7 +382,7 @@ private fun ServerHostField(
 
 /** The address people actually copy, first: the URL in a monospace well, and its QR beside it. */
 @Composable
-private fun ServerUrlRow(
+internal fun ServerUrlRow(
     serverUrl: String,
     copyText: (String) -> Unit,
     apiKey: String?,

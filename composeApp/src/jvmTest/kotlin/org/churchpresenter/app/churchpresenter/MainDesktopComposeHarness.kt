@@ -37,6 +37,7 @@ import org.churchpresenter.liveoutput.showLowerThird
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
+import org.churchpresenter.server.ScheduleViewEntry
 import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.KeyboardShortcutSettings
@@ -115,6 +116,7 @@ abstract class MainDesktopComposeHarness {
         val songsLoaded = mutableListOf<Int>()
         val scenesChanged = mutableListOf<Int>()
         val scheduleChanged = mutableListOf<Int>()
+        val scheduleViews = mutableListOf<List<ScheduleViewEntry>>()
         val picturesLoaded = mutableListOf<String>()
         val slidesLoaded = mutableListOf<String>()
         val tabChanges = mutableListOf<Int>()
@@ -164,6 +166,7 @@ abstract class MainDesktopComposeHarness {
                         onSongsLoaded = { wiring.songsLoaded += it.size },
                         onScenesChanged = { wiring.scenesChanged += it.size },
                         onScheduleChanged = { wiring.scheduleChanged += it.size },
+                        onScheduleViewChanged = { wiring.scheduleViews += it },
                         onPicturesLoaded = { id, _, _, _ -> wiring.picturesLoaded += id },
                         onPresentationSlidesLoaded = { id, _, _, _, _, _ -> wiring.slidesLoaded += id },
                         onTabChange = { wiring.tabChanges += it },

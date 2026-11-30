@@ -66,6 +66,8 @@ It takes `:core-models`, `:settings`, `:shared-ui` (its usage events and text he
   marker names another pin. Never point it at `latest`. A test that plants a stand-in binary must
   write the marker too, or the manager fetches the real one.
 - **Compare a key or password with `MessageDigest.isEqual`**, never `==`/`!=`.
+- **The schedule view page is open without a key.** `ScheduleViewRow` is its own list of fields:
+  never send it a `ScheduleItem` or its DTO, a path or an address, and keep it off the tunnel.
 - **A new route or WebSocket event ships documented.** `ApiDocumentedTest` reads every route from the
   running server's routing tree, and every `Constants.WS_EVENT_*`/`WS_CMD_*` value, and fails on any
   missing from `COMPANION_API.md` — a route as `` `METHOD /path` `` (`` `WS /path` `` for a socket),

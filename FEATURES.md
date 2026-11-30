@@ -236,12 +236,16 @@
 - **Stay organized** — color-coded labels, per-item notes, quick reordering, recents and full undo/redo; Add Item stays pinned below the run of show however long it grows.
 - **Thumbnails** — turn on Show thumbnails in the Schedule's options menu to see each picture, presentation and video row as a small picture of its first image, slide or frame.
 - **Live item** — turn on Highlight live item in the options menu to mark the row on screen with a red LIVE badge. Once something else goes up, or the display is cleared, a "Left off" bar sits under that row instead.
+- **Progress** — rows that have been on screen and gone are greyed in the Schedule; Reset progress in the options menu clears it.
+- **Follow along in a browser** — switch on the Schedule view page and others on your network can watch the schedule, with live rows outlined and done rows greyed. It has no controls and is never served through the public tunnel.
 
 **Source locations:**
 - `schedule/src/main/kotlin/org/churchpresenter/schedule/ScheduleTab.kt` — main UI (the `:schedule` module)
 - `schedule/src/main/kotlin/org/churchpresenter/schedule/ScheduleViewModel.kt`, plus its `ScheduleViewModel*.kt` extensions
 - `core-models/src/main/kotlin/.../models/schedule/ScheduleItem.kt` (the `:core-models` module)
 - `schedule/…/ScheduleThumbnails.kt` (the row tile's seam) and `composeApp/…/utils/ScheduleRowThumbnails.kt` (where the pictures come from)
+- `schedule/…/ScheduleProgress.kt` (live and done rows) and `composeApp/…/ScheduleProgressWiring.kt`
+- `:server`'s `ScheduleViewFeed.kt`, `ScheduleViewRoutes.kt` and `resources/companion/schedule-view.html`; `server-ui/…/ScheduleViewSection.kt`
 - `schedule/…/LiveMark.kt` (the LIVE badge and Left off bar) and `composeApp/…/OnAirState.kt` (whether a row is still what the outputs show)
 - `profiles/…/FileManager.kt`
 - `dialogs/AddLabelDialog.kt`
@@ -343,6 +347,7 @@
 - `server-ui/…/RemoteClientManager.kt`, `server-ui/…/ClientPermissions.kt`; `:server`'s `DevicePermissions.kt` — what each trusted device may do, enforced on every REST route and WebSocket command it gates
 - `data/settings/ServerSettings.kt`
 - `server-ui/…/ServerSettingsTab.kt`
+- `:server`'s `LocalAddress.kt` — which address the Server URL shows
 - `dialogs/RemoteActivityToast.kt`, `dialogs/RemoteEventDialog.kt`
 
 ## Multi-Room & Instance Linking

@@ -65,6 +65,10 @@ internal fun ColumnScope.ScheduleViewSection(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     serverUrl: String,
     copyText: (String) -> Unit,
+    /** The QR code's window; a test passes its own, since a headless one cannot open it. */
+    qrDialog: @Composable (url: String, onDismiss: () -> Unit) -> Unit = { url, onDismiss ->
+        ScheduleViewQrDialog(url = url, onDismiss = onDismiss)
+    },
 ) {
     var showQr by remember { mutableStateOf(false) }
     SwitchBlock(
@@ -103,7 +107,7 @@ internal fun ColumnScope.ScheduleViewSection(
                     iconSize = 18.dp,
                 )
             }
-            if (showQr) ScheduleViewQrDialog(url = url, onDismiss = { showQr = false })
+            if (showQr) qrDialog(url) { showQr = false }
         }
     }
 }

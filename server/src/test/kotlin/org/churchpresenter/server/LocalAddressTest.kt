@@ -67,4 +67,17 @@ class LocalAddressTest {
     fun `no candidates gives nothing`() {
         assertNull(chooseLocalAddress(emptyList(), routed = null))
     }
+
+    @Test
+    fun `the addresses offered start with the automatic one`() {
+        val offered = orderedAddresses(listOf(atem, lan), automatic = lan.address)
+
+        assertEquals(listOf(lan.address, atem.address), offered.map { it.host })
+        assertEquals(listOf(true, false), offered.map { it.isAutomatic })
+    }
+
+    @Test
+    fun `this computer's addresses are read, with at most one automatic`() {
+        assertEquals(true, serverAddresses().count { it.isAutomatic } <= 1)
+    }
 }

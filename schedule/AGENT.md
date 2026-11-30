@@ -50,6 +50,8 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 - **`ScheduleTab`** composes the pieces: `ScheduleHeader`, `ScheduleRowList` (rows, drag state,
   drop overlays) and the footer. `ScheduleItemRow` draws one row, with its parts in
   `ScheduleItemRowParts.kt`. `ScheduleTabActions` and `tabActions` are in `ScheduleTabActions.kt`.
+- **`ScheduleProgress`** is kept for the run only. `advanceProgress` is pure; the app calls
+  `trackProgress` with what is on the outputs.
 
 ## Package
 
