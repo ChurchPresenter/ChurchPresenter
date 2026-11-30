@@ -491,6 +491,12 @@ class CompanionServer(
      */
     @Volatile var devMode: Boolean = false
 
+    /** Whether the read-only schedule page answers; the app's setting. */
+    @Volatile var scheduleViewEnabled: Boolean = false
+
+    /** The schedule as that page shows it, as the app last published it. */
+    @Volatile internal var scheduleViewRows: List<ScheduleViewRow> = emptyList()
+
     /** Whether a song with no order of its own repeats its chorus after each verse; the app's setting. */
     @Volatile var repeatChorus: Boolean = true
 
@@ -755,6 +761,7 @@ class CompanionServer(
                 )
                 browserSourceTransposeRoutes(this@CompanionServer)
                 qaRoutes(this@CompanionServer, json, scope)
+                scheduleViewRoutes(this@CompanionServer, json)
                 signageRoutes(this@CompanionServer)
                 drawingRoutes(this@CompanionServer, scope)
             }

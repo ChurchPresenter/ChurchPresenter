@@ -178,6 +178,8 @@ fun ScheduleTab(
             onShowThumbnailsChange = onShowThumbnailsChange,
             highlightLive = highlightLive,
             onHighlightLiveChange = onHighlightLiveChange,
+            canResetProgress = viewModel.progress.doneIds.isNotEmpty(),
+            onResetProgress = { viewModel.resetProgress() },
             hiddenButtons = hiddenToolbarButtons,
             onToggleButton = onToggleToolbarButton,
             toolbarIconSize = toolbarIconSize,

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -62,6 +63,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
+import org.churchpresenter.sharedui.composables.ContextMenuItem
+import org.churchpresenter.strings.generated.resources.schedule_reset_progress
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.composables.ToggleMenuHeader
@@ -100,7 +103,10 @@ internal fun ScheduleOptionsButton(
     hiddenButtons: Set<String>,
     onToggleButton: (ScheduleToolbarButton) -> Unit,
     toolbarIconSize: ScheduleToolbarIconSize,
-    onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit
+    onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit,
+    /** Whether any row is done, so there is progress to reset. */
+    canResetProgress: Boolean = false,
+    onResetProgress: () -> Unit = {},
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -139,6 +145,18 @@ internal fun ScheduleOptionsButton(
                     checked = highlightLive,
                     onCheckedChange = onHighlightLiveChange,
                     testTag = ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE,
+                )
+            }
+            if (canResetProgress) {
+                ContextMenuDivider()
+                ContextMenuItem(
+                    label = stringResource(Res.string.schedule_reset_progress),
+                    icon = rememberVectorPainter(Icons.Default.RestartAlt),
+                    accent = MaterialTheme.colorScheme.primary,
+                    onClick = {
+                        expanded = false
+                        onResetProgress()
+                    },
                 )
             }
             ContextMenuDivider()

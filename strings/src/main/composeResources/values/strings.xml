@@ -4227,6 +4227,13 @@
     <string name="calendar_join_replaces">Phones paired with it will stop syncing too, and you'll plan from the main computer's calendar instead.</string>
     <string name="calendar_join_failed">Couldn't join. Check the code and the internet connection.</string>
     <string name="server_url_copy">Copy</string>
+    <string name="schedule_row_done">Done</string>
+    <string name="schedule_reset_progress">Reset progress</string>
+    <string name="schedule_view_title">Schedule view page</string>
+    <string name="schedule_view_description">A read-only web page of the schedule for others on your network to follow the service. No API key is needed to open it.</string>
+    <string name="schedule_view_copy">Copy the schedule page address</string>
+    <string name="schedule_view_show_qr">Show the schedule page QR code</string>
+    <string name="schedule_view_qr_title">Follow the schedule</string>
     <string name="server_url_next_address">Show the next network address</string>
     <string name="server_url_interface">Network: %1$s</string>
     <string name="max_media_upload_minutes">≈ %1$d min of HD video</string>

@@ -130,6 +130,10 @@ fun ServerSettingsTab(
         companionServer.updateFileUploadEnabled(settings.serverSettings.fileUploadEnabled)
     }
 
+    LaunchedEffect(settings.serverSettings.scheduleViewEnabled) {
+        companionServer.scheduleViewEnabled = settings.serverSettings.scheduleViewEnabled
+    }
+
     LaunchedEffect(settings.serverSettings.maxMediaUploadMb) {
         companionServer.updateMaxMediaUploadMb(settings.serverSettings.maxMediaUploadMb)
     }
@@ -306,6 +310,12 @@ private fun ServerCard(
             copyText = copyText,
         )
         FileUploadSection(settings = settings, onSettingsChange = onSettingsChange)
+        ScheduleViewSection(
+            settings = settings,
+            onSettingsChange = onSettingsChange,
+            serverUrl = if (isRunning) serverUrl else "",
+            copyText = copyText,
+        )
     }
 }
 

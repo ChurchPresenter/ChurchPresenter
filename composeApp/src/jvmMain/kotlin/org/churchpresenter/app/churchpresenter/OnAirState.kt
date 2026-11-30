@@ -74,6 +74,41 @@ internal fun scheduleRowOnAir(item: ScheduleItem, state: OnAirState): Boolean = 
     is ScheduleItem.LabelItem, is ScheduleItem.CueItem, is ScheduleItem.MinistryItem -> false
 }
 
+/**
+ * Whether [item], already live, is still what the outputs show. As [scheduleRowOnAir], except that
+ * a Bible row stays on while any verse inside its range is up.
+ */
+internal fun scheduleRowStillOnAir(item: ScheduleItem, state: OnAirState): Boolean =
+    scheduleRowOnAir(item, state) ||
+        item is ScheduleItem.BibleVerseItem && Presenting.BIBLE in state.content &&
+        item.bookName == state.verseBook && item.chapter == state.verseChapter &&
+        state.verseNumber in rangeVerses(item)
+
+/**
+ * Whether what the outputs show is enough to call [item] live. The row the Schedule itself put up
+ * ([liveRowId]) goes by [scheduleRowOnAir]; another must also match a song's title, as numbers
+ * repeat between songbooks, and is never a timer, which would match any announcement.
+ */
+internal fun scheduleRowTakesAir(item: ScheduleItem, state: OnAirState, liveRowId: String?): Boolean {
+    if (!scheduleRowOnAir(item, state)) return false
+    if (item.id == liveRowId) return true
+    return when (item) {
+        is ScheduleItem.SongItem ->
+            state.songTitle.isBlank() || item.title.equals(state.songTitle, ignoreCase = true)
+        is ScheduleItem.AnnouncementItem -> !item.isTimer
+        else -> true
+    }
+}
+
+/** The verses a row covers: "16-18", "16,18" or its one verse. */
+private fun rangeVerses(item: ScheduleItem.BibleVerseItem): Set<Int> {
+    val listed = item.verseRange.split(',').flatMap { part ->
+        val ends = part.split('-').mapNotNull { it.trim().toIntOrNull() }
+        if (ends.isEmpty()) emptyList() else (ends.first()..ends.last()).toList()
+    }
+    return listed.toSet() + item.verseNumber
+}
+
 private fun sameSong(item: ScheduleItem.SongItem, state: OnAirState): Boolean =
     if (item.songNumber > 0 && state.songNumber > 0) {
         item.songNumber == state.songNumber

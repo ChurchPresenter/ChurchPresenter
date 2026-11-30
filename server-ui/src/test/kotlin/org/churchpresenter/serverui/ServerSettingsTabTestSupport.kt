@@ -191,7 +191,8 @@ internal object Switch {
     const val ENABLE = 0
     const val API_KEY = 1
     const val FILE_UPLOAD = 2
-    const val COUNT = 3
+    const val SCHEDULE_VIEW = 3
+    const val COUNT = 4
 }
 
 internal fun ComposeUiTest.serverSwitches(): SemanticsNodeInteractionCollection =

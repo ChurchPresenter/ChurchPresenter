@@ -33,3 +33,7 @@ internal fun qaVotingPageHtml(): String = qaVotingPage
 internal fun qaAdminPageHtml(): String = qaAdminPage
 
 internal fun presentationRemotePageHtml(): String = presentationRemotePage
+
+private val scheduleViewPage by lazy { companionResource("schedule-view.html") }
+
+internal fun scheduleViewPageHtml(): String = scheduleViewPage
