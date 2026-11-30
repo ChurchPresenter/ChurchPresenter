@@ -61,6 +61,7 @@ fun AppSongEditor(
             onUseFullEditor = { typed -> switchEditor(simple = false, typed) },
             saveError = request.saveError,
             folderPrompt = request.folderPrompt,
+            appSettings = appSettings,
             windowContent = { content -> GuideSpotlightHost(Modifier.fillMaxSize()) { content() } },
         )
         return

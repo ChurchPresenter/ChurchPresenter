@@ -26,6 +26,9 @@ internal class SimpleSongState(private val song: SongItem) {
     var lyrics by mutableStateOf(simpleTextOf(song.lyrics))
         private set
 
+    /** The song's own font, size, colour and styles, as the formatting bar sets them. */
+    var look by mutableStateOf(song.textOverrides)
+
     val originalSongbook: String = song.songbook
 
     fun editTitle(value: String) {
@@ -52,6 +55,7 @@ internal class SimpleSongState(private val song: SongItem) {
             author = author.trim(),
             ccliNumber = ccli.trim(),
             lyrics = fileLyrics,
+            textOverrides = look,
             sectionOrder = orderKeysStillWritten(song.sectionOrder, fileLyrics, title, number),
             sectionNotes = sectionNotesStillWritten(song.sectionNotes, fileLyrics, title, number),
         )

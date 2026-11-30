@@ -5024,4 +5024,10 @@
     <string name="song_folder_needed">This song cannot be saved yet: no songs folder has been set. Songs are kept as files in that folder, so it has to be chosen before any song can be saved. Choose the folder now and the song will be saved into it. You can change it later in Settings, System.</string>
     <string name="song_folder_choose">Choose folder…</string>
     <string name="song_folder_choose_title">Choose your songs folder</string>
+    <string name="song_format_auto_size">Auto resize</string>
+    <string name="song_format_reset">Reset styles</string>
+    <string name="song_editor_words">Words</string>
+    <string name="song_editor_slides">Slides</string>
+    <string name="song_editor_ok">OK</string>
+    <string name="song_editor_no_preview">Type the words on the left and the selected slide shows here as the projector will show it.</string>
 </resources>
