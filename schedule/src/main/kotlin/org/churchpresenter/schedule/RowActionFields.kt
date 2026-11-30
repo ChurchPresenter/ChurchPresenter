@@ -79,7 +79,7 @@ fun RowActionFields(
                 onChange(action.copy(query = it))
             }
             is Action.SongLanguageOrder -> SongLanguageOrderFields(action, choices.songLanguages, onChange)
-            is Action.OpenPictures, is Action.ShowPictures, is Action.ShowPicture, is Action.PictureSlideshow,
+            is Action.OpenPictures, is Action.ShowPictures, is Action.ShowPicture, is Action.PlaySlideshow,
             is Action.OpenPresentation, is Action.ShowPresentation, is Action.GoToSlide, is Action.PresentationPlay,
             is Action.PresentationLoop,
             -> SlideFields(action, onChange)

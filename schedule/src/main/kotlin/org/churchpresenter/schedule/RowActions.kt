@@ -45,7 +45,9 @@ import org.churchpresenter.strings.generated.resources.action_show_pictures
 import org.churchpresenter.strings.generated.resources.action_show_picture
 import org.churchpresenter.strings.generated.resources.action_next_picture
 import org.churchpresenter.strings.generated.resources.action_previous_picture
-import org.churchpresenter.strings.generated.resources.action_picture_slideshow
+import org.churchpresenter.strings.generated.resources.action_slideshow_play
+import org.churchpresenter.strings.generated.resources.action_slideshow_pause
+import org.churchpresenter.strings.generated.resources.action_slideshow_toggle
 import org.churchpresenter.strings.generated.resources.action_open_presentation
 import org.churchpresenter.strings.generated.resources.action_show_presentation
 import org.churchpresenter.strings.generated.resources.action_go_to_slide
@@ -151,7 +153,9 @@ enum class ActionKind(val label: StringResource) {
     SHOW_PICTURE(Res.string.action_show_picture),
     NEXT_PICTURE(Res.string.action_next_picture),
     PREVIOUS_PICTURE(Res.string.action_previous_picture),
-    PICTURE_SLIDESHOW(Res.string.action_picture_slideshow),
+    SLIDESHOW_PLAY(Res.string.action_slideshow_play),
+    SLIDESHOW_PAUSE(Res.string.action_slideshow_pause),
+    SLIDESHOW_TOGGLE(Res.string.action_slideshow_toggle),
     OPEN_PRESENTATION(Res.string.action_open_presentation),
     SHOW_PRESENTATION(Res.string.action_show_presentation),
     GO_TO_SLIDE(Res.string.action_go_to_slide),
@@ -205,7 +209,9 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.SHOW_PICTURE -> Action.ShowPicture()
     ActionKind.NEXT_PICTURE -> Action.StepPicture(forward = true)
     ActionKind.PREVIOUS_PICTURE -> Action.StepPicture(forward = false)
-    ActionKind.PICTURE_SLIDESHOW -> Action.PictureSlideshow()
+    ActionKind.SLIDESHOW_PLAY -> Action.PlaySlideshow()
+    ActionKind.SLIDESHOW_PAUSE -> Action.PauseSlideshow
+    ActionKind.SLIDESHOW_TOGGLE -> Action.ToggleSlideshow
     ActionKind.OPEN_PRESENTATION -> Action.OpenPresentation()
     ActionKind.SHOW_PRESENTATION -> Action.ShowPresentation()
     ActionKind.GO_TO_SLIDE -> Action.GoToSlide()
@@ -256,7 +262,9 @@ val Action.kind: ActionKind?
         is Action.ShowPictures -> ActionKind.SHOW_PICTURES
         is Action.ShowPicture -> ActionKind.SHOW_PICTURE
         is Action.StepPicture -> if (forward) ActionKind.NEXT_PICTURE else ActionKind.PREVIOUS_PICTURE
-        is Action.PictureSlideshow -> ActionKind.PICTURE_SLIDESHOW
+        is Action.PlaySlideshow -> ActionKind.SLIDESHOW_PLAY
+        Action.PauseSlideshow -> ActionKind.SLIDESHOW_PAUSE
+        Action.ToggleSlideshow -> ActionKind.SLIDESHOW_TOGGLE
         is Action.OpenPresentation -> ActionKind.OPEN_PRESENTATION
         is Action.ShowPresentation -> ActionKind.SHOW_PRESENTATION
         is Action.GoToSlide -> ActionKind.GO_TO_SLIDE
@@ -316,7 +324,7 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.ShowPresentation -> pathName(action.file)
         is Action.ShowPicture -> (action.index + 1).toString()
         is Action.GoToSlide -> (action.index + 1).toString()
-        is Action.PictureSlideshow -> playLabel(action.play)
+        is Action.PlaySlideshow -> slideshowSummary(action)
         is Action.PresentationPlay -> playLabel(action.play)
         is Action.PresentationLoop -> switchLabel(action.on)
         is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }

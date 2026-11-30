@@ -51,7 +51,7 @@ internal fun SlideFields(action: Action, onChange: (Action) -> Unit) {
         is Action.GoToSlide -> CountField(stringResource(Res.string.action_field_slide), action.index) {
             onChange(action.copy(index = it))
         }
-        is Action.PictureSlideshow -> PlayPicker(action.play) { onChange(action.copy(play = it)) }
+        is Action.PlaySlideshow -> SlideshowFields(action, onChange)
         is Action.PresentationPlay -> PlayPicker(action.play) { onChange(action.copy(play = it)) }
         is Action.PresentationLoop -> Picker(
             stringResource(Res.string.action_field_loop),

@@ -212,10 +212,29 @@ sealed interface Action {
     @SerialName("pictureStep")
     data class StepPicture(val forward: Boolean = true) : Action
 
-    /** Plays the picture slideshow, pauses it, or -- null -- toggles it. */
+    /**
+     * Plays the picture slideshow: looping or not, [interval] seconds a picture, [transitionMs] from
+     * one to the next with [animation] (an `AnimationType` name). Each one left null keeps what the
+     * Pictures tab has.
+     */
     @Serializable
-    @SerialName("slideshow")
-    data class PictureSlideshow(val play: Boolean? = null) : Action
+    @SerialName("slideshowPlay")
+    data class PlaySlideshow(
+        val loop: Boolean? = null,
+        val interval: Double? = null,
+        val transitionMs: Int? = null,
+        val animation: String? = null,
+    ) : Action
+
+    /** Pauses the picture slideshow. */
+    @Serializable
+    @SerialName("slideshowPause")
+    data object PauseSlideshow : Action
+
+    /** Plays the picture slideshow when it is paused, and pauses it when it is playing. */
+    @Serializable
+    @SerialName("slideshowToggle")
+    data object ToggleSlideshow : Action
 
     /** Opens the deck [file] in the Presentation tab, as a schedule row does; nothing goes live. */
     @Serializable

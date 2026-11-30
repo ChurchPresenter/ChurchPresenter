@@ -36,6 +36,7 @@ import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.showcontrol.ShowHost
 import java.io.File
 import java.util.UUID
+import org.churchpresenter.core.models.presentation.AnimationType
 import java.time.LocalTime
 
 /**
@@ -284,7 +285,20 @@ internal class AppShowHost(
 
     override suspend fun stepPicture(forward: Boolean) = outlets.slideCommand(SlideCommand.StepPicture(forward))
 
-    override suspend fun pictureSlideshow(play: Boolean?) = outlets.slideCommand(SlideCommand.Slideshow(play))
+    override suspend fun playSlideshow(action: Action.PlaySlideshow) = outlets.slideCommand(
+        SlideCommand.PlaySlideshow(
+            SlideshowSettings(
+                loop = action.loop,
+                interval = action.interval?.takeIf { it > 0 }?.toFloat(),
+                transitionMs = action.transitionMs?.takeIf { it >= 0 }?.toFloat(),
+                animation = action.animation?.let { name -> AnimationType.entries.firstOrNull { it.name == name } },
+            ),
+        ),
+    )
+
+    override suspend fun pauseSlideshow() = outlets.slideCommand(SlideCommand.Slideshow(play = false))
+
+    override suspend fun toggleSlideshow() = outlets.slideCommand(SlideCommand.Slideshow(play = null))
 
     override suspend fun openPresentation(file: String) = outlets.openItem(deckAt(file))
 

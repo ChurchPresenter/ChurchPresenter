@@ -145,7 +145,9 @@ this build does not know is kept and skipped.
 | `showPictures` | `folder` | Puts that picture folder live from its first picture |
 | `picture` | `index` (from 0) | Puts that picture of the open folder live |
 | `pictureStep` | `forward` (true or false) | Steps to the next or previous picture |
-| `slideshow` | `play` (true, false, or absent to toggle) | Plays or pauses the picture slideshow |
+| `slideshowPlay` | `loop`, `interval` (seconds), `transitionMs`, `animation` (`CROSSFADE`, `FADE`, `SLIDE_LEFT`, `SLIDE_RIGHT`, `NONE`); each absent keeps the Pictures tab's | Plays the picture slideshow |
+| `slideshowPause` | -- | Pauses the picture slideshow |
+| `slideshowToggle` | -- | Plays the picture slideshow, or pauses it when it is playing |
 | `presentation` | `file` | Opens that deck in the Presentation tab; nothing goes live |
 | `showPresentation` | `file` | Puts that deck live from its first slide |
 | `slide` | `index` (from 0) | Puts that slide of the open deck live |

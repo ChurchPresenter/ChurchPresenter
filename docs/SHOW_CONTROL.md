@@ -132,7 +132,9 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `showPictures` | folder | Puts that picture folder live from its first picture |
 | `picture` | picture number | Puts that picture of the open folder live |
 | `pictureStep` | forward or back | Steps to the next or previous picture |
-| `slideshow` | play, pause or toggle | Plays or pauses the picture slideshow |
+| `slideshowPlay` | loop, interval, transition, animation | Plays the picture slideshow |
+| `slideshowPause` | -- | Pauses the picture slideshow |
+| `slideshowToggle` | -- | Plays the picture slideshow, or pauses it when it is playing |
 | `presentation` | file | Opens that deck in the Presentation tab; nothing goes live |
 | `showPresentation` | file | Puts that deck live from its first slide |
 | `slide` | slide number | Puts that slide of the open deck live |

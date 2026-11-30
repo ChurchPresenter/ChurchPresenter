@@ -4160,7 +4160,9 @@
     <string name="action_show_picture">Show picture</string>
     <string name="action_next_picture">Next picture</string>
     <string name="action_previous_picture">Previous picture</string>
-    <string name="action_picture_slideshow">Slideshow play / pause</string>
+    <string name="action_slideshow_play">Play slideshow</string>
+    <string name="action_slideshow_pause">Pause slideshow</string>
+    <string name="action_slideshow_toggle">Play / pause slideshow</string>
     <string name="action_open_presentation">Open presentation</string>
     <string name="action_show_presentation">Show presentation</string>
     <string name="action_go_to_slide">Go to slide</string>
@@ -4210,6 +4212,10 @@
     <string name="action_field_slide">Slide</string>
     <string name="action_field_playback">Playback</string>
     <string name="action_field_loop">Loop</string>
+    <string name="action_field_interval">Seconds a picture</string>
+    <string name="action_field_transition">Transition (ms)</string>
+    <string name="action_field_animation">Animation</string>
+    <string name="action_keep_setting">As set in the tab</string>
     <string name="action_choose_presentation">Choose a presentation</string>
     <string name="action_field_key">Key</string>
     <string name="action_key_downstream">Downstream</string>

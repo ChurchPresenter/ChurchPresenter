@@ -1,5 +1,15 @@
 package org.churchpresenter.app.churchpresenter.remote
 
+import org.churchpresenter.core.models.presentation.AnimationType
+
+/** How a slideshow plays: loop, seconds a picture, transition time and animation; null keeps the tab's. */
+data class SlideshowSettings(
+    val loop: Boolean? = null,
+    val interval: Float? = null,
+    val transitionMs: Float? = null,
+    val animation: AnimationType? = null,
+)
+
 /** What a show-control step asks of the Pictures or Presentation tab, carried out by the main screen. */
 sealed interface SlideCommand {
     data class ShowPicture(val index: Int) : SlideCommand
@@ -7,6 +17,9 @@ sealed interface SlideCommand {
 
     /** Plays, pauses, or -- null -- toggles the picture slideshow. */
     data class Slideshow(val play: Boolean?) : SlideCommand
+
+    /** Plays the picture slideshow with what [settings] sets; what it leaves null stays as the tab has it. */
+    data class PlaySlideshow(val settings: SlideshowSettings) : SlideCommand
     data class GoToSlide(val index: Int) : SlideCommand
     data class StepSlide(val forward: Boolean) : SlideCommand
 

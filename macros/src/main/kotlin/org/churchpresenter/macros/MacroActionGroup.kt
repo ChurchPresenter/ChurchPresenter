@@ -90,7 +90,8 @@ enum class MacroActionGroup(
         Color(0xFF26361C),
         listOf(
             ActionKind.OPEN_PICTURES, ActionKind.SHOW_PICTURES, ActionKind.SHOW_PICTURE,
-            ActionKind.NEXT_PICTURE, ActionKind.PREVIOUS_PICTURE, ActionKind.PICTURE_SLIDESHOW,
+            ActionKind.NEXT_PICTURE, ActionKind.PREVIOUS_PICTURE, ActionKind.SLIDESHOW_PLAY,
+            ActionKind.SLIDESHOW_PAUSE, ActionKind.SLIDESHOW_TOGGLE,
         ),
         // Not built yet: Shuffle.
     ),

@@ -86,7 +86,10 @@ class ActionRunnerTest {
         override suspend fun showPictures(folder: String) = note("showPictures:$folder")
         override suspend fun showPicture(index: Int) = note("picture:$index")
         override suspend fun stepPicture(forward: Boolean) = note("pictureStep:$forward")
-        override suspend fun pictureSlideshow(play: Boolean?) = note("slideshow:$play")
+        override suspend fun playSlideshow(action: Action.PlaySlideshow) =
+            note("slideshowPlay:${action.loop}/${action.interval}/${action.transitionMs}/${action.animation}")
+        override suspend fun pauseSlideshow() = note("slideshowPause")
+        override suspend fun toggleSlideshow() = note("slideshowToggle")
         override suspend fun openPresentation(file: String) = note("presentation:$file")
         override suspend fun showPresentation(file: String) = note("showPresentation:$file")
         override suspend fun goToSlide(index: Int) = note("slide:$index")
@@ -122,7 +125,8 @@ class ActionRunnerTest {
                 Action.SearchSongs("grace"), Action.SongSection(forward = false), Action.SongTitle,
                 Action.SongLanguageOrder(listOf(1, 0)), Action.CycleSongLanguage(), Action.FilterSongbook("Hymns"),
                 Action.OpenPictures("/p"), Action.ShowPictures("/p"), Action.ShowPicture(2), Action.StepPicture(),
-                Action.PictureSlideshow(play = true), Action.OpenPresentation("/d.pptx"),
+                Action.PlaySlideshow(loop = true, interval = 4.0, transitionMs = 300, animation = "FADE"),
+                Action.PauseSlideshow, Action.ToggleSlideshow, Action.OpenPresentation("/d.pptx"),
                 Action.ShowPresentation("/d.pptx"), Action.GoToSlide(3), Action.StepSlide(forward = false),
                 Action.PresentationPlay(), Action.PresentationLoop(on = false),
             ),
@@ -136,7 +140,8 @@ class ActionRunnerTest {
                 "tab:SONGS", "bibleOrder:a.spb,b.spb", "bibleCycle:false", "bibleSwap",
                 "bibleSearch:love", "passage:Psalm 23:1-6", "song:123", "songSearch:grace", "songSection:false",
                 "songTitle", "songLanguageOrder:[1, 0]", "songLanguageCycle:true", "songbook:Hymns",
-                "pictures:/p", "showPictures:/p", "picture:2", "pictureStep:true", "slideshow:true",
+                "pictures:/p", "showPictures:/p", "picture:2", "pictureStep:true",
+                "slideshowPlay:true/4.0/300/FADE", "slideshowPause", "slideshowToggle",
                 "presentation:/d.pptx", "showPresentation:/d.pptx", "slide:3", "slideStep:false",
                 "presentationPlay:null", "presentationLoop:false",
             ).map { "$it@0" },
