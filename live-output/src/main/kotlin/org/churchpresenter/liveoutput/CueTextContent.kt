@@ -42,6 +42,7 @@ internal fun BibleCue(surface: OutputSurface) {
         crossfadeEnabled = appSettings.bibleSettings.crossfade,
         bibleTranslations = profile.bibleTranslations,
         drawsBackground = false,
+        cut = presenterManager.interruptedClearCuts.intValue,
     )
 }
 
@@ -70,6 +71,7 @@ internal fun SongCue(surface: OutputSurface) {
         languageOverride = profile.songMode,
         languageSelection = profile.songTranslations,
         drawsBackground = false,
+        cut = presenterManager.interruptedClearCuts.intValue,
     )
 }
 

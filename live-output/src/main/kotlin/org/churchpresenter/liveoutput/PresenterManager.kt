@@ -176,6 +176,11 @@ class PresenterManager private constructor(
 
     internal val operatorClearCount = mutableIntStateOf(0)
 
+    /** How many times going live has replaced what a clear was fading out -- see [cutOverInterruptedClear]. */
+    val interruptedClearCuts: IntState get() = interruptedClearCutCount
+
+    internal val interruptedClearCutCount = mutableIntStateOf(0)
+
     /** The song or Bible text whose words were cleared with its background left up -- see [clearTextOnly]. */
     internal val textClearedFor = mutableStateOf<Any?>(null)
 
@@ -224,6 +229,7 @@ class PresenterManager private constructor(
 
     /** Puts [mode] on the slide layers, leaving the overlays as they are, and records [lastLive]. */
     internal fun putSlide(mode: Presenting, lastLive: Presenting) {
+        if (isClearing(mode)) cutOverInterruptedClear(mode)
         context.lastLive.value = lastLive
         if (context.slideMode.value != mode) {
             CrashReporter.setTag("presenting", mode.name)

@@ -111,6 +111,8 @@ fun SongPresenter(
      * background layer instead ([SongSlideBackground]); a lower third's band is drawn either way.
      */
     drawsBackground: Boolean = true,
+    /** Changes when a new slide replaces one a clear was fading out, which is then not crossfaded from. */
+    cut: Int = 0,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     // The song's own font, size and colours, over the profile's — see [withTextOverrides].
@@ -136,6 +138,7 @@ fun SongPresenter(
         languageSelection = languageSelection,
         showChords = showChords,
         resources = rememberSongLookResources(ss, isLowerThird, isKey),
+        cut = cut,
     )
     with(look) {
         // A title slide with a Lottie of its own plays it instead (#971): in the band's place on a

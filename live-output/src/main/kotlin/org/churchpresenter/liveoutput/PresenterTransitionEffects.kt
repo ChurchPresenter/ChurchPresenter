@@ -110,7 +110,11 @@ LaunchedEffect(slideContent, bibleTemplate, songTemplate) {
 // walks through every verse an operator skimmed past.
 LaunchedEffect(presenterManager, bibleTemplate) {
     snapshotFlow {
-        BibleBandTarget(presenterManager.selectedVerses.value, presenterManager.bibleHold.value)
+        BibleBandTarget(
+            presenterManager.selectedVerses.value,
+            presenterManager.bibleHold.value,
+            presenterManager.isClearing(Presenting.BIBLE),
+        )
     }.collect { target -> presenterManager.applyBibleTarget(target, bibleTemplate) }
 }
 
@@ -122,8 +126,11 @@ LaunchedEffect(presenterManager, songTemplate, titleTemplate, songBandLineMode) 
             presenterManager.lyricSectionVersion.value,
             presenterManager.bandLineIndex(songBandLineMode),
             presenterManager.liveSongPosition(),
+            presenterManager.isClearing(Presenting.LYRICS),
         )
     }.collect { target ->
+        // Held while a clear fades the song out; it comes round again when the fade ends or is withdrawn.
+        if (target.clearing) return@collect
         // A move within what is already displayed -- a line the band does not draw, or the
         // section list re-sent -- only follows the position: no swap, and no reset of a fade.
         if (applied?.copy(position = target.position) == target) {
@@ -157,8 +164,11 @@ LaunchedEffect(announcementText) {
 }
 }
 
-/** What the Bible band should be showing, and whether hold is staging the selection instead. */
-internal data class BibleBandTarget(val verses: List<SelectedVerse>, val hold: Boolean)
+/**
+ * What the Bible band should be showing, whether hold is staging the selection instead, and whether
+ * a clear is fading the verses on air out, which keeps them as they are until it ends.
+ */
+internal data class BibleBandTarget(val verses: List<SelectedVerse>, val hold: Boolean, val clearing: Boolean = false)
 
 /**
  * What the song band should be showing. The version makes re-picking the same section a change;
@@ -169,6 +179,7 @@ internal data class SongBandTarget(
     val version: Int,
     val lineIndex: Int,
     val position: DisplayedSongPosition,
+    val clearing: Boolean = false,
 )
 
 /** Moves the output to [selectedImagePath] by the configured picture transition. */
@@ -330,8 +341,26 @@ private suspend fun showAnnouncementText(
 /**
  * Takes the live content down: the band plays its exit when [template] is one and the mode is not
  * locked to a screen, the classic outputs fade where their settings fade, and then nothing is live.
+ * A clear withdrawn part way -- something went live again -- leaves everything as it was.
  */
 private suspend fun clearDisplay(
+    presenterManager: PresenterManager,
+    appSettings: AppSettings,
+    template: BibleLottieTemplate?,
+    titleTemplate: BibleLottieTemplate?,
+) {
+    try {
+        playClear(presenterManager, appSettings, template, titleTemplate)
+        if (presenterManager.clearDisplayRequested.value) presenterManager.setPresentingMode(Presenting.NONE)
+    } finally {
+        // Here rather than where the clear is withdrawn: the animation can write one more frame
+        // after that, and this runs once it has stopped.
+        if (!presenterManager.clearDisplayRequested.value) presenterManager.restoreAfterWithdrawnClear()
+    }
+}
+
+/** The way out the content on air takes when it is cleared. */
+private suspend fun playClear(
     presenterManager: PresenterManager,
     appSettings: AppSettings,
     template: BibleLottieTemplate?,
@@ -340,10 +369,7 @@ private suspend fun clearDisplay(
     val mode = presenterManager.slideContent.value
     val modeIsLocked = isAnyScreenLockedTo(presenterManager.screenLocks.value, mode)
     // A title slide playing its own Lottie leaves by that Lottie's way out, and nothing else fades.
-    if (!modeIsLocked && presenterManager.playTitleSlideOut(titleTemplate)) {
-        presenterManager.setPresentingMode(Presenting.NONE)
-        return
-    }
+    if (!modeIsLocked && presenterManager.playTitleSlideOut(titleTemplate)) return
     // The fade is one clock for every output, so it follows the profile the main window does.
     val operatorBible = appSettings.operatorBibleSettings()
     val operatorSongs = appSettings.operatorSongSettings()
@@ -364,5 +390,4 @@ private suspend fun clearDisplay(
             }
         }
     }
-    presenterManager.setPresentingMode(Presenting.NONE)
 }

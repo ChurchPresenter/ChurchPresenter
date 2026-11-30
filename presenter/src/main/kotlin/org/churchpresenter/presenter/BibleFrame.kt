@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.utils.Constants
@@ -345,24 +346,49 @@ private fun BibleFrame.BibleTextArea() {
 @Composable
 private fun BoxScope.BibleVerseTransition(frame: BibleFrame, innerModifier: Modifier) {
     with(frame) {
-        val layers = rememberFadeLayers(
-            target = effectiveVerses,
-            crossfade = crossfadeEnabled,
-            durationMs = bs.transitionDuration.toInt().coerceAtLeast(100),
-            samePage = { _, _ -> false },
-        )
+        // A cut starts the layers afresh on the new verses, with nothing to crossfade from.
+        val layers = key(style.look.cut) {
+            rememberFadeLayers(
+                target = BibleCrossfadePage(effectiveVerses, appSettings),
+                crossfade = crossfadeEnabled,
+                durationMs = bs.transitionDuration.toInt().coerceAtLeast(100),
+                // The same verses restyled are drawn in place, not faded in again.
+                samePage = { shown, next -> shown.verses == next.verses },
+            )
+        }
         Box(modifier = Modifier.matchParentSize().graphicsLayer { alpha = transitionAlpha }) {
             for (layer in layers) {
                 key(layer) {
-                    val verses = layer.page
+                    val page = layer.page
+                    val layerFrame = forPage(page)
                     Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = layer.alpha }) {
-                        TextContent(verses, innerModifier)
+                        layerFrame.TextContent(page.verses, innerModifier)
                     }
-                    VerseBoxes(verses, layer.alpha)
+                    layerFrame.VerseBoxes(page.verses, layer.alpha)
                 }
             }
         }
     }
+}
+
+/** One page of a verse crossfade: the verses, and the settings they were drawn with. */
+internal data class BibleCrossfadePage(val verses: List<SelectedVerse>, val appSettings: AppSettings)
+
+/**
+ * The frame [page] is drawn in: this one, or -- for a page outgoing after the settings changed --
+ * one styled as it was, so the old verses do not change size on their way out.
+ */
+@Composable
+private fun BibleFrame.forPage(page: BibleCrossfadePage): BibleFrame {
+    if (page.appSettings == appSettings) return this
+    val look = style.look.forPage(page)
+    val pageStyle = BibleStyle(
+        look,
+        look.rememberBibleFonts(),
+        look.rememberBibleColors(look.isKey),
+        look.rememberBiblePainters(),
+    )
+    return BibleFrame(pageStyle, backdrop, blurRadius, density, maxWidth, maxHeight, textMeasurer)
 }
 
 /**
