@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleengine.engine
 
+import org.churchpresenter.diagnostics.LogRetention
 import org.churchpresenter.bibleengine.Config
 import java.io.File
 import java.time.Instant
@@ -19,7 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * session-keyed file and appends (no fragmentation), and a fresh `sessionId` (STT restart mid-CP)
  * rolls subsequent writes to a new file. Each distinct file gets exactly one session header.
  *
- * Files older than [MAX_AGE_DAYS] are pruned once per process for size control. Best-effort; never
+ * Files past [LogRetention.days] are pruned once per process for size control. Best-effort; never
  * throws into the detection path.
  *
  * [logCandidate] writes built-but-not-emitted near-misses to a parallel `candidate-log-*.jsonl`
@@ -36,7 +37,6 @@ object DetectionLogger {
     // detection engine, so the filename is bound only at first write — by which time STT has connected.
     @Volatile var sessionId: String? = null
 
-    private const val MAX_AGE_DAYS = 30L
     private const val DRAIN_POLL_MS = 5L
     private const val BASE_PREFIX = "detection-log-"
     private const val CANDIDATE_PREFIX = "candidate-log-"
@@ -94,11 +94,11 @@ object DetectionLogger {
         return File(parent, "$prefix$suffix.jsonl")
     }
 
-    /** Deletes dated detection + candidate + sticky logs older than [MAX_AGE_DAYS] in [dir]. Once per process. */
+    /** Deletes dated detection, candidate and sticky logs past [LogRetention.days] in [dir], once per run. */
     private fun cleanupOldLogsOnce(dir: File?) {
-        if (dir == null || !cleanedUp.compareAndSet(false, true)) return
+        val cutoff = LogRetention.cutoff()
+        if (dir == null || cutoff == null || !cleanedUp.compareAndSet(false, true)) return
         runCatching {
-            val cutoff = System.currentTimeMillis() - MAX_AGE_DAYS * 24 * 60 * 60 * 1000
             dir.listFiles()?.forEach { file ->
                 if (isExpiredLog(file, cutoff)) file.delete()
             }

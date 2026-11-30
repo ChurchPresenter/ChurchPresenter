@@ -230,10 +230,7 @@ class BibleEngineClient(
                 val configured = obj.optBoolean("sttConfigured", true)
                 _engineSttConnected.value = if (!configured) true else obj.optBoolean("sttConnected", false)
             }
-            "version_detected" -> onVersion(
-                if (obj.isNull("version")) null
-                else obj.optString("version").takeIf { it.isNotEmpty() }
-            )
+            "version_detected" -> onVersion(versionLabel(obj, "version", "shares"))
             else -> if (type.startsWith("scripture.")) handleScripture(obj)
         }
     }
@@ -269,8 +266,7 @@ class BibleEngineClient(
                 tracks = tracks,
                 // The id and confidence the engine also sends are deliberately not parsed: they exist
                 // for the engine's own training log, and nothing on this side consumes them.
-                detectedVersion = if (obj.isNull("detectedVersion")) null
-                                  else obj.optString("detectedVersion").takeIf { it.isNotEmpty() },
+                detectedVersion = versionLabel(obj, "detectedVersion", "detectedVersionShares"),
             )
         )
     }

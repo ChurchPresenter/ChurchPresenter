@@ -1,5 +1,6 @@
 package org.churchpresenter.server
 
+import org.churchpresenter.diagnostics.LogRetention
 import java.io.File
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -22,7 +23,7 @@ enum class InstanceLinkLogSide { PRIMARY, FOLLOWER }
  * without re-instrumenting by hand each time.
  *
  * Same shape as CrashReporter/TrainingDataLogger: hand-rolled JSONL (no serialization library),
- * best-effort (every write wrapped in `runCatching`), and files older than [MAX_AGE_DAYS] deleted
+ * best-effort (every write wrapped in `runCatching`), and files past [LogRetention.days] deleted
  * once per process. A line is built where [log] is called, its timestamp with it, and written by one
  * thread of the logger's own: the primary logs from the event thread while something is live, and a
  * call never waits on the disk. A line still queued when the process is killed is lost.
@@ -32,7 +33,6 @@ enum class InstanceLinkLogSide { PRIMARY, FOLLOWER }
  */
 object InstanceLinkLogger {
 
-    private const val MAX_AGE_DAYS = 30L
     private const val FILE_PREFIX = "instance-link_"
 
     private val cleanedUp = AtomicBoolean(false)
@@ -101,13 +101,13 @@ object InstanceLinkLogger {
         s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ")
 
     /**
-     * Deletes instance-link log files older than [MAX_AGE_DAYS]. Runs at most once per process (first
+     * Deletes instance-link log files past [LogRetention.days]. Runs at most once per process (first
      * write triggers it). Mirrors CrashReporter's/TrainingDataLogger's age-based cleanup. Best-effort.
      */
     private fun cleanupOldLogsOnce() {
-        if (!cleanedUp.compareAndSet(false, true)) return
+        val cutoff = LogRetention.cutoff()
+        if (cutoff == null || !cleanedUp.compareAndSet(false, true)) return
         runCatching {
-            val cutoff = System.currentTimeMillis() - MAX_AGE_DAYS * 24 * 60 * 60 * 1000
             logDir.listFiles()?.forEach { file ->
                 val dated = file.isFile && file.name.startsWith(FILE_PREFIX) && file.name.endsWith(".jsonl")
                 if (dated && file.lastModified() < cutoff) file.delete()

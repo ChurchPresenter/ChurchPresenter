@@ -264,7 +264,7 @@ internal class BibleTabScope(
      * one-line field lets Enter through -- and the step keys follow.
      */
     fun handleKeyEvent(viewModel: BibleViewModel, event: KeyEvent): Boolean = when {
-        event.type != KeyEventType.KeyDown -> false
+        event.type != KeyEventType.KeyDown || ui.leftOffFocused -> false
         shortcuts.matches(ShortcutAction.SWITCH_SEARCH_LIVE, event) -> {
             switchSearchLive(viewModel)
             true
@@ -345,6 +345,9 @@ internal class BibleTabUiState {
     // True while the caret is in the search box: the arrow keys browse from there, and nothing
     // reaches the output until Go Live.
     var searchFieldFocused by mutableStateOf(false)
+
+    // True while the caret is in the "Left off" note: every key is the note's.
+    var leftOffFocused by mutableStateOf(false)
 
     // True while the tab root itself holds the keyboard -- the only place Go Live on a key may act,
     // because a one-line field lets Enter through to here.

@@ -242,6 +242,11 @@ narrative for anything marked FIXED is in `SESSIONS.md` under that date, not her
 | `chapter-scan` chips are never clicked though usually right | 12/13 TP across 8 services, 0 of 10 accepted | `BibleViewModel` auto-follow tiering | **RESOLVED** — promoted to auto-go-live |
 | `chapter-history` costs precision and earns nothing | 1 TP in 8 services, never accepted, 94 emissions/0 TP in one service | `Config.chapterHistoryEnabled` | **RETIRED** — flag off by default; removing it dropped 2 emissions across 8 services with zero recall loss |
 | `replayEval` compared the matched module's own numbering | ground truth is canonical since the `display*` fields were added; two RST modules here number Psalms differently | `ReplayEval.sameVerse` | **FIXED** — canonical comparison, legacy display rows still matched the old way |
+| A selected bible with a non-ASCII name was silently not indexed | the name composed in settings, decomposed on disk | `SpbLoader.loadSelected`, `SpbVersionCorpus` (`fileNameKey`) | **FIXED** — compared in NFC; an unfound selection is logged. Check a detection-log header's `bibles` before triaging |
+| An opening verb beside a number became Revelation | "Откройте 2 главу", "открываем Лук 17" | `ReferenceWatcher.isOrdinaryStemWord` | **FIXED** — "откр" is taken only as written |
+| «число» read as the book of Numbers | "и число их было велико" | `AMBIGUOUS_BOOK_FORMS` | **FIXED** |
+| STT hears «Псалме» as «Салме», MT renders 1 Samuel | "в Салме 15" | `BookResolver` alias | **FIXED** |
+| The engine does not know what the operator put on screen | a passing cross-reference moves the sticky; a later bare verse is lost | engine ↔ app protocol | **OPEN, measured** |
 
 ### Conventions (decisions, not history)
 

@@ -79,6 +79,7 @@ internal class DetectionRecorder(
             detectedVersion = version?.label,
             detectedVersionId = version?.id,
             detectedVersionConfidence = version?.confidence,
+            detectedVersionShares = version?.shares.orEmpty(),
         )
     }
 

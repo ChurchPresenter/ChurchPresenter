@@ -238,6 +238,16 @@ class BibleDetectionPanelTest {
     }
 
     @Test
+    fun `pressing the version does not also press its row`() =
+        panel(detections = listOf(detection(detectedVersion = "KJV / UKJV"))) { reports ->
+            onNodeWithText("KJV +1").performClick()
+            waitForIdle()
+
+            assertTrue(showsExactly("Likely Bible version"))
+            assertTrue(reports.clicked.isEmpty(), reports.clicked.toString())
+        }
+
+    @Test
     fun `clearing is offered only once there is something to clear`() {
         panel(detections = emptyList()) { _ ->
             assertFalse(hasActionButton("Clear detected references"))

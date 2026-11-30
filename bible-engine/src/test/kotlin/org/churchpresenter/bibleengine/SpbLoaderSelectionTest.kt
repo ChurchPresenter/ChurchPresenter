@@ -3,6 +3,7 @@ package org.churchpresenter.bibleengine
 import org.churchpresenter.bibleengine.bible.SpbLoader
 import java.io.File
 import java.nio.file.Files
+import java.text.Normalizer
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -86,6 +87,20 @@ class SpbLoaderSelectionTest {
         spb("ENG/kjv.spb", "KJV", "alpha")
         val loaded = SpbLoader.loadSelected(listOf("gone/missing.spb", "ENG/kjv.spb"))
         assertEquals(listOf("KJV"), loaded.map { it.abbreviation })
+    }
+
+    @Test fun `a name selects its file whichever Unicode form either side is in`() {
+        // macOS may list a name decomposed while the setting holds it composed, or the reverse.
+        val composed = "RUS_\u0421\u0418\u041d\u041e\u0414\u0410\u041b\u042c\u041d\u042b\u0419.spb"
+        val decomposed = Normalizer.normalize(composed, Normalizer.Form.NFD)
+        for ((onDisk, selected) in listOf(composed to decomposed, decomposed to composed)) {
+            dir.listFiles()?.forEach { it.deleteRecursively() }
+            spb(onDisk, "RST", "beta")
+            spb("sub/$onDisk", "SUB", "gamma")
+
+            assertEquals(listOf("RST"), SpbLoader.loadSelected(listOf(selected)).map { it.abbreviation })
+            assertEquals(listOf("SUB"), SpbLoader.loadSelected(listOf("sub/$selected")).map { it.abbreviation })
+        }
     }
 
     @Test fun `loadAll finds bibles nested in subfolders`() {

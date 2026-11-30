@@ -47,6 +47,7 @@ import org.churchpresenter.statistics.CCLIReportDialog
 import org.churchpresenter.updater.UpdateAvailableDialog
 import org.churchpresenter.settings.answered
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.dialogs.LogRetentionDialog
 
 /** The settings, keyboard-shortcut and theme dialogs. */
 @Composable
@@ -263,6 +264,17 @@ internal fun MainWindowScope.MoreToolWindows() {
                 preferred = appSettings.bibleSettings.stackFiles(),
                 onClose = { showBibleEditorWindow = false },
                 onSaved = { bibleEditsRevision++ },
+            )
+        }
+        if (showLogRetentionDialog && devMode) {
+            LogRetentionDialog(
+                days = appSettings.logRetentionDays,
+                onSelect = { days ->
+                    appSettings = appSettings.copy(logRetentionDays = days)
+                    settingsManager.saveSettings(appSettings)
+                    applyLogRetention(days)
+                },
+                onDismiss = { showLogRetentionDialog = false },
             )
         }
         if (showStyleEditorWindow) {

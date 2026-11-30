@@ -2,6 +2,8 @@
 
 package org.churchpresenter.bibletab.screenshot
 
+import org.churchpresenter.bibletab.onEngineScripture
+import org.churchpresenter.bibletab.EngineScripture
 import org.churchpresenter.bibletab.ctrlClickVerse
 import org.churchpresenter.bibletab.cycleSearchMode
 import org.churchpresenter.bibletab.selectBook
@@ -320,6 +322,37 @@ class BibleTabScreenshotTest {
         vm.selectVerse(2)
         waitUntilAtLeastOneExists(hasText(BibleLabel.CROSS_REFS_EMPTY))
     }
+
+    @Test
+    fun `the detected version popover`() = shoot(
+        "detected_version_popover",
+        stt = connectedStt(),
+        rootIndex = 1,
+    ) { vm ->
+        vm.onEngineScripture(
+            EngineScripture(
+                bookId = 43, chapter = 3, verseStart = 16, verseEnd = null, verseText = "For God so loved the world.",
+                matchType = "explicit", detectedVersion = "NASB 48% / ESV 17% / KJV 11%",
+            ),
+        )
+        waitForIdle()
+        onNodeWithText("NASB +2").performClick()
+        waitForIdle()
+    }
+
+    private fun leftOff(text: String): (AppSettings) -> AppSettings =
+        { it.copy(bibleSettings = it.bibleSettings.copy(showLeftOffNote = true, leftOffNote = text)) }
+
+    @Test
+    fun `the Left off note, empty`() = shoot("left_off_empty", settings = leftOff(""))
+
+    @Test
+    fun `the Left off note filled in`() =
+        shoot("left_off_note", settings = leftOff("Romans 8:17, start at heirs of God"))
+
+    @Test
+    fun `the Left off note in a narrow window`() =
+        shoot("left_off_narrow", settings = leftOff("Romans 8:17"), width = 520.dp)
 
     @Test
     fun `auto-follow panel`() = shoot("auto_follow_panel", stt = connectedStt()) { _ ->

@@ -223,7 +223,7 @@ private fun CrossReferenceCard(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun CrossRefActionButton(
+internal fun CrossRefActionButton(
     tooltipText: String,
     tint: Color,
     onClick: () -> Unit,
