@@ -23,8 +23,14 @@ sealed interface SlideCommand {
     data class GoToSlide(val index: Int) : SlideCommand
     data class StepSlide(val forward: Boolean) : SlideCommand
 
-    /** Plays, pauses, or -- null -- toggles the deck's own timing. */
+    /** Plays, pauses, or -- null -- toggles the deck. */
     data class Play(val play: Boolean?) : SlideCommand
+
+    /** Plays the deck with what [settings] sets; what it leaves null stays as the tab has it. */
+    data class PlayDeck(val settings: SlideshowSettings) : SlideCommand
+
+    /** Closes the deck and clears it from the output, as the tab's Clear does. */
+    data object ClearPresentation : SlideCommand
 
     /** Turns the deck's loop on, off, or -- null -- the other way. */
     data class Loop(val on: Boolean?) : SlideCommand

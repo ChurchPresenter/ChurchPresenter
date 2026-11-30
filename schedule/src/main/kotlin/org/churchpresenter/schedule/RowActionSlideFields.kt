@@ -24,13 +24,13 @@ import org.churchpresenter.strings.generated.resources.action_field_folder
 import org.churchpresenter.strings.generated.resources.action_choose_presentation
 import org.churchpresenter.strings.generated.resources.browse_directory
 import org.churchpresenter.strings.generated.resources.select_folder
+import org.churchpresenter.strings.generated.resources.action_field_blank
+import org.churchpresenter.strings.generated.resources.action_field_interval
+import org.churchpresenter.strings.generated.resources.action_field_interval_slide
 import org.churchpresenter.strings.generated.resources.action_field_loop
 import org.churchpresenter.strings.generated.resources.action_field_picture
-import org.churchpresenter.strings.generated.resources.action_field_playback
 import org.churchpresenter.strings.generated.resources.action_field_presentation
 import org.churchpresenter.strings.generated.resources.action_field_slide
-import org.churchpresenter.strings.generated.resources.action_media_pause
-import org.churchpresenter.strings.generated.resources.action_media_play
 import org.churchpresenter.strings.generated.resources.action_switch_off
 import org.churchpresenter.strings.generated.resources.action_switch_on
 import org.churchpresenter.strings.generated.resources.action_switch_toggle
@@ -51,8 +51,37 @@ internal fun SlideFields(action: Action, onChange: (Action) -> Unit) {
         is Action.GoToSlide -> CountField(stringResource(Res.string.action_field_slide), action.index) {
             onChange(action.copy(index = it))
         }
-        is Action.PlaySlideshow -> SlideshowFields(action, onChange)
-        is Action.PresentationPlay -> PlayPicker(action.play) { onChange(action.copy(play = it)) }
+        is Action.PlaySlideshow -> PlaybackFields(
+            Playback(action.loop, action.interval, action.transitionMs, action.animation),
+            Res.string.action_field_interval,
+        ) { p ->
+            onChange(
+                action.copy(
+                    loop = p.loop,
+                    interval = p.interval,
+                    transitionMs = p.transitionMs,
+                    animation = p.animation,
+                ),
+            )
+        }
+        is Action.PlayPresentation -> PlaybackFields(
+            Playback(action.loop, action.interval, action.transitionMs, action.animation),
+            Res.string.action_field_interval_slide,
+        ) { p ->
+            onChange(
+                action.copy(
+                    loop = p.loop,
+                    interval = p.interval,
+                    transitionMs = p.transitionMs,
+                    animation = p.animation,
+                ),
+            )
+        }
+        is Action.PresentationBlank -> Picker(
+            stringResource(Res.string.action_field_blank),
+            action.on.toString(),
+            listOf(true, false, null).map { it.toString() to switchLabel(it) },
+        ) { onChange(action.copy(on = it.toBooleanStrictOrNull())) }
         is Action.PresentationLoop -> Picker(
             stringResource(Res.string.action_field_loop),
             action.on.toString(),
@@ -117,27 +146,8 @@ private val DECK_FILTER = FileNameExtensionFilter(
     "pptx", "pptm", "potx", "potm", "ppsx", "ppsm", "ppt", "pps", "pot", "key", "pdf",
 )
 
-@Composable
-private fun PlayPicker(play: Boolean?, onPick: (Boolean?) -> Unit) {
-    Picker(
-        stringResource(Res.string.action_field_playback),
-        play.toString(),
-        listOf(true, false, null).map { it.toString() to playLabel(it) },
-    ) { onPick(it.toBooleanStrictOrNull()) }
-}
-
 /** The last part of [path]: a folder's or a file's own name. */
 internal fun pathName(path: String): String = path.trimEnd('/', '\\').substringAfterLast('/').substringAfterLast('\\')
-
-/** Play, Pause, or Toggle for null. */
-@Composable
-internal fun playLabel(play: Boolean?): String = stringResource(
-    when (play) {
-        true -> Res.string.action_media_play
-        false -> Res.string.action_media_pause
-        null -> Res.string.action_switch_toggle
-    },
-)
 
 /** On, Off, or Toggle for null. */
 @Composable

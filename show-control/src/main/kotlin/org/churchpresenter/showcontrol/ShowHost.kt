@@ -48,7 +48,11 @@ interface ShowHost {
     suspend fun showPresentation(file: String)
     suspend fun goToSlide(index: Int)
     suspend fun stepSlide(forward: Boolean)
-    suspend fun presentationPlay(play: Boolean?)
+    suspend fun playPresentation(action: Action.PlayPresentation)
+    suspend fun pausePresentation()
+    suspend fun togglePresentation()
+    suspend fun presentationBlank(on: Boolean?)
+    suspend fun clearPresentation()
     suspend fun presentationLoop(on: Boolean?)
 
     /** The actions of the macro called [name], or null when there is none. */

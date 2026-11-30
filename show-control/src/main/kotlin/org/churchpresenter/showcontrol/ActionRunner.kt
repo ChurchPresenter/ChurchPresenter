@@ -146,7 +146,11 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.ShowPresentation -> showPresentation(action.file)
         is Action.GoToSlide -> goToSlide(action.index)
         is Action.StepSlide -> stepSlide(action.forward)
-        is Action.PresentationPlay -> presentationPlay(action.play)
+        is Action.PlayPresentation -> playPresentation(action)
+        Action.PausePresentation -> pausePresentation()
+        Action.TogglePresentation -> togglePresentation()
+        is Action.PresentationBlank -> presentationBlank(action.on)
+        Action.ClearPresentation -> clearPresentation()
         is Action.PresentationLoop -> presentationLoop(action.on)
         is Action.Wait, is Action.RunMacro, is Action.Unknown -> Unit
     }

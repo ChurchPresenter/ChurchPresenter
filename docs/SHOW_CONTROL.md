@@ -139,7 +139,11 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `showPresentation` | file | Puts that deck live from its first slide |
 | `slide` | slide number | Puts that slide of the open deck live |
 | `slideStep` | forward or back | Steps the deck to the next or previous slide |
-| `presentationPlay` | play, pause or toggle | Plays or pauses the deck's own timing |
+| `deckPlay` | loop, interval, transition, animation | Plays the open deck through its slides |
+| `deckPause` | -- | Pauses the deck |
+| `deckToggle` | -- | Plays the deck, or pauses it when it is playing |
+| `presentationBlank` | on, off or toggle | Blanks the presentation's output to black, or brings it back |
+| `presentationClear` | -- | Closes the deck and clears it from the output |
 | `presentationLoop` | on, off or toggle | Turns the deck's loop on or off |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |

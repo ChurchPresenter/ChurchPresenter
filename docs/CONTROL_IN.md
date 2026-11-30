@@ -152,7 +152,11 @@ this build does not know is kept and skipped.
 | `showPresentation` | `file` | Puts that deck live from its first slide |
 | `slide` | `index` (from 0) | Puts that slide of the open deck live |
 | `slideStep` | `forward` (true or false) | Steps the deck to the next or previous slide |
-| `presentationPlay` | `play` (true, false, or absent to toggle) | Plays or pauses the deck's own timing |
+| `deckPlay` | `loop`, `interval` (seconds), `transitionMs`, `animation`; each absent keeps the Presentation tab's | Plays the open deck through its slides |
+| `deckPause` | -- | Pauses the deck |
+| `deckToggle` | -- | Plays the deck, or pauses it when it is playing |
+| `presentationBlank` | `on` (true, false, or absent to toggle) | Blanks the presentation's output to black, or brings it back |
+| `presentationClear` | -- | Closes the deck and clears it from the output |
 | `presentationLoop` | `on` (true, false, or absent to toggle) | Turns the deck's loop on or off |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |

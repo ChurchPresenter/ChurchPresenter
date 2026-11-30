@@ -21,6 +21,8 @@ import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.settings.languageLabel
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.server.broadcastFreezeChange
 import org.churchpresenter.sharedui.utils.defaultSongLanguageName
 import org.churchpresenter.bible.bibleDisplayNames
 import org.churchpresenter.profiles.FileManager
@@ -91,6 +93,17 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
             }
         },
         slideCommand = { command -> slideCommands.tryEmit(command) },
+        // The tab's eye button and the clicker's blank key: black on the output, not Clear Display.
+        blankPresentation = { on ->
+            val blank = on ?: !presentationFrozen
+            val allowed = !blank || presenterManager.isLive(Presenting.PRESENTATION)
+            if (allowed && blank != presentationFrozen) {
+                presentationFrozen = blank
+                companionServer.broadcastFreezeChange(blank)
+                presenterManager.setSlideFrozen(blank)
+            }
+            allowed
+        },
         songCommand = { command ->
             helperSelectTabFlow.tryEmit(Tabs.SONGS)
             songCommands.trySend(command)

@@ -54,6 +54,10 @@ import org.churchpresenter.strings.generated.resources.action_go_to_slide
 import org.churchpresenter.strings.generated.resources.action_next_slide
 import org.churchpresenter.strings.generated.resources.action_previous_slide
 import org.churchpresenter.strings.generated.resources.action_presentation_play
+import org.churchpresenter.strings.generated.resources.action_presentation_pause
+import org.churchpresenter.strings.generated.resources.action_presentation_toggle
+import org.churchpresenter.strings.generated.resources.action_presentation_blank
+import org.churchpresenter.strings.generated.resources.action_presentation_clear
 import org.churchpresenter.strings.generated.resources.action_presentation_loop
 import org.churchpresenter.strings.generated.resources.action_field_all_songbooks
 import org.churchpresenter.strings.generated.resources.action_prop
@@ -162,6 +166,10 @@ enum class ActionKind(val label: StringResource) {
     NEXT_SLIDE(Res.string.action_next_slide),
     PREVIOUS_SLIDE(Res.string.action_previous_slide),
     PRESENTATION_PLAY(Res.string.action_presentation_play),
+    PRESENTATION_PAUSE(Res.string.action_presentation_pause),
+    PRESENTATION_TOGGLE(Res.string.action_presentation_toggle),
+    PRESENTATION_BLANK(Res.string.action_presentation_blank),
+    PRESENTATION_CLEAR(Res.string.action_presentation_clear),
     PRESENTATION_LOOP(Res.string.action_presentation_loop),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
@@ -217,7 +225,11 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.GO_TO_SLIDE -> Action.GoToSlide()
     ActionKind.NEXT_SLIDE -> Action.StepSlide(forward = true)
     ActionKind.PREVIOUS_SLIDE -> Action.StepSlide(forward = false)
-    ActionKind.PRESENTATION_PLAY -> Action.PresentationPlay()
+    ActionKind.PRESENTATION_PLAY -> Action.PlayPresentation()
+    ActionKind.PRESENTATION_PAUSE -> Action.PausePresentation
+    ActionKind.PRESENTATION_TOGGLE -> Action.TogglePresentation
+    ActionKind.PRESENTATION_BLANK -> Action.PresentationBlank()
+    ActionKind.PRESENTATION_CLEAR -> Action.ClearPresentation
     ActionKind.PRESENTATION_LOOP -> Action.PresentationLoop()
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
@@ -269,7 +281,11 @@ val Action.kind: ActionKind?
         is Action.ShowPresentation -> ActionKind.SHOW_PRESENTATION
         is Action.GoToSlide -> ActionKind.GO_TO_SLIDE
         is Action.StepSlide -> if (forward) ActionKind.NEXT_SLIDE else ActionKind.PREVIOUS_SLIDE
-        is Action.PresentationPlay -> ActionKind.PRESENTATION_PLAY
+        is Action.PlayPresentation -> ActionKind.PRESENTATION_PLAY
+        Action.PausePresentation -> ActionKind.PRESENTATION_PAUSE
+        Action.TogglePresentation -> ActionKind.PRESENTATION_TOGGLE
+        is Action.PresentationBlank -> ActionKind.PRESENTATION_BLANK
+        Action.ClearPresentation -> ActionKind.PRESENTATION_CLEAR
         is Action.PresentationLoop -> ActionKind.PRESENTATION_LOOP
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
@@ -324,8 +340,13 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.ShowPresentation -> pathName(action.file)
         is Action.ShowPicture -> (action.index + 1).toString()
         is Action.GoToSlide -> (action.index + 1).toString()
-        is Action.PlaySlideshow -> slideshowSummary(action)
-        is Action.PresentationPlay -> playLabel(action.play)
+        is Action.PlaySlideshow -> playbackSummary(
+            Playback(action.loop, action.interval, action.transitionMs, action.animation),
+        )
+        is Action.PlayPresentation -> playbackSummary(
+            Playback(action.loop, action.interval, action.transitionMs, action.animation),
+        )
+        is Action.PresentationBlank -> switchLabel(action.on)
         is Action.PresentationLoop -> switchLabel(action.on)
         is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }
             ?.let { stringResource(it.labelRes) } ?: action.tab

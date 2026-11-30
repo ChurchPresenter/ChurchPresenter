@@ -77,6 +77,8 @@ internal data class ShowOutlets(
     val openItem: (ScheduleItem) -> Unit = {},
     /** Hands [SlideCommand] to the main screen. */
     val slideCommand: (SlideCommand) -> Unit = {},
+    /** Blanks the presentation's output, brings it back, or -- null -- toggles; false when there is none to blank. */
+    val blankPresentation: (on: Boolean?) -> Boolean = { false },
     val log: (message: String) -> Unit = {},
 )
 
@@ -286,15 +288,17 @@ internal class AppShowHost(
     override suspend fun stepPicture(forward: Boolean) = outlets.slideCommand(SlideCommand.StepPicture(forward))
 
     override suspend fun playSlideshow(action: Action.PlaySlideshow) = outlets.slideCommand(
-        SlideCommand.PlaySlideshow(
-            SlideshowSettings(
-                loop = action.loop,
-                interval = action.interval?.takeIf { it > 0 }?.toFloat(),
-                transitionMs = action.transitionMs?.takeIf { it >= 0 }?.toFloat(),
-                animation = action.animation?.let { name -> AnimationType.entries.firstOrNull { it.name == name } },
-            ),
-        ),
+        SlideCommand.PlaySlideshow(playbackOf(action.loop, action.interval, action.transitionMs, action.animation)),
     )
+
+    /** A Play step's settings as the tabs take them; an animation this build does not know is left as it is. */
+    private fun playbackOf(loop: Boolean?, interval: Double?, transitionMs: Int?, animation: String?) =
+        SlideshowSettings(
+            loop = loop,
+            interval = interval?.takeIf { it > 0 }?.toFloat(),
+            transitionMs = transitionMs?.takeIf { it >= 0 }?.toFloat(),
+            animation = animation?.let { name -> AnimationType.entries.firstOrNull { it.name == name } },
+        )
 
     override suspend fun pauseSlideshow() = outlets.slideCommand(SlideCommand.Slideshow(play = false))
 
@@ -308,7 +312,18 @@ internal class AppShowHost(
 
     override suspend fun stepSlide(forward: Boolean) = outlets.slideCommand(SlideCommand.StepSlide(forward))
 
-    override suspend fun presentationPlay(play: Boolean?) = outlets.slideCommand(SlideCommand.Play(play))
+    override suspend fun playPresentation(action: Action.PlayPresentation) = outlets.slideCommand(
+        SlideCommand.PlayDeck(playbackOf(action.loop, action.interval, action.transitionMs, action.animation)),
+    )
+
+    override suspend fun pausePresentation() = outlets.slideCommand(SlideCommand.Play(play = false))
+
+    override suspend fun togglePresentation() = outlets.slideCommand(SlideCommand.Play(play = null))
+
+    override suspend fun presentationBlank(on: Boolean?) =
+        require(outlets.blankPresentation(on)) { "No presentation is live to blank" }
+
+    override suspend fun clearPresentation() = outlets.slideCommand(SlideCommand.ClearPresentation)
 
     override suspend fun presentationLoop(on: Boolean?) = outlets.slideCommand(SlideCommand.Loop(on))
 

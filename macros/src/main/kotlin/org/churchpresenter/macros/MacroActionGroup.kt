@@ -102,7 +102,8 @@ enum class MacroActionGroup(
         listOf(
             ActionKind.OPEN_PRESENTATION, ActionKind.SHOW_PRESENTATION, ActionKind.GO_TO_SLIDE,
             ActionKind.NEXT_SLIDE, ActionKind.PREVIOUS_SLIDE, ActionKind.PRESENTATION_PLAY,
-            ActionKind.PRESENTATION_LOOP,
+            ActionKind.PRESENTATION_PAUSE, ActionKind.PRESENTATION_TOGGLE, ActionKind.PRESENTATION_LOOP,
+            ActionKind.PRESENTATION_BLANK, ActionKind.PRESENTATION_CLEAR,
         ),
     ),
     NAVIGATION(

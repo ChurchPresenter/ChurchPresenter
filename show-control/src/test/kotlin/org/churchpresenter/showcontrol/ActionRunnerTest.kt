@@ -94,7 +94,12 @@ class ActionRunnerTest {
         override suspend fun showPresentation(file: String) = note("showPresentation:$file")
         override suspend fun goToSlide(index: Int) = note("slide:$index")
         override suspend fun stepSlide(forward: Boolean) = note("slideStep:$forward")
-        override suspend fun presentationPlay(play: Boolean?) = note("presentationPlay:$play")
+        override suspend fun playPresentation(action: Action.PlayPresentation) =
+            note("deckPlay:${action.loop}/${action.interval}/${action.transitionMs}/${action.animation}")
+        override suspend fun pausePresentation() = note("deckPause")
+        override suspend fun togglePresentation() = note("deckToggle")
+        override suspend fun presentationBlank(on: Boolean?) = note("presentationBlank:$on")
+        override suspend fun clearPresentation() = note("presentationClear")
         override suspend fun presentationLoop(on: Boolean?) = note("presentationLoop:$on")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
@@ -128,7 +133,8 @@ class ActionRunnerTest {
                 Action.PlaySlideshow(loop = true, interval = 4.0, transitionMs = 300, animation = "FADE"),
                 Action.PauseSlideshow, Action.ToggleSlideshow, Action.OpenPresentation("/d.pptx"),
                 Action.ShowPresentation("/d.pptx"), Action.GoToSlide(3), Action.StepSlide(forward = false),
-                Action.PresentationPlay(), Action.PresentationLoop(on = false),
+                Action.PlayPresentation(interval = 8.0), Action.PausePresentation, Action.TogglePresentation,
+                Action.PresentationBlank(on = true), Action.ClearPresentation, Action.PresentationLoop(on = false),
             ),
         )
         assertEquals(
@@ -143,7 +149,8 @@ class ActionRunnerTest {
                 "pictures:/p", "showPictures:/p", "picture:2", "pictureStep:true",
                 "slideshowPlay:true/4.0/300/FADE", "slideshowPause", "slideshowToggle",
                 "presentation:/d.pptx", "showPresentation:/d.pptx", "slide:3", "slideStep:false",
-                "presentationPlay:null", "presentationLoop:false",
+                "deckPlay:null/8.0/null/null", "deckPause", "deckToggle", "presentationBlank:true",
+                "presentationClear", "presentationLoop:false",
             ).map { "$it@0" },
             host.calls,
         )

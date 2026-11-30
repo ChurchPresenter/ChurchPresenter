@@ -80,8 +80,8 @@ fun RowActionFields(
             }
             is Action.SongLanguageOrder -> SongLanguageOrderFields(action, choices.songLanguages, onChange)
             is Action.OpenPictures, is Action.ShowPictures, is Action.ShowPicture, is Action.PlaySlideshow,
-            is Action.OpenPresentation, is Action.ShowPresentation, is Action.GoToSlide, is Action.PresentationPlay,
-            is Action.PresentationLoop,
+            is Action.OpenPresentation, is Action.ShowPresentation, is Action.GoToSlide, is Action.PlayPresentation,
+            is Action.PresentationLoop, is Action.PresentationBlank,
             -> SlideFields(action, onChange)
             is Action.FilterSongbook -> SongbookPicker(action, choices.songbooks, onChange)
             is Action.SearchBible -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {

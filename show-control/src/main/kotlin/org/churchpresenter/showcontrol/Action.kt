@@ -256,10 +256,38 @@ sealed interface Action {
     @SerialName("slideStep")
     data class StepSlide(val forward: Boolean = true) : Action
 
-    /** Plays the deck's own timing, pauses it, or -- null -- toggles it. */
+    /**
+     * Plays the open deck through its slides: looping or not, [interval] seconds a slide, [transitionMs]
+     * from one to the next with [animation] (an `AnimationType` name). Each left null keeps the tab's.
+     */
     @Serializable
-    @SerialName("presentationPlay")
-    data class PresentationPlay(val play: Boolean? = null) : Action
+    @SerialName("deckPlay")
+    data class PlayPresentation(
+        val loop: Boolean? = null,
+        val interval: Double? = null,
+        val transitionMs: Int? = null,
+        val animation: String? = null,
+    ) : Action
+
+    /** Pauses the deck. */
+    @Serializable
+    @SerialName("deckPause")
+    data object PausePresentation : Action
+
+    /** Plays the deck when it is paused, and pauses it when it is playing. */
+    @Serializable
+    @SerialName("deckToggle")
+    data object TogglePresentation : Action
+
+    /** Blanks the presentation's output to black, brings it back, or -- null -- the other way. */
+    @Serializable
+    @SerialName("presentationBlank")
+    data class PresentationBlank(val on: Boolean? = null) : Action
+
+    /** Closes the deck and clears it from the output, as the Presentation tab's Clear does. */
+    @Serializable
+    @SerialName("presentationClear")
+    data object ClearPresentation : Action
 
     /** Turns the deck's loop on, off, or -- null -- the other way. */
     @Serializable

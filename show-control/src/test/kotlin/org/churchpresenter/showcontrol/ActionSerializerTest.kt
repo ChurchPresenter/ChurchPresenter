@@ -66,7 +66,11 @@ class ActionSerializerTest {
         Action.ShowPresentation("/decks/Sermon.pptx"),
         Action.GoToSlide(4),
         Action.StepSlide(forward = false),
-        Action.PresentationPlay(play = false),
+        Action.PlayPresentation(loop = false, interval = 8.0, transitionMs = 250, animation = "SLIDE_LEFT"),
+        Action.PausePresentation,
+        Action.TogglePresentation,
+        Action.PresentationBlank(on = true),
+        Action.ClearPresentation,
         Action.PresentationLoop(on = true),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
@@ -88,7 +92,8 @@ class ActionSerializerTest {
             "tab", "bibleOrder", "bibleCycle", "bibleSwap", "bibleSearch", "passage",
             "song", "songSearch", "songSection", "songTitle", "songLanguageOrder", "songLanguageCycle", "songbook",
             "pictures", "showPictures", "picture", "pictureStep", "slideshowPlay", "slideshowPause", "slideshowToggle",
-            "presentation", "showPresentation", "slide", "slideStep", "presentationPlay", "presentationLoop",
+            "presentation", "showPresentation", "slide", "slideStep", "deckPlay", "deckPause", "deckToggle",
+            "presentationBlank", "presentationClear", "presentationLoop",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

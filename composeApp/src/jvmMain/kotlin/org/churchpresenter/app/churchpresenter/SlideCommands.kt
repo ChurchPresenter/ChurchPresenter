@@ -30,10 +30,18 @@ internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
             if (command.forward) presentationViewModel.nextSlide() else presentationViewModel.previousSlide()
             pushCurrentSlideIfLive()
         }
-        is SlideCommand.Play ->
-            if (command.play == null || command.play != presentationViewModel.isPlaying) {
-                presentationViewModel.togglePlayPause()
-            }
+        is SlideCommand.Play -> when {
+            command.play != false && !presentationViewModel.isPlaying -> playDeck()
+            command.play != true && presentationViewModel.isPlaying -> presentationViewModel.togglePlayPause()
+        }
+        is SlideCommand.PlayDeck -> {
+            applyDeckSettings(command.settings)
+            playDeck()
+        }
+        SlideCommand.ClearPresentation -> {
+            presentationViewModel.clearPresentations()
+            web.onClearPresentation()
+        }
         is SlideCommand.Loop -> {
             val on = command.on ?: !presentationViewModel.isLooping
             presentationViewModel.isLooping = on
@@ -73,4 +81,30 @@ private fun MainDesktopScope.playSlideshow() {
     val plays = if (picturesViewModel.isLooping) 0 else 1
     picturesViewModel.requestPlayback(plays, picturesViewModel.selectedFolder?.absolutePath)
     selectTab(Tabs.PICTURES)
+}
+
+/** Plays the open deck from its first slide, asked for as a cue asks -- see [playSlideshow]. */
+private fun MainDesktopScope.playDeck() {
+    val plays = if (presentationViewModel.isLooping) 0 else 1
+    presentationViewModel.requestPlayback(plays, presentationViewModel.selectedPresentation?.absolutePath)
+    selectTab(Tabs.PRESENTATION)
+}
+
+/** Sets what [settings] names on the Presentation tab, and saves it, as the tab's own controls do. */
+private fun MainDesktopScope.applyDeckSettings(settings: SlideshowSettings) {
+    settings.loop?.let { presentationViewModel.isLooping = it }
+    settings.interval?.let { presentationViewModel.autoScrollInterval = it }
+    settings.transitionMs?.let { presentationViewModel.transitionDuration = it }
+    settings.animation?.let { presentationViewModel.animationType = it }
+    onSettingsChange { s: AppSettings ->
+        val deck = s.presentationSettings
+        s.copy(
+            presentationSettings = deck.copy(
+                isLooping = settings.loop ?: deck.isLooping,
+                autoScrollInterval = settings.interval ?: deck.autoScrollInterval,
+                transitionDuration = settings.transitionMs ?: deck.transitionDuration,
+                animationType = settings.animation?.name ?: deck.animationType,
+            ),
+        )
+    }
 }

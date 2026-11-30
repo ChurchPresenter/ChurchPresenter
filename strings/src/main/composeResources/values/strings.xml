@@ -4168,7 +4168,11 @@
     <string name="action_go_to_slide">Go to slide</string>
     <string name="action_next_slide">Next slide</string>
     <string name="action_previous_slide">Previous slide</string>
-    <string name="action_presentation_play">Presentation play / pause</string>
+    <string name="action_presentation_play">Play presentation</string>
+    <string name="action_presentation_pause">Pause presentation</string>
+    <string name="action_presentation_toggle">Play / pause presentation</string>
+    <string name="action_presentation_blank">Blank presentation output</string>
+    <string name="action_presentation_clear">Clear presentation</string>
     <string name="action_presentation_loop">Presentation loop</string>
     <string name="action_wait">Wait</string>
     <string name="action_macro">Run a macro</string>
@@ -4213,6 +4217,8 @@
     <string name="action_field_playback">Playback</string>
     <string name="action_field_loop">Loop</string>
     <string name="action_field_interval">Seconds a picture</string>
+    <string name="action_field_interval_slide">Seconds a slide</string>
+    <string name="action_field_blank">Blank</string>
     <string name="action_field_transition">Transition (ms)</string>
     <string name="action_field_animation">Animation</string>
     <string name="action_keep_setting">As set in the tab</string>
