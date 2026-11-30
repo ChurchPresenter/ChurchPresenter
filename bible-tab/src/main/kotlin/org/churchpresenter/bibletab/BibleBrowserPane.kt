@@ -32,6 +32,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
@@ -121,6 +122,8 @@ internal fun ColumnScope.BibleBrowserPane(
     verseHeader: @Composable (showLabel: Boolean) -> Unit,
     /** Whether picking a verse near the bottom scrolls the next ones into view (Settings → Bible). */
     verseScrollAhead: Boolean = true,
+    /** The schedule row a drag of a listed verse carries; null where verses cannot be dragged. */
+    verseDragRow: ((Int) -> ScheduleItem?)? = null,
     /** Drawn under the verse pane, inside the same column — the history panel. */
     footer: @Composable () -> Unit,
 ) {
@@ -182,7 +185,7 @@ internal fun ColumnScope.BibleBrowserPane(
                             books.getOrNull(selectedBookIndex).orEmpty(), selectedChapter, translationTitle,
                         ),
                         header = { if (!isSplitActive) verseHeader(true) },
-                        verseScrollAhead = verseScrollAhead,
+                        verseScrollAhead = verseScrollAhead, verseDragRow = verseDragRow,
                     )
 
                     if (crossRefsDocked) {
@@ -263,6 +266,7 @@ private fun VerseCard(
     menuHeading: VerseMenuHeading,
     header: @Composable () -> Unit,
     verseScrollAhead: Boolean = true,
+    verseDragRow: ((Int) -> ScheduleItem?)? = null,
 ) {
     val density = LocalDensity.current
     Column(modifier = modifier.bibleListCard()) {
@@ -290,6 +294,7 @@ private fun VerseCard(
                 selectedIndices = selectedVerseIndices,
                 onItemSelected = onVerseSelected,
                 scrollAhead = verseScrollAhead,
+                dragRow = verseDragRow,
                 refCountFor = { index ->
                     filteredVerses.getOrNull(index)
                         ?.let(::verseNumberOf)

@@ -17,7 +17,7 @@ fun BibleViewModel.getSelectedVerses(): List<SelectedVerse> {
 internal fun BibleViewModel.selectedVersesUnsplit(): List<SelectedVerse> {
     if (_verses.value.isEmpty()) return emptyList()
 
-    val bookId = _primaryBible.value?.getBookId(_selectedBookIndex.value) ?: (_selectedBookIndex.value + 1)
+    val bookId = currentBookId()
     return if (_multiVerseEnabled.value && _selectedVerseIndices.isNotEmpty()) {
         multiVerseSelection(bookId)
     } else {
@@ -28,74 +28,70 @@ internal fun BibleViewModel.selectedVersesUnsplit(): List<SelectedVerse> {
 /** Ctrl/Shift-selected verses, joined into one primary entry plus one per parallel translation. */
 private fun BibleViewModel.multiVerseSelection(bookId: Int): List<SelectedVerse> {
     val verseList = mutableListOf<SelectedVerse>()
-        val sortedIndices = _selectedVerseIndices.sorted()
-        val primaryTexts = mutableListOf<String>()
-        val parallelTexts = _loadedBibles.value.drop(1).map { mutableListOf<String>() }
-        val verseNumbers = mutableListOf<Int>()
-        var bookName = ""
-        val parallelBookNames = MutableList(parallelTexts.size) { "" }
-        val parallelBookIds = MutableList(parallelTexts.size) { bookId }
+    val sortedIndices = _selectedVerseIndices.sorted()
+    val parallelTexts = _loadedBibles.value.drop(1).map { mutableListOf<String>() }
+    val verseNumbers = mutableListOf<Int>()
+    val parallelBookNames = MutableList(parallelTexts.size) { "" }
+    val parallelBookIds = MutableList(parallelTexts.size) { bookId }
 
-        for (idx in sortedIndices) {
-            val vNum = _verses.value.getOrNull(idx)?.let(::verseNumberOf) ?: continue
-            val verse = _verses.value[idx]
-            verseNumbers.add(vNum)
+    for (idx in sortedIndices) {
+        val vNum = _verses.value.getOrNull(idx)?.let(::verseNumberOf) ?: continue
+        verseNumbers.add(vNum)
 
-            val primaryText = verseTextOf(verse)
-            if (primaryText.isNotEmpty()) {
-                if (bookName.isEmpty()) bookName = _primaryBible.value?.getBookName(bookId) ?: ""
-                primaryTexts.add(primaryText)
-            }
-
-            val codeRef = _primaryBible.value?.getCodeReference(bookId, _selectedChapter.value, vNum)
-            val sB = codeRef?.first ?: bookId
-            val sCh = codeRef?.second ?: _selectedChapter.value
-            val sV = codeRef?.third ?: vNum
-            _loadedBibles.value.drop(1).forEachIndexed { bibleIndex, bible ->
-                bible.takeIf { it.getVerseCount() > 0 }
-                    ?.getVerseDetailsByCode(sB, sCh, sV)?.let { result ->
-                if (parallelBookNames[bibleIndex].isEmpty()) {
-                    parallelBookNames[bibleIndex] = result.bookName
-                    parallelBookIds[bibleIndex] = sB
+        val codeRef = _primaryBible.value?.getCodeReference(bookId, _selectedChapter.value, vNum)
+        val sB = codeRef?.first ?: bookId
+        val sCh = codeRef?.second ?: _selectedChapter.value
+        val sV = codeRef?.third ?: vNum
+        _loadedBibles.value.drop(1).forEachIndexed { bibleIndex, bible ->
+            bible.takeIf { it.getVerseCount() > 0 }
+                ?.getVerseDetailsByCode(sB, sCh, sV)?.let { result ->
+                    if (parallelBookNames[bibleIndex].isEmpty()) {
+                        parallelBookNames[bibleIndex] = result.bookName
+                        parallelBookIds[bibleIndex] = sB
+                    }
+                    parallelTexts[bibleIndex].add(result.verseText)
                 }
-                parallelTexts[bibleIndex].add(result.verseText)
-                }
-            }
         }
+    }
 
-        val rangeStr = formatVerseRange(verseNumbers)
+    val rangeStr = formatVerseRange(verseNumbers)
 
-        if (primaryTexts.isNotEmpty()) {
-            verseList.add(
-                SelectedVerse(
-                    translationFileName = _loadedTranslations.value.firstOrNull()?.fileName.orEmpty(),
-                    bibleAbbreviation = _primaryBible.value?.getBibleAbbreviation() ?: "",
-                    bibleName = _primaryBible.value?.getBibleTitle() ?: "",
-                    bookName = bookName,
-                    chapter = _selectedChapter.value,
-                    verseNumber = verseNumbers.first(),
-                    verseText = primaryTexts.joinToString(" "),
-                    verseRange = rangeStr,
-                    bookId = bookId
-                )
+    primaryPassage(sortedIndices, bookId)?.let(verseList::add)
+    parallelTexts.forEachIndexed { index, texts ->
+        if (texts.isNotEmpty()) verseList.add(
+            SelectedVerse(
+                translationFileName = _loadedTranslations.value[index + 1].fileName,
+                bibleAbbreviation = _loadedBibles.value[index + 1].getBibleAbbreviation(),
+                bibleName = _loadedBibles.value[index + 1].getBibleTitle(),
+                bookName = parallelBookNames[index],
+                chapter = _selectedChapter.value,
+                verseNumber = verseNumbers.first(),
+                verseText = texts.joinToString(" "),
+                verseRange = rangeStr,
+                bookId = parallelBookIds[index]
             )
-        }
-        parallelTexts.forEachIndexed { index, texts ->
-            if (texts.isNotEmpty()) verseList.add(
-                SelectedVerse(
-                    translationFileName = _loadedTranslations.value[index + 1].fileName,
-                    bibleAbbreviation = _loadedBibles.value[index + 1].getBibleAbbreviation(),
-                    bibleName = _loadedBibles.value[index + 1].getBibleTitle(),
-                    bookName = parallelBookNames[index],
-                    chapter = _selectedChapter.value,
-                    verseNumber = verseNumbers.first(),
-                    verseText = texts.joinToString(" "),
-                    verseRange = rangeStr,
-                    bookId = parallelBookIds[index]
-                )
-            )
-        }
+        )
+    }
     return verseList
+}
+
+/** The primary translation's verses at [indices] joined into one passage; null when none has any text. */
+internal fun BibleViewModel.primaryPassage(indices: List<Int>, bookId: Int): SelectedVerse? {
+    val lines = indices.mapNotNull { _verses.value.getOrNull(it) }.filter { verseNumberOf(it) != null }
+    val texts = lines.map(::verseTextOf).filter { it.isNotEmpty() }
+    if (texts.isEmpty()) return null
+    val verseNumbers = lines.mapNotNull(::verseNumberOf)
+    return SelectedVerse(
+        translationFileName = _loadedTranslations.value.firstOrNull()?.fileName.orEmpty(),
+        bibleAbbreviation = _primaryBible.value?.getBibleAbbreviation() ?: "",
+        bibleName = _primaryBible.value?.getBibleTitle() ?: "",
+        bookName = _primaryBible.value?.getBookName(bookId) ?: "",
+        chapter = _selectedChapter.value,
+        verseNumber = verseNumbers.first(),
+        verseText = texts.joinToString(" "),
+        verseRange = formatVerseRange(verseNumbers),
+        bookId = bookId
+    )
 }
 
 /** The single selected verse, with the same verse from every other loaded translation. */
@@ -164,7 +160,7 @@ internal fun BibleViewModel.getNextVerses(): List<SelectedVerse> {
         _selectedVerseIndex.value.coerceIn(0, _verses.value.size - 1)
     }
 
-    val bookId = _primaryBible.value?.getBookId(_selectedBookIndex.value) ?: (_selectedBookIndex.value + 1)
+    val bookId = currentBookId()
 
     val next = if (referenceIndex < _verses.value.size - 1) {
         val verse = _verses.value[referenceIndex + 1]
