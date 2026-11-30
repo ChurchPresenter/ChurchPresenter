@@ -54,15 +54,19 @@ private suspend fun PresenterManager.swapBandText(
 internal fun PresenterManager.bandLineIndex(lineMode: Boolean): Int =
     if (lineMode) songDisplayLineIndex.value else WHOLE_SECTION
 
-/** Moves the Bible band — and the classic band's displayed verses — onto [target]. */
+/**
+ * Moves the Bible band — and the classic band's displayed verses — onto [target]. After a clear the
+ * outputs stay faded out: only going live brings them back, so a verse picked as the clear ends
+ * does not show for the frame before the old one is taken down.
+ */
 internal suspend fun PresenterManager.applyBibleTarget(target: BibleBandTarget, template: BibleLottieTemplate?) {
-    if (target.hold) return
+    if (target.hold || target.clearing) return
     val animating = template?.takeIf {
         slideContent.value == Presenting.BIBLE && bandIsUp() && displayedVerses.value != target.verses
     }
     if (animating == null) {
         setDisplayedVerses(target.verses)
-        setBibleTransitionAlpha(1f)
+        if (!clearDisplayRequested.value) setBibleTransitionAlpha(1f)
         return
     }
     swapBandText(animating, BandOutgoing(verses = displayedVerses.value)) { setDisplayedVerses(target.verses) }
@@ -89,7 +93,7 @@ internal suspend fun PresenterManager.applySongTarget(
     if (animating == null) {
         setDisplayedLyricSection(target.section, target.position)
         setBandSongLineIndex(target.lineIndex)
-        setSongTransitionAlpha(1f)
+        if (!clearDisplayRequested.value) setSongTransitionAlpha(1f)
         return
     }
     val outgoing = BandOutgoing(

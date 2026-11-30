@@ -416,14 +416,18 @@ private fun SongFrame.SongTextArea() {
 @Composable
 private fun BoxScope.SongSlideTransition(frame: SongFrame, innerModifier: Modifier) {
     with(frame) {
-        val layers = rememberFadeLayers(
-            target = SongCrossfadePage(lyricSection, displayLineIndex, songFit, allLyricSections, displaySectionIndex),
-            crossfade = crossfadeEnabled,
-            durationMs = ss.transitionDuration.toInt().coerceAtLeast(100),
-            // Stepping a line inside the section already up has never crossfaded, nor has the same
-            // section sent again with only its tuning changed, nor a new fit for the same slide.
-            samePage = { shown, next -> shown.section.isRestatedAs(next.section) },
-        )
+        // A cut starts the layers afresh on the new slide, with nothing to crossfade from.
+        val layers = key(look.cut) {
+            val page = SongCrossfadePage(lyricSection, displayLineIndex, songFit, allLyricSections, displaySectionIndex)
+            rememberFadeLayers(
+                target = page,
+                crossfade = crossfadeEnabled,
+                durationMs = ss.transitionDuration.toInt().coerceAtLeast(100),
+                // Stepping a line inside the section already up has never crossfaded, nor has the same
+                // section sent again with only its tuning changed, nor a new fit for the same slide.
+                samePage = { shown, next -> shown.section.isRestatedAs(next.section) },
+            )
+        }
         Box(modifier = Modifier.matchParentSize().graphicsLayer { alpha = transitionAlpha }) {
             for (layer in layers) {
                 key(layer) {

@@ -81,8 +81,13 @@ internal fun ColumnScope.BibleTabContent(
         if (rowWarnings.isNotEmpty() && !hiddenThisSession) {
             BibleRowWarningBanner(
                 warnings = rowWarnings,
-                onHide = { hiddenThisSession = true },
+                // Both remove the button just pressed, so the tab takes the keyboard back or the shortcuts go dead.
+                onHide = {
+                    hiddenThisSession = true
+                    focusRequester.requestFocus()
+                },
                 onNeverRemind = {
+                    focusRequester.requestFocus()
                     val names = rowWarnings.map { it.fileName }
                     onSettingsChange { s ->
                         s.copy(bibleSettings = s.bibleSettings.copy(

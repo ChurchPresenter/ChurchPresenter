@@ -43,6 +43,7 @@ internal class BibleLook(
     val showBackground: Boolean,
     val crossfadeEnabled: Boolean,
     val bibleTranslations: List<Int>,
+    val cut: Int = 0,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val bs = appSettings.bibleSettings
@@ -74,6 +75,19 @@ internal class BibleLook(
             .ifEmpty { verses.take(1) }
     }
     val effectiveVerses = versesForOutput(selectedVerses)
+
+    /** This output's look over [page]'s own verses and settings. Its verses are already this output's. */
+    fun forPage(page: BibleCrossfadePage) = BibleLook(
+        selectedVerses = page.verses,
+        appSettings = page.appSettings,
+        isLowerThird = isLowerThird,
+        isLowerThirdVertical = isLowerThirdVertical,
+        outputRole = if (isKey) Constants.OUTPUT_ROLE_KEY else Constants.OUTPUT_ROLE_NORMAL,
+        transitionAlpha = transitionAlpha,
+        showBackground = showBackground,
+        crossfadeEnabled = crossfadeEnabled,
+        bibleTranslations = emptyList(),
+    )
 
     /**
      * The styling for whatever ends up in slot [slot] of what this output draws.
