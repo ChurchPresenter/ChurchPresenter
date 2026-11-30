@@ -19,7 +19,7 @@ package org.churchpresenter.diagnostics
  * Some stalls group with the rest of their kind instead, and say which in `stall.cause`, taken in
  * this order: any stall on a main window drawn in software ([renderApi], [STALL_CAUSE_SOFTWARE]);
  * one most of whose samples are in Chromium ([STALL_CAUSE_CHROMIUM], grouped on [osFamily]);
- * one most of whose samples are loading code or a string for the first time
+ * one at least half of whose samples are loading code or a string for the first time
  * ([STALL_CAUSE_COLD_LOAD]); one whose first sample came far later than the watchdog's polling
  * allows, so the whole process was paused and the stack is from after it ([STALL_CAUSE_PAUSED]);
  * and one with no app frame named by at least half its samples ([STALL_CAUSE_NO_APP_FRAME]), grouped on [osFamily] and
@@ -41,7 +41,7 @@ fun stallEvent(
     val kind = when {
         isSoftwareRenderer(renderApi) -> STALL_CAUSE_SOFTWARE
         cut.count { isInChromium(it, appFrameIndex(it)) } * 2 > cut.size -> STALL_CAUSE_CHROMIUM
-        cut.count { isColdLoad(it, appFrameIndex(it)) } * 2 > cut.size -> STALL_CAUSE_COLD_LOAD
+        cut.count { isColdLoad(it, appFrameIndex(it)) } * 2 >= cut.size -> STALL_CAUSE_COLD_LOAD
         stall.firstSampleMs > pausedPastMs(stall.budgetMs) -> STALL_CAUSE_PAUSED
         evidence.isEmpty() -> return null
         cause == null -> STALL_CAUSE_NO_APP_FRAME

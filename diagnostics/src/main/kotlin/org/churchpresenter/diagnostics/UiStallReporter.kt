@@ -13,14 +13,20 @@ import java.util.concurrent.Executors
  *   since a first launch stalls for a second or more while it loads.
  * - **Only stalls of [SEND_MIN_MS] or more are sent.** A frame a little over the live budget is
  *   ordinary drawing, and a single sample of it lands on whatever happened to be running.
+ * - **With nothing live, a stall in the app's own code is sent only from [IDLE_SEND_MIN_MS]**: no
+ *   audience saw a shorter one.
  * - **A stall is judged against the machine it ran on.** Every answered ping is kept ([answered],
  *   the last [PING_WINDOW]); a stall in the app's own code is sent only when it is also
  *   [SLOW_MACHINE_FACTOR] times this run's 95th-percentile ping ([machineP95Ms]), so an old laptop
  *   whose every frame is slow does not send its ordinary frames.
- * - **A stall that groups by kind rather than by app frame** (software rendering, a cold load, a
- *   paused process, no app frame, Chromium) is sent only from [KIND_SEND_MIN_MS]: shorter ones are
- *   a slow driver or machine, which no change to the app closes, and a freeze of a second is one
- *   the operator saw.
+ * - **A stall that groups by kind rather than by app frame** (software rendering, a cold load, no
+ *   app frame, Chromium) is sent only from [KIND_SEND_MIN_MS]: shorter ones are a slow driver or
+ *   machine, which no change to the app closes, and a freeze of a second is one the operator saw.
+ * - **A paused process is counted but never sent**: the machine stopped, not the app.
+ * - **Software rendering and no app frame are sent once a run each** ([ONCE_A_RUN]): which
+ *   machines have them is what matters, and one slow machine would otherwise fill the run.
+ * - **Every event says how long the app took to start** (`startup.time`: process start to the main
+ *   window's first frame), a measure of the machine that pings answered while idle do not give.
  * - **At most [MAX_EVENTS] events a run**, one per stall. The live-stall count is kept whatever
  *   was sent.
  * - **A stall groups on its screen and the app frame most of its samples were in**
@@ -40,6 +46,7 @@ class UiStallReporter(
     private val idleBudgetMs: Long,
     private val clock: () -> Long = System::currentTimeMillis,
     private val send: (StallEvent) -> Unit = ::sendToSentry,
+    private val processStartMs: () -> Long? = ::currentProcessStartMs,
 ) {
     @Volatile private var live = false
 
@@ -51,6 +58,8 @@ class UiStallReporter(
     private var liveMs = 0L
     private var liveStalls = 0
     private var sent = 0
+    private val sentOnce = mutableSetOf<String>()
+    private var startupMs: Long? = null
 
     private val pings = LongArray(PING_WINDOW)
     private var pingCount = 0
@@ -59,8 +68,12 @@ class UiStallReporter(
     fun budgetMs(): Long = if (live) LIVE_BUDGET_MS else idleBudgetMs
 
     /** The main window drew its first frame: stalls count from [SETTLE_MS] after this. */
+    @Synchronized
     fun firstFrame() {
-        if (countsFrom == Long.MAX_VALUE) countsFrom = clock() + SETTLE_MS
+        if (countsFrom != Long.MAX_VALUE) return
+        val now = clock()
+        countsFrom = now + SETTLE_MS
+        startupMs = processStartMs()?.let { now - it }
     }
 
     /**
@@ -93,19 +106,18 @@ class UiStallReporter(
         if (wasLive && stall.lateMs > GATE_MS) liveStalls++
         if (stall.lateMs < SEND_MIN_MS || sent >= MAX_EVENTS || sampledAsItAnswered(stall)) return
         val p95 = machineP95Ms()
-        val event = stallEvent(stall, wasLive, renderApi)?.takeIf { stall.lateMs >= sendFloorMs(it, p95) } ?: return
+        val event = stallEvent(stall, wasLive, renderApi)
+            ?.takeIf { worthSending(it, stall.lateMs, wasLive, p95) && firstOfItsKind(it) }
+            ?: return
         sent++
-        send(
-            event.copy(
-                tags = event.tags + ("machine.p95" to machineBucket(p95)),
-                extras = event.extras + ("machine.p95.ms" to p95.toString()),
-            ),
-        )
+        send(withMachine(event, p95, startupMs))
     }
 
-    /** How long [event]'s stall must have lasted to be sent, on a machine whose ordinary ping is [p95Ms]. */
-    private fun sendFloorMs(event: StallEvent, p95Ms: Long): Long =
-        if (event.cause == null) maxOf(SEND_MIN_MS, SLOW_MACHINE_FACTOR * p95Ms) else KIND_SEND_MIN_MS
+    /** False for a second stall of a cause sent once a run ([ONCE_A_RUN]); asked only of one being sent. */
+    private fun firstOfItsKind(event: StallEvent): Boolean {
+        val cause = event.cause ?: return true
+        return cause !in ONCE_A_RUN || sentOnce.add(cause)
+    }
 
     /**
      * The event thread answered a ping [lateMs] after it went out, stalled or not. Startup's pings
@@ -154,6 +166,9 @@ class UiStallReporter(
         /** The shortest stall sent; shorter ones are counted but not sent. */
         const val SEND_MIN_MS = 250L
 
+        /** The shortest stall in the app's code sent with nothing live. */
+        const val IDLE_SEND_MIN_MS = 1_000L
+
         /** The shortest stall sent that groups by its kind rather than by an app frame. */
         const val KIND_SEND_MIN_MS = 1_000L
 
@@ -165,6 +180,9 @@ class UiStallReporter(
 
         /** How many pings must be answered before the machine's latency counts at all. */
         const val MIN_PINGS = 100
+
+        /** The causes (`stall.cause`) a run sends only the first stall of. */
+        private val ONCE_A_RUN = setOf(STALL_CAUSE_SOFTWARE, STALL_CAUSE_NO_APP_FRAME)
 
         private const val P95_PERCENT = 95
         private const val PERCENT = 100
@@ -264,6 +282,42 @@ internal fun machineBucket(p95Ms: Long): String = when {
     else -> "250ms or more"
 }
 
+private fun worthSending(event: StallEvent, lateMs: Long, wasLive: Boolean, p95Ms: Long): Boolean =
+    event.cause != STALL_CAUSE_PAUSED && lateMs >= sendFloorMs(event, wasLive, p95Ms)
+
+/** How long [event]'s stall must have lasted to be sent, on a machine whose ordinary ping is [p95Ms]. */
+private fun sendFloorMs(event: StallEvent, wasLive: Boolean, p95Ms: Long): Long {
+    if (event.cause != null) return UiStallReporter.KIND_SEND_MIN_MS
+    val shortest = if (wasLive) UiStallReporter.SEND_MIN_MS else UiStallReporter.IDLE_SEND_MIN_MS
+    return maxOf(shortest, UiStallReporter.SLOW_MACHINE_FACTOR * p95Ms)
+}
+
+/** [event] with what this machine is like: its ordinary ping, and how long the app took to start. */
+private fun withMachine(event: StallEvent, p95Ms: Long, startupMs: Long?): StallEvent {
+    val tags = buildMap {
+        put("machine.p95", machineBucket(p95Ms))
+        startupMs?.let { put("startup.time", startupBucket(it)) }
+    }
+    val extras = buildMap {
+        put("machine.p95.ms", p95Ms.toString())
+        startupMs?.let { put("startup.ms", it.toString()) }
+    }
+    return event.copy(tags = event.tags + tags, extras = event.extras + extras)
+}
+
+/** How long the app took to start, as a few searchable ranges (`startup.time`). */
+internal fun startupBucket(startupMs: Long): String = when {
+    startupMs < FIVE_SECONDS_MS -> "under 5s"
+    startupMs < TEN_SECONDS_MS -> "5-10s"
+    startupMs < TWENTY_SECONDS_MS -> "10-20s"
+    startupMs < FORTY_SECONDS_MS -> "20-40s"
+    else -> "40s or more"
+}
+
+/** When this process started, or null where the OS does not say. */
+internal fun currentProcessStartMs(): Long? =
+    ProcessHandle.current().info().startInstant().map { it.toEpochMilli() }.orElse(null)
+
 private const val FRAME_MS = 16L
 private const val FIFTY_MS = 50L
 private const val HUNDRED_MS = 100L
@@ -271,6 +325,10 @@ private const val QUARTER_SECOND_MS = 250L
 private const val HALF_SECOND_MS = 500L
 private const val ONE_SECOND_MS = 1_000L
 private const val TWO_SECONDS_MS = 2_000L
+private const val FIVE_SECONDS_MS = 5_000L
+private const val TEN_SECONDS_MS = 10_000L
+private const val TWENTY_SECONDS_MS = 20_000L
+private const val FORTY_SECONDS_MS = 40_000L
 
 /** Carries a stall's stack into Sentry, which draws a throwable's frames as the issue's stack. */
 class UiStall(frames: List<StackTraceElement>) : Throwable(STALL_CONTEXT, null, false, true) {

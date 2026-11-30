@@ -75,8 +75,12 @@ audience saw; `stall.length` says how long, in ranges.
 **What is sent is judged against the machine.** Only stalls of 250 ms or more are sent, and a stall
 in the app's own code also has to last three times this run's 95th-percentile ping (`machine.p95`
 as a range, `machine.p95.ms` exact), so an old laptop whose every frame is slow does not report its
-ordinary frames. A stall that groups by its kind (below) is sent only from one second: under that
-it is a slow driver or machine, which no change to the app closes. Every stall is still counted.
+ordinary frames. With no output live, a stall in the app's own code is sent only from one second.
+A stall that groups by its kind (below) is sent only from one second too: under that it is a slow
+driver or machine, which no change to the app closes. `process-paused` is never sent, and
+`software-renderer` and `no-app-frame` are sent once a run each, so their event counts are runs
+affected, not stalls. Each event says how long the app took from process start to its first frame
+(`startup.time` as a range, `startup.ms` exact). Every stall is still counted.
 
 Each sample is cut at the innermost nested
 event loop first, so a stall inside a modal dialog's loop is not blamed on the code that opened the
@@ -85,16 +89,19 @@ dialog (`stall.modal` names that caller), and a sample of the thread idle in
 Five kinds group by `stall.cause` instead, in this order: `software-renderer` (the main window
 draws in software — `render.api.actual`, the API it actually drew with, says so; `render.api` is
 only what was asked for), `chromium` (JCEF starting Chromium, or the Win32 pump handing its windows
-their sent messages; per `os.family`), `cold-load` (the JVM loading code, or Compose reading a string, for the
-first time), `process-paused` (the first sample came more than a poll and two sample intervals past
+their sent messages; per `os.family`), `cold-load` (at least half the samples in the JVM loading code, or Compose
+reading a string, for the first time), `process-paused` (the first sample came more than a poll and two sample intervals past
 the budget — the watchdog itself was not running, so the whole process was paused by GC or the OS;
 `stall.first.sample.ms` says how late), and `no-app-frame` (no sample reached the app's code;
 grouped per `os.family` and actual render API, with `stall.top` naming the frame it was in).
 
-**Resolve a stall in the next release, never plainly.** A fix reaches users only with a release,
-and a plain resolve reopens as "regressed" on the first event from the version still out there.
-Use "resolved in next release" (`update_issue` with `inNextRelease`), and check `git merge-base
---is-ancestor <fix> <latest tag>` before calling an issue fixed.
+**Resolve a stall in the release that has the fix, never plainly.** A fix reaches users only with a
+build, and a plain resolve reopens as "regressed" on the first event from a version still out there.
+"Next release" does the same: Sentry orders these releases by the date it first saw them, not by
+number, so an older build can count as newer. Resolve with `status=resolved` and `inRelease` set to
+the newest main nightly containing the fix (by date, `find_releases`), after checking
+`git merge-base --is-ancestor <fix> <that build>`. An issue with no code fix is archived until it
+escalates, not resolved.
 
 **Not every issue is a crash.** `logback.xml` forwards every `ERROR` log line to Sentry as its own
 issue and every `WARN` as a breadcrumb, so an issue whose only frame is a log call came from
