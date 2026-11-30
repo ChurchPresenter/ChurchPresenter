@@ -42,7 +42,7 @@ class ScheduleViewSectionTest {
     fun `no address is offered while the server is stopped`() = runComposeUiTest {
         setContent { MaterialTheme { Column { ScheduleViewSection(on, {}, "", {}) } } }
 
-        onNodeWithContentDescription("Copy the schedule page address").assertDoesNotExist()
+        onNodeWithText("Copy").assertDoesNotExist()
     }
 
     @Test
@@ -53,7 +53,7 @@ class ScheduleViewSectionTest {
         }
 
         onNodeWithText("http://studio-pc:8765/schedule/view").assertIsDisplayed()
-        onNodeWithContentDescription("Copy the schedule page address").performClick()
+        onNodeWithText("Copy").performClick()
 
         assertEquals("http://studio-pc:8765/schedule/view", copied)
     }
@@ -72,7 +72,7 @@ class ScheduleViewSectionTest {
         val code = "code for http://studio-pc:8765/schedule/view"
         onNodeWithText(code).assertDoesNotExist()
 
-        onNodeWithContentDescription("Show the schedule page QR code").performClick()
+        onNodeWithText("QR").performClick()
         onNodeWithText(code).performClick()
 
         onNodeWithText(code).assertDoesNotExist()
