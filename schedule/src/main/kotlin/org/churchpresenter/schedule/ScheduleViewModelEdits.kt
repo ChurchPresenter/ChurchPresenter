@@ -80,5 +80,6 @@ fun ScheduleViewModel.clearSchedule() {
     _serviceStartTime.value = null
     _liveRowId.value = null
     _liveSince.value = null
+    progress = ScheduleProgress()
     notifyChanged()
 }

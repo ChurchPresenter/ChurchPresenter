@@ -18,6 +18,37 @@ class OnAirStateTest {
     private fun on(vararg content: Presenting) = OnAirState(content = content.toSet())
 
     @Test
+    fun `a range row already live stays on for any verse inside it`() {
+        val range = ScheduleItem.BibleVerseItem("b", "John", 3, 16, "text", verseRange = "16-18,20")
+        val live = on(Presenting.BIBLE).copy(verseBook = "John", verseChapter = 3, verseNumber = 17)
+
+        assertTrue(scheduleRowStillOnAir(range, live))
+        assertTrue(scheduleRowStillOnAir(range, live.copy(verseNumber = 20)))
+        assertFalse(scheduleRowStillOnAir(range, live.copy(verseNumber = 19)))
+        assertFalse(scheduleRowStillOnAir(range, live.copy(verseChapter = 4)))
+        assertFalse(scheduleRowStillOnAir(range, live.copy(verseBook = "Luke")))
+        assertFalse(scheduleRowStillOnAir(range, live.copy(content = emptySet())))
+    }
+
+    @Test
+    fun `a row sent from elsewhere must match a song's title, and is never a timer`() {
+        val song = ScheduleItem.SongItem("s", 42, "Amazing Grace", "Hymnal")
+        val otherBook = on(Presenting.LYRICS).copy(songNumber = 42, songTitle = "Be Thou My Vision")
+        assertTrue(scheduleRowTakesAir(song, otherBook, liveRowId = "s"), "the Schedule put it up")
+        assertFalse(scheduleRowTakesAir(song, otherBook, liveRowId = null))
+        assertTrue(scheduleRowTakesAir(song, otherBook.copy(songTitle = "amazing grace"), liveRowId = null))
+        assertTrue(scheduleRowTakesAir(song, otherBook.copy(songTitle = ""), liveRowId = null))
+        assertFalse(scheduleRowTakesAir(song, on(), liveRowId = "s"), "nothing is up")
+
+        val timer = ScheduleItem.AnnouncementItem("t", "Starts soon", isTimer = true)
+        val up = on(Presenting.ANNOUNCEMENTS).copy(announcementText = "Starts soon")
+        if (scheduleRowOnAir(timer, up)) assertFalse(scheduleRowTakesAir(timer, up, liveRowId = null))
+
+        val clip = ScheduleItem.MediaItem("m", "/media/loop.mp4", "Loop", "local")
+        assertTrue(scheduleRowTakesAir(clip, on(Presenting.MEDIA).copy(mediaUrl = "/media/loop.mp4"), null))
+    }
+
+    @Test
     fun `a song stays live through its slides and not once another song is up`() {
         val numbered = ScheduleItem.SongItem("s", 42, "Amazing Grace", "Hymnal")
         val live = on(Presenting.LYRICS).copy(songNumber = 42, songTitle = "Amazing Grace")

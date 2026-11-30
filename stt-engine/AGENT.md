@@ -20,6 +20,8 @@ import moved with them.
 
 - **`STTManager`** owns the socket and the four connection flags. Every listener `connect()`
   registers calls `onSocketEvent`, so each event can be driven without a live server.
+- **`requests`** counts every `connect()` that dials and every `disconnect()`: the app's startup
+  wiring reads it to leave a connection made by hand to the operator.
 - **`applyConnecting`, `applyConnected`, `applyDisconnected` and `applyConnectError`** are public.
   The app's own suites put the connection into a state with them.
 - **The feeders** (test fixtures): `transcribe`, `translate`, `highlight` and `live` hand the

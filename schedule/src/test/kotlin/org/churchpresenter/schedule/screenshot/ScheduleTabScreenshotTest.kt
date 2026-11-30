@@ -29,6 +29,7 @@ import org.churchpresenter.schedule.scheduleTab
 import org.churchpresenter.schedule.seedEveryItemType
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.schedule.ScheduleOpenFailure
+import org.churchpresenter.schedule.ScheduleProgress
 import org.churchpresenter.schedule.ScheduleViewModel
 import java.time.Instant
 import java.time.LocalDateTime
@@ -397,6 +398,17 @@ class ScheduleTabScreenshotTest {
     @Test
     fun `live row left off`() = shoot("live_row_left_off", highlightLive = true) { vm -> markDeckLive(vm) }
 
+    /** Rows that have been on screen and gone are greyed. */
+    @Test
+    fun `done rows`() = shoot("done_rows") { vm ->
+        runOnIdle {
+            val shown = vm.scheduleItems.filterNot { it is ScheduleItem.LabelItem }
+            val done = shown.take(DONE_ROWS).map { it.id }.toSet()
+            vm.progress = ScheduleProgress(doneIds = done)
+        }
+        waitForIdle()
+    }
+
     private fun deckId(vm: ScheduleViewModel): String =
         vm.scheduleItems.first { it is ScheduleItem.PresentationItem }.id
 
@@ -428,6 +440,7 @@ class ScheduleTabScreenshotTest {
         val NOW: LocalTime = LocalTime.of(10, 14)
 
         const val SECTION = "scheduleTab"
+        const val DONE_ROWS = 3
 
         /** An hour and twenty minutes, less the half minute of slack -- "in 1 h 20 min". */
         const val SUNDAY_LOAD_IN_MILLIS = (80 * 60 - 30) * 1_000L

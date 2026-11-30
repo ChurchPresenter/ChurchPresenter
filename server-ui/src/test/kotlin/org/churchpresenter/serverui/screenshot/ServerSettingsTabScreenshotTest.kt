@@ -157,6 +157,14 @@ class ServerSettingsTabScreenshotTest {
     @Test
     fun `a running server`() = shoot("running", server = shared, settings = running())
 
+    /** The schedule view page switched on while listening: its address, to copy or show as a code. */
+    @Test
+    fun `the schedule view page on`() = shoot(
+        "schedule_view",
+        server = shared,
+        settings = running { copy(scheduleViewEnabled = true) },
+    ) { scrollTo("Schedule view page") }
+
     // ── The connection QR ───────────────────────────────────────────────────────────────────────
     // Shot through `ConnectionQrDialogContent`, since the dialog itself is a `DialogWindow` — a real
     // AWT window, which a headless test cannot open. Sized to the window's own 400×500 so the

@@ -192,6 +192,7 @@
 
 ## Live Captions & Translation
 - **Real-time captions** — connect a speech-to-text server to caption your service live.
+- **Captions on startup** — have the app connect to the captions server when it starts, and put captions on air once it answers.
 - **Live translation** — show transcription, translation, or both together in stacked or side-by-side layouts.
 - **Styled per screen** — each output profile sets its own caption look, how many lines and segments it keeps, and whether words type out as they arrive.
 - **Easy to read** — fade captions out after a silence, cap how fast words arrive so every line can be read, slide lines up instead of jumping, dim older lines, and start a new line for each phrase or sentence, with a maximum line length.
@@ -208,7 +209,8 @@
 - `profiles/…/ProfileCaptionsPage.kt`, `profiles/…/CaptionReadingGroup.kt` — the caption look and reading settings, edited on Profiles → Live captions
 - `presenter/…/stt/presenter/` — `CaptionBody.kt` (line breaks, wrapping, capitals, dimming), `CaptionLook.kt` (card, band, margins, silence fade), `CaptionTicker.kt`, `CaptionInterleave.kt`, `CaptionLanguages.kt`, and the reveal pace in `SttDripFeed.kt` and `SttRevealPace.kt`
 - `composables/CaptionText.kt` — `BottomAlignedText`, which draws only the lines in its window (also used by video subtitles)
-- `dialogs/STTSettingsDialog.kt` — the install-wide Bible-engine options
+- `dialogs/STTSettingsDialog.kt` — the install-wide options: captions on startup, the tab's view and the Bible engine
+- `SttStartupWiring.kt` — connecting at launch and putting captions on air once
 
 ## Audience Q&A
 - **Questions from the congregation** — people scan a QR code and submit questions from their phones.
@@ -234,12 +236,16 @@
 - **Stay organized** — color-coded labels, per-item notes, quick reordering, recents and full undo/redo; Add Item stays pinned below the run of show however long it grows.
 - **Thumbnails** — turn on Show thumbnails in the Schedule's options menu to see each picture, presentation and video row as a small picture of its first image, slide or frame.
 - **Live item** — turn on Highlight live item in the options menu to mark the row on screen with a red LIVE badge. Once something else goes up, or the display is cleared, a "Left off" bar sits under that row instead.
+- **Progress** — rows that have been on screen and gone are greyed in the Schedule; Reset progress in the options menu clears it.
+- **Follow along in a browser** — switch on the Schedule view page and others on your network can watch the schedule, with live rows outlined and done rows greyed. It has no controls and is never served through the public tunnel.
 
 **Source locations:**
 - `schedule/src/main/kotlin/org/churchpresenter/schedule/ScheduleTab.kt` — main UI (the `:schedule` module)
 - `schedule/src/main/kotlin/org/churchpresenter/schedule/ScheduleViewModel.kt`, plus its `ScheduleViewModel*.kt` extensions
 - `core-models/src/main/kotlin/.../models/schedule/ScheduleItem.kt` (the `:core-models` module)
 - `schedule/…/ScheduleThumbnails.kt` (the row tile's seam) and `composeApp/…/utils/ScheduleRowThumbnails.kt` (where the pictures come from)
+- `schedule/…/ScheduleProgress.kt` (live and done rows) and `composeApp/…/ScheduleProgressWiring.kt`
+- `:server`'s `ScheduleViewFeed.kt`, `ScheduleViewRoutes.kt` and `resources/companion/schedule-view.html`; `server-ui/…/ScheduleViewSection.kt`
 - `schedule/…/LiveMark.kt` (the LIVE badge and Left off bar) and `composeApp/…/OnAirState.kt` (whether a row is still what the outputs show)
 - `profiles/…/FileManager.kt`
 - `dialogs/AddLabelDialog.kt`
@@ -341,6 +347,7 @@
 - `server-ui/…/RemoteClientManager.kt`, `server-ui/…/ClientPermissions.kt`; `:server`'s `DevicePermissions.kt` — what each trusted device may do, enforced on every REST route and WebSocket command it gates
 - `data/settings/ServerSettings.kt`
 - `server-ui/…/ServerSettingsTab.kt`
+- `:server`'s `LocalAddress.kt` — which address the Server URL shows
 - `dialogs/RemoteActivityToast.kt`, `dialogs/RemoteEventDialog.kt`
 
 ## Multi-Room & Instance Linking

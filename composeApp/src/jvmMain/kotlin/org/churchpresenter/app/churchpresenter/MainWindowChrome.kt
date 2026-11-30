@@ -17,6 +17,7 @@ import org.churchpresenter.server.updateBibleFilePaths
 import org.churchpresenter.server.updatePictures
 import org.churchpresenter.server.updatePresentation
 import org.churchpresenter.server.updateSchedule
+import org.churchpresenter.server.updateScheduleView
 import org.churchpresenter.server.updateSecondaryBibleFilePath
 import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.runtime.getValue
@@ -289,6 +290,7 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
             currentScheduleItems = items
             companionServer.updateSchedule(items)
         },
+        onScheduleViewChanged = companionServer::updateScheduleView,
         onPresentationSlidesLoaded = { id, filePath, fileName, fileType, slides, notes ->
             companionServer.updatePresentation(
                 id, filePath, fileName, fileType, slides, notes,
