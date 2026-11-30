@@ -340,6 +340,7 @@ private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabSco
                 selectedVerseInFiltered = if (filteredVerses.isEmpty()) -1 else
                     filteredVerses.indexOf(verses.getOrNull(selectedVerseIndex)).coerceAtLeast(0),
                 verseScrollAhead = appSettings.bibleSettings.verseAutoScroll,
+                verseDragRow = verseDragRow(viewModel),
                 bookWidthPx = colWBook,
                 chapterWidthPx = colWChapter,
                 crossRefWidthPx = colWCrossRef,
