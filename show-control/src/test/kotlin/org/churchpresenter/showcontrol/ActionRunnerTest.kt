@@ -82,6 +82,17 @@ class ActionRunnerTest {
         override suspend fun songLanguageOrder(languages: List<Int>) = note("songLanguageOrder:$languages")
         override suspend fun cycleSongLanguage(forward: Boolean) = note("songLanguageCycle:$forward")
         override suspend fun filterSongbook(songbook: String) = note("songbook:$songbook")
+        override suspend fun openPictures(folder: String) = note("pictures:$folder")
+        override suspend fun showPictures(folder: String) = note("showPictures:$folder")
+        override suspend fun showPicture(index: Int) = note("picture:$index")
+        override suspend fun stepPicture(forward: Boolean) = note("pictureStep:$forward")
+        override suspend fun pictureSlideshow(play: Boolean?) = note("slideshow:$play")
+        override suspend fun openPresentation(file: String) = note("presentation:$file")
+        override suspend fun showPresentation(file: String) = note("showPresentation:$file")
+        override suspend fun goToSlide(index: Int) = note("slide:$index")
+        override suspend fun stepSlide(forward: Boolean) = note("slideStep:$forward")
+        override suspend fun presentationPlay(play: Boolean?) = note("presentationPlay:$play")
+        override suspend fun presentationLoop(on: Boolean?) = note("presentationLoop:$on")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
             errors += action to error.message.orEmpty()
@@ -110,6 +121,10 @@ class ActionRunnerTest {
                 Action.SearchBible("love"), Action.ShowPassage("Psalm 23:1-6"), Action.ShowSong("123"),
                 Action.SearchSongs("grace"), Action.SongSection(forward = false), Action.SongTitle,
                 Action.SongLanguageOrder(listOf(1, 0)), Action.CycleSongLanguage(), Action.FilterSongbook("Hymns"),
+                Action.OpenPictures("/p"), Action.ShowPictures("/p"), Action.ShowPicture(2), Action.StepPicture(),
+                Action.PictureSlideshow(play = true), Action.OpenPresentation("/d.pptx"),
+                Action.ShowPresentation("/d.pptx"), Action.GoToSlide(3), Action.StepSlide(forward = false),
+                Action.PresentationPlay(), Action.PresentationLoop(on = false),
             ),
         )
         assertEquals(
@@ -121,6 +136,9 @@ class ActionRunnerTest {
                 "tab:SONGS", "bibleOrder:a.spb,b.spb", "bibleCycle:false", "bibleSwap",
                 "bibleSearch:love", "passage:Psalm 23:1-6", "song:123", "songSearch:grace", "songSection:false",
                 "songTitle", "songLanguageOrder:[1, 0]", "songLanguageCycle:true", "songbook:Hymns",
+                "pictures:/p", "showPictures:/p", "picture:2", "pictureStep:true", "slideshow:true",
+                "presentation:/d.pptx", "showPresentation:/d.pptx", "slide:3", "slideStep:false",
+                "presentationPlay:null", "presentationLoop:false",
             ).map { "$it@0" },
             host.calls,
         )

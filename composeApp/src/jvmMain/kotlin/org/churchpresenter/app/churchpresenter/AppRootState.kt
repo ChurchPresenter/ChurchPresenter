@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.app.churchpresenter.remote.SlideCommand
+
 import org.churchpresenter.songs.SongCommand
 
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -190,6 +192,9 @@ internal class AppRootState(
      */
     val songCommands = Channel<SongCommand>(Channel.BUFFERED)
     val songCommandFlow = songCommands.receiveAsFlow()
+
+    /** What show-control steps ask of the Pictures and Presentation tabs; the main screen carries them out. */
+    val slideCommands = MutableSharedFlow<SlideCommand>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
 
     // What the automation engine last put on screen, or null once it blanked. The engine yields
     // to a hand on the controls: if the outputs show something other than this -- a Schedule row

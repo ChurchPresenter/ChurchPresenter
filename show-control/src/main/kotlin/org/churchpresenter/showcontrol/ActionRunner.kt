@@ -135,6 +135,17 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.SongLanguageOrder -> songLanguageOrder(action.languages)
         is Action.CycleSongLanguage -> cycleSongLanguage(action.forward)
         is Action.FilterSongbook -> filterSongbook(action.songbook)
+        is Action.OpenPictures -> openPictures(action.folder)
+        is Action.ShowPictures -> showPictures(action.folder)
+        is Action.ShowPicture -> showPicture(action.index)
+        is Action.StepPicture -> stepPicture(action.forward)
+        is Action.PictureSlideshow -> pictureSlideshow(action.play)
+        is Action.OpenPresentation -> openPresentation(action.file)
+        is Action.ShowPresentation -> showPresentation(action.file)
+        is Action.GoToSlide -> goToSlide(action.index)
+        is Action.StepSlide -> stepSlide(action.forward)
+        is Action.PresentationPlay -> presentationPlay(action.play)
+        is Action.PresentationLoop -> presentationLoop(action.on)
         is Action.Wait, is Action.RunMacro, is Action.Unknown -> Unit
     }
 }

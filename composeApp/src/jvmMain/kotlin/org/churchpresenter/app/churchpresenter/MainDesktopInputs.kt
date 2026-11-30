@@ -10,6 +10,7 @@ import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.server.ScheduleItemDto
 import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.songs.SongCommand
+import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import org.churchpresenter.server.SongCatalogResponse
 import org.churchpresenter.server.SongDetailDto
 import org.churchpresenter.server.TunnelStatus
@@ -140,6 +141,8 @@ data class RemoteControlFlows(
     val bibleSearchFlow: Flow<String>? = null,
     /** What show-control steps ask of the Songs tab. */
     val songCommandFlow: Flow<SongCommand>? = null,
+    /** What show-control steps ask of the Pictures and Presentation tabs. */
+    val slideCommandFlow: Flow<SlideCommand>? = null,
 )
 
 /** This instance's side of an Instance Link, as a follower, a controller or a primary. */

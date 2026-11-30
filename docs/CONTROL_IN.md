@@ -141,6 +141,17 @@ this build does not know is kept and skipped.
 | `songLanguageOrder` | `languages` (slots, `0` the primary) | Sets the order a song's languages are shown in |
 | `songLanguageCycle` | `forward` (true or false) | Turns the selected song's languages a place |
 | `songbook` | `songbook` (blank for all) | Shows only that songbook in the Songs tab's list |
+| `pictures` | `folder` | Opens that picture folder in the Pictures tab; nothing goes live |
+| `showPictures` | `folder` | Puts that picture folder live from its first picture |
+| `picture` | `index` (from 0) | Puts that picture of the open folder live |
+| `pictureStep` | `forward` (true or false) | Steps to the next or previous picture |
+| `slideshow` | `play` (true, false, or absent to toggle) | Plays or pauses the picture slideshow |
+| `presentation` | `file` | Opens that deck in the Presentation tab; nothing goes live |
+| `showPresentation` | `file` | Puts that deck live from its first slide |
+| `slide` | `index` (from 0) | Puts that slide of the open deck live |
+| `slideStep` | `forward` (true or false) | Steps the deck to the next or previous slide |
+| `presentationPlay` | `play` (true, false, or absent to toggle) | Plays or pauses the deck's own timing |
+| `presentationLoop` | `on` (true, false, or absent to toggle) | Turns the deck's loop on or off |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
 

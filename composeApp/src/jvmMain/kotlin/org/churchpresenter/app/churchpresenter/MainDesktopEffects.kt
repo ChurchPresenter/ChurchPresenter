@@ -160,6 +160,10 @@ internal fun MainDesktopScope.TrailingEffects() {
     }
 
     // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
+    LaunchedEffect(flows.slideCommandFlow) {
+        flows.slideCommandFlow?.collect { command -> runSlideCommand(command) }
+    }
+
     LaunchedEffect(flows.bibleSearchFlow) {
         flows.bibleSearchFlow?.collect { query ->
             selectTab(Tabs.BIBLE)

@@ -351,6 +351,7 @@ private fun MainWindowScope.remoteControlFlows(): RemoteControlFlows = with(root
         showReferenceFlow = helperShowReferenceFlow,
         bibleSearchFlow = bibleSearchFlow,
         songCommandFlow = songCommandFlow,
+        slideCommandFlow = slideCommands,
     )
 }
 

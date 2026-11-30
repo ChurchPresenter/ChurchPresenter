@@ -128,6 +128,17 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `songLanguageOrder` | languages, in order | Sets the order a song's languages are shown in |
 | `songLanguageCycle` | forward or back | Turns the selected song's languages a place |
 | `songbook` | songbook | Shows only that songbook in the Songs tab's list |
+| `pictures` | folder | Opens that picture folder in the Pictures tab; nothing goes live |
+| `showPictures` | folder | Puts that picture folder live from its first picture |
+| `picture` | picture number | Puts that picture of the open folder live |
+| `pictureStep` | forward or back | Steps to the next or previous picture |
+| `slideshow` | play, pause or toggle | Plays or pauses the picture slideshow |
+| `presentation` | file | Opens that deck in the Presentation tab; nothing goes live |
+| `showPresentation` | file | Puts that deck live from its first slide |
+| `slide` | slide number | Puts that slide of the open deck live |
+| `slideStep` | forward or back | Steps the deck to the next or previous slide |
+| `presentationPlay` | play, pause or toggle | Plays or pauses the deck's own timing |
+| `presentationLoop` | on, off or toggle | Turns the deck's loop on or off |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
 

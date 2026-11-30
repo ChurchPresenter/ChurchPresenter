@@ -192,6 +192,61 @@ sealed interface Action {
     @SerialName("songbook")
     data class FilterSongbook(val songbook: String = "") : Action
 
+    /** Opens the picture [folder] in the Pictures tab, as a schedule row does; nothing goes live. */
+    @Serializable
+    @SerialName("pictures")
+    data class OpenPictures(val folder: String = "") : Action
+
+    /** Puts the picture [folder] live from its first picture, as a schedule row does. */
+    @Serializable
+    @SerialName("showPictures")
+    data class ShowPictures(val folder: String = "") : Action
+
+    /** Puts picture [index] (from 0) of the folder open in the Pictures tab live. */
+    @Serializable
+    @SerialName("picture")
+    data class ShowPicture(val index: Int = 0) : Action
+
+    /** Steps the Pictures tab to the next picture, or the previous one. */
+    @Serializable
+    @SerialName("pictureStep")
+    data class StepPicture(val forward: Boolean = true) : Action
+
+    /** Plays the picture slideshow, pauses it, or -- null -- toggles it. */
+    @Serializable
+    @SerialName("slideshow")
+    data class PictureSlideshow(val play: Boolean? = null) : Action
+
+    /** Opens the deck [file] in the Presentation tab, as a schedule row does; nothing goes live. */
+    @Serializable
+    @SerialName("presentation")
+    data class OpenPresentation(val file: String = "") : Action
+
+    /** Puts the deck [file] live from its first slide, as a schedule row does. */
+    @Serializable
+    @SerialName("showPresentation")
+    data class ShowPresentation(val file: String = "") : Action
+
+    /** Puts slide [index] (from 0) of the deck open in the Presentation tab live. */
+    @Serializable
+    @SerialName("slide")
+    data class GoToSlide(val index: Int = 0) : Action
+
+    /** Steps the deck to the next slide, or the previous one, as the clicker does. */
+    @Serializable
+    @SerialName("slideStep")
+    data class StepSlide(val forward: Boolean = true) : Action
+
+    /** Plays the deck's own timing, pauses it, or -- null -- toggles it. */
+    @Serializable
+    @SerialName("presentationPlay")
+    data class PresentationPlay(val play: Boolean? = null) : Action
+
+    /** Turns the deck's loop on, off, or -- null -- the other way. */
+    @Serializable
+    @SerialName("presentationLoop")
+    data class PresentationLoop(val on: Boolean? = null) : Action
+
     /** Waits before the next action in the list. */
     @Serializable
     @SerialName("wait")

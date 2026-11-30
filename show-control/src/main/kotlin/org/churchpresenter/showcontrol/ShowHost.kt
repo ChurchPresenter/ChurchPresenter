@@ -37,6 +37,17 @@ interface ShowHost {
     suspend fun songLanguageOrder(languages: List<Int>)
     suspend fun cycleSongLanguage(forward: Boolean)
     suspend fun filterSongbook(songbook: String)
+    suspend fun openPictures(folder: String)
+    suspend fun showPictures(folder: String)
+    suspend fun showPicture(index: Int)
+    suspend fun stepPicture(forward: Boolean)
+    suspend fun pictureSlideshow(play: Boolean?)
+    suspend fun openPresentation(file: String)
+    suspend fun showPresentation(file: String)
+    suspend fun goToSlide(index: Int)
+    suspend fun stepSlide(forward: Boolean)
+    suspend fun presentationPlay(play: Boolean?)
+    suspend fun presentationLoop(on: Boolean?)
 
     /** The actions of the macro called [name], or null when there is none. */
     fun macro(name: String): List<Action>?

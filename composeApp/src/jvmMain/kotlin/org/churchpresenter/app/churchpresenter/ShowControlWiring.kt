@@ -83,6 +83,14 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
             song != null
         },
         // The tab is opened first: the command waits in its channel until the tab is there to take it.
+        openItem = { item ->
+            when (item) {
+                is ScheduleItem.PictureItem -> remoteSelectPictureFlow.tryEmit(item)
+                is ScheduleItem.PresentationItem -> remoteSelectPresentationFlow.tryEmit(item)
+                else -> Unit
+            }
+        },
+        slideCommand = { command -> slideCommands.tryEmit(command) },
         songCommand = { command ->
             helperSelectTabFlow.tryEmit(Tabs.SONGS)
             songCommands.trySend(command)

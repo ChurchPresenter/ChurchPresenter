@@ -79,6 +79,10 @@ fun RowActionFields(
                 onChange(action.copy(query = it))
             }
             is Action.SongLanguageOrder -> SongLanguageOrderFields(action, choices.songLanguages, onChange)
+            is Action.OpenPictures, is Action.ShowPictures, is Action.ShowPicture, is Action.PictureSlideshow,
+            is Action.OpenPresentation, is Action.ShowPresentation, is Action.GoToSlide, is Action.PresentationPlay,
+            is Action.PresentationLoop,
+            -> SlideFields(action, onChange)
             is Action.FilterSongbook -> SongbookPicker(action, choices.songbooks, onChange)
             is Action.SearchBible -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
                 onChange(action.copy(query = it))

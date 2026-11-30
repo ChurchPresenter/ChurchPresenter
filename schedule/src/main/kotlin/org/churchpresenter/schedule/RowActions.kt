@@ -40,6 +40,19 @@ import org.churchpresenter.strings.generated.resources.action_song_language_orde
 import org.churchpresenter.strings.generated.resources.action_next_song_language
 import org.churchpresenter.strings.generated.resources.action_previous_song_language
 import org.churchpresenter.strings.generated.resources.action_filter_songbook
+import org.churchpresenter.strings.generated.resources.action_open_pictures
+import org.churchpresenter.strings.generated.resources.action_show_pictures
+import org.churchpresenter.strings.generated.resources.action_show_picture
+import org.churchpresenter.strings.generated.resources.action_next_picture
+import org.churchpresenter.strings.generated.resources.action_previous_picture
+import org.churchpresenter.strings.generated.resources.action_picture_slideshow
+import org.churchpresenter.strings.generated.resources.action_open_presentation
+import org.churchpresenter.strings.generated.resources.action_show_presentation
+import org.churchpresenter.strings.generated.resources.action_go_to_slide
+import org.churchpresenter.strings.generated.resources.action_next_slide
+import org.churchpresenter.strings.generated.resources.action_previous_slide
+import org.churchpresenter.strings.generated.resources.action_presentation_play
+import org.churchpresenter.strings.generated.resources.action_presentation_loop
 import org.churchpresenter.strings.generated.resources.action_field_all_songbooks
 import org.churchpresenter.strings.generated.resources.action_prop
 import org.churchpresenter.strings.generated.resources.action_take
@@ -133,6 +146,19 @@ enum class ActionKind(val label: StringResource) {
     NEXT_SONG_LANGUAGE(Res.string.action_next_song_language),
     PREVIOUS_SONG_LANGUAGE(Res.string.action_previous_song_language),
     FILTER_SONGBOOK(Res.string.action_filter_songbook),
+    OPEN_PICTURES(Res.string.action_open_pictures),
+    SHOW_PICTURES(Res.string.action_show_pictures),
+    SHOW_PICTURE(Res.string.action_show_picture),
+    NEXT_PICTURE(Res.string.action_next_picture),
+    PREVIOUS_PICTURE(Res.string.action_previous_picture),
+    PICTURE_SLIDESHOW(Res.string.action_picture_slideshow),
+    OPEN_PRESENTATION(Res.string.action_open_presentation),
+    SHOW_PRESENTATION(Res.string.action_show_presentation),
+    GO_TO_SLIDE(Res.string.action_go_to_slide),
+    NEXT_SLIDE(Res.string.action_next_slide),
+    PREVIOUS_SLIDE(Res.string.action_previous_slide),
+    PRESENTATION_PLAY(Res.string.action_presentation_play),
+    PRESENTATION_LOOP(Res.string.action_presentation_loop),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
 }
@@ -174,6 +200,19 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.NEXT_SONG_LANGUAGE -> Action.CycleSongLanguage(forward = true)
     ActionKind.PREVIOUS_SONG_LANGUAGE -> Action.CycleSongLanguage(forward = false)
     ActionKind.FILTER_SONGBOOK -> Action.FilterSongbook(choices.songbooks.firstOrNull().orEmpty())
+    ActionKind.OPEN_PICTURES -> Action.OpenPictures()
+    ActionKind.SHOW_PICTURES -> Action.ShowPictures()
+    ActionKind.SHOW_PICTURE -> Action.ShowPicture()
+    ActionKind.NEXT_PICTURE -> Action.StepPicture(forward = true)
+    ActionKind.PREVIOUS_PICTURE -> Action.StepPicture(forward = false)
+    ActionKind.PICTURE_SLIDESHOW -> Action.PictureSlideshow()
+    ActionKind.OPEN_PRESENTATION -> Action.OpenPresentation()
+    ActionKind.SHOW_PRESENTATION -> Action.ShowPresentation()
+    ActionKind.GO_TO_SLIDE -> Action.GoToSlide()
+    ActionKind.NEXT_SLIDE -> Action.StepSlide(forward = true)
+    ActionKind.PREVIOUS_SLIDE -> Action.StepSlide(forward = false)
+    ActionKind.PRESENTATION_PLAY -> Action.PresentationPlay()
+    ActionKind.PRESENTATION_LOOP -> Action.PresentationLoop()
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
 }
@@ -213,6 +252,17 @@ val Action.kind: ActionKind?
         is Action.SongLanguageOrder -> ActionKind.SONG_LANGUAGE_ORDER
         is Action.CycleSongLanguage -> if (forward) ActionKind.NEXT_SONG_LANGUAGE else ActionKind.PREVIOUS_SONG_LANGUAGE
         is Action.FilterSongbook -> ActionKind.FILTER_SONGBOOK
+        is Action.OpenPictures -> ActionKind.OPEN_PICTURES
+        is Action.ShowPictures -> ActionKind.SHOW_PICTURES
+        is Action.ShowPicture -> ActionKind.SHOW_PICTURE
+        is Action.StepPicture -> if (forward) ActionKind.NEXT_PICTURE else ActionKind.PREVIOUS_PICTURE
+        is Action.PictureSlideshow -> ActionKind.PICTURE_SLIDESHOW
+        is Action.OpenPresentation -> ActionKind.OPEN_PRESENTATION
+        is Action.ShowPresentation -> ActionKind.SHOW_PRESENTATION
+        is Action.GoToSlide -> ActionKind.GO_TO_SLIDE
+        is Action.StepSlide -> if (forward) ActionKind.NEXT_SLIDE else ActionKind.PREVIOUS_SLIDE
+        is Action.PresentationPlay -> ActionKind.PRESENTATION_PLAY
+        is Action.PresentationLoop -> ActionKind.PRESENTATION_LOOP
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
         is Action.Unknown -> null
@@ -260,6 +310,15 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
             action.languages.joinToString(" → ") { names.getOrNull(it) ?: (it + 1).toString() }
         }
         is Action.FilterSongbook -> action.songbook.ifBlank { stringResource(Res.string.action_field_all_songbooks) }
+        is Action.OpenPictures -> pathName(action.folder)
+        is Action.ShowPictures -> pathName(action.folder)
+        is Action.OpenPresentation -> pathName(action.file)
+        is Action.ShowPresentation -> pathName(action.file)
+        is Action.ShowPicture -> (action.index + 1).toString()
+        is Action.GoToSlide -> (action.index + 1).toString()
+        is Action.PictureSlideshow -> playLabel(action.play)
+        is Action.PresentationPlay -> playLabel(action.play)
+        is Action.PresentationLoop -> switchLabel(action.on)
         is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }
             ?.let { stringResource(it.labelRes) } ?: action.tab
         is Action.Media -> stringResource(

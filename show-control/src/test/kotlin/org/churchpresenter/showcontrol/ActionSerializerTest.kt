@@ -55,6 +55,17 @@ class ActionSerializerTest {
         Action.SongLanguageOrder(listOf(1, 0)),
         Action.CycleSongLanguage(forward = false),
         Action.FilterSongbook("Hymns"),
+        Action.OpenPictures("/pictures/Welcome"),
+        Action.ShowPictures("/pictures/Welcome"),
+        Action.ShowPicture(2),
+        Action.StepPicture(forward = false),
+        Action.PictureSlideshow(play = true),
+        Action.OpenPresentation("/decks/Sermon.pptx"),
+        Action.ShowPresentation("/decks/Sermon.pptx"),
+        Action.GoToSlide(4),
+        Action.StepSlide(forward = false),
+        Action.PresentationPlay(play = false),
+        Action.PresentationLoop(on = true),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
     )
@@ -74,6 +85,8 @@ class ActionSerializerTest {
             "timer", "media", "obsScene", "atemKey", "atemMacro", "companion", "next", "previous", "wait", "macro",
             "tab", "bibleOrder", "bibleCycle", "bibleSwap", "bibleSearch", "passage",
             "song", "songSearch", "songSection", "songTitle", "songLanguageOrder", "songLanguageCycle", "songbook",
+            "pictures", "showPictures", "picture", "pictureStep", "slideshow", "presentation", "showPresentation",
+            "slide", "slideStep", "presentationPlay", "presentationLoop",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

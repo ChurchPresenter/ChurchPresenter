@@ -15,6 +15,8 @@ import org.churchpresenter.strings.generated.resources.macro_group_schedule
 import org.churchpresenter.strings.generated.resources.macro_group_navigation
 import org.churchpresenter.strings.generated.resources.macro_group_bible
 import org.churchpresenter.strings.generated.resources.macro_group_songs
+import org.churchpresenter.strings.generated.resources.macro_group_pictures
+import org.churchpresenter.strings.generated.resources.macro_group_presentation
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -82,6 +84,26 @@ enum class MacroActionGroup(
         ),
         // Not built yet: Go to verse, Go to chorus, Go to bridge, Next line.
     ),
+    PICTURES(
+        Res.string.macro_group_pictures,
+        Color(0xFFA8D88A),
+        Color(0xFF26361C),
+        listOf(
+            ActionKind.OPEN_PICTURES, ActionKind.SHOW_PICTURES, ActionKind.SHOW_PICTURE,
+            ActionKind.NEXT_PICTURE, ActionKind.PREVIOUS_PICTURE, ActionKind.PICTURE_SLIDESHOW,
+        ),
+        // Not built yet: Shuffle.
+    ),
+    PRESENTATION(
+        Res.string.macro_group_presentation,
+        Color(0xFFF2C77E),
+        Color(0xFF3C3020),
+        listOf(
+            ActionKind.OPEN_PRESENTATION, ActionKind.SHOW_PRESENTATION, ActionKind.GO_TO_SLIDE,
+            ActionKind.NEXT_SLIDE, ActionKind.PREVIOUS_SLIDE, ActionKind.PRESENTATION_PLAY,
+            ActionKind.PRESENTATION_LOOP,
+        ),
+    ),
     NAVIGATION(
         Res.string.macro_group_navigation,
         Color(0xFF9FB8F5),
@@ -105,8 +127,6 @@ enum class MacroActionGroup(
         // vMix function, MIDI note, Send OSC, Send HTTP request.
     ),
     // Groups not built yet:
-    // PRESENTATION & PICTURES: Next slide, Previous slide, Go to slide #, Start slideshow,
-    //   Stop slideshow, Shuffle gallery.
     // SCREENS & PROFILES: Switch profile, Assign profile to screen, Screen on / off,
     //   Blackout one screen, NDI output on / off, Browser output on / off, Identify screens.
     // LOGIC: If / Else, Set variable, Increment variable, Repeat, Wait for event, Random choice.

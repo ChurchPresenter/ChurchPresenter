@@ -35,6 +35,7 @@ import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.showcontrol.ShowHost
 import java.io.File
+import java.util.UUID
 import java.time.LocalTime
 
 /**
@@ -71,6 +72,10 @@ internal data class ShowOutlets(
     val showSong: (query: String) -> Boolean = { false },
     /** Opens the Songs tab and hands it [SongCommand]. */
     val songCommand: (SongCommand) -> Unit = {},
+    /** Opens [ScheduleItem] in its tab, as a remote's select does; nothing goes live. */
+    val openItem: (ScheduleItem) -> Unit = {},
+    /** Hands [SlideCommand] to the main screen. */
+    val slideCommand: (SlideCommand) -> Unit = {},
     val log: (message: String) -> Unit = {},
 )
 
@@ -270,6 +275,53 @@ internal class AppShowHost(
     override suspend fun cycleSongLanguage(forward: Boolean) = outlets.songCommand(SongCommand.CycleLanguage(forward))
 
     override suspend fun filterSongbook(songbook: String) = outlets.songCommand(SongCommand.Songbook(songbook))
+
+    override suspend fun openPictures(folder: String) = outlets.openItem(picturesIn(folder))
+
+    override suspend fun showPictures(folder: String) = outlets.goLive(picturesIn(folder), 1)
+
+    override suspend fun showPicture(index: Int) = outlets.slideCommand(SlideCommand.ShowPicture(index))
+
+    override suspend fun stepPicture(forward: Boolean) = outlets.slideCommand(SlideCommand.StepPicture(forward))
+
+    override suspend fun pictureSlideshow(play: Boolean?) = outlets.slideCommand(SlideCommand.Slideshow(play))
+
+    override suspend fun openPresentation(file: String) = outlets.openItem(deckAt(file))
+
+    override suspend fun showPresentation(file: String) = outlets.goLive(deckAt(file), 1)
+
+    override suspend fun goToSlide(index: Int) = outlets.slideCommand(SlideCommand.GoToSlide(index))
+
+    override suspend fun stepSlide(forward: Boolean) = outlets.slideCommand(SlideCommand.StepSlide(forward))
+
+    override suspend fun presentationPlay(play: Boolean?) = outlets.slideCommand(SlideCommand.Play(play))
+
+    override suspend fun presentationLoop(on: Boolean?) = outlets.slideCommand(SlideCommand.Loop(on))
+
+    /** [folder] as a schedule row of pictures, once it is there to open. */
+    private suspend fun picturesIn(folder: String): ScheduleItem.PictureItem {
+        val dir = File(folder.trim())
+        require(withContext(Dispatchers.IO) { dir.isDirectory }) { "No picture folder $folder" }
+        return ScheduleItem.PictureItem(
+            id = UUID.randomUUID().toString(),
+            folderPath = dir.path,
+            folderName = dir.name,
+            imageCount = 0,
+        )
+    }
+
+    /** [file] as a schedule row of a deck, once it is there to open. */
+    private suspend fun deckAt(file: String): ScheduleItem.PresentationItem {
+        val deck = File(file.trim())
+        require(withContext(Dispatchers.IO) { deck.isFile }) { "No presentation $file" }
+        return ScheduleItem.PresentationItem(
+            id = UUID.randomUUID().toString(),
+            filePath = deck.path,
+            fileName = deck.name,
+            slideCount = 0,
+            fileType = deck.extension.lowercase(),
+        )
+    }
 
     override fun macro(name: String): List<Action>? = outlets.macro(name)
 
