@@ -29,6 +29,9 @@ internal fun BibleViewModel.selectedVersesUnsplit(): List<SelectedVerse> {
 private fun BibleViewModel.multiVerseSelection(bookId: Int): List<SelectedVerse> {
     val verseList = mutableListOf<SelectedVerse>()
         val sortedIndices = _selectedVerseIndices.sorted()
+        // Each verse leads with its number once there is more than one to tell apart.
+        val numbered = sortedIndices.size > 1
+        fun verseText(number: Int, text: String) = if (numbered) numberedVerse(number, text) else text
         val primaryTexts = mutableListOf<String>()
         val parallelTexts = _loadedBibles.value.drop(1).map { mutableListOf<String>() }
         val verseNumbers = mutableListOf<Int>()
@@ -44,7 +47,7 @@ private fun BibleViewModel.multiVerseSelection(bookId: Int): List<SelectedVerse>
             val primaryText = verseTextOf(verse)
             if (primaryText.isNotEmpty()) {
                 if (bookName.isEmpty()) bookName = _primaryBible.value?.getBookName(bookId) ?: ""
-                primaryTexts.add(primaryText)
+                primaryTexts.add(verseText(vNum, primaryText))
             }
 
             val codeRef = _primaryBible.value?.getCodeReference(bookId, _selectedChapter.value, vNum)
@@ -58,7 +61,7 @@ private fun BibleViewModel.multiVerseSelection(bookId: Int): List<SelectedVerse>
                     parallelBookNames[bibleIndex] = result.bookName
                     parallelBookIds[bibleIndex] = sB
                 }
-                parallelTexts[bibleIndex].add(result.verseText)
+                parallelTexts[bibleIndex].add(verseText(vNum, result.verseText))
                 }
             }
         }

@@ -54,7 +54,7 @@ class BibleViewModelWithoutModuleTest {
 
         val passage = vm.getSelectedVerses().single()
 
-        assertEquals("first third", passage.verseText)
+        assertEquals("¹ first ³ third", passage.verseText)
         assertEquals(1, passage.verseNumber)
         assertEquals("", passage.bookName)
         assertEquals("", passage.bibleName)
