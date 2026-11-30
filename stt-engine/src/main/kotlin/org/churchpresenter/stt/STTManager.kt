@@ -12,6 +12,7 @@ import org.json.JSONObject
 import java.net.URI
 import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.core.models.stt.HighlightedWord
+import androidx.compose.runtime.mutableIntStateOf
 
 class STTManager {
 
@@ -21,6 +22,10 @@ class STTManager {
     private var socket: Socket? = null
     private val _connected = mutableStateOf(false)
     val connected: State<Boolean> = _connected
+    private val _requests = mutableIntStateOf(0)
+
+    /** Counts the connects and disconnects asked for, so a caller can tell its own was the last. */
+    val requests: State<Int> = _requests
 
     private val _connecting = mutableStateOf(false)
     val connecting: State<Boolean> = _connecting
@@ -105,6 +110,7 @@ class STTManager {
 
     fun connect(url: String) {
         if (_connected.value || _connecting.value) return
+        _requests.intValue++
         // Clean up any leftover socket (e.g. from a previous failed connection)
         socket?.off()
         socket?.disconnect()
@@ -172,6 +178,7 @@ class STTManager {
     }
 
     fun disconnect() {
+        _requests.intValue++
         socket?.disconnect()
         socket?.close()
         socket = null
