@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.converter.bible.EasyWorshipBible
 import org.churchpresenter.converter.song.findFormatInputs
 import org.churchpresenter.converter.song.inputSize
 import org.churchpresenter.converter.song.matchesFormat
@@ -38,7 +39,6 @@ import org.churchpresenter.converter.song.outputNamesFor
 import org.churchpresenter.converter.song.SongFormatConverter
 import org.churchpresenter.converter.song.SongPreviewInfo
 import org.churchpresenter.converter.song.SpsToSongConverter
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -210,7 +210,7 @@ internal fun buildBiblePreview(files: List<File>, outputDir: File?): List<Previe
         val outDir = outputDir ?: file.parentFile
         val outFile = File(outDir, file.nameWithoutExtension + ".spb")
         val details = try {
-            val bible = XmlToSpbConverter.parse(file)
+            val bible = EasyWorshipBible.parseAny(file)
             val parts = mutableListOf<String>()
             parts.add("\"${bible.name}\"")
             parts.add("${bible.books.size} book(s)")
@@ -339,7 +339,9 @@ internal fun pickDirectory(): File? {
     return if (approved { chooser.showOpenDialog(null) }) chooser.selectedFile else null
 }
 
-internal fun findXmlFilesRecursive(dir: File): List<File> = findFilesRecursive(dir, "xml")
+/** The Bibles under [dir] the converter reads: Zefania XML and EasyWorship `.ewb`. */
+internal fun findXmlFilesRecursive(dir: File): List<File> =
+    (findFilesRecursive(dir, "xml") + findFilesRecursive(dir, EasyWorshipBible.EXTENSION)).sortedBy { it.absolutePath }
 
 private fun findFilesRecursive(dir: File, extension: String): List<File> =
     dir.walkTopDown()
