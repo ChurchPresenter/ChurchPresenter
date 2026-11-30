@@ -97,6 +97,8 @@ internal fun ScheduleHeader(
     onShowThumbnailsChange: (Boolean) -> Unit,
     highlightLive: Boolean,
     onHighlightLiveChange: (Boolean) -> Unit,
+    canResetProgress: Boolean = false,
+    onResetProgress: () -> Unit = {},
     hiddenButtons: Set<String> = emptySet(),
     onToggleButton: (ScheduleToolbarButton) -> Unit = {},
     toolbarIconSize: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
@@ -150,7 +152,9 @@ internal fun ScheduleHeader(
                 hiddenButtons = hiddenButtons,
                 onToggleButton = onToggleButton,
                 toolbarIconSize = toolbarIconSize,
-                onToolbarIconSizeChange = onToolbarIconSizeChange
+                onToolbarIconSizeChange = onToolbarIconSizeChange,
+                canResetProgress = canResetProgress,
+                onResetProgress = onResetProgress,
             )
         }
 

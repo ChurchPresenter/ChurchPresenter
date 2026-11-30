@@ -42,6 +42,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import org.churchpresenter.strings.generated.resources.schedule_row_done
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -254,6 +257,8 @@ internal fun ScheduleItemRow(
     /** Every row of the schedule, for the actions that name one. */
     rows: List<ScheduleItem> = emptyList(),
     onActionsChanged: (List<Action>) -> Unit = {},
+    /** This row has been on screen and gone again: greyed until the pointer is on it. */
+    isDone: Boolean = false,
 ) {
     var editingActions by remember(item.id) { mutableStateOf(false) }
     val interactionSource = remember(item.id) { MutableInteractionSource() }
@@ -268,7 +273,7 @@ internal fun ScheduleItemRow(
     val colors = scheduleRowColors(item, isSelected, isLive)
     val cardBg = colors.card
 
-    Box(modifier = Modifier.fillMaxWidth()) {
+    Box(modifier = Modifier.fillMaxWidth().doneRow(isDone, hovered)) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -363,6 +368,16 @@ internal fun ScheduleItemRow(
         RowActionsDialog(item, actions, rows, onSave = onActionsChanged, onDismiss = { editingActions = false })
     }
 }
+
+/** A done row, faded and said to be done; at full strength while the pointer is on it. */
+@Composable
+private fun Modifier.doneRow(isDone: Boolean, hovered: Boolean): Modifier {
+    if (!isDone) return this
+    val description = stringResource(Res.string.schedule_row_done)
+    return alpha(if (hovered) 1f else DONE_ROW_ALPHA).semantics { stateDescription = description }
+}
+
+private const val DONE_ROW_ALPHA = 0.4f
 
 /**
  * The buttons that fade in over the right-hand end of a row while the pointer is on it.

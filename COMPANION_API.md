@@ -87,7 +87,7 @@ curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
 
 ## Route Index
 
-Every HTTP and WebSocket route the server registers (92). Paths are written exactly as the server
+Every HTTP and WebSocket route the server registers (94). Paths are written exactly as the server
 registers them; `{name}` is a path parameter.
 
 ### Info, songs and schedule
@@ -101,6 +101,8 @@ registers them; `{name}` is a path parameter.
 | `GET /api/songs/{identifier}` | API key | — | One song with its sections |
 | `POST /api/songs/{number}/select` | API key | — | Jump to a section of the live song |
 | `GET /api/schedule` | API key | — | The schedule |
+| `GET /schedule/view` | Open, local network only | — | Read-only schedule page; `404` while switched off |
+| `GET /schedule/view/data` | Open, local network only | — | What that page polls |
 | `POST /api/schedule/add` | API key | — | *approval* |
 | `POST /api/schedule/add-batch` | API key | — | *approval* |
 | `POST /api/project` | API key | — | *approval* |
@@ -696,6 +698,27 @@ curl -k https://192.168.1.10:8765/api/pictures/56337f54-3b4f-4b05-92d2-c99ea2b2a
 ```
 
 > The catalog is indexed in the background when the schedule is loaded. A request made in the first few milliseconds after receiving `schedule_updated` may briefly return `404` — simply retry.
+
+---
+
+## Schedule View Page
+
+`GET /schedule/view` is a read-only web page of the schedule, for people following the service. It
+polls `GET /schedule/view/data`. Both need no API key, answer `404` until **Schedule view page** is
+switched on in Server settings, and answer `404` to anything arriving through the tunnel.
+
+```json
+{
+  "items": [
+    {"kind": "section", "title": "Worship", "state": "upcoming",
+     "textColor": "#FFFFFF", "backgroundColor": "#336699"},
+    {"kind": "song", "title": "5 - Amazing Grace", "time": "10:05", "timeEstimated": true, "state": "live"}
+  ]
+}
+```
+
+`state` is `upcoming`, `live` or `done`. Fields at their default are omitted. Rows carry no ids,
+text, notes, file paths or addresses.
 
 ---
 

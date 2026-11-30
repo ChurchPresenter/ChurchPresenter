@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#ffffff; --text:#1c1f24; --dim:#676d77; --line:#d9dce1; --live:#d32f2f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121316; --card:#1f2126; --text:#e9eaed; --dim:#9aa0aa; --line:#33363d; --live:#ff6b6b; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:12px; }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  h1 { font-size:1.25rem; margin:0; }
+  #status { font-size:.8rem; color:var(--dim); }
+  ol { list-style:none; margin:0; padding:0; }
+  li { position:relative; display:flex; align-items:center; gap:10px; background:var(--card);
+       border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:6px; }
+  li.section { font-weight:700; font-size:.9rem; padding:6px 12px; }
+  .main { flex:1; min-width:0; }
+  .title { overflow-wrap:anywhere; }
+  .kind { font-size:.72rem; color:var(--dim); text-transform:capitalize; }
+  .time { font-size:.85rem; white-space:nowrap; }
+  .time.estimated { color:var(--dim); }
+  li.done { opacity:.4; }
+  li.live { border-color:var(--live); box-shadow:0 0 0 1px var(--live); }
+  li.live::before { content:""; position:absolute; left:3px; top:5px; bottom:5px; width:3px;
+                    border-radius:2px; background:var(--live); }
+  .badge { font-size:.68rem; font-weight:700; color:var(--live); border:1px solid var(--live);
+           border-radius:4px; padding:1px 5px; }
+  #empty { color:var(--dim); text-align:center; padding:32px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Schedule</h1><span id="status" role="status">Connecting…</span></header>
+  <ol id="rows"></ol>
+  <p id="empty" hidden>The schedule is empty.</p>
+</main>
+<script>
+(function () {
+  var list = document.getElementById('rows');
+  var empty = document.getElementById('empty');
+  var status = document.getElementById('status');
+  var shown = null;
+  var liveKey = '';
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function row(item) {
+    var isSection = item.kind === 'section';
+    var node = element('li', item.state + (isSection ? ' section' : ''));
+    if (isSection) {
+      node.style.color = item.textColor;
+      node.style.backgroundColor = item.backgroundColor;
+    }
+    var main = element('div', 'main');
+    main.appendChild(element('div', 'title', item.title || item.kind));
+    if (!isSection) main.appendChild(element('div', 'kind', item.kind));
+    node.appendChild(main);
+    if (item.state === 'live') node.appendChild(element('span', 'badge', 'LIVE'));
+    if (item.state === 'done') node.setAttribute('aria-label', (item.title || item.kind) + ', done');
+    if (item.time) {
+      node.appendChild(element('span', item.timeEstimated ? 'time estimated' : 'time', item.time));
+    }
+    return node;
+  }
+
+  function render(items) {
+    list.textContent = '';
+    items.forEach(function (item) { list.appendChild(row(item)); });
+    empty.hidden = items.length > 0;
+    // Brings a newly live row into view once; after that the reader scrolls as they like.
+    var key = items.map(function (i, n) { return i.state === 'live' ? n + i.title : ''; }).join('|');
+    if (key !== liveKey) {
+      liveKey = key;
+      var live = list.querySelector('.live');
+      if (live) live.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  function poll() {
+    fetch('/schedule/view/data', { cache: 'no-store' })
+      .then(function (response) {
+        if (response.status === 404) throw new Error('off');
+        if (!response.ok) throw new Error('failed');
+        return response.text();
+      })
+      .then(function (body) {
+        status.textContent = 'Up to date';
+        if (body === shown) return;
+        shown = body;
+        render(JSON.parse(body).items);
+      })
+      .catch(function (error) {
+        if (error.message === 'off') {
+          shown = null;
+          list.textContent = '';
+          empty.hidden = true;
+          status.textContent = 'The schedule page is turned off';
+        } else {
+          status.textContent = 'Reconnecting…';
+        }
+      })
+      .then(function () { setTimeout(poll, 2000); });
+  }
+
+  poll();
+})();
+</script>
+</body>
+</html>

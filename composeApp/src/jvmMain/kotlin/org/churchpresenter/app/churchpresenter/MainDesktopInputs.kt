@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.server.ScheduleViewEntry
 import org.churchpresenter.signage.tab.SignageController
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
@@ -82,6 +83,8 @@ data class MainDesktopPublishers(
      *  follower path resolves a mirrored CANVAS live state by scene id against this list. */
     val onScenesChanged: ((List<Scene>) -> Unit)? = null,
     val onScheduleChanged: ((List<ScheduleItem>) -> Unit)? = null,
+    /** The schedule with each row's time and progress, for the schedule view page. */
+    val onScheduleViewChanged: ((List<ScheduleViewEntry>) -> Unit)? = null,
     val onPresentationSlidesLoaded: PresentationSlidesLoaded? = null,
     val onPicturesLoaded: PicturesLoaded? = null,
     val onSlideChanged: ((id: String, slideIndex: Int, total: Int, isPlaying: Boolean) -> Unit)? = null,

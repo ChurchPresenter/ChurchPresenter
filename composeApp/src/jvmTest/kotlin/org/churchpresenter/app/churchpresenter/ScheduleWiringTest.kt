@@ -16,7 +16,9 @@ import org.churchpresenter.canvas.SceneViewModel
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
+import org.churchpresenter.server.ScheduleViewState
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -91,6 +93,27 @@ class ScheduleWiringTest : MainDesktopComposeHarness() {
     }
 
     @Test
+    fun `a row on the output is published as live, then done once cleared`() {
+        val scene = SceneViewModel().addScene("Opening")
+        val presenter = PresenterManager()
+        val wiring = Wiring()
+        fun state() = wiring.scheduleViews.lastOrNull()?.singleOrNull()?.state
+        root(wiring = wiring, presenterManager = presenter) { actions ->
+            actions.addRow(ScheduleItem.SceneItem("c", scene.id, "Opening"), null)
+            waitForIdle()
+            assertEquals(ScheduleViewState.UPCOMING, state())
+
+            actions.presentScene(scene.id)
+            // The harness's go-live is a stub, so the output is switched here as the app would.
+            runOnIdle { presenter.setPresentingMode(Presenting.CANVAS) }
+            waitUntil(timeoutMillis = SETTLE_WAIT_MS) { state() == ScheduleViewState.LIVE }
+
+            runOnIdle { presenter.setPresentingMode(Presenting.NONE) }
+            waitUntil(timeoutMillis = SETTLE_WAIT_MS) { state() == ScheduleViewState.DONE }
+        }
+    }
+
+    @Test
     fun `presenting a saved scene puts that scene on the output`() {
         val scene = SceneViewModel().addScene("Opening")
         val presenter = PresenterManager()
@@ -103,5 +126,6 @@ class ScheduleWiringTest : MainDesktopComposeHarness() {
 
     private companion object {
         const val LABEL_START_PX = 4f
+        const val SETTLE_WAIT_MS = 5_000L
     }
 }

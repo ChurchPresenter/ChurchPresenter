@@ -108,6 +108,29 @@ class STTSettingsDialogContentTest {
         onNodeWithText("localhost").assertDoesNotExist()
     }
 
+    // ── Captions on startup ─────────────────────────────────────────────────────────────────────────
+
+    @Test
+    fun `both startup switches are off, and go live is offered only once connecting is on`() = sttDialog { get, _ ->
+        assertEquals(false, get().sttSettings.connectOnStartup)
+        assertEquals(false, get().sttSettings.goLiveOnStartup)
+        onNodeWithText("put captions on air", substring = true).assertDoesNotExist()
+
+        onNode(isToggleable() and hasText("Connect to the captions server", substring = true)).performClick()
+        waitForIdle()
+        assertEquals(true, get().sttSettings.connectOnStartup)
+        assertEquals(false, get().sttSettings.goLiveOnStartup, "connecting alone puts nothing on air")
+
+        onNode(isToggleable() and hasText("put captions on air", substring = true)).performClick()
+        waitForIdle()
+        assertEquals(true, get().sttSettings.goLiveOnStartup)
+
+        onNode(isToggleable() and hasText("Connect to the captions server", substring = true)).performClick()
+        waitForIdle()
+        assertEquals(false, get().sttSettings.connectOnStartup)
+        onNodeWithText("put captions on air", substring = true).assertDoesNotExist()
+    }
+
     // ── Close ────────────────────────────────────────────────────────────────────────────────────────
 
     @Test
