@@ -41,6 +41,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.sharedui.composables.DragHandle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.gestures.Orientation
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_history
@@ -60,8 +65,15 @@ import org.churchpresenter.sharedui.composables.bibleListCard
 
 private const val SELECTION_BAR_WIDTH = 4f
 
-/** How tall the web search tab stands when open: room for the bar, a few results and the source line. */
-private val WEB_PANE_HEIGHT = 240.dp
+/** Test handle for the panel's resizing top edge. */
+internal const val BIBLE_PANEL_RESIZE_TAG = "bible_panel_resize"
+
+/** The panel's body height when none is given -- room for a few history rows. */
+private const val DEFAULT_BODY_HEIGHT_DP = 120
+
+/** How short and how tall the panel's body may be dragged. */
+const val BIBLE_PANEL_MIN_HEIGHT_DP = 80
+const val BIBLE_PANEL_MAX_HEIGHT_DP = 600
 
 /**
  * The card under the verse list: the verses shown this session and, beside them as a second tab,
@@ -82,11 +94,29 @@ internal fun BibleHistoryPanel(
     /** Whether the web search tab is the one open, rather than the history. */
     showWeb: Boolean = false,
     onShowWeb: (Boolean) -> Unit = {},
+    /** The body's height, in dp; null keeps it fixed, with no handle to drag. */
+    heightDp: Int? = null,
+    /** The height as the top edge is dragged, then once more when it is let go ([onHeightCommit]). */
+    onHeightChange: (Int) -> Unit = {},
+    onHeightCommit: () -> Unit = {},
 ) {
     if (entries.isEmpty() && webSearch == null) return
     val web = webSearch != null && showWeb
     // Its own card under the verse card; the gap lives here so an empty history leaves none.
+    val bodyHeight = (heightDp ?: DEFAULT_BODY_HEIGHT_DP).dp
+    val density = LocalDensity.current
     Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).bibleListCard()) {
+        // The top edge: dragged up, the panel grows into the verse list above it; down, it shrinks.
+        if (heightDp != null && expanded) {
+            DragHandle(
+                orientation = Orientation.Vertical,
+                onDragEnd = onHeightCommit,
+                modifier = Modifier.testTag(BIBLE_PANEL_RESIZE_TAG),
+            ) { deltaPx ->
+                val grown = heightDp - with(density) { deltaPx.toDp() }.value
+                onHeightChange(grown.toInt().coerceIn(BIBLE_PANEL_MIN_HEIGHT_DP, BIBLE_PANEL_MAX_HEIGHT_DP))
+            }
+        }
         PanelHeader(
             expanded = expanded,
             tabs = webSearch != null,
@@ -107,9 +137,9 @@ internal fun BibleHistoryPanel(
         )
         AnimatedVisibility(visible = expanded) {
             if (web) {
-                webSearch(Modifier.fillMaxWidth().height(WEB_PANE_HEIGHT))
+                webSearch(Modifier.fillMaxWidth().height(bodyHeight))
             } else {
-                HistoryList(entries, selectedIndex, onEntryClick, onEntryDoubleClick)
+                HistoryList(entries, selectedIndex, onEntryClick, onEntryDoubleClick, bodyHeight)
             }
         }
     }
@@ -196,11 +226,12 @@ private fun HistoryList(
     selectedIndex: Int,
     onEntryClick: (Int) -> Unit,
     onEntryDoubleClick: (Int) -> Unit,
+    height: Dp,
 ) {
     val historyListState = rememberLazyListState()
     LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
     val markerColor = MaterialTheme.semantic.marker
-    Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
+    Box(modifier = Modifier.fillMaxWidth().height(height)) {
         if (entries.isEmpty()) {
             Text(
                 stringResource(Res.string.bible_history_empty),

@@ -176,6 +176,8 @@ data class AppSettings(
     val instanceLink: InstanceLinkSettings = InstanceLinkSettings(),
     val songFavorites: List<String> = emptyList(),
     val songFavoritesPanelHeightDp: Int = 120,
+    /** The Bible tab's History and Web search panel, as tall as its top edge was dragged, in dp. */
+    val bibleBottomPanelHeightDp: Int = 200,
     val songBpm: Map<String, Int> = emptyMap(), // songId -> metronome BPM (0 = off), not stored in the .song file
     val songCapo: Map<String, Int> = emptyMap(), // songId -> capo fret (0 = none), not stored in the .song file
     val songColOrder: List<String> = emptyList(),

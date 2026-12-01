@@ -481,6 +481,9 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
     // Kept with the tab, so a search's results are still there after the panel is folded or switched.
     val webSearch = remember { WebSearchState() }
     var showWebSearch by remember { mutableStateOf(false) }
+    // Followed while the edge is dragged, saved when it is let go, so a drag is not a stream of saves.
+    val savedHeight = appSettings.bibleBottomPanelHeightDp
+    var panelHeight by remember(savedHeight) { mutableStateOf(savedHeight) }
     Box(Modifier.guideTarget(GuideTargets.BIBLE_HISTORY)) {
         BibleHistoryPanel(
             entries = viewModel.history,
@@ -521,6 +524,12 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
             },
             showWeb = showWebSearch,
             onShowWeb = { showWebSearch = it },
+            heightDp = panelHeight,
+            onHeightChange = { panelHeight = it },
+            onHeightCommit = {
+                val height = panelHeight
+                onSettingsChange { it.copy(bibleBottomPanelHeightDp = height) }
+            },
         )
     }
 }
