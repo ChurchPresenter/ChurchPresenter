@@ -104,7 +104,7 @@ fun MacroBuilderDialog(
     ) {
         ProvideUiScale {
             val model = remember { MacroBuilderModel(macros, startNew) }
-            MacroBuilderContent(model, context, onSave, onDismiss)
+            MacroBuilderContent(model, context, onSave, onDismiss = onDismiss)
         }
     }
 }
@@ -115,11 +115,13 @@ internal fun MacroBuilderContent(
     model: MacroBuilderModel,
     context: MacroBuilderContext,
     onSave: (List<Macro>) -> Unit,
+    /** The file chooser Import and Export open; the platform's own, unless a test passes a stand-in. */
+    fileChooser: FileChooser = FileChooser.platformInstance,
     onDismiss: () -> Unit,
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column {
-            BuilderHeader(model)
+            BuilderHeader(model, fileChooser)
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Row(modifier = Modifier.weight(1f)) {
                 MacroBuilderList(model, context.shortcuts, Modifier.width(LIST_WIDTH).fillMaxHeight())
@@ -135,7 +137,7 @@ internal fun MacroBuilderContent(
 }
 
 @Composable
-private fun BuilderHeader(model: MacroBuilderModel) {
+private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
     val scope = rememberCoroutineScope()
     var importFailed by remember { mutableStateOf(false) }
     val title = stringResource(Res.string.macro_builder_title)
@@ -174,7 +176,7 @@ private fun BuilderHeader(model: MacroBuilderModel) {
         )
         SmallKey(onClick = {
             scope.launch {
-                val file = FileChooser.platformInstance.chooseSingle(null, listOf(filter), title, false)
+                val file = fileChooser.chooseSingle(null, listOf(filter), title, false)
                     ?: return@launch
                 val read = withContext(Dispatchers.IO) { runCatching { file.readText() }.getOrNull() }
                 val macros = read?.let(::macrosFromJson)
@@ -184,7 +186,7 @@ private fun BuilderHeader(model: MacroBuilderModel) {
         }) { Text(stringResource(Res.string.macro_builder_import), fontSize = 12.sp) }
         SmallKey(onClick = {
             scope.launch {
-                val file = FileChooser.platformInstance.save(null, "macros.$MACRO_EXTENSION", listOf(filter), title)
+                val file = fileChooser.save(null, "macros.$MACRO_EXTENSION", listOf(filter), title)
                     ?: return@launch
                 val text = macrosToJson(model.saved())
                 withContext(Dispatchers.IO) { runCatching { file.writeText(text) } }

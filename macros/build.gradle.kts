@@ -1,6 +1,7 @@
 plugins {
     id("cp.jvm-module")
     id("cp.compose")
+    id("cp.screenshots")
 }
 
 dependencies {
@@ -21,6 +22,8 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
+    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(libs.roborazzi.composeDesktop)
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)
