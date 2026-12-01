@@ -41,4 +41,6 @@ only consumer is `:composeApp`. An integration-layer module: it takes `:shared-u
 ```bash
 ./gradlew :macros:test :macros:detekt
 ./gradlew :macros:jacocoTestCoverageVerification
+./gradlew :macros:recordRoborazziJvm --tests '*ScreenshotTest*'   # images under macros/screenshots/
+./gradlew :macros:verifyRoborazziJvm --tests '*ScreenshotTest*'
 ```

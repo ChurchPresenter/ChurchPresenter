@@ -188,7 +188,8 @@ internal fun TextField(label: String, value: String, width: Dp = NARROW, onChang
         value = value,
         onValueChange = onChange,
         label = label,
-        fillWidth = width == FULL,
+        // The width given is the field's own; otherwise a labelled field shrinks to fit its text.
+        fillWidth = true,
         modifier = (if (width == FULL) Modifier.fillMaxWidth() else Modifier.width(width))
             .testTag(rowActionFieldTag(label)),
     )
