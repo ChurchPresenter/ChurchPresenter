@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
@@ -37,6 +36,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
+import org.churchpresenter.strings.generated.resources.verse
 import org.churchpresenter.strings.generated.resources.copy_verse
 import org.churchpresenter.strings.generated.resources.go_live
 import org.churchpresenter.icons.generated.resources.ic_copy
@@ -147,7 +147,6 @@ internal fun ColumnScope.BibleBrowserPane(
 
             val chapterCard: @Composable () -> Unit = {
                 ChapterCard(
-                    underHeader = isSplitActive,
                     filteredChapters = filteredChapters,
                     selectedChapter = selectedChapter,
                     chapterWidthPx = chapterWidthPx,
@@ -190,7 +189,8 @@ internal fun ColumnScope.BibleBrowserPane(
                         menuHeading = VerseMenuHeading(
                             books.getOrNull(selectedBookIndex).orEmpty(), selectedChapter, translationTitle,
                         ),
-                        header = { if (!isSplitActive) verseHeader(true) },
+                        // Split mode moves the actions to a row of their own above; the card keeps its heading.
+                        header = { if (isSplitActive) VerseHeading() else verseHeader(true) },
                         verseScrollAhead = verseScrollAhead,
                     )
 
@@ -413,9 +413,6 @@ private fun VerseContextMenu(
     }
 }
 
-/** The chapter list's top inset under the action row -- the list's own side inset. */
-private val CHAPTER_LIST_TOP_INSET = 6.dp
-
 @Composable
 private fun BookCard(
     /** Drawn before the card, in the same row -- the Bibles list. */
@@ -454,7 +451,6 @@ private fun BookCard(
 
 @Composable
 private fun ChapterCard(
-    underHeader: Boolean,
     filteredChapters: List<String>,
     selectedChapter: Int,
     chapterWidthPx: Float,
@@ -467,15 +463,10 @@ private fun ChapterCard(
         modifier = Modifier.width(with(density) { chapterWidthPx.toDp() }).fillMaxHeight().bibleListCard(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Beside the Book card the heading is the same height as the Book heading, keeping chapter 1
-        // level with the first book. Under the action row there is nothing to line up with, so the
-        // list starts at the top like the verses.
-        if (underHeader) {
-            Spacer(Modifier.height(CHAPTER_LIST_TOP_INSET))
-        } else {
-            Box(Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT), contentAlignment = Alignment.Center) {
-                BibleListHeaderLabel(stringResource(Res.string.chapter))
-            }
+        // Headed in every layout, as the Bibles and Book cards are -- under split mode's action row
+        // too, where it lines up with the Verse heading beside it.
+        Box(Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT), contentAlignment = Alignment.Center) {
+            BibleListHeaderLabel(stringResource(Res.string.chapter))
         }
         BibleBrowserColumn(
             items = filteredChapters,
@@ -528,4 +519,15 @@ private fun DockedCrossRefs(
         passageSpan = crossRefs.passageSpan,
         modifier = Modifier.width(with(density) { crossRefWidthPx.toDp() }).fillMaxHeight(),
     )
+}
+
+/** The verse card's heading alone, level with the Chapter heading, for when its actions sit above. */
+@Composable
+private fun VerseHeading() {
+    Box(
+        Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = 16.dp, end = 10.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BibleListHeaderLabel(stringResource(Res.string.verse))
+    }
 }

@@ -1719,7 +1719,7 @@
     <string name="bible_list_target_secondary">Secondary</string>
     <string name="bible_list_target_place">%1$d</string>
     <string name="bible_list_target_hint">Which Bible a double-click replaces</string>
-    <string name="bible_list_row_hint">Double-click to show %1$s as the %2$s Bible</string>
+    <string name="bible_list_row_hint">Click to preview %1$s as the %2$s Bible. Double-click to put the selected verse on screen in it.</string>
     <string name="bible_list_empty">No Bibles installed</string>
     <string name="bible_list_scanning">Looking for Bibles…</string>
     <string name="new_song">New Song</string>

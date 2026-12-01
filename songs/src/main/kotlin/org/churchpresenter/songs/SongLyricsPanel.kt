@@ -158,6 +158,7 @@ internal fun RowScope.SongLyricsPanel(
     onAddToSchedule: ((Int, String, String, String) -> Unit)?,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    followSelection: () -> Unit,
     /** Moves one of the selected song's [available] languages in the install's Display order. */
     onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit = { _, _, _ -> },
     /** Names language [slot] install-wide -- blank goes back to "Language N". */
@@ -279,7 +280,6 @@ internal fun RowScope.SongLyricsPanel(
                 currentSong = currentSong,
                 selectedSectionIndex = selectedSectionIndex,
                 selectedLineIndex = selectedLineIndex,
-                isPresenting = isPresenting,
                 live = live,
                 tabFocusRequester = tabFocusRequester,
                 lyricSections = lyricSections,
@@ -287,6 +287,7 @@ internal fun RowScope.SongLyricsPanel(
                 onLineSelected = onLineSelected,
                 onPresenting = onPresenting,
                 sendToPresenter = sendToPresenter,
+                followSelection = followSelection,
             )
         }
     }
@@ -471,7 +472,6 @@ private fun LyricsList(
     currentSong: SongItem?,
     selectedSectionIndex: Int,
     selectedLineIndex: Int,
-    isPresenting: Boolean,
     live: SongLiveState,
     tabFocusRequester: FocusRequester,
     lyricSections: () -> List<LyricSection>,
@@ -479,6 +479,8 @@ private fun LyricsList(
     onLineSelected: (Int) -> Unit,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    /** A click's send: the selection while it follows the screen, nothing in split browse. */
+    followSelection: () -> Unit,
 ) {
     Box {
         val lyricsListState = rememberLazyListState()
@@ -515,11 +517,11 @@ private fun LyricsList(
                     TitleSlideEntry(
                         currentSong = currentSong,
                         showSongNumber = appSettings.operatorSongSettings().titleSlideShowSongNumber,
-                        isPresenting = isPresenting,
                         live = live,
                         tabFocusRequester = tabFocusRequester,
                         onPresenting = onPresenting,
                         sendToPresenter = sendToPresenter,
+                        followSelection = followSelection,
                     )
                 }
             }
@@ -536,13 +538,13 @@ private fun LyricsList(
                         isPerLineMode = isSongLineMode(appSettings.operatorSongSettings()),
                         selectedSectionIndex = selectedSectionIndex,
                         selectedLineIndex = selectedLineIndex,
-                        isPresenting = isPresenting,
                         live = live,
                         tabFocusRequester = tabFocusRequester,
                         onSectionSelected = onSectionSelected,
                         onLineSelected = onLineSelected,
                         onPresenting = onPresenting,
                         sendToPresenter = sendToPresenter,
+                        followSelection = followSelection,
                     )
                     // No separator between sections: each one opens with its own labelled
                     // chip and rule, which is what divides them now.
@@ -570,11 +572,12 @@ private fun LyricsList(
 private fun TitleSlideEntry(
     currentSong: SongItem,
     showSongNumber: Boolean,
-    isPresenting: Boolean,
     live: SongLiveState,
     tabFocusRequester: FocusRequester,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    /** A click's send: the selection while it follows the screen, nothing in split browse. */
+    followSelection: () -> Unit,
 ) {
     val titleLine = songTitleLine(currentSong, showSongNumber)
     val creditLine = songCreditLine(currentSong)
@@ -600,7 +603,7 @@ private fun TitleSlideEntry(
                 // Clicking in this pane also takes the keyboard back: it is
                 // the operator saying "I am working here now", and a caret left
                 // in the search box means the verse keys still do nothing.
-                onClick = { sendTitleSlide(isPresenting); tabFocusRequester.requestFocus() },
+                onClick = { live.titleSlideSelected = true; followSelection(); tabFocusRequester.requestFocus() },
                 onDoubleClick = {
                     sendTitleSlide(true)
                     onPresenting(Presenting.LYRICS)
@@ -643,13 +646,14 @@ private fun LyricSectionEntry(
     isPerLineMode: Boolean,
     selectedSectionIndex: Int,
     selectedLineIndex: Int,
-    isPresenting: Boolean,
     live: SongLiveState,
     tabFocusRequester: FocusRequester,
     onSectionSelected: (Int) -> Unit,
     onLineSelected: (Int) -> Unit,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    /** A click's send: the selection while it follows the screen, nothing in split browse. */
+    followSelection: () -> Unit,
 ) {
     val isSelected = !live.titleSlideSelected && sectionIndex == selectedSectionIndex
     val (hover, hovered) = rememberRowHover()
@@ -664,7 +668,7 @@ private fun LyricSectionEntry(
                 onClick = {
                     onSectionSelected(sectionIndex)
                     live.titleSlideSelected = false
-                    sendToPresenter(isPresenting)
+                    followSelection()
                     tabFocusRequester.requestFocus()
                 },
                 onDoubleClick = {
@@ -716,7 +720,7 @@ private fun LyricSectionEntry(
             onSectionSelected(sectionIndex)
             onLineSelected(lineIdx)
             live.titleSlideSelected = false
-            sendToPresenter(isPresenting)
+            followSelection()
             tabFocusRequester.requestFocus()
         } else null
         // Double-click on the words goes live too — at the clicked LINE,

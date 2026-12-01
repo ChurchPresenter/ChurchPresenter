@@ -182,6 +182,13 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
     }
 
     LaunchedEffect(verseSelectionToken) {
+        // A Bibles-list click's reload: a double-click puts the verse live in the new Bible, in any
+        // mode; a single click only previews it, so the screen is left as it was.
+        when (bibleListFollow.also { bibleListFollow = BibleListFollow.NONE }) {
+            BibleListFollow.GO_LIVE -> { goLiveWithHistory(viewModel, source = "bible_list"); return@LaunchedEffect }
+            BibleListFollow.HOLD -> return@LaunchedEffect
+            BibleListFollow.NONE -> Unit
+        }
         if (viewModel.multiVerseEnabled.value && currentIsPresenting) return@LaunchedEffect
 
         if (splitBrowseMode) return@LaunchedEffect

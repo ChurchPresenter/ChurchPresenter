@@ -357,6 +357,7 @@ private fun SongsTabController.SongLyricsSide(row: RowScope) = with(row) {
         onAddToSchedule = onAddToSchedule,
         onPresenting = onPresenting,
         sendToPresenter = ::sendToPresenter,
+        followSelection = { followSelection() },
         onMoveLanguage = { available, index, offset ->
             onSettingsChange { s -> s.moveSongLanguageAmong(available, index, offset) }
         },

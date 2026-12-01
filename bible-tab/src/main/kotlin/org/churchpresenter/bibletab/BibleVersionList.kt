@@ -83,7 +83,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun BibleVersionsCard(
     storageDirectory: String,
     stack: List<BibleTranslationSettings>,
-    onShowBible: (place: Int, fileName: String) -> Unit,
+    onShowBible: (place: Int, fileName: String, goLive: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // The headers are read once per folder; renames and the stack are applied over them in memory.
@@ -157,7 +157,7 @@ private fun BibleVersionRows(
     entries: List<BibleListEntry>,
     target: Int,
     targetLabel: String,
-    onShowBible: (place: Int, fileName: String) -> Unit,
+    onShowBible: (place: Int, fileName: String, goLive: Boolean) -> Unit,
 ) {
     val listState = rememberLazyListState()
     var highlighted by remember { mutableStateOf<String?>(null) }
@@ -187,10 +187,15 @@ private fun BibleVersionRows(
                             .combinedClickable(
                                 interactionSource = hover,
                                 indication = null,
-                                onClick = { highlighted = entry.fileName },
+                                // A click previews the Bible in the browsing panes; a double-click puts
+                                // the selected verse on screen in it.
+                                onClick = {
+                                    highlighted = entry.fileName
+                                    onShowBible(target, entry.fileName, false)
+                                },
                                 onDoubleClick = {
                                     highlighted = null
-                                    onShowBible(target, entry.fileName)
+                                    onShowBible(target, entry.fileName, true)
                                 },
                             )
                             .padding(horizontal = rowPad(10.dp)),
@@ -262,7 +267,7 @@ private fun ListTooltip(text: String) {
 internal fun BibleVersionsColumn(
     storageDirectory: String,
     stack: List<BibleTranslationSettings>,
-    onShowBible: (place: Int, fileName: String) -> Unit,
+    onShowBible: (place: Int, fileName: String, goLive: Boolean) -> Unit,
 ) {
     val density = LocalDensity.current
     var widthDp by rememberSaveable { mutableStateOf(BIBLE_LIST_WIDTH_DP) }

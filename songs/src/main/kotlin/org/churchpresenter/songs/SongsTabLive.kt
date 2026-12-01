@@ -11,7 +11,8 @@ import org.churchpresenter.sharedui.models.Presenting
  */
 internal fun SongsTabController.goLiveSelected(): Boolean {
     val song = selectedSong ?: return false
-    if (isPresenting && song.songId == live.songId) return true
+    // The live song selected is already on screen -- unless split browse is previewing another part of it.
+    if (isPresenting && song.songId == live.songId && !browsePreviewOnly) return true
     if (viewModel.selectedSectionIndex.value < 0 && !live.titleSlideSelected) {
         viewModel.selectSong(viewModel.selectedSongIndex.value)
     }

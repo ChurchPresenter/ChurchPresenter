@@ -389,7 +389,7 @@ private fun ColumnScope.BibleBrowser(
                 onLiveVerseClicked = { verseNum -> liveVerseClicked(viewModel, verseNum) },
                 onLiveVerseDoubleClicked = liveDoubleClick(viewModel),
                 verseHeader = { showLabel -> BibleTabVerseHeader(viewModel, showLabel) },
-                leadingColumn = bibleListColumn(showBibleList),
+                leadingColumn = bibleListColumn(viewModel, showBibleList),
             ) {
                 BibleTabHistory(viewModel)
             }
@@ -432,15 +432,15 @@ private fun BibleTabScope.liveDoubleClick(viewModel: BibleViewModel): ((Int) -> 
     if (displayOff) { verseNum -> liveVerseClicked(viewModel, verseNum, goLive = true) } else null
 
 /** The Bibles list for the browser's leading column, or null when it is off. */
-private fun BibleTabScope.bibleListColumn(show: Boolean): (@Composable () -> Unit)? = if (!show) null else {
+private fun BibleTabScope.bibleListColumn(
+    viewModel: BibleViewModel,
+    show: Boolean,
+): (@Composable () -> Unit)? = if (!show) null else {
     {
         BibleVersionsColumn(
             storageDirectory = appSettings.bibleSettings.storageDirectory,
             stack = appSettings.bibleSettings.translationList(),
-            onShowBible = { place, fileName ->
-                onSettingsChange { s -> s.showBibleTranslationAt(place, fileName) }
-                focusRequester.requestFocus()
-            },
+            onShowBible = { place, fileName, goLive -> showBibleFromList(viewModel, place, fileName, goLive) },
         )
     }
 }
@@ -532,4 +532,20 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
             },
         )
     }
+}
+
+/**
+ * Puts [fileName] in [place] of the stack from the Bibles list. The reload that follows previews it,
+ * or with [goLive] puts the selected verse on screen in it -- at once when it is already there,
+ * since then nothing reloads.
+ */
+private fun BibleTabScope.showBibleFromList(viewModel: BibleViewModel, place: Int, fileName: String, goLive: Boolean) {
+    val already = appSettings.bibleSettings.translationList().getOrNull(place)?.fileName == fileName
+    if (already) {
+        if (goLive) goLiveWithHistory(viewModel, source = "bible_list")
+    } else {
+        bibleListFollow = if (goLive) BibleListFollow.GO_LIVE else BibleListFollow.HOLD
+        onSettingsChange { s -> s.showBibleTranslationAt(place, fileName) }
+    }
+    focusRequester.requestFocus()
 }

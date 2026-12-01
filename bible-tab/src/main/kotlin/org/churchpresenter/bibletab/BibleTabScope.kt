@@ -134,6 +134,9 @@ internal class BibleTabScope(
     var liveNavPageStep
         get() = live.liveNavPageStep
         set(value) { live.liveNavPageStep = value }
+    var bibleListFollow
+        get() = ui.bibleListFollow
+        set(value) { ui.bibleListFollow = value }
     var historyExpanded
         get() = ui.historyExpanded
         set(value) { ui.historyExpanded = value }
@@ -350,6 +353,13 @@ internal class BibleTabUiState {
     var selectedHistoryIdx by mutableStateOf(-1)
     var selectedDetectionIdx by mutableStateOf(0)
 
+    /**
+     * What the Bibles list asked of the reload its click started: a single click previews the new
+     * Bible, so the verse is not re-sent when it loads ([BibleListFollow.HOLD]); a double-click puts
+     * it on screen once it has ([BibleListFollow.GO_LIVE]). Consumed by the first reload after it.
+     */
+    var bibleListFollow by mutableStateOf(BibleListFollow.NONE)
+
     // True while the caret is in the search box: the arrow keys browse from there, and nothing
     // reaches the output until Go Live.
     var searchFieldFocused by mutableStateOf(false)
@@ -486,3 +496,6 @@ internal fun BibleViewModel.tabStates() = BibleTabStates(
     selectedModeIndex = selectedModeIndex,
     verseSelectionToken = verseSelectionToken,
 )
+
+/** What the next reload of the Bibles should do with the selected verse -- see [BibleTabUiState.bibleListFollow]. */
+internal enum class BibleListFollow { NONE, HOLD, GO_LIVE }

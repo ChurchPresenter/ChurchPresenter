@@ -73,6 +73,21 @@ internal val SongsTabController.liveSong: SongItem?
 internal val SongsTabController.displayOff: Boolean
     get() = !isPresenting || !outputVisible
 
+/**
+ * Split browse: the browsing panes only preview, as the Bible's do -- a click or an arrow key moves
+ * the selection there, and only a double-click, Go Live or the live column puts anything on screen.
+ */
+internal val SongsTabController.browsePreviewOnly: Boolean
+    get() = appSettings.songSplitBrowse
+
+/**
+ * What a click or step in the browsing panes sends: the selection while it follows the screen,
+ * nothing in split browse.
+ */
+internal fun SongsTabController.followSelection() {
+    if (!browsePreviewOnly) sendToPresenter(goLive = isPresenting)
+}
+
 /** Whether the live column is drawn: split browse is on and a song has been on screen. */
 internal val SongsTabController.showsLiveColumn: Boolean
     get() = appSettings.songSplitBrowse && liveSong != null

@@ -217,6 +217,8 @@ fun bibleTab(
      * here, so a suite about the tab's own keys and clicks starts with the keyboard on the tab.
      */
     focusSearchOnOpen: Boolean = false,
+    /** Draws the Bibles list beside the books, as dev mode does. */
+    showBibleList: Boolean = false,
     block: ComposeUiTest.(vm: BibleViewModel, reports: BibleReports) -> Unit,
 ) {
     val dir = Files.createTempDirectory("cp-bible-tab").toFile()
@@ -295,6 +297,7 @@ fun bibleTab(
                             dialogDismissSignal = dialogDismissSignal.value,
                             engineStatus = engineStatus,
                             isPresenting = isPresenting,
+                            showBibleList = showBibleList,
                         )
                         }
                         }
