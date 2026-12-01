@@ -36,6 +36,9 @@ import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.showcontrol.ShowHost
 import java.io.File
 import java.util.UUID
+import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import org.churchpresenter.core.models.presentation.AnimationType
 import java.time.LocalTime
 
@@ -77,6 +80,10 @@ internal data class ShowOutlets(
     val openItem: (ScheduleItem) -> Unit = {},
     /** Hands [SlideCommand] to the main screen. */
     val slideCommand: (SlideCommand) -> Unit = {},
+    /** Loads [ScheduleItem.MediaItem] into the player, puts it on the output and plays it. */
+    val showMedia: (ScheduleItem.MediaItem) -> Unit = {},
+    /** Makes a [MediaChange] to the media in the Media tab. */
+    val mediaChange: (MediaChange) -> Unit = {},
     /** Returns once the playing media has stopped, or at once when none starts. */
     val awaitMediaEnd: suspend () -> Unit = {},
     /** Returns once the operator presses Continue, having been shown the prompt. */
@@ -285,7 +292,8 @@ internal class AppShowHost(
 
     override suspend fun openPictures(folder: String) = outlets.openItem(picturesIn(folder))
 
-    override suspend fun showPictures(folder: String) = outlets.goLive(picturesIn(folder), 1)
+    override suspend fun showPictures(folder: String) =
+        outlets.slideCommand(SlideCommand.ShowFolder(picturesIn(folder).folderPath))
 
     override suspend fun showPicture(index: Int) = outlets.slideCommand(SlideCommand.ShowPicture(index))
 
@@ -310,7 +318,8 @@ internal class AppShowHost(
 
     override suspend fun openPresentation(file: String) = outlets.openItem(deckAt(file))
 
-    override suspend fun showPresentation(file: String) = outlets.goLive(deckAt(file), 1)
+    override suspend fun showPresentation(file: String) =
+        outlets.slideCommand(SlideCommand.ShowDeck(deckAt(file).filePath))
 
     override suspend fun goToSlide(index: Int) = outlets.slideCommand(SlideCommand.GoToSlide(index))
 
@@ -356,6 +365,39 @@ internal class AppShowHost(
         )
     }
 
+    override suspend fun openMedia(file: String) = outlets.openItem(mediaAt(file))
+
+    override suspend fun showMedia(file: String) = outlets.showMedia(mediaAt(file))
+
+    override suspend fun mediaVolume(percent: Int) =
+        outlets.mediaChange(MediaChange.Volume(percent.coerceIn(0, MAX_VOLUME_PERCENT)))
+
+    override suspend fun mediaMute(on: Boolean?) = outlets.mediaChange(MediaChange.Mute(on))
+
+    override suspend fun mediaSubtitles(on: Boolean?) = outlets.mediaChange(MediaChange.Subtitles(on))
+
+    override suspend fun mediaLoop(on: Boolean?) = outlets.mediaChange(MediaChange.Loop(on))
+
+    override suspend fun mediaSeek(seconds: Double, relative: Boolean) =
+        outlets.mediaChange(MediaChange.Seek(seconds, relative))
+
+    override suspend fun mediaScale(mode: String) {
+        val scale = requireNotNull(OutputScaleMode.entries.firstOrNull { it.name == mode }) { "No scale $mode" }
+        require(outlets.changeSettings { it.withMediaScaleEverywhere(scale) }) { "The Settings window is open" }
+    }
+
+    /** [file] as a schedule row of media, once it is there to open. */
+    private suspend fun mediaAt(file: String): ScheduleItem.MediaItem {
+        val media = File(file.trim())
+        require(withContext(Dispatchers.IO) { media.isFile }) { "No media file $file" }
+        return ScheduleItem.MediaItem(
+            id = UUID.randomUUID().toString(),
+            mediaUrl = media.path,
+            mediaTitle = media.nameWithoutExtension,
+            mediaType = Constants.MEDIA_TYPE_LOCAL,
+        )
+    }
+
     override suspend fun awaitMediaEnd() = outlets.awaitMediaEnd()
 
     override suspend fun awaitOperator(prompt: String) = outlets.awaitOperator(prompt)
@@ -381,3 +423,5 @@ internal class AppShowHost(
 /** The first of [this] whose id is [wanted], else the first whose name is, in any case. */
 private fun <T> List<T>.named(wanted: String, id: (T) -> String, name: (T) -> String): T? =
     firstOrNull { id(it) == wanted } ?: firstOrNull { name(it).equals(wanted.trim(), ignoreCase = true) }
+
+private const val MAX_VOLUME_PERCENT = 100

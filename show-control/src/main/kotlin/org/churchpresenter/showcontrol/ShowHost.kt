@@ -53,6 +53,14 @@ interface ShowHost {
     suspend fun togglePresentation()
     suspend fun presentationBlank(on: Boolean?)
     suspend fun clearPresentation()
+    suspend fun openMedia(file: String)
+    suspend fun showMedia(file: String)
+    suspend fun mediaVolume(percent: Int)
+    suspend fun mediaMute(on: Boolean?)
+    suspend fun mediaSubtitles(on: Boolean?)
+    suspend fun mediaScale(mode: String)
+    suspend fun mediaLoop(on: Boolean?)
+    suspend fun mediaSeek(seconds: Double, relative: Boolean)
 
     /** Returns once the playing media has stopped; at once when none starts playing. */
     suspend fun awaitMediaEnd()

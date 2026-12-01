@@ -109,7 +109,7 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `prop` | prop, on/off/toggle | Switches a prop |
 | `lowerThird` | preset | Runs a lower third |
 | `timer` | timer mode, target | Starts an announcement countdown or count-up |
-| `media` | play / pause / stop | Controls the playing media |
+| `media` | play / pause / stop / toggle | Controls the playing media |
 | `obsScene` | scene | Switches OBS's program scene |
 | `atemKey` | key, on/off | Puts an ATEM keyer on or off air |
 | `atemMacro` | macro index | Runs an ATEM macro (a new `:atem` command) |
@@ -147,6 +147,14 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `presentationLoop` | on, off or toggle | Turns the deck's loop on or off |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
+| `mediaOpen` | file | Opens that media file in the Media tab; nothing goes live |
+| `mediaShow` | file | Puts that media file live and plays it |
+| `mediaVolume` | percent | Sets the media's volume |
+| `mediaMute` | on, off or toggle | Mutes or unmutes the media |
+| `mediaSubtitles` | on, off or toggle | Shows or hides the media's subtitles |
+| `mediaScale` | fit, fill or stretch | Sets how media meets every output |
+| `mediaLoop` | on, off or toggle | Turns the media's loop on or off |
+| `mediaSeek` | seconds, or on/back by | Moves the media to a time, or on or back by some seconds |
 | `waitUntil` | time of day | Waits until that time; past it, runs on at once |
 | `waitMedia` | -- | Waits for the playing media to stop, once it has started |
 | `waitOperator` | prompt | Waits for the operator to press Continue |

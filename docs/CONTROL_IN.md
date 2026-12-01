@@ -121,7 +121,7 @@ this build does not know is kept and skipped.
 | `prop` | `prop` (id or name), `on` (`true`, `false`, or absent to toggle) | Switches a prop |
 | `lowerThird` | `preset` (name) | Runs a lower-third preset |
 | `timer` | `mode` (`duration`, `clock`, `count_up`), `seconds`, `until` (`HH:mm`) | Starts an announcement timer |
-| `media` | `command` (`play`, `pause`, `stop`) | Controls the loaded media |
+| `media` | `command` (`play`, `pause`, `stop`, `toggle`) | Controls the loaded media |
 | `obsScene` | `scene` | Switches OBS's program scene |
 | `atemKey` | `downstream`, `mixEffect`, `keyer` (from 0), `on` | Puts an ATEM keyer on or off air |
 | `atemMacro` | `index` (from 0) | Runs an ATEM macro |
@@ -160,6 +160,14 @@ this build does not know is kept and skipped.
 | `presentationLoop` | `on` (true, false, or absent to toggle) | Turns the deck's loop on or off |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
+| `mediaOpen` | `file` | Opens that media file in the Media tab; nothing goes live |
+| `mediaShow` | `file` | Puts that media file live and plays it |
+| `mediaVolume` | `percent` (0 to 100) | Sets the media's volume |
+| `mediaMute` | `on` (true, false, or absent to toggle) | Mutes or unmutes the media |
+| `mediaSubtitles` | `on` (true, false, or absent to toggle) | Shows or hides the media's subtitles |
+| `mediaScale` | `mode` (`FIT`, `FILL`, `STRETCH`) | Sets how media meets every output |
+| `mediaLoop` | `on` (true, false, or absent to toggle) | Turns the media's loop on or off |
+| `mediaSeek` | `seconds`, `relative` (true to move by them) | Moves the media to a time, or on or back by some seconds |
 | `waitUntil` | `time` (`10:29:30` or `10:30`) | Waits until that time of day; past it, runs on at once |
 | `waitMedia` | -- | Waits for the playing media to stop, once it has started |
 | `waitOperator` | `prompt` | Waits for the operator to press Continue, showing them the prompt |

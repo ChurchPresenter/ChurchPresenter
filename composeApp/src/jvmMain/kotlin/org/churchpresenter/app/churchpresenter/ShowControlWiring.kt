@@ -61,7 +61,12 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
                 currentScheduleItems,
             )
         },
-        media = mediaOutlet(mediaViewModel::play, mediaViewModel::pause, mediaViewModel::stop),
+        media = mediaOutlet(
+            mediaViewModel::play,
+            mediaViewModel::pause,
+            mediaViewModel::stop,
+            mediaViewModel::togglePlayPause,
+        ),
         obsScene = obsManager::setScene,
         companion = ::pressCompanionButton,
         atem = { block -> runOnAtem(appSettings.atemSettings, block) },
@@ -91,10 +96,13 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
             when (item) {
                 is ScheduleItem.PictureItem -> remoteSelectPictureFlow.tryEmit(item)
                 is ScheduleItem.PresentationItem -> remoteSelectPresentationFlow.tryEmit(item)
+                is ScheduleItem.MediaItem -> remoteSelectMediaFlow.tryEmit(item)
                 else -> Unit
             }
         },
         slideCommand = { command -> slideCommands.tryEmit(command) },
+        mediaChange = ::changeMedia,
+        showMedia = ::showMedia,
         // The media a step before it just played may take a moment to start: it is given that long,
         // and then waited on until it stops. Nothing starting in that time runs on at once.
         awaitMediaEnd = {

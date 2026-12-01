@@ -72,7 +72,9 @@ fun RowActionFields(
                 onChange(action.copy(preset = it))
             }
             is Action.Timer -> TimerFields(action, onChange)
-            is Action.Media -> MediaPicker(action, onChange)
+            is Action.OpenMedia, is Action.ShowMedia, is Action.MediaSeek, is Action.MediaVolume,
+            is Action.MediaMute, is Action.MediaSubtitles, is Action.MediaScale, is Action.MediaLoop,
+            -> MediaFields(action, onChange)
             is Action.SelectTab -> TabPicker(action, onChange)
             is Action.BibleOrder -> BibleOrderFields(action, choices.bibles, onChange)
             is Action.ShowSong -> TextField(stringResource(Res.string.action_field_song), action.query, WIDE) {

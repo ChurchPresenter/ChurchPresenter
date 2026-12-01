@@ -75,6 +75,14 @@ class ActionSerializerTest {
         Action.WaitForMediaEnd,
         Action.WaitForOperator("Pastor ready?"),
         Action.Repeat(3),
+        Action.OpenMedia("/media/Welcome.mp4"),
+        Action.ShowMedia("/media/Welcome.mp4"),
+        Action.MediaVolume(40),
+        Action.MediaMute(on = true),
+        Action.MediaSubtitles(on = false),
+        Action.MediaScale("FILL"),
+        Action.MediaLoop(on = true),
+        Action.MediaSeek(90.0),
         Action.PresentationLoop(on = true),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
@@ -98,7 +106,8 @@ class ActionSerializerTest {
             "pictures", "showPictures", "picture", "pictureStep", "slideshowPlay", "slideshowPause", "slideshowToggle",
             "presentation", "showPresentation", "slide", "slideStep", "deckPlay", "deckPause", "deckToggle",
             "presentationBlank", "presentationClear", "presentationLoop", "waitUntil", "waitMedia", "waitOperator",
-            "repeat",
+            "repeat", "mediaOpen", "mediaShow", "mediaVolume", "mediaMute", "mediaSubtitles", "mediaScale",
+            "mediaLoop", "mediaSeek",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

@@ -18,7 +18,6 @@ import org.churchpresenter.strings.generated.resources.action_companion
 import org.churchpresenter.strings.generated.resources.action_go_live
 import org.churchpresenter.strings.generated.resources.action_lower_third
 import org.churchpresenter.strings.generated.resources.action_macro
-import org.churchpresenter.strings.generated.resources.action_media
 import org.churchpresenter.strings.generated.resources.action_message
 import org.churchpresenter.strings.generated.resources.action_next
 import org.churchpresenter.strings.generated.resources.action_obs_scene
@@ -66,15 +65,25 @@ import org.churchpresenter.strings.generated.resources.action_timer
 import org.churchpresenter.strings.generated.resources.action_unknown
 import org.churchpresenter.strings.generated.resources.action_wait
 import org.churchpresenter.strings.generated.resources.action_wait_seconds
+import org.churchpresenter.strings.generated.resources.action_media_open
+import org.churchpresenter.strings.generated.resources.action_media_show
+import org.churchpresenter.strings.generated.resources.action_media_play_step
+import org.churchpresenter.strings.generated.resources.action_media_pause_step
+import org.churchpresenter.strings.generated.resources.action_media_toggle
+import org.churchpresenter.strings.generated.resources.action_media_stop_step
+import org.churchpresenter.strings.generated.resources.action_media_seek
+import org.churchpresenter.strings.generated.resources.action_media_skip
+import org.churchpresenter.strings.generated.resources.action_media_volume
+import org.churchpresenter.strings.generated.resources.action_media_mute
+import org.churchpresenter.strings.generated.resources.action_media_subtitles
+import org.churchpresenter.strings.generated.resources.action_media_scale
+import org.churchpresenter.strings.generated.resources.action_media_loop
 import org.churchpresenter.strings.generated.resources.action_wait_until
 import org.churchpresenter.strings.generated.resources.action_wait_media
 import org.churchpresenter.strings.generated.resources.action_wait_operator
 import org.churchpresenter.strings.generated.resources.action_repeat
 import org.churchpresenter.strings.generated.resources.action_repeat_times
 import org.churchpresenter.strings.generated.resources.action_repeat_forever
-import org.churchpresenter.strings.generated.resources.action_media_pause
-import org.churchpresenter.strings.generated.resources.action_media_play
-import org.churchpresenter.strings.generated.resources.action_media_stop
 import org.churchpresenter.strings.generated.resources.action_hold_mode_black
 import org.churchpresenter.strings.generated.resources.action_hold_mode_freeze
 import org.churchpresenter.strings.generated.resources.action_hold_screen
@@ -132,7 +141,19 @@ enum class ActionKind(val label: StringResource) {
     MESSAGE(Res.string.action_message),
     PROP(Res.string.action_prop),
     TIMER(Res.string.action_timer),
-    MEDIA(Res.string.action_media),
+    MEDIA_OPEN(Res.string.action_media_open),
+    MEDIA_SHOW(Res.string.action_media_show),
+    MEDIA_PLAY(Res.string.action_media_play_step),
+    MEDIA_PAUSE(Res.string.action_media_pause_step),
+    MEDIA_TOGGLE(Res.string.action_media_toggle),
+    MEDIA_STOP(Res.string.action_media_stop_step),
+    MEDIA_SEEK(Res.string.action_media_seek),
+    MEDIA_SKIP(Res.string.action_media_skip),
+    MEDIA_VOLUME(Res.string.action_media_volume),
+    MEDIA_MUTE(Res.string.action_media_mute),
+    MEDIA_SUBTITLES(Res.string.action_media_subtitles),
+    MEDIA_SCALE(Res.string.action_media_scale),
+    MEDIA_LOOP(Res.string.action_media_loop),
     CLEAR(Res.string.action_clear),
     CLEAR_GROUP(Res.string.action_clear_group),
     CLEAR_ALL(Res.string.action_clear_all),
@@ -196,7 +217,19 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.MESSAGE -> Action.Message(template = choices.messages.firstOrNull()?.name.orEmpty())
     ActionKind.PROP -> Action.Prop(choices.props.firstOrNull().orEmpty(), on = true)
     ActionKind.TIMER -> Action.Timer(TimerModes.DURATION, seconds = DEFAULT_TIMER_SECONDS)
-    ActionKind.MEDIA -> Action.Media(MediaCommand.PLAY)
+    ActionKind.MEDIA_OPEN -> Action.OpenMedia()
+    ActionKind.MEDIA_SHOW -> Action.ShowMedia()
+    ActionKind.MEDIA_PLAY -> Action.Media(MediaCommand.PLAY)
+    ActionKind.MEDIA_PAUSE -> Action.Media(MediaCommand.PAUSE)
+    ActionKind.MEDIA_TOGGLE -> Action.Media(MediaCommand.TOGGLE)
+    ActionKind.MEDIA_STOP -> Action.Media(MediaCommand.STOP)
+    ActionKind.MEDIA_SEEK -> Action.MediaSeek()
+    ActionKind.MEDIA_SKIP -> Action.MediaSeek(seconds = DEFAULT_SKIP_SECONDS, relative = true)
+    ActionKind.MEDIA_VOLUME -> Action.MediaVolume()
+    ActionKind.MEDIA_MUTE -> Action.MediaMute()
+    ActionKind.MEDIA_SUBTITLES -> Action.MediaSubtitles()
+    ActionKind.MEDIA_SCALE -> Action.MediaScale()
+    ActionKind.MEDIA_LOOP -> Action.MediaLoop()
     ActionKind.CLEAR -> Action.Clear(ROW_ACTION_LAYERS.first())
     ActionKind.CLEAR_GROUP -> Action.ClearGroup(choices.clearGroups.firstOrNull().orEmpty())
     ActionKind.CLEAR_ALL -> Action.ClearAll
@@ -261,7 +294,20 @@ val Action.kind: ActionKind?
         is Action.Message -> ActionKind.MESSAGE
         is Action.Prop -> ActionKind.PROP
         is Action.Timer -> ActionKind.TIMER
-        is Action.Media -> ActionKind.MEDIA
+        is Action.Media -> when (command) {
+            MediaCommand.PLAY -> ActionKind.MEDIA_PLAY
+            MediaCommand.PAUSE -> ActionKind.MEDIA_PAUSE
+            MediaCommand.TOGGLE -> ActionKind.MEDIA_TOGGLE
+            MediaCommand.STOP -> ActionKind.MEDIA_STOP
+        }
+        is Action.OpenMedia -> ActionKind.MEDIA_OPEN
+        is Action.ShowMedia -> ActionKind.MEDIA_SHOW
+        is Action.MediaSeek -> if (relative) ActionKind.MEDIA_SKIP else ActionKind.MEDIA_SEEK
+        is Action.MediaVolume -> ActionKind.MEDIA_VOLUME
+        is Action.MediaMute -> ActionKind.MEDIA_MUTE
+        is Action.MediaSubtitles -> ActionKind.MEDIA_SUBTITLES
+        is Action.MediaScale -> ActionKind.MEDIA_SCALE
+        is Action.MediaLoop -> ActionKind.MEDIA_LOOP
         is Action.Clear -> ActionKind.CLEAR
         is Action.ClearGroup -> ActionKind.CLEAR_GROUP
         Action.ClearAll -> ActionKind.CLEAR_ALL
@@ -375,13 +421,14 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.PresentationLoop -> switchLabel(action.on)
         is Action.SelectTab -> Tabs.entries.firstOrNull { it.name == action.tab }
             ?.let { stringResource(it.labelRes) } ?: action.tab
-        is Action.Media -> stringResource(
-            when (action.command) {
-                MediaCommand.PLAY -> Res.string.action_media_play
-                MediaCommand.PAUSE -> Res.string.action_media_pause
-                MediaCommand.STOP -> Res.string.action_media_stop
-            },
-        )
+        is Action.OpenMedia -> pathName(action.file)
+        is Action.ShowMedia -> pathName(action.file)
+        is Action.MediaSeek -> seekLabel(action)
+        is Action.MediaVolume -> "${action.percent}%"
+        is Action.MediaMute -> switchLabel(action.on)
+        is Action.MediaSubtitles -> switchLabel(action.on)
+        is Action.MediaLoop -> switchLabel(action.on)
+        is Action.MediaScale -> scaleLabel(action.mode)
         else -> ""
     }
 
@@ -400,3 +447,4 @@ internal fun ScheduleItem.isContent(): Boolean =
 val ROW_ACTION_LAYERS = listOf("MEDIA", "SLIDE", "CAPTIONS", "GRAPHICS", "PROPS", "ANNOUNCEMENTS", "MESSAGES")
 
 private const val DEFAULT_TIMER_SECONDS = 300
+private const val DEFAULT_SKIP_SECONDS = 10.0

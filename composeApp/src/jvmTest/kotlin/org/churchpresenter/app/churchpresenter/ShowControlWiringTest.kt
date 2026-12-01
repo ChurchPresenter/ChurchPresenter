@@ -78,11 +78,11 @@ class ShowControlWiringTest {
     }
 
     @Test
-    fun `a media action plays, pauses or stops the player`() {
+    fun `a media action plays, pauses, stops or toggles the player`() {
         val calls = mutableListOf<String>()
-        val outlet = mediaOutlet({ calls += "play" }, { calls += "pause" }, { calls += "stop" })
+        val outlet = mediaOutlet({ calls += "play" }, { calls += "pause" }, { calls += "stop" }, { calls += "toggle" })
         MediaCommand.entries.forEach(outlet)
-        assertEquals(listOf("play", "pause", "stop"), calls)
+        assertEquals(listOf("play", "pause", "stop", "toggle"), calls)
     }
 
     @Test

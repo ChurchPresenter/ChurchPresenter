@@ -101,6 +101,14 @@ class ActionRunnerTest {
         override suspend fun presentationBlank(on: Boolean?) = note("presentationBlank:$on")
         override suspend fun clearPresentation() = note("presentationClear")
         override suspend fun awaitMediaEnd() = note("waitMedia")
+        override suspend fun openMedia(file: String) = note("mediaOpen:$file")
+        override suspend fun showMedia(file: String) = note("mediaShow:$file")
+        override suspend fun mediaVolume(percent: Int) = note("mediaVolume:$percent")
+        override suspend fun mediaMute(on: Boolean?) = note("mediaMute:$on")
+        override suspend fun mediaSubtitles(on: Boolean?) = note("mediaSubtitles:$on")
+        override suspend fun mediaScale(mode: String) = note("mediaScale:$mode")
+        override suspend fun mediaLoop(on: Boolean?) = note("mediaLoop:$on")
+        override suspend fun mediaSeek(seconds: Double, relative: Boolean) = note("mediaSeek:$seconds/$relative")
         override suspend fun awaitOperator(prompt: String) = note("waitOperator:$prompt")
         override suspend fun presentationLoop(on: Boolean?) = note("presentationLoop:$on")
         override fun macro(name: String): List<Action>? = macros[name]
@@ -137,7 +145,10 @@ class ActionRunnerTest {
                 Action.ShowPresentation("/d.pptx"), Action.GoToSlide(3), Action.StepSlide(forward = false),
                 Action.PlayPresentation(interval = 8.0), Action.PausePresentation, Action.TogglePresentation,
                 Action.PresentationBlank(on = true), Action.ClearPresentation, Action.PresentationLoop(on = false),
-                Action.WaitForMediaEnd, Action.WaitForOperator("Ready?"),
+                Action.WaitForMediaEnd, Action.WaitForOperator("Ready?"), Action.OpenMedia("/v.mp4"),
+                Action.ShowMedia("/v.mp4"), Action.MediaVolume(40), Action.MediaMute(),
+                Action.MediaSubtitles(on = true),
+                Action.MediaScale("FILL"), Action.MediaLoop(on = false), Action.MediaSeek(-10.0, relative = true),
             ),
         )
         assertEquals(
@@ -154,6 +165,8 @@ class ActionRunnerTest {
                 "presentation:/d.pptx", "showPresentation:/d.pptx", "slide:3", "slideStep:false",
                 "deckPlay:null/8.0/null/null", "deckPause", "deckToggle", "presentationBlank:true",
                 "presentationClear", "presentationLoop:false", "waitMedia", "waitOperator:Ready?",
+                "mediaOpen:/v.mp4", "mediaShow:/v.mp4", "mediaVolume:40", "mediaMute:null", "mediaSubtitles:true",
+                "mediaScale:FILL", "mediaLoop:false", "mediaSeek:-10.0/true",
             ).map { "$it@0" },
             host.calls,
         )

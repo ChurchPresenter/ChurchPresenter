@@ -9,7 +9,19 @@ import org.churchpresenter.strings.generated.resources.action_hint_lower_third
 import org.churchpresenter.strings.generated.resources.action_hint_message
 import org.churchpresenter.strings.generated.resources.action_hint_prop
 import org.churchpresenter.strings.generated.resources.action_hint_timer
-import org.churchpresenter.strings.generated.resources.action_hint_media
+import org.churchpresenter.strings.generated.resources.action_hint_media_open
+import org.churchpresenter.strings.generated.resources.action_hint_media_show
+import org.churchpresenter.strings.generated.resources.action_hint_media_play
+import org.churchpresenter.strings.generated.resources.action_hint_media_pause
+import org.churchpresenter.strings.generated.resources.action_hint_media_toggle
+import org.churchpresenter.strings.generated.resources.action_hint_media_stop
+import org.churchpresenter.strings.generated.resources.action_hint_media_seek
+import org.churchpresenter.strings.generated.resources.action_hint_media_skip
+import org.churchpresenter.strings.generated.resources.action_hint_media_volume
+import org.churchpresenter.strings.generated.resources.action_hint_media_mute
+import org.churchpresenter.strings.generated.resources.action_hint_media_subtitles
+import org.churchpresenter.strings.generated.resources.action_hint_media_scale
+import org.churchpresenter.strings.generated.resources.action_hint_media_loop
 import org.churchpresenter.strings.generated.resources.action_hint_clear
 import org.churchpresenter.strings.generated.resources.action_hint_clear_group
 import org.churchpresenter.strings.generated.resources.action_hint_clear_all
@@ -74,7 +86,19 @@ val ActionKind.hint: StringResource
         ActionKind.MESSAGE -> Res.string.action_hint_message
         ActionKind.PROP -> Res.string.action_hint_prop
         ActionKind.TIMER -> Res.string.action_hint_timer
-        ActionKind.MEDIA -> Res.string.action_hint_media
+        ActionKind.MEDIA_OPEN -> Res.string.action_hint_media_open
+        ActionKind.MEDIA_SHOW -> Res.string.action_hint_media_show
+        ActionKind.MEDIA_PLAY -> Res.string.action_hint_media_play
+        ActionKind.MEDIA_PAUSE -> Res.string.action_hint_media_pause
+        ActionKind.MEDIA_TOGGLE -> Res.string.action_hint_media_toggle
+        ActionKind.MEDIA_STOP -> Res.string.action_hint_media_stop
+        ActionKind.MEDIA_SEEK -> Res.string.action_hint_media_seek
+        ActionKind.MEDIA_SKIP -> Res.string.action_hint_media_skip
+        ActionKind.MEDIA_VOLUME -> Res.string.action_hint_media_volume
+        ActionKind.MEDIA_MUTE -> Res.string.action_hint_media_mute
+        ActionKind.MEDIA_SUBTITLES -> Res.string.action_hint_media_subtitles
+        ActionKind.MEDIA_SCALE -> Res.string.action_hint_media_scale
+        ActionKind.MEDIA_LOOP -> Res.string.action_hint_media_loop
         ActionKind.CLEAR -> Res.string.action_hint_clear
         ActionKind.CLEAR_GROUP -> Res.string.action_hint_clear_group
         ActionKind.CLEAR_ALL -> Res.string.action_hint_clear_all

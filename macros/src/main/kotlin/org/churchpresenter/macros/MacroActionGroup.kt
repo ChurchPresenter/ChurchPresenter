@@ -52,9 +52,13 @@ enum class MacroActionGroup(
         Res.string.macro_group_media,
         Color(0xFFC9A0F5),
         Color(0xFF2A2440),
-        listOf(ActionKind.MEDIA),
-        // Not built yet: Play file, Play network URL, Seek to, Loop on / off, Mute, Set volume,
-        // Fade volume.
+        listOf(
+            ActionKind.MEDIA_OPEN, ActionKind.MEDIA_SHOW, ActionKind.MEDIA_PLAY, ActionKind.MEDIA_PAUSE,
+            ActionKind.MEDIA_TOGGLE, ActionKind.MEDIA_STOP, ActionKind.MEDIA_SEEK, ActionKind.MEDIA_SKIP,
+            ActionKind.MEDIA_VOLUME, ActionKind.MEDIA_MUTE, ActionKind.MEDIA_SUBTITLES, ActionKind.MEDIA_SCALE,
+            ActionKind.MEDIA_LOOP,
+        ),
+        // Not built yet: Play network URL, Fade volume.
     ),
     SCHEDULE(
         Res.string.macro_group_schedule,

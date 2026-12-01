@@ -4,6 +4,10 @@ import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import org.churchpresenter.app.churchpresenter.remote.SlideshowSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Tabs
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.File
 
 /**
  * Carries out what a show-control step asks of the Pictures or Presentation tab -- the same calls
@@ -12,6 +16,11 @@ import org.churchpresenter.sharedui.models.Tabs
  */
 internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
     when (command) {
+        is SlideCommand.ShowFolder -> {
+            picturesViewModel.selectFolder(File(command.path))
+            showPictureAt(picturesViewModel, presenterManager, picturesViewModel.selectedImageIndex)
+        }
+        is SlideCommand.ShowDeck -> showDeck(command.path)
         is SlideCommand.ShowPicture -> showPictureAt(picturesViewModel, presenterManager, command.index)
         is SlideCommand.StepPicture -> {
             if (command.forward) picturesViewModel.nextImage() else picturesViewModel.previousImage()
@@ -108,3 +117,22 @@ private fun MainDesktopScope.applyDeckSettings(settings: SlideshowSettings) {
         )
     }
 }
+
+/**
+ * Opens the deck at [path] and, once its slides have been made, puts the first one live -- as the
+ * Presentation tab's Go Live does. A deck still not ready after [DECK_LOAD_WAIT_MS] is left open.
+ */
+private suspend fun MainDesktopScope.showDeck(path: String) {
+    val file = File(path)
+    presentationViewModel.addPresentation(file)
+    val ready = withTimeoutOrNull(DECK_LOAD_WAIT_MS) {
+        snapshotFlow {
+            presentationViewModel.selectedPresentation?.absolutePath == file.absolutePath &&
+                presentationViewModel.slideFiles.isNotEmpty()
+        }.first { it }
+    }
+    if (ready != null) showSlideAt(presentationViewModel, presenterManager, 0)
+}
+
+/** How long Show presentation waits for a deck's slides before giving up on putting it live. */
+private const val DECK_LOAD_WAIT_MS = 30_000L

@@ -299,6 +299,46 @@ sealed interface Action {
     @SerialName("wait")
     data class Wait(val seconds: Double) : Action
 
+    /** Opens the media [file] in the Media tab, as a schedule row does; nothing goes live. */
+    @Serializable
+    @SerialName("mediaOpen")
+    data class OpenMedia(val file: String = "") : Action
+
+    /** Puts the media [file] live and plays it, as a schedule row does. */
+    @Serializable
+    @SerialName("mediaShow")
+    data class ShowMedia(val file: String = "") : Action
+
+    /** Sets the media's volume to [percent], 0 to 100. */
+    @Serializable
+    @SerialName("mediaVolume")
+    data class MediaVolume(val percent: Int = 100) : Action
+
+    /** Mutes the media, unmutes it, or -- null -- the other way. */
+    @Serializable
+    @SerialName("mediaMute")
+    data class MediaMute(val on: Boolean? = null) : Action
+
+    /** Shows the media's subtitles, hides them, or -- null -- the other way. */
+    @Serializable
+    @SerialName("mediaSubtitles")
+    data class MediaSubtitles(val on: Boolean? = null) : Action
+
+    /** How media meets every output: `FIT`, `FILL` or `STRETCH`, as the Media tab's scale sets it. */
+    @Serializable
+    @SerialName("mediaScale")
+    data class MediaScale(val mode: String = "FIT") : Action
+
+    /** Turns the media's loop on, off, or -- null -- the other way. */
+    @Serializable
+    @SerialName("mediaLoop")
+    data class MediaLoop(val on: Boolean? = null) : Action
+
+    /** Moves the media to [seconds] in, or -- when [relative] -- that many on (or back, when negative). */
+    @Serializable
+    @SerialName("mediaSeek")
+    data class MediaSeek(val seconds: Double = 0.0, val relative: Boolean = false) : Action
+
     /** Waits until the clock reads [time] -- `10:29:30` or `10:30` -- and runs on at once once it is past. */
     @Serializable
     @SerialName("waitUntil")
@@ -336,4 +376,7 @@ enum class MediaCommand {
     @SerialName("pause") PAUSE,
 
     @SerialName("stop") STOP,
+
+    /** Plays when paused, pauses when playing. */
+    @SerialName("toggle") TOGGLE,
 }

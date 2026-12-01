@@ -3,7 +3,6 @@ package org.churchpresenter.schedule
 import androidx.compose.runtime.Composable
 import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.showcontrol.Action
-import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.strings.generated.resources.action_field_tab
 import org.churchpresenter.strings.generated.resources.Res
@@ -25,9 +24,6 @@ import org.churchpresenter.strings.generated.resources.action_hold_mode_black
 import org.churchpresenter.strings.generated.resources.action_hold_mode_freeze
 import org.churchpresenter.strings.generated.resources.action_key_downstream
 import org.churchpresenter.strings.generated.resources.action_key_upstream
-import org.churchpresenter.strings.generated.resources.action_media_pause
-import org.churchpresenter.strings.generated.resources.action_media_play
-import org.churchpresenter.strings.generated.resources.action_media_stop
 import org.churchpresenter.strings.generated.resources.action_message_typed
 import org.churchpresenter.strings.generated.resources.action_switch_off
 import org.churchpresenter.strings.generated.resources.action_switch_on
@@ -130,19 +126,6 @@ internal fun TimerFields(action: Action.Timer, onChange: (Action) -> Unit) {
         }
         else -> Unit
     }
-}
-
-@Composable
-internal fun MediaPicker(action: Action.Media, onChange: (Action) -> Unit) {
-    Picker(
-        stringResource(Res.string.action_field_mode),
-        action.command.name,
-        listOf(
-            MediaCommand.PLAY.name to stringResource(Res.string.action_media_play),
-            MediaCommand.PAUSE.name to stringResource(Res.string.action_media_pause),
-            MediaCommand.STOP.name to stringResource(Res.string.action_media_stop),
-        ),
-    ) { onChange(action.copy(command = MediaCommand.valueOf(it))) }
 }
 
 @Composable

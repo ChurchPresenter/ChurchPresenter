@@ -106,9 +106,24 @@ private fun DeckField(file: String, onPick: (String) -> Unit) {
  * forms the Presentation tab opens otherwise. The chooser starts where the path set now is.
  */
 @Composable
-private fun PathField(label: StringResource, value: String, directory: Boolean, onPick: (String) -> Unit) {
+private fun PathField(label: StringResource, value: String, directory: Boolean, onPick: (String) -> Unit) =
+    PathField(label, value, if (directory) null else DECK_FILTER, Res.string.action_choose_presentation, onPick)
+
+/**
+ * A path, typed or chosen with Browse: a folder when [filter] is null, else a file it lets through,
+ * the chooser titled [chooseTitle]. The chooser starts where the path set now is.
+ */
+@Composable
+internal fun PathField(
+    label: StringResource,
+    value: String,
+    filter: FileNameExtensionFilter?,
+    chooseTitle: StringResource,
+    onPick: (String) -> Unit,
+) {
+    val directory = filter == null
     val scope = rememberCoroutineScope()
-    val title = stringResource(if (directory) Res.string.select_folder else Res.string.action_choose_presentation)
+    val title = stringResource(if (directory) Res.string.select_folder else chooseTitle)
     val text = stringResource(label)
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -130,7 +145,7 @@ private fun PathField(label: StringResource, value: String, directory: Boolean, 
                         ?.let { File(it).let { f -> if (directory) f else f.parentFile } }?.toPath()
                     FileChooser.platformInstance.chooseSingle(
                         path = start,
-                        filters = if (directory) emptyList() else listOf(DECK_FILTER),
+                        filters = listOfNotNull(filter),
                         title = title,
                         selectDirectory = directory,
                     )?.let { onPick(it.absolutePathString()) }
