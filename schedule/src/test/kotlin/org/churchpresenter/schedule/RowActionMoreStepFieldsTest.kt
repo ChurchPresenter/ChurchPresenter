@@ -110,7 +110,8 @@ class RowActionMoreStepFieldsTest {
         assertEquals(
             listOf(
                 Action.AtemPreview(1, 3010), Action.ObsStream(true), Action.HttpRequest("http://x/go", "POST", "{}"),
-                Action.SendOsc("/go", "1"), Action.SendMidi(controlChange = true, channel = 16, number = 7, value = 127),
+                Action.SendOsc("/go", "1"),
+                Action.SendMidi(controlChange = true, channel = 16, number = 7, value = 127),
             ),
             save(seen),
         )
@@ -223,7 +224,8 @@ class RowActionMoreStepFieldsTest {
             Action.SwitchOutput("browser", "", true), Action.SwitchOutput("xyz", "Cam"), Action.TransposeChords(2),
             Action.TransposeChords(-1), Action.AddToSchedule("file", "/a/b.mp4"), Action.AddToSchedule("song", "12"),
             Action.LoadSchedule("/s/a.cps"), Action.ShowPictureFile("/p/logo.png"), Action.WaitForEvent("live"),
-            Action.WaitForEvent("odd"), Action.PlaySound("/s/bell.wav"), Action.VmixFunction(function = "Fade", input = "2"),
+            Action.WaitForEvent("odd"), Action.PlaySound("/s/bell.wav"),
+            Action.VmixFunction(function = "Fade", input = "2"),
             Action.AtemAux(1, 5), Action.AtemTransition(style = "DIP"), Action.ClearText,
         )
         runComposeUiTest {
@@ -256,7 +258,9 @@ class RowActionMoreStepFieldsTest {
         type("Over (seconds)", "soon")
         type("Channel", "ch")
         assertEquals(
-            listOf(Action.TransposeChords(), Action.PlaySound(), Action.AtemAux(), Action.FadeVolume(), Action.SendMidi()),
+            listOf(
+                Action.TransposeChords(), Action.PlaySound(), Action.AtemAux(), Action.FadeVolume(), Action.SendMidi(),
+            ),
             save(seen),
         )
     }

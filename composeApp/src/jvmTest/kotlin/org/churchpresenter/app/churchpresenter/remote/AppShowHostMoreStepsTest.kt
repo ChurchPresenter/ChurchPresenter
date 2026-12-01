@@ -42,9 +42,12 @@ class AppShowHostMoreStepsTest {
 
     private var settings = AppSettings(
         projectionSettings = ProjectionSettings(
-            screenAssignments = listOf(ScreenAssignment(activeProfileId = "p1"), ScreenAssignment(activeProfileId = "p1")),
+            screenAssignments = List(2) { ScreenAssignment(activeProfileId = "p1") },
             outputProfiles = listOf(OutputProfile("p1", "Main"), OutputProfile("p2", "Stage")),
-            ndiOutputs = listOf(ScreenAssignment(ndiName = "Cam"), ScreenAssignment(ndiName = "Stage", ndiEnabled = false)),
+            ndiOutputs = listOf(
+                ScreenAssignment(ndiName = "Cam"),
+                ScreenAssignment(ndiName = "Stage", ndiEnabled = false),
+            ),
             omtOutputs = listOf(ScreenAssignment(omtName = "Feed")),
             browserSourceOutputs = listOf(ScreenAssignment(browserSourceName = "Web", browserSourceEnabled = false)),
         ),
@@ -106,7 +109,9 @@ class AppShowHostMoreStepsTest {
         errors.clear()
         val reporting = AppShowHost(pm, { settings }, with.copy(log = { errors += it }))
         runBlocking { ActionRunner(reporting, this).perform(listOf(action)) }
-        return errors.single().substringAfter("): ")
+        val error = errors.single()
+        // An action with fields is named with them in brackets; one without, by its name alone.
+        return if ("): " in error) error.substringAfter("): ") else error.substringAfter(": ")
     }
 
     @Test
@@ -141,10 +146,13 @@ class AppShowHostMoreStepsTest {
     fun `tabs step round, a window opens by name, and web, scene, Q and A and captions go live`() {
         run(
             Action.StepTab(true), Action.StepTab(false), Action.OpenWindow("CALENDAR"), Action.ShowWebPage(" u "),
-            Action.ShowScene(" Intro "), Action.NextQuestion, Action.ClearQuestion, Action.Captions(), Action.Captions(false),
+            Action.ShowScene(" Intro "), Action.NextQuestion, Action.ClearQuestion, Action.Captions(),
+            Action.Captions(false),
         )
         assertEquals(
-            listOf<Any>(Tabs.MEDIA, Tabs.BIBLE, "window:CALENDAR", "web:u", "scene:Intro", "qaNext", "qaClear", "captions"),
+            listOf<Any>(
+                Tabs.MEDIA, Tabs.BIBLE, "window:CALENDAR", "web:u", "scene:Intro", "qaNext", "qaClear", "captions",
+            ),
             done,
         )
         assertEquals("No tabs to move between", refused(Action.StepTab(), outlets.copy(tabs = { emptyList() })))
@@ -234,7 +242,7 @@ class AppShowHostMoreStepsTest {
         assertEquals("The MIDI output is not open", refused(Action.SendMidi(controlChange = true)))
         assertEquals("No vMix function", refused(Action.VmixFunction(function = " ")))
         assertEquals("vMix answered 500 to Cut", refused(Action.VmixFunction(host = "fail")))
-        assertEquals("No ATEM transition called ODD", refused(Action.AtemTransition(style = "odd")))
+        assertEquals("No ATEM transition called odd", refused(Action.AtemTransition(style = "odd")))
     }
 
     @Test

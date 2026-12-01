@@ -9,6 +9,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.macros.MacroBuilderContent
@@ -46,10 +48,22 @@ class MacroBuilderScreenshotTest {
         Macro("outro", "Outro", listOf(Action.ClearAll), color = "#2FB59D", background = "#1E3540", keySlot = 3),
     )
 
+    /** A macro of the integration steps, for its own shot: the others keep their list as it was. */
+    private val stream = Macro(
+        "stream", "Go live online",
+        actions = listOf(
+            Action.ObsStream(on = true), Action.AtemTransition(style = "DIP"), Action.AtemAuto(),
+            Action.HttpRequest("http://192.168.1.20/api/lights/scene", "POST", "{\"scene\": 2}"),
+            Action.SendOsc("/lights/house", "0.2"), Action.VmixFunction(function = "OverlayInput1In", input = "3"),
+        ),
+        icon = "Videocam", color = "#E05D5D", keySlot = 4,
+    )
+
     private fun shoot(
         name: String,
         running: MacroRunStatus? = null,
         startNew: Boolean = false,
+        shown: List<Macro> = macros,
         drive: ComposeUiTest.() -> Unit = {},
     ) = bothThemes(SECTION, name) { mode, file ->
         // At the size its window opens at: the default test window is smaller, and would squeeze it.
@@ -59,7 +73,7 @@ class MacroBuilderScreenshotTest {
                     ChurchPresenterTheme(themeMode = mode) {
                         Box(Modifier.fillMaxSize()) {
                             MacroBuilderContent(
-                                MacroBuilderModel(macros, startNew),
+                                MacroBuilderModel(shown, startNew),
                                 MacroBuilderContext(listOf(song), ShortcutMap.DEFAULT, "", running) {},
                                 onSave = {},
                                 onDismiss = {},
@@ -87,6 +101,23 @@ class MacroBuilderScreenshotTest {
     fun `with a library group opened`() = shoot("library_open") {
         // The library's group header -- the steps' badges say MEDIA too.
         onNode(hasText("MEDIA") and isToggleable()).performClick()
+        waitForIdle()
+    }
+
+    @Test
+    fun `with the integrations opened`() = shoot("library_integrations") {
+        onNode(hasText("INTEGRATIONS") and isToggleable()).performClick()
+        waitForIdle()
+        // Its chips sit below the other groups: scrolled to its last, the whole group shows.
+        onAllNodes(hasText("HTTP request")).onLast().performScrollTo()
+        waitForIdle()
+    }
+
+    @Test
+    fun `editing an HTTP request step`() = shoot("step_editor_http", shown = macros + stream) {
+        onNodeWithText("Go live online").performClick()
+        waitForIdle()
+        onNodeWithText("HTTP request", substring = true).performClick()
         waitForIdle()
     }
 
