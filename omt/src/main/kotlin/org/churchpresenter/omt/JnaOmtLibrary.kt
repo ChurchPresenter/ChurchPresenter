@@ -15,6 +15,15 @@ import java.util.concurrent.ConcurrentHashMap
 /** `OMTFrameType_Video`. */
 private const val FRAME_TYPE_VIDEO = 2
 
+/** `OMTCodec_VMX1`, the wire's own compression. */
+private const val CODEC_VMX1 = 0x31584D56
+
+/** `OMTReceiveFlags_CompressedOnly`: hand frames over without decoding them. */
+private const val RECEIVE_FLAGS_COMPRESSED_ONLY = 4
+
+private const val TAG_PREFIX = "<cp t=\""
+private const val TAG_SUFFIX = "\"/>"
+
 /** `OMTVideoFlags_Alpha`: the fourth byte of a BGRA frame is transparency, not padding. */
 internal const val VIDEO_FLAG_ALPHA = 2
 
@@ -172,6 +181,7 @@ internal fun fixedCString(value: String, size: Int = OMT_MAX_STRING_LENGTH): Byt
 class JnaOmtLibrary internal constructor(private val lib: OmtLibC) : OmtLibrary {
 
     private val buffers = ConcurrentHashMap<Long, Memory>()
+    private val compressed = ConcurrentHashMap<Long, Memory>()
     private val received = ConcurrentHashMap<Long, ByteArray>()
 
     companion object {
@@ -275,7 +285,70 @@ class JnaOmtLibrary internal constructor(private val lib: OmtLibC) : OmtLibrary 
             Data = target
             DataLength = needed
         }
+        val metadata = if (frame.tag != 0L) tagMetadata(frame.tag) else null
+        native.FrameMetadata = metadata
+        native.FrameMetadataLength = metadata?.size()?.toInt() ?: 0
         lib.omt_send(Pointer(sender), native)
+        metadata?.close()
+    }
+
+    override fun sendCompressed(sender: Long, frame: OmtCompressedFrame) {
+        val data = frame.data ?: return
+        if (sender == 0L || data.isEmpty()) return
+        val target = compressed[sender]?.takeIf { it.size() >= data.size }
+            ?: Memory(data.size.toLong()).also { compressed.put(sender, it)?.close() }
+        target.write(0, data, 0, data.size)
+        val metadata = tagMetadata(frame.tag)
+        val native = OmtMediaFrameStruct().apply {
+            Codec = CODEC_VMX1
+            Width = frame.width
+            Height = frame.height
+            Flags = frame.flags
+            ColorSpace = frame.colorSpace
+            FrameRateN = frame.frameRateN
+            FrameRateD = frame.frameRateD
+            AspectRatio = frame.width.toFloat() / frame.height.toFloat()
+            Data = target
+            DataLength = data.size
+            FrameMetadata = metadata
+            FrameMetadataLength = metadata.size().toInt()
+        }
+        lib.omt_send(Pointer(sender), native)
+        metadata.close()
+    }
+
+    /** [tag] as the NUL-terminated metadata string a frame carries. */
+    private fun tagMetadata(tag: Long): Memory {
+        val bytes = "$TAG_PREFIX$tag$TAG_SUFFIX".toByteArray(Charsets.UTF_8)
+        return Memory(bytes.size + 1L).apply {
+            write(0, bytes, 0, bytes.size)
+            setByte(bytes.size.toLong(), 0)
+        }
+    }
+
+    override fun recvCreateCompressed(address: String): Long {
+        if (address.isBlank()) return 0L
+        val handle = lib.omt_receive_create(
+            address, FRAME_TYPE_VIDEO, PREFERRED_FORMAT_BGRA, RECEIVE_FLAGS_COMPRESSED_ONLY,
+        ) ?: return 0L
+        return Pointer.nativeValue(handle)
+    }
+
+    override fun recvCompressed(receiver: Long, wantedTag: Long): OmtCompressedFrame? {
+        if (receiver == 0L) return null
+        val pointer = lib.omt_receive(Pointer(receiver), FRAME_TYPE_VIDEO, 0) ?: return null
+        val native = OmtMediaFrameStruct(pointer)
+        if (native.Type != FRAME_TYPE_VIDEO) return null
+        val tag = native.FrameMetadata?.takeIf { native.FrameMetadataLength > 0 }
+            ?.getString(0, Charsets.UTF_8.name())
+            ?.substringAfter(TAG_PREFIX, "")?.substringBefore(TAG_SUFFIX)?.toLongOrNull() ?: 0L
+        val data = native.CompressedData
+            ?.takeIf { tag == wantedTag && native.CompressedLength > 0 }
+            ?.getByteArray(0, native.CompressedLength)
+        return OmtCompressedFrame(
+            tag, data, native.Width, native.Height, native.Flags, native.ColorSpace,
+            native.FrameRateN, native.FrameRateD,
+        )
     }
 
     override fun connectionCount(sender: Long): Int =
@@ -287,6 +360,7 @@ class JnaOmtLibrary internal constructor(private val lib: OmtLibC) : OmtLibrary 
         // The handle is dead, so its buffer can never be written again; keeping it would leak a
         // frame's worth of native memory per output an operator removes during a service.
         buffers.remove(sender)?.close()
+        compressed.remove(sender)?.close()
     }
 
     override fun discoveryAddresses(): List<String> {
@@ -357,6 +431,8 @@ class JnaOmtLibrary internal constructor(private val lib: OmtLibC) : OmtLibrary 
     override fun shutdown() {
         for (buffer in buffers.values) buffer.close()
         buffers.clear()
+        for (buffer in compressed.values) buffer.close()
+        compressed.clear()
         received.clear()
         lib.omt_shutdown()
     }

@@ -30,6 +30,12 @@ class OmtSender(
     @Volatile
     private var handle = 0L
     private var bytes = ByteArray(0)
+    private var width = 0
+    private var height = 0
+
+    /** Counts the pictures [send] has put out, which is how a compressed copy is matched to one. */
+    private var tag = 0L
+    private val still = OmtStillCopy(library)
 
     /** True between a successful [open] and a [close]. */
     val isOpen: Boolean get() = handle != 0L
@@ -67,11 +73,36 @@ class OmtSender(
         if (needed <= 0) return@synchronized
         if (bytes.size != needed) bytes = ByteArray(needed)
         argbToBgra(argb, bytes, opaque = !mode.carriesAlpha)
-        library.sendVideo(
-            handle,
-            OmtVideoFrame(bytes, width, height, mode.carriesAlpha, frameRateNumerator(fps), DEFAULT_FRAME_RATE_D),
-        )
+        this.width = width
+        this.height = height
+        tag++
+        still.forget()
+        sendPixels()
+        still.drain(tag)
     }
+
+    /**
+     * Sends the last picture again, as the compressed copy once one has come back, so a still picture
+     * is encoded once instead of on every frame. Until then it is encoded afresh, as [send] does it.
+     */
+    fun sendUnchanged(): Unit = synchronized(lifecycleLock) {
+        if (handle == 0L || tag == 0L) return@synchronized
+        still.follow(address())
+        still.drain(tag)
+        val ready = still.frame
+        if (ready != null) library.sendCompressed(handle, ready) else sendPixels()
+    }
+
+    /**
+     * Disconnects the tap, for an output nobody is watching: while it is gone every connection is a
+     * real one, so a viewer arriving is never mistaken for it. The next [sendUnchanged] opens another.
+     */
+    fun releaseTap(): Unit = synchronized(lifecycleLock) { still.release() }
+
+    private fun sendPixels() = library.sendVideo(
+        handle,
+        OmtVideoFrame(bytes, width, height, mode.carriesAlpha, frameRateNumerator(fps), DEFAULT_FRAME_RATE_D, tag),
+    )
 
     /**
      * Sends one empty frame: fully transparent in [OmtOutputMode.ALPHA], black in
@@ -92,7 +123,11 @@ class OmtSender(
      * The library counts connections, and a receiver that also takes audio holds two — so this is
      * the connection count, which is right for "is anybody watching" and an upper bound otherwise.
      */
-    fun receiverCount(): Int = if (handle == 0L) 0 else library.connectionCount(handle)
+    fun receiverCount(): Int {
+        if (handle == 0L) return 0
+        val own = if (still.connected) 1 else 0
+        return (library.connectionCount(handle) - own).coerceAtLeast(0)
+    }
 
     /**
      * Takes the source off the network.
@@ -102,6 +137,9 @@ class OmtSender(
      */
     fun close(): Unit = synchronized(lifecycleLock) {
         if (handle == 0L) return@synchronized
+        still.release()
+        still.forget()
+        tag = 0L
         library.sendDestroy(handle)
         handle = 0L
     }
