@@ -100,6 +100,8 @@ class ActionRunnerTest {
         override suspend fun togglePresentation() = note("deckToggle")
         override suspend fun presentationBlank(on: Boolean?) = note("presentationBlank:$on")
         override suspend fun clearPresentation() = note("presentationClear")
+        override suspend fun awaitMediaEnd() = note("waitMedia")
+        override suspend fun awaitOperator(prompt: String) = note("waitOperator:$prompt")
         override suspend fun presentationLoop(on: Boolean?) = note("presentationLoop:$on")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
@@ -135,6 +137,7 @@ class ActionRunnerTest {
                 Action.ShowPresentation("/d.pptx"), Action.GoToSlide(3), Action.StepSlide(forward = false),
                 Action.PlayPresentation(interval = 8.0), Action.PausePresentation, Action.TogglePresentation,
                 Action.PresentationBlank(on = true), Action.ClearPresentation, Action.PresentationLoop(on = false),
+                Action.WaitForMediaEnd, Action.WaitForOperator("Ready?"),
             ),
         )
         assertEquals(
@@ -150,7 +153,7 @@ class ActionRunnerTest {
                 "slideshowPlay:true/4.0/300/FADE", "slideshowPause", "slideshowToggle",
                 "presentation:/d.pptx", "showPresentation:/d.pptx", "slide:3", "slideStep:false",
                 "deckPlay:null/8.0/null/null", "deckPause", "deckToggle", "presentationBlank:true",
-                "presentationClear", "presentationLoop:false",
+                "presentationClear", "presentationLoop:false", "waitMedia", "waitOperator:Ready?",
             ).map { "$it@0" },
             host.calls,
         )

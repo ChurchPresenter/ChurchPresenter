@@ -116,9 +116,11 @@ enum class MacroActionGroup(
         Res.string.macro_group_flow,
         Color(0xFFCFCFCF),
         Color(0xFF333333),
-        listOf(ActionKind.WAIT, ActionKind.MACRO),
-        // Not built yet: Wait for media end, Wait for key press, Wait until time, Stop other macros,
-        // Confirm with operator.
+        listOf(
+            ActionKind.WAIT, ActionKind.WAIT_UNTIL, ActionKind.WAIT_MEDIA, ActionKind.WAIT_OPERATOR,
+            ActionKind.REPEAT, ActionKind.MACRO,
+        ),
+        // Not built yet: Stop other macros, Run macro in background.
     ),
     INTEGRATIONS(
         Res.string.macro_group_integrations,

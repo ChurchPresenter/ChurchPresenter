@@ -54,6 +54,8 @@ import org.churchpresenter.strings.generated.resources.macros_deck_run
 import org.churchpresenter.strings.generated.resources.macros_deck_running
 import org.churchpresenter.strings.generated.resources.macros_deck_step
 import org.churchpresenter.strings.generated.resources.macros_deck_stop
+import org.churchpresenter.strings.generated.resources.macros_deck_waiting
+import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_run
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
@@ -66,7 +68,13 @@ data class MacroRunStatus(val macroId: String, val step: Int, val steps: Int) {
 }
 
 /** The macro runs the deck reports: the one going on, the last one finished and one asking to run. */
-class MacroDeckRuns(val running: MacroRunStatus?, val lastRun: String?, val asking: Macro?)
+class MacroDeckRuns(
+    val running: MacroRunStatus?,
+    val lastRun: String?,
+    val asking: Macro?,
+    /** What a Wait for operator step shows while it waits for Continue, or null. */
+    val waiting: String? = null,
+)
 
 /** What the Macros strip shows: the macros, their runs, the schedule's rows and the keys. */
 class MacroDeckState(
@@ -86,6 +94,8 @@ class MacroDeckActions(
     val onCancelAsk: () -> Unit,
     /** Opens the Macro Builder, with a new macro added when its argument is true. */
     val onOpenBuilder: (Boolean) -> Unit,
+    /** Lets a step waiting for the operator run on. */
+    val onContinue: () -> Unit = {},
 )
 
 /**
@@ -185,6 +195,23 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
             }
             SmallKey(onClick = actions.onCancelAsk, height = 28.dp) {
                 Text(stringResource(Res.string.cancel), fontSize = 11.sp)
+            }
+        }
+        return
+    }
+    val waiting = state.runs.waiting
+    if (waiting != null) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                waiting.ifBlank { stringResource(Res.string.macros_deck_waiting) },
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
+            )
+            SmallKey(onClick = actions.onContinue, height = 28.dp, fill = elevationPalette().accent) {
+                Text(stringResource(Res.string.macros_deck_continue), fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
         return

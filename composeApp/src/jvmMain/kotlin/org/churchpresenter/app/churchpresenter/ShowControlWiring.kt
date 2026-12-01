@@ -15,6 +15,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.flow.first
 import org.churchpresenter.schedule.ActionChoices
 import org.churchpresenter.schedule.BibleChoice
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
@@ -93,6 +95,15 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
             }
         },
         slideCommand = { command -> slideCommands.tryEmit(command) },
+        // The media a step before it just played may take a moment to start: it is given that long,
+        // and then waited on until it stops. Nothing starting in that time runs on at once.
+        awaitMediaEnd = {
+            val playing = snapshotFlow { mediaViewModel.isPlaying }
+            if (withTimeoutOrNull(MEDIA_START_GRACE_MS) { playing.first { it } } != null) {
+                playing.first { !it }
+            }
+        },
+        awaitOperator = { prompt -> awaitOperator(prompt) },
         // The tab's eye button and the clicker's blank key: black on the output, not Clear Display.
         blankPresentation = { on ->
             val blank = on ?: !presentationFrozen
@@ -195,3 +206,6 @@ private fun AppRootState.pressCompanionButton(press: Action.CompanionPress): Boo
     pressOnSurface(press, companionSatelliteViewModel::pressButton)
 
 internal const val SHOW_CONTROL_TAG = "ShowControl"
+
+/** How long Wait for media to end gives media to start playing before it runs on. */
+private const val MEDIA_START_GRACE_MS = 5_000L

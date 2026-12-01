@@ -52,6 +52,7 @@ internal class MainDesktopKeyActions(
     val runMacro: (Macro) -> Unit = {},
     /** Stops the macro running now. */
     val stopMacro: () -> Unit = {},
+    val continueMacro: () -> Unit = {},
     /** Opens the Macro Builder. */
     val openMacroBuilder: () -> Unit = {},
     val clearGroup: (ClearGroup) -> Unit = {},
@@ -95,6 +96,7 @@ private fun handleMacroKey(keyEvent: KeyEvent, context: MainDesktopKeyContext): 
         // Swallowed whether or not that slot is filled, as the quick backgrounds are.
         slot != null -> context.settings.macros.forKeySlot(slot + 1)?.let(actions.runMacro)
         shortcuts.matches(ShortcutAction.STOP_MACRO, keyEvent) -> actions.stopMacro()
+        shortcuts.matches(ShortcutAction.CONTINUE_MACRO, keyEvent) -> actions.continueMacro()
         shortcuts.matches(ShortcutAction.OPEN_MACRO_BUILDER, keyEvent) -> actions.openMacroBuilder()
         else -> return false
     }

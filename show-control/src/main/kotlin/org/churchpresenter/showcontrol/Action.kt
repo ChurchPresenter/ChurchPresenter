@@ -299,6 +299,26 @@ sealed interface Action {
     @SerialName("wait")
     data class Wait(val seconds: Double) : Action
 
+    /** Waits until the clock reads [time] -- `10:29:30` or `10:30` -- and runs on at once once it is past. */
+    @Serializable
+    @SerialName("waitUntil")
+    data class WaitUntil(val time: String = "") : Action
+
+    /** Waits for the playing media to stop -- its end, or a pause or stop -- once it has started. */
+    @Serializable
+    @SerialName("waitMedia")
+    data object WaitForMediaEnd : Action
+
+    /** Waits for the operator to press Continue, showing them [prompt]. */
+    @Serializable
+    @SerialName("waitOperator")
+    data class WaitForOperator(val prompt: String = "") : Action
+
+    /** Runs the actions after it [times] times; 0 runs them until the run is stopped. */
+    @Serializable
+    @SerialName("repeat")
+    data class Repeat(val times: Int = 2) : Action
+
     /** Runs the macro called [name]. */
     @Serializable
     @SerialName("macro")

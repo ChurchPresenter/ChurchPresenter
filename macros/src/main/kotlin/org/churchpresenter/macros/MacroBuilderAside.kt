@@ -126,7 +126,8 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
             action !is Action.ToggleSlideshow &&
             action !is Action.PausePresentation &&
             action !is Action.TogglePresentation &&
-            action !is Action.ClearPresentation
+            action !is Action.ClearPresentation &&
+            action !is Action.WaitForMediaEnd
         if (hasFields) {
             RowActionFields(action, LocalActionChoices.current, rows) { changed -> model.changeStep(step, changed) }
         } else {

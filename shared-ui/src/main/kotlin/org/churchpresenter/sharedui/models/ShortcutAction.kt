@@ -8,6 +8,7 @@ import org.churchpresenter.strings.generated.resources.shortcut_description_macr
 import org.churchpresenter.strings.generated.resources.shortcut_description_macro_11
 import org.churchpresenter.strings.generated.resources.shortcut_description_macro_12
 import org.churchpresenter.strings.generated.resources.shortcut_description_stop_macro
+import org.churchpresenter.strings.generated.resources.shortcut_description_continue_macro
 import org.churchpresenter.strings.generated.resources.shortcut_description_open_macro_builder
 import org.churchpresenter.strings.generated.resources.shortcut_category_bible
 import org.churchpresenter.strings.generated.resources.shortcut_category_canvas
@@ -356,6 +357,7 @@ enum class ShortcutAction(
     MACRO_11(ShortcutScope.MACROS, Res.string.shortcut_description_macro_11, macroKey(Key.Minus)),
     MACRO_12(ShortcutScope.MACROS, Res.string.shortcut_description_macro_12, macroKey(Key.Equals)),
     STOP_MACRO(ShortcutScope.MACROS, Res.string.shortcut_description_stop_macro, macroKey(Key.Period)),
+    CONTINUE_MACRO(ShortcutScope.MACROS, Res.string.shortcut_description_continue_macro, macroKey(Key.Enter)),
     OPEN_MACRO_BUILDER(ShortcutScope.MACROS, Res.string.shortcut_description_open_macro_builder,
         listOf(KeyChord.of(Key.M, ctrl = true, shift = true))),
 

@@ -160,6 +160,10 @@ this build does not know is kept and skipped.
 | `presentationLoop` | `on` (true, false, or absent to toggle) | Turns the deck's loop on or off |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
+| `waitUntil` | `time` (`10:29:30` or `10:30`) | Waits until that time of day; past it, runs on at once |
+| `waitMedia` | -- | Waits for the playing media to stop, once it has started |
+| `waitOperator` | `prompt` | Waits for the operator to press Continue, showing them the prompt |
+| `repeat` | `times` (0 = until stopped) | Runs the actions after it that many times |
 
 Layers are named as the live show spells them (`SLIDE`, `MESSAGES`, ...). See `Action.kt` in
 `:show-control` and `docs/SHOW_CONTROL.md`, Actions.

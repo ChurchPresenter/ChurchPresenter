@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import kotlinx.coroutines.CompletableDeferred
+
 import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 
 import org.churchpresenter.songs.SongCommand
@@ -233,6 +235,12 @@ internal class AppRootState(
     var macroRun by mutableStateOf<MacroRunStatus?>(null)
     var lastMacroRun by mutableStateOf<String?>(null)
     var askingMacro by mutableStateOf<Macro?>(null)
+
+    /** What a Wait for operator step is showing while it waits for Continue, or null when none waits. */
+    var macroWaitingFor by mutableStateOf<String?>(null)
+
+    /** Completed by Continue, to let the waiting step run on. */
+    var macroContinue: CompletableDeferred<Unit>? = null
     var showCustomizeThemeDialog by mutableStateOf(false)
     var showAboutDialog by mutableStateOf(false)
     var showContactDialog by mutableStateOf(false)

@@ -4173,6 +4173,10 @@
     <string name="action_presentation_toggle">Play / pause presentation</string>
     <string name="action_presentation_blank">Blank presentation output</string>
     <string name="action_presentation_clear">Clear presentation</string>
+    <string name="action_wait_until">Wait until a time</string>
+    <string name="action_wait_media">Wait for media to end</string>
+    <string name="action_wait_operator">Wait for operator</string>
+    <string name="action_repeat">Repeat</string>
     <string name="action_presentation_loop">Presentation loop</string>
     <string name="action_wait">Wait</string>
     <string name="action_macro">Run a macro</string>
@@ -4219,6 +4223,11 @@
     <string name="action_field_interval">Seconds a picture</string>
     <string name="action_field_interval_slide">Seconds a slide</string>
     <string name="action_field_blank">Blank</string>
+    <string name="action_field_time">Time</string>
+    <string name="action_field_prompt">Note to operator</string>
+    <string name="action_field_times">Times (0 = until stopped)</string>
+    <string name="action_repeat_times">%1$d times</string>
+    <string name="action_repeat_forever">Until stopped</string>
     <string name="action_field_transition">Transition (ms)</string>
     <string name="action_field_animation">Animation</string>
     <string name="action_keep_setting">As set in the tab</string>
@@ -5229,6 +5238,7 @@
     <string name="shortcut_description_macro_11">Run macro 11</string>
     <string name="shortcut_description_macro_12">Run macro 12</string>
     <string name="shortcut_description_stop_macro">Stop running macro</string>
+    <string name="shortcut_description_continue_macro">Continue a waiting macro</string>
     <string name="shortcut_description_open_macro_builder">Open Macro Builder</string>
     <string name="macros_deck_show">Show Macros deck</string>
     <string name="macros_deck_show_hint">A key for each macro along the bottom of the main window, to run it with one click.</string>
@@ -5244,6 +5254,8 @@
     <string name="macros_deck_hint">Click a macro or press its hotkey</string>
     <string name="macros_deck_last">Last run: %1$s — finished</string>
     <string name="macros_deck_stop">Stop</string>
+    <string name="macros_deck_waiting">Waiting for you</string>
+    <string name="macros_deck_continue">Continue</string>
     <string name="macros_deck_ask">Run %1$s?</string>
     <string name="macros_deck_empty">No macros on the deck yet.</string>
     <string name="macro_builder_title">Macro Builder</string>

@@ -40,6 +40,10 @@ class MacroHooks(
     val onCancelAsk: () -> Unit = {},
     /** Opens the Macro Builder, with a new macro added when its argument is true. */
     val onOpenBuilder: (Boolean) -> Unit = {},
+    /** What a Wait for operator step shows while it waits, or null. */
+    val waiting: () -> String? = { null },
+    /** Lets a Wait for operator step run on. */
+    val onContinue: () -> Unit = {},
 )
 
 /** The hooks over [AppRootState]'s macro state. */
@@ -51,6 +55,8 @@ internal fun AppRootState.macroHooks() = MacroHooks(
     onConfirm = ::confirmMacro,
     onCancelAsk = { askingMacro = null },
     onOpenBuilder = ::openMacroBuilder,
+    waiting = { macroWaitingFor },
+    onContinue = ::continueMacro,
 )
 
 /** The Macro Builder window, and Ask before running's question when the deck is hidden -- dev mode only. */
@@ -154,7 +160,7 @@ internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowCo
     MacroStrip(
         state = MacroDeckState(
             macros = appSettings.macros,
-            runs = MacroDeckRuns(hooks.running(), hooks.lastRun(), hooks.asking()),
+            runs = MacroDeckRuns(hooks.running(), hooks.lastRun(), hooks.asking(), hooks.waiting()),
             rows = showControl.rows,
             keyLabels = keyLabels,
         ),
@@ -164,6 +170,7 @@ internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowCo
             onConfirm = hooks.onConfirm,
             onCancelAsk = hooks.onCancelAsk,
             onOpenBuilder = hooks.onOpenBuilder,
+            onContinue = hooks.onContinue,
         ),
         // 4dp over the tab's own 4dp below its panels: the 8dp its panels keep between them.
         modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),

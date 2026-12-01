@@ -131,7 +131,12 @@ class ShortcutActionDefaultsTest {
         val devOnly = ShortcutAction.entries.filter { it.devOnly }.toSet()
 
         assertEquals(
-            setOf(ShortcutAction.TAKE, ShortcutAction.STOP_MACRO, ShortcutAction.OPEN_MACRO_BUILDER) + MACRO_ACTIONS,
+            setOf(
+                ShortcutAction.TAKE,
+                ShortcutAction.STOP_MACRO,
+                ShortcutAction.CONTINUE_MACRO,
+                ShortcutAction.OPEN_MACRO_BUILDER,
+            ) + MACRO_ACTIONS,
             devOnly,
         )
         assertTrue(!ShortcutAction.SAVE_SCHEDULE.devOnly)

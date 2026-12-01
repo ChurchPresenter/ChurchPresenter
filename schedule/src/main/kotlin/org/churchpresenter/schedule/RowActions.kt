@@ -66,6 +66,12 @@ import org.churchpresenter.strings.generated.resources.action_timer
 import org.churchpresenter.strings.generated.resources.action_unknown
 import org.churchpresenter.strings.generated.resources.action_wait
 import org.churchpresenter.strings.generated.resources.action_wait_seconds
+import org.churchpresenter.strings.generated.resources.action_wait_until
+import org.churchpresenter.strings.generated.resources.action_wait_media
+import org.churchpresenter.strings.generated.resources.action_wait_operator
+import org.churchpresenter.strings.generated.resources.action_repeat
+import org.churchpresenter.strings.generated.resources.action_repeat_times
+import org.churchpresenter.strings.generated.resources.action_repeat_forever
 import org.churchpresenter.strings.generated.resources.action_media_pause
 import org.churchpresenter.strings.generated.resources.action_media_play
 import org.churchpresenter.strings.generated.resources.action_media_stop
@@ -173,6 +179,10 @@ enum class ActionKind(val label: StringResource) {
     PRESENTATION_LOOP(Res.string.action_presentation_loop),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
+    WAIT_UNTIL(Res.string.action_wait_until),
+    WAIT_MEDIA(Res.string.action_wait_media),
+    WAIT_OPERATOR(Res.string.action_wait_operator),
+    REPEAT(Res.string.action_repeat),
 }
 
 /** A new action of [kind], aimed at the first thing [choices] and [rows] offer for it. */
@@ -233,6 +243,10 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.PRESENTATION_LOOP -> Action.PresentationLoop()
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
+    ActionKind.WAIT_UNTIL -> Action.WaitUntil()
+    ActionKind.WAIT_MEDIA -> Action.WaitForMediaEnd
+    ActionKind.WAIT_OPERATOR -> Action.WaitForOperator()
+    ActionKind.REPEAT -> Action.Repeat()
 }
 
 /** The kind of [this], or null for one from a newer build. */
@@ -289,6 +303,10 @@ val Action.kind: ActionKind?
         is Action.PresentationLoop -> ActionKind.PRESENTATION_LOOP
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
+        is Action.WaitUntil -> ActionKind.WAIT_UNTIL
+        Action.WaitForMediaEnd -> ActionKind.WAIT_MEDIA
+        is Action.WaitForOperator -> ActionKind.WAIT_OPERATOR
+        is Action.Repeat -> ActionKind.REPEAT
         is Action.Unknown -> null
     }
 
@@ -323,6 +341,13 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.Wait -> stringResource(Res.string.action_wait_seconds, action.seconds.secondsText())
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
+        is Action.WaitUntil -> action.time
+        is Action.WaitForOperator -> action.prompt
+        is Action.Repeat -> if (action.times <= 0) {
+            stringResource(Res.string.action_repeat_forever)
+        } else {
+            stringResource(Res.string.action_repeat_times, action.times)
+        }
         is Action.BibleOrder -> LocalActionChoices.current.bibles.let { bibles ->
             action.translations.joinToString(" → ") { bibleName(bibles, it) }
         }

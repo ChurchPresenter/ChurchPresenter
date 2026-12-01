@@ -71,6 +71,10 @@ class ActionSerializerTest {
         Action.TogglePresentation,
         Action.PresentationBlank(on = true),
         Action.ClearPresentation,
+        Action.WaitUntil("10:29:30"),
+        Action.WaitForMediaEnd,
+        Action.WaitForOperator("Pastor ready?"),
+        Action.Repeat(3),
         Action.PresentationLoop(on = true),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
@@ -93,7 +97,8 @@ class ActionSerializerTest {
             "song", "songSearch", "songSection", "songTitle", "songLanguageOrder", "songLanguageCycle", "songbook",
             "pictures", "showPictures", "picture", "pictureStep", "slideshowPlay", "slideshowPause", "slideshowToggle",
             "presentation", "showPresentation", "slide", "slideStep", "deckPlay", "deckPause", "deckToggle",
-            "presentationBlank", "presentationClear", "presentationLoop",
+            "presentationBlank", "presentationClear", "presentationLoop", "waitUntil", "waitMedia", "waitOperator",
+            "repeat",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

@@ -3,6 +3,9 @@ package org.churchpresenter.showcontrol
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.yield
+import java.time.Duration
+import java.time.LocalTime
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -15,7 +18,12 @@ import kotlin.coroutines.CoroutineContext
  * passed over. A run started under a key replaces the one still going under it -- a row firing
  * again, a macro pressed twice.
  */
-class ActionRunner(private val host: ShowHost, private val scope: CoroutineScope) {
+class ActionRunner(
+    private val host: ShowHost,
+    private val scope: CoroutineScope,
+    /** The time of day, for `waitUntil`; a test passes its own. */
+    private val clock: () -> LocalTime = LocalTime::now,
+) {
 
     private val runs = mutableMapOf<String, Job>()
 
@@ -58,11 +66,51 @@ class ActionRunner(private val host: ShowHost, private val scope: CoroutineScope
             onStep(index)
             when (action) {
                 is Action.Wait -> delay((action.seconds.coerceAtLeast(0.0) * MILLIS_PER_SECOND).toLong())
+                is Action.WaitUntil -> attempt(action) { waitUntil(action.time) }
+                is Action.Repeat -> {
+                    val rest = actions.drop(index + 1)
+                    repeatSteps(action, rest, depth) { onStep(it + index + 1) }
+                    return
+                }
                 is Action.RunMacro -> runMacro(action, depth)
                 is Action.Unknown -> Unit
                 else -> attempt(action) { host.dispatch(action) }
             }
         }
+    }
+
+    /** Waits until [time] of day; past it already, runs on at once. */
+    private suspend fun waitUntil(time: String) {
+        val target = LocalTime.parse(time.trim())
+        val wait = Duration.between(clock(), target).toMillis()
+        if (wait > 0) delay(wait)
+    }
+
+    /**
+     * Runs [rest] -- the actions after [repeat] -- its number of times, or until the run is stopped.
+     * An endless repeat needs something in it that waits, or it would turn as fast as it can: one
+     * without is reported and run once.
+     */
+    private suspend fun repeatSteps(repeat: Action.Repeat, rest: List<Action>, depth: Int, onStep: (Int) -> Unit) {
+        if (rest.isEmpty()) return
+        val endless = repeat.times <= 0
+        if (endless && rest.none { it.waits() }) {
+            host.reportError(repeat, IllegalArgumentException("An endless repeat needs a wait in it"))
+            perform(rest, depth, onStep)
+            return
+        }
+        var pass = 0
+        while (endless || pass < repeat.times) {
+            perform(rest, depth, onStep)
+            pass++
+            yield()
+        }
+    }
+
+    private fun Action.waits(): Boolean = when (this) {
+        is Action.Wait -> seconds > 0
+        is Action.WaitUntil, Action.WaitForMediaEnd, is Action.WaitForOperator -> true
+        else -> false
     }
 
     private suspend fun runMacro(action: Action.RunMacro, depth: Int) {
@@ -151,8 +199,10 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         Action.TogglePresentation -> togglePresentation()
         is Action.PresentationBlank -> presentationBlank(action.on)
         Action.ClearPresentation -> clearPresentation()
+        Action.WaitForMediaEnd -> awaitMediaEnd()
+        is Action.WaitForOperator -> awaitOperator(action.prompt)
         is Action.PresentationLoop -> presentationLoop(action.on)
-        is Action.Wait, is Action.RunMacro, is Action.Unknown -> Unit
+        is Action.Wait, is Action.WaitUntil, is Action.Repeat, is Action.RunMacro, is Action.Unknown -> Unit
     }
 }
 

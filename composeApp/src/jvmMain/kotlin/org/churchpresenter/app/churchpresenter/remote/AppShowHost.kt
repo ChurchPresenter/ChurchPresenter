@@ -77,6 +77,10 @@ internal data class ShowOutlets(
     val openItem: (ScheduleItem) -> Unit = {},
     /** Hands [SlideCommand] to the main screen. */
     val slideCommand: (SlideCommand) -> Unit = {},
+    /** Returns once the playing media has stopped, or at once when none starts. */
+    val awaitMediaEnd: suspend () -> Unit = {},
+    /** Returns once the operator presses Continue, having been shown the prompt. */
+    val awaitOperator: suspend (prompt: String) -> Unit = {},
     /** Blanks the presentation's output, brings it back, or -- null -- toggles; false when there is none to blank. */
     val blankPresentation: (on: Boolean?) -> Boolean = { false },
     val log: (message: String) -> Unit = {},
@@ -351,6 +355,10 @@ internal class AppShowHost(
             fileType = deck.extension.lowercase(),
         )
     }
+
+    override suspend fun awaitMediaEnd() = outlets.awaitMediaEnd()
+
+    override suspend fun awaitOperator(prompt: String) = outlets.awaitOperator(prompt)
 
     override fun macro(name: String): List<Action>? = outlets.macro(name)
 

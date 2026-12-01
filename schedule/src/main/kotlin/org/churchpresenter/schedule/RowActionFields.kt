@@ -16,6 +16,9 @@ import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_search
+import org.churchpresenter.strings.generated.resources.action_field_time
+import org.churchpresenter.strings.generated.resources.action_field_prompt
+import org.churchpresenter.strings.generated.resources.action_field_times
 import org.churchpresenter.strings.generated.resources.action_field_song
 import org.churchpresenter.strings.generated.resources.action_field_passage
 import org.churchpresenter.strings.generated.resources.action_field_group
@@ -103,6 +106,19 @@ fun RowActionFields(
             is Action.Wait -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.secondsText()) {
                 it.toDoubleOrNull()?.let { seconds -> onChange(action.copy(seconds = seconds)) }
             }
+            is Action.WaitUntil -> TextField(stringResource(Res.string.action_field_time), action.time, MEDIUM) {
+                onChange(action.copy(time = it.trim()))
+            }
+            is Action.WaitForOperator -> TextField(
+                stringResource(Res.string.action_field_prompt),
+                action.prompt,
+                FULL,
+            ) { onChange(action.copy(prompt = it)) }
+            is Action.Repeat -> TextField(
+                stringResource(Res.string.action_field_times),
+                action.times.toString(),
+                MEDIUM,
+            ) { it.filter(Char::isDigit).toIntOrNull()?.let { times -> onChange(action.copy(times = times)) } }
             is Action.RunMacro -> NamePicker(Res.string.action_field_macro, action.name, choices.macros) {
                 onChange(action.copy(name = it))
             }

@@ -147,6 +147,10 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `presentationLoop` | on, off or toggle | Turns the deck's loop on or off |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
+| `waitUntil` | time of day | Waits until that time; past it, runs on at once |
+| `waitMedia` | -- | Waits for the playing media to stop, once it has started |
+| `waitOperator` | prompt | Waits for the operator to press Continue |
+| `repeat` | times | Runs the actions after it that many times, or until stopped |
 
 - **A new module, `:show-control`**: the `Action` type, the list runner and the trigger mappings,
   with no Compose and nothing of the app's -- the app supplies one `ShowHost` interface of the calls

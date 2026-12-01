@@ -53,6 +53,12 @@ interface ShowHost {
     suspend fun togglePresentation()
     suspend fun presentationBlank(on: Boolean?)
     suspend fun clearPresentation()
+
+    /** Returns once the playing media has stopped; at once when none starts playing. */
+    suspend fun awaitMediaEnd()
+
+    /** Returns once the operator presses Continue, having been shown [prompt]. */
+    suspend fun awaitOperator(prompt: String)
     suspend fun presentationLoop(on: Boolean?)
 
     /** The actions of the macro called [name], or null when there is none. */

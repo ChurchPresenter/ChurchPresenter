@@ -30,8 +30,10 @@ item), kotlinx-serialization and coroutines, and nothing of `:composeApp`'s.
   `docs/CONTROL_IN.md` — `ActionsDocumentedTest` fails on a `type` either one does not name.
 - **A layer is a string**, named as `:live-show` spells it (`SLIDE`, `MESSAGES`); this module does
   not depend on `:live-show`.
-- **Flow is the runner's.** `wait` and `macro` never reach a `ShowHost`; everything else does, one
-  call per action, through the exhaustive `dispatch`.
+- **Flow is the runner's.** `wait`, `waitUntil`, `repeat` and `macro` never reach a `ShowHost`;
+  everything else does, one call per action, through the exhaustive `dispatch`. `waitMedia` and
+  `waitOperator` wait too, but on what only the app knows, so they are host calls that return when
+  it is time to run on.
 - **No Compose.** The host runs on whatever scope the app hands the runner.
 
 ## Commands
