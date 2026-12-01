@@ -4186,6 +4186,17 @@
     <string name="action_media_subtitles">Media subtitles</string>
     <string name="action_media_scale">Media scale</string>
     <string name="action_media_loop">Media loop</string>
+    <string name="action_announcement_show">Show announcement</string>
+    <string name="action_announcement_color">Announcement text color</string>
+    <string name="action_announcement_background">Announcement background</string>
+    <string name="action_announcement_position">Announcement position</string>
+    <string name="action_announcement_alignment">Announcement alignment</string>
+    <string name="action_announcement_animation">Announcement animation</string>
+    <string name="action_announcement_loops">Announcement loop count</string>
+    <string name="action_announcement_show_for">Announcement show for</string>
+    <string name="action_announcement_speed">Announcement speed</string>
+    <string name="action_announcement_font">Announcement font</string>
+    <string name="action_announcement_timer_reset">Reset timer</string>
     <string name="action_wait_until">Wait until a time</string>
     <string name="action_wait_media">Wait for media to end</string>
     <string name="action_wait_operator">Wait for operator</string>
@@ -4255,6 +4266,17 @@
     <string name="action_hint_media_subtitles">Shows the media's subtitles, hides them, or the other way.</string>
     <string name="action_hint_media_scale">Sets how media fills every output: Fit, Fill or Stretch.</string>
     <string name="action_hint_media_loop">Turns the media's loop on, off, or the other way.</string>
+    <string name="action_hint_announcement_show">Puts the announcement live, with the text you type, or the text it already has.</string>
+    <string name="action_hint_announcement_text_color">Sets the color of the announcement's text.</string>
+    <string name="action_hint_announcement_background">Sets the color behind the announcement, or none.</string>
+    <string name="action_hint_announcement_position">Sets where the announcement sits on screen, such as Bottom Center.</string>
+    <string name="action_hint_announcement_alignment">Lines the announcement's text up left, centered or right.</string>
+    <string name="action_hint_announcement_animation">Sets how the announcement comes on: a slide from an edge, a fade, or none.</string>
+    <string name="action_hint_announcement_loops">Sets how many times a moving announcement goes across; 0 goes on until cleared.</string>
+    <string name="action_hint_announcement_show_for">Sets how long the announcement stays up before it comes down; 0 stays until cleared.</string>
+    <string name="action_hint_announcement_speed">Sets how many seconds one pass of the animation takes: more is slower.</string>
+    <string name="action_hint_announcement_font">Sets the announcement's font, size, bold, italic, underline and shadow.</string>
+    <string name="action_hint_announcement_timer_reset">Sets the announcement timer back to its start, as the tab's Reset does.</string>
     <string name="action_hint_wait">Waits a number of seconds before the next step.</string>
     <string name="action_hint_macro">Runs another macro, and waits for it to finish.</string>
     <string name="action_hint_wait_until">Waits until a time of day, such as 10:30. If it is already past, runs on at once.</string>
@@ -4315,6 +4337,22 @@
     <string name="action_field_subtitles">Subtitles</string>
     <string name="action_field_scale">Scale</string>
     <string name="action_field_media">Media file</string>
+    <string name="action_field_text_announcement">Text (blank keeps the tab's)</string>
+    <string name="action_field_color">Color</string>
+    <string name="action_field_no_color">None</string>
+    <string name="action_field_position">Position</string>
+    <string name="action_field_alignment">Alignment</string>
+    <string name="action_field_loops">Loops (0 = until cleared)</string>
+    <string name="action_field_show_for">Seconds (0 = until cleared)</string>
+    <string name="action_field_speed">Seconds a pass</string>
+    <string name="action_field_font">Font (blank keeps)</string>
+    <string name="action_field_font_size">Size (blank keeps)</string>
+    <string name="action_field_bold">Bold</string>
+    <string name="action_field_italic">Italic</string>
+    <string name="action_field_underline">Underline</string>
+    <string name="action_field_shadow">Shadow</string>
+    <string name="action_pick_color">Pick color</string>
+    <string name="macro_group_announcements">ANNOUNCEMENTS</string>
     <string name="action_choose_media">Choose media</string>
     <string name="action_field_prompt">Note to operator</string>
     <string name="action_field_times">Times (0 = until stopped)</string>

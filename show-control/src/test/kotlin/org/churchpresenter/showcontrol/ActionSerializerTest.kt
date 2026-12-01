@@ -83,6 +83,17 @@ class ActionSerializerTest {
         Action.MediaScale("FILL"),
         Action.MediaLoop(on = true),
         Action.MediaSeek(90.0),
+        Action.ShowAnnouncement("Welcome"),
+        Action.AnnouncementTextColor("#FFEE00"),
+        Action.AnnouncementBackground("#80000000"),
+        Action.AnnouncementPosition("Bottom Center"),
+        Action.AnnouncementAlignment("Left"),
+        Action.AnnouncementAnimation("FADE"),
+        Action.AnnouncementLoops(3),
+        Action.AnnouncementShowFor(30),
+        Action.AnnouncementSpeed(8.5),
+        Action.AnnouncementFont(font = "Inter", size = 60, bold = true),
+        Action.ResetAnnouncementTimer,
         Action.PresentationLoop(on = true),
         Action.Wait(1.5),
         Action.RunMacro("Walk in"),
@@ -107,7 +118,9 @@ class ActionSerializerTest {
             "presentation", "showPresentation", "slide", "slideStep", "deckPlay", "deckPause", "deckToggle",
             "presentationBlank", "presentationClear", "presentationLoop", "waitUntil", "waitMedia", "waitOperator",
             "repeat", "mediaOpen", "mediaShow", "mediaVolume", "mediaMute", "mediaSubtitles", "mediaScale",
-            "mediaLoop", "mediaSeek",
+            "mediaLoop", "mediaSeek", "announcement", "announcementColor", "announcementBackground",
+            "announcementPosition", "announcementAlign", "announcementAnimation", "announcementLoops",
+            "announcementShowFor", "announcementSpeed", "announcementFont", "announcementTimerReset",
         )
         assertEquals(pinned, types)
         assertEquals(pinned, ActionSerializer.typeNames)

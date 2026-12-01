@@ -14,6 +14,7 @@ import org.churchpresenter.strings.generated.resources.macro_group_overlays
 import org.churchpresenter.strings.generated.resources.macro_group_schedule
 import org.churchpresenter.strings.generated.resources.macro_group_navigation
 import org.churchpresenter.strings.generated.resources.macro_group_bible
+import org.churchpresenter.strings.generated.resources.macro_group_announcements
 import org.churchpresenter.strings.generated.resources.macro_group_songs
 import org.churchpresenter.strings.generated.resources.macro_group_pictures
 import org.churchpresenter.strings.generated.resources.macro_group_presentation
@@ -44,9 +45,19 @@ enum class MacroActionGroup(
         Res.string.macro_group_overlays,
         Color(0xFF7FE0BF),
         Color(0xFF1F3A31),
-        listOf(ActionKind.LOWER_THIRD, ActionKind.MESSAGE, ActionKind.TIMER),
-        // Not built yet: Hide lower third, Show announcement, Hide announcement, Countdown until,
-        // Stop timer, Show clock, Show Q&A question, Live captions on / off.
+        listOf(ActionKind.LOWER_THIRD),
+        // Not built yet: Hide lower third, Show Q&A question, Live captions on / off.
+    ),
+    ANNOUNCEMENTS(
+        Res.string.macro_group_announcements,
+        Color(0xFFF5A3C7),
+        Color(0xFF3E2230),
+        listOf(
+            ActionKind.ANNOUNCEMENT_SHOW, ActionKind.ANNOUNCEMENT_TEXT_COLOR, ActionKind.ANNOUNCEMENT_BACKGROUND,
+            ActionKind.ANNOUNCEMENT_POSITION, ActionKind.ANNOUNCEMENT_ALIGNMENT, ActionKind.ANNOUNCEMENT_ANIMATION,
+            ActionKind.ANNOUNCEMENT_LOOPS, ActionKind.ANNOUNCEMENT_SHOW_FOR, ActionKind.ANNOUNCEMENT_SPEED,
+            ActionKind.ANNOUNCEMENT_FONT, ActionKind.TIMER, ActionKind.ANNOUNCEMENT_TIMER_RESET,
+        ),
     ),
     MEDIA(
         Res.string.macro_group_media,

@@ -68,6 +68,17 @@ import org.churchpresenter.strings.generated.resources.action_hint_presentation_
 import org.churchpresenter.strings.generated.resources.action_hint_presentation_loop
 import org.churchpresenter.strings.generated.resources.action_hint_wait
 import org.churchpresenter.strings.generated.resources.action_hint_macro
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_show
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_text_color
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_background
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_position
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_alignment
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_animation
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_loops
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_show_for
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_speed
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_font
+import org.churchpresenter.strings.generated.resources.action_hint_announcement_timer_reset
 import org.churchpresenter.strings.generated.resources.action_hint_wait_until
 import org.churchpresenter.strings.generated.resources.action_hint_wait_media
 import org.churchpresenter.strings.generated.resources.action_hint_wait_operator
@@ -145,6 +156,17 @@ val ActionKind.hint: StringResource
         ActionKind.PRESENTATION_LOOP -> Res.string.action_hint_presentation_loop
         ActionKind.WAIT -> Res.string.action_hint_wait
         ActionKind.MACRO -> Res.string.action_hint_macro
+        ActionKind.ANNOUNCEMENT_SHOW -> Res.string.action_hint_announcement_show
+        ActionKind.ANNOUNCEMENT_TEXT_COLOR -> Res.string.action_hint_announcement_text_color
+        ActionKind.ANNOUNCEMENT_BACKGROUND -> Res.string.action_hint_announcement_background
+        ActionKind.ANNOUNCEMENT_POSITION -> Res.string.action_hint_announcement_position
+        ActionKind.ANNOUNCEMENT_ALIGNMENT -> Res.string.action_hint_announcement_alignment
+        ActionKind.ANNOUNCEMENT_ANIMATION -> Res.string.action_hint_announcement_animation
+        ActionKind.ANNOUNCEMENT_LOOPS -> Res.string.action_hint_announcement_loops
+        ActionKind.ANNOUNCEMENT_SHOW_FOR -> Res.string.action_hint_announcement_show_for
+        ActionKind.ANNOUNCEMENT_SPEED -> Res.string.action_hint_announcement_speed
+        ActionKind.ANNOUNCEMENT_FONT -> Res.string.action_hint_announcement_font
+        ActionKind.ANNOUNCEMENT_TIMER_RESET -> Res.string.action_hint_announcement_timer_reset
         ActionKind.WAIT_UNTIL -> Res.string.action_hint_wait_until
         ActionKind.WAIT_MEDIA -> Res.string.action_hint_wait_media
         ActionKind.WAIT_OPERATOR -> Res.string.action_hint_wait_operator

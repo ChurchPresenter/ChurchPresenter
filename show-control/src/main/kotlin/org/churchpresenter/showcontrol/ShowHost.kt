@@ -61,6 +61,11 @@ interface ShowHost {
     suspend fun mediaScale(mode: String)
     suspend fun mediaLoop(on: Boolean?)
     suspend fun mediaSeek(seconds: Double, relative: Boolean)
+    suspend fun showAnnouncement(text: String)
+
+    /** Changes how the announcement looks or moves: one of the announcement style actions. */
+    suspend fun styleAnnouncement(action: Action)
+    suspend fun resetAnnouncementTimer()
 
     /** Returns once the playing media has stopped; at once when none starts playing. */
     suspend fun awaitMediaEnd()

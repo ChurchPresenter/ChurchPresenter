@@ -168,6 +168,17 @@ this build does not know is kept and skipped.
 | `mediaScale` | `mode` (`FIT`, `FILL`, `STRETCH`) | Sets how media meets every output |
 | `mediaLoop` | `on` (true, false, or absent to toggle) | Turns the media's loop on or off |
 | `mediaSeek` | `seconds`, `relative` (true to move by them) | Moves the media to a time, or on or back by some seconds |
+| `announcement` | `text` (blank keeps the tab's) | Puts the announcement live |
+| `announcementColor` | `color` (`#RRGGBB`) | Sets the announcement's text color |
+| `announcementBackground` | `color` (`#RRGGBB`, or `#00000000` for none) | Sets the announcement's background |
+| `announcementPosition` | `position` (`Top Left` ... `Bottom Right`) | Sets where the announcement sits on screen |
+| `announcementAlign` | `alignment` (`Left`, `Center`, `Right`) | Sets how the announcement's lines line up |
+| `announcementAnimation` | `animation` (`SLIDE_FROM_BOTTOM`, `SLIDE_FROM_TOP`, `SLIDE_FROM_LEFT`, `SLIDE_FROM_RIGHT`, `FADE`, `NONE`) | Sets how the announcement comes on |
+| `announcementLoops` | `loops` (0 = until cleared) | Sets how many times a moving announcement goes across |
+| `announcementShowFor` | `seconds` (0 = until cleared) | Sets how long the announcement stays up |
+| `announcementSpeed` | `seconds` | Sets how long one pass of its animation takes |
+| `announcementFont` | `font`, `size`, `bold`, `italic`, `underline`, `shadow`; each absent keeps the tab's | Sets the announcement's font |
+| `announcementTimerReset` | -- | Sets the announcement timer back to its start |
 | `waitUntil` | `time` (`10:29:30` or `10:30`) | Waits until that time of day; past it, runs on at once |
 | `waitMedia` | -- | Waits for the playing media to stop, once it has started |
 | `waitOperator` | `prompt` | Waits for the operator to press Continue, showing them the prompt |

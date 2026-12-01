@@ -155,6 +155,17 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `mediaScale` | fit, fill or stretch | Sets how media meets every output |
 | `mediaLoop` | on, off or toggle | Turns the media's loop on or off |
 | `mediaSeek` | seconds, or on/back by | Moves the media to a time, or on or back by some seconds |
+| `announcement` | text | Puts the announcement live |
+| `announcementColor` | color | Sets the announcement's text color |
+| `announcementBackground` | color | Sets the announcement's background |
+| `announcementPosition` | position | Sets where the announcement sits on screen |
+| `announcementAlign` | alignment | Sets how the announcement's lines line up |
+| `announcementAnimation` | animation | Sets how the announcement comes on |
+| `announcementLoops` | loops | Sets how many times a moving announcement goes across |
+| `announcementShowFor` | seconds | Sets how long the announcement stays up |
+| `announcementSpeed` | seconds | Sets how long one pass of its animation takes |
+| `announcementFont` | font, size, bold, italic, underline, shadow | Sets the announcement's font |
+| `announcementTimerReset` | -- | Sets the announcement timer back to its start |
 | `waitUntil` | time of day | Waits until that time; past it, runs on at once |
 | `waitMedia` | -- | Waits for the playing media to stop, once it has started |
 | `waitOperator` | prompt | Waits for the operator to press Continue |

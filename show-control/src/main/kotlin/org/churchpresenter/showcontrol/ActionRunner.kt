@@ -81,7 +81,7 @@ class ActionRunner(
 
     /** Waits until [time] of day; past it already, runs on at once. */
     private suspend fun waitUntil(time: String) {
-        val target = LocalTime.parse(time.trim())
+        val target = requireNotNull(parseTimeOfDay(time)) { "No time of day $time" }
         val wait = Duration.between(clock(), target).toMillis()
         if (wait > 0) delay(wait)
     }
@@ -207,6 +207,12 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.MediaScale -> mediaScale(action.mode)
         is Action.MediaLoop -> mediaLoop(action.on)
         is Action.MediaSeek -> mediaSeek(action.seconds, action.relative)
+        is Action.ShowAnnouncement -> showAnnouncement(action.text)
+        is Action.AnnouncementTextColor, is Action.AnnouncementBackground, is Action.AnnouncementPosition,
+        is Action.AnnouncementAlignment, is Action.AnnouncementAnimation, is Action.AnnouncementLoops,
+        is Action.AnnouncementShowFor, is Action.AnnouncementSpeed, is Action.AnnouncementFont,
+        -> styleAnnouncement(action)
+        Action.ResetAnnouncementTimer -> resetAnnouncementTimer()
         Action.WaitForMediaEnd -> awaitMediaEnd()
         is Action.WaitForOperator -> awaitOperator(action.prompt)
         is Action.PresentationLoop -> presentationLoop(action.on)

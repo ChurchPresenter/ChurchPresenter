@@ -78,6 +78,17 @@ import org.churchpresenter.strings.generated.resources.action_media_mute
 import org.churchpresenter.strings.generated.resources.action_media_subtitles
 import org.churchpresenter.strings.generated.resources.action_media_scale
 import org.churchpresenter.strings.generated.resources.action_media_loop
+import org.churchpresenter.strings.generated.resources.action_announcement_show
+import org.churchpresenter.strings.generated.resources.action_announcement_color
+import org.churchpresenter.strings.generated.resources.action_announcement_background
+import org.churchpresenter.strings.generated.resources.action_announcement_position
+import org.churchpresenter.strings.generated.resources.action_announcement_alignment
+import org.churchpresenter.strings.generated.resources.action_announcement_animation
+import org.churchpresenter.strings.generated.resources.action_announcement_loops
+import org.churchpresenter.strings.generated.resources.action_announcement_show_for
+import org.churchpresenter.strings.generated.resources.action_announcement_speed
+import org.churchpresenter.strings.generated.resources.action_announcement_font
+import org.churchpresenter.strings.generated.resources.action_announcement_timer_reset
 import org.churchpresenter.strings.generated.resources.action_wait_until
 import org.churchpresenter.strings.generated.resources.action_wait_media
 import org.churchpresenter.strings.generated.resources.action_wait_operator
@@ -200,6 +211,17 @@ enum class ActionKind(val label: StringResource) {
     PRESENTATION_LOOP(Res.string.action_presentation_loop),
     WAIT(Res.string.action_wait),
     MACRO(Res.string.action_macro),
+    ANNOUNCEMENT_SHOW(Res.string.action_announcement_show),
+    ANNOUNCEMENT_TEXT_COLOR(Res.string.action_announcement_color),
+    ANNOUNCEMENT_BACKGROUND(Res.string.action_announcement_background),
+    ANNOUNCEMENT_POSITION(Res.string.action_announcement_position),
+    ANNOUNCEMENT_ALIGNMENT(Res.string.action_announcement_alignment),
+    ANNOUNCEMENT_ANIMATION(Res.string.action_announcement_animation),
+    ANNOUNCEMENT_LOOPS(Res.string.action_announcement_loops),
+    ANNOUNCEMENT_SHOW_FOR(Res.string.action_announcement_show_for),
+    ANNOUNCEMENT_SPEED(Res.string.action_announcement_speed),
+    ANNOUNCEMENT_FONT(Res.string.action_announcement_font),
+    ANNOUNCEMENT_TIMER_RESET(Res.string.action_announcement_timer_reset),
     WAIT_UNTIL(Res.string.action_wait_until),
     WAIT_MEDIA(Res.string.action_wait_media),
     WAIT_OPERATOR(Res.string.action_wait_operator),
@@ -276,6 +298,17 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.PRESENTATION_LOOP -> Action.PresentationLoop()
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
+    ActionKind.ANNOUNCEMENT_SHOW -> Action.ShowAnnouncement()
+    ActionKind.ANNOUNCEMENT_TEXT_COLOR -> Action.AnnouncementTextColor()
+    ActionKind.ANNOUNCEMENT_BACKGROUND -> Action.AnnouncementBackground()
+    ActionKind.ANNOUNCEMENT_POSITION -> Action.AnnouncementPosition()
+    ActionKind.ANNOUNCEMENT_ALIGNMENT -> Action.AnnouncementAlignment()
+    ActionKind.ANNOUNCEMENT_ANIMATION -> Action.AnnouncementAnimation()
+    ActionKind.ANNOUNCEMENT_LOOPS -> Action.AnnouncementLoops()
+    ActionKind.ANNOUNCEMENT_SHOW_FOR -> Action.AnnouncementShowFor()
+    ActionKind.ANNOUNCEMENT_SPEED -> Action.AnnouncementSpeed()
+    ActionKind.ANNOUNCEMENT_FONT -> Action.AnnouncementFont()
+    ActionKind.ANNOUNCEMENT_TIMER_RESET -> Action.ResetAnnouncementTimer
     ActionKind.WAIT_UNTIL -> Action.WaitUntil()
     ActionKind.WAIT_MEDIA -> Action.WaitForMediaEnd
     ActionKind.WAIT_OPERATOR -> Action.WaitForOperator()
@@ -349,6 +382,17 @@ val Action.kind: ActionKind?
         is Action.PresentationLoop -> ActionKind.PRESENTATION_LOOP
         is Action.Wait -> ActionKind.WAIT
         is Action.RunMacro -> ActionKind.MACRO
+        is Action.ShowAnnouncement -> ActionKind.ANNOUNCEMENT_SHOW
+        is Action.AnnouncementTextColor -> ActionKind.ANNOUNCEMENT_TEXT_COLOR
+        is Action.AnnouncementBackground -> ActionKind.ANNOUNCEMENT_BACKGROUND
+        is Action.AnnouncementPosition -> ActionKind.ANNOUNCEMENT_POSITION
+        is Action.AnnouncementAlignment -> ActionKind.ANNOUNCEMENT_ALIGNMENT
+        is Action.AnnouncementAnimation -> ActionKind.ANNOUNCEMENT_ANIMATION
+        is Action.AnnouncementLoops -> ActionKind.ANNOUNCEMENT_LOOPS
+        is Action.AnnouncementShowFor -> ActionKind.ANNOUNCEMENT_SHOW_FOR
+        is Action.AnnouncementSpeed -> ActionKind.ANNOUNCEMENT_SPEED
+        is Action.AnnouncementFont -> ActionKind.ANNOUNCEMENT_FONT
+        Action.ResetAnnouncementTimer -> ActionKind.ANNOUNCEMENT_TIMER_RESET
         is Action.WaitUntil -> ActionKind.WAIT_UNTIL
         Action.WaitForMediaEnd -> ActionKind.WAIT_MEDIA
         is Action.WaitForOperator -> ActionKind.WAIT_OPERATOR
@@ -388,6 +432,11 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
         is Action.WaitUntil -> action.time
+        is Action.ShowAnnouncement, is Action.AnnouncementTextColor, is Action.AnnouncementBackground,
+        is Action.AnnouncementPosition, is Action.AnnouncementAlignment, is Action.AnnouncementAnimation,
+        is Action.AnnouncementLoops, is Action.AnnouncementShowFor, is Action.AnnouncementSpeed,
+        is Action.AnnouncementFont,
+        -> announcementDetail(action)
         is Action.WaitForOperator -> action.prompt
         is Action.Repeat -> if (action.times <= 0) {
             stringResource(Res.string.action_repeat_forever)

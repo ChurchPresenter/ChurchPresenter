@@ -339,6 +339,68 @@ sealed interface Action {
     @SerialName("mediaSeek")
     data class MediaSeek(val seconds: Double = 0.0, val relative: Boolean = false) : Action
 
+    /** Puts the announcement live, with [text] in it -- or, blank, the text it has. */
+    @Serializable
+    @SerialName("announcement")
+    data class ShowAnnouncement(val text: String = "") : Action
+
+    /** Sets the announcement's text color, `#RRGGBB`. */
+    @Serializable
+    @SerialName("announcementColor")
+    data class AnnouncementTextColor(val color: String = "#FFFFFF") : Action
+
+    /** Sets the announcement's background color, `#RRGGBB`, or `#AARRGGBB` -- `#00000000` for none. */
+    @Serializable
+    @SerialName("announcementBackground")
+    data class AnnouncementBackground(val color: String = "#00000000") : Action
+
+    /** Sets where the announcement sits on screen: `Top Left` ... `Bottom Right`, as the tab names them. */
+    @Serializable
+    @SerialName("announcementPosition")
+    data class AnnouncementPosition(val position: String = "Center") : Action
+
+    /** Sets how the announcement's lines line up: `Left`, `Center` or `Right`. */
+    @Serializable
+    @SerialName("announcementAlign")
+    data class AnnouncementAlignment(val alignment: String = "Center") : Action
+
+    /** Sets how the announcement comes on: a slide from an edge, a fade, or none, as the tab names them. */
+    @Serializable
+    @SerialName("announcementAnimation")
+    data class AnnouncementAnimation(val animation: String = "SLIDE_FROM_BOTTOM") : Action
+
+    /** Sets how many times a moving announcement goes across; 0 goes on until it is cleared. */
+    @Serializable
+    @SerialName("announcementLoops")
+    data class AnnouncementLoops(val loops: Int = 0) : Action
+
+    /** Sets how long the announcement stays up before it comes down, in seconds; 0 stays until cleared. */
+    @Serializable
+    @SerialName("announcementShowFor")
+    data class AnnouncementShowFor(val seconds: Int = 0) : Action
+
+    /** Sets how long one pass of the announcement's animation takes, in seconds: longer is slower. */
+    @Serializable
+    @SerialName("announcementSpeed")
+    data class AnnouncementSpeed(val seconds: Double = 12.0) : Action
+
+    /** Sets the announcement's font; each value left null keeps the tab's. */
+    @Serializable
+    @SerialName("announcementFont")
+    data class AnnouncementFont(
+        val font: String? = null,
+        val size: Int? = null,
+        val bold: Boolean? = null,
+        val italic: Boolean? = null,
+        val underline: Boolean? = null,
+        val shadow: Boolean? = null,
+    ) : Action
+
+    /** Sets the announcement timer back to its start, as the tab's Reset does; it stays paused. */
+    @Serializable
+    @SerialName("announcementTimerReset")
+    data object ResetAnnouncementTimer : Action
+
     /** Waits until the clock reads [time] -- `10:29:30` or `10:30` -- and runs on at once once it is past. */
     @Serializable
     @SerialName("waitUntil")

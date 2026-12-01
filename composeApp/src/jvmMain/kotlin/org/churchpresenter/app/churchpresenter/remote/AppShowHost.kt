@@ -34,13 +34,13 @@ import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.showcontrol.ShowHost
+import org.churchpresenter.showcontrol.parseTimeOfDay
 import java.io.File
 import java.util.UUID
 import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import org.churchpresenter.core.models.presentation.AnimationType
-import java.time.LocalTime
 
 /**
  * What the show host reaches beyond the live output: the root's schedule, media and devices. Lambdas,
@@ -183,7 +183,7 @@ internal class AppShowHost(
         when (action.mode) {
             TimerModes.COUNT_UP -> presenterManager.startAnnouncementCountUp(0)
             TimerModes.CLOCK -> {
-                val until = requireNotNull(runCatching { LocalTime.parse(action.until.trim()) }.getOrNull()) {
+                val until = requireNotNull(parseTimeOfDay(action.until)) {
                     "A clock timer needs a time, HH:mm"
                 }
                 presenterManager.startAnnouncementSpecificTime(until.hour, until.minute, until.second)
@@ -396,6 +396,29 @@ internal class AppShowHost(
             mediaTitle = media.nameWithoutExtension,
             mediaType = Constants.MEDIA_TYPE_LOCAL,
         )
+    }
+
+    override suspend fun showAnnouncement(text: String) {
+        if (text.isNotBlank()) {
+            val saved = outlets.changeSettings { s ->
+                s.copy(announcementsSettings = s.announcementsSettings.copy(text = text))
+            }
+            require(saved) { "The Settings window is open" }
+        }
+        // As the tab's Go Live: the text, not the timer, is what goes up.
+        presenterManager.pauseAnnouncementTimer()
+        presenterManager.setAnnouncementTickerLive(false)
+        presenterManager.setAnnouncementText(settings().announcementsSettings.text)
+        presenterManager.setPresentingMode(Presenting.ANNOUNCEMENTS)
+        presenterManager.setShowPresenterWindow(true)
+    }
+
+    override suspend fun styleAnnouncement(action: Action) = require(
+        outlets.changeSettings { it.copy(announcementsSettings = it.announcementsSettings.styledBy(action)) },
+    ) { "The Settings window is open" }
+
+    override suspend fun resetAnnouncementTimer() {
+        settings().announcementsSettings.timerResetSeconds()?.let { presenterManager.pauseAnnouncementTimer(it) }
     }
 
     override suspend fun awaitMediaEnd() = outlets.awaitMediaEnd()

@@ -109,6 +109,9 @@ class ActionRunnerTest {
         override suspend fun mediaScale(mode: String) = note("mediaScale:$mode")
         override suspend fun mediaLoop(on: Boolean?) = note("mediaLoop:$on")
         override suspend fun mediaSeek(seconds: Double, relative: Boolean) = note("mediaSeek:$seconds/$relative")
+        override suspend fun showAnnouncement(text: String) = note("announcement:$text")
+        override suspend fun styleAnnouncement(action: Action) = note("announcementStyle:$action")
+        override suspend fun resetAnnouncementTimer() = note("announcementTimerReset")
         override suspend fun awaitOperator(prompt: String) = note("waitOperator:$prompt")
         override suspend fun presentationLoop(on: Boolean?) = note("presentationLoop:$on")
         override fun macro(name: String): List<Action>? = macros[name]
@@ -149,6 +152,7 @@ class ActionRunnerTest {
                 Action.ShowMedia("/v.mp4"), Action.MediaVolume(40), Action.MediaMute(),
                 Action.MediaSubtitles(on = true),
                 Action.MediaScale("FILL"), Action.MediaLoop(on = false), Action.MediaSeek(-10.0, relative = true),
+                Action.ShowAnnouncement("Welcome"), Action.AnnouncementLoops(2), Action.ResetAnnouncementTimer,
             ),
         )
         assertEquals(
@@ -166,7 +170,8 @@ class ActionRunnerTest {
                 "deckPlay:null/8.0/null/null", "deckPause", "deckToggle", "presentationBlank:true",
                 "presentationClear", "presentationLoop:false", "waitMedia", "waitOperator:Ready?",
                 "mediaOpen:/v.mp4", "mediaShow:/v.mp4", "mediaVolume:40", "mediaMute:null", "mediaSubtitles:true",
-                "mediaScale:FILL", "mediaLoop:false", "mediaSeek:-10.0/true",
+                "mediaScale:FILL", "mediaLoop:false", "mediaSeek:-10.0/true", "announcement:Welcome",
+                "announcementStyle:${Action.AnnouncementLoops(2)}", "announcementTimerReset",
             ).map { "$it@0" },
             host.calls,
         )

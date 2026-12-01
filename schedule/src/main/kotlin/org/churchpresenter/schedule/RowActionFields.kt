@@ -108,7 +108,12 @@ fun RowActionFields(
             is Action.Wait -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.secondsText()) {
                 it.toDoubleOrNull()?.let { seconds -> onChange(action.copy(seconds = seconds)) }
             }
-            is Action.WaitUntil -> TextField(stringResource(Res.string.action_field_time), action.time, MEDIUM) {
+            is Action.ShowAnnouncement, is Action.AnnouncementTextColor, is Action.AnnouncementBackground,
+            is Action.AnnouncementPosition, is Action.AnnouncementAlignment, is Action.AnnouncementAnimation,
+            is Action.AnnouncementLoops, is Action.AnnouncementShowFor, is Action.AnnouncementSpeed,
+            is Action.AnnouncementFont,
+            -> AnnouncementFields(action, onChange)
+            is Action.WaitUntil -> TextField(stringResource(Res.string.action_field_time), action.time, WIDE) {
                 onChange(action.copy(time = it.trim()))
             }
             is Action.WaitForOperator -> TextField(
@@ -211,4 +216,4 @@ internal val WIDE = 220.dp
 
 /** A field that takes its whole line. */
 internal val FULL = Dp.Unspecified
-internal const val TIME_CHARS = 5
+internal const val TIME_CHARS = 11

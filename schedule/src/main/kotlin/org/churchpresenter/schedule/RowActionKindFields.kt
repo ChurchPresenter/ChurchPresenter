@@ -121,7 +121,7 @@ internal fun TimerFields(action: Action.Timer, onChange: (Action) -> Unit) {
         TimerModes.DURATION -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.toString()) {
             onChange(action.copy(seconds = it.filter(Char::isDigit).toIntOrNull() ?: 0))
         }
-        TimerModes.CLOCK -> TextField(stringResource(Res.string.action_field_until), action.until) {
+        TimerModes.CLOCK -> TextField(stringResource(Res.string.action_field_until), action.until, WIDE) {
             onChange(action.copy(until = it.take(TIME_CHARS)))
         }
         else -> Unit

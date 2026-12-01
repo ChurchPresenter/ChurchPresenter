@@ -34,6 +34,8 @@ item), kotlinx-serialization and coroutines, and nothing of `:composeApp`'s.
   everything else does, one call per action, through the exhaustive `dispatch`. `waitMedia` and
   `waitOperator` wait too, but on what only the app knows, so they are host calls that return when
   it is time to run on.
+  The announcement style actions (`announcementColor` … `announcementFont`) share one call,
+  `styleAnnouncement`, as they all edit the one `AnnouncementsSettings`.
 - **No Compose.** The host runs on whatever scope the app hands the runner.
 
 ## Commands
