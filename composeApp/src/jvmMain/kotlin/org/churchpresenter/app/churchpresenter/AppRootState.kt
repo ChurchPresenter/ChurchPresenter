@@ -58,6 +58,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.churchpresenter.helper.HelperState
 import org.churchpresenter.sharedui.models.Tabs
+import java.awt.Rectangle
 
 /**
  * The desktop app's own state and services: the settings it edits, the managers and ViewModels
@@ -79,6 +80,13 @@ internal class AppRootState(
     val libraryTally: LibraryTally = LibraryTally(),
 ) {
     var appReady by mutableStateOf(false)
+
+    // Set once the main window has drawn, which is when the splash has nothing left to cover.
+    var mainWindowDrawn by mutableStateOf(false)
+
+    // Read now, while the launcher's splash is still up: the first window closes it.
+    val launchSplashBounds: Rectangle? = launchSplashBounds()
+
     val statisticsManager = StatisticsManager()
     val verseSequenceLog = VerseSequenceLog()
     var appSettings by mutableStateOf(settingsManager.loadSettings().let {
