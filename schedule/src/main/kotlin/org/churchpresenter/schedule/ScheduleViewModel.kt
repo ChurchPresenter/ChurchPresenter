@@ -160,6 +160,10 @@ class ScheduleViewModel(
         _liveSince.value = at
     }
 
+    /** Which rows are live and which are done; kept for this run only, and moved on by the app. */
+    var progress by mutableStateOf(ScheduleProgress())
+        internal set
+
     // Fields a newer build adds are skipped, not a reason to read the file as something else.
     internal val json = Json { prettyPrint = true; encodeDefaults = true; ignoreUnknownKeys = true }
     internal var currentFilePath: String? = null
@@ -209,6 +213,9 @@ class ScheduleViewModel(
         _canUndo.value = false
         _canRedo.value = false
         clearAutoSave()
+        _liveRowId.value = null
+        _liveSince.value = null
+        progress = ScheduleProgress()
         notifyChanged()
     }
 

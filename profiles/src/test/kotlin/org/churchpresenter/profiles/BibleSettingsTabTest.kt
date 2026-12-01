@@ -166,6 +166,7 @@ class BibleSettingsTabTest {
         const val SPLIT_BROWSE = 0
         const val CROSS_REFERENCES = 1
         const val VERSE_AUTO_SCROLL = 2
+        const val LEFT_OFF_NOTE = 3
     }
 
     /** Clicks checkbox [index] and returns the bible settings that produced. */
@@ -199,6 +200,19 @@ class BibleSettingsTabTest {
 
         assertEquals(false, after.crossReferencesEnabled, "cross references start on and turn off")
         assertEquals(before.copy(crossReferencesEnabled = false), after)
+    }
+
+    @Test
+    fun `the Left off note starts hidden and its box shows it, keeping the text`() = runComposeUiTest {
+        val harness = showBibleTab(BibleSettings(leftOffNote = "Romans 8:17"))
+        val before = harness.current.bibleSettings
+        onAllNodes(isToggleable())[Box.LEFT_OFF_NOTE].assertIsOff()
+
+        val after = toggle(Box.LEFT_OFF_NOTE, harness)
+
+        assertEquals(before.copy(showLeftOffNote = true), after)
+        assertEquals(false, toggle(Box.LEFT_OFF_NOTE, harness).showLeftOffNote)
+        assertEquals("Romans 8:17", harness.current.bibleSettings.leftOffNote)
     }
 
     @Test

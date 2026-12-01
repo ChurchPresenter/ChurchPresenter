@@ -116,6 +116,9 @@
     <string name="bible_cross_references_title">Refs</string>
     <string name="bible_cross_references_enable">Show cross reference links</string>
     <string name="bible_verse_auto_scroll">Scroll ahead when a verse near the bottom of the list is selected</string>
+    <string name="bible_left_off_show">Show the “Left off” note on the Bible tab</string>
+    <string name="bible_left_off_name">Left off note</string>
+    <string name="bible_left_off_placeholder">Left off: e.g. Romans 8:17</string>
     <string name="bible_cross_references_none">No cross references</string>
     <string name="bible_cross_references_often_next">Often next</string>
     <string name="bible_cross_references_passage">Passage %1$s</string>
@@ -2230,6 +2233,9 @@
 
     <!-- STT tab -->
     <string name="stt_server_url">STT Server URL</string>
+    <string name="stt_connect_on_startup">Connect to the captions server when ChurchPresenter starts</string>
+    <string name="stt_go_live_on_startup">Then put captions on air</string>
+    <string name="stt_go_live_on_startup_hint">Only if the server connects within 5 minutes of starting.</string>
     <string name="stt_disconnect">Disconnect</string>
     <string name="stt_connect">Connect</string>
     <string name="stt_go_live">Go Live</string>
@@ -2608,7 +2614,8 @@
     <string name="bible_stt_src_chapter_history">Matched an earlier chapter</string>
     <string name="bible_stt_track_transcription">Heard in transcription</string>
     <string name="bible_stt_track_translation">Heard in translation</string>
-    <string name="bible_stt_detected_version_tooltip">The translation the speaker appears to be reading from, matched against the Bibles in your folder that are in the same language. Informational only — the verse text shown still comes from your own Bible.\n\nIf this looks wrong, the translation being read is probably not installed. Add it under Bible Storage Directory in Settings — "Download Bibles…" installs one in a click. The more translations you have in that language, the more certain this can be; with only one installed it can never be checked against anything.</string>
+    <string name="bible_stt_detected_version_title">Likely Bible version</string>
+    <string name="bible_stt_detected_version_tooltip">Estimated from your installed Bibles.</string>
     <string name="bible_stt_flag_needs_live">Available once a verse is live — this flag describes the passage on screen</string>
     <string name="bible_stt_match_label">Text match</string>
     <string name="bible_stt_text_match_hint">Also affects overall detection confidence and how long a spoken book/chapter stays active — not just quoted-text matches</string>
@@ -2726,6 +2733,14 @@
     <string name="menu_developer_wick_intro">Wick Intro Dialog</string>
     <!-- Bible editor (Developer menu) -->
     <string name="menu_developer_bible_editor">Bible Editor</string>
+    <string name="menu_developer_log_retention">Log Retention…</string>
+    <string name="log_retention_title">Log retention</string>
+    <string name="log_retention_subtitle">The logs kept on this computer</string>
+    <string name="log_retention_keep">Keep logs for</string>
+    <string name="log_retention_days">%1$d days</string>
+    <string name="log_retention_year">1 year</string>
+    <string name="log_retention_forever">Forever</string>
+    <string name="log_retention_note">A shorter choice deletes older files the next time the app starts.</string>
     <string name="bible_editor_window_title">ChurchPresenter Bible Editor</string>
     <string name="bible_editor_title">Edit Bible verses</string>
     <string name="bible_editor_loading">Loading Bibles…</string>
@@ -4562,6 +4577,13 @@
     <string name="calendar_join_replaces">Phones paired with it will stop syncing too, and you'll plan from the main computer's calendar instead.</string>
     <string name="calendar_join_failed">Couldn't join. Check the code and the internet connection.</string>
     <string name="server_url_copy">Copy</string>
+    <string name="schedule_row_done">Done</string>
+    <string name="schedule_reset_progress">Reset progress</string>
+    <string name="schedule_view_title">Schedule view page</string>
+    <string name="schedule_view_description">A read-only web page of the schedule for others on your network to follow the service. No API key is needed to open it.</string>
+    <string name="schedule_view_qr_title">Follow the schedule</string>
+    <string name="server_url_next_address">Show the next network address</string>
+    <string name="server_url_interface">Network: %1$s</string>
     <string name="max_media_upload_minutes">≈ %1$d min of HD video</string>
     <string name="max_media_upload_under_minute">≈ under a minute of HD video</string>
     <string name="remote_clients_tab_allowed">Allowed</string>

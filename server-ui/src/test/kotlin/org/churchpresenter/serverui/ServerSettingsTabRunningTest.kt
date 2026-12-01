@@ -152,6 +152,23 @@ class ServerSettingsTabRunningTest {
             .assertExists("a stopped server must be explained rather than showing dead URLs")
     }
 
+    @Test
+    fun `in dev mode the typed host is still shown, with the key on and the schedule page offered`() {
+        server.devMode = true
+        try {
+            val settings = serverSettings {
+                copy(apiKeyEnabled = true, apiKey = "secret", scheduleViewEnabled = true)
+            }
+            serverTab(initial = settings, server = server) { _, _ ->
+                onNodeWithText(url).assertExists()
+                onNodeWithText("$url/schedule/view").assertExists()
+            }
+        } finally {
+            server.devMode = false
+            server.scheduleViewEnabled = false
+        }
+    }
+
     // ── The shared server itself ────────────────────────────────────────────────────────────────
 
     @Test

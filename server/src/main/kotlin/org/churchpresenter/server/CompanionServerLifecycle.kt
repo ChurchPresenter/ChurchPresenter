@@ -25,3 +25,12 @@ fun CompanionServer.requestRestart(port: Int = Constants.SERVER_DEFAULT_PORT, ho
         stop()
         start(port, hostOverride)
     }
+
+/**
+ * Shows [hostOverride] in the Server URL of a running server, or the automatic address when it is
+ * blank. No restart: the server listens on every interface.
+ */
+fun CompanionServer.updateDisplayHost(hostOverride: String): Job = lifecycleScope.launch {
+    if (!isRunning.value) return@launch
+    _serverUrl.value = "http://${hostOverride.trim().ifEmpty { localIpAddress() }}:$currentPort"
+}

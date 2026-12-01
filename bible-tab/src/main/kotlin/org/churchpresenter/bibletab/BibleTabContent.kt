@@ -81,8 +81,13 @@ internal fun ColumnScope.BibleTabContent(
         if (rowWarnings.isNotEmpty() && !hiddenThisSession) {
             BibleRowWarningBanner(
                 warnings = rowWarnings,
-                onHide = { hiddenThisSession = true },
+                // Both remove the button just pressed, so the tab takes the keyboard back or the shortcuts go dead.
+                onHide = {
+                    hiddenThisSession = true
+                    focusRequester.requestFocus()
+                },
                 onNeverRemind = {
+                    focusRequester.requestFocus()
                     val names = rowWarnings.map { it.fileName }
                     onSettingsChange { s ->
                         s.copy(bibleSettings = s.bibleSettings.copy(
@@ -340,6 +345,7 @@ private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabSco
                 selectedVerseInFiltered = if (filteredVerses.isEmpty()) -1 else
                     filteredVerses.indexOf(verses.getOrNull(selectedVerseIndex)).coerceAtLeast(0),
                 verseScrollAhead = appSettings.bibleSettings.verseAutoScroll,
+                verseDragRow = verseDragRow(viewModel),
                 bookWidthPx = colWBook,
                 chapterWidthPx = colWChapter,
                 crossRefWidthPx = colWCrossRef,
@@ -412,6 +418,7 @@ private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabSco
 private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLabel: Boolean) {
     BibleVerseHeader(
         showLabel = showLabel,
+        leftOff = leftOffNote(),
         crossRefsVisible = crossRefsAvailable,
         crossRefsDocked = crossRefsDocked,
         holdAvailable = bibleOutput != null && !splitBrowseMode,
@@ -436,6 +443,18 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
         },
         onAddToSchedule = { scheduleCurrentVerse(viewModel) },
         onGoLive = { goLiveWithHistory(viewModel); focusRequester.requestFocus() },
+    )
+}
+
+/** The "Left off" note for the verse header, or null while the setting keeps it hidden. */
+private fun BibleTabScope.leftOffNote(): BibleLeftOffNote? {
+    val bible = appSettings.bibleSettings
+    if (!bible.showLeftOffNote) return null
+    return BibleLeftOffNote(
+        text = bible.leftOffNote,
+        onSave = { text -> onSettingsChange { it.copy(bibleSettings = it.bibleSettings.copy(leftOffNote = text)) } },
+        onFocusChanged = { ui.leftOffFocused = it },
+        onDone = { focusRequester.requestFocus() },
     )
 }
 

@@ -39,7 +39,7 @@ class UiStallReporterTest {
         assertTrue(sent.isEmpty(), "a stall that began inside the settle window is startup")
 
         now += 2_000
-        reporter.stalled(stall(700))
+        reporter.stalled(stall(UiStallReporter.IDLE_SEND_MIN_MS))
         assertEquals(1, sent.size)
     }
 
@@ -48,9 +48,9 @@ class UiStallReporterTest {
         reporter.firstFrame()
         now = 20_000
         reporter.firstFrame()
-        now = UiStallReporter.SETTLE_MS + 400
+        now = UiStallReporter.SETTLE_MS + 1_400
 
-        reporter.stalled(stall(300))
+        reporter.stalled(stall(1_200))
 
         assertEquals(1, sent.size)
     }
@@ -67,7 +67,7 @@ class UiStallReporterTest {
     @Test
     fun `a live stall past half a second counts against the gate, an idle one or a shorter one does not`() {
         settled()
-        reporter.stalled(stall(800))
+        reporter.stalled(stall(1_000))
         reporter.outputLive(true)
         now += 1_000
         reporter.stalled(stall(800))
@@ -84,7 +84,7 @@ class UiStallReporterTest {
         reporter.outputLive(true)
         now += 300
 
-        reporter.stalled(stall(900))
+        reporter.stalled(stall(1_000))
 
         assertEquals(0, reporter.liveStallsPastGate())
         assertEquals("false", sent.single().tags["stall.live"])
@@ -276,6 +276,116 @@ class UiStallReporterTest {
         assertEquals(RENDER_API_UNKNOWN, sent.single().fingerprint.last())
     }
 
+    @Test
+    fun `with nothing live, a stall in the app's code is sent only from a second`() {
+        settled()
+        now += 2_000
+
+        reporter.stalled(stall(UiStallReporter.IDLE_SEND_MIN_MS - 1))
+        assertTrue(sent.isEmpty(), "no audience saw it")
+
+        now += 2_000
+        reporter.stalled(stall(UiStallReporter.IDLE_SEND_MIN_MS))
+        assertEquals(1, sent.size)
+    }
+
+    @Test
+    fun `a paused process is counted but not sent`() {
+        settled()
+        reporter.outputLive(true)
+        now += 10_000
+
+        reporter.stalled(Stall(2_000, 100, listOf(appFrame), firstSampleMs = 1_500))
+
+        assertTrue(sent.isEmpty())
+        assertEquals(1, reporter.liveStallsPastGate())
+    }
+
+    @Test
+    fun `a run sends one stall with no app frame, and keeps sending the app's own`() {
+        settled()
+        reporter.outputLive(true)
+
+        repeat(3) {
+            now += 2_000
+            reporter.stalled(stall(1_200, listOf(jdkFrame)))
+        }
+        now += 2_000
+        reporter.stalled(stall(600))
+        now += 2_000
+        reporter.stalled(stall(600))
+
+        assertEquals(listOf(STALL_CAUSE_NO_APP_FRAME, null, null), sent.map { it.cause })
+    }
+
+    @Test
+    fun `a run drawn in software sends one stall`() {
+        settled()
+        reporter.renderApi("SOFTWARE_FAST")
+
+        repeat(3) {
+            now += 2_000
+            reporter.stalled(stall(1_200))
+        }
+
+        assertEquals(listOf(STALL_CAUSE_SOFTWARE), sent.map { it.cause })
+    }
+
+    @Test
+    fun `a stall too short to send does not use up the run's one of its kind`() {
+        settled()
+        now += 2_000
+        reporter.stalled(stall(UiStallReporter.KIND_SEND_MIN_MS - 1, listOf(jdkFrame)))
+        now += 2_000
+        reporter.stalled(stall(UiStallReporter.KIND_SEND_MIN_MS, listOf(jdkFrame)))
+
+        assertEquals(1, sent.size)
+    }
+
+    @Test
+    fun `an event says how long the app took from process start to its first frame`() {
+        val slow = UiStallReporter(500, clock = { now }, send = { sent += it }, processStartMs = { 1_000L })
+        now = 13_000
+        slow.firstFrame()
+        now += UiStallReporter.SETTLE_MS + 10_000
+
+        slow.stalled(Stall(1_200, 500, listOf(appFrame)))
+
+        assertEquals("10-20s", sent.single().tags["startup.time"])
+        assertEquals("12000", sent.single().extras["startup.ms"])
+    }
+
+    @Test
+    fun `an event carries no startup time where the OS does not say when the process started`() {
+        val unknown = UiStallReporter(500, clock = { now }, send = { sent += it }, processStartMs = { null })
+        unknown.firstFrame()
+        now += UiStallReporter.SETTLE_MS + 10_000
+
+        unknown.stalled(Stall(1_200, 500, listOf(appFrame)))
+
+        assertTrue("startup.time" !in sent.single().tags)
+        assertTrue("startup.ms" !in sent.single().extras)
+    }
+
+    @Test
+    fun `startup time is a range`() {
+        val ranges = listOf(4_999L, 5_000L, 10_000L, 20_000L, 40_000L).map(::startupBucket)
+
+        assertEquals(listOf("under 5s", "5-10s", "10-20s", "20-40s", "40s or more"), ranges)
+    }
+
+    @Test
+    fun `a cold load in half the samples groups as one, and in fewer does not`() {
+        val loading = listOf(StackTraceElement("java.lang.ClassLoader", "defineClass1", null, -2), appFrame)
+        val drawing = listOf(jdkFrame, appFrame)
+
+        val half = eventOf(Stall(600, 100, drawing, samples = listOf(loading, drawing)), live = true)
+        val third = eventOf(Stall(600, 100, drawing, samples = listOf(loading, drawing, drawing)), live = true)
+
+        assertEquals(STALL_CAUSE_COLD_LOAD, half.cause)
+        assertNull(third.cause)
+    }
+
     /** [count] ordinary pings of [lateMs] each, answered after the settle window. */
     private fun pings(lateMs: Long, count: Int = UiStallReporter.MIN_PINGS) =
         repeat(count) { reporter.answered(lateMs) }
@@ -296,6 +406,7 @@ class UiStallReporterTest {
     fun `on a machine whose every ping is slow, a stall must be three of them to be sent`() {
         settled()
         pings(200)
+        reporter.outputLive(true)
         now += 1_000
 
         reporter.stalled(stall(599))
@@ -311,6 +422,7 @@ class UiStallReporterTest {
     fun `on a fast machine the send minimum still holds`() {
         settled()
         pings(5)
+        reporter.outputLive(true)
         now += 1_000
 
         reporter.stalled(stall(UiStallReporter.SEND_MIN_MS))
@@ -397,6 +509,7 @@ class UiStallReporterTest {
     fun `a render API the main window drew with on the GPU is not software`() {
         settled()
         reporter.renderApi("METAL")
+        reporter.outputLive(true)
         now += 1_000
 
         reporter.stalled(stall(600))

@@ -1,6 +1,7 @@
 package org.churchpresenter.dialogs
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,10 @@ import org.churchpresenter.settings.BibleEngineSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.strings.generated.resources.stt_connect_on_startup
+import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup
+import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup_hint
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -67,7 +72,8 @@ fun STTSettingsDialog(
     // Grow the window (never shrink) when content overflows the current viewport, instead of
     // relying on a single guessed-at fixed height — the scroll stays as a fallback beyond the cap.
     LaunchedEffect(scrollState.maxValue) {
-        if (scrollState.maxValue > 0) {
+        // A scroll state reads Int.MAX_VALUE until its content has been measured.
+        if (scrollState.maxValue in 1 until Int.MAX_VALUE) {
             val overflow = with(density) { scrollState.maxValue.toDp() }
             val grown = (dialogState.size.height + overflow).coerceAtMost(maxDialogHeight)
             if (grown > dialogState.size.height) {
@@ -89,6 +95,7 @@ fun STTSettingsDialog(
                 appSettings = appSettings,
                 onSettingsChange = onSettingsChange,
                 onDismiss = onDismiss,
+                scrollState = scrollState,
             )
         }
     }
@@ -99,10 +106,11 @@ internal fun STTSettingsDialogContent(
     appSettings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     onDismiss: () -> Unit,
+    /** The window watches this to grow until nothing is cut off. */
+    scrollState: ScrollState = rememberScrollState(),
 ) {
     val sttSettings = appSettings.sttSettings
     val engine = appSettings.bibleEngineSettings
-    val scrollState = rememberScrollState()
 
         Surface(
             modifier = Modifier.fillMaxSize(),
@@ -115,6 +123,7 @@ internal fun STTSettingsDialogContent(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                SttStartupFields(sttSettings, onSettingsChange)
                 STTTabViewFields(sttSettings.tab, onSettingsChange)
                 BibleEngineFields(engine, onSettingsChange)
                 Spacer(Modifier.height(4.dp))
@@ -132,6 +141,44 @@ internal fun STTSettingsDialogContent(
             }
         }
     }
+
+/** Captions on startup: connect when the app starts, and then put captions on air. */
+@Composable
+private fun ColumnScope.SttStartupFields(
+    stt: STTSettings,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+) {
+    LabeledCheckbox(
+        checked = stt.connectOnStartup,
+        onCheckedChange = { on ->
+            onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(connectOnStartup = on)) }
+        },
+        label = stringResource(Res.string.stt_connect_on_startup),
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.onSurface,
+        spacing = 4.dp,
+    )
+    AnimatedVisibility(visible = stt.connectOnStartup) {
+        Column {
+            LabeledCheckbox(
+                checked = stt.goLiveOnStartup,
+                onCheckedChange = { on ->
+                    onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(goLiveOnStartup = on)) }
+                },
+                label = stringResource(Res.string.stt_go_live_on_startup),
+                modifier = Modifier.fillMaxWidth().padding(start = 24.dp),
+                color = MaterialTheme.colorScheme.onSurface,
+                spacing = 4.dp,
+            )
+            Text(
+                stringResource(Res.string.stt_go_live_on_startup_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 48.dp),
+            )
+        }
+    }
+}
 
 /** Scripture detection (the Bible Lookup Engine): whether it runs, its help mode and its address. */
 @Composable

@@ -64,6 +64,7 @@ private fun navigationTopBar(
     onOpenStoryPrompt: () -> Unit = {},
     onOpenWickIntro: () -> Unit = {},
     onOpenBibleEditor: () -> Unit = {},
+    onOpenLogRetention: () -> Unit = {},
     onZoomIn: () -> Unit = {},
     onZoomOut: () -> Unit = {},
     onActualSize: () -> Unit = {},
@@ -120,6 +121,7 @@ private fun navigationTopBar(
                 onOpenStoryPrompt = onOpenStoryPrompt,
                 onOpenWickIntro = onOpenWickIntro,
                 onOpenBibleEditor = onOpenBibleEditor,
+                onOpenLogRetention = onOpenLogRetention,
                 onZoomIn = onZoomIn,
                 onZoomOut = onZoomOut,
                 onActualSize = onActualSize,
@@ -560,7 +562,7 @@ class NavigationTopBarTest {
             assertEquals(8, menuCount)
             val developer = getMenu(7)
             assertEquals("Developer", developer.text)
-            assertEquals(6, developer.itemCount)
+            assertEquals(7, developer.itemCount)
 
             val display = developer.getItem(0) as JMenu
             assertEquals("Display", display.text)
@@ -631,6 +633,20 @@ class NavigationTopBarTest {
             developer.getItem(4).doClick(0)
         }
         assertEquals(1, wickIntro)
+    }
+
+    @Test
+    fun `developer menu log retention item invokes its callback`() {
+        var logRetention = 0
+        navigationTopBar(
+            showDeveloperMenu = true,
+            onOpenLogRetention = { logRetention++ },
+        ) {
+            val developer = getMenu(7)
+            assertEquals("Log Retention…", developer.getItem(6).text)
+            developer.getItem(6).doClick(0)
+        }
+        assertEquals(1, logRetention)
     }
 
     @Test

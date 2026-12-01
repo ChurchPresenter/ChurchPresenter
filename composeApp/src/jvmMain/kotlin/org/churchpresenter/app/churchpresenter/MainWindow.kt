@@ -112,6 +112,7 @@ internal fun AppRootState.StartupEffect() {
                 key = appSettings.serverSettings.apiKey
             )
             companionServer.updateFileUploadEnabled(appSettings.serverSettings.fileUploadEnabled)
+            companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
             companionServer.updateMaxMediaUploadMb(appSettings.serverSettings.maxMediaUploadMb)
             companionServer.updateAtemConfig(
                 appSettings.atemSettings,

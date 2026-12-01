@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
@@ -127,3 +128,14 @@ internal fun BibleTabScope.toggleStt() {
     else sttManager?.connect(appSettings.sttSettings.serverUrl)
     focusRequester.requestFocus()
 }
+
+/**
+ * What dragging a verse of the filtered list carries to the schedule; null when the tab cannot add
+ * to it, which leaves the rows undraggable.
+ */
+internal fun BibleTabScope.verseDragRow(viewModel: BibleViewModel): ((Int) -> ScheduleItem?)? =
+    if (onAddToSchedule == null) {
+        null
+    } else {
+        { index -> filteredVerses.getOrNull(index)?.let { viewModel.scheduleRowFor(verses.indexOf(it)) } }
+    }

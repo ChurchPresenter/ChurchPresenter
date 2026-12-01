@@ -158,10 +158,13 @@ fun BiblePresenter(
      * background layer instead ([BibleSlideBackground]); a lower third's band is drawn either way.
      */
     drawsBackground: Boolean = true,
+    /** Changes when new verses replace ones a clear was fading out, which are then not crossfaded from. */
+    cut: Int = 0,
 ) {
     val look = BibleLook(
         selectedVerses = selectedVerses,
-        appSettings = appSettings,
+        // The verses on air keep the stack they arrived under until the ones for a new stack follow.
+        appSettings = rememberSettingsForVerses(selectedVerses, appSettings),
         isLowerThird = isLowerThird,
         isLowerThirdVertical = isLowerThirdVertical,
         outputRole = outputRole,
@@ -169,6 +172,7 @@ fun BiblePresenter(
         showBackground = showBackground,
         crossfadeEnabled = crossfadeEnabled,
         bibleTranslations = bibleTranslations,
+        cut = cut,
     )
     with(look) {
         // A Lottie band draws the whole band itself — text included — so it replaces everything
@@ -207,7 +211,7 @@ fun BiblePresenter(
         )
 
         // Fade-in on first appearance (covers background + text)
-        val enterAlpha = rememberBibleEnterAlpha(appSettings)
+        val enterAlpha = rememberBibleEnterAlpha(look.appSettings)
         FullScreenBackdropBox(
             modifier = modifier,
             alpha = { transitionAlpha * enterAlpha.value },

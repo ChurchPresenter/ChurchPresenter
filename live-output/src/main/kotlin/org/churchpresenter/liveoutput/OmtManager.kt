@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput
 
+import org.churchpresenter.diagnostics.LogRetention
 import androidx.compose.runtime.State
 import kotlinx.coroutines.flow.StateFlow
 import org.churchpresenter.sharedui.utils.appResourcesDir
@@ -24,7 +25,8 @@ private const val BUNDLED_OMT_DIR = "omt"
  */
 internal fun rotateOmtLog(log: File) {
     log.parentFile?.mkdirs()
-    if (!log.isFile) return
+    // Kept under its date instead, on a computer that keeps its logs longer than usual.
+    if (LogRetention.archive(log) || !log.isFile) return
     val previous = File(log.parentFile, log.name + ".1")
     runCatching {
         previous.delete()

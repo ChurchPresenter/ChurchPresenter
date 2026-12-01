@@ -235,6 +235,8 @@ object DbReplay {
         "versionMinVerses" to Config.versionMinVerses,
         "versionMinEvidence" to Config.versionMinEvidence,
         "versionMinMargin" to Config.versionMinMargin,
+        "versionMaxNamed" to Config.versionMaxNamed,
+        "versionShareScale" to Config.versionShareScale,
         "versionDecay" to Config.versionDecay,
         "versionMissPenalty" to Config.versionMissPenalty,
         "versionMaxVerseDelta" to Config.versionMaxVerseDelta,
@@ -261,6 +263,8 @@ object DbReplay {
         Config.versionMinVerses = snapshot["versionMinVerses"] as Int
         Config.versionMinEvidence = snapshot["versionMinEvidence"] as Double
         Config.versionMinMargin = snapshot["versionMinMargin"] as Double
+        Config.versionMaxNamed = snapshot["versionMaxNamed"] as Int
+        Config.versionShareScale = snapshot["versionShareScale"] as Double
         Config.versionDecay = snapshot["versionDecay"] as Double
         Config.versionMissPenalty = snapshot["versionMissPenalty"] as Double
         Config.versionMaxVerseDelta = snapshot["versionMaxVerseDelta"] as Double

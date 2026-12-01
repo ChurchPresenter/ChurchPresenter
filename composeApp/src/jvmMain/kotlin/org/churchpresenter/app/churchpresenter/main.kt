@@ -240,6 +240,8 @@ fun main(args: Array<String>) {
     }
 
     val startupSettings = SettingsManager().loadSettings()
+    // Before crash reporting starts, which prunes the old crash reports.
+    applyLogRetention(startupSettings.logRetentionDays)
     val offscreenWeb = startupSettings.projectionSettings.offscreenWebEnabled
     if (offscreenWeb) turnOffLinuxVsync()
     startCrashReporting(startupSettings.analyticsReportingEnabled)
@@ -441,6 +443,7 @@ private fun ApplicationScope.ChurchPresenterApp(
         }
         SettingsDrivenEffects()
         InstanceLinkFollowerWiring()
+        SttStartupWiring()
         MirroredBackgroundsWiring()
         val effectiveAppSettings = rememberEffectiveAppSettings()
         val tunnelStatus by companionServer.tunnelManager.status.collectAsState()

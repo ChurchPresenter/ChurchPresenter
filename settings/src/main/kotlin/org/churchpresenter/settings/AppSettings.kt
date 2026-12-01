@@ -198,6 +198,12 @@ data class AppSettings(
     val macrosDeckExpanded: Boolean = true,
     /** The MIDI and OSC ports, and what arriving and leaving messages do -- see [ControlSettings]. */
     val control: ControlSettings = ControlSettings(),
+    /**
+     * How many days this computer keeps its logs;
+     * [LOG_RETENTION_FOREVER] keeps them all. Chosen from the Developer menu, and still in force
+     * once that menu is hidden again: going back to the default would delete the history it kept.
+     */
+    val logRetentionDays: Int = DEFAULT_LOG_RETENTION_DAYS,
 ) {
     /** What the song identified by [songId] is played at — tempo and capo together. */
     fun tuningFor(songId: String): SongTuning =

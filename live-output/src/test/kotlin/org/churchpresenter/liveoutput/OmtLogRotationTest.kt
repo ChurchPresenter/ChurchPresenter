@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput
 
+import org.churchpresenter.diagnostics.LogRetention
 import java.io.File
 import kotlin.io.path.createTempDirectory
 import kotlin.test.AfterTest
@@ -42,5 +43,22 @@ class OmtLogRotationTest {
         rotateOmtLog(log)
         assertTrue(log.parentFile.isDirectory)
         assertFalse(File(log.parentFile, "omt.log.1").exists())
+    }
+
+    @Test
+    fun `kept longer, each run's log stays under its date`() {
+        val saved = LogRetention.days
+        try {
+            LogRetention.days = 365
+            val log = File(dir, "omt.log").apply { writeText("run 1") }
+
+            rotateOmtLog(log)
+
+            assertFalse(log.exists())
+            assertFalse(File(dir, "omt.log.1").exists())
+            assertEquals("run 1", dir.listFiles()!!.single().readText())
+        } finally {
+            LogRetention.days = saved
+        }
     }
 }

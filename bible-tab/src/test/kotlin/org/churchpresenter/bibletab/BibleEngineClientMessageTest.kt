@@ -292,6 +292,13 @@ class BibleEngineClientMessageTest {
     }
 
     @Test
+    fun `the percentages the engine sends travel with the version names`() {
+        val c = client()
+        c.receive(detection(extra = """"detectedVersion":"KJV / UKJV","detectedVersionShares":[55,45]"""))
+        assertEquals("KJV 55% / UKJV 45%", detections.single().detectedVersion)
+    }
+
+    @Test
     fun `a detection from an older engine has no version fields`() {
         // The engine ships separately; a build predating version detection sends none of these.
         val c = client()

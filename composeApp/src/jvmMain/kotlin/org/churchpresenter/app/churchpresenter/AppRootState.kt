@@ -99,6 +99,7 @@ internal class AppRootState(
     })
 
     init {
+        applyLogRetention(appSettings.logRetentionDays)
         reconcileScreenAssignmentsAtStartup()
     }
 
@@ -285,6 +286,7 @@ internal class AppRootState(
     var showLottieGenWindow by mutableStateOf(false)
     var showStyleEditorWindow by mutableStateOf(false)
     var showBibleEditorWindow by mutableStateOf(false)
+    var showLogRetentionDialog by mutableStateOf(false)
 
     /** Goes up each time the Bible editor saves, for the Bible tab to load the corrections. */
     var bibleEditsRevision by mutableIntStateOf(0)

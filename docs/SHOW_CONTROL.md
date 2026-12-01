@@ -341,6 +341,7 @@ started in `main.kt` once `CrashReporter` is set up. `UiStallReporter` decides w
   the event thread's stack from while it was stuck, `stall.live` and `stall.length` tags, and the
   exact length as an extra. It groups on the first frame of the app's own code, so one cause is one
   issue. At most ten a run; a debug build only logs them, so a breakpoint never reaches Sentry.
+  Not every stall is worth sending (`diagnostics/AGENT.md`, "What is sent").
 - **Telemetry counts the services.** Each run records how long an output was live and how many
   stalls past 500 ms began while it was; the next launch's ping sends them as `liveMinutes` and
   `liveStalls`. A run with live minutes is a service.

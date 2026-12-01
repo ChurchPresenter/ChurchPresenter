@@ -24,6 +24,7 @@ class BibleRowWarningTest {
 
     private val damaged = bibleFixture.trimEnd() + "\nB001C001V0040\t1\t1\t4\tAnd God saw the light.\n"
     private val title = "Some verses are missing from this Bible"
+    private val focusLost = "Keyboard focus lost"
 
     private fun androidx.compose.ui.test.ComposeUiTest.isShown(text: String, substring: Boolean = false) =
         onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
@@ -60,6 +61,20 @@ class BibleRowWarningTest {
         waitForIdle()
         assertTrue(!isShown(title))
         assertEquals(listOf("test.spb"), reports.settingsAfterChange?.bibleSettings?.hiddenRowWarnings)
+    }
+
+    @Test
+    fun `hiding the warning leaves the keyboard with the tab`() = bibleTab(content = damaged) { _, _ ->
+        onNodeWithText("Hide").performClick()
+        waitForIdle()
+        assertTrue(!isShown(focusLost, substring = true))
+    }
+
+    @Test
+    fun `never remind me leaves the keyboard with the tab`() = bibleTab(content = damaged) { _, _ ->
+        onNodeWithText("Never remind me again").performClick()
+        waitForIdle()
+        assertTrue(!isShown(focusLost, substring = true))
     }
 
     @Test

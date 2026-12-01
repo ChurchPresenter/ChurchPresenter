@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -21,6 +22,8 @@ import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.settings.BibleEngineSettings
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test
@@ -66,6 +69,28 @@ class DialogFramesTest {
         setContent { MaterialTheme { dialog(frames) } }
         waitForIdle()
         assertTrue(frames.opened.isEmpty())
+    }
+
+    @Test
+    fun `the caption settings window grows until nothing is cut off`() = runComposeUiTest {
+        var spec: DialogFrameSpec? = null
+        val settings = AppSettings(
+            sttSettings = STTSettings(connectOnStartup = true),
+            bibleEngineSettings = BibleEngineSettings(enabled = true, runLocal = false),
+        )
+        setContent {
+            MaterialTheme {
+                STTSettingsDialog(settings, {}, {}, frame = { asked, content ->
+                    spec = asked
+                    Box(Modifier.size(asked.state.size)) { content() }
+                })
+            }
+        }
+        waitForIdle()
+        val height = checkNotNull(spec).state.size.height
+        assertTrue(height > 220.dp, "grew past the height it opens at: $height")
+        assertTrue(height < 900.dp, "and no further than its content needs: $height")
+        onNodeWithText("Close").assertIsDisplayed()
     }
 
     @Test

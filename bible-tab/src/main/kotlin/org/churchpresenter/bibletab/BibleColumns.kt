@@ -52,13 +52,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.isCtrlPressed
-import androidx.compose.ui.input.pointer.isMetaPressed
-import androidx.compose.ui.input.pointer.isSecondary
-import androidx.compose.ui.input.pointer.isShiftPressed
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.AnnotatedString
@@ -81,6 +74,7 @@ import org.churchpresenter.icons.generated.resources.ic_search
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.bible.BibleLoadError
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.elevationPalette
@@ -421,6 +415,8 @@ internal fun BibleVerseColumn(
     refPopover: @Composable () -> Unit = {},
     /** Whether picking one of the last rows scrolls the next verses into view (Settings → Bible). */
     scrollAhead: Boolean = true,
+    /** The schedule row a drag of a verse carries; null where verses cannot be dragged. */
+    dragRow: ((Int) -> ScheduleItem?)? = null,
 ) {
     val listState = rememberLazyListState()
     LaunchedEffect(verses) {
@@ -457,6 +453,7 @@ internal fun BibleVerseColumn(
                     refsOpen = index == openRefIndex,
                     onRefsClicked = { onRefsClicked(index) },
                     refPopover = refPopover,
+                    dragRow = dragRow?.let { row -> { row(index) } },
                     onPointerAction = { action ->
                         when (action) {
                             VerseRowAction.RIGHT -> onRightClicked(index)
@@ -476,10 +473,8 @@ internal fun BibleVerseColumn(
     }
 }
 
-/** What a press on a verse row turned out to be, resolved by [VerseRow] and acted on by its caller. */
+/** What a press on a verse row turned out to be, resolved by [verseRowGestures] and acted on by its caller. */
 internal enum class VerseRowAction { CLICK, DOUBLE, CTRL, SHIFT, RIGHT }
-
-private const val DOUBLE_CLICK_MS = 300L
 
 /**
  * One verse in the browser list.
@@ -497,6 +492,7 @@ private fun VerseRow(
     refsOpen: Boolean,
     onRefsClicked: () -> Unit,
     refPopover: @Composable () -> Unit,
+    dragRow: (() -> ScheduleItem?)?,
     onPointerAction: (VerseRowAction) -> Unit,
 ) {
     val mark = LocalVerseSplitMark.current?.takeIf { verseNumberOf(verseStr) == it.verseNumber }
@@ -515,39 +511,19 @@ private fun VerseRow(
             .hoverable(hover),
         verticalAlignment = Alignment.Top,
     ) {
-        Text(
-            text = styledVerseLine(verseStr, mark, offScreenHalf, numberInk),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                lineHeight = MaterialTheme.typography.bodyMedium.fontSize * 1.55f,
-            ),
-            color = if (isSelected) colors.ink else MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier
-                .weight(1f)
-                .pointerInput(Unit) {
-                    var lastClickTime = 0L
-                    awaitPointerEventScope {
-                        while (true) {
-                            val event = awaitPointerEvent(PointerEventPass.Main)
-                            if (event.type != PointerEventType.Press) continue
-                            val mods = event.keyboardModifiers
-                            currentOnPointerAction(
-                                when {
-                                    event.button?.isSecondary == true -> VerseRowAction.RIGHT
-                                    mods.isCtrlPressed || mods.isMetaPressed -> VerseRowAction.CTRL
-                                    mods.isShiftPressed -> VerseRowAction.SHIFT
-                                    else -> {
-                                        val now = System.currentTimeMillis()
-                                        val isDouble = now - lastClickTime < DOUBLE_CLICK_MS
-                                        lastClickTime = now
-                                        if (isDouble) VerseRowAction.DOUBLE else VerseRowAction.CLICK
-                                    }
-                                }
-                            )
-                        }
-                    }
-                }
-                .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
-        )
+        VerseDragSlop(Modifier.weight(1f)) {
+            Text(
+                text = styledVerseLine(verseStr, mark, offScreenHalf, numberInk),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    lineHeight = MaterialTheme.typography.bodyMedium.fontSize * 1.55f,
+                ),
+                color = if (isSelected) colors.ink else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verseRowGestures(dragRow) { currentOnPointerAction(it) }
+                    .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
+            )
+        }
         if (refCount > 0) {
             Box(modifier = Modifier.padding(top = 10.dp, end = 8.dp)) {
                 CrossRefChip(

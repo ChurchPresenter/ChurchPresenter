@@ -18,6 +18,7 @@ import org.churchpresenter.server.updateBibleFilePaths
 import org.churchpresenter.server.updatePictures
 import org.churchpresenter.server.updatePresentation
 import org.churchpresenter.server.updateSchedule
+import org.churchpresenter.server.updateScheduleView
 import org.churchpresenter.server.updateSecondaryBibleFilePath
 import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.runtime.getValue
@@ -128,6 +129,7 @@ internal fun MainWindowScope.AppMenuBar() {
             // Shows it whether or not it has been seen, like Replay intro.
             onOpenWickIntro = { helperState.replayIntro = true },
             onOpenBibleEditor = { showBibleEditorWindow = true },
+            onOpenLogRetention = { showLogRetentionDialog = true },
         )
     }
 }
@@ -291,6 +293,7 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
             currentScheduleItems = items
             companionServer.updateSchedule(items)
         },
+        onScheduleViewChanged = companionServer::updateScheduleView,
         onPresentationSlidesLoaded = { id, filePath, fileName, fileType, slides, notes ->
             companionServer.updatePresentation(
                 id, filePath, fileName, fileType, slides, notes,

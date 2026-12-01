@@ -148,6 +148,7 @@ fun MainDesktop(
         InstanceLinkMirrorWiring()
         BibleWiring()
         TrailingEffects()
+        ScheduleProgressEffects()
 
         Box(
             modifier = modifier

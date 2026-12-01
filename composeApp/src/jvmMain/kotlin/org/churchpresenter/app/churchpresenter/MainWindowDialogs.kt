@@ -4,6 +4,7 @@ import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
 import org.churchpresenter.server.preloadData
 import org.churchpresenter.server.updateApiKey
 import org.churchpresenter.server.updateAtemConfig
+import org.churchpresenter.server.updateDisplayHost
 import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updateMaxMediaUploadMb
 import androidx.compose.runtime.getValue
@@ -47,6 +48,7 @@ import org.churchpresenter.statistics.CCLIReportDialog
 import org.churchpresenter.updater.UpdateAvailableDialog
 import org.churchpresenter.settings.answered
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.dialogs.LogRetentionDialog
 
 /** The settings, keyboard-shortcut and theme dialogs. */
 @Composable
@@ -62,7 +64,13 @@ internal fun MainWindowScope.SettingsDialogs() {
             companionServer = companionServer,
             remoteClientManager = remoteClientManager,
             calendarSync = calendarSync,
-            onDismiss = { showOptionsDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showOptionsDialog = false
+                dialogDismissSignal++
+                // The Server page applies these as they are switched; a cancel puts the saved ones back.
+                companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
+                companionServer.updateDisplayHost(appSettings.serverSettings.serverHost)
+            },
             onSave = { updated ->
                 appSettings = updated
                 settingsManager.saveSettings(updated)
@@ -76,6 +84,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                     key = updated.serverSettings.apiKey
                 )
                 companionServer.updateFileUploadEnabled(updated.serverSettings.fileUploadEnabled)
+                companionServer.scheduleViewEnabled = updated.serverSettings.scheduleViewEnabled
                 companionServer.updateMaxMediaUploadMb(updated.serverSettings.maxMediaUploadMb)
                 companionServer.updateAtemConfig(
                     updated.atemSettings,
@@ -263,6 +272,17 @@ internal fun MainWindowScope.MoreToolWindows() {
                 preferred = appSettings.bibleSettings.stackFiles(),
                 onClose = { showBibleEditorWindow = false },
                 onSaved = { bibleEditsRevision++ },
+            )
+        }
+        if (showLogRetentionDialog && devMode) {
+            LogRetentionDialog(
+                days = appSettings.logRetentionDays,
+                onSelect = { days ->
+                    appSettings = appSettings.copy(logRetentionDays = days)
+                    settingsManager.saveSettings(appSettings)
+                    applyLogRetention(days)
+                },
+                onDismiss = { showLogRetentionDialog = false },
             )
         }
         if (showStyleEditorWindow) {

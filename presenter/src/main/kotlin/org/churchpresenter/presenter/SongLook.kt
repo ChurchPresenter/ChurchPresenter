@@ -52,6 +52,7 @@ internal class SongLook(
     languageSelection: List<Int>,
     val showChords: Boolean,
     resources: SongLookResources,
+    val cut: Int = 0,
 ) {
     val titleFontFamily = resources.titleFontFamily
     val lyricsFontFamily = resources.lyricsFontFamily

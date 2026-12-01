@@ -914,6 +914,7 @@ class ReferenceWatcherTest {
         "he did a good job today.",                  // EN short alias
         "при этом мы видим деталь.",                 // RU short alias
         "на уровне своего бытия.",                   // AMBIGUOUS_BOOK_STEMS: genitive of бытие
+        "и число их было велико.",                   // AMBIGUOUS_BOOK_FORMS: a count, not Numbers
         "когда Иуда предал его.",                    // registered short name, narrated as a person
         "when Judas betrayed him.",                  // the EN half of the same — "judas" is a German alias
     )

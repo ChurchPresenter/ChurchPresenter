@@ -9,6 +9,10 @@ import org.churchpresenter.settings.utils.Constants
 data class STTSettings(
     val serverUrl: String = "http://localhost:80",
     val lastConnectedUrl: String = "", // URL of the last successful connection; gates the Bible-tab connect button
+    /** Connect to [serverUrl] when the app starts. One per install ([STT_GLOBAL_KEYS]). */
+    val connectOnStartup: Boolean = false,
+    /** With [connectOnStartup]: put captions on air once that startup connection is up. One per install. */
+    val goLiveOnStartup: Boolean = false,
     val displayMode: String = "transcribe", // "transcribe", "translate", "both"
     /** How the STT tab's own preview reads: one per install ([STT_GLOBAL_KEYS]), never an output's. */
     val tab: STTTabView = STTTabView(),
