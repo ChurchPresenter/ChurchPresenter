@@ -92,13 +92,24 @@ internal class MediaTabScope(
 /** Loads what the Schedule hands the tab, blanking the output while a live file changes. */
 @Composable
 internal fun MediaTabScope.MediaTabEffects(
-    viewModel: MediaViewModel,
-    selectedMediaItem: ScheduleItem.MediaItem?,
-    selectedMediaItemVersion: Int,
+    live: MediaViewModel,
+    /** Split view's preview player, where a schedule click that is not a go-live loads; null otherwise. */
+    preview: MediaViewModel?,
+    scheduleItem: ScheduleMediaHandOver,
     instanceLinkMediaStreamUrl: ((itemId: String) -> String)?,
     focusRequester: FocusRequester,
 ) {
-    LaunchedEffect(selectedMediaItem, selectedMediaItemVersion) {
+    val selectedMediaItem = scheduleItem.item
+    LaunchedEffect(selectedMediaItem, scheduleItem.version) {
+        // Only a go-live touches the live player. A click previews it in split view's preview
+        // player, or, with no split view, loads it only while no media is on screen.
+        val onAir = presenterManager?.isLive(Presenting.MEDIA) == true
+        val viewModel = when {
+            scheduleItem.goLive -> live
+            preview != null -> preview
+            onAir -> return@LaunchedEffect
+            else -> live
+        }
         selectedMediaItem?.let {
             // Blanked while the new file loads, so the output does not sit on the last frame of the
             // old one — and put back at the end of this block. Both halves matter: `setPresentingMode`
@@ -106,7 +117,7 @@ internal fun MediaTabScope.MediaTabEffects(
             // the mode is already MEDIA. Presenting a media row from the schedule sets the mode in
             // the same handler that sets the item, so this effect always found itself "already
             // live", always blanked, and nothing ever turned it back on. (#602)
-            val wasLive = presenterManager?.isLive(Presenting.MEDIA) == true
+            val wasLive = viewModel === live && onAir
             if (wasLive) presenterManager.requestClearDisplay()
             when (it.mediaType) {
                 Constants.MEDIA_TYPE_URL -> { selectedSourceType = Constants.MEDIA_TYPE_URL; urlInput = it.mediaUrl }
@@ -131,3 +142,10 @@ internal fun MediaTabScope.MediaTabEffects(
         }
     }
 }
+
+/** A media row the Schedule handed over: which, the click it came from ([version]), and whether it went live. */
+internal data class ScheduleMediaHandOver(
+    val item: ScheduleItem.MediaItem?,
+    val version: Int,
+    val goLive: Boolean,
+)

@@ -206,6 +206,7 @@ internal fun MainDesktopScope.MediaTabPane() {
         },
         selectedMediaItem = state.selectedMediaItem,
         selectedMediaItemVersion = state.selectedMediaItemVersion,
+        selectedMediaItemGoLive = state.selectedMediaItemGoLive,
         presenterManager = presenterManager.mediaOutput,
         instanceLinkMediaStreamUrl = link.mediaStreamUrl,
         onInstanceLinkSendProject = link.sendProject,

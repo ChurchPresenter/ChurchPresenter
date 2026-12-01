@@ -80,18 +80,28 @@ class MediaGoLiveKeyTest {
     }
 
     @Test
-    fun `enter puts the loaded clip live while another is on air`() {
+    fun `a schedule click on another clip leaves the one on air alone`() {
+        // Only a double-click or Go Live on the row may replace what is playing on screen.
         val presenter = FakeMediaOutput()
         presenter.setPresentingMode(Presenting.MEDIA)
         presenter.setCurrentMedia("/media/other.mp4", Constants.MEDIA_TYPE_LOCAL)
         mediaTab(selectedMediaItem = clip, presenterManager = presenter) { vm, _ ->
-            waitUntil("the clip to load") { vm.isLoaded }
             waitForIdle()
 
-            pressEnter()
+            assertFalse(vm.isLoaded, "the click did not load the clip into the live player")
+            assertFalse(presenter.clearDisplayRequested.value, "nor blank the screen")
+            assertEquals("/media/other.mp4" to Constants.MEDIA_TYPE_LOCAL, presenter.currentMedia)
+        }
+    }
 
-            assertEquals(clip.mediaUrl to clip.mediaType, presenter.currentMedia)
-            assertTrue(vm.isPlaying, "going live starts the clip")
+    @Test
+    fun `a schedule go-live on another clip replaces the one on air`() {
+        val presenter = FakeMediaOutput()
+        presenter.setPresentingMode(Presenting.MEDIA)
+        presenter.setCurrentMedia("/media/other.mp4", Constants.MEDIA_TYPE_LOCAL)
+        mediaTab(selectedMediaItem = clip, selectedMediaItemGoLive = true, presenterManager = presenter) { vm, _ ->
+            waitUntil("the clip to load") { vm.isLoaded }
+            assertEquals(clip.mediaUrl, vm.mediaUrl)
         }
     }
 

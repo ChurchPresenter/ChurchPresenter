@@ -65,6 +65,8 @@ internal class MediaReports {
 internal fun mediaTab(
     settings: (AppSettings) -> AppSettings = { it },
     selectedMediaItem: ScheduleItem.MediaItem? = null,
+    /** Whether [selectedMediaItem] comes as a schedule go-live rather than a click. */
+    selectedMediaItemGoLive: Boolean = false,
     presenterManager: MediaOutput? = null,
     /** Which VLC world to compose in — see the note above. Defaults to "installed and working". */
     vlcAvailable: Boolean = true,
@@ -100,6 +102,7 @@ internal fun mediaTab(
                     MediaTab(
                         appSettings = appSettings,
                         selectedMediaItem = selectedMediaItem,
+                        selectedMediaItemGoLive = selectedMediaItemGoLive,
                         presenterManager = presenterManager,
                         onAddToSchedule = { url, title, type, subtitle ->
                             reports.scheduled += Triple(url, title, type)

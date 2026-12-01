@@ -147,6 +147,11 @@ fun MediaTab(
      * click does nothing.
      */
     selectedMediaItemVersion: Int = 0,
+    /**
+     * Whether [selectedMediaItem] was sent live -- a double-click or Go Live on its schedule row --
+     * rather than only clicked. A click previews it and leaves what is on screen alone.
+     */
+    selectedMediaItemGoLive: Boolean = false,
     presenterManager: MediaOutput? = null,
     /** Non-null while connected via Instance Link — builds the primary's /api/media/stream URL for
      *  a given schedule item id, used in place of a schedule item's local file path since that path
@@ -223,13 +228,6 @@ fun MediaTab(
             fileChooser = fileChooser,
         )
     }
-    tab.MediaTabEffects(
-        viewModel,
-        selectedMediaItem,
-        selectedMediaItemVersion,
-        instanceLinkMediaStreamUrl,
-        focusRequester,
-    )
 
     // The Go Live key acts only while the tab root itself has the keyboard, so the root takes it
     // when the tab opens and whenever media finishes loading -- the Load button or the file picker
@@ -239,6 +237,13 @@ fun MediaTab(
     // Split view: the top card works a preview player of its own, and Go Live hands it over.
     val split = appSettings.mediaSplitBrowse && presenterManager != null
     val preview = remember { MediaViewModel() }
+    tab.MediaTabEffects(
+        live = viewModel,
+        preview = preview.takeIf { split },
+        scheduleItem = ScheduleMediaHandOver(selectedMediaItem, selectedMediaItemVersion, selectedMediaItemGoLive),
+        instanceLinkMediaStreamUrl = instanceLinkMediaStreamUrl,
+        focusRequester = focusRequester,
+    )
     tab.splitLive = if (split) viewModel else null
     val picked = if (split) preview else viewModel
     // Not for the media already on air: going live again would start it over.

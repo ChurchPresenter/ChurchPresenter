@@ -53,7 +53,7 @@ internal class ScheduleRowHandlers(
 
     fun presentMedia(item: ScheduleItem.MediaItem) {
         selectTab(Tabs.MEDIA)
-        state.select(item)
+        state.select(item, mediaGoLive = true)
         presenting(Presenting.MEDIA)
     }
 
