@@ -4,10 +4,12 @@ package org.churchpresenter.songs
 
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.churchpresenter.settings.languageDisplayOrder
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class SongsTabCommandsTest {
 
@@ -90,5 +92,41 @@ class SongsTabCommandsTest {
         // 3 is not one the song has and keeps its place; 0, 1 and 2 turn back a place.
         assertEquals(listOf(3, 2, 0, 1), rotatedLanguages(listOf(3, 0, 1, 2), available = 3, forward = false))
         assertEquals(listOf(0, 1, 2, 3), rotatedLanguages(listOf(0, 1, 2, 3), available = 1, forward = true))
+    }
+
+    @Test
+    fun `go to section puts the section up by its name, an exact name before one it starts`() =
+        songsTab(songs = listOf(twoSections), songSettings = verseMode(), commands = commands) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.GoTo("chorus"))
+            waitForIdle()
+            assertEquals(1, reports.sectionIndex)
+            commands.tryEmit(SongCommand.GoTo("Verse"))
+            waitForIdle()
+            assertEquals(0, reports.sectionIndex)
+            commands.tryEmit(SongCommand.GoTo("Bridge"))
+            commands.tryEmit(SongCommand.GoTo(" "))
+            waitForIdle()
+            assertEquals(0, reports.sectionIndex, "a section the song does not have leaves it where it is")
+        }
+
+    @Test
+    fun `a line step moves the song a line on and back`() = songsTab(
+        songs = listOf(twoSections),
+        songSettings = SongSettings(fullscreenDisplayMode = Constants.SONG_DISPLAY_MODE_LINE),
+        isPresenting = true,
+        commands = commands,
+    ) { vm, reports ->
+        vm.selectSong(0)
+        waitForIdle()
+        commands.tryEmit(SongCommand.Line(forward = true))
+        waitForIdle()
+        val stepped = vm.selectedLineIndex.value
+        assertEquals(stepped, reports.lineIndex)
+        commands.tryEmit(SongCommand.Line(forward = false))
+        waitForIdle()
+        assertEquals(vm.selectedLineIndex.value, reports.lineIndex)
+        assertTrue(vm.selectedLineIndex.value <= stepped)
     }
 }

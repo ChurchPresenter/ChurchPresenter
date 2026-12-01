@@ -108,6 +108,75 @@ sealed interface Action {
     @SerialName("atemMacro")
     data class AtemMacro(val index: Int) : Action
 
+    /**
+     * Steps the Bible a verse or a chapter on or back: `NEXT_VERSE`, `PREVIOUS_VERSE`, `NEXT_CHAPTER`,
+     * `PREVIOUS_CHAPTER`.
+     */
+    @Serializable
+    @SerialName("bibleStep")
+    data class StepBible(val step: String = "NEXT_VERSE") : Action
+
+    /** Moves the chords the Browser Source outputs show by [steps] semitones, up or -- negative -- down. */
+    @Serializable
+    @SerialName("transpose")
+    data class TransposeChords(val steps: Int = 1) : Action
+
+    /** Puts the next song row of the schedule live, or the previous one, passing over the other rows. */
+    @Serializable
+    @SerialName("songRow")
+    data class StepSongRow(val forward: Boolean = true) : Action
+
+    /**
+     * Adds a row to the schedule without putting it live: a [kind] -- `song`, `file`, `web`, `label` --
+     * named by [value].
+     */
+    @Serializable
+    @SerialName("scheduleAdd")
+    data class AddToSchedule(val kind: String = "song", val value: String = "") : Action
+
+    /** Opens the schedule saved at [file] in place of the one loaded. */
+    @Serializable
+    @SerialName("scheduleLoad")
+    data class LoadSchedule(val file: String = "") : Action
+
+    /** Puts the picture [file] live on its own -- a logo or holding screen. */
+    @Serializable
+    @SerialName("pictureFile")
+    data class ShowPictureFile(val file: String = "") : Action
+
+    /**
+     * Waits until [event] happens: `row` (the schedule moves on), `live` (something goes live), `clear`
+     * (the output is cleared).
+     */
+    @Serializable
+    @SerialName("waitEvent")
+    data class WaitForEvent(val event: String = "row") : Action
+
+    /** Plays the sound [file] -- a WAV, AIFF or AU -- at [volume] percent, without waiting for it. */
+    @Serializable
+    @SerialName("sound")
+    data class PlaySound(val file: String = "", val volume: Int = 100) : Action
+
+    /** Calls the vMix [function] at [host], on [input] and with [value] when set. */
+    @Serializable
+    @SerialName("vmix")
+    data class VmixFunction(
+        val host: String = "localhost:8088",
+        val function: String = "Cut",
+        val input: String = "",
+        val value: String = "",
+    ) : Action
+
+    /** Sends the ATEM's input [input] -- its own number -- to aux output [aux], counted from zero. */
+    @Serializable
+    @SerialName("atemAux")
+    data class AtemAux(val aux: Int = 0, val input: Int = 1) : Action
+
+    /** Sets the transition an ATEM auto runs on M/E [mixEffect]: `MIX`, `DIP`, `WIPE`, `DVE` or `STING`. */
+    @Serializable
+    @SerialName("atemTransition")
+    data class AtemTransition(val mixEffect: Int = 0, val style: String = "MIX") : Action
+
     /** Moves to the next tab of the main window, or the previous one, round from the end. */
     @Serializable
     @SerialName("tabStep")
@@ -576,11 +645,6 @@ sealed interface Action {
     @Serializable
     @SerialName("ifLive")
     data class IfLive(val content: String = "ANY", val live: Boolean = true) : Action
-
-    /** Runs one of the next [count] steps, picked at random, and passes over the others. */
-    @Serializable
-    @SerialName("random")
-    data class RandomChoice(val count: Int = 2) : Action
 
     /** Runs the macro called [name]. */
     @Serializable

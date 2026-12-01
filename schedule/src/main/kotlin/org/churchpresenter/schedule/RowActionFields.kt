@@ -110,6 +110,10 @@ fun RowActionFields(
             is Action.OpenWindow, is Action.ShowWebPage, is Action.ShowScene, is Action.Captions, is Action.FadeVolume,
             is Action.SwitchOutputProfile, is Action.SwitchOutput,
             -> OutputFields(action, choices, onChange)
+            is Action.TransposeChords, is Action.AddToSchedule, is Action.LoadSchedule, is Action.ShowPictureFile,
+            is Action.WaitForEvent,
+            is Action.PlaySound, is Action.VmixFunction, is Action.AtemAux, is Action.AtemTransition,
+            -> MoreFields(action, onChange)
             is Action.CompanionPress -> CompanionFields(action, choices.companion, onChange)
             is Action.Wait -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.secondsText()) {
                 it.toDoubleOrNull()?.let { seconds -> onChange(action.copy(seconds = seconds)) }
@@ -119,7 +123,7 @@ fun RowActionFields(
             is Action.AnnouncementLoops, is Action.AnnouncementShowFor, is Action.AnnouncementSpeed,
             is Action.AnnouncementFont,
             -> AnnouncementFields(action, onChange)
-            is Action.RunMacroInBackground, is Action.OperatorNote, is Action.IfLive, is Action.RandomChoice,
+            is Action.RunMacroInBackground, is Action.OperatorNote, is Action.IfLive,
             is Action.GoToSection, is Action.Blackout, is Action.SelectRow,
             -> FlowFields(action, choices, rows, onChange)
             is Action.WaitUntil -> TextField(stringResource(Res.string.action_field_time), action.time, WIDE) {

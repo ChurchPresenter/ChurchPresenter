@@ -18,7 +18,9 @@ internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
     when (command) {
         is SlideCommand.ShowFolder -> {
             picturesViewModel.selectFolder(File(command.path))
-            showPictureAt(picturesViewModel, presenterManager, picturesViewModel.selectedImageIndex)
+            val picked = command.file?.let { name -> picturesViewModel.images.indexOfFirst { it.name == name } }
+            val index = picked?.takeIf { it >= 0 } ?: picturesViewModel.selectedImageIndex
+            showPictureAt(picturesViewModel, presenterManager, index)
         }
         is SlideCommand.ShowDeck -> showDeck(command.path)
         is SlideCommand.ShowPicture -> showPictureAt(picturesViewModel, presenterManager, command.index)

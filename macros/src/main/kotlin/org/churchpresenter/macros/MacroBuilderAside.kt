@@ -145,6 +145,8 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
             action !is Action.ReleaseScreens &&
             action !is Action.HideLowerThird &&
             action !is Action.StepTab &&
+            action !is Action.StepBible &&
+            action !is Action.StepSongRow &&
             action !is Action.NextQuestion &&
             action !is Action.ClearQuestion
         if (hasFields) {

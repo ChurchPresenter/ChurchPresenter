@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import kotlinx.coroutines.CompletableDeferred
 
 import org.churchpresenter.app.churchpresenter.remote.SlideCommand
+import org.churchpresenter.bibletab.BibleStep
 
 import org.churchpresenter.songs.SongCommand
 
@@ -194,6 +195,8 @@ internal class AppRootState(
      */
     val songCommands = Channel<SongCommand>(Channel.BUFFERED)
     val songCommandFlow = songCommands.receiveAsFlow()
+    val bibleSteps = Channel<BibleStep>(Channel.BUFFERED)
+    val bibleStepFlow = bibleSteps.receiveAsFlow()
 
     /** What show-control steps ask of the Pictures and Presentation tabs; the main screen carries them out. */
     val slideCommands = MutableSharedFlow<SlideCommand>(extraBufferCapacity = REMOTE_FLOW_BUFFER)

@@ -31,9 +31,9 @@ item), kotlinx-serialization and coroutines, and nothing of `:composeApp`'s.
 - **A layer is a string**, named as `:live-show` spells it (`SLIDE`, `MESSAGES`); this module does
   not depend on `:live-show`.
 - **Flow is the runner's.** `wait`, `waitUntil`, `repeat`, `macro`, `macroBackground`, `stopOthers`,
-  `ifLive` (which asks the host `isLive`) and `random` never reach a `ShowHost`;
-  everything else does, one call per action, through the exhaustive `dispatch`. `waitMedia` and
-  `waitOperator` wait too, but on what only the app knows, so they are host calls that return when
+  and `ifLive` (which asks the host `isLive`) never reach a `ShowHost`;
+  everything else does, one call per action, through the exhaustive `dispatch`. `waitMedia`,
+  `waitOperator` and `waitEvent` wait too, but on what only the app knows, so they are host calls that return when
   it is time to run on.
   The announcement style actions (`announcementColor` … `announcementFont`) share one call,
   `styleAnnouncement`, as they all edit the one `AnnouncementsSettings`.

@@ -170,7 +170,6 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `macroBackground` | name | Starts that macro without waiting for it |
 | `note` | text | Shows the operator a note in the Macros strip |
 | `ifLive` | content, live | Runs the next step only when that is (or is not) live |
-| `random` | count | Runs one of the next steps, picked at random |
 | `songGoTo` | label | Puts that section of the song up |
 | `songLine` | forward or back | Steps the song a line on or back |
 | `clearText` | -- | Clears the text and keeps the background |
@@ -188,6 +187,17 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `midiSend` | note or control change, channel, number, value | Sends a MIDI message |
 | `tabStep` | forward or back | Moves to the next or previous tab |
 | `openWindow` | window | Opens Settings, the Song Library, the Calendar, Statistics or Keyboard Shortcuts |
+| `bibleStep` | next or previous verse or chapter | Steps the Bible as its arrow keys do |
+| `transpose` | semitones | Moves the Browser Source outputs' chords |
+| `songRow` | forward or back | Puts the next or previous song row live |
+| `scheduleAdd` | kind, value | Adds a song, file, web page or label to the schedule |
+| `scheduleLoad` | file | Opens a saved schedule |
+| `pictureFile` | file | Puts one picture live |
+| `waitEvent` | row, live or clear | Waits for the schedule, the output or a clear |
+| `sound` | file, volume | Plays a sound |
+| `vmix` | host, function, input, value | Calls a vMix function |
+| `atemAux` | aux, input | Routes an ATEM aux output |
+| `atemTransition` | M/E, style | Sets the ATEM's transition |
 | `web` | url | Puts a web page live |
 | `scene` | name | Puts a Canvas scene live |
 | `qaNext` | -- | Puts the next approved question live |

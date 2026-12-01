@@ -109,6 +109,17 @@ class ActionRunnerTest {
         override suspend fun atemCut(mixEffect: Int) = note("atemCut:$mixEffect")
         override suspend fun showWebPage(url: String) = note("web:$url")
         override suspend fun stepTab(forward: Boolean) = note("tab:$forward")
+        override suspend fun stepBible(step: String) = note("bible:$step")
+        override suspend fun transposeChords(steps: Int) = note("transpose:$steps")
+        override suspend fun stepSongRow(forward: Boolean) = note("songRow:$forward")
+        override suspend fun addToSchedule(kind: String, value: String) = note("add:$kind:$value")
+        override suspend fun loadSchedule(file: String) = note("load:$file")
+        override suspend fun showPictureFile(file: String) = note("picture:$file")
+        override suspend fun playSound(file: String, volume: Int) = note("sound:$file:$volume")
+        override suspend fun vmix(action: Action.VmixFunction) = note("vmix:${action.function}")
+        override suspend fun atemAux(aux: Int, input: Int) = note("aux:$aux:$input")
+        override suspend fun atemTransition(mixEffect: Int, style: String) = note("transition:$mixEffect:$style")
+        override suspend fun awaitEvent(event: String) = note("event:$event")
         override suspend fun openWindow(window: String) = note("window:$window")
         override suspend fun showScene(name: String) = note("scene:$name")
         override suspend fun nextQuestion() = note("qaNext")
@@ -128,7 +139,7 @@ class ActionRunnerTest {
         override suspend fun selectRow(rowId: String) = note("selectRow:$rowId")
         override suspend fun hideLowerThird() = note("lowerThirdHide")
         var live = setOf("ANY", "LYRICS")
-        override fun isLive(content: String): Boolean = content in live
+        override fun isLive(content: String): Boolean = check(content != "BOOM") { "no such" }.let { content in live }
         override suspend fun openMedia(file: String) = note("mediaOpen:$file")
         override suspend fun showMedia(file: String) = note("mediaShow:$file")
         override suspend fun mediaVolume(percent: Int) = note("mediaVolume:$percent")
@@ -188,7 +199,11 @@ class ActionRunnerTest {
                 Action.SendMidi(number = 60), Action.ShowWebPage("http://x"), Action.ShowScene("Intro"),
                 Action.NextQuestion, Action.ClearQuestion, Action.Captions(true), Action.FadeVolume(20, 2.0),
                 Action.SwitchOutputProfile("1", "Stage"), Action.SwitchOutput("ndi", on = false),
-                Action.StepTab(forward = false), Action.OpenWindow("CALENDAR"),
+                Action.StepTab(forward = false), Action.OpenWindow("CALENDAR"), Action.StepBible("NEXT_CHAPTER"),
+                Action.TransposeChords(-2), Action.StepSongRow(true), Action.AddToSchedule("web", "http://x"),
+                Action.LoadSchedule("a.cps"), Action.ShowPictureFile("logo.png"), Action.PlaySound("bell.wav", 50),
+                Action.VmixFunction(function = "Fade"), Action.AtemAux(1, 2), Action.AtemTransition(0, "DIP"),
+                Action.WaitForEvent("clear"),
             ),
         )
         assertEquals(
@@ -212,6 +227,8 @@ class ActionRunnerTest {
                 "lowerThirdHide", "atemCut:1", "atemAuto:0", "atemPreview:0:2", "obs:true:true", "obs:false:null",
                 "http:http://x", "osc:/go", "midi:60", "web:http://x", "scene:Intro", "qaNext", "qaClear",
                 "captions:true", "fade:20:2.0", "profile:1:Stage", "output:ndi:false", "tab:false", "window:CALENDAR",
+                "bible:NEXT_CHAPTER", "transpose:-2", "songRow:true", "add:web:http://x", "load:a.cps",
+                "picture:logo.png", "sound:bell.wav:50", "vmix:Fade", "aux:1:2", "transition:0:DIP", "event:clear",
             ).map { "$it@0" },
             host.calls,
         )
@@ -382,5 +399,38 @@ class ActionRunnerTest {
 
         runner.perform(listOf(Action.NextItem))
         assertEquals(0, host.chainDepthAtNext)
+    }
+
+    @Test
+    fun `if live runs the next step only when the condition holds, and one that cannot be read holds`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).run(
+            listOf(
+                Action.IfLive("LYRICS"), Action.NextItem, Action.IfLive("BIBLE"), Action.PreviousItem,
+                Action.IfLive("LYRICS", live = false), Action.PreviousItem, Action.IfLive("BOOM"), Action.ClearAll,
+            ),
+        )
+        advanceUntilIdle()
+        assertEquals(listOf("next@0", "clearAll@0"), host.calls)
+        assertEquals(Action.IfLive("BOOM"), host.errors.single().first)
+    }
+
+    @Test
+    fun `a macro run in the background does not hold the list up`() = runTest {
+        val host = recorder(mapOf("m" to listOf(Action.Wait(10.0), Action.NextItem)))
+        ActionRunner(host, this).run(listOf(Action.RunMacroInBackground("m"), Action.ClearAll))
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0", "next@10000"), host.calls)
+    }
+
+    @Test
+    fun `stop other macros stops every other keyed run and runs on`() = runTest {
+        val host = recorder()
+        val runner = ActionRunner(host, this)
+        runner.run(listOf(Action.Wait(5.0), Action.NextItem), key = "a")
+        runner.run(listOf(Action.StopOtherMacros, Action.ClearAll, Action.Wait(1.0), Action.PreviousItem), key = "b")
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0", "previous@1000"), host.calls)
+        assertFalse(runner.isRunning("a"))
     }
 }

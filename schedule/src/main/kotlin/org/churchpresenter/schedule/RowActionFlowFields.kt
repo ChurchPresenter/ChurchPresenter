@@ -6,7 +6,6 @@ import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.action_field_count
 import org.churchpresenter.strings.generated.resources.action_field_row
 import org.churchpresenter.strings.generated.resources.action_field_macro
 import org.churchpresenter.strings.generated.resources.action_field_note
@@ -41,10 +40,6 @@ internal fun FlowFields(action: Action, choices: ActionChoices, rows: List<Sched
                 ),
             ) { onChange(action.copy(live = it.toBoolean())) }
         }
-        is Action.RandomChoice ->
-            TextField(stringResource(Res.string.action_field_count), action.count.toString(), MEDIUM) { typed ->
-                typed.filter(Char::isDigit).toIntOrNull()?.let { onChange(action.copy(count = it)) }
-            }
         is Action.GoToSection -> TextField(stringResource(Res.string.action_field_section), action.label, WIDE) {
             onChange(action.copy(label = it))
         }

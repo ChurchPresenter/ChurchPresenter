@@ -487,6 +487,26 @@ class AtemClientSocketTest {
     }
 
     @Test
+    fun `an aux source and a transition style carry their set mask, target and value`() {
+        FakeAtemSwitcher().use { fake ->
+            val client = connected(fake)
+            try {
+                runBlocking {
+                    client.setAuxSource(2, 3010)
+                    client.setTransitionStyle(1, 2)
+                }
+            } finally {
+                client.disconnect()
+            }
+            val aux = fake.commandsNamed("CAuS").single()
+            assertEquals(listOf(1, 2), listOf(aux[0].toInt(), aux[1].toInt()), "the set mask, then the aux")
+            assertEquals(3010, (aux[2].toInt() and 0xFF shl 8) or (aux[3].toInt() and 0xFF), "the input, big-endian")
+            val style = fake.commandsNamed("CTTp").single()
+            assertEquals(listOf(1, 1, 2), listOf(style[0].toInt(), style[1].toInt(), style[2].toInt()))
+        }
+    }
+
+    @Test
     fun `putting a downstream keyer on air sends a one on-air byte`() {
         FakeAtemSwitcher().use { fake ->
             val client = connected(fake)

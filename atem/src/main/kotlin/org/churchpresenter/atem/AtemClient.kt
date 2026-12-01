@@ -410,6 +410,24 @@ class AtemClient(
         }
     }
 
+    /** Send input [source] -- the switcher's own number -- to aux output [aux], 0-based (CAuS). */
+    suspend fun setAuxSource(aux: Int, source: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait(
+                "CAuS",
+                byteArrayOf(1, aux.toByte(), (source shr BITS_PER_BYTE).toByte(), source.toByte()),
+                expectedResponse = null,
+            )
+        }
+    }
+
+    /** Set the transition style an auto runs on M/E [mixEffect] (CTTp): 0 mix, 1 dip, 2 wipe, 3 DVE, 4 sting. */
+    suspend fun setTransitionStyle(mixEffect: Int, style: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait("CTTp", byteArrayOf(1, mixEffect.toByte(), style.toByte(), 0), expectedResponse = null)
+        }
+    }
+
     /** Cut the key [target] names on or off air, downstream or upstream as it says. */
     suspend fun setKeyOnAir(target: AtemKey, onAir: Boolean) {
         if (target.useDsk) setDownstreamKeyerOnAir(target.keyer, onAir)

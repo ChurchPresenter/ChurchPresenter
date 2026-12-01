@@ -83,7 +83,6 @@ import org.churchpresenter.strings.generated.resources.action_hint_stop_others
 import org.churchpresenter.strings.generated.resources.action_hint_macro_background
 import org.churchpresenter.strings.generated.resources.action_hint_operator_note
 import org.churchpresenter.strings.generated.resources.action_hint_if_live
-import org.churchpresenter.strings.generated.resources.action_hint_random_choice
 import org.churchpresenter.strings.generated.resources.action_hint_song_go_to
 import org.churchpresenter.strings.generated.resources.action_hint_next_line
 import org.churchpresenter.strings.generated.resources.action_hint_previous_line
@@ -111,6 +110,21 @@ import org.churchpresenter.strings.generated.resources.action_hint_captions
 import org.churchpresenter.strings.generated.resources.action_hint_fade_volume
 import org.churchpresenter.strings.generated.resources.action_hint_output_profile
 import org.churchpresenter.strings.generated.resources.action_hint_output_switch
+import org.churchpresenter.strings.generated.resources.action_hint_next_verse
+import org.churchpresenter.strings.generated.resources.action_hint_previous_verse
+import org.churchpresenter.strings.generated.resources.action_hint_next_chapter
+import org.churchpresenter.strings.generated.resources.action_hint_previous_chapter
+import org.churchpresenter.strings.generated.resources.action_hint_transpose
+import org.churchpresenter.strings.generated.resources.action_hint_next_song_row
+import org.churchpresenter.strings.generated.resources.action_hint_previous_song_row
+import org.churchpresenter.strings.generated.resources.action_hint_add_to_schedule
+import org.churchpresenter.strings.generated.resources.action_hint_load_schedule
+import org.churchpresenter.strings.generated.resources.action_hint_show_picture_file
+import org.churchpresenter.strings.generated.resources.action_hint_wait_event
+import org.churchpresenter.strings.generated.resources.action_hint_play_sound
+import org.churchpresenter.strings.generated.resources.action_hint_vmix
+import org.churchpresenter.strings.generated.resources.action_hint_atem_aux
+import org.churchpresenter.strings.generated.resources.action_hint_atem_transition
 import org.churchpresenter.strings.generated.resources.action_hint_wait_until
 import org.churchpresenter.strings.generated.resources.action_hint_wait_media
 import org.churchpresenter.strings.generated.resources.action_hint_wait_operator
@@ -124,6 +138,21 @@ val ActionKind.hint: StringResource
         ActionKind.OBS_SCENE -> Res.string.action_hint_obs_scene
         ActionKind.ATEM_KEY -> Res.string.action_hint_atem_key
         ActionKind.ATEM_MACRO -> Res.string.action_hint_atem_macro
+        ActionKind.NEXT_VERSE -> Res.string.action_hint_next_verse
+        ActionKind.PREVIOUS_VERSE -> Res.string.action_hint_previous_verse
+        ActionKind.NEXT_CHAPTER -> Res.string.action_hint_next_chapter
+        ActionKind.PREVIOUS_CHAPTER -> Res.string.action_hint_previous_chapter
+        ActionKind.TRANSPOSE -> Res.string.action_hint_transpose
+        ActionKind.NEXT_SONG_ROW -> Res.string.action_hint_next_song_row
+        ActionKind.PREVIOUS_SONG_ROW -> Res.string.action_hint_previous_song_row
+        ActionKind.ADD_TO_SCHEDULE -> Res.string.action_hint_add_to_schedule
+        ActionKind.LOAD_SCHEDULE -> Res.string.action_hint_load_schedule
+        ActionKind.SHOW_PICTURE_FILE -> Res.string.action_hint_show_picture_file
+        ActionKind.WAIT_EVENT -> Res.string.action_hint_wait_event
+        ActionKind.PLAY_SOUND -> Res.string.action_hint_play_sound
+        ActionKind.VMIX -> Res.string.action_hint_vmix
+        ActionKind.ATEM_AUX -> Res.string.action_hint_atem_aux
+        ActionKind.ATEM_TRANSITION -> Res.string.action_hint_atem_transition
         ActionKind.NEXT_TAB -> Res.string.action_hint_next_tab
         ActionKind.PREVIOUS_TAB -> Res.string.action_hint_previous_tab
         ActionKind.OPEN_WINDOW -> Res.string.action_hint_open_window
@@ -222,7 +251,6 @@ val ActionKind.hint: StringResource
         ActionKind.MACRO_BACKGROUND -> Res.string.action_hint_macro_background
         ActionKind.OPERATOR_NOTE -> Res.string.action_hint_operator_note
         ActionKind.IF_LIVE -> Res.string.action_hint_if_live
-        ActionKind.RANDOM_CHOICE -> Res.string.action_hint_random_choice
         ActionKind.SONG_GO_TO -> Res.string.action_hint_song_go_to
         ActionKind.NEXT_LINE -> Res.string.action_hint_next_line
         ActionKind.PREVIOUS_LINE -> Res.string.action_hint_previous_line

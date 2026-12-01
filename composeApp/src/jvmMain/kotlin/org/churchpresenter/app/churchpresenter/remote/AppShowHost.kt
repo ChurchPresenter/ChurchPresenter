@@ -17,6 +17,7 @@ import org.churchpresenter.liveoutput.showMessage
 import org.churchpresenter.liveoutput.toggleProp
 import org.churchpresenter.atem.AtemClient
 import org.churchpresenter.atem.AtemKey
+import org.churchpresenter.bibletab.BibleStep
 import org.churchpresenter.controlin.OutMessage
 import org.churchpresenter.controlin.TriggerKinds
 import org.churchpresenter.calendar.model.isContentRow
@@ -102,6 +103,8 @@ internal data class ShowOutlets(
     val openWindow: (String) -> Boolean = { false },
     /** What goes live from the Web, Canvas, Q&A and STT tabs, without opening them. */
     val live: LiveSteps = LiveSteps(),
+    /** What the Bible, schedule, sound and event steps ask of the app. */
+    val more: MoreSteps = MoreSteps(),
     /** The media's volume, 0 to 100. */
     val mediaVolume: () -> Int = { 0 },
     /** Shows the operator a note in the Macros strip. */
@@ -560,6 +563,66 @@ internal class AppShowHost(
         }
         require(saved) { "Settings are open: close them to switch the output" }
         require(found) { "No ${action.kind} output called ${action.name}" }
+    }
+
+    override suspend fun stepBible(step: String) {
+        val known = requireNotNull(BibleStep.entries.firstOrNull { it.name == step.trim().uppercase() }) {
+            "No Bible step $step"
+        }
+        outlets.more.bibleStep(known)
+    }
+
+    override suspend fun transposeChords(steps: Int) =
+        require(outlets.more.transpose(steps)) { "No Browser Source output shows chords to transpose" }
+
+    override suspend fun stepSongRow(forward: Boolean) {
+        val rows = outlets.rows()
+        val at = rows.indexOfFirst { it.id == outlets.currentRowId() }
+        val songs = rows.withIndex().filter { it.value is ScheduleItem.SongItem }
+        val target = if (forward) songs.firstOrNull { it.index > at } else songs.lastOrNull { it.index < at }
+        step(requireNotNull(target?.value) { "No ${if (forward) "next" else "previous"} song in the schedule" })
+    }
+
+    override suspend fun addToSchedule(kind: String, value: String) {
+        require(value.isNotBlank()) { "Nothing to add" }
+        require(outlets.more.addToSchedule(kind.trim().lowercase(), value.trim())) { "Could not add $kind $value" }
+    }
+
+    override suspend fun loadSchedule(file: String) {
+        val path = File(file.trim())
+        require(withContext(Dispatchers.IO) { path.isFile }) { "No schedule file $file" }
+        require(outlets.more.loadSchedule(path.toPath())) { "Could not open $file" }
+    }
+
+    override suspend fun showPictureFile(file: String) {
+        val picture = File(file.trim())
+        require(withContext(Dispatchers.IO) { picture.isFile }) { "No picture $file" }
+        outlets.slideCommand(SlideCommand.ShowFolder(picture.parentFile.path, picture.name))
+    }
+
+    override suspend fun playSound(file: String, volume: Int) {
+        val sound = File(file.trim())
+        require(withContext(Dispatchers.IO) { sound.isFile }) { "No sound file $file" }
+        outlets.more.playSound(sound, volume.coerceIn(0, MAX_VOLUME_PERCENT))
+    }
+
+    override suspend fun vmix(action: Action.VmixFunction) {
+        require(action.function.isNotBlank()) { "No vMix function" }
+        val status = outlets.http(Action.HttpRequest(vmixUrl(action)))
+        require(status in HTTP_OK) { "vMix answered $status to ${action.function}" }
+    }
+
+    override suspend fun atemAux(aux: Int, input: Int) = outlets.atem { it.setAuxSource(aux, input) }
+
+    override suspend fun atemTransition(mixEffect: Int, style: String) {
+        val number = requireNotNull(atemTransitionStyle(style)) { "No ATEM transition called $style" }
+        outlets.atem { it.setTransitionStyle(mixEffect, number) }
+    }
+
+    override suspend fun awaitEvent(event: String) {
+        val known = event.trim().lowercase()
+        require(known in setOf("row", "live", "clear")) { "No event called $event" }
+        outlets.more.awaitEvent(known)
     }
 
     override suspend fun awaitMediaEnd() = outlets.awaitMediaEnd()

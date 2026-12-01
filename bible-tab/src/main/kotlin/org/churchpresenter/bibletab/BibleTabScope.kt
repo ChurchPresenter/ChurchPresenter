@@ -279,8 +279,20 @@ internal class BibleTabScope(
 
     /** The verse and chapter keys, on the tab itself. */
     private fun handleStepKey(viewModel: BibleViewModel, event: KeyEvent): Boolean {
-        val movingUp = shortcuts.matches(ShortcutAction.BIBLE_PREVIOUS_VERSE, event)
-        val movingDown = shortcuts.matches(ShortcutAction.BIBLE_NEXT_VERSE, event)
+        val step = when {
+            shortcuts.matches(ShortcutAction.BIBLE_PREVIOUS_VERSE, event) -> BibleStep.PREVIOUS_VERSE
+            shortcuts.matches(ShortcutAction.BIBLE_NEXT_VERSE, event) -> BibleStep.NEXT_VERSE
+            shortcuts.matches(ShortcutAction.BIBLE_PREVIOUS_CHAPTER, event) -> BibleStep.PREVIOUS_CHAPTER
+            shortcuts.matches(ShortcutAction.BIBLE_NEXT_CHAPTER, event) -> BibleStep.NEXT_CHAPTER
+            else -> return false
+        }
+        return step(viewModel, step)
+    }
+
+    /** Steps a verse or a chapter on or back, as the tab's own keys do -- the live panel's verse when it is split. */
+    fun step(viewModel: BibleViewModel, step: BibleStep): Boolean {
+        val movingUp = step == BibleStep.PREVIOUS_VERSE
+        val movingDown = step == BibleStep.NEXT_VERSE
 
         val movingThroughVerses = movingUp || movingDown
                 if (splitBrowseMode && liveChapterVerses.isNotEmpty() && movingThroughVerses) {
@@ -309,12 +321,11 @@ internal class BibleTabScope(
             return true
         }
 
-        return when {
-            movingUp -> viewModel.navigatePreviousVerse()
-            movingDown -> viewModel.navigateNextVerse()
-            shortcuts.matches(ShortcutAction.BIBLE_PREVIOUS_CHAPTER, event) -> viewModel.navigatePreviousChapter()
-            shortcuts.matches(ShortcutAction.BIBLE_NEXT_CHAPTER, event) -> viewModel.navigateNextChapter()
-            else -> false
+        return when (step) {
+            BibleStep.PREVIOUS_VERSE -> viewModel.navigatePreviousVerse()
+            BibleStep.NEXT_VERSE -> viewModel.navigateNextVerse()
+            BibleStep.PREVIOUS_CHAPTER -> viewModel.navigatePreviousChapter()
+            BibleStep.NEXT_CHAPTER -> viewModel.navigateNextChapter()
         }
     }
 }
@@ -478,3 +489,6 @@ internal fun BibleViewModel.tabStates() = BibleTabStates(
     selectedModeIndex = selectedModeIndex,
     verseSelectionToken = verseSelectionToken,
 )
+
+/** A step the Bible tab takes as its arrow keys do, asked for from outside it by a macro. */
+enum class BibleStep { NEXT_VERSE, PREVIOUS_VERSE, NEXT_CHAPTER, PREVIOUS_CHAPTER }

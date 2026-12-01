@@ -15,6 +15,7 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -111,6 +112,7 @@ class MacroBuilderAsideTest {
         val obs = text(ActionKind.OBS_SCENE.label)
         onNodeWithContentDescription(text(Res.string.macro_builder_add_action, obs)).performClick()
         onNodeWithContentDescription(text(Res.string.macro_builder_add_action, text(ActionKind.ATEM_MACRO.label)))
+            .performScrollTo()
             .performClick()
         waitForIdle()
         assertEquals(listOf(Action.ObsScene("Wide"), Action.AtemMacro(0)), model.selected?.actions)

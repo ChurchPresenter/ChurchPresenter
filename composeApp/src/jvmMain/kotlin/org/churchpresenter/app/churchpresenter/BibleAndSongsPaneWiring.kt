@@ -51,7 +51,8 @@ internal fun MainDesktopScope.BibleTabPane() {
         crossReferences = sharedCrossReferences,
         dialogDismissSignal = dialogDismissSignal,
         sttManager = sttManager,
-        engineStatus = bibleEngineClient
+        engineStatus = bibleEngineClient,
+        steps = flows.bibleStepFlow,
     )
 }
 

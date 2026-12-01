@@ -12,8 +12,8 @@ data class SlideshowSettings(
 
 /** What a show-control step asks of the Pictures or Presentation tab, carried out by the main screen. */
 sealed interface SlideCommand {
-    /** Opens the picture folder at [path] and puts its first picture live. */
-    data class ShowFolder(val path: String) : SlideCommand
+    /** Opens the picture folder at [path] and puts its picture [file] live -- its first, when null. */
+    data class ShowFolder(val path: String, val file: String? = null) : SlideCommand
 
     /** Opens the deck at [path] and puts its first slide live once it has loaded. */
     data class ShowDeck(val path: String) : SlideCommand

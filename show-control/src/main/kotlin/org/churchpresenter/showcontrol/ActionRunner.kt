@@ -4,7 +4,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.yield
-import kotlin.random.Random
 import java.time.Duration
 import java.time.LocalTime
 import kotlinx.coroutines.launch
@@ -24,10 +23,7 @@ class ActionRunner(
     private val scope: CoroutineScope,
     /** The time of day, for `waitUntil`; a test passes its own. */
     private val clock: () -> LocalTime = LocalTime::now,
-    /** What `random` picks with; a test passes a seeded one. */
-    private val random: Random = Random.Default,
 ) {
-
     private val runs = mutableMapOf<String, Job>()
 
     /**
@@ -83,10 +79,6 @@ class ActionRunner(
                     attempt(action) { holds = host.isLive(action.content) == action.live }
                     if (holds) 1 else 2
                 }
-                is Action.RandomChoice -> {
-                    runRandom(action, actions, index, depth, onStep)
-                    action.count.coerceIn(0, actions.size - index - 1) + 1
-                }
                 else -> {
                     runOne(action, depth)
                     1
@@ -107,21 +99,6 @@ class ActionRunner(
             is Action.Unknown -> Unit
             else -> attempt(action) { host.dispatch(action) }
         }
-    }
-
-    /** Runs one of the [RandomChoice.count] steps after [index], picked at random. */
-    private suspend fun runRandom(
-        action: Action.RandomChoice,
-        actions: List<Action>,
-        index: Int,
-        depth: Int,
-        onStep: (Int) -> Unit,
-    ) {
-        val count = action.count.coerceIn(0, actions.size - index - 1)
-        if (count == 0) return
-        val picked = index + 1 + random.nextInt(count)
-        onStep(picked)
-        runOne(actions[picked], depth)
     }
 
     /**
@@ -199,24 +176,14 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.ObsScene -> obsScene(action.scene)
         is Action.AtemKey -> atemKey(action)
         is Action.AtemMacro -> atemMacro(action.index)
-        is Action.AtemCut -> atemCut(action.mixEffect)
-        is Action.StepTab -> stepTab(action.forward)
-        is Action.OpenWindow -> openWindow(action.window)
-        is Action.ShowWebPage -> showWebPage(action.url)
-        is Action.ShowScene -> showScene(action.name)
-        Action.NextQuestion -> nextQuestion()
-        Action.ClearQuestion -> clearQuestion()
-        is Action.Captions -> captions(action.on)
-        is Action.FadeVolume -> fadeVolume(action.percent, action.seconds)
-        is Action.SwitchOutputProfile -> switchOutputProfile(action.screen, action.profile)
-        is Action.SwitchOutput -> switchOutput(action)
-        is Action.AtemAuto -> atemAuto(action.mixEffect)
-        is Action.AtemPreview -> atemPreview(action.mixEffect, action.input)
-        is Action.ObsStream -> obsOutput(stream = true, on = action.on)
-        is Action.ObsRecord -> obsOutput(stream = false, on = action.on)
-        is Action.HttpRequest -> httpRequest(action)
-        is Action.SendOsc -> sendOsc(action)
-        is Action.SendMidi -> sendMidi(action)
+        is Action.AtemCut, is Action.StepTab, is Action.StepBible, is Action.TransposeChords,
+        is Action.StepSongRow, is Action.AddToSchedule, is Action.LoadSchedule, is Action.ShowPictureFile,
+        is Action.WaitForEvent, is Action.PlaySound, is Action.VmixFunction, is Action.AtemAux,
+        is Action.AtemTransition, is Action.OpenWindow, is Action.ShowWebPage, is Action.ShowScene,
+        Action.NextQuestion, Action.ClearQuestion, is Action.Captions, is Action.FadeVolume,
+        is Action.SwitchOutputProfile, is Action.SwitchOutput, is Action.AtemAuto, is Action.AtemPreview,
+        is Action.ObsStream, is Action.ObsRecord, is Action.HttpRequest, is Action.SendOsc, is Action.SendMidi,
+        -> dispatchIntegration(action)
         is Action.CompanionPress -> companion(action)
         Action.NextItem -> next()
         Action.PreviousItem -> previous()
@@ -275,7 +242,7 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.WaitForOperator -> awaitOperator(action.prompt)
         is Action.PresentationLoop -> presentationLoop(action.on)
         is Action.Wait, is Action.WaitUntil, is Action.Repeat, is Action.RunMacro, is Action.Unknown,
-        Action.StopOtherMacros, is Action.RunMacroInBackground, is Action.IfLive, is Action.RandomChoice,
+        Action.StopOtherMacros, is Action.RunMacroInBackground, is Action.IfLive,
         -> Unit
     }
 }
@@ -316,4 +283,38 @@ internal fun stopRunsBut(runs: MutableMap<String, Job>, mine: Job?) {
         runs.filterValues { !mine.isWithin(it) }.also { it.keys.forEach(runs::remove) }.values.toList()
     }
     others.forEach { it.cancel() }
+}
+
+/** The navigation, output and integration steps, handed on by [dispatch]; any other is not one of them. */
+private suspend fun ShowHost.dispatchIntegration(action: Action) = when (action) {
+    is Action.AtemCut -> atemCut(action.mixEffect)
+    is Action.StepTab -> stepTab(action.forward)
+    is Action.StepBible -> stepBible(action.step)
+    is Action.TransposeChords -> transposeChords(action.steps)
+    is Action.StepSongRow -> stepSongRow(action.forward)
+    is Action.AddToSchedule -> addToSchedule(action.kind, action.value)
+    is Action.LoadSchedule -> loadSchedule(action.file)
+    is Action.ShowPictureFile -> showPictureFile(action.file)
+    is Action.WaitForEvent -> awaitEvent(action.event)
+    is Action.PlaySound -> playSound(action.file, action.volume)
+    is Action.VmixFunction -> vmix(action)
+    is Action.AtemAux -> atemAux(action.aux, action.input)
+    is Action.AtemTransition -> atemTransition(action.mixEffect, action.style)
+    is Action.OpenWindow -> openWindow(action.window)
+    is Action.ShowWebPage -> showWebPage(action.url)
+    is Action.ShowScene -> showScene(action.name)
+    Action.NextQuestion -> nextQuestion()
+    Action.ClearQuestion -> clearQuestion()
+    is Action.Captions -> captions(action.on)
+    is Action.FadeVolume -> fadeVolume(action.percent, action.seconds)
+    is Action.SwitchOutputProfile -> switchOutputProfile(action.screen, action.profile)
+    is Action.SwitchOutput -> switchOutput(action)
+    is Action.AtemAuto -> atemAuto(action.mixEffect)
+    is Action.AtemPreview -> atemPreview(action.mixEffect, action.input)
+    is Action.ObsStream -> obsOutput(stream = true, on = action.on)
+    is Action.ObsRecord -> obsOutput(stream = false, on = action.on)
+    is Action.HttpRequest -> httpRequest(action)
+    is Action.SendOsc -> sendOsc(action)
+    is Action.SendMidi -> sendMidi(action)
+    else -> Unit
 }

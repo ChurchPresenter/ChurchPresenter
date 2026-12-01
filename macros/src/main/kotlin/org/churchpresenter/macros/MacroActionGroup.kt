@@ -45,7 +45,7 @@ enum class MacroActionGroup(
             ActionKind.HOLD_SCREEN, ActionKind.BLACKOUT, ActionKind.RELEASE_SCREENS, ActionKind.CAPTIONS,
             ActionKind.PROP,
         ),
-        // Not built yet: Fade to black, Logo screen.
+        // Not built yet: Fade to black.
     ),
     LOWER_THIRD(
         Res.string.macro_group_lower_third,
@@ -72,7 +72,7 @@ enum class MacroActionGroup(
             ActionKind.MEDIA_OPEN, ActionKind.MEDIA_SHOW, ActionKind.MEDIA_PLAY, ActionKind.MEDIA_PAUSE,
             ActionKind.MEDIA_TOGGLE, ActionKind.MEDIA_STOP, ActionKind.MEDIA_SEEK, ActionKind.MEDIA_SKIP,
             ActionKind.MEDIA_VOLUME, ActionKind.MEDIA_MUTE, ActionKind.MEDIA_SUBTITLES, ActionKind.MEDIA_SCALE,
-            ActionKind.MEDIA_LOOP, ActionKind.FADE_VOLUME,
+            ActionKind.MEDIA_LOOP, ActionKind.FADE_VOLUME, ActionKind.PLAY_SOUND,
         ),
     ),
     SCHEDULE(
@@ -81,19 +81,19 @@ enum class MacroActionGroup(
         Color(0xFF3A3320),
         listOf(
             ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS,
-            ActionKind.SELECT_ROW,
+            ActionKind.SELECT_ROW, ActionKind.ADD_TO_SCHEDULE, ActionKind.LOAD_SCHEDULE,
         ),
-        // Not built yet: Add item.
     ),
     BIBLE(
         Res.string.macro_group_bible,
         Color(0xFFF0A08F),
         Color(0xFF3F2622),
         listOf(
-            ActionKind.SHOW_PASSAGE, ActionKind.SEARCH_BIBLE, ActionKind.BIBLE_ORDER,
+            ActionKind.SHOW_PASSAGE, ActionKind.SEARCH_BIBLE, ActionKind.NEXT_VERSE, ActionKind.PREVIOUS_VERSE,
+            ActionKind.NEXT_CHAPTER, ActionKind.PREVIOUS_CHAPTER, ActionKind.BIBLE_ORDER,
             ActionKind.NEXT_BIBLE, ActionKind.PREVIOUS_BIBLE, ActionKind.SWAP_BIBLES,
         ),
-        // Not built yet: Show / hide reference, Next / previous verse, Set operator view.
+        // Not built yet: Show / hide reference, Set operator view.
     ),
     SONGS(
         Res.string.macro_group_songs,
@@ -103,7 +103,8 @@ enum class MacroActionGroup(
             ActionKind.SHOW_SONG, ActionKind.SEARCH_SONGS, ActionKind.FILTER_SONGBOOK, ActionKind.SONG_TITLE,
             ActionKind.NEXT_SECTION, ActionKind.PREVIOUS_SECTION, ActionKind.SONG_LANGUAGE_ORDER,
             ActionKind.NEXT_SONG_LANGUAGE, ActionKind.PREVIOUS_SONG_LANGUAGE, ActionKind.SONG_GO_TO,
-            ActionKind.NEXT_LINE, ActionKind.PREVIOUS_LINE,
+            ActionKind.NEXT_LINE, ActionKind.PREVIOUS_LINE, ActionKind.NEXT_SONG_ROW, ActionKind.PREVIOUS_SONG_ROW,
+            ActionKind.TRANSPOSE,
         ),
     ),
     PICTURES(
@@ -111,7 +112,7 @@ enum class MacroActionGroup(
         Color(0xFFA8D88A),
         Color(0xFF26361C),
         listOf(
-            ActionKind.OPEN_PICTURES, ActionKind.SHOW_PICTURES, ActionKind.SHOW_PICTURE,
+            ActionKind.OPEN_PICTURES, ActionKind.SHOW_PICTURES, ActionKind.SHOW_PICTURE, ActionKind.SHOW_PICTURE_FILE,
             ActionKind.NEXT_PICTURE, ActionKind.PREVIOUS_PICTURE, ActionKind.SLIDESHOW_PLAY,
             ActionKind.SLIDESHOW_PAUSE, ActionKind.SLIDESHOW_TOGGLE,
         ),
@@ -159,7 +160,7 @@ enum class MacroActionGroup(
         listOf(
             ActionKind.WAIT, ActionKind.WAIT_UNTIL, ActionKind.WAIT_MEDIA, ActionKind.WAIT_OPERATOR,
             ActionKind.REPEAT, ActionKind.MACRO, ActionKind.MACRO_BACKGROUND, ActionKind.STOP_OTHERS,
-            ActionKind.IF_LIVE, ActionKind.RANDOM_CHOICE, ActionKind.OPERATOR_NOTE,
+            ActionKind.IF_LIVE, ActionKind.OPERATOR_NOTE, ActionKind.WAIT_EVENT,
         ),
     ),
     INTEGRATIONS(
@@ -168,15 +169,15 @@ enum class MacroActionGroup(
         Color(0xFF3A2A1A),
         listOf(
             ActionKind.OBS_SCENE, ActionKind.OBS_STREAM, ActionKind.OBS_RECORD, ActionKind.ATEM_CUT,
-            ActionKind.ATEM_AUTO, ActionKind.ATEM_PREVIEW, ActionKind.ATEM_KEY, ActionKind.ATEM_MACRO,
+            ActionKind.ATEM_AUTO, ActionKind.ATEM_PREVIEW, ActionKind.ATEM_TRANSITION, ActionKind.ATEM_AUX,
+            ActionKind.ATEM_KEY, ActionKind.ATEM_MACRO, ActionKind.VMIX,
             ActionKind.COMPANION, ActionKind.SEND_OSC, ActionKind.SEND_MIDI, ActionKind.HTTP_REQUEST,
         ),
-        // Not built yet: vMix function.
     ),
     // Groups not built yet:
     // SCREENS: Screen on / off, Identify screens.
-    // LOGIC: If / Else, Set variable, Increment variable, Wait for event.
-    // SCRIPT: Run script, Show notification, Write to service log, Play sound cue.
+    // LOGIC: If / Else, Variables, Random choice.
+    // SCRIPT: Run script, Show notification, Write to service log.
     ;
 
     companion object {

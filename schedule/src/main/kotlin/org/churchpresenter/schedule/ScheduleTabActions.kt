@@ -6,6 +6,9 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
 import java.io.File
+import java.nio.file.Path
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class ScheduleTabActions(
     val newSchedule: () -> Unit = {},
@@ -61,6 +64,10 @@ data class ScheduleTabActions(
     val currentActions: () -> Map<String, List<Action>> = { emptyMap() },
     /** The loaded service's `HH:mm` start, the clock column's anchor where no row is pinned. */
     val setServiceStart: (startTime: String?) -> Unit = {},
+    /** Loads the schedule saved at a path; false when it cannot be read. */
+    val openScheduleFile: suspend (file: Path) -> Boolean = OPENS_NO_SCHEDULE,
+    /** Adds files as Add Files would, reading them off the event thread; returns the names it could not use. */
+    val addFiles: suspend (files: List<File>) -> List<String> = ADDS_NO_FILES,
 )
 
 /** The three file commands, each launched behind its own dialog by the tab that owns the strings. */
@@ -73,6 +80,11 @@ internal class ScheduleFileCommands(
 /** What the tab hands its parent: every menu and keyboard command, bound to this view model. */
 internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = ScheduleTabActions(
     newSchedule      = { newSchedule() },
+    openScheduleFile = { file -> openScheduleFile(file) },
+    addFiles         = { files ->
+        val items = withContext(Dispatchers.IO) { readDroppedFiles(files) }
+        addDroppedFiles(items, this)
+    },
     openSchedule     = files.open,
     saveSchedule     = files.save,
     saveScheduleAs   = files.saveAs,
@@ -130,3 +142,7 @@ internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = Schedul
     currentTiming    = { timing.toMap() },
     currentActions   = { actions.toMap() },
 )
+
+// Shared, not written in place: a suspend lambda is a new object each time, and the actions compare by them.
+private val OPENS_NO_SCHEDULE: suspend (Path) -> Boolean = { false }
+private val ADDS_NO_FILES: suspend (List<File>) -> List<String> = { files -> files.map { it.name } }

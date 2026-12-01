@@ -183,7 +183,6 @@ this build does not know is kept and skipped.
 | `macroBackground` | `name` | Starts that macro and runs on without waiting for it |
 | `note` | `text` | Shows the operator a note in the Macros strip; nothing goes on the output |
 | `ifLive` | `content` (`ANY`, `NOTHING`, `BIBLE`, `LYRICS`, `MEDIA` ...), `live` (true or false) | Runs the next step only when that is live -- or, `live` false, when it is not |
-| `random` | `count` | Runs one of the next `count` steps, picked at random |
 | `songGoTo` | `label` (`Chorus`, `Verse 2`, `Bridge`) | Puts that section of the song up |
 | `songLine` | `forward` (true or false) | Steps the song a line on or back |
 | `clearText` | -- | Clears the text from the output and keeps its background |
@@ -201,6 +200,17 @@ this build does not know is kept and skipped.
 | `midiSend` | `controlChange` (true or false), `channel` (from 1), `number`, `value` | Sends a MIDI note or control change on the MIDI output port |
 | `tabStep` | `forward` (true or false) | Moves to the next or previous tab of the main window |
 | `openWindow` | `window` (`SETTINGS`, `SONG_LIBRARY`, `CALENDAR`, `STATISTICS`, `SHORTCUTS`) | Opens that window |
+| `bibleStep` | `step` (`NEXT_VERSE`, `PREVIOUS_VERSE`, `NEXT_CHAPTER`, `PREVIOUS_CHAPTER`) | Steps the Bible as its arrow keys do |
+| `transpose` | `steps` (semitones, negative goes down) | Moves the chords the Browser Source outputs show |
+| `songRow` | `forward` (true or false) | Puts the next or previous song row of the schedule live |
+| `scheduleAdd` | `kind` (`song`, `file`, `web`, `label`), `value` | Adds a row to the schedule without putting it live |
+| `scheduleLoad` | `file` | Opens that saved schedule |
+| `pictureFile` | `file` | Puts that one picture live |
+| `waitEvent` | `event` (`row`, `live`, `clear`) | Waits until the schedule moves on, something goes live, or the output is cleared |
+| `sound` | `file` (WAV, AIFF or AU), `volume` (0-100) | Plays a sound without waiting for it |
+| `vmix` | `host`, `function`, `input`, `value` | Calls a vMix function over its web API |
+| `atemAux` | `aux` (from 0), `input` | Sends an input to an ATEM aux output |
+| `atemTransition` | `mixEffect` (from 0), `style` (`MIX`, `DIP`, `WIPE`, `DVE`, `STING`) | Sets the transition an ATEM auto runs |
 | `web` | `url` | Puts that web page live |
 | `scene` | `name` | Puts that saved Canvas scene live |
 | `qaNext` | -- | Puts the next approved Q&A question live |

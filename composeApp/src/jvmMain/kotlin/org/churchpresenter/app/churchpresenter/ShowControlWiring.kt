@@ -119,6 +119,7 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
         currentTab = { helperCurrentTab },
         openWindow = ::openMacroWindow,
         live = liveSteps(),
+        more = moreSteps(),
         mediaVolume = { (mediaViewModel.volume * PERCENT_FULL).roundToInt() },
         selectRow = { rowId ->
             currentScheduleItems.any { it.id == rowId }.also { found ->

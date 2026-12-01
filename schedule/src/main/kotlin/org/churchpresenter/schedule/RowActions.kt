@@ -93,7 +93,6 @@ import org.churchpresenter.strings.generated.resources.action_stop_others
 import org.churchpresenter.strings.generated.resources.action_macro_background
 import org.churchpresenter.strings.generated.resources.action_operator_note
 import org.churchpresenter.strings.generated.resources.action_if_live
-import org.churchpresenter.strings.generated.resources.action_random_choice
 import org.churchpresenter.strings.generated.resources.action_song_go_to
 import org.churchpresenter.strings.generated.resources.action_next_line
 import org.churchpresenter.strings.generated.resources.action_previous_line
@@ -121,6 +120,21 @@ import org.churchpresenter.strings.generated.resources.action_captions
 import org.churchpresenter.strings.generated.resources.action_fade_volume
 import org.churchpresenter.strings.generated.resources.action_output_profile
 import org.churchpresenter.strings.generated.resources.action_output_switch
+import org.churchpresenter.strings.generated.resources.action_next_verse
+import org.churchpresenter.strings.generated.resources.action_previous_verse
+import org.churchpresenter.strings.generated.resources.action_next_chapter
+import org.churchpresenter.strings.generated.resources.action_previous_chapter
+import org.churchpresenter.strings.generated.resources.action_transpose
+import org.churchpresenter.strings.generated.resources.action_next_song_row
+import org.churchpresenter.strings.generated.resources.action_previous_song_row
+import org.churchpresenter.strings.generated.resources.action_add_to_schedule
+import org.churchpresenter.strings.generated.resources.action_load_schedule
+import org.churchpresenter.strings.generated.resources.action_show_picture_file
+import org.churchpresenter.strings.generated.resources.action_wait_event
+import org.churchpresenter.strings.generated.resources.action_play_sound
+import org.churchpresenter.strings.generated.resources.action_vmix
+import org.churchpresenter.strings.generated.resources.action_atem_aux
+import org.churchpresenter.strings.generated.resources.action_atem_transition
 import org.churchpresenter.strings.generated.resources.action_wait_until
 import org.churchpresenter.strings.generated.resources.action_wait_media
 import org.churchpresenter.strings.generated.resources.action_wait_operator
@@ -279,7 +293,6 @@ enum class ActionKind(val label: StringResource) {
     MACRO_BACKGROUND(Res.string.action_macro_background),
     OPERATOR_NOTE(Res.string.action_operator_note),
     IF_LIVE(Res.string.action_if_live),
-    RANDOM_CHOICE(Res.string.action_random_choice),
     SONG_GO_TO(Res.string.action_song_go_to),
     NEXT_LINE(Res.string.action_next_line),
     PREVIOUS_LINE(Res.string.action_previous_line),
@@ -299,6 +312,21 @@ enum class ActionKind(val label: StringResource) {
     FADE_VOLUME(Res.string.action_fade_volume),
     OUTPUT_PROFILE(Res.string.action_output_profile),
     OUTPUT_SWITCH(Res.string.action_output_switch),
+    NEXT_VERSE(Res.string.action_next_verse),
+    PREVIOUS_VERSE(Res.string.action_previous_verse),
+    NEXT_CHAPTER(Res.string.action_next_chapter),
+    PREVIOUS_CHAPTER(Res.string.action_previous_chapter),
+    TRANSPOSE(Res.string.action_transpose),
+    NEXT_SONG_ROW(Res.string.action_next_song_row),
+    PREVIOUS_SONG_ROW(Res.string.action_previous_song_row),
+    ADD_TO_SCHEDULE(Res.string.action_add_to_schedule),
+    LOAD_SCHEDULE(Res.string.action_load_schedule),
+    SHOW_PICTURE_FILE(Res.string.action_show_picture_file),
+    WAIT_EVENT(Res.string.action_wait_event),
+    PLAY_SOUND(Res.string.action_play_sound),
+    VMIX(Res.string.action_vmix),
+    ATEM_AUX(Res.string.action_atem_aux),
+    ATEM_TRANSITION(Res.string.action_atem_transition),
     WAIT_UNTIL(Res.string.action_wait_until),
     WAIT_MEDIA(Res.string.action_wait_media),
     WAIT_OPERATOR(Res.string.action_wait_operator),
@@ -399,6 +427,21 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
 
 /** A new action of [kind], for the kinds that need nothing [newAction]'s choices offer. */
 private fun plainAction(kind: ActionKind): Action = when (kind) {
+    ActionKind.NEXT_VERSE -> Action.StepBible("NEXT_VERSE")
+    ActionKind.PREVIOUS_VERSE -> Action.StepBible("PREVIOUS_VERSE")
+    ActionKind.NEXT_CHAPTER -> Action.StepBible("NEXT_CHAPTER")
+    ActionKind.PREVIOUS_CHAPTER -> Action.StepBible("PREVIOUS_CHAPTER")
+    ActionKind.TRANSPOSE -> Action.TransposeChords()
+    ActionKind.NEXT_SONG_ROW -> Action.StepSongRow(forward = true)
+    ActionKind.PREVIOUS_SONG_ROW -> Action.StepSongRow(forward = false)
+    ActionKind.ADD_TO_SCHEDULE -> Action.AddToSchedule()
+    ActionKind.LOAD_SCHEDULE -> Action.LoadSchedule()
+    ActionKind.SHOW_PICTURE_FILE -> Action.ShowPictureFile()
+    ActionKind.WAIT_EVENT -> Action.WaitForEvent()
+    ActionKind.PLAY_SOUND -> Action.PlaySound()
+    ActionKind.VMIX -> Action.VmixFunction()
+    ActionKind.ATEM_AUX -> Action.AtemAux()
+    ActionKind.ATEM_TRANSITION -> Action.AtemTransition()
     ActionKind.NEXT_TAB -> Action.StepTab(forward = true)
     ActionKind.PREVIOUS_TAB -> Action.StepTab(forward = false)
     ActionKind.OPEN_WINDOW -> Action.OpenWindow()
@@ -419,7 +462,6 @@ private fun plainAction(kind: ActionKind): Action = when (kind) {
     ActionKind.STOP_OTHERS -> Action.StopOtherMacros
     ActionKind.OPERATOR_NOTE -> Action.OperatorNote()
     ActionKind.IF_LIVE -> Action.IfLive()
-    ActionKind.RANDOM_CHOICE -> Action.RandomChoice()
     ActionKind.SONG_GO_TO -> Action.GoToSection()
     ActionKind.NEXT_LINE -> Action.SongLine(forward = true)
     ActionKind.PREVIOUS_LINE -> Action.SongLine(forward = false)
@@ -438,6 +480,22 @@ val Action.kind: ActionKind?
         is Action.AtemKey -> ActionKind.ATEM_KEY
         is Action.AtemMacro -> ActionKind.ATEM_MACRO
         is Action.AtemCut -> ActionKind.ATEM_CUT
+        is Action.StepBible -> when (step) {
+            "PREVIOUS_VERSE" -> ActionKind.PREVIOUS_VERSE
+            "NEXT_CHAPTER" -> ActionKind.NEXT_CHAPTER
+            "PREVIOUS_CHAPTER" -> ActionKind.PREVIOUS_CHAPTER
+            else -> ActionKind.NEXT_VERSE
+        }
+        is Action.TransposeChords -> ActionKind.TRANSPOSE
+        is Action.StepSongRow -> if (forward) ActionKind.NEXT_SONG_ROW else ActionKind.PREVIOUS_SONG_ROW
+        is Action.AddToSchedule -> ActionKind.ADD_TO_SCHEDULE
+        is Action.LoadSchedule -> ActionKind.LOAD_SCHEDULE
+        is Action.ShowPictureFile -> ActionKind.SHOW_PICTURE_FILE
+        is Action.WaitForEvent -> ActionKind.WAIT_EVENT
+        is Action.PlaySound -> ActionKind.PLAY_SOUND
+        is Action.VmixFunction -> ActionKind.VMIX
+        is Action.AtemAux -> ActionKind.ATEM_AUX
+        is Action.AtemTransition -> ActionKind.ATEM_TRANSITION
         is Action.StepTab -> if (forward) ActionKind.NEXT_TAB else ActionKind.PREVIOUS_TAB
         is Action.OpenWindow -> ActionKind.OPEN_WINDOW
         is Action.ShowWebPage -> ActionKind.SHOW_WEB_PAGE
@@ -530,7 +588,6 @@ val Action.kind: ActionKind?
         is Action.RunMacroInBackground -> ActionKind.MACRO_BACKGROUND
         is Action.OperatorNote -> ActionKind.OPERATOR_NOTE
         is Action.IfLive -> ActionKind.IF_LIVE
-        is Action.RandomChoice -> ActionKind.RANDOM_CHOICE
         is Action.GoToSection -> ActionKind.SONG_GO_TO
         is Action.SongLine -> if (forward) ActionKind.NEXT_LINE else ActionKind.PREVIOUS_LINE
         Action.ClearText -> ActionKind.CLEAR_TEXT
@@ -580,7 +637,6 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.RunMacroInBackground -> action.name
         is Action.OperatorNote -> action.text
         is Action.IfLive -> liveConditionLabel(action)
-        is Action.RandomChoice -> action.count.toString()
         is Action.GoToSection -> action.label
         is Action.Blackout -> switchLabel(action.on)
         is Action.SelectRow -> rows.firstOrNull { it.id == action.rowId }?.displayText.orEmpty()
@@ -644,7 +700,7 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.MediaSubtitles -> switchLabel(action.on)
         is Action.MediaLoop -> switchLabel(action.on)
         is Action.MediaScale -> scaleLabel(action.mode)
-        else -> ""
+        else -> moreDetail(action)
     }
 
 /** What [bibles] call the Bible in [fileName], or the file name where they name none. */
