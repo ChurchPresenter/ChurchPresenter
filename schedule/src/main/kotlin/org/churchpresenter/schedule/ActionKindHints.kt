@@ -1,0 +1,128 @@
+package org.churchpresenter.schedule
+
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.action_hint_obs_scene
+import org.churchpresenter.strings.generated.resources.action_hint_atem_key
+import org.churchpresenter.strings.generated.resources.action_hint_atem_macro
+import org.churchpresenter.strings.generated.resources.action_hint_companion
+import org.churchpresenter.strings.generated.resources.action_hint_lower_third
+import org.churchpresenter.strings.generated.resources.action_hint_message
+import org.churchpresenter.strings.generated.resources.action_hint_prop
+import org.churchpresenter.strings.generated.resources.action_hint_timer
+import org.churchpresenter.strings.generated.resources.action_hint_media
+import org.churchpresenter.strings.generated.resources.action_hint_clear
+import org.churchpresenter.strings.generated.resources.action_hint_clear_group
+import org.churchpresenter.strings.generated.resources.action_hint_clear_all
+import org.churchpresenter.strings.generated.resources.action_hint_hold_screen
+import org.churchpresenter.strings.generated.resources.action_hint_go_live
+import org.churchpresenter.strings.generated.resources.action_hint_preview
+import org.churchpresenter.strings.generated.resources.action_hint_take
+import org.churchpresenter.strings.generated.resources.action_hint_next
+import org.churchpresenter.strings.generated.resources.action_hint_previous
+import org.churchpresenter.strings.generated.resources.action_hint_select_tab
+import org.churchpresenter.strings.generated.resources.action_hint_bible_order
+import org.churchpresenter.strings.generated.resources.action_hint_next_bible
+import org.churchpresenter.strings.generated.resources.action_hint_previous_bible
+import org.churchpresenter.strings.generated.resources.action_hint_swap_bibles
+import org.churchpresenter.strings.generated.resources.action_hint_search_bible
+import org.churchpresenter.strings.generated.resources.action_hint_show_passage
+import org.churchpresenter.strings.generated.resources.action_hint_show_song
+import org.churchpresenter.strings.generated.resources.action_hint_search_songs
+import org.churchpresenter.strings.generated.resources.action_hint_next_section
+import org.churchpresenter.strings.generated.resources.action_hint_previous_section
+import org.churchpresenter.strings.generated.resources.action_hint_song_title
+import org.churchpresenter.strings.generated.resources.action_hint_song_language_order
+import org.churchpresenter.strings.generated.resources.action_hint_next_song_language
+import org.churchpresenter.strings.generated.resources.action_hint_previous_song_language
+import org.churchpresenter.strings.generated.resources.action_hint_filter_songbook
+import org.churchpresenter.strings.generated.resources.action_hint_open_pictures
+import org.churchpresenter.strings.generated.resources.action_hint_show_pictures
+import org.churchpresenter.strings.generated.resources.action_hint_show_picture
+import org.churchpresenter.strings.generated.resources.action_hint_next_picture
+import org.churchpresenter.strings.generated.resources.action_hint_previous_picture
+import org.churchpresenter.strings.generated.resources.action_hint_slideshow_play
+import org.churchpresenter.strings.generated.resources.action_hint_slideshow_pause
+import org.churchpresenter.strings.generated.resources.action_hint_slideshow_toggle
+import org.churchpresenter.strings.generated.resources.action_hint_open_presentation
+import org.churchpresenter.strings.generated.resources.action_hint_show_presentation
+import org.churchpresenter.strings.generated.resources.action_hint_go_to_slide
+import org.churchpresenter.strings.generated.resources.action_hint_next_slide
+import org.churchpresenter.strings.generated.resources.action_hint_previous_slide
+import org.churchpresenter.strings.generated.resources.action_hint_presentation_play
+import org.churchpresenter.strings.generated.resources.action_hint_presentation_pause
+import org.churchpresenter.strings.generated.resources.action_hint_presentation_toggle
+import org.churchpresenter.strings.generated.resources.action_hint_presentation_blank
+import org.churchpresenter.strings.generated.resources.action_hint_presentation_clear
+import org.churchpresenter.strings.generated.resources.action_hint_presentation_loop
+import org.churchpresenter.strings.generated.resources.action_hint_wait
+import org.churchpresenter.strings.generated.resources.action_hint_macro
+import org.churchpresenter.strings.generated.resources.action_hint_wait_until
+import org.churchpresenter.strings.generated.resources.action_hint_wait_media
+import org.churchpresenter.strings.generated.resources.action_hint_wait_operator
+import org.churchpresenter.strings.generated.resources.action_hint_repeat
+import org.jetbrains.compose.resources.StringResource
+
+/** What a step of this kind does, in a sentence -- the action library's tooltip. */
+@Suppress("CyclomaticComplexMethod", "LongMethod") // One branch per kind of action, by design.
+val ActionKind.hint: StringResource
+    get() = when (this) {
+        ActionKind.OBS_SCENE -> Res.string.action_hint_obs_scene
+        ActionKind.ATEM_KEY -> Res.string.action_hint_atem_key
+        ActionKind.ATEM_MACRO -> Res.string.action_hint_atem_macro
+        ActionKind.COMPANION -> Res.string.action_hint_companion
+        ActionKind.LOWER_THIRD -> Res.string.action_hint_lower_third
+        ActionKind.MESSAGE -> Res.string.action_hint_message
+        ActionKind.PROP -> Res.string.action_hint_prop
+        ActionKind.TIMER -> Res.string.action_hint_timer
+        ActionKind.MEDIA -> Res.string.action_hint_media
+        ActionKind.CLEAR -> Res.string.action_hint_clear
+        ActionKind.CLEAR_GROUP -> Res.string.action_hint_clear_group
+        ActionKind.CLEAR_ALL -> Res.string.action_hint_clear_all
+        ActionKind.HOLD_SCREEN -> Res.string.action_hint_hold_screen
+        ActionKind.GO_LIVE -> Res.string.action_hint_go_live
+        ActionKind.PREVIEW -> Res.string.action_hint_preview
+        ActionKind.TAKE -> Res.string.action_hint_take
+        ActionKind.NEXT -> Res.string.action_hint_next
+        ActionKind.PREVIOUS -> Res.string.action_hint_previous
+        ActionKind.SELECT_TAB -> Res.string.action_hint_select_tab
+        ActionKind.BIBLE_ORDER -> Res.string.action_hint_bible_order
+        ActionKind.NEXT_BIBLE -> Res.string.action_hint_next_bible
+        ActionKind.PREVIOUS_BIBLE -> Res.string.action_hint_previous_bible
+        ActionKind.SWAP_BIBLES -> Res.string.action_hint_swap_bibles
+        ActionKind.SEARCH_BIBLE -> Res.string.action_hint_search_bible
+        ActionKind.SHOW_PASSAGE -> Res.string.action_hint_show_passage
+        ActionKind.SHOW_SONG -> Res.string.action_hint_show_song
+        ActionKind.SEARCH_SONGS -> Res.string.action_hint_search_songs
+        ActionKind.NEXT_SECTION -> Res.string.action_hint_next_section
+        ActionKind.PREVIOUS_SECTION -> Res.string.action_hint_previous_section
+        ActionKind.SONG_TITLE -> Res.string.action_hint_song_title
+        ActionKind.SONG_LANGUAGE_ORDER -> Res.string.action_hint_song_language_order
+        ActionKind.NEXT_SONG_LANGUAGE -> Res.string.action_hint_next_song_language
+        ActionKind.PREVIOUS_SONG_LANGUAGE -> Res.string.action_hint_previous_song_language
+        ActionKind.FILTER_SONGBOOK -> Res.string.action_hint_filter_songbook
+        ActionKind.OPEN_PICTURES -> Res.string.action_hint_open_pictures
+        ActionKind.SHOW_PICTURES -> Res.string.action_hint_show_pictures
+        ActionKind.SHOW_PICTURE -> Res.string.action_hint_show_picture
+        ActionKind.NEXT_PICTURE -> Res.string.action_hint_next_picture
+        ActionKind.PREVIOUS_PICTURE -> Res.string.action_hint_previous_picture
+        ActionKind.SLIDESHOW_PLAY -> Res.string.action_hint_slideshow_play
+        ActionKind.SLIDESHOW_PAUSE -> Res.string.action_hint_slideshow_pause
+        ActionKind.SLIDESHOW_TOGGLE -> Res.string.action_hint_slideshow_toggle
+        ActionKind.OPEN_PRESENTATION -> Res.string.action_hint_open_presentation
+        ActionKind.SHOW_PRESENTATION -> Res.string.action_hint_show_presentation
+        ActionKind.GO_TO_SLIDE -> Res.string.action_hint_go_to_slide
+        ActionKind.NEXT_SLIDE -> Res.string.action_hint_next_slide
+        ActionKind.PREVIOUS_SLIDE -> Res.string.action_hint_previous_slide
+        ActionKind.PRESENTATION_PLAY -> Res.string.action_hint_presentation_play
+        ActionKind.PRESENTATION_PAUSE -> Res.string.action_hint_presentation_pause
+        ActionKind.PRESENTATION_TOGGLE -> Res.string.action_hint_presentation_toggle
+        ActionKind.PRESENTATION_BLANK -> Res.string.action_hint_presentation_blank
+        ActionKind.PRESENTATION_CLEAR -> Res.string.action_hint_presentation_clear
+        ActionKind.PRESENTATION_LOOP -> Res.string.action_hint_presentation_loop
+        ActionKind.WAIT -> Res.string.action_hint_wait
+        ActionKind.MACRO -> Res.string.action_hint_macro
+        ActionKind.WAIT_UNTIL -> Res.string.action_hint_wait_until
+        ActionKind.WAIT_MEDIA -> Res.string.action_hint_wait_media
+        ActionKind.WAIT_OPERATOR -> Res.string.action_hint_wait_operator
+        ActionKind.REPEAT -> Res.string.action_hint_repeat
+    }

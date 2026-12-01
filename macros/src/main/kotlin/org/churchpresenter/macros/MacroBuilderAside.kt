@@ -48,6 +48,13 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ActionKind
 import org.churchpresenter.schedule.LocalActionChoices
 import org.churchpresenter.schedule.RowActionFields
+import org.churchpresenter.schedule.hint
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.TooltipArea
+import androidx.compose.foundation.TooltipPlacement
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Surface
+import androidx.compose.ui.unit.DpOffset
 import org.churchpresenter.schedule.SWITCHABLE_TABS
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.strings.generated.resources.macro_builder_add_tab_step
@@ -175,12 +182,14 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
                     modifier = Modifier.padding(start = 20.dp, top = 2.dp, bottom = 6.dp),
                 ) {
                     group.kinds.forEach { kind ->
-                        if (kind == ActionKind.SELECT_TAB) {
-                            TabChip(stringResource(kind.label), onAddAction)
-                        } else {
-                            val label = stringResource(kind.label)
-                            val add = stringResource(Res.string.macro_builder_add_action, label)
-                            LibraryChip(label, add) { onAdd(kind) }
+                        HintTooltip(stringResource(kind.hint)) {
+                            if (kind == ActionKind.SELECT_TAB) {
+                                TabChip(stringResource(kind.label), onAddAction)
+                            } else {
+                                val label = stringResource(kind.label)
+                                val add = stringResource(Res.string.macro_builder_add_action, label)
+                                LibraryChip(label, add) { onAdd(kind) }
+                            }
                         }
                     }
                 }
@@ -229,6 +238,38 @@ private fun FoldHeader(
         )
         Text(count, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.outline)
     }
+}
+
+/**
+ * What a library chip does, in a tooltip above it once the pointer rests there -- wrapped, as the
+ * longer ones run past a line.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun HintTooltip(hint: String, content: @Composable () -> Unit) {
+    TooltipArea(
+        tooltip = {
+            Surface(
+                color = MaterialTheme.colorScheme.inverseSurface,
+                shape = MaterialTheme.shapes.extraSmall,
+                tonalElevation = 4.dp,
+            ) {
+                Text(
+                    hint,
+                    color = MaterialTheme.colorScheme.inverseOnSurface,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.widthIn(max = HINT_MAX_WIDTH).padding(horizontal = 8.dp, vertical = 5.dp),
+                )
+            }
+        },
+        delayMillis = HINT_DELAY_MS,
+        tooltipPlacement = TooltipPlacement.ComponentRect(
+            anchor = Alignment.TopCenter,
+            alignment = Alignment.TopCenter,
+            offset = DpOffset(0.dp, -HINT_GAP),
+        ),
+        content = content,
+    )
 }
 
 /** The Switch tab chip: it opens the tabs, and the one picked is added as a step showing it. */
@@ -284,5 +325,8 @@ private fun LibraryChip(label: String, description: String, dropdown: Boolean = 
 }
 
 private val CHIP_HEIGHT = 26.dp
+private val HINT_MAX_WIDTH = 260.dp
+private val HINT_GAP = 6.dp
+private const val HINT_DELAY_MS = 400
 private val GROUP_HEADER_HEIGHT = 26.dp
 private const val COLLAPSED_ROTATION = -90f
