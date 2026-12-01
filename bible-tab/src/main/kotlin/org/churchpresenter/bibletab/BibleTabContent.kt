@@ -478,6 +478,9 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
 
 @Composable
 private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
+    // Kept with the tab, so a search's results are still there after the panel is folded or switched.
+    val webSearch = remember { WebSearchState() }
+    var showWebSearch by remember { mutableStateOf(false) }
     Box(Modifier.guideTarget(GuideTargets.BIBLE_HISTORY)) {
         BibleHistoryPanel(
             entries = viewModel.history,
@@ -502,6 +505,22 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
                 }
                 focusRequester.requestFocus()
             },
+            webSearch = { modifier ->
+                BibleWebSearchPane(
+                    state = webSearch,
+                    bibleName = viewModel.primaryBible.value?.getBibleTitle().orEmpty(),
+                    label = viewModel::webVerseLabel,
+                    // Selected, not sent: the operator reads it and goes live with the usual key.
+                    onOpen = { verse ->
+                        viewModel.selectVerseByCanonicalRef(verse.book, verse.chapter, verse.verse).also { found ->
+                            if (found) focusRequester.requestFocus()
+                        }
+                    },
+                    modifier = modifier,
+                )
+            },
+            showWeb = showWebSearch,
+            onShowWeb = { showWebSearch = it },
         )
     }
 }

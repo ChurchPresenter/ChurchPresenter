@@ -5031,4 +5031,17 @@
     <string name="song_editor_ok">OK</string>
     <string name="song_editor_no_preview">Type the words on the left and the selected slide shows here as the projector will show it.</string>
     <string name="song_search_not_found">No song found for "%1$s"</string>
+    <string name="bible_history_empty">Verses you put on screen are listed here.</string>
+    <string name="bible_web_search">Web search</string>
+    <string name="bible_web_topic">Topic</string>
+    <string name="bible_web_words">Words</string>
+    <string name="bible_web_hint_topic">A topic, such as forgiveness, fear or healing</string>
+    <string name="bible_web_hint_words">Words you remember, such as plans to prosper you</string>
+    <string name="bible_web_search_button">Search</string>
+    <string name="bible_web_none">Nothing found for "%1$s"</string>
+    <string name="bible_web_offline">The verse search sites could not be reached. Check the internet connection and try again.</string>
+    <string name="bible_web_not_in_bible">Not in %1$s</string>
+    <string name="bible_web_found_in">Found in %1$s</string>
+    <string name="bible_web_source_topic">Verses about a topic, from OpenBible.info. Click one to select it in your Bible.</string>
+    <string name="bible_web_source_words">Searched in KJV, NKJV, ESV, NLT, NASB, AMP, NET and MSG on bolls.life. Click one to select it in your Bible.</string>
 </resources>

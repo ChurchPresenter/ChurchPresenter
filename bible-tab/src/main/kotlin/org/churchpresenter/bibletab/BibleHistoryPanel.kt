@@ -45,6 +45,10 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_history
 import org.churchpresenter.strings.generated.resources.bible_history_clear
+import org.churchpresenter.strings.generated.resources.bible_history_empty
+import org.churchpresenter.strings.generated.resources.bible_web_search
+import org.churchpresenter.sharedui.composables.PaneTab
+import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_delete
@@ -56,7 +60,15 @@ import org.churchpresenter.sharedui.composables.bibleListCard
 
 private const val SELECTION_BAR_WIDTH = 4f
 
-@OptIn(ExperimentalFoundationApi::class)
+/** How tall the web search tab stands when open: room for the bar, a few results and the source line. */
+private val WEB_PANE_HEIGHT = 240.dp
+
+/**
+ * The card under the verse list: the verses shown this session and, beside them as a second tab,
+ * the web search for verses ([webSearch]). It folds away to its header with the arrow.
+ *
+ * Without [webSearch] it is the history alone, and has nothing to show until a verse has been.
+ */
 @Composable
 internal fun BibleHistoryPanel(
     entries: List<BibleViewModel.HistoryEntry>,
@@ -66,103 +78,176 @@ internal fun BibleHistoryPanel(
     onClear: () -> Unit,
     onEntryClick: (Int) -> Unit,
     onEntryDoubleClick: (Int) -> Unit,
+    webSearch: (@Composable (Modifier) -> Unit)? = null,
+    /** Whether the web search tab is the one open, rather than the history. */
+    showWeb: Boolean = false,
+    onShowWeb: (Boolean) -> Unit = {},
 ) {
-        if (entries.isEmpty()) return
+    if (entries.isEmpty() && webSearch == null) return
+    val web = webSearch != null && showWeb
     // Its own card under the verse card; the gap lives here so an empty history leaves none.
     Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).bibleListCard()) {
-            Row(
-                modifier = Modifier.fillMaxWidth()
-                    .clickable(onClick = onToggleExpanded)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = stringResource(Res.string.bible_history),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(start = 4.dp)
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                TooltipArea(
-                    tooltip = {
-                        Surface(
-                            color = MaterialTheme.colorScheme.inverseSurface,
-                            shape = MaterialTheme.shapes.extraSmall
-                        ) {
-                            Text(
-                                stringResource(Res.string.bible_history_clear),
-                                color = MaterialTheme.colorScheme.inverseOnSurface,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                    },
-                    tooltipPlacement = TooltipPlacement.ComponentRect(
-                        anchor = Alignment.BottomCenter,
-                        offset = DpOffset(0.dp, 4.dp)
-                    )
-                ) {
-                    KeyIconButton(onClick = onClear) {
-                        Icon(
-                            painter = painterResource(IconRes.drawable.ic_delete),
-                            contentDescription = stringResource(Res.string.bible_history_clear),
-                            modifier = Modifier.size(20.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+        PanelHeader(
+            expanded = expanded,
+            tabs = webSearch != null,
+            showWeb = web,
+            canClear = !web && entries.isNotEmpty(),
+            onToggleExpanded = onToggleExpanded,
+            // The open tab's own name folds the panel, as the History heading always did; the
+            // other tab's switches to it, unfolding the panel if it was folded.
+            onShowWeb = { open ->
+                if (open == web) {
+                    onToggleExpanded()
+                } else {
+                    onShowWeb(open)
+                    if (!expanded) onToggleExpanded()
+                }
+            },
+            onClear = onClear,
+        )
+        AnimatedVisibility(visible = expanded) {
+            if (web) {
+                webSearch(Modifier.fillMaxWidth().height(WEB_PANE_HEIGHT))
+            } else {
+                HistoryList(entries, selectedIndex, onEntryClick, onEntryDoubleClick)
+            }
+        }
+    }
+}
+
+/** The fold arrow, the title -- or the History and Web search tabs -- and Clear for the history. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun PanelHeader(
+    expanded: Boolean,
+    tabs: Boolean,
+    showWeb: Boolean,
+    canClear: Boolean,
+    onToggleExpanded: () -> Unit,
+    onShowWeb: (Boolean) -> Unit,
+    onClear: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .then(if (tabs) Modifier else Modifier.clickable(onClick = onToggleExpanded))
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
+            contentDescription = null,
+            modifier = Modifier.size(16.dp)
+                .then(if (tabs) Modifier.clickable(onClick = onToggleExpanded) else Modifier),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (tabs) {
+            Box(Modifier.padding(start = 6.dp)) {
+                PaneTabRow {
+                    PaneTab(stringResource(Res.string.bible_history), !showWeb) { onShowWeb(false) }
+                    PaneTab(stringResource(Res.string.bible_web_search), showWeb) { onShowWeb(true) }
                 }
             }
-            AnimatedVisibility(visible = expanded) {
-                val historyListState = rememberLazyListState()
-                LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
-                val markerColor = MaterialTheme.semantic.marker
-                Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
-                    LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
-                        itemsIndexed(entries) { idx, entry ->
-                            Text(
-                                text = buildAnnotatedString {
-                                    withStyle(
-                                        SpanStyle(
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.primary
-                                        )
-                                    ) { append(entry.displayText) }
-                                    append("  ${entry.verseText}")
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                modifier = Modifier.fillMaxWidth()
-                                    .background(
-                                        if (idx == selectedIndex) MaterialTheme.colorScheme.surfaceVariant
-                                        else if (idx % 2 == 0) MaterialTheme.colorScheme.surface
-                                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                                    )
-                                    .drawBehind {
-                                        if (idx == selectedIndex) {
-                                            drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
-                                        }
-                                    }
-                                    .initialPassCombinedClickable(
-                                        onClick = { onEntryClick(idx) },
-                                        onDoubleClick = { onEntryDoubleClick(idx) }
-                                    )
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+        } else {
+            Text(
+                text = stringResource(Res.string.bible_history),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 4.dp)
+            )
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        if (canClear) {
+            TooltipArea(
+                tooltip = {
+                    Surface(
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                        shape = MaterialTheme.shapes.extraSmall
+                    ) {
+                        Text(
+                            stringResource(Res.string.bible_history_clear),
+                            color = MaterialTheme.colorScheme.inverseOnSurface,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
-                    VerticalScrollbar(
-                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = historyListState)
+                },
+                tooltipPlacement = TooltipPlacement.ComponentRect(
+                    anchor = Alignment.BottomCenter,
+                    offset = DpOffset(0.dp, 4.dp)
+                )
+            ) {
+                KeyIconButton(onClick = onClear) {
+                    Icon(
+                        painter = painterResource(IconRes.drawable.ic_delete),
+                        contentDescription = stringResource(Res.string.bible_history_clear),
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
+    }
+}
+
+/** The verses shown this session, newest first; a click selects one, a double-click puts it live. */
+@Composable
+private fun HistoryList(
+    entries: List<BibleViewModel.HistoryEntry>,
+    selectedIndex: Int,
+    onEntryClick: (Int) -> Unit,
+    onEntryDoubleClick: (Int) -> Unit,
+) {
+    val historyListState = rememberLazyListState()
+    LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
+    val markerColor = MaterialTheme.semantic.marker
+    Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
+        if (entries.isEmpty()) {
+            Text(
+                stringResource(Res.string.bible_history_empty),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.Center),
+            )
+            return@Box
+        }
+        LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
+            itemsIndexed(entries) { idx, entry ->
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(
+                            SpanStyle(
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        ) { append(entry.displayText) }
+                        append("  ${entry.verseText}")
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    modifier = Modifier.fillMaxWidth()
+                        .background(
+                            if (idx == selectedIndex) MaterialTheme.colorScheme.surfaceVariant
+                            else if (idx % 2 == 0) MaterialTheme.colorScheme.surface
+                            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                        )
+                        .drawBehind {
+                            if (idx == selectedIndex) {
+                                drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
+                            }
+                        }
+                        .initialPassCombinedClickable(
+                            onClick = { onEntryClick(idx) },
+                            onDoubleClick = { onEntryDoubleClick(idx) }
+                        )
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        VerticalScrollbar(
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+            adapter = rememberScrollbarAdapter(scrollState = historyListState)
+        )
+    }
 }

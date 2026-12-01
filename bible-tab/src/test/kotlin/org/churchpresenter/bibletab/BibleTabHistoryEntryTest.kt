@@ -70,7 +70,7 @@ class BibleTabHistoryEntryTest {
     }
 
     @Test
-    fun `clearing history removes the panel`() = bibleTab { vm, _ ->
+    fun `clearing history empties the list`() = bibleTab { vm, _ ->
         goLiveWith(verseOne)
 
         actionButton("Clear").performClick()

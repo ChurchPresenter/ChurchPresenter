@@ -317,6 +317,7 @@ object BibleLabel {
     const val GO_LIVE = "Go Live"
     const val ADD_TO_SCHEDULE = "Add to Schedule"
     const val HISTORY = "History"
+    const val HISTORY_EMPTY = "Verses you put on screen are listed here."
     const val CROSS_REFS = "Refs"
     const val CROSS_REFS_EMPTY = "No cross references"
 
