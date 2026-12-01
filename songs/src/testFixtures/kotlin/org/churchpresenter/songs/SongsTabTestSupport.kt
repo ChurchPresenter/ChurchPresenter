@@ -228,6 +228,9 @@ fun songsTab(
         }
         val settings = AppSettings(
             keyboardShortcutSettings = KeyboardShortcutSettings(focusSearchOnTabOpen = focusSearchOnOpen),
+            // The classic tab, where a click or a step goes out: split browse, on by default for an
+            // operator, is driven by the tests about it, which turn it on.
+            songSplitBrowse = false,
         ).withSongsEverywhere(songSettings.copy(storageDirectory = dir.absolutePath))
             .let { if (hiddenCols != null) it.copy(songHiddenCols = hiddenCols) else it }
             .let { if (colOrder != null) it.copy(songColOrder = colOrder) else it }

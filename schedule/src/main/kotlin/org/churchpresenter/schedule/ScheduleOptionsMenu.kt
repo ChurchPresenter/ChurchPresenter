@@ -72,6 +72,14 @@ import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.StringResource
+import org.churchpresenter.strings.generated.resources.tooltip_go_live
+import org.churchpresenter.strings.generated.resources.tooltip_remove
+import org.churchpresenter.strings.generated.resources.tooltip_row_actions
+import org.churchpresenter.strings.generated.resources.tooltip_note
+import org.churchpresenter.strings.generated.resources.tooltip_move_down
+import org.churchpresenter.strings.generated.resources.tooltip_move_up
+import org.churchpresenter.strings.generated.resources.schedule_option_row_buttons
 
 private val OPTIONS_MENU_WIDTH = 300.dp
 
@@ -162,6 +170,8 @@ internal fun ScheduleOptionsButton(
                 )
                 if (button in OPTIONS_GROUP_ENDS) ContextMenuDivider()
             }
+            ContextMenuDivider()
+            ScheduleRowButtonsSection(LocalScheduleRowButtons.current)
         }
     }
 }
@@ -270,4 +280,32 @@ private fun scheduleToolbarButtonLabel(button: ScheduleToolbarButton): String = 
     ScheduleToolbarButton.ADD_LABEL -> stringResource(Res.string.add_label)
     ScheduleToolbarButton.PLANNING_CENTER -> stringResource(Res.string.planning_center_import_title)
     ScheduleToolbarButton.CALENDAR -> stringResource(Res.string.open_calendar_manager)
+}
+
+/** The buttons on each item, one switch apiece, under a header that can show them all again. */
+@Composable
+private fun ScheduleRowButtonsSection(rowButtons: ScheduleRowButtons) {
+    ToggleMenuHeader(
+        title = stringResource(Res.string.schedule_option_row_buttons),
+        shown = ScheduleRowButton.entries.count(rowButtons::shows),
+        total = ScheduleRowButton.entries.size,
+        onShowAll = { ScheduleRowButton.entries.filterNot(rowButtons::shows).forEach(rowButtons.onToggle) },
+    )
+    ScheduleRowButton.entries.forEach { button ->
+        ToggleMenuItem(
+            label = stringResource(scheduleRowButtonLabel(button)),
+            checked = rowButtons.shows(button),
+            onCheckedChange = { rowButtons.onToggle(button) },
+            modifier = Modifier.testTag(button.menuTag),
+        )
+    }
+}
+
+private fun scheduleRowButtonLabel(button: ScheduleRowButton): StringResource = when (button) {
+    ScheduleRowButton.MOVE_UP -> Res.string.tooltip_move_up
+    ScheduleRowButton.MOVE_DOWN -> Res.string.tooltip_move_down
+    ScheduleRowButton.NOTE -> Res.string.tooltip_note
+    ScheduleRowButton.CUE_ACTIONS -> Res.string.tooltip_row_actions
+    ScheduleRowButton.REMOVE -> Res.string.tooltip_remove
+    ScheduleRowButton.GO_LIVE -> Res.string.tooltip_go_live
 }

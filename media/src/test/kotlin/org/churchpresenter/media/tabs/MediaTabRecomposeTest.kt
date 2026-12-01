@@ -75,7 +75,7 @@ class MediaTabRecomposeTest {
         val firstAdds = mutableListOf<String>()
         val secondAdds = mutableListOf<String>()
         var chooser by mutableStateOf(firstChooser)
-        var settings by mutableStateOf(AppSettings())
+        var settings by mutableStateOf(AppSettings(mediaSplitBrowse = false))
         var output by mutableStateOf(FakeMediaOutput())
         var onAdd by mutableStateOf<(String, String, String, String) -> Unit>({ url, _, _, _ -> firstAdds += url })
         var onSave by mutableStateOf<((String, String, String) -> Unit)?>(null)
@@ -101,7 +101,7 @@ class MediaTabRecomposeTest {
         }
         waitForIdle()
         chooser = secondChooser
-        settings = AppSettings().copy(mediaStorageDirectory = dir.path)
+        settings = AppSettings(mediaSplitBrowse = false).copy(mediaStorageDirectory = dir.path)
         output = FakeMediaOutput()
         onAdd = { url, _, _, _ -> secondAdds += url }
         onSave = { _, _, _ -> }

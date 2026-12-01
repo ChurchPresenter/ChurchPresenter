@@ -86,7 +86,7 @@ class PresentationTabOptionsTest {
         remoteDialog: @Composable (() -> Unit) -> Unit = {},
         block: ComposeUiTest.(Harness) -> Unit,
     ) {
-        val settings = AppSettings()
+        val settings = AppSettings(presentationSplitBrowse = false)
         val vm = PresentationViewModel(settings)
         val calls = Calls()
         val harness = Harness(vm, calls, output)

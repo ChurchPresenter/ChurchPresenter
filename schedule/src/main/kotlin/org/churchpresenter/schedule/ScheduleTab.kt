@@ -17,6 +17,7 @@ import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -123,6 +124,8 @@ fun ScheduleTab(
     onHighlightLiveChange: (Boolean) -> Unit = {},
     hiddenToolbarButtons: Set<String> = emptySet(),
     onToggleToolbarButton: (ScheduleToolbarButton) -> Unit = {},
+    /** The buttons on each item the operator has turned off, and the menu's switch for each. */
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons(),
     toolbarIconSize: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
     onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit = {},
     /** The Planning Center import dialog, which the app supplies; shown while `isVisible`. */
@@ -152,6 +155,8 @@ fun ScheduleTab(
     val density = scheduleDensityFor(itemZoomPercent)
     val fileDrop = rememberScheduleFileDrop(viewModel)
 
+    // The item buttons the operator has turned off, read by each row and by the options menu.
+    CompositionLocalProvider(LocalScheduleRowButtons provides rowButtons) {
     Column(modifier = modifier.fillMaxSize()) {
         ScheduleHeader(
             itemCount = scheduleItems.count { it !is ScheduleItem.LabelItem },
@@ -227,6 +232,7 @@ fun ScheduleTab(
         )
 
         planningCenterImport(showPlanningCenterImport) { showPlanningCenterImport = false }
+    }
     }
 }
 

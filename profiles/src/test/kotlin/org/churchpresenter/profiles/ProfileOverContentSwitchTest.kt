@@ -58,21 +58,23 @@ class ProfileOverContentSwitchTest {
             .config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { it.text }
 
     @Test
-    fun `all three are offered, off, on a profile showing everything`() = page(OutputProfile(id = "p")) { current ->
-        assertTrue(offered(lowerThird) && offered(announcements) && offered(captions))
-        val profile = current()
-        assertFalse(profile.lowerThirdOverContent || profile.announcementsOverContent || profile.captionsOverContent)
-    }
+    fun `all three are offered on a profile showing everything, only announcements on`() =
+        page(OutputProfile(id = "p")) { current ->
+            assertTrue(offered(lowerThird) && offered(announcements) && offered(captions))
+            val profile = current()
+            assertFalse(profile.lowerThirdOverContent || profile.captionsOverContent)
+            assertTrue(profile.announcementsOverContent, "an announcement goes over the content by default")
+        }
 
     @Test
     fun `each switch stores its own setting`() = page(OutputProfile(id = "p")) { current ->
         onAllNodesWithText(lowerThird)[0].performScrollTo().performClick()
         waitForIdle()
         assertTrue(current().lowerThirdOverContent)
-        assertFalse(current().announcementsOverContent)
+        assertTrue(current().announcementsOverContent)
         onAllNodesWithText(announcements)[0].performScrollTo().performClick()
         waitForIdle()
-        assertTrue(current().announcementsOverContent)
+        assertFalse(current().announcementsOverContent)
         onAllNodesWithText(captions)[0].performScrollTo().performClick()
         waitForIdle()
         assertTrue(current().captionsOverContent)

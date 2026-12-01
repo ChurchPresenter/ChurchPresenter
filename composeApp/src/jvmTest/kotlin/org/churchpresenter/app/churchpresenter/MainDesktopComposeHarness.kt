@@ -82,8 +82,14 @@ abstract class MainDesktopComposeHarness {
         File(System.getProperty("user.home"), ".churchpresenter/autosave_schedule.tmp").delete()
     }
 
-    protected fun settings(): AppSettings =
-        AppSettings(songSettings = SongSettings(storageDirectory = dir.absolutePath))
+    // The classic tabs, where a click goes out: split view, on by default, has tests of its own.
+    protected fun settings(): AppSettings = AppSettings(
+        songSplitBrowse = false,
+        picturesSplitBrowse = false,
+        presentationSplitBrowse = false,
+        mediaSplitBrowse = false,
+        songSettings = SongSettings(storageDirectory = dir.absolutePath),
+    )
 
     /** A folder of real images, so the picture paths do their work instead of exiting early. */
     protected fun pictureFolder(): File {

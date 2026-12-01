@@ -72,13 +72,13 @@ data class AppSettings(
     /** Whether songs open in the simplified editor (title, author and one lyrics box) rather than the full one. */
     val simpleSongEditor: Boolean = false,
     /** Whether the Songs tab keeps the live song's sections in a column of their own while another is browsed. */
-    val songSplitBrowse: Boolean = false,
+    val songSplitBrowse: Boolean = true,
     /** Whether the Pictures tab previews a picture before it goes live, with what is live beside it. */
-    val picturesSplitBrowse: Boolean = false,
+    val picturesSplitBrowse: Boolean = true,
     /** Whether the Presentation tab previews a slide before it goes live, with what is live beside it. */
-    val presentationSplitBrowse: Boolean = false,
+    val presentationSplitBrowse: Boolean = true,
     /** Whether the Media tab previews a file before it plays on screen, with what is playing beside it. */
-    val mediaSplitBrowse: Boolean = false,
+    val mediaSplitBrowse: Boolean = true,
     /**
      * How the main window arranges its panels: [Constants.MAIN_LAYOUT_COLUMNS] (schedule, tabs and
      * live preview side by side, as it always was) or [Constants.MAIN_LAYOUT_STACKED] (schedule and
@@ -133,6 +133,8 @@ data class AppSettings(
      * brought to the same starting point by the migration to schema 11.
      */
     val hiddenScheduleButtons: Set<String> = setOf("CALENDAR"),
+    /** The buttons on each schedule item the operator has turned off, by `ScheduleRowButton` name. */
+    val hiddenScheduleRowButtons: Set<String> = emptySet(),
     val previewPanelWidthDp: Int = 280,
     val previewPanelCollapsed: Boolean = false,
     val maximizedLayout: WindowLayoutSettings = WindowLayoutSettings(),
@@ -244,6 +246,6 @@ data class AppSettings(
          * Purely *additive* fields need no bump: `ignoreUnknownKeys` plus a default already handles
          * those in both directions.
          */
-        const val CURRENT_SETTINGS_VERSION = 27
+        const val CURRENT_SETTINGS_VERSION = 28
     }
 }
