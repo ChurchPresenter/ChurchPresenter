@@ -60,7 +60,7 @@ class RowActionStepDetailTest {
         assertEquals(
             listOf(
                 "intro.mp4", "song.mp3", "1:30", "+10 s", "-5.5 s", "40%", "On", "Off", "Toggle", "Fill", "ODD",
-                "Welcome", "#FF0000", "None", "#112233", "Top Left", "Odd", "Fade", "3", "30 s", "8.5 s",
+                "Welcome", "#FF0000", "None", "#112233", "#FF000000", "Top Left", "Odd", "Fade", "3", "30 s", "8.5 s",
                 "Arial · 24", "", "10:30", "Ready?", "Until stopped", "3 times", "",
             ),
             details(
@@ -71,6 +71,7 @@ class RowActionStepDetailTest {
                     Action.MediaLoop(), Action.MediaScale("FILL"), Action.MediaScale("ODD"),
                     Action.ShowAnnouncement("Welcome"), Action.AnnouncementTextColor("#FF0000"),
                     Action.AnnouncementBackground(), Action.AnnouncementBackground("#112233"),
+                    Action.AnnouncementBackground("#FF000000"),
                     Action.AnnouncementPosition("Top Left"), Action.AnnouncementAlignment("Odd"),
                     Action.AnnouncementAnimation("FADE"), Action.AnnouncementLoops(3), Action.AnnouncementShowFor(30),
                     Action.AnnouncementSpeed(8.5), Action.AnnouncementFont("Arial", 24), Action.AnnouncementFont(),
@@ -82,13 +83,13 @@ class RowActionStepDetailTest {
     }
 
     @Test
-    fun `an announcement detail of another step is blank`() {
-        var shown: String? = null
+    fun `an announcement detail of another step is blank, as is a playback that keeps every setting`() {
+        var shown: List<String> = emptyList()
         runComposeUiTest {
-            setContent { shown = announcementDetail(Action.ClearAll) }
+            setContent { shown = listOf(announcementDetail(Action.ClearAll), playbackSummary(Playback())) }
             waitForIdle()
         }
-        assertEquals("", shown)
+        assertEquals(listOf("", ""), shown)
     }
 
     @Test

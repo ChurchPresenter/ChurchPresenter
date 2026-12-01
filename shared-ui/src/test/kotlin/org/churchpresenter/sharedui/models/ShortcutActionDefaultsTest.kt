@@ -151,4 +151,14 @@ class ShortcutActionDefaultsTest {
         assertEquals(ShortcutScope.TABS, ShortcutAction.GO_LIVE.scope)
         assertEquals(ShortcutScope.TABS, ShortcutAction.SWITCH_SEARCH_LIVE.scope)
     }
+
+    @Test
+    fun `the macro and clear-group key lists hold the keys themselves, slot 1 first`() {
+        // Built while the enum was still being made, they once held nulls, and no key ever matched.
+        assertEquals(ShortcutAction.MACRO_1, MACRO_ACTIONS.first())
+        assertEquals(ShortcutAction.MACRO_12, MACRO_ACTIONS.last())
+        assertEquals(12, MACRO_ACTIONS.filterNotNull().size)
+        assertEquals(ShortcutAction.CLEAR_GROUP_1, CLEAR_GROUP_ACTIONS.first())
+        assertEquals(9, CLEAR_GROUP_ACTIONS.filterNotNull().size)
+    }
 }

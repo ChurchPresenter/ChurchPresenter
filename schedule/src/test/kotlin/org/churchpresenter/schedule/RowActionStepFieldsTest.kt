@@ -5,7 +5,12 @@ package org.churchpresenter.schedule
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
@@ -13,6 +18,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -24,6 +30,7 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.showcontrol.Action
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** The step editors for Bible, song, picture, presentation, media, announcement and wait steps. */
 class RowActionStepFieldsTest {
@@ -83,10 +90,12 @@ class RowActionStepFieldsTest {
         editor(listOf(Action.BibleOrder(listOf("kjv.spb")))) { seen ->
             pick("Bible 2", "RST")
             assertEquals(listOf(Action.BibleOrder(listOf("kjv.spb", "rst.spb"))), save(seen))
+            pick("Bible 1", "NKJV")
+            assertEquals(listOf(Action.BibleOrder(listOf("nkjv.spb", "rst.spb"))), save(seen))
             pick("Bible 1", "RST")
-            assertEquals(listOf(Action.BibleOrder(listOf("rst.spb", "kjv.spb"))), save(seen))
+            assertEquals(listOf(Action.BibleOrder(listOf("rst.spb"))), save(seen), "a pick already set moves here")
             pick("Bible 1", "None")
-            assertEquals(listOf(Action.BibleOrder(listOf("kjv.spb"))), save(seen))
+            assertEquals(listOf(Action.BibleOrder(emptyList())), save(seen))
         }
 
     @Test
@@ -148,10 +157,16 @@ class RowActionStepFieldsTest {
     }
 
     @Test
-    fun `a song search is typed`() = editor(listOf(Action.SearchSongs())) { seen ->
-        type("Search", "love")
-        assertEquals(listOf(Action.SearchSongs("love")), save(seen))
-    }
+    fun `a song search is typed, a tab picked, and a macro not on offer typed`() =
+        editor(listOf(Action.SearchSongs(), Action.SelectTab("BIBLE"), Action.RunMacro(""))) { seen ->
+            type("Search", "love")
+            pick("Tab", "Songs")
+            type("Macro name", "Walk in")
+            assertEquals(
+                listOf(Action.SearchSongs("love"), Action.SelectTab("SONGS"), Action.RunMacro("Walk in")),
+                save(seen),
+            )
+        }
 
     @Test
     fun `picture steps take a folder, a picture counted from one, and a slideshow's playback`() = editor(
@@ -188,7 +203,7 @@ class RowActionStepFieldsTest {
     fun `presentation steps take a deck, a slide, playback, blank and loop`() = editor(
         listOf(
             Action.OpenPresentation(), Action.GoToSlide(), Action.PlayPresentation(),
-            Action.PresentationBlank(), Action.PresentationLoop(),
+            Action.PresentationBlank(),
         ),
     ) { seen ->
         type("Presentation", "/decks/talk.pptx")
@@ -196,27 +211,34 @@ class RowActionStepFieldsTest {
         type("Seconds a slide", "2.5")
         pick("Blank", "On")
         pick("Loop", "Off")
+        assertEquals(Action.PlayPresentation(loop = false, interval = 2.5), save(seen)[2])
+        pick("Loop", "As set in the tab")
         assertEquals(
             listOf(
                 Action.OpenPresentation("/decks/talk.pptx"), Action.GoToSlide(6),
                 Action.PlayPresentation(interval = 2.5), Action.PresentationBlank(on = true),
-                Action.PresentationLoop(on = false),
             ),
             save(seen),
         )
     }
 
     @Test
-    fun `a deck shown live takes its file`() = editor(listOf(Action.ShowPresentation())) { seen ->
-        type("Presentation", "/decks/a.pdf")
-        assertEquals(listOf(Action.ShowPresentation("/decks/a.pdf")), save(seen))
-    }
+    fun `a deck shown live takes its file, and a deck loop is switched`() =
+        editor(listOf(Action.ShowPresentation(), Action.PresentationLoop())) { seen ->
+            type("Presentation", "/decks/a.pdf")
+            pick("Loop", "Off")
+            assertEquals(
+                listOf(Action.ShowPresentation("/decks/a.pdf"), Action.PresentationLoop(on = false)),
+                save(seen),
+            )
+            pick("Loop", "Toggle")
+            assertEquals(Action.PresentationLoop(), save(seen)[1])
+        }
 
     @Test
     fun `media steps take a file, a time, a volume, switches and a scale`() = editor(
         listOf(
-            Action.OpenMedia(), Action.MediaSeek(), Action.MediaVolume(), Action.MediaMute(),
-            Action.MediaSubtitles(), Action.MediaLoop(), Action.MediaScale(),
+            Action.OpenMedia(), Action.MediaSeek(), Action.MediaVolume(), Action.MediaMute(), Action.MediaSubtitles(),
         ),
     ) { seen ->
         type("Media file", "/media/intro.mp4")
@@ -227,17 +249,22 @@ class RowActionStepFieldsTest {
         type("Volume (0–100)", "150")
         pick("Mute", "On")
         pick("Subtitles", "Off")
-        pick("Loop", "On")
-        pick("Scale", "Stretch")
         assertEquals(
             listOf(
                 Action.OpenMedia("/media/intro.mp4"), Action.MediaSeek(90.0), Action.MediaVolume(100),
-                Action.MediaMute(on = true), Action.MediaSubtitles(on = false), Action.MediaLoop(on = true),
-                Action.MediaScale("STRETCH"),
+                Action.MediaMute(on = true), Action.MediaSubtitles(on = false),
             ),
             save(seen),
         )
     }
+
+    @Test
+    fun `a media loop is switched and a scale picked`() =
+        editor(listOf(Action.MediaLoop(), Action.MediaScale())) { seen ->
+            pick("Loop", "On")
+            pick("Scale", "Stretch")
+            assertEquals(listOf(Action.MediaLoop(on = true), Action.MediaScale("STRETCH")), save(seen))
+        }
 
     @Test
     fun `a skip goes either way, and a shown file is typed`() =
@@ -275,7 +302,9 @@ class RowActionStepFieldsTest {
         pick("Position", "Top Left")
         pick("Alignment", "Right")
         pick("Animation", "Fade")
+        type("Loops (0 = until cleared)", "x")
         type("Loops (0 = until cleared)", "150")
+        type("Seconds (0 = until cleared)", "x")
         type("Seconds (0 = until cleared)", "30")
         type("Seconds a pass", "0")
         type("Seconds a pass", "8.5")
@@ -325,17 +354,104 @@ class RowActionStepFieldsTest {
             pick("Underline", "On")
             pick("Shadow", "Off")
             assertEquals(
-                listOf(Action.AnnouncementFont("Arial", 24, bold = true, italic = false, underline = true, shadow = false)),
+                listOf(
+                    Action.AnnouncementFont("Arial", 24, bold = true, italic = false, underline = true, shadow = false),
+                ),
                 save(seen),
             )
             type("Font (blank keeps)", "")
             type("Size (blank keeps)", "0")
+            type("Size (blank keeps)", "x")
             pick("Bold", "As set in the tab")
             assertEquals(
                 listOf(Action.AnnouncementFont(italic = false, underline = true, shadow = false)),
                 save(seen),
             )
         }
+
+    @Test
+    fun `the draft starts over when the row's actions change`() = runComposeUiTest {
+        var actions by mutableStateOf(listOf<Action>(Action.SearchBible("grace")))
+        var saved: List<Action>? = null
+        setContent {
+            MaterialTheme {
+                Box(Modifier.size(900.dp, 900.dp)) {
+                    RowActionsDialogContent(song, actions, listOf(song), choices, { saved = it }, {})
+                }
+            }
+        }
+        onNodeWithText("grace").assertExists()
+        actions = listOf(Action.SearchBible("mercy"))
+        waitForIdle()
+        onNodeWithText("mercy").assertExists()
+        onNodeWithTag(ROW_ACTIONS_SAVE_TAG).performClick()
+        waitForIdle()
+        assertEquals(listOf(Action.SearchBible("mercy")), saved)
+    }
+
+    @Composable
+    private fun Host(action: Action, tick: Int, onChange: (Action) -> Unit) {
+        Text("tick $tick")
+        // A new callback each tick: the fields redraw with the same step and a new way to report it.
+        val report: (Action) -> Unit = { onChange(if (tick < 0) Action.NextItem else it) }
+        SlideFields(action, report)
+        MediaFields(action, report)
+        AnnouncementFields(action, report)
+        RowActionFields(action, choices, listOf(song), report)
+    }
+
+    @Test
+    fun `a step's fields follow its action as it changes, and redraw unchanged`() = runComposeUiTest {
+        val steps = listOf(
+            "Folder" to listOf(Action.OpenPictures("/a"), Action.OpenPictures("/b")),
+            "Folder" to listOf(Action.ShowPictures("/a"), Action.ShowPictures("/b")),
+            "Presentation" to listOf(Action.OpenPresentation("/a"), Action.OpenPresentation("/b")),
+            "Presentation" to listOf(Action.ShowPresentation("/a"), Action.ShowPresentation("/b")),
+            "Picture" to listOf(Action.ShowPicture(1), Action.ShowPicture(2)),
+            "Slide" to listOf(Action.GoToSlide(1), Action.GoToSlide(2)),
+            "Seconds a picture" to listOf(Action.PlaySlideshow(interval = 1.0), Action.PlaySlideshow(interval = 2.0)),
+            "Seconds a slide" to
+                listOf(Action.PlayPresentation(interval = 1.0), Action.PlayPresentation(interval = 2.0)),
+            "Blank" to listOf(Action.PresentationBlank(true), Action.PresentationBlank(false)),
+            "Loop" to listOf(Action.PresentationLoop(true), Action.PresentationLoop(false)),
+            "Media file" to listOf(Action.OpenMedia("/a"), Action.OpenMedia("/b")),
+            "Media file" to listOf(Action.ShowMedia("/a"), Action.ShowMedia("/b")),
+            "Time (1:30 or seconds)" to listOf(Action.MediaSeek(1.0), Action.MediaSeek(2.0)),
+            "Seconds (negative goes back)" to listOf(Action.MediaSeek(1.0, true), Action.MediaSeek(2.0, true)),
+            "Volume (0–100)" to listOf(Action.MediaVolume(10), Action.MediaVolume(20)),
+            "Mute" to listOf(Action.MediaMute(true), Action.MediaMute(false)),
+            "Subtitles" to listOf(Action.MediaSubtitles(true), Action.MediaSubtitles(false)),
+            "Loop" to listOf(Action.MediaLoop(true), Action.MediaLoop(false)),
+            "Scale" to listOf(Action.MediaScale("FIT"), Action.MediaScale("FILL")),
+            "Text (blank keeps the tab's)" to listOf(Action.ShowAnnouncement("a"), Action.ShowAnnouncement("b")),
+            "Color" to listOf(Action.AnnouncementTextColor("#111111"), Action.AnnouncementTextColor("#222222")),
+            "Color" to listOf(Action.AnnouncementBackground("#111111"), Action.AnnouncementBackground("#222222")),
+            "Position" to listOf(Action.AnnouncementPosition("Center"), Action.AnnouncementPosition("Top Left")),
+            "Alignment" to listOf(Action.AnnouncementAlignment("Left"), Action.AnnouncementAlignment("Right")),
+            "Animation" to listOf(Action.AnnouncementAnimation("FADE"), Action.AnnouncementAnimation("NONE")),
+            "Loops (0 = until cleared)" to listOf(Action.AnnouncementLoops(1), Action.AnnouncementLoops(2)),
+            "Seconds (0 = until cleared)" to listOf(Action.AnnouncementShowFor(1), Action.AnnouncementShowFor(2)),
+            "Seconds a pass" to listOf(Action.AnnouncementSpeed(1.0), Action.AnnouncementSpeed(2.0)),
+            "Font (blank keeps)" to listOf(Action.AnnouncementFont("A"), Action.AnnouncementFont("B")),
+            "Bible 1" to listOf(Action.BibleOrder(listOf("kjv.spb")), Action.BibleOrder(listOf("rst.spb"))),
+            "Language 1" to listOf(Action.SongLanguageOrder(listOf(0)), Action.SongLanguageOrder(listOf(1))),
+            "Songbook" to listOf(Action.FilterSongbook("Hymns"), Action.FilterSongbook("Psalms")),
+        )
+        var action by mutableStateOf<Action>(Action.NextItem)
+        var tick by mutableStateOf(0)
+        var changed: Action? = null
+        setContent { MaterialTheme { Host(action, tick) { changed = it } } }
+        steps.forEach { (label, pair) ->
+            pair.forEach { step ->
+                action = step
+                waitForIdle()
+                tick++
+                waitForIdle()
+                assertTrue(onAllNodesWithTag(rowActionFieldTag(label)).fetchSemanticsNodes().isNotEmpty(), label)
+            }
+        }
+        assertEquals(null, changed, "drawing a step changes nothing")
+    }
 
     @Test
     fun `the add menu offers dev-only steps only in dev mode`() {
@@ -346,13 +462,16 @@ class RowActionStepFieldsTest {
             ActionKind.entries.filter { it.devOnly }.forEach {
                 onNodeWithTag(addActionKindTag(it)).assertDoesNotExist()
             }
+            onNodeWithText("Close").performClick()
+            waitForIdle()
+            onNodeWithTag(addActionKindTag(ActionKind.WAIT)).assertDoesNotExist()
         }
-        editor(emptyList(), devMode = true) { seen ->
+        editor(emptyList(), devMode = true) {
             onNodeWithTag(ROW_ACTIONS_ADD_TAG).performClick()
             waitForIdle()
-            onNodeWithTag(addActionKindTag(ActionKind.TAKE)).performClick()
-            waitForIdle()
-            assertEquals(listOf(Action.Take()), save(seen))
+            ActionKind.entries.filter { it.devOnly }.forEach {
+                onNodeWithTag(addActionKindTag(it)).assertExists()
+            }
         }
     }
 }

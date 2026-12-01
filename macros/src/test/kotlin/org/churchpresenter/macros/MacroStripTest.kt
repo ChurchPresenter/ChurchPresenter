@@ -99,17 +99,19 @@ class MacroStripTest {
         assertEquals(listOf(false), seen.builder)
     }
 
+    private fun ComposeUiTest.hover(description: String) {
+        onNodeWithContentDescription(description).performMouseInput { moveTo(center) }
+        mainClock.advanceTimeBy(1_000)
+    }
+
     @Test
     fun `a key and the pen name themselves in a tooltip under the pointer`() =
         strip(MacroDeckRuns(null, null, null)) {
-            onNodeWithContentDescription(text(Res.string.macros_deck_run, "Walk in")).performMouseInput { moveTo(center) }
-            mainClock.advanceTimeBy(1_000)
+            hover(text(Res.string.macros_deck_run, "Walk in"))
             onNodeWithText("Walk in  ·  ⌃⌥1").assertExists()
-            onNodeWithContentDescription(text(Res.string.macros_deck_run, "Sermon")).performMouseInput { moveTo(center) }
-            mainClock.advanceTimeBy(1_000)
+            hover(text(Res.string.macros_deck_run, "Sermon"))
             onNodeWithText("Sermon").assertExists()
-            onNodeWithContentDescription(text(Res.string.macros_deck_open_builder)).performMouseInput { moveTo(center) }
-            mainClock.advanceTimeBy(1_000)
+            hover(text(Res.string.macros_deck_open_builder))
             onNodeWithText(text(Res.string.macros_deck_open_builder)).assertExists()
         }
 
