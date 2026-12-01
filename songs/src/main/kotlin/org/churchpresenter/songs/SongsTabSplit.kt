@@ -32,6 +32,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import kotlin.math.roundToInt
+import org.churchpresenter.sharedui.composables.DragHandle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableFloatStateOf
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.composables.BibleListRowShape
@@ -126,9 +131,26 @@ internal fun SongsTabController.SongLiveColumn(row: RowScope) = with(row) {
     LaunchedEffect(liveIndex, song.songId) {
         if (liveIndex in sections.indices) listState.animateScrollToItem(liveIndex)
     }
+    // Followed while the edge is dragged and saved when it is let go, as the Bible's Live pane is.
+    val savedWidth = appSettings.songLiveColumnWidthDp
+    var widthDp by remember(savedWidth) { mutableFloatStateOf(savedWidth.toFloat()) }
+    val density = LocalDensity.current
+    DragHandle(
+        modifier = Modifier.testTag(SONG_LIVE_RESIZE_TAG),
+        onDragEnd = {
+            val width = widthDp.roundToInt()
+            onSettingsChange { it.copy(songLiveColumnWidthDp = width) }
+        },
+    ) { deltaPx ->
+        // The handle is the column's left edge: dragged left, the column widens -- but never so far
+        // that the song list beside the lyrics is squeezed below a usable width.
+        val roomDp = (rowTotalWidth - lyricsPanelPx) / density.density - SONG_LIST_MIN_DP
+        val maxDp = roomDp.coerceIn(LIVE_COLUMN_MIN_DP, LIVE_COLUMN_MAX_DP)
+        widthDp = (widthDp - deltaPx / density.density).coerceIn(LIVE_COLUMN_MIN_DP, maxDp)
+    }
     Column(
         modifier = Modifier
-            .width(LIVE_COLUMN_WIDTH)
+            .width(widthDp.dp)
             .fillMaxHeight()
             .padding(top = 4.dp, end = 4.dp, bottom = 4.dp)
             .liveColumnCard(),
@@ -210,5 +232,10 @@ private fun LiveSectionRow(
     }
 }
 
-private val LIVE_COLUMN_WIDTH = 240.dp
+private const val LIVE_COLUMN_MIN_DP = 150f
+
+/** Test handle for the Live column's resizing edge. */
+internal const val SONG_LIVE_RESIZE_TAG = "song_live_resize"
+private const val LIVE_COLUMN_MAX_DP = 600f
+private const val SONG_LIST_MIN_DP = 220f
 private const val PREVIEW_LINES = 2

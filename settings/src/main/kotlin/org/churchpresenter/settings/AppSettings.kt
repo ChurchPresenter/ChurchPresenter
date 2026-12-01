@@ -176,6 +176,8 @@ data class AppSettings(
     val instanceLink: InstanceLinkSettings = InstanceLinkSettings(),
     val songFavorites: List<String> = emptyList(),
     val songFavoritesPanelHeightDp: Int = 120,
+    /** The Songs tab's split-view Live column, as wide as its left edge was dragged, in dp. */
+    val songLiveColumnWidthDp: Int = 240,
     /** The Bible tab's History and Web search panel, as tall as its top edge was dragged, in dp. */
     val bibleBottomPanelHeightDp: Int = 200,
     val songBpm: Map<String, Int> = emptyMap(), // songId -> metronome BPM (0 = off), not stored in the .song file
