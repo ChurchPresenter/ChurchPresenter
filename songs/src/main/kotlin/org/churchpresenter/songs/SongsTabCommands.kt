@@ -49,10 +49,14 @@ private fun SongsTabController.stepLine(forward: Boolean) {
 internal fun SongsTabController.sectionLabelled(label: String): Int? {
     val wanted = label.trim()
     if (wanted.isEmpty()) return null
-    val sections = viewModel.getLyricSections()
-    return sections.indexOfFirst { it.labelName.trim().equals(wanted, ignoreCase = true) }.takeIf { it >= 0 }
-        ?: sections.indexOfFirst { it.labelName.trim().startsWith(wanted, ignoreCase = true) }.takeIf { it >= 0 }
+    val names = viewModel.getLyricSections().map { sectionName(it.header ?: it.labelName) }
+    return names.indexOfFirst { it.equals(wanted, ignoreCase = true) }.takeIf { it >= 0 }
+        ?: names.indexOfFirst { it.startsWith(wanted, ignoreCase = true) }.takeIf { it >= 0 }
 }
+
+/** A section header as it is named: `[Verse 2]` or `Chorus:` reads `Verse 2` and `Chorus`. */
+internal fun sectionName(header: String): String =
+    header.trim().removePrefix("[").removeSuffix(":").removeSuffix("]").trim()
 
 /**
  * [order] with the languages below [available] -- the ones the song has -- turned a place among

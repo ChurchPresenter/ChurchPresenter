@@ -241,4 +241,23 @@ class RowActionMoreStepFieldsTest {
             shown,
         )
     }
+
+    @Test
+    fun `what is not a number is not taken, and keeps the step as it was`() = editor(
+        listOf(
+            Action.TransposeChords(), Action.PlaySound(), Action.AtemAux(), Action.FadeVolume(),
+            Action.SendMidi(),
+        ),
+    ) { seen ->
+        type("Semitones (negative goes down)", "up")
+        type("Volume (0–100)", "loud")
+        type("Input (1 = Camera 1)", "cam")
+        type("Volume to (0–100)", "x")
+        type("Over (seconds)", "soon")
+        type("Channel", "ch")
+        assertEquals(
+            listOf(Action.TransposeChords(), Action.PlaySound(), Action.AtemAux(), Action.FadeVolume(), Action.SendMidi()),
+            save(seen),
+        )
+    }
 }

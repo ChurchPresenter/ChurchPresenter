@@ -129,4 +129,11 @@ class SongsTabCommandsTest {
         assertEquals(vm.selectedLineIndex.value, reports.lineIndex)
         assertTrue(vm.selectedLineIndex.value <= stepped)
     }
+
+    @Test
+    fun `a section is named by its header without its brackets or colon`() {
+        assertEquals("Verse 2", sectionName(" [Verse 2] "))
+        assertEquals("Chorus", sectionName("Chorus:"))
+        assertEquals("", sectionName(""))
+    }
 }

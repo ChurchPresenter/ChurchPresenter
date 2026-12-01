@@ -96,6 +96,8 @@ class MacroBuilderAsideTest {
             Action.StepSlide(), Action.PauseSlideshow, Action.ToggleSlideshow, Action.PausePresentation,
             Action.TogglePresentation, Action.ClearPresentation, Action.WaitForMediaEnd,
             Action.Media(MediaCommand.PLAY), Action.ResetAnnouncementTimer, Action.Unknown(JsonObject(emptyMap())),
+            Action.StopOtherMacros, Action.SongLine(), Action.ClearText, Action.ReleaseScreens, Action.HideLowerThird,
+            Action.StepTab(), Action.StepBible(), Action.StepSongRow(), Action.NextQuestion, Action.ClearQuestion,
         )
         aside(bare) { model, _ ->
             bare.indices.forEach { i ->
