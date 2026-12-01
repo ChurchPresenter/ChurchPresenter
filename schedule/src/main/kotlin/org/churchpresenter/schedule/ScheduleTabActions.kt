@@ -8,6 +8,10 @@ import org.churchpresenter.core.models.text.TextOutline
 import java.io.File
 
 data class ScheduleTabActions(
+    /** How many of the schedule's files are outside the Media and Pictures folders. */
+    val libraryCopiesPending: suspend () -> Int = { 0 },
+    /** Copies them in and points the rows at the copies -- what closing the app offers. */
+    val copyMediaIntoLibrary: suspend () -> Unit = {},
     val newSchedule: () -> Unit = {},
     val openSchedule: () -> Unit = {},
     val saveSchedule: () -> Unit = {},
@@ -72,6 +76,8 @@ internal class ScheduleFileCommands(
 
 /** What the tab hands its parent: every menu and keyboard command, bound to this view model. */
 internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = ScheduleTabActions(
+    libraryCopiesPending = { libraryCopiesPending() },
+    copyMediaIntoLibrary = { copyMediaIntoLibrary() },
     newSchedule      = { newSchedule() },
     openSchedule     = files.open,
     saveSchedule     = files.save,

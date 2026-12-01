@@ -2,6 +2,7 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateOf
 import org.churchpresenter.web.offscreen.OffscreenPage
 import org.churchpresenter.app.churchpresenter.utils.WebEngineUse
 import org.churchpresenter.web.presenter.CefManager
@@ -221,18 +222,24 @@ private fun AppRootState.MainWindow(
         OffscreenPage.reportOpenSessions()
         exitApplication()
     }
+    // Before closing: a schedule that plays files from outside the Media and Pictures folders
+    // offers to copy them in, so it still works the next time it is opened.
+    var mediaOnClose by remember { mutableStateOf<Int?>(null) }
+    val requestClose = closeAskingAboutMedia(closeApp) { mediaOnClose = it }
+    requestAppClose = requestClose
     // Cmd+Q reaches the web engine before the window; it quits the same way the window's close does.
-    val latestCloseApp = rememberUpdatedState(closeApp)
+    val latestCloseApp = rememberUpdatedState(requestClose)
     DisposableEffect(Unit) {
         CefManager.onQuitRequested = { latestCloseApp.value() }
         onDispose { CefManager.onQuitRequested = null }
     }
     Window(
-        onCloseRequest = closeApp,
+        onCloseRequest = requestClose,
         title = stringResource(Res.string.app_name),
         icon = painterResource(IconRes.drawable.ic_app_icon),
         state = state
     ) {
+        mediaOnClose?.let { count -> MediaOnClose(count, closeApp) { mediaOnClose = null } }
         val uiScale = LocalThemeCustomization.current.uiScale
         LaunchedEffect(uiScale) {
             window.minimumSize = scaledMainWindowMinimum(uiScale, screenMaxUiScale(window))
@@ -462,5 +469,29 @@ private fun AppRootState.FirstRunDialogs() {
             eulaAccepted = true
         },
         onDecline = { exitApplication() }
+    )
+}
+
+/** The window's close: straight away, or -- with media to keep -- by way of [onAsk] with how much. */
+private fun AppRootState.closeAskingAboutMedia(closeApp: () -> Unit, onAsk: (Int) -> Unit): () -> Unit = {
+    coroutineScope.launch {
+        val pending = runCatching { scheduleActions.libraryCopiesPending() }.getOrDefault(0)
+        if (pending > 0) onAsk(pending) else closeApp()
+    }
+}
+
+/** Asks about the schedule's [count] outside files as the app closes; copying them first, if wanted. */
+@Composable
+private fun AppRootState.MediaOnClose(count: Int, closeApp: () -> Unit, onCancel: () -> Unit) {
+    ScheduleMediaOnCloseDialog(
+        count = count,
+        onCopyAndClose = {
+            coroutineScope.launch {
+                runCatching { scheduleActions.copyMediaIntoLibrary() }
+                closeApp()
+            }
+        },
+        onCloseWithoutCopying = closeApp,
+        onCancel = onCancel,
     )
 }

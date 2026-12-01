@@ -93,7 +93,8 @@ internal fun MainWindowScope.AppMenuBar() {
                 Locale.setDefault(Locale.forLanguageTag(language.code))
             },
             onSettings = { openOptionsDialog(0) },
-            onExit = { exitApplication() },
+            // The same close as the window's, so File > Exit also offers to keep the schedule's media.
+            onExit = { requestAppClose() },
             onAddToSchedule = { },
             onNewSchedule = { currentScheduleActions.newSchedule() },
             onOpenSchedule = { currentScheduleActions.openSchedule() },

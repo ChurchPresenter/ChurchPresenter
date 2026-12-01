@@ -5045,4 +5045,9 @@
     <string name="bible_web_source_topic">Verses about a topic, from OpenBible.info. Click one to select it in your Bible.</string>
     <string name="bible_web_source_words">Searched in KJV, NKJV, ESV, NLT, NASB, AMP, NET and MSG on bolls.life. Click one to select it in your Bible.</string>
     <string name="schedule_option_row_buttons">Buttons on items</string>
+    <string name="schedule_media_close_title">Copy the schedule's media?</string>
+    <string name="schedule_media_close_message">This schedule uses media from outside your Media and Pictures folders (%1$d). Copy it into them before closing, so the schedule still works when the original files are gone?</string>
+    <string name="schedule_media_close_copy">Copy and close</string>
+    <string name="schedule_media_close_skip">Close without copying</string>
+    <string name="schedule_media_copying">Copying…</string>
 </resources>

@@ -8,6 +8,10 @@ import org.churchpresenter.schedule.ScheduleTabActions
 
 // Kept for NavigationTopBar / menu — wraps ScheduleTabActions
 data class ScheduleActions(
+    /** How many of the schedule's files are outside the Media and Pictures folders. */
+    val libraryCopiesPending: suspend () -> Int = { 0 },
+    /** Copies them into those folders -- offered when the app closes. */
+    val copyMediaIntoLibrary: suspend () -> Unit = {},
     val newSchedule: () -> Unit = {},
     val openSchedule: () -> Unit = {},
     val saveSchedule: () -> Unit = {},
@@ -88,6 +92,8 @@ internal fun scheduleActionsFrom(
     presentScene: (sceneId: String) -> Unit,
     playSlideshow: (item: ScheduleItem, plays: Int) -> Unit,
 ): ScheduleActions = ScheduleActions(
+    libraryCopiesPending = actions.libraryCopiesPending,
+    copyMediaIntoLibrary = actions.copyMediaIntoLibrary,
     newSchedule = actions.newSchedule,
     openSchedule = actions.openSchedule,
     saveSchedule = actions.saveSchedule,

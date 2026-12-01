@@ -67,6 +67,8 @@ internal class MainDesktopViewModels(
     val scheduleViewModel = ScheduleViewModel(
         onScheduleChanged = { items -> publish.value.onScheduleChanged?.invoke(items) },
         scheduleFolder = { settings.value.scheduleStorageDirectory },
+        mediaFolder = { settings.value.mediaStorageDirectory },
+        picturesFolder = { settings.value.pictureSettings.storageDirectory },
     )
 
     /** Disposes them newest first, the order their separate disposal effects used to run in. */

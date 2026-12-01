@@ -50,7 +50,7 @@ class StorageFoldingTest {
     }
 
     @Test
-    fun `Download Bibles starts where the Bible row's Browse button starts`() = runDesktopComposeUiTest(1400, 900) {
+    fun `Download Bibles ends where the Bible row's Browse button ends`() = runDesktopComposeUiTest(1400, 900) {
         val bibles = tempDir()
         File(bibles, "kjv.spb").writeText("x")
         // Pinned fonts: the system font is wider on Linux, where the label no longer fits beside the
@@ -61,6 +61,9 @@ class StorageFoldingTest {
         waitUntil { onAllNodesWithText("Download Bibles…").fetchSemanticsNodes().isNotEmpty() }
         val browse = onAllNodesWithText("Browse...").onFirst().fetchSemanticsNode().boundsInRoot
         val download = onAllNodesWithText("Download Bibles…").onFirst().fetchSemanticsNode().boundsInRoot
-        assertTrue(abs(browse.left - download.left) < 1f, "Browse at ${browse.left}, Download at ${download.left}")
+        assertTrue(
+            abs(browse.right - download.right) < 1f,
+            "Browse ends at ${browse.right}, Download at ${download.right}",
+        )
     }
 }

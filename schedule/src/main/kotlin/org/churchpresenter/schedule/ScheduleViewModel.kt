@@ -37,6 +37,9 @@ class ScheduleViewModel(
     private val autoSaveIntervalMs: Long = AUTOSAVE_INTERVAL_MS,
     /** The folder Open and Save As start in -- the System settings' Schedules folder; blank for home. */
     internal val scheduleFolder: () -> String = { "" },
+    /** The Media and Pictures folders from System settings, where a saved schedule's files are copied. */
+    internal val mediaFolder: () -> String = { "" },
+    internal val picturesFolder: () -> String = { "" },
 ) {
     internal val _scheduleItems: SnapshotStateList<ScheduleItem> = mutableStateListOf()
     val scheduleItems: List<ScheduleItem> get() = _scheduleItems

@@ -106,6 +106,9 @@ internal class AppRootState(
 
     var scheduleActions by mutableStateOf(ScheduleActions())
 
+    /** Closes the app as the window's close does -- asking first about the schedule's media. Set by the window. */
+    var requestAppClose: () -> Unit = {}
+
     /** The Schedule's actions as they stand now, for a lambda built earlier. */
     val currentScheduleActions get() = scheduleActions
 

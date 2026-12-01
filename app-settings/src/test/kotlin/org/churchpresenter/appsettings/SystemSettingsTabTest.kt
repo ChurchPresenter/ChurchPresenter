@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isOn
@@ -46,7 +45,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
-import kotlin.test.assertNotNull
 import kotlin.math.abs
 import kotlin.test.assertTrue
 import java.nio.file.Path as NioPath
@@ -473,65 +471,8 @@ class SystemSettingsTabTest {
         onAllNodesWithText("No directory selected").assertCountEquals(7)
     }
 
-    // ── Set All ───────────────────────────────────────────────────────────────
-
     @Test
-    fun `Set All applies the picker's directory to every storage setting`() = runComposeUiTest {
-        val dir = tempDir()
-        var applied: AppSettings? = null
-        val initial = AppSettings(bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path))
-        setContent {
-            MaterialTheme {
-                SystemSettingsTab(
-                    settings = initial,
-                    onSettingsChange = { transform -> applied = transform(initial) },
-                )
-            }
-        }
-
-        // Only the Bible picker has a path, so only its Set All is enabled; it is the first one.
-        onAllNodesWithText("Set All")[0].performScrollTo().performClick()
-        waitForIdle()
-
-        val result = assertNotNull(applied, "Set All must report a settings change")
-        assertEquals(List(7) { dir.path }, storagePaths(result), "every storage directory follows")
-    }
-
-    @Test
-    fun `every picker's Set All applies its own directory, not another picker's`() = runComposeUiTest {
-        // One distinct folder per picker, in the order the pickers are declared.
-        val dirs = List(7) { tempDir() }
-        var applied: AppSettings? = null
-        val initial = AppSettings(
-            bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dirs[0].path),
-            songSettings = AppSettings().songSettings.copy(storageDirectory = dirs[1].path),
-            pictureSettings = AppSettings().pictureSettings.copy(storageDirectory = dirs[2].path),
-            streamingSettings = AppSettings().streamingSettings.copy(lowerThirdFolder = dirs[3].path),
-            presentationStorageDirectory = dirs[4].path,
-            mediaStorageDirectory = dirs[5].path,
-            scheduleStorageDirectory = dirs[6].path,
-        )
-        setContent {
-            MaterialTheme {
-                SystemSettingsTab(
-                    settings = initial,
-                    onSettingsChange = { transform -> applied = transform(initial) },
-                )
-            }
-        }
-
-        dirs.forEachIndexed { index, dir ->
-            applied = null
-            onAllNodesWithText("Set All")[index].performScrollTo().performClick()
-            waitForIdle()
-
-            val result = assertNotNull(applied, "picker $index's Set All must report a settings change")
-            assertEquals(List(7) { dir.path }, storagePaths(result), "picker $index spreads its own path")
-        }
-    }
-
-    @Test
-    fun `an unset picker shows the placeholder and cannot set all directories`() = runComposeUiTest {
+    fun `an unset picker shows the placeholder, and there is no Set All`() = runComposeUiTest {
         setContent {
             MaterialTheme {
                 SystemSettingsTab()
@@ -539,13 +480,13 @@ class SystemSettingsTabTest {
         }
 
         onAllNodesWithText("No directory selected").assertCountEquals(7)
-        repeat(7) { i -> onAllNodesWithText("Set All")[i].assertIsNotEnabled() }
+        onAllNodesWithText("Set All").assertCountEquals(0)
     }
 
     // ── What the tab displays ─────────────────────────────────────────────────
 
     @Test
-    fun `every storage section renders with a browse and a set-all button`() = runComposeUiTest {
+    fun `every storage section renders with a browse button`() = runComposeUiTest {
         setContent {
             MaterialTheme {
                 SystemSettingsTab()
@@ -568,7 +509,7 @@ class SystemSettingsTabTest {
             onAllNodesWithText(title).onFirst().assertExists("the $title heading must render")
         }
         onAllNodesWithText("Browse...").assertCountEquals(9)
-        onAllNodesWithText("Set All").assertCountEquals(7)
+        onAllNodesWithText("Set All").assertCountEquals(0)
         // The calendar and signage: the two folders with a default rather than "not set".
         onAllNodesWithText("Use Default").assertCountEquals(2)
     }
