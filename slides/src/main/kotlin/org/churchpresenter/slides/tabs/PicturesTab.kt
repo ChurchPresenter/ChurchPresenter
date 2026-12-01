@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.composables.ResizableSplitColumn
 import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -202,7 +203,12 @@ fun PicturesTab(
                     PicturesEmptyState()
                 }
             }
-            if (split) PicturesSplitPane(viewModel, presenterManager)
+            if (split) {
+                ResizableSplitColumn(
+                    savedWidthDp = appSettings.picturesSplitWidthDp,
+                    onSave = { w -> onSettingsChange { it.copy(picturesSplitWidthDp = w) } },
+                ) { width -> PicturesSplitPane(viewModel, presenterManager, width) }
+            }
         }
     }
 }

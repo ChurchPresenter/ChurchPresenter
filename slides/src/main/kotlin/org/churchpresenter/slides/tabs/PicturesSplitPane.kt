@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -17,7 +18,7 @@ import java.io.File
  * picture, not for judging it at full size.
  */
 @Composable
-internal fun PicturesSplitPane(viewModel: PicturesViewModel, presenterManager: SlidesOutput?) {
+internal fun PicturesSplitPane(viewModel: PicturesViewModel, presenterManager: SlidesOutput?, width: Dp) {
     val selected = viewModel.images.getOrNull(viewModel.selectedImageIndex)
     val onAir = presenterManager?.isLive(Presenting.PICTURES) == true
     val live = viewModel.liveImagePath?.takeIf { onAir }?.let(::File)
@@ -26,6 +27,7 @@ internal fun PicturesSplitPane(viewModel: PicturesViewModel, presenterManager: S
         liveName = live?.name,
         preview = selected?.let { file -> { PictureFill(viewModel, file) } },
         live = live?.let { file -> { PictureFill(viewModel, file) } },
+        width = width,
     )
 }
 

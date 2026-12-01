@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.media.composables.SharedVideoOutputDisplay
 import org.churchpresenter.media.composables.SoftwarePreviewPlayer
@@ -36,7 +37,7 @@ import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.media.viewmodel.formatMediaTime
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.LiveColumnHeader
-import org.churchpresenter.sharedui.composables.SPLIT_PREVIEW_WIDTH
+import org.churchpresenter.sharedui.composables.ResizableSplitColumn
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.liveColumnCard
 import org.churchpresenter.sharedui.models.Presenting
@@ -71,7 +72,10 @@ internal fun MediaTabScope.MediaSplitBody(live: MediaViewModel, preview: MediaVi
     val vlcPlayers = LocalMediaVlcPlayers.current
     Row(modifier.fillMaxWidth()) {
         MediaPreviewSide(preview, vlcPlayers, Modifier.weight(1f).fillMaxHeight())
-        MediaLiveSide(live, vlcPlayers)
+        ResizableSplitColumn(
+            savedWidthDp = appSettings.mediaSplitWidthDp,
+            onSave = { w -> onSettingsChange { it.copy(mediaSplitWidthDp = w) } },
+        ) { width -> MediaLiveSide(live, vlcPlayers, width) }
     }
 }
 
@@ -111,7 +115,7 @@ private fun MediaPreviewSide(preview: MediaViewModel, vlcPlayers: Boolean, modif
 }
 
 @Composable
-private fun MediaTabScope.MediaLiveSide(live: MediaViewModel, vlcPlayers: Boolean) {
+private fun MediaTabScope.MediaLiveSide(live: MediaViewModel, vlcPlayers: Boolean, width: Dp) {
     val onAir = presenterManager?.isLive(Presenting.MEDIA) == true
     // The decoder the outputs read, hidden, exactly as the unsplit card hosts it.
     if (live.isLoaded && vlcPlayers) {
@@ -122,7 +126,7 @@ private fun MediaTabScope.MediaLiveSide(live: MediaViewModel, vlcPlayers: Boolea
         }
     }
     Column(
-        Modifier.width(SPLIT_PREVIEW_WIDTH).fillMaxHeight().padding(end = 4.dp, bottom = 4.dp).liveColumnCard(),
+        Modifier.width(width).fillMaxHeight().padding(end = 4.dp, bottom = 4.dp).liveColumnCard(),
     ) {
         LiveColumnHeader(stringResource(Res.string.live_preview_title), if (onAir) live.mediaTitle else "")
         Box(Modifier.padding(horizontal = 10.dp)) {

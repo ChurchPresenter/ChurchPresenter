@@ -16,6 +16,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import kotlin.math.roundToInt
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,11 +58,13 @@ fun SplitPreviewPane(
     previewName: String?,
     liveName: String?,
     modifier: Modifier = Modifier,
+    /** How wide the column is -- see [ResizableSplitColumn]. */
+    width: Dp = SPLIT_PREVIEW_WIDTH,
     preview: (@Composable BoxScope.() -> Unit)?,
     live: (@Composable BoxScope.() -> Unit)?,
 ) {
     Column(
-        modifier = modifier.width(SPLIT_PREVIEW_WIDTH).fillMaxHeight().padding(end = 4.dp, bottom = 4.dp),
+        modifier = modifier.width(width).fillMaxHeight().padding(end = 4.dp, bottom = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(Modifier.fillMaxWidth().bibleListCard().padding(bottom = 10.dp)) {
@@ -137,3 +146,28 @@ private fun Caption(name: String, hint: String) {
 }
 
 private const val EMPTY_TEXT_ALPHA = 0.6f
+
+/** How narrow and how wide a split view's Preview and Live column may be dragged, in dp. */
+private const val SPLIT_MIN_DP = 200f
+private const val SPLIT_MAX_DP = 700f
+
+/**
+ * A split view's right-hand column with a grip on its left edge: dragged left it widens, right it
+ * narrows. The width is followed while dragging and handed to [onSave] once, when the grip is let
+ * go, so a tab can keep it in its settings. [content] draws the column at the width it is given.
+ */
+@Composable
+fun ResizableSplitColumn(savedWidthDp: Int, onSave: (Int) -> Unit, content: @Composable (width: Dp) -> Unit) {
+    var widthDp by remember(savedWidthDp) { mutableFloatStateOf(savedWidthDp.toFloat()) }
+    val density = LocalDensity.current
+    DragHandle(
+        modifier = Modifier.testTag(SPLIT_COLUMN_RESIZE_TAG),
+        onDragEnd = { onSave(widthDp.roundToInt()) },
+    ) { deltaPx ->
+        widthDp = (widthDp - deltaPx / density.density).coerceIn(SPLIT_MIN_DP, SPLIT_MAX_DP)
+    }
+    content(widthDp.dp)
+}
+
+/** Test handle for a split column's resizing edge. */
+const val SPLIT_COLUMN_RESIZE_TAG = "split_column_resize"

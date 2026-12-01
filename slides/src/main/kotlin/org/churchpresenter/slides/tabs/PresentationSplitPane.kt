@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +28,7 @@ import java.io.File
  * another deck is named rather than drawn.
  */
 @Composable
-internal fun PresentationSplitPane(viewModel: PresentationViewModel, presenterManager: SlidesOutput?) {
+internal fun PresentationSplitPane(viewModel: PresentationViewModel, presenterManager: SlidesOutput?, width: Dp) {
     val deckName = viewModel.selectedPresentation?.name
     val selectedIndex = viewModel.selectedSlideIndex
     val selectedFile = viewModel.slideFiles.getOrNull(selectedIndex)
@@ -43,6 +44,7 @@ internal fun PresentationSplitPane(viewModel: PresentationViewModel, presenterMa
             liveName != null -> { { Text(liveName, color = Color.White, style = MaterialTheme.typography.bodySmall) } }
             else -> null
         },
+        width = width,
     )
 }
 

@@ -180,6 +180,10 @@ data class AppSettings(
     val songFavoritesPanelHeightDp: Int = 120,
     /** The Songs tab's split-view Live column, as wide as its left edge was dragged, in dp. */
     val songLiveColumnWidthDp: Int = 240,
+    /** The split view's Preview and Live column in Pictures, Presentations and Media, as dragged, in dp. */
+    val picturesSplitWidthDp: Int = 320,
+    val presentationSplitWidthDp: Int = 320,
+    val mediaSplitWidthDp: Int = 320,
     /** The Bible tab's History and Web search panel, as tall as its top edge was dragged, in dp. */
     val bibleBottomPanelHeightDp: Int = 200,
     val songBpm: Map<String, Int> = emptyMap(), // songId -> metronome BPM (0 = off), not stored in the .song file

@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.composables.ResizableSplitColumn
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -130,7 +131,12 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                 }
             }
         }
-        if (appSettings.presentationSplitBrowse) PresentationSplitPane(viewModel, presenterManager)
+        if (appSettings.presentationSplitBrowse) {
+            ResizableSplitColumn(
+                savedWidthDp = appSettings.presentationSplitWidthDp,
+                onSave = { w -> onSettingsChange { it.copy(presentationSplitWidthDp = w) } },
+            ) { width -> PresentationSplitPane(viewModel, presenterManager, width) }
+        }
     }
 }
 
