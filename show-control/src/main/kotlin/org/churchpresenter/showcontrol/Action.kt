@@ -108,6 +108,104 @@ sealed interface Action {
     @SerialName("atemMacro")
     data class AtemMacro(val index: Int) : Action
 
+    /** Moves to the next tab of the main window, or the previous one, round from the end. */
+    @Serializable
+    @SerialName("tabStep")
+    data class StepTab(val forward: Boolean = true) : Action
+
+    /** Opens the window [window] names: `SETTINGS`, `SONG_LIBRARY`, `CALENDAR`, `STATISTICS`, `SHORTCUTS`. */
+    @Serializable
+    @SerialName("openWindow")
+    data class OpenWindow(val window: String = "SETTINGS") : Action
+
+    /** Puts the web page at [url] live. */
+    @Serializable
+    @SerialName("web")
+    data class ShowWebPage(val url: String = "") : Action
+
+    /** Puts the saved Canvas scene called [name] live. */
+    @Serializable
+    @SerialName("scene")
+    data class ShowScene(val name: String = "") : Action
+
+    /** Puts the next approved Q&A question live -- the first when none is up. */
+    @Serializable
+    @SerialName("qaNext")
+    data object NextQuestion : Action
+
+    /** Takes the Q&A question off the output. */
+    @Serializable
+    @SerialName("qaClear")
+    data object ClearQuestion : Action
+
+    /** Puts the live captions up, takes them down, or -- null -- the other way. */
+    @Serializable
+    @SerialName("captions")
+    data class Captions(val on: Boolean? = null) : Action
+
+    /** Fades the media's volume to [percent] over [seconds]. */
+    @Serializable
+    @SerialName("mediaFade")
+    data class FadeVolume(val percent: Int = 0, val seconds: Double = 3.0) : Action
+
+    /** Gives output [screen] -- its number, or `all` -- the output profile called [profile]. */
+    @Serializable
+    @SerialName("outputProfile")
+    data class SwitchOutputProfile(val screen: String = "all", val profile: String = "") : Action
+
+    /**
+     * Turns the [kind] outputs -- `ndi`, `omt` or `browser` -- called [name] (blank for every one) on,
+     * off, or -- null -- the other way.
+     */
+    @Serializable
+    @SerialName("outputSwitch")
+    data class SwitchOutput(val kind: String = "ndi", val name: String = "", val on: Boolean? = null) : Action
+
+    /** Cuts preview to program on the ATEM's M/E [mixEffect], counted from zero. */
+    @Serializable
+    @SerialName("atemCut")
+    data class AtemCut(val mixEffect: Int = 0) : Action
+
+    /** Takes preview to program with the ATEM's set transition on M/E [mixEffect], counted from zero. */
+    @Serializable
+    @SerialName("atemAuto")
+    data class AtemAuto(val mixEffect: Int = 0) : Action
+
+    /** Puts the ATEM's input [input] -- its own number, 1 for Camera 1 -- on preview on M/E [mixEffect]. */
+    @Serializable
+    @SerialName("atemPreview")
+    data class AtemPreview(val mixEffect: Int = 0, val input: Int = 1) : Action
+
+    /** Starts OBS streaming, stops it, or -- null -- toggles it. */
+    @Serializable
+    @SerialName("obsStream")
+    data class ObsStream(val on: Boolean? = null) : Action
+
+    /** Starts OBS recording, stops it, or -- null -- toggles it. */
+    @Serializable
+    @SerialName("obsRecord")
+    data class ObsRecord(val on: Boolean? = null) : Action
+
+    /** Sends an HTTP [method] request to [url], with [body] when there is one; an error status fails it. */
+    @Serializable
+    @SerialName("http")
+    data class HttpRequest(val url: String = "", val method: String = "GET", val body: String = "") : Action
+
+    /** Sends the OSC message [address], with [argument] when there is one, on the OSC output port. */
+    @Serializable
+    @SerialName("oscSend")
+    data class SendOsc(val address: String = "", val argument: String = "") : Action
+
+    /** Sends a MIDI note -- or, [controlChange], a control change -- on the MIDI output port; channel from 1. */
+    @Serializable
+    @SerialName("midiSend")
+    data class SendMidi(
+        val controlChange: Boolean = false,
+        val channel: Int = 1,
+        val number: Int = 0,
+        val value: Int = MIDI_MAX,
+    ) : Action
+
     /**
      * Presses [button] on a Companion Satellite surface: the one [connection] (its id in the
      * settings) shows at [placement] (`TAB`, `LEFT_SIDEBAR`, `RIGHT_SIDEBAR`), or at any placement
@@ -401,6 +499,41 @@ sealed interface Action {
     @SerialName("announcementTimerReset")
     data object ResetAnnouncementTimer : Action
 
+    /** Puts the section of the live song labelled [label] -- `Chorus`, `Verse 2`, `Bridge` -- up. */
+    @Serializable
+    @SerialName("songGoTo")
+    data class GoToSection(val label: String = "Chorus") : Action
+
+    /** Steps the song to its next line, or its previous one, for songs shown a line at a time. */
+    @Serializable
+    @SerialName("songLine")
+    data class SongLine(val forward: Boolean = true) : Action
+
+    /** Clears the text from the output and leaves its background up. */
+    @Serializable
+    @SerialName("clearText")
+    data object ClearText : Action
+
+    /** Turns every screen black, brings them back, or -- null -- the other way. */
+    @Serializable
+    @SerialName("blackout")
+    data class Blackout(val on: Boolean? = null) : Action
+
+    /** Lets go of every screen that is held or black. */
+    @Serializable
+    @SerialName("releaseScreens")
+    data object ReleaseScreens : Action
+
+    /** Selects the schedule row [rowId] without putting it live. */
+    @Serializable
+    @SerialName("selectRow")
+    data class SelectRow(val rowId: String = "") : Action
+
+    /** Takes the lower third off the output. */
+    @Serializable
+    @SerialName("lowerThirdHide")
+    data object HideLowerThird : Action
+
     /** Waits until the clock reads [time] -- `10:29:30` or `10:30` -- and runs on at once once it is past. */
     @Serializable
     @SerialName("waitUntil")
@@ -420,6 +553,34 @@ sealed interface Action {
     @Serializable
     @SerialName("repeat")
     data class Repeat(val times: Int = 2) : Action
+
+    /** Stops every other run going on -- other macros and schedule rows' actions -- and runs on. */
+    @Serializable
+    @SerialName("stopOthers")
+    data object StopOtherMacros : Action
+
+    /** Starts the macro called [name] and runs on at once, without waiting for it to finish. */
+    @Serializable
+    @SerialName("macroBackground")
+    data class RunMacroInBackground(val name: String = "") : Action
+
+    /** Shows the operator [text] in the Macros strip; nothing goes on the output. */
+    @Serializable
+    @SerialName("note")
+    data class OperatorNote(val text: String = "") : Action
+
+    /**
+     * Runs the next step only when [content] -- `ANY`, `NOTHING`, or what is live as the app names it
+     * (`BIBLE`, `LYRICS`, `MEDIA` ...) -- is live, or, when [live] is false, when it is not.
+     */
+    @Serializable
+    @SerialName("ifLive")
+    data class IfLive(val content: String = "ANY", val live: Boolean = true) : Action
+
+    /** Runs one of the next [count] steps, picked at random, and passes over the others. */
+    @Serializable
+    @SerialName("random")
+    data class RandomChoice(val count: Int = 2) : Action
 
     /** Runs the macro called [name]. */
     @Serializable
@@ -442,3 +603,6 @@ enum class MediaCommand {
     /** Plays when paused, pauses when playing. */
     @SerialName("toggle") TOGGLE,
 }
+
+/** The highest MIDI data value: a full-velocity note. */
+const val MIDI_MAX = 127

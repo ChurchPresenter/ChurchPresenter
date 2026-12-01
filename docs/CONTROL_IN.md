@@ -179,6 +179,36 @@ this build does not know is kept and skipped.
 | `announcementSpeed` | `seconds` | Sets how long one pass of its animation takes |
 | `announcementFont` | `font`, `size`, `bold`, `italic`, `underline`, `shadow`; each absent keeps the tab's | Sets the announcement's font |
 | `announcementTimerReset` | -- | Sets the announcement timer back to its start |
+| `stopOthers` | -- | Stops every other run going on -- other macros and schedule rows' actions |
+| `macroBackground` | `name` | Starts that macro and runs on without waiting for it |
+| `note` | `text` | Shows the operator a note in the Macros strip; nothing goes on the output |
+| `ifLive` | `content` (`ANY`, `NOTHING`, `BIBLE`, `LYRICS`, `MEDIA` ...), `live` (true or false) | Runs the next step only when that is live -- or, `live` false, when it is not |
+| `random` | `count` | Runs one of the next `count` steps, picked at random |
+| `songGoTo` | `label` (`Chorus`, `Verse 2`, `Bridge`) | Puts that section of the song up |
+| `songLine` | `forward` (true or false) | Steps the song a line on or back |
+| `clearText` | -- | Clears the text from the output and keeps its background |
+| `blackout` | `on` (true, false, or absent to toggle) | Turns every screen black, or brings them back |
+| `releaseScreens` | -- | Lets go of every held or black screen |
+| `selectRow` | `rowId` | Selects that schedule row without putting it live |
+| `lowerThirdHide` | -- | Takes the lower third off the output |
+| `atemCut` | `mixEffect` (from 0) | Cuts the ATEM's preview to program |
+| `atemAuto` | `mixEffect` (from 0) | Takes the ATEM's preview to program with its set transition |
+| `atemPreview` | `mixEffect` (from 0), `input` (the switcher's number: 1 is Camera 1) | Puts that input on the ATEM's preview |
+| `obsStream` | `on` (true, false, or absent to toggle) | Starts or stops OBS streaming |
+| `obsRecord` | `on` (true, false, or absent to toggle) | Starts or stops OBS recording |
+| `http` | `url`, `method` (`GET`, `POST`, `PUT`, `DELETE`), `body` | Sends an HTTP request; an error status fails the step |
+| `oscSend` | `address`, `argument` | Sends an OSC message on the OSC output port |
+| `midiSend` | `controlChange` (true or false), `channel` (from 1), `number`, `value` | Sends a MIDI note or control change on the MIDI output port |
+| `tabStep` | `forward` (true or false) | Moves to the next or previous tab of the main window |
+| `openWindow` | `window` (`SETTINGS`, `SONG_LIBRARY`, `CALENDAR`, `STATISTICS`, `SHORTCUTS`) | Opens that window |
+| `web` | `url` | Puts that web page live |
+| `scene` | `name` | Puts that saved Canvas scene live |
+| `qaNext` | -- | Puts the next approved Q&A question live |
+| `qaClear` | -- | Takes the Q&A question off the output |
+| `captions` | `on` (true, false, or absent to toggle) | Puts the live captions up or takes them down |
+| `mediaFade` | `percent` (0-100), `seconds` | Fades the media's volume to that level |
+| `outputProfile` | `screen` (a number, or `all`), `profile` (its name) | Gives the output that profile |
+| `outputSwitch` | `kind` (`ndi`, `omt`, `browser`), `name` (blank for all), `on` (true, false, or absent to toggle) | Turns those outputs on or off |
 | `waitUntil` | `time` (`10:29:30` or `10:30`) | Waits until that time of day; past it, runs on at once |
 | `waitMedia` | -- | Waits for the playing media to stop, once it has started |
 | `waitOperator` | `prompt` | Waits for the operator to press Continue, showing them the prompt |

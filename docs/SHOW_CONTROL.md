@@ -166,6 +166,36 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `announcementSpeed` | seconds | Sets how long one pass of its animation takes |
 | `announcementFont` | font, size, bold, italic, underline, shadow | Sets the announcement's font |
 | `announcementTimerReset` | -- | Sets the announcement timer back to its start |
+| `stopOthers` | -- | Stops every other run going on |
+| `macroBackground` | name | Starts that macro without waiting for it |
+| `note` | text | Shows the operator a note in the Macros strip |
+| `ifLive` | content, live | Runs the next step only when that is (or is not) live |
+| `random` | count | Runs one of the next steps, picked at random |
+| `songGoTo` | label | Puts that section of the song up |
+| `songLine` | forward or back | Steps the song a line on or back |
+| `clearText` | -- | Clears the text and keeps the background |
+| `blackout` | on, off or toggle | Turns every screen black, or brings them back |
+| `releaseScreens` | -- | Lets go of every held or black screen |
+| `selectRow` | row | Selects that schedule row without putting it live |
+| `lowerThirdHide` | -- | Takes the lower third off the output |
+| `atemCut` | M/E | Cuts the ATEM's preview to program |
+| `atemAuto` | M/E | Takes the ATEM's preview to program with its transition |
+| `atemPreview` | M/E, input | Puts an input on the ATEM's preview |
+| `obsStream` | on, off or toggle | Starts or stops OBS streaming |
+| `obsRecord` | on, off or toggle | Starts or stops OBS recording |
+| `http` | url, method, body | Sends an HTTP request |
+| `oscSend` | address, argument | Sends an OSC message |
+| `midiSend` | note or control change, channel, number, value | Sends a MIDI message |
+| `tabStep` | forward or back | Moves to the next or previous tab |
+| `openWindow` | window | Opens Settings, the Song Library, the Calendar, Statistics or Keyboard Shortcuts |
+| `web` | url | Puts a web page live |
+| `scene` | name | Puts a Canvas scene live |
+| `qaNext` | -- | Puts the next approved question live |
+| `qaClear` | -- | Takes the question down |
+| `captions` | on, off or toggle | Puts the live captions up or down |
+| `mediaFade` | percent, seconds | Fades the media's volume |
+| `outputProfile` | screen, profile | Gives an output a profile |
+| `outputSwitch` | kind, name, on, off or toggle | Turns NDI, OMT or Browser Source outputs on or off |
 | `waitUntil` | time of day | Waits until that time; past it, runs on at once |
 | `waitMedia` | -- | Waits for the playing media to stop, once it has started |
 | `waitOperator` | prompt | Waits for the operator to press Continue |

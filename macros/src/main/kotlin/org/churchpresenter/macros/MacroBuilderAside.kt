@@ -138,7 +138,15 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
             action !is Action.ClearPresentation &&
             action !is Action.WaitForMediaEnd &&
             action !is Action.Media &&
-            action !is Action.ResetAnnouncementTimer
+            action !is Action.ResetAnnouncementTimer &&
+            action !is Action.StopOtherMacros &&
+            action !is Action.SongLine &&
+            action !is Action.ClearText &&
+            action !is Action.ReleaseScreens &&
+            action !is Action.HideLowerThird &&
+            action !is Action.StepTab &&
+            action !is Action.NextQuestion &&
+            action !is Action.ClearQuestion
         if (hasFields) {
             RowActionFields(action, LocalActionChoices.current, rows) { changed -> model.changeStep(step, changed) }
         } else {

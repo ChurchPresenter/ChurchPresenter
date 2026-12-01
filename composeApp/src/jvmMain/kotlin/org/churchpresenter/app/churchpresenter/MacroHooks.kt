@@ -43,6 +43,8 @@ class MacroHooks(
     val onOpenBuilder: (Boolean) -> Unit = {},
     /** What a Wait for operator step shows while it waits, or null. */
     val waiting: () -> String? = { null },
+    /** A note a running macro is showing the operator, or null. */
+    val note: () -> String? = { null },
     /** Lets a Wait for operator step run on. */
     val onContinue: () -> Unit = {},
 )
@@ -57,6 +59,7 @@ internal fun AppRootState.macroHooks() = MacroHooks(
     onCancelAsk = { askingMacro = null },
     onOpenBuilder = ::openMacroBuilder,
     waiting = { macroWaitingFor },
+    note = { macroNote },
     onContinue = ::continueMacro,
 )
 
@@ -129,6 +132,7 @@ private fun AppRootState.startMacro(macro: Macro) {
         if (macroRun?.macroId == macro.id) {
             macroRun = null
             lastMacroRun = macro.name
+            macroNote = null
         }
     }
 }
@@ -161,7 +165,7 @@ internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowCo
     MacroStrip(
         state = MacroDeckState(
             macros = appSettings.macros,
-            runs = MacroDeckRuns(hooks.running(), hooks.lastRun(), hooks.asking(), hooks.waiting()),
+            runs = MacroDeckRuns(hooks.running(), hooks.lastRun(), hooks.asking(), hooks.waiting(), hooks.note()),
             rows = showControl.rows,
             keyLabels = keyLabels,
         ),

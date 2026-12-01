@@ -10,7 +10,10 @@ import org.churchpresenter.strings.generated.resources.macro_group_display
 import org.churchpresenter.strings.generated.resources.macro_group_flow
 import org.churchpresenter.strings.generated.resources.macro_group_integrations
 import org.churchpresenter.strings.generated.resources.macro_group_media
-import org.churchpresenter.strings.generated.resources.macro_group_overlays
+import org.churchpresenter.strings.generated.resources.macro_group_lower_third
+import org.churchpresenter.strings.generated.resources.macro_group_outputs
+import org.churchpresenter.strings.generated.resources.macro_group_qa
+import org.churchpresenter.strings.generated.resources.macro_group_web_canvas
 import org.churchpresenter.strings.generated.resources.macro_group_schedule
 import org.churchpresenter.strings.generated.resources.macro_group_navigation
 import org.churchpresenter.strings.generated.resources.macro_group_bible
@@ -37,16 +40,18 @@ enum class MacroActionGroup(
         Res.string.macro_group_display,
         Color(0xFF8FC7F7),
         Color(0xFF1F3346),
-        listOf(ActionKind.CLEAR, ActionKind.CLEAR_GROUP, ActionKind.CLEAR_ALL, ActionKind.HOLD_SCREEN, ActionKind.PROP),
-        // Not built yet: Show verse, Show song, Show image, Show slide, Show web page, Show canvas,
-        // Clear text, keep background, Release screens, Fade to black, Logo screen.
+        listOf(
+            ActionKind.CLEAR, ActionKind.CLEAR_TEXT, ActionKind.CLEAR_GROUP, ActionKind.CLEAR_ALL,
+            ActionKind.HOLD_SCREEN, ActionKind.BLACKOUT, ActionKind.RELEASE_SCREENS, ActionKind.CAPTIONS,
+            ActionKind.PROP,
+        ),
+        // Not built yet: Fade to black, Logo screen.
     ),
-    OVERLAYS(
-        Res.string.macro_group_overlays,
+    LOWER_THIRD(
+        Res.string.macro_group_lower_third,
         Color(0xFF7FE0BF),
         Color(0xFF1F3A31),
-        listOf(ActionKind.LOWER_THIRD),
-        // Not built yet: Hide lower third, Show Q&A question, Live captions on / off.
+        listOf(ActionKind.LOWER_THIRD, ActionKind.LOWER_THIRD_HIDE),
     ),
     ANNOUNCEMENTS(
         Res.string.macro_group_announcements,
@@ -67,16 +72,18 @@ enum class MacroActionGroup(
             ActionKind.MEDIA_OPEN, ActionKind.MEDIA_SHOW, ActionKind.MEDIA_PLAY, ActionKind.MEDIA_PAUSE,
             ActionKind.MEDIA_TOGGLE, ActionKind.MEDIA_STOP, ActionKind.MEDIA_SEEK, ActionKind.MEDIA_SKIP,
             ActionKind.MEDIA_VOLUME, ActionKind.MEDIA_MUTE, ActionKind.MEDIA_SUBTITLES, ActionKind.MEDIA_SCALE,
-            ActionKind.MEDIA_LOOP,
+            ActionKind.MEDIA_LOOP, ActionKind.FADE_VOLUME,
         ),
-        // Not built yet: Play network URL, Fade volume.
     ),
     SCHEDULE(
         Res.string.macro_group_schedule,
         Color(0xFFE0C58A),
         Color(0xFF3A3320),
-        listOf(ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS),
-        // Not built yet: Add item, Mark item done.
+        listOf(
+            ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS,
+            ActionKind.SELECT_ROW,
+        ),
+        // Not built yet: Add item.
     ),
     BIBLE(
         Res.string.macro_group_bible,
@@ -95,9 +102,9 @@ enum class MacroActionGroup(
         listOf(
             ActionKind.SHOW_SONG, ActionKind.SEARCH_SONGS, ActionKind.FILTER_SONGBOOK, ActionKind.SONG_TITLE,
             ActionKind.NEXT_SECTION, ActionKind.PREVIOUS_SECTION, ActionKind.SONG_LANGUAGE_ORDER,
-            ActionKind.NEXT_SONG_LANGUAGE, ActionKind.PREVIOUS_SONG_LANGUAGE,
+            ActionKind.NEXT_SONG_LANGUAGE, ActionKind.PREVIOUS_SONG_LANGUAGE, ActionKind.SONG_GO_TO,
+            ActionKind.NEXT_LINE, ActionKind.PREVIOUS_LINE,
         ),
-        // Not built yet: Go to verse, Go to chorus, Go to bridge, Next line.
     ),
     PICTURES(
         Res.string.macro_group_pictures,
@@ -121,11 +128,29 @@ enum class MacroActionGroup(
             ActionKind.PRESENTATION_BLANK, ActionKind.PRESENTATION_CLEAR,
         ),
     ),
+    WEB_CANVAS(
+        Res.string.macro_group_web_canvas,
+        Color(0xFF7FD3D0),
+        Color(0xFF1C3634),
+        listOf(ActionKind.SHOW_WEB_PAGE, ActionKind.SHOW_SCENE),
+    ),
+    QA(
+        Res.string.macro_group_qa,
+        Color(0xFFE3A6F0),
+        Color(0xFF35223B),
+        listOf(ActionKind.NEXT_QUESTION, ActionKind.CLEAR_QUESTION),
+    ),
+    OUTPUTS(
+        Res.string.macro_group_outputs,
+        Color(0xFFB8C4D6),
+        Color(0xFF262C36),
+        listOf(ActionKind.OUTPUT_PROFILE, ActionKind.OUTPUT_SWITCH),
+    ),
     NAVIGATION(
         Res.string.macro_group_navigation,
         Color(0xFF9FB8F5),
         Color(0xFF232C44),
-        listOf(ActionKind.SELECT_TAB),
+        listOf(ActionKind.SELECT_TAB, ActionKind.NEXT_TAB, ActionKind.PREVIOUS_TAB, ActionKind.OPEN_WINDOW),
     ),
     FLOW(
         Res.string.macro_group_flow,
@@ -133,22 +158,24 @@ enum class MacroActionGroup(
         Color(0xFF333333),
         listOf(
             ActionKind.WAIT, ActionKind.WAIT_UNTIL, ActionKind.WAIT_MEDIA, ActionKind.WAIT_OPERATOR,
-            ActionKind.REPEAT, ActionKind.MACRO,
+            ActionKind.REPEAT, ActionKind.MACRO, ActionKind.MACRO_BACKGROUND, ActionKind.STOP_OTHERS,
+            ActionKind.IF_LIVE, ActionKind.RANDOM_CHOICE, ActionKind.OPERATOR_NOTE,
         ),
-        // Not built yet: Stop other macros, Run macro in background.
     ),
     INTEGRATIONS(
         Res.string.macro_group_integrations,
         Color(0xFFF0B46A),
         Color(0xFF3A2A1A),
-        listOf(ActionKind.OBS_SCENE, ActionKind.ATEM_KEY, ActionKind.ATEM_MACRO, ActionKind.COMPANION),
-        // Not built yet: ATEM cut, ATEM auto, ATEM set preview, OBS start / stop stream,
-        // vMix function, MIDI note, Send OSC, Send HTTP request.
+        listOf(
+            ActionKind.OBS_SCENE, ActionKind.OBS_STREAM, ActionKind.OBS_RECORD, ActionKind.ATEM_CUT,
+            ActionKind.ATEM_AUTO, ActionKind.ATEM_PREVIEW, ActionKind.ATEM_KEY, ActionKind.ATEM_MACRO,
+            ActionKind.COMPANION, ActionKind.SEND_OSC, ActionKind.SEND_MIDI, ActionKind.HTTP_REQUEST,
+        ),
+        // Not built yet: vMix function.
     ),
     // Groups not built yet:
-    // SCREENS & PROFILES: Switch profile, Assign profile to screen, Screen on / off,
-    //   Blackout one screen, NDI output on / off, Browser output on / off, Identify screens.
-    // LOGIC: If / Else, Set variable, Increment variable, Repeat, Wait for event, Random choice.
+    // SCREENS: Screen on / off, Identify screens.
+    // LOGIC: If / Else, Set variable, Increment variable, Wait for event.
     // SCRIPT: Run script, Show notification, Write to service log, Play sound cue.
     ;
 

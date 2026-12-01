@@ -382,6 +382,34 @@ class AtemClient(
         }
     }
 
+    /** Cut what is on preview to program on M/E [mixEffect] (DCut), 0-based. */
+    suspend fun cut(mixEffect: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait("DCut", byteArrayOf(mixEffect.toByte(), 0, 0, 0), expectedResponse = null)
+        }
+    }
+
+    /** Take preview to program on M/E [mixEffect] with its set transition (DAut), 0-based. */
+    suspend fun auto(mixEffect: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait("DAut", byteArrayOf(mixEffect.toByte(), 0, 0, 0), expectedResponse = null)
+        }
+    }
+
+    /**
+     * Put input [source] -- the switcher's own input number: 1 for Camera 1, 1000 for Color Bars --
+     * on preview on M/E [mixEffect] (CPvI), the number big-endian.
+     */
+    suspend fun setPreviewInput(mixEffect: Int, source: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait(
+                "CPvI",
+                byteArrayOf(mixEffect.toByte(), 0, (source shr BITS_PER_BYTE).toByte(), source.toByte()),
+                expectedResponse = null,
+            )
+        }
+    }
+
     /** Cut the key [target] names on or off air, downstream or upstream as it says. */
     suspend fun setKeyOnAir(target: AtemKey, onAir: Boolean) {
         if (target.useDsk) setDownstreamKeyerOnAir(target.keyer, onAir)

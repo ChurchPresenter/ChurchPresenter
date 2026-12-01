@@ -465,6 +465,28 @@ class AtemClientSocketTest {
     }
 
     @Test
+    fun `a cut, an auto and a preview input go to the M-E they name`() {
+        FakeAtemSwitcher().use { fake ->
+            val client = connected(fake)
+            try {
+                runBlocking {
+                    client.cut(1)
+                    client.auto(0)
+                    client.setPreviewInput(1, 1000)
+                }
+            } finally {
+                client.disconnect()
+            }
+            assertEquals(1, fake.commandsNamed("DCut").single()[0].toInt())
+            assertEquals(0, fake.commandsNamed("DAut").single()[0].toInt())
+            val preview = fake.commandsNamed("CPvI").single()
+            assertEquals(1, preview[0].toInt(), "the M/E")
+            val input = (preview[2].toInt() and 0xFF shl 8) or (preview[3].toInt() and 0xFF)
+            assertEquals(1000, input, "the input, big-endian")
+        }
+    }
+
+    @Test
     fun `putting a downstream keyer on air sends a one on-air byte`() {
         FakeAtemSwitcher().use { fake ->
             val client = connected(fake)

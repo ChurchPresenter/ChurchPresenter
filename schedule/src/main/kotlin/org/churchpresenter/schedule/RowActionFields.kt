@@ -104,6 +104,12 @@ fun RowActionFields(
             is Action.AtemMacro -> CountField(stringResource(Res.string.action_field_macro_slot), action.index) {
                 onChange(action.copy(index = it))
             }
+            is Action.AtemCut, is Action.AtemAuto, is Action.AtemPreview, is Action.ObsStream, is Action.ObsRecord,
+            is Action.HttpRequest, is Action.SendOsc, is Action.SendMidi,
+            -> IntegrationFields(action, onChange)
+            is Action.OpenWindow, is Action.ShowWebPage, is Action.ShowScene, is Action.Captions, is Action.FadeVolume,
+            is Action.SwitchOutputProfile, is Action.SwitchOutput,
+            -> OutputFields(action, choices, onChange)
             is Action.CompanionPress -> CompanionFields(action, choices.companion, onChange)
             is Action.Wait -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.secondsText()) {
                 it.toDoubleOrNull()?.let { seconds -> onChange(action.copy(seconds = seconds)) }
@@ -113,6 +119,9 @@ fun RowActionFields(
             is Action.AnnouncementLoops, is Action.AnnouncementShowFor, is Action.AnnouncementSpeed,
             is Action.AnnouncementFont,
             -> AnnouncementFields(action, onChange)
+            is Action.RunMacroInBackground, is Action.OperatorNote, is Action.IfLive, is Action.RandomChoice,
+            is Action.GoToSection, is Action.Blackout, is Action.SelectRow,
+            -> FlowFields(action, choices, rows, onChange)
             is Action.WaitUntil -> TextField(stringResource(Res.string.action_field_time), action.time, WIDE) {
                 onChange(action.copy(time = it.trim()))
             }

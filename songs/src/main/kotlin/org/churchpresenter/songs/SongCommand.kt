@@ -5,6 +5,12 @@ sealed interface SongCommand {
     /** Steps to the next section of the song, or the previous one. */
     data class Section(val forward: Boolean) : SongCommand
 
+    /** Puts the section labelled [label] up -- `Chorus`, `Verse 2` -- matched by its name, any case. */
+    data class GoTo(val label: String) : SongCommand
+
+    /** Steps to the next line of the song, or the previous one. */
+    data class Line(val forward: Boolean) : SongCommand
+
     /** Puts the selected song's title slide live. */
     data object TitleSlide : SongCommand
 

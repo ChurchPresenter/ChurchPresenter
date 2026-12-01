@@ -236,6 +236,9 @@ internal class AppRootState(
     var lastMacroRun by mutableStateOf<String?>(null)
     var askingMacro by mutableStateOf<Macro?>(null)
 
+    /** A note a macro's step is showing the operator, until the macro ends; null for none. */
+    var macroNote by mutableStateOf<String?>(null)
+
     /** What a Wait for operator step is showing while it waits for Continue, or null when none waits. */
     var macroWaitingFor by mutableStateOf<String?>(null)
 

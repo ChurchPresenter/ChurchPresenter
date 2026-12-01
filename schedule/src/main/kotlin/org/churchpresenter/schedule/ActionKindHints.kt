@@ -79,6 +79,38 @@ import org.churchpresenter.strings.generated.resources.action_hint_announcement_
 import org.churchpresenter.strings.generated.resources.action_hint_announcement_speed
 import org.churchpresenter.strings.generated.resources.action_hint_announcement_font
 import org.churchpresenter.strings.generated.resources.action_hint_announcement_timer_reset
+import org.churchpresenter.strings.generated.resources.action_hint_stop_others
+import org.churchpresenter.strings.generated.resources.action_hint_macro_background
+import org.churchpresenter.strings.generated.resources.action_hint_operator_note
+import org.churchpresenter.strings.generated.resources.action_hint_if_live
+import org.churchpresenter.strings.generated.resources.action_hint_random_choice
+import org.churchpresenter.strings.generated.resources.action_hint_song_go_to
+import org.churchpresenter.strings.generated.resources.action_hint_next_line
+import org.churchpresenter.strings.generated.resources.action_hint_previous_line
+import org.churchpresenter.strings.generated.resources.action_hint_clear_text
+import org.churchpresenter.strings.generated.resources.action_hint_blackout
+import org.churchpresenter.strings.generated.resources.action_hint_release_screens
+import org.churchpresenter.strings.generated.resources.action_hint_select_row
+import org.churchpresenter.strings.generated.resources.action_hint_lower_third_hide
+import org.churchpresenter.strings.generated.resources.action_hint_atem_cut
+import org.churchpresenter.strings.generated.resources.action_hint_atem_auto
+import org.churchpresenter.strings.generated.resources.action_hint_atem_preview
+import org.churchpresenter.strings.generated.resources.action_hint_obs_stream
+import org.churchpresenter.strings.generated.resources.action_hint_obs_record
+import org.churchpresenter.strings.generated.resources.action_hint_http_request
+import org.churchpresenter.strings.generated.resources.action_hint_send_osc
+import org.churchpresenter.strings.generated.resources.action_hint_send_midi
+import org.churchpresenter.strings.generated.resources.action_hint_next_tab
+import org.churchpresenter.strings.generated.resources.action_hint_previous_tab
+import org.churchpresenter.strings.generated.resources.action_hint_open_window
+import org.churchpresenter.strings.generated.resources.action_hint_show_web_page
+import org.churchpresenter.strings.generated.resources.action_hint_show_scene
+import org.churchpresenter.strings.generated.resources.action_hint_next_question
+import org.churchpresenter.strings.generated.resources.action_hint_clear_question
+import org.churchpresenter.strings.generated.resources.action_hint_captions
+import org.churchpresenter.strings.generated.resources.action_hint_fade_volume
+import org.churchpresenter.strings.generated.resources.action_hint_output_profile
+import org.churchpresenter.strings.generated.resources.action_hint_output_switch
 import org.churchpresenter.strings.generated.resources.action_hint_wait_until
 import org.churchpresenter.strings.generated.resources.action_hint_wait_media
 import org.churchpresenter.strings.generated.resources.action_hint_wait_operator
@@ -92,6 +124,25 @@ val ActionKind.hint: StringResource
         ActionKind.OBS_SCENE -> Res.string.action_hint_obs_scene
         ActionKind.ATEM_KEY -> Res.string.action_hint_atem_key
         ActionKind.ATEM_MACRO -> Res.string.action_hint_atem_macro
+        ActionKind.NEXT_TAB -> Res.string.action_hint_next_tab
+        ActionKind.PREVIOUS_TAB -> Res.string.action_hint_previous_tab
+        ActionKind.OPEN_WINDOW -> Res.string.action_hint_open_window
+        ActionKind.SHOW_WEB_PAGE -> Res.string.action_hint_show_web_page
+        ActionKind.SHOW_SCENE -> Res.string.action_hint_show_scene
+        ActionKind.NEXT_QUESTION -> Res.string.action_hint_next_question
+        ActionKind.CLEAR_QUESTION -> Res.string.action_hint_clear_question
+        ActionKind.CAPTIONS -> Res.string.action_hint_captions
+        ActionKind.FADE_VOLUME -> Res.string.action_hint_fade_volume
+        ActionKind.OUTPUT_PROFILE -> Res.string.action_hint_output_profile
+        ActionKind.OUTPUT_SWITCH -> Res.string.action_hint_output_switch
+        ActionKind.ATEM_CUT -> Res.string.action_hint_atem_cut
+        ActionKind.ATEM_AUTO -> Res.string.action_hint_atem_auto
+        ActionKind.ATEM_PREVIEW -> Res.string.action_hint_atem_preview
+        ActionKind.OBS_STREAM -> Res.string.action_hint_obs_stream
+        ActionKind.OBS_RECORD -> Res.string.action_hint_obs_record
+        ActionKind.HTTP_REQUEST -> Res.string.action_hint_http_request
+        ActionKind.SEND_OSC -> Res.string.action_hint_send_osc
+        ActionKind.SEND_MIDI -> Res.string.action_hint_send_midi
         ActionKind.COMPANION -> Res.string.action_hint_companion
         ActionKind.LOWER_THIRD -> Res.string.action_hint_lower_third
         ActionKind.MESSAGE -> Res.string.action_hint_message
@@ -167,6 +218,19 @@ val ActionKind.hint: StringResource
         ActionKind.ANNOUNCEMENT_SPEED -> Res.string.action_hint_announcement_speed
         ActionKind.ANNOUNCEMENT_FONT -> Res.string.action_hint_announcement_font
         ActionKind.ANNOUNCEMENT_TIMER_RESET -> Res.string.action_hint_announcement_timer_reset
+        ActionKind.STOP_OTHERS -> Res.string.action_hint_stop_others
+        ActionKind.MACRO_BACKGROUND -> Res.string.action_hint_macro_background
+        ActionKind.OPERATOR_NOTE -> Res.string.action_hint_operator_note
+        ActionKind.IF_LIVE -> Res.string.action_hint_if_live
+        ActionKind.RANDOM_CHOICE -> Res.string.action_hint_random_choice
+        ActionKind.SONG_GO_TO -> Res.string.action_hint_song_go_to
+        ActionKind.NEXT_LINE -> Res.string.action_hint_next_line
+        ActionKind.PREVIOUS_LINE -> Res.string.action_hint_previous_line
+        ActionKind.CLEAR_TEXT -> Res.string.action_hint_clear_text
+        ActionKind.BLACKOUT -> Res.string.action_hint_blackout
+        ActionKind.RELEASE_SCREENS -> Res.string.action_hint_release_screens
+        ActionKind.SELECT_ROW -> Res.string.action_hint_select_row
+        ActionKind.LOWER_THIRD_HIDE -> Res.string.action_hint_lower_third_hide
         ActionKind.WAIT_UNTIL -> Res.string.action_hint_wait_until
         ActionKind.WAIT_MEDIA -> Res.string.action_hint_wait_media
         ActionKind.WAIT_OPERATOR -> Res.string.action_hint_wait_operator

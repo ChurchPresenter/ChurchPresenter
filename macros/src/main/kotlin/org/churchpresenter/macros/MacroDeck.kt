@@ -74,6 +74,8 @@ class MacroDeckRuns(
     val asking: Macro?,
     /** What a Wait for operator step shows while it waits for Continue, or null. */
     val waiting: String? = null,
+    /** A note a running macro is showing the operator, in place of its step's name; null for none. */
+    val note: String? = null,
 )
 
 /** What the Macros strip shows: the macros, their runs, the schedule's rows and the keys. */
@@ -236,6 +238,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         }
         Text(
             when {
+                running != null && state.runs.note != null -> state.runs.note
                 running != null -> runningMacro?.actions?.getOrNull(running.step)
                     ?.let { stepName(it, state.rows) }
                     ?: stringResource(Res.string.macros_deck_step, running.step + 1, running.steps)

@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.yield
+import kotlin.random.Random
 import java.time.Duration
 import java.time.LocalTime
 import kotlinx.coroutines.launch
@@ -23,6 +24,8 @@ class ActionRunner(
     private val scope: CoroutineScope,
     /** The time of day, for `waitUntil`; a test passes its own. */
     private val clock: () -> LocalTime = LocalTime::now,
+    /** What `random` picks with; a test passes a seeded one. */
+    private val random: Random = Random.Default,
 ) {
 
     private val runs = mutableMapOf<String, Job>()
@@ -62,28 +65,63 @@ class ActionRunner(
 
     /** Runs [actions] here, in order; [depth] is how many macros deep this list is; [onStep] as for [run]. */
     suspend fun perform(actions: List<Action>, depth: Int = 0, onStep: (Int) -> Unit = {}) {
-        for ((index, action) in actions.withIndex()) {
+        var index = 0
+        while (index < actions.size) {
+            val action = actions[index]
             onStep(index)
-            when (action) {
-                is Action.Wait -> delay((action.seconds.coerceAtLeast(0.0) * MILLIS_PER_SECOND).toLong())
-                is Action.WaitUntil -> attempt(action) { waitUntil(action.time) }
+            index += when (action) {
                 is Action.Repeat -> {
                     val rest = actions.drop(index + 1)
-                    repeatSteps(action, rest, depth) { onStep(it + index + 1) }
+                    val from = index + 1
+                    repeatSteps(action, rest, depth) { onStep(it + from) }
                     return
                 }
-                is Action.RunMacro -> runMacro(action, depth)
-                is Action.Unknown -> Unit
-                else -> attempt(action) { host.dispatch(action) }
+                // Each says how many steps it moves on: past the ones it passes over.
+                is Action.IfLive -> {
+                    // A condition that cannot be read is reported, and counts as holding.
+                    var holds = true
+                    attempt(action) { holds = host.isLive(action.content) == action.live }
+                    if (holds) 1 else 2
+                }
+                is Action.RandomChoice -> {
+                    runRandom(action, actions, index, depth, onStep)
+                    action.count.coerceIn(0, actions.size - index - 1) + 1
+                }
+                else -> {
+                    runOne(action, depth)
+                    1
+                }
             }
         }
     }
 
-    /** Waits until [time] of day; past it already, runs on at once. */
-    private suspend fun waitUntil(time: String) {
-        val target = requireNotNull(parseTimeOfDay(time)) { "No time of day $time" }
-        val wait = Duration.between(clock(), target).toMillis()
-        if (wait > 0) delay(wait)
+    private suspend fun runOne(action: Action, depth: Int) {
+        when (action) {
+            is Action.Wait -> delay((action.seconds.coerceAtLeast(0.0) * MILLIS_PER_SECOND).toLong())
+            is Action.WaitUntil -> attempt(action) { waitUntil(action.time, clock) }
+            is Action.RunMacro -> runMacro(action, depth)
+            is Action.RunMacroInBackground -> scope.launch(currentCoroutineContext()[ChainDepth] ?: ChainDepth(0)) {
+                runMacro(Action.RunMacro(action.name), depth)
+            }
+            Action.StopOtherMacros -> stopRunsBut(runs, currentCoroutineContext()[Job])
+            is Action.Unknown -> Unit
+            else -> attempt(action) { host.dispatch(action) }
+        }
+    }
+
+    /** Runs one of the [RandomChoice.count] steps after [index], picked at random. */
+    private suspend fun runRandom(
+        action: Action.RandomChoice,
+        actions: List<Action>,
+        index: Int,
+        depth: Int,
+        onStep: (Int) -> Unit,
+    ) {
+        val count = action.count.coerceIn(0, actions.size - index - 1)
+        if (count == 0) return
+        val picked = index + 1 + random.nextInt(count)
+        onStep(picked)
+        runOne(actions[picked], depth)
     }
 
     /**
@@ -105,12 +143,6 @@ class ActionRunner(
             pass++
             yield()
         }
-    }
-
-    private fun Action.waits(): Boolean = when (this) {
-        is Action.Wait -> seconds > 0
-        is Action.WaitUntil, Action.WaitForMediaEnd, is Action.WaitForOperator -> true
-        else -> false
     }
 
     private suspend fun runMacro(action: Action.RunMacro, depth: Int) {
@@ -167,6 +199,24 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.ObsScene -> obsScene(action.scene)
         is Action.AtemKey -> atemKey(action)
         is Action.AtemMacro -> atemMacro(action.index)
+        is Action.AtemCut -> atemCut(action.mixEffect)
+        is Action.StepTab -> stepTab(action.forward)
+        is Action.OpenWindow -> openWindow(action.window)
+        is Action.ShowWebPage -> showWebPage(action.url)
+        is Action.ShowScene -> showScene(action.name)
+        Action.NextQuestion -> nextQuestion()
+        Action.ClearQuestion -> clearQuestion()
+        is Action.Captions -> captions(action.on)
+        is Action.FadeVolume -> fadeVolume(action.percent, action.seconds)
+        is Action.SwitchOutputProfile -> switchOutputProfile(action.screen, action.profile)
+        is Action.SwitchOutput -> switchOutput(action)
+        is Action.AtemAuto -> atemAuto(action.mixEffect)
+        is Action.AtemPreview -> atemPreview(action.mixEffect, action.input)
+        is Action.ObsStream -> obsOutput(stream = true, on = action.on)
+        is Action.ObsRecord -> obsOutput(stream = false, on = action.on)
+        is Action.HttpRequest -> httpRequest(action)
+        is Action.SendOsc -> sendOsc(action)
+        is Action.SendMidi -> sendMidi(action)
         is Action.CompanionPress -> companion(action)
         Action.NextItem -> next()
         Action.PreviousItem -> previous()
@@ -213,10 +263,20 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.AnnouncementShowFor, is Action.AnnouncementSpeed, is Action.AnnouncementFont,
         -> styleAnnouncement(action)
         Action.ResetAnnouncementTimer -> resetAnnouncementTimer()
+        is Action.OperatorNote -> showNote(action.text)
+        is Action.GoToSection -> goToSection(action.label)
+        is Action.SongLine -> songLine(action.forward)
+        Action.ClearText -> clearText()
+        is Action.Blackout -> blackout(action.on)
+        Action.ReleaseScreens -> releaseScreens()
+        is Action.SelectRow -> selectRow(action.rowId)
+        Action.HideLowerThird -> hideLowerThird()
         Action.WaitForMediaEnd -> awaitMediaEnd()
         is Action.WaitForOperator -> awaitOperator(action.prompt)
         is Action.PresentationLoop -> presentationLoop(action.on)
-        is Action.Wait, is Action.WaitUntil, is Action.Repeat, is Action.RunMacro, is Action.Unknown -> Unit
+        is Action.Wait, is Action.WaitUntil, is Action.Repeat, is Action.RunMacro, is Action.Unknown,
+        Action.StopOtherMacros, is Action.RunMacroInBackground, is Action.IfLive, is Action.RandomChoice,
+        -> Unit
     }
 }
 
@@ -231,3 +291,29 @@ class ChainDepth(val depth: Int) : AbstractCoroutineContextElement(Key) {
 
 /** The [ChainDepth] of the run calling this, 0 outside one. */
 suspend fun currentChainDepth(): Int = currentCoroutineContext()[ChainDepth]?.depth ?: 0
+
+/** Waits until [time] of day; past it already, runs on at once. */
+internal suspend fun waitUntil(time: String, clock: () -> LocalTime) {
+    val target = requireNotNull(parseTimeOfDay(time)) { "No time of day $time" }
+    val wait = Duration.between(clock(), target).toMillis()
+    if (wait > 0) delay(wait)
+}
+
+/** Whether this job is [run] itself or one of the coroutines under it. */
+internal fun Job?.isWithin(run: Job): Boolean =
+    this != null && (this === run || run.children.any { isWithin(it) })
+
+/** Whether [this] waits on something: an endless repeat needs one, or it turns as fast as it can. */
+internal fun Action.waits(): Boolean = when (this) {
+    is Action.Wait -> seconds > 0
+    is Action.WaitUntil, Action.WaitForMediaEnd, is Action.WaitForOperator -> true
+    else -> false
+}
+
+/** Stops every run in [runs] but the one [mine] is part of. */
+internal fun stopRunsBut(runs: MutableMap<String, Job>, mine: Job?) {
+    val others = synchronized(runs) {
+        runs.filterValues { !mine.isWithin(it) }.also { it.keys.forEach(runs::remove) }.values.toList()
+    }
+    others.forEach { it.cancel() }
+}

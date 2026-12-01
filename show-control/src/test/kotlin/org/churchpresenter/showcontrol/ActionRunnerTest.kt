@@ -102,6 +102,33 @@ class ActionRunnerTest {
         override suspend fun presentationBlank(on: Boolean?) = note("presentationBlank:$on")
         override suspend fun clearPresentation() = note("presentationClear")
         override suspend fun awaitMediaEnd() = note("waitMedia")
+        override suspend fun showNote(text: String) = note("note:$text")
+        override suspend fun goToSection(label: String) = note("songGoTo:$label")
+        override suspend fun songLine(forward: Boolean) = note("songLine:$forward")
+        override suspend fun clearText() = note("clearText")
+        override suspend fun atemCut(mixEffect: Int) = note("atemCut:$mixEffect")
+        override suspend fun showWebPage(url: String) = note("web:$url")
+        override suspend fun stepTab(forward: Boolean) = note("tab:$forward")
+        override suspend fun openWindow(window: String) = note("window:$window")
+        override suspend fun showScene(name: String) = note("scene:$name")
+        override suspend fun nextQuestion() = note("qaNext")
+        override suspend fun clearQuestion() = note("qaClear")
+        override suspend fun captions(on: Boolean?) = note("captions:$on")
+        override suspend fun fadeVolume(percent: Int, seconds: Double) = note("fade:$percent:$seconds")
+        override suspend fun switchOutputProfile(screen: String, profile: String) = note("profile:$screen:$profile")
+        override suspend fun switchOutput(action: Action.SwitchOutput) = note("output:${action.kind}:${action.on}")
+        override suspend fun atemAuto(mixEffect: Int) = note("atemAuto:$mixEffect")
+        override suspend fun atemPreview(mixEffect: Int, input: Int) = note("atemPreview:$mixEffect:$input")
+        override suspend fun obsOutput(stream: Boolean, on: Boolean?) = note("obs:$stream:$on")
+        override suspend fun httpRequest(action: Action.HttpRequest) = note("http:${action.url}")
+        override suspend fun sendOsc(action: Action.SendOsc) = note("osc:${action.address}")
+        override suspend fun sendMidi(action: Action.SendMidi) = note("midi:${action.number}")
+        override suspend fun blackout(on: Boolean?) = note("blackout:$on")
+        override suspend fun releaseScreens() = note("releaseScreens")
+        override suspend fun selectRow(rowId: String) = note("selectRow:$rowId")
+        override suspend fun hideLowerThird() = note("lowerThirdHide")
+        var live = setOf("ANY", "LYRICS")
+        override fun isLive(content: String): Boolean = content in live
         override suspend fun openMedia(file: String) = note("mediaOpen:$file")
         override suspend fun showMedia(file: String) = note("mediaShow:$file")
         override suspend fun mediaVolume(percent: Int) = note("mediaVolume:$percent")
@@ -154,6 +181,14 @@ class ActionRunnerTest {
                 Action.MediaSubtitles(on = true),
                 Action.MediaScale("FILL"), Action.MediaLoop(on = false), Action.MediaSeek(-10.0, relative = true),
                 Action.ShowAnnouncement("Welcome"), Action.AnnouncementLoops(2), Action.ResetAnnouncementTimer,
+                Action.OperatorNote("Pastor up"), Action.GoToSection("Chorus"), Action.SongLine(forward = false),
+                Action.ClearText, Action.Blackout(on = true), Action.ReleaseScreens, Action.SelectRow("r1"),
+                Action.HideLowerThird, Action.AtemCut(1), Action.AtemAuto(0), Action.AtemPreview(0, 2),
+                Action.ObsStream(true), Action.ObsRecord(), Action.HttpRequest("http://x"), Action.SendOsc("/go"),
+                Action.SendMidi(number = 60), Action.ShowWebPage("http://x"), Action.ShowScene("Intro"),
+                Action.NextQuestion, Action.ClearQuestion, Action.Captions(true), Action.FadeVolume(20, 2.0),
+                Action.SwitchOutputProfile("1", "Stage"), Action.SwitchOutput("ndi", on = false),
+                Action.StepTab(forward = false), Action.OpenWindow("CALENDAR"),
             ),
         )
         assertEquals(
@@ -172,7 +207,11 @@ class ActionRunnerTest {
                 "presentationClear", "presentationLoop:false", "waitMedia", "waitOperator:Ready?",
                 "mediaOpen:/v.mp4", "mediaShow:/v.mp4", "mediaVolume:40", "mediaMute:null", "mediaSubtitles:true",
                 "mediaScale:FILL", "mediaLoop:false", "mediaSeek:-10.0/true", "announcement:Welcome",
-                "announcementStyle:${Action.AnnouncementLoops(2)}", "announcementTimerReset",
+                "announcementStyle:${Action.AnnouncementLoops(2)}", "announcementTimerReset", "note:Pastor up",
+                "songGoTo:Chorus", "songLine:false", "clearText", "blackout:true", "releaseScreens", "selectRow:r1",
+                "lowerThirdHide", "atemCut:1", "atemAuto:0", "atemPreview:0:2", "obs:true:true", "obs:false:null",
+                "http:http://x", "osc:/go", "midi:60", "web:http://x", "scene:Intro", "qaNext", "qaClear",
+                "captions:true", "fade:20:2.0", "profile:1:Stage", "output:ndi:false", "tab:false", "window:CALENDAR",
             ).map { "$it@0" },
             host.calls,
         )

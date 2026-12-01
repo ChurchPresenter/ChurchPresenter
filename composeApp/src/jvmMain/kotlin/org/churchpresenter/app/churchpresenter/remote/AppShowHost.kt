@@ -8,6 +8,7 @@ import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.ScreenHold
 import org.churchpresenter.liveoutput.clearGroup
 import org.churchpresenter.liveoutput.clearLayer
+import org.churchpresenter.liveoutput.clearTextOnly
 import org.churchpresenter.liveoutput.layerForName
 import org.churchpresenter.liveoutput.propsOnAir
 import org.churchpresenter.liveoutput.setPropOn
@@ -16,6 +17,8 @@ import org.churchpresenter.liveoutput.showMessage
 import org.churchpresenter.liveoutput.toggleProp
 import org.churchpresenter.atem.AtemClient
 import org.churchpresenter.atem.AtemKey
+import org.churchpresenter.controlin.OutMessage
+import org.churchpresenter.controlin.TriggerKinds
 import org.churchpresenter.calendar.model.isContentRow
 import org.churchpresenter.calendar.model.nextContentRow
 import org.churchpresenter.calendar.model.previousContentRow
@@ -59,6 +62,12 @@ internal data class ShowOutlets(
     val toPreview: (item: ScheduleItem) -> Unit = {},
     val media: (MediaCommand) -> Unit = {},
     val obsScene: (String) -> Unit = {},
+    /** Starts, stops or -- null -- toggles OBS's stream, or its recording when not stream. */
+    val obsOutput: (stream: Boolean, on: Boolean?) -> Unit = { _, _ -> },
+    /** Sends a MIDI or OSC message on its output port; false when that port is not open. */
+    val controlOut: (OutMessage) -> Boolean = { false },
+    /** Sends an HTTP request and returns its status code. */
+    val http: suspend (Action.HttpRequest) -> Int = ::sendHttp,
     /** Presses a Companion button; false when no surface answers to it. */
     val companion: (Action.CompanionPress) -> Boolean = { false },
     /** Runs [block] on the configured ATEM switcher. */
@@ -86,6 +95,19 @@ internal data class ShowOutlets(
     val showMedia: (ScheduleItem.MediaItem) -> Unit = {},
     /** Makes a [MediaChange] to the media in the Media tab. */
     val mediaChange: (MediaChange) -> Unit = {},
+    /** The main window's tabs, in the order they show, and the one open. */
+    val tabs: () -> List<Tabs> = { emptyList() },
+    val currentTab: () -> Tabs? = { null },
+    /** Opens the window an Open a window step names; false for one it does not know. */
+    val openWindow: (String) -> Boolean = { false },
+    /** What goes live from the Web, Canvas, Q&A and STT tabs, without opening them. */
+    val live: LiveSteps = LiveSteps(),
+    /** The media's volume, 0 to 100. */
+    val mediaVolume: () -> Int = { 0 },
+    /** Shows the operator a note in the Macros strip. */
+    val showNote: (String) -> Unit = {},
+    /** Selects a schedule row without putting it live; false when there is no such row. */
+    val selectRow: (rowId: String) -> Boolean = { false },
     /** Returns once the playing media has stopped, or at once when none starts. */
     val awaitMediaEnd: suspend () -> Unit = {},
     /** Returns once the operator presses Continue, having been shown the prompt. */
@@ -215,6 +237,36 @@ internal class AppShowHost(
     }
 
     override suspend fun atemMacro(index: Int) = outlets.atem { it.runMacro(index) }
+
+    override suspend fun atemCut(mixEffect: Int) = outlets.atem { it.cut(mixEffect) }
+
+    override suspend fun atemAuto(mixEffect: Int) = outlets.atem { it.auto(mixEffect) }
+
+    override suspend fun atemPreview(mixEffect: Int, input: Int) = outlets.atem { it.setPreviewInput(mixEffect, input) }
+
+    override suspend fun obsOutput(stream: Boolean, on: Boolean?) = outlets.obsOutput(stream, on)
+
+    override suspend fun httpRequest(action: Action.HttpRequest) {
+        require(action.url.isNotBlank()) { "No address for the HTTP request" }
+        val status = outlets.http(action)
+        require(status in HTTP_OK) { "${action.method} ${action.url} answered $status" }
+    }
+
+    override suspend fun sendOsc(action: Action.SendOsc) {
+        require(action.address.startsWith("/")) { "An OSC address starts with /: ${action.address}" }
+        val message = OutMessage(kind = TriggerKinds.OSC, address = action.address, argument = action.argument)
+        require(outlets.controlOut(message)) { "The OSC output is not open" }
+    }
+
+    override suspend fun sendMidi(action: Action.SendMidi) {
+        val message = OutMessage(
+            kind = if (action.controlChange) TriggerKinds.MIDI_CC else TriggerKinds.MIDI_NOTE,
+            channel = action.channel,
+            number = action.number,
+            value = action.value,
+        )
+        require(outlets.controlOut(message)) { "The MIDI output is not open" }
+    }
 
     override suspend fun companion(action: Action.CompanionPress) =
         require(outlets.companion(action)) { "No Companion surface for ${action.connection}" }
@@ -393,6 +445,7 @@ internal class AppShowHost(
 
     /** [file] as a schedule row of media, once it is there to open. */
     private suspend fun mediaAt(file: String): ScheduleItem.MediaItem {
+        networkMediaAt(file)?.let { return it }
         val media = File(file.trim())
         require(withContext(Dispatchers.IO) { media.isFile }) { "No media file $file" }
         return ScheduleItem.MediaItem(
@@ -426,6 +479,89 @@ internal class AppShowHost(
         settings().announcementsSettings.timerResetSeconds()?.let { presenterManager.pauseAnnouncementTimer(it) }
     }
 
+    override suspend fun showNote(text: String) = outlets.showNote(text)
+
+    override suspend fun goToSection(label: String) {
+        require(label.isNotBlank()) { "No section named" }
+        outlets.songCommand(SongCommand.GoTo(label.trim()))
+    }
+
+    override suspend fun songLine(forward: Boolean) = outlets.songCommand(SongCommand.Line(forward))
+
+    override suspend fun clearText() = presenterManager.clearTextOnly()
+
+    override suspend fun blackout(on: Boolean?) {
+        val black = presenterManager.screenHolds.value.values.count { it == ScreenHold.BLANK }
+        val all = presenterManager.screenCount
+        val blackNow = on ?: (all == 0 || black < all)
+        presenterManager.holdAllScreens(ScreenHold.BLANK.takeIf { blackNow })
+    }
+
+    override suspend fun releaseScreens() = presenterManager.holdAllScreens(null)
+
+    override suspend fun selectRow(rowId: String) = require(outlets.selectRow(rowId)) { "No schedule row $rowId" }
+
+    override suspend fun hideLowerThird() = presenterManager.clearLayer(Layer.GRAPHICS)
+
+    override fun isLive(content: String): Boolean = when (val wanted = content.trim().uppercase()) {
+        "ANY" -> presenterManager.anythingLive
+        "NOTHING" -> !presenterManager.anythingLive
+        else -> {
+            val mode = Presenting.entries.firstOrNull { it.name == wanted }
+            presenterManager.isLive(requireNotNull(mode) { "Nothing called $content" })
+        }
+    }
+
+    override suspend fun stepTab(forward: Boolean) {
+        val tabs = outlets.tabs()
+        require(tabs.isNotEmpty()) { "No tabs to move between" }
+        val at = tabs.indexOf(outlets.currentTab())
+        val next = if (at < 0) 0 else (at + if (forward) 1 else -1).mod(tabs.size)
+        outlets.selectTab(tabs[next])
+    }
+
+    override suspend fun openWindow(window: String) =
+        require(outlets.openWindow(window)) { "No window called $window" }
+
+    override suspend fun showWebPage(url: String) {
+        require(url.isNotBlank()) { "No web address" }
+        outlets.live.webPage(url.trim())
+    }
+
+    override suspend fun showScene(name: String) = require(outlets.live.scene(name.trim())) { "No scene called $name" }
+
+    override suspend fun nextQuestion() = require(outlets.live.nextQuestion()) { "No approved question to show" }
+
+    override suspend fun clearQuestion() = outlets.live.clearQuestion()
+
+    override suspend fun captions(on: Boolean?) {
+        val up = on ?: !presenterManager.isLive(Presenting.STT)
+        if (up) outlets.live.captions() else presenterManager.clearLayer(Layer.CAPTIONS)
+    }
+
+    override suspend fun fadeVolume(percent: Int, seconds: Double) =
+        fadeBetween(outlets.mediaVolume(), percent.coerceIn(0, MAX_VOLUME_PERCENT), seconds) {
+            outlets.mediaChange(MediaChange.Volume(it))
+        }
+
+    override suspend fun switchOutputProfile(screen: String, profile: String) {
+        var found = false
+        val saved = outlets.changeSettings { s ->
+            s.withOutputProfile(screen, profile).also { found = it != null } ?: s
+        }
+        require(saved) { "Settings are open: close them to switch the output profile" }
+        require(found) { "No screen $screen or no profile called $profile" }
+    }
+
+    override suspend fun switchOutput(action: Action.SwitchOutput) {
+        var found = false
+        val saved = outlets.changeSettings { s ->
+            s.withOutputSwitched(action).also { found = it != null } ?: s
+        }
+        require(saved) { "Settings are open: close them to switch the output" }
+        require(found) { "No ${action.kind} output called ${action.name}" }
+    }
+
     override suspend fun awaitMediaEnd() = outlets.awaitMediaEnd()
 
     override suspend fun awaitOperator(prompt: String) = outlets.awaitOperator(prompt)
@@ -453,3 +589,6 @@ private fun <T> List<T>.named(wanted: String, id: (T) -> String, name: (T) -> St
     firstOrNull { id(it) == wanted } ?: firstOrNull { name(it).equals(wanted.trim(), ignoreCase = true) }
 
 private const val MAX_VOLUME_PERCENT = 100
+
+/** The statuses an HTTP request step counts as done: success and redirects. */
+private val HTTP_OK = 200..399

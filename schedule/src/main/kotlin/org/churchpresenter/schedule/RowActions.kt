@@ -89,6 +89,38 @@ import org.churchpresenter.strings.generated.resources.action_announcement_show_
 import org.churchpresenter.strings.generated.resources.action_announcement_speed
 import org.churchpresenter.strings.generated.resources.action_announcement_font
 import org.churchpresenter.strings.generated.resources.action_announcement_timer_reset
+import org.churchpresenter.strings.generated.resources.action_stop_others
+import org.churchpresenter.strings.generated.resources.action_macro_background
+import org.churchpresenter.strings.generated.resources.action_operator_note
+import org.churchpresenter.strings.generated.resources.action_if_live
+import org.churchpresenter.strings.generated.resources.action_random_choice
+import org.churchpresenter.strings.generated.resources.action_song_go_to
+import org.churchpresenter.strings.generated.resources.action_next_line
+import org.churchpresenter.strings.generated.resources.action_previous_line
+import org.churchpresenter.strings.generated.resources.action_clear_text
+import org.churchpresenter.strings.generated.resources.action_blackout
+import org.churchpresenter.strings.generated.resources.action_release_screens
+import org.churchpresenter.strings.generated.resources.action_select_row
+import org.churchpresenter.strings.generated.resources.action_lower_third_hide
+import org.churchpresenter.strings.generated.resources.action_atem_cut
+import org.churchpresenter.strings.generated.resources.action_atem_auto
+import org.churchpresenter.strings.generated.resources.action_atem_preview
+import org.churchpresenter.strings.generated.resources.action_obs_stream
+import org.churchpresenter.strings.generated.resources.action_obs_record
+import org.churchpresenter.strings.generated.resources.action_http_request
+import org.churchpresenter.strings.generated.resources.action_send_osc
+import org.churchpresenter.strings.generated.resources.action_send_midi
+import org.churchpresenter.strings.generated.resources.action_next_tab
+import org.churchpresenter.strings.generated.resources.action_previous_tab
+import org.churchpresenter.strings.generated.resources.action_open_window
+import org.churchpresenter.strings.generated.resources.action_show_web_page
+import org.churchpresenter.strings.generated.resources.action_show_scene
+import org.churchpresenter.strings.generated.resources.action_next_question
+import org.churchpresenter.strings.generated.resources.action_clear_question
+import org.churchpresenter.strings.generated.resources.action_captions
+import org.churchpresenter.strings.generated.resources.action_fade_volume
+import org.churchpresenter.strings.generated.resources.action_output_profile
+import org.churchpresenter.strings.generated.resources.action_output_switch
 import org.churchpresenter.strings.generated.resources.action_wait_until
 import org.churchpresenter.strings.generated.resources.action_wait_media
 import org.churchpresenter.strings.generated.resources.action_wait_operator
@@ -127,6 +159,8 @@ data class ActionChoices(
     val songbooks: List<String> = emptyList(),
     /** What each song language is called, by slot -- `0` the primary. */
     val songLanguages: List<String> = emptyList(),
+    val scenes: List<String> = emptyList(),
+    val profiles: List<String> = emptyList(),
     val onOpen: () -> Unit = {},
 )
 
@@ -158,6 +192,14 @@ enum class ActionKind(val label: StringResource) {
     OBS_SCENE(Res.string.action_obs_scene),
     ATEM_KEY(Res.string.action_atem_key),
     ATEM_MACRO(Res.string.action_atem_macro),
+    ATEM_CUT(Res.string.action_atem_cut),
+    ATEM_AUTO(Res.string.action_atem_auto),
+    ATEM_PREVIEW(Res.string.action_atem_preview),
+    OBS_STREAM(Res.string.action_obs_stream),
+    OBS_RECORD(Res.string.action_obs_record),
+    HTTP_REQUEST(Res.string.action_http_request),
+    SEND_OSC(Res.string.action_send_osc),
+    SEND_MIDI(Res.string.action_send_midi),
     COMPANION(Res.string.action_companion),
     LOWER_THIRD(Res.string.action_lower_third),
     MESSAGE(Res.string.action_message),
@@ -233,6 +275,30 @@ enum class ActionKind(val label: StringResource) {
     ANNOUNCEMENT_SPEED(Res.string.action_announcement_speed),
     ANNOUNCEMENT_FONT(Res.string.action_announcement_font),
     ANNOUNCEMENT_TIMER_RESET(Res.string.action_announcement_timer_reset),
+    STOP_OTHERS(Res.string.action_stop_others),
+    MACRO_BACKGROUND(Res.string.action_macro_background),
+    OPERATOR_NOTE(Res.string.action_operator_note),
+    IF_LIVE(Res.string.action_if_live),
+    RANDOM_CHOICE(Res.string.action_random_choice),
+    SONG_GO_TO(Res.string.action_song_go_to),
+    NEXT_LINE(Res.string.action_next_line),
+    PREVIOUS_LINE(Res.string.action_previous_line),
+    CLEAR_TEXT(Res.string.action_clear_text),
+    BLACKOUT(Res.string.action_blackout),
+    RELEASE_SCREENS(Res.string.action_release_screens),
+    SELECT_ROW(Res.string.action_select_row),
+    LOWER_THIRD_HIDE(Res.string.action_lower_third_hide),
+    NEXT_TAB(Res.string.action_next_tab),
+    PREVIOUS_TAB(Res.string.action_previous_tab),
+    OPEN_WINDOW(Res.string.action_open_window),
+    SHOW_WEB_PAGE(Res.string.action_show_web_page),
+    SHOW_SCENE(Res.string.action_show_scene),
+    NEXT_QUESTION(Res.string.action_next_question),
+    CLEAR_QUESTION(Res.string.action_clear_question),
+    CAPTIONS(Res.string.action_captions),
+    FADE_VOLUME(Res.string.action_fade_volume),
+    OUTPUT_PROFILE(Res.string.action_output_profile),
+    OUTPUT_SWITCH(Res.string.action_output_switch),
     WAIT_UNTIL(Res.string.action_wait_until),
     WAIT_MEDIA(Res.string.action_wait_media),
     WAIT_OPERATOR(Res.string.action_wait_operator),
@@ -320,10 +386,48 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.ANNOUNCEMENT_SPEED -> Action.AnnouncementSpeed()
     ActionKind.ANNOUNCEMENT_FONT -> Action.AnnouncementFont()
     ActionKind.ANNOUNCEMENT_TIMER_RESET -> Action.ResetAnnouncementTimer
+    ActionKind.MACRO_BACKGROUND -> Action.RunMacroInBackground(choices.macros.firstOrNull().orEmpty())
+    ActionKind.SELECT_ROW -> Action.SelectRow(rows.firstOrNull { it.isContent() }?.id.orEmpty())
     ActionKind.WAIT_UNTIL -> Action.WaitUntil()
     ActionKind.WAIT_MEDIA -> Action.WaitForMediaEnd
     ActionKind.WAIT_OPERATOR -> Action.WaitForOperator()
     ActionKind.REPEAT -> Action.Repeat()
+    ActionKind.SHOW_SCENE -> Action.ShowScene(choices.scenes.firstOrNull().orEmpty())
+    ActionKind.OUTPUT_PROFILE -> Action.SwitchOutputProfile(profile = choices.profiles.firstOrNull().orEmpty())
+    else -> plainAction(kind)
+}
+
+/** A new action of [kind], for the kinds that need nothing [newAction]'s choices offer. */
+private fun plainAction(kind: ActionKind): Action = when (kind) {
+    ActionKind.NEXT_TAB -> Action.StepTab(forward = true)
+    ActionKind.PREVIOUS_TAB -> Action.StepTab(forward = false)
+    ActionKind.OPEN_WINDOW -> Action.OpenWindow()
+    ActionKind.SHOW_WEB_PAGE -> Action.ShowWebPage()
+    ActionKind.NEXT_QUESTION -> Action.NextQuestion
+    ActionKind.CLEAR_QUESTION -> Action.ClearQuestion
+    ActionKind.CAPTIONS -> Action.Captions()
+    ActionKind.FADE_VOLUME -> Action.FadeVolume()
+    ActionKind.OUTPUT_SWITCH -> Action.SwitchOutput()
+    ActionKind.ATEM_CUT -> Action.AtemCut()
+    ActionKind.ATEM_AUTO -> Action.AtemAuto()
+    ActionKind.ATEM_PREVIEW -> Action.AtemPreview()
+    ActionKind.OBS_STREAM -> Action.ObsStream()
+    ActionKind.OBS_RECORD -> Action.ObsRecord()
+    ActionKind.HTTP_REQUEST -> Action.HttpRequest()
+    ActionKind.SEND_OSC -> Action.SendOsc()
+    ActionKind.SEND_MIDI -> Action.SendMidi()
+    ActionKind.STOP_OTHERS -> Action.StopOtherMacros
+    ActionKind.OPERATOR_NOTE -> Action.OperatorNote()
+    ActionKind.IF_LIVE -> Action.IfLive()
+    ActionKind.RANDOM_CHOICE -> Action.RandomChoice()
+    ActionKind.SONG_GO_TO -> Action.GoToSection()
+    ActionKind.NEXT_LINE -> Action.SongLine(forward = true)
+    ActionKind.PREVIOUS_LINE -> Action.SongLine(forward = false)
+    ActionKind.CLEAR_TEXT -> Action.ClearText
+    ActionKind.BLACKOUT -> Action.Blackout()
+    ActionKind.RELEASE_SCREENS -> Action.ReleaseScreens
+    ActionKind.LOWER_THIRD_HIDE -> Action.HideLowerThird
+    else -> error("No new action for $kind")
 }
 
 /** The kind of [this], or null for one from a newer build. */
@@ -333,6 +437,24 @@ val Action.kind: ActionKind?
         is Action.ObsScene -> ActionKind.OBS_SCENE
         is Action.AtemKey -> ActionKind.ATEM_KEY
         is Action.AtemMacro -> ActionKind.ATEM_MACRO
+        is Action.AtemCut -> ActionKind.ATEM_CUT
+        is Action.StepTab -> if (forward) ActionKind.NEXT_TAB else ActionKind.PREVIOUS_TAB
+        is Action.OpenWindow -> ActionKind.OPEN_WINDOW
+        is Action.ShowWebPage -> ActionKind.SHOW_WEB_PAGE
+        is Action.ShowScene -> ActionKind.SHOW_SCENE
+        Action.NextQuestion -> ActionKind.NEXT_QUESTION
+        Action.ClearQuestion -> ActionKind.CLEAR_QUESTION
+        is Action.Captions -> ActionKind.CAPTIONS
+        is Action.FadeVolume -> ActionKind.FADE_VOLUME
+        is Action.SwitchOutputProfile -> ActionKind.OUTPUT_PROFILE
+        is Action.SwitchOutput -> ActionKind.OUTPUT_SWITCH
+        is Action.AtemAuto -> ActionKind.ATEM_AUTO
+        is Action.AtemPreview -> ActionKind.ATEM_PREVIEW
+        is Action.ObsStream -> ActionKind.OBS_STREAM
+        is Action.ObsRecord -> ActionKind.OBS_RECORD
+        is Action.HttpRequest -> ActionKind.HTTP_REQUEST
+        is Action.SendOsc -> ActionKind.SEND_OSC
+        is Action.SendMidi -> ActionKind.SEND_MIDI
         is Action.CompanionPress -> ActionKind.COMPANION
         is Action.LowerThird -> ActionKind.LOWER_THIRD
         is Action.Message -> ActionKind.MESSAGE
@@ -404,6 +526,18 @@ val Action.kind: ActionKind?
         is Action.AnnouncementSpeed -> ActionKind.ANNOUNCEMENT_SPEED
         is Action.AnnouncementFont -> ActionKind.ANNOUNCEMENT_FONT
         Action.ResetAnnouncementTimer -> ActionKind.ANNOUNCEMENT_TIMER_RESET
+        Action.StopOtherMacros -> ActionKind.STOP_OTHERS
+        is Action.RunMacroInBackground -> ActionKind.MACRO_BACKGROUND
+        is Action.OperatorNote -> ActionKind.OPERATOR_NOTE
+        is Action.IfLive -> ActionKind.IF_LIVE
+        is Action.RandomChoice -> ActionKind.RANDOM_CHOICE
+        is Action.GoToSection -> ActionKind.SONG_GO_TO
+        is Action.SongLine -> if (forward) ActionKind.NEXT_LINE else ActionKind.PREVIOUS_LINE
+        Action.ClearText -> ActionKind.CLEAR_TEXT
+        is Action.Blackout -> ActionKind.BLACKOUT
+        Action.ReleaseScreens -> ActionKind.RELEASE_SCREENS
+        is Action.SelectRow -> ActionKind.SELECT_ROW
+        Action.HideLowerThird -> ActionKind.LOWER_THIRD_HIDE
         is Action.WaitUntil -> ActionKind.WAIT_UNTIL
         Action.WaitForMediaEnd -> ActionKind.WAIT_MEDIA
         is Action.WaitForOperator -> ActionKind.WAIT_OPERATOR
@@ -443,6 +577,27 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
         is Action.WaitUntil -> action.time
+        is Action.RunMacroInBackground -> action.name
+        is Action.OperatorNote -> action.text
+        is Action.IfLive -> liveConditionLabel(action)
+        is Action.RandomChoice -> action.count.toString()
+        is Action.GoToSection -> action.label
+        is Action.Blackout -> switchLabel(action.on)
+        is Action.SelectRow -> rows.firstOrNull { it.id == action.rowId }?.displayText.orEmpty()
+        is Action.AtemPreview -> action.input.toString()
+        is Action.OpenWindow -> windowLabel(action.window)
+        is Action.ShowWebPage -> action.url
+        is Action.ShowScene -> action.name
+        is Action.Captions -> switchLabel(action.on)
+        is Action.FadeVolume -> "${action.percent}% · ${action.seconds.secondsText()}s"
+        is Action.SwitchOutputProfile -> "${action.screen} · ${action.profile}"
+        is Action.SwitchOutput -> listOf(outputKindLabel(action.kind), action.name, switchLabel(action.on))
+            .filter { it.isNotBlank() }.joinToString(" · ")
+        is Action.ObsStream -> switchLabel(action.on)
+        is Action.ObsRecord -> switchLabel(action.on)
+        is Action.HttpRequest -> "${action.method} ${action.url}"
+        is Action.SendOsc -> listOf(action.address, action.argument).filter { it.isNotBlank() }.joinToString(" ")
+        is Action.SendMidi -> "${action.number}"
         is Action.ShowAnnouncement, is Action.AnnouncementTextColor, is Action.AnnouncementBackground,
         is Action.AnnouncementPosition, is Action.AnnouncementAlignment, is Action.AnnouncementAnimation,
         is Action.AnnouncementLoops, is Action.AnnouncementShowFor, is Action.AnnouncementSpeed,

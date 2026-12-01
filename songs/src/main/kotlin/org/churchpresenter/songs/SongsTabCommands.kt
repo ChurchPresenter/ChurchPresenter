@@ -15,6 +15,8 @@ internal fun SongsTabController.run(command: SongCommand) {
             browsingAwayFromLive -> browsePausedHint = true
             live.titleSlideSelected || backToTitleSlide() -> sendToPresenter(goLive = true, source = "macro")
         }
+        is SongCommand.GoTo -> if (browsingAwayFromLive) browsePausedHint = true else goTo(command.label)
+        is SongCommand.Line -> if (browsingAwayFromLive) browsePausedHint = true else stepLine(command.forward)
         is SongCommand.Search -> viewModel.updateSearchQuery(command.query)
         is SongCommand.Songbook -> viewModel.updateSelectedSongbook(command.songbook)
         is SongCommand.CycleLanguage -> {
@@ -26,6 +28,30 @@ internal fun SongsTabController.run(command: SongCommand) {
             }
         }
     }
+}
+
+private fun SongsTabController.goTo(label: String) {
+    val index = sectionLabelled(label) ?: return
+    live.titleSlideSelected = false
+    viewModel.selectSection(index)
+    sendToPresenter(goLive = isPresenting)
+}
+
+private fun SongsTabController.stepLine(forward: Boolean) {
+    when {
+        !forward -> viewModel.navigatePreviousLine()
+        !leaveTitleSlide() -> viewModel.navigateNextLine()
+    }
+    sendToPresenter(goLive = isPresenting)
+}
+
+/** The selected song's section named [label]: an exact name first, else the first starting with it. */
+internal fun SongsTabController.sectionLabelled(label: String): Int? {
+    val wanted = label.trim()
+    if (wanted.isEmpty()) return null
+    val sections = viewModel.getLyricSections()
+    return sections.indexOfFirst { it.labelName.trim().equals(wanted, ignoreCase = true) }.takeIf { it >= 0 }
+        ?: sections.indexOfFirst { it.labelName.trim().startsWith(wanted, ignoreCase = true) }.takeIf { it >= 0 }
 }
 
 /**

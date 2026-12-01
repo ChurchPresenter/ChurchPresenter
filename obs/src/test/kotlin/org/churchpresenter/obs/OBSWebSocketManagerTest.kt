@@ -490,4 +490,19 @@ class OBSWebSocketManagerTest {
         obs.disconnect()
         assertEquals(OBSWebSocketManager.ConnectionStatus.DISCONNECTED, obs.status.value)
     }
+
+    @Test
+    fun `the stream and the recording are started, stopped or toggled by their own requests`() {
+        assertEquals("StartStream", outputRequestType(stream = true, on = true))
+        assertEquals("StopStream", outputRequestType(stream = true, on = false))
+        assertEquals("ToggleStream", outputRequestType(stream = true, on = null))
+        assertEquals("StartRecord", outputRequestType(stream = false, on = true))
+        assertEquals("StopRecord", outputRequestType(stream = false, on = false))
+        assertEquals("ToggleRecord", outputRequestType(stream = false, on = null))
+    }
+
+    @Test
+    fun `a stream request with no connection is dropped`() {
+        manager().setOutput(stream = true, on = true)
+    }
 }

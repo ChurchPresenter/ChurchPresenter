@@ -36,6 +36,9 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.ShowHost
+import kotlin.math.roundToInt
+import org.churchpresenter.controlin.PortState
+import org.churchpresenter.controlin.TriggerKinds
 
 /**
  * The show-control host over the root's own state (`docs/SHOW_CONTROL.md`, Actions): what an
@@ -68,6 +71,12 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
             mediaViewModel::togglePlayPause,
         ),
         obsScene = obsManager::setScene,
+        obsOutput = obsManager::setOutput,
+        controlOut = { message ->
+            val status = controlHub.status.value
+            val port = if (message.kind == TriggerKinds.OSC) status.oscOutput else status.midiOutput
+            (port == PortState.OPEN).also { open -> if (open) controlHub.send(message) }
+        },
         companion = ::pressCompanionButton,
         atem = { block -> runOnAtem(appSettings.atemSettings, block) },
         macro = { name -> appSettings.macros.macroNamed(name)?.actions },
@@ -102,6 +111,20 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
             }
         },
         slideCommand = { command -> slideCommands.tryEmit(command) },
+        showNote = { text -> macroNote = text },
+        tabs = {
+            val companionTab = appSettings.companionSatelliteConnections.any { it.showInTab && it.host.isNotBlank() }
+            computeVisibleTabs(appSettings.hiddenTabs, false, companionTab)
+        },
+        currentTab = { helperCurrentTab },
+        openWindow = ::openMacroWindow,
+        live = liveSteps(),
+        mediaVolume = { (mediaViewModel.volume * PERCENT_FULL).roundToInt() },
+        selectRow = { rowId ->
+            currentScheduleItems.any { it.id == rowId }.also { found ->
+                if (found) currentScheduleActions.selectItem(rowId)
+            }
+        },
         mediaChange = ::changeMedia,
         showMedia = ::showMedia,
         // The media a step before it just played may take a moment to start: it is given that long,
@@ -114,16 +137,7 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
         },
         awaitOperator = { prompt -> awaitOperator(prompt) },
         // The tab's eye button and the clicker's blank key: black on the output, not Clear Display.
-        blankPresentation = { on ->
-            val blank = on ?: !presentationFrozen
-            val allowed = !blank || presenterManager.isLive(Presenting.PRESENTATION)
-            if (allowed && blank != presentationFrozen) {
-                presentationFrozen = blank
-                companionServer.broadcastFreezeChange(blank)
-                presenterManager.setSlideFrozen(blank)
-            }
-            allowed
-        },
+        blankPresentation = ::blankPresentation,
         songCommand = { command ->
             helperSelectTabFlow.tryEmit(Tabs.SONGS)
             songCommands.trySend(command)
@@ -198,9 +212,15 @@ internal fun MainWindowScope.rememberActionChoices(): ActionChoices {
     val songLanguages = List(MAX_SONG_TRANSLATIONS) { slot ->
         settings.songSettings.languageLabel(slot).ifBlank { defaultSongLanguageName(slot) }
     }
-    return remember(settings, lowerThirds, obsScenes, bibles, songbooks, songLanguages) {
-        actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes)
-            .copy(bibles = bibles, songbooks = songbooks, songLanguages = songLanguages)
+    val scenes = root.scenesForInstanceLink
+    return remember(settings, lowerThirds, obsScenes, bibles, songbooks, songLanguages, scenes) {
+        actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes).copy(
+            bibles = bibles,
+            songbooks = songbooks,
+            songLanguages = songLanguages,
+            scenes = scenes.map { it.name },
+            profiles = settings.projectionSettings.outputProfiles.map { it.name },
+        )
     }
 }
 
@@ -208,6 +228,18 @@ internal fun MainWindowScope.rememberActionChoices(): ActionChoices {
 internal fun lowerThirdPresetNames(folder: File): List<String> =
     folder.listFiles()?.filter { it.isFile && it.extension.equals("json", ignoreCase = true) }
         ?.map { it.nameWithoutExtension }?.sorted().orEmpty()
+
+/** Blanks the presentation output, brings it back or -- null -- toggles it; false with none live to blank. */
+private fun AppRootState.blankPresentation(on: Boolean?): Boolean {
+    val blank = on ?: !presentationFrozen
+    val allowed = !blank || presenterManager.isLive(Presenting.PRESENTATION)
+    if (allowed && blank != presentationFrozen) {
+        presentationFrozen = blank
+        companionServer.broadcastFreezeChange(blank)
+        presenterManager.setSlideFrozen(blank)
+    }
+    return allowed
+}
 
 /** Presses the button [press] names on the first surface of its connection that is showing. */
 private fun AppRootState.pressCompanionButton(press: Action.CompanionPress): Boolean =
@@ -217,3 +249,6 @@ internal const val SHOW_CONTROL_TAG = "ShowControl"
 
 /** How long Wait for media to end gives media to start playing before it runs on. */
 private const val MEDIA_START_GRACE_MS = 5_000L
+
+/** A volume of 1.0, as the Media tab's percent. */
+private const val PERCENT_FULL = 100

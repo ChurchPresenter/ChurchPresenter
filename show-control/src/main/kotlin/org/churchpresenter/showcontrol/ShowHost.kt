@@ -21,6 +21,23 @@ interface ShowHost {
     suspend fun obsScene(scene: String)
     suspend fun atemKey(action: Action.AtemKey)
     suspend fun atemMacro(index: Int)
+    suspend fun atemCut(mixEffect: Int)
+    suspend fun stepTab(forward: Boolean)
+    suspend fun openWindow(window: String)
+    suspend fun showWebPage(url: String)
+    suspend fun showScene(name: String)
+    suspend fun nextQuestion()
+    suspend fun clearQuestion()
+    suspend fun captions(on: Boolean?)
+    suspend fun fadeVolume(percent: Int, seconds: Double)
+    suspend fun switchOutputProfile(screen: String, profile: String)
+    suspend fun switchOutput(action: Action.SwitchOutput)
+    suspend fun atemAuto(mixEffect: Int)
+    suspend fun atemPreview(mixEffect: Int, input: Int)
+    suspend fun obsOutput(stream: Boolean, on: Boolean?)
+    suspend fun httpRequest(action: Action.HttpRequest)
+    suspend fun sendOsc(action: Action.SendOsc)
+    suspend fun sendMidi(action: Action.SendMidi)
     suspend fun companion(action: Action.CompanionPress)
     suspend fun next()
     suspend fun previous()
@@ -66,6 +83,18 @@ interface ShowHost {
     /** Changes how the announcement looks or moves: one of the announcement style actions. */
     suspend fun styleAnnouncement(action: Action)
     suspend fun resetAnnouncementTimer()
+
+    suspend fun showNote(text: String)
+    suspend fun goToSection(label: String)
+    suspend fun songLine(forward: Boolean)
+    suspend fun clearText()
+    suspend fun blackout(on: Boolean?)
+    suspend fun releaseScreens()
+    suspend fun selectRow(rowId: String)
+    suspend fun hideLowerThird()
+
+    /** Whether [content] -- `ANY`, `NOTHING`, or a live content's name -- is what the output shows now. */
+    fun isLive(content: String): Boolean
 
     /** Returns once the playing media has stopped; at once when none starts playing. */
     suspend fun awaitMediaEnd()
