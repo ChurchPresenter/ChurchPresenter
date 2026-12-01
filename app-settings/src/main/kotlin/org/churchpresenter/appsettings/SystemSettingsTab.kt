@@ -386,6 +386,13 @@ private fun GeneralCard(
                     onSettingsChange { s -> s.copy(analyticsReportingEnabled = enabled) }
                 }
             )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            GeneralToggleRow(
+                label = Res.string.macros_deck_show,
+                hint = stringResource(Res.string.macros_deck_show_hint),
+                checked = settings.showMacrosDeck,
+                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } }
+            )
         }
     }
 }
@@ -411,13 +418,6 @@ private fun DevModeCard(
                 hint = stringResource(Res.string.preview_mode_hint),
                 checked = settings.projectionSettings.previewModeEnabled,
                 onCheckedChange = { on -> onSettingsChange { s -> s.withPreviewMode(on) } }
-            )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-            GeneralToggleRow(
-                label = Res.string.macros_deck_show,
-                hint = stringResource(Res.string.macros_deck_show_hint),
-                checked = settings.showMacrosDeck,
-                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } }
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             OutputGuardRows(settings.projectionSettings, onSettingsChange)

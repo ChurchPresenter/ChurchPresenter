@@ -4,7 +4,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 ## What it is
 
-Macros (`docs/SHOW_CONTROL.md`, Macros) as the operator sees them — dev mode only:
+Macros (`docs/SHOW_CONTROL.md`, Macros) as the operator sees them:
 - `MacroStrip` (`MacroDeck.kt`): the Macros strip along the bottom of the main screen's middle
   section, a 48dp key per macro (`MacroStripKey`), what is running and Stop, and the macro waiting
   for Ask before running. Shown once Settings → System turns it on (`AppSettings.showMacrosDeck`, off by default).
@@ -27,6 +27,9 @@ only consumer is `:composeApp`. An integration-layer module: it takes `:shared-u
 
 ## Rules
 
+- **A step that drives what is still dev mode only is offered only in dev mode** -- Take, Cue on
+  Preview, a prop, a message (`ActionKind.devOnly`, read through `LocalShowControlDevMode`); the
+  app refuses to run one outside it.
 - **The library lists only actions the app can run.** The rest of the design's library is kept as
   comments in `MacroActionGroup` (and in `Macro`, `MacroBuilderForm` for options and triggers), to
   add as `:show-control` grows.

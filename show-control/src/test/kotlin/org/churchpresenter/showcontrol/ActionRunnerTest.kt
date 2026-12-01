@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import java.io.IOException
+import java.time.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -183,6 +184,60 @@ class ActionRunnerTest {
         val flow = listOf(Action.Wait(1.0), Action.RunMacro("m"), Action.Unknown(JsonObject(emptyMap())))
         flow.forEach { host.dispatch(it) }
         assertEquals(emptyList(), host.calls)
+    }
+
+    @Test
+    fun `wait until holds the list until that time of day, and runs on at once past it`() = runTest {
+        val host = recorder()
+        val runner = ActionRunner(host, this, clock = { LocalTime.of(10, 0) })
+        runner.run(listOf(Action.WaitUntil("10:00:05"), Action.ClearAll, Action.WaitUntil("9:00"), Action.NextItem))
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@5000", "next@5000"), host.calls)
+    }
+
+    @Test
+    fun `a time that is not one is reported, and the list runs on`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).run(listOf(Action.WaitUntil("noon-ish"), Action.ClearAll))
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0"), host.calls)
+        assertEquals(Action.WaitUntil("noon-ish"), host.errors.single().first)
+    }
+
+    @Test
+    fun `repeat runs the steps after it that many times, telling each step by its place`() = runTest {
+        val host = recorder()
+        val steps = mutableListOf<Int>()
+        ActionRunner(host, this).run(
+            listOf(Action.ClearAll, Action.Repeat(3), Action.NextItem, Action.Wait(1.0)),
+            onStep = { steps += it },
+        )
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0", "next@0", "next@1000", "next@2000"), host.calls)
+        assertEquals(listOf(0, 1, 2, 3, 2, 3, 2, 3), steps)
+    }
+
+    @Test
+    fun `an endless repeat goes on until stopped, and one with nothing to wait on runs once`() = runTest {
+        val host = recorder()
+        val runner = ActionRunner(host, this)
+        runner.run(listOf(Action.Repeat(0), Action.NextItem, Action.WaitUntil("23:59:59")), key = "loop")
+        runner.run(listOf(Action.Repeat(0), Action.ClearAll), key = "spin")
+        runner.run(listOf(Action.ClearAll, Action.Repeat(5)), key = "empty")
+        runCurrent()
+        assertEquals(listOf("next@0", "clearAll@0", "clearAll@0"), host.calls)
+        assertEquals(Action.Repeat(0), host.errors.single().first, "the one with no wait is reported")
+        runner.cancel("loop")
+        advanceUntilIdle()
+        assertFalse(runner.isRunning("loop"))
+    }
+
+    @Test
+    fun `a host's own waits reach it, as calls`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).run(listOf(Action.WaitForMediaEnd, Action.WaitForOperator("Ready?")))
+        advanceUntilIdle()
+        assertEquals(listOf("waitMedia@0", "waitOperator:Ready?@0"), host.calls)
     }
 
     @Test

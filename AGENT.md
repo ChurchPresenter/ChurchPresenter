@@ -36,7 +36,8 @@ demand.
 - A user-facing feature that is built but not approved for production goes in the preview
   sidebar's **Dev mode only** box (`DevModeBox` in `PreviewSidebar.kt`), or gates on dev mode
   where it has no button there: `AppRootState.devMode` in the app, `LiveOutputCallbacks.devMode`
-  on the main screen, `LocalShowControlEnabled` in `:schedule`, `CompanionServer.devMode` (with
+  on the main screen, `LocalShowControlDevMode` and `ActionKind.devOnly` in `:schedule` for the
+  show-control steps, `CompanionServer.devMode` (with
   `requireDevMode`) on the remote API, `ShortcutAction.devOnly` for its keys.
 - Gate the behaviour, not only the button: a saved setting must not keep working unseen when dev
   mode is off.

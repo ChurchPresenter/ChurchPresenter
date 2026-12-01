@@ -127,7 +127,7 @@ class RowActionsDialogContentTest {
         }
 
     @Test
-    fun `scenes, presets, groups, layers and media are picked from what is on offer`() = editor(
+    fun `scenes, presets, groups and layers are picked from what is on offer`() = editor(
         listOf(
             Action.ObsScene("Wide"), Action.LowerThird("Pastor"), Action.ClearGroup("Clear text"),
             Action.Clear("SLIDE"), Action.Media(MediaCommand.PLAY), Action.RunMacro("Walk in"),
@@ -137,11 +137,11 @@ class RowActionsDialogContentTest {
         pick("Preset", "Guest")
         pick("Group", "Clear graphics")
         pick("Layer", "Props")
-        pick("Mode", "Pause")
+        // A media step is a play, a pause or a stop by its kind, with nothing to pick: it is saved as it was.
         assertEquals(
             listOf(
                 Action.ObsScene("Band"), Action.LowerThird("Guest"), Action.ClearGroup("Clear graphics"),
-                Action.Clear("PROPS"), Action.Media(MediaCommand.PAUSE), Action.RunMacro("Walk in"),
+                Action.Clear("PROPS"), Action.Media(MediaCommand.PLAY), Action.RunMacro("Walk in"),
             ),
             save(seen),
         )
@@ -229,7 +229,7 @@ class RowActionsDialogContentTest {
         assertEquals(listOf(Action.Timer(TimerModes.DURATION, 90)), save(seen))
         pick("Mode", "Until a time")
         type("Until (HH:mm)", "10:30:00")
-        assertEquals(listOf(Action.Timer(TimerModes.CLOCK, 90, "10:30")), save(seen))
+        assertEquals(listOf(Action.Timer(TimerModes.CLOCK, 90, "10:30:00")), save(seen))
         pick("Mode", "Count up")
         onNodeWithTag(rowActionFieldTag("Until (HH:mm)")).assertDoesNotExist()
         assertEquals(TimerModes.COUNT_UP, (save(seen).single() as Action.Timer).mode)

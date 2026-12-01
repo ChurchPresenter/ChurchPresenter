@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
 import org.churchpresenter.schedule.LocalShowControlEnabled
+import org.churchpresenter.schedule.LocalShowControlDevMode
 import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.schedule.LocalActionChoices
 import org.churchpresenter.liveoutput.cuedModeOf
@@ -144,7 +145,8 @@ internal fun MainWindowScope.MainDesktopHost() {
             shouldUseRemoteContent(instanceLinkStatus, appSettings.instanceLink.role)
         CompositionLocalProvider(
             LocalActionChoices provides rememberActionChoices(),
-            LocalShowControlEnabled provides devMode,
+            LocalShowControlEnabled provides true,
+            LocalShowControlDevMode provides devMode,
         ) {
             MainDesktop(
                 hostWindow = window,

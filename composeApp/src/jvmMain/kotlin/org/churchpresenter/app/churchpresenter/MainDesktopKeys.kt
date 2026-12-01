@@ -85,10 +85,9 @@ internal class MainDesktopKeyContext(
 
 /**
  * Runs the macro in the Run Macro slot [keyEvent] is the key for, stops the one running, or opens the
- * Macro Builder; whether it was one of those keys. Dev mode only: outside it they fall through.
+ * Macro Builder; whether it was one of those keys.
  */
 private fun handleMacroKey(keyEvent: KeyEvent, context: MainDesktopKeyContext): Boolean {
-    if (!context.devMode) return false
     val shortcuts = context.shortcuts
     val actions = context.actions
     val slot = macroSlotFor(shortcuts, keyEvent)

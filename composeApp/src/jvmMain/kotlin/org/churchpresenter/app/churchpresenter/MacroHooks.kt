@@ -20,6 +20,7 @@ import org.churchpresenter.macros.MacroBuilderContext
 import org.churchpresenter.macros.MacroBuilderDialog
 import org.churchpresenter.macros.MacroRunStatus
 import org.churchpresenter.schedule.LocalActionChoices
+import org.churchpresenter.schedule.LocalShowControlDevMode
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.strings.generated.resources.Res
@@ -59,15 +60,17 @@ internal fun AppRootState.macroHooks() = MacroHooks(
     onContinue = ::continueMacro,
 )
 
-/** The Macro Builder window, and Ask before running's question when the deck is hidden -- dev mode only. */
+/** The Macro Builder window, and Ask before running's question when the deck is hidden. */
 @Composable
 internal fun MainWindowScope.MacroWindows() = with(root) {
-    if (!devMode) return@with
     val serverUrl by companionServer.serverUrl.collectAsState()
     val shortcuts = remember(appSettings.keyboardShortcutSettings) {
         ShortcutMap.from(appSettings.keyboardShortcutSettings)
     }
-    CompositionLocalProvider(LocalActionChoices provides rememberActionChoices()) {
+    CompositionLocalProvider(
+        LocalActionChoices provides rememberActionChoices(),
+        LocalShowControlDevMode provides devMode,
+    ) {
         MacroBuilderDialog(
             isVisible = showMacroBuilder,
             macros = appSettings.macros,
@@ -106,7 +109,6 @@ internal fun MainWindowScope.MacroWindows() = with(root) {
  * again while it is still going starts it over, unless it runs only once at a time.
  */
 internal fun AppRootState.runMacro(macro: Macro) {
-    if (!devMode) return
     if (macro.askBeforeRun) askingMacro = macro else startMacro(macro)
 }
 
@@ -139,7 +141,6 @@ internal fun AppRootState.stopMacro() {
 
 /** Opens the Macro Builder: on the macros as they are, or with a new one added when [startNew]. */
 internal fun AppRootState.openMacroBuilder(startNew: Boolean) {
-    if (!devMode) return
     macroBuilderStartsNew = startNew
     showMacroBuilder = true
 }
@@ -147,8 +148,8 @@ internal fun AppRootState.openMacroBuilder(startNew: Boolean) {
 private fun macroRunKey(id: String) = "macro:$id"
 
 /**
- * The Macros strip along the bottom of the main screen (dev mode only, and only once Settings → System
- * shows it): a key per macro, what is running, Stop, and the macro waiting for Ask before running.
+ * The Macros strip along the bottom of the main screen, once Settings → System shows it: a key per
+ * macro, what is running, Stop, and the macro waiting for Ask before running.
  */
 @Composable
 internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowControl) {

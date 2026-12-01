@@ -64,6 +64,8 @@ internal data class ShowOutlets(
     /** Runs [block] on the configured ATEM switcher. */
     val atem: suspend (block: suspend (AtemClient) -> Unit) -> Unit = {},
     val macro: (String) -> List<Action>? = { null },
+    /** Whether dev mode is on: messages and props, still dev mode only, are refused outside it. */
+    val devMode: () -> Boolean = { true },
     /** Shows [Tabs] in the main window. */
     val selectTab: (Tabs) -> Unit = {},
     /** Saves [change] to the settings; false when it cannot be made now -- the Settings window is open. */
@@ -114,6 +116,7 @@ internal class AppShowHost(
     }
 
     override suspend fun take(layer: String) {
+        require(presenterManager.previewBus.enabled.value) { "Preview mode is off" }
         require(layer.isBlank()) { "Taking one layer at a time is not supported yet" }
         presenterManager.previewBus.take()
     }
@@ -148,6 +151,7 @@ internal class AppShowHost(
     }
 
     override suspend fun message(action: Action.Message) {
+        require(outlets.devMode()) { "Messages are dev mode only" }
         val template = action.template.takeIf { it.isNotBlank() }?.let { wanted ->
             requireNotNull(settings().messageTemplates.named(wanted, { it.id }, { it.name })) {
                 "No saved message called $wanted"
@@ -161,6 +165,7 @@ internal class AppShowHost(
     }
 
     override suspend fun prop(action: Action.Prop) {
+        require(outlets.devMode()) { "Props are dev mode only" }
         val prop = requireNotNull(settings().props.named(action.prop, { it.id }, { it.name })) {
             "No prop called ${action.prop}"
         }

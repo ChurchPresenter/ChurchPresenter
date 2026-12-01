@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ActionKind
 import org.churchpresenter.schedule.LocalActionChoices
+import org.churchpresenter.schedule.LocalShowControlDevMode
+import org.churchpresenter.schedule.devOnly
 import org.churchpresenter.schedule.RowActionFields
 import org.churchpresenter.schedule.hint
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -161,17 +163,21 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
 @Composable
 private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction: (Action) -> Unit) {
     var openGroups by remember { mutableStateOf(emptySet<MacroActionGroup>()) }
+    // What drives a feature still dev mode only is offered only in dev mode.
+    val devMode = LocalShowControlDevMode.current
     ScrollingColumn(
         verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier.fillMaxWidth(),
     ) {
         MacroActionGroup.entries.forEach { group ->
+            val kinds = group.kinds.filter { devMode || !it.devOnly }
+            if (kinds.isEmpty()) return@forEach
             val open = group in openGroups
             FoldHeader(
                 open = open,
                 onToggle = { openGroups = if (it) openGroups + group else openGroups - group },
                 title = stringResource(group.title),
-                count = group.kinds.size.toString(),
+                count = kinds.size.toString(),
                 ink = groupInk(group),
                 fontSize = 10.sp,
                 letterSpacing = 0.6.sp,
@@ -183,7 +189,7 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
                     verticalArrangement = Arrangement.spacedBy(5.dp),
                     modifier = Modifier.padding(start = 20.dp, top = 2.dp, bottom = 6.dp),
                 ) {
-                    group.kinds.forEach { kind ->
+                    kinds.forEach { kind ->
                         HintTooltip(stringResource(kind.hint)) {
                             if (kind == ActionKind.SELECT_TAB) {
                                 TabChip(stringResource(kind.label), onAddAction)

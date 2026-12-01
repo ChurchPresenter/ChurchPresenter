@@ -139,6 +139,17 @@ val LocalActionChoices = staticCompositionLocalOf { ActionChoices() }
  */
 val LocalShowControlEnabled = staticCompositionLocalOf { false }
 
+/**
+ * Whether dev mode is on, for the steps that drive what is still dev mode only (AGENT.md) -- preview
+ * mode, messages and props: outside it they are not offered.
+ */
+val LocalShowControlDevMode = staticCompositionLocalOf { false }
+
+/** Whether [this] drives something still dev mode only -- preview mode, a message, a prop. */
+val ActionKind.devOnly: Boolean
+    get() = this == ActionKind.TAKE || this == ActionKind.PREVIEW || this == ActionKind.MESSAGE ||
+        this == ActionKind.PROP
+
 /** The tabs a Switch tab action can show -- the crossword is hidden until unlocked, so it is left out. */
 val SWITCHABLE_TABS: List<Tabs> = Tabs.entries - Tabs.CROSSWORD
 

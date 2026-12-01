@@ -1,0 +1,94 @@
+@file:OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+
+package org.churchpresenter.songs
+
+import kotlinx.coroutines.flow.MutableSharedFlow
+import org.churchpresenter.settings.languageDisplayOrder
+import org.churchpresenter.settings.utils.Constants
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+class SongsTabCommandsTest {
+
+    private val commands = MutableSharedFlow<SongCommand>(extraBufferCapacity = 8)
+
+    private val twoSections = SongFixture(
+        number = "5",
+        title = "Two Parts",
+        lyrics = listOf("[Verse 1]", "first verse", "", "[Chorus]", "the chorus"),
+        secondaryLyrics = listOf("[Verse 1]", "premier couplet", "", "[Chorus]", "le refrain"),
+        secondaryTitle = "Deux Parties",
+    )
+
+    @Test
+    fun `a search and a songbook are typed into the tab as its own boxes take them`() =
+        songsTab(commands = commands) { vm, _ ->
+            commands.tryEmit(SongCommand.Search("Amazing"))
+            waitForIdle()
+            assertEquals("Amazing", vm.searchQuery.value)
+            assertEquals(listOf("Amazing Grace", "Amazing Love"), vm.filteredSongItems.value.map { it.title }.sorted())
+            commands.tryEmit(SongCommand.Search(""))
+            commands.tryEmit(SongCommand.Songbook("Chorus Book"))
+            waitForIdle()
+            assertEquals("Chorus Book", vm.selectedSongbook.value)
+            assertEquals(listOf("How Great Thou Art"), vm.filteredSongItems.value.map { it.title })
+        }
+
+    @Test
+    fun `a section step moves through the song as the tab's keys do`() =
+        songsTab(songs = listOf(twoSections), songSettings = verseMode(), commands = commands) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.Section(forward = true))
+            waitForIdle()
+            assertEquals(1, reports.sectionIndex)
+            commands.tryEmit(SongCommand.Section(forward = false))
+            waitForIdle()
+            assertEquals(0, reports.sectionIndex)
+        }
+
+    @Test
+    fun `the title step puts the selected song's title slide up, and does nothing without one`() {
+        songsTab(
+            songs = listOf(twoSections),
+            songSettings = verseMode().copy(titleSlideEnabled = true),
+            commands = commands,
+        ) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.TitleSlide)
+            waitForIdle()
+            assertEquals(Constants.SECTION_TYPE_TITLE_SLIDE, reports.selectedSection?.type)
+        }
+        songsTab(songs = listOf(twoSections), songSettings = verseMode(), commands = commands) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            reports.selectedSection = null
+            commands.tryEmit(SongCommand.TitleSlide)
+            waitForIdle()
+            assertNull(reports.selectedSection, "the title slide is off in Settings")
+        }
+    }
+
+    @Test
+    fun `a language step turns the selected song's languages a place`() =
+        songsTab(songs = listOf(twoSections), commands = commands) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.CycleLanguage(forward = true))
+            waitForIdle()
+            assertEquals(listOf(1, 0, 2, 3), reports.settingsAfterChange?.songSettings?.languageDisplayOrder())
+            commands.tryEmit(SongCommand.CycleLanguage(forward = false))
+            waitForIdle()
+            assertEquals(listOf(0, 1, 2, 3), reports.settingsAfterChange?.songSettings?.languageDisplayOrder())
+        }
+
+    @Test
+    fun `only the languages the song has are turned, the rest keep their places`() {
+        assertEquals(listOf(1, 0, 2, 3), rotatedLanguages(listOf(0, 1, 2, 3), available = 2, forward = true))
+        // 3 is not one the song has and keeps its place; 0, 1 and 2 turn back a place.
+        assertEquals(listOf(3, 2, 0, 1), rotatedLanguages(listOf(3, 0, 1, 2), available = 3, forward = false))
+        assertEquals(listOf(0, 1, 2, 3), rotatedLanguages(listOf(0, 1, 2, 3), available = 1, forward = true))
+    }
+}

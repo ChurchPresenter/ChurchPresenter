@@ -72,6 +72,7 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
         atem = { block -> runOnAtem(appSettings.atemSettings, block) },
         macro = { name -> appSettings.macros.macroNamed(name)?.actions },
         selectTab = { tab -> helperSelectTabFlow.tryEmit(tab) },
+        devMode = { devMode },
         // As the helper does: the Settings window writes its own copy back on OK, which would undo this.
         changeSettings = { change ->
             if (showOptionsDialog) {
@@ -136,7 +137,7 @@ internal fun AppRootState.appShowHost(): ShowHost = AppShowHost(
  * gone to Preview -- on the Take that puts it there. Firing the row again starts them over.
  */
 internal fun AppRootState.runRowActions(item: ScheduleItem, actions: List<Action>) {
-    if (devMode) presenterManager.previewBus.runOnAir(item, actions) { list, key -> showRunner.run(list, key) }
+    presenterManager.previewBus.runOnAir(item, actions) { list, key -> showRunner.run(list, key) }
 }
 
 /**
@@ -145,7 +146,6 @@ internal fun AppRootState.runRowActions(item: ScheduleItem, actions: List<Action
  * rows that step to each other cannot loop.
  */
 internal fun AppRootState.runRowActionsNow(item: ScheduleItem, chainDepth: Int = -1) {
-    if (!devMode) return
     val actions = currentScheduleActions.currentActions()[item.id].orEmpty()
     runRowActionsChained(item.id, actions, chainDepth) { list, key, depth -> showRunner.run(list, key, depth) }
 }

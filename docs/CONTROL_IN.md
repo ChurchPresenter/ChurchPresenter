@@ -1,9 +1,9 @@
 # MIDI and OSC control (`:control-in`)
 
-**Dev mode only**, like the rest of show control (`docs/SHOW_CONTROL.md`). Outside dev mode every
+**Dev mode only**. Outside dev mode every
 port stays closed -- the app hands the hub an empty `ControlSettings` (`ControlWiring.kt`), so saved
 mappings and outputs do nothing until dev mode is on again. The **MIDI & OSC** dialog is opened
-from the Macros dialog, whose button sits in the preview sidebar's Dev mode only box.
+from the Macro Builder, whose Macros button sits in the preview sidebar's row of buttons.
 
 What this covers: how a lighting desk, Ableton or a stage controller drives the show over MIDI or
 OSC, and how the show sends MIDI or OSC back out. Source: `control-in/src/main/kotlin/org/

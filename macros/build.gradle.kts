@@ -21,4 +21,7 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
+    testImplementation(libs.compose.uiTestJunit4)
+    testImplementation(libs.compose.uiTest)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

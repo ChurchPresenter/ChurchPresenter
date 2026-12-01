@@ -249,7 +249,8 @@ private fun AddActionButton(onAdd: (ActionKind) -> Unit) {
             Text(stringResource(Res.string.row_actions_add))
         }
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            ActionKind.entries.forEach { kind ->
+            val devMode = LocalShowControlDevMode.current
+            ActionKind.entries.filter { devMode || !it.devOnly }.forEach { kind ->
                 DropdownMenuItem(
                     text = { Text(stringResource(kind.label)) },
                     onClick = {

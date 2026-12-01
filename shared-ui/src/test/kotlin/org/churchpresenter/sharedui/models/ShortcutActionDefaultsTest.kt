@@ -127,18 +127,11 @@ class ShortcutActionDefaultsTest {
     }
 
     @Test
-    fun `only Take and the macro slots are dev only`() {
+    fun `only Take is dev only`() {
         val devOnly = ShortcutAction.entries.filter { it.devOnly }.toSet()
 
-        assertEquals(
-            setOf(
-                ShortcutAction.TAKE,
-                ShortcutAction.STOP_MACRO,
-                ShortcutAction.CONTINUE_MACRO,
-                ShortcutAction.OPEN_MACRO_BUILDER,
-            ) + MACRO_ACTIONS,
-            devOnly,
-        )
+        assertEquals(setOf(ShortcutAction.TAKE), devOnly)
+        assertTrue(MACRO_ACTIONS.none { it.devOnly }, "the macro keys are in production")
         assertTrue(!ShortcutAction.SAVE_SCHEDULE.devOnly)
         assertTrue(CLEAR_GROUP_ACTIONS.none { it.devOnly }, "the clear groups are in production")
     }
