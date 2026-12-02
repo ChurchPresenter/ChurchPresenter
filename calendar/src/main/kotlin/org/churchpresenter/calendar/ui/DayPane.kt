@@ -46,7 +46,7 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raisedHover
+import org.churchpresenter.theme.raised
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -57,6 +57,8 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_edit
 import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /** The selected day's heading — `Sunday, 20 September 2026`, in the machine's own locale. */
 private val DAY_HEADING: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
@@ -175,7 +177,7 @@ private fun ServiceChip(
     Row(
         modifier = Modifier
             .height(CalendarMetrics.serviceChipHeight)
-            .raisedHover(shape, fill, palette, lift = 2.dp),
+            .raised(shape, fill, palette, lift = 2.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -192,14 +194,26 @@ private fun ServiceChip(
                     .background(kindColor(kind))
             )
             Column {
-                Text(
-                    text = service.name,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    color = ink,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // The bold name, drawn clear underneath, holds the chip at its selected width, so
+                // picking a service does not shift the chips beside it.
+                Box {
+                    Text(
+                        text = service.name,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Transparent,
+                        maxLines = 1,
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
+                    Text(
+                        text = service.name,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.dp),

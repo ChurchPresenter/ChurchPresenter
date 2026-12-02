@@ -180,7 +180,7 @@ private fun BookTile(book: CalendarBibleBook, onClick: () -> Unit) {
 @Composable
 private fun NumberGrid(values: List<Int>, selected: IntRange?, onPick: (Int) -> Unit) {
     ScrollableGrid(
-        columns = GridCells.Adaptive(40.dp),
+        columns = GridCells.Adaptive(64.dp),
         modifier = Modifier.fillMaxSize(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
