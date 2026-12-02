@@ -137,6 +137,7 @@ fun SongbookCell(
             onPick = onPick,
             modifier = Modifier.fillMaxWidth(),
             onNewBook = onNewBook,
+            inline = true,
         )
     }
 }
@@ -154,6 +155,7 @@ internal fun SongbookDropdown(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onNewBook: (() -> Unit)? = null,
+    inline: Boolean = false,
 ) {
     val none = stringResource(Res.string.no_song_book)
     val newBook = stringResource(Res.string.new_song_book_menu)
@@ -177,6 +179,7 @@ internal fun SongbookDropdown(
         },
         modifier = modifier,
         enabled = enabled,
+        inline = inline,
     )
 }
 

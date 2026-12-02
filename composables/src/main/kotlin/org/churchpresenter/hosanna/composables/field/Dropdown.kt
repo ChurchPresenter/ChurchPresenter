@@ -66,6 +66,9 @@ internal const val REOPEN_GUARD_MILLIS: Long = 250
 internal fun opensMenu(event: KeyEvent): Boolean = event.type == KeyEventType.KeyDown &&
     (event.key == Key.Enter || event.key == Key.Spacebar || event.key == Key.DirectionDown)
 
+internal fun dropdownContainer(container: Color, state: FieldState, inline: Boolean): Color =
+    if (inline && state == FieldState.Rest) Color.Transparent else container
+
 internal fun labelOf(entries: List<MenuEntry>, selected: String?): String? =
     entries.firstNotNullOfOrNull { (it as? MenuEntry.Item)?.takeIf { item -> item.key == selected }?.label }
 
@@ -83,6 +86,7 @@ internal fun labelOf(entries: List<MenuEntry>, selected: String?): String? =
  * @param search turns on a search field at the top of the menu.
  * @param enabled whether the field can be used.
  * @param readOnly shows the pick but does not open the menu.
+ * @param inline draws no fill at rest, so the field sits on whatever is under it, as in a table row.
  */
 @Composable
 fun Dropdown(
@@ -97,6 +101,7 @@ fun Dropdown(
     search: MenuSearch? = null,
     enabled: Boolean = true,
     readOnly: Boolean = false,
+    inline: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var dismissedAt by remember { mutableLongStateOf(0L) }
@@ -105,7 +110,7 @@ fun Dropdown(
     val state = if (expanded) FieldState.Focused else fieldState(enabled, readOnly, hovered, focused)
     val colors = AppTheme.colors.fieldColors(state, error != null)
     val spec = tween<Color>(FieldDefaults.TRANSITION_MILLIS, easing = EaseOut)
-    val container by animateColorAsState(colors.container, spec)
+    val container by animateColorAsState(dropdownContainer(colors.container, state, inline), spec)
     val border by animateColorAsState(colors.border, spec)
     val turn by animateFloatAsState(if (expanded) 180f else 0f, tween(CHEVRON_MILLIS))
     val density = LocalDensity.current
