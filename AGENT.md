@@ -420,7 +420,9 @@ The Windows app builds its own class-data-sharing archive on the user's PC; the 
   second dump out and goes stale when its pid is dead or after 30 minutes.
 - **How.** A batch file (`~/.churchpresenter/startup-archive-<version>.cmd`) runs `java -Xshare:dump` at
   below-normal priority into `app-<version>.jsa.tmp`, and only on success copies the stamp and renames the
-  archive; on failure it deletes the temporary files and writes the marker. It is a process of its own, so
+  archive; on failure it deletes the temporary files and writes the marker. The JVM writes its archive
+  read-only, so the script force-deletes a stale archive (another install of the same version) before the
+  move and force-deletes the temporary file on failure. It is a process of its own, so
   closing the app does not stop it. Start-up deletes other versions' archives, stamps, locks, temporary files
   and markers.
 - **Store (MSIX) installs** do nothing: a write to ProgramData from a packaged app is not verified, and the

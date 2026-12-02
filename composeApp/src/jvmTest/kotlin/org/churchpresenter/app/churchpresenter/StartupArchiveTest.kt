@@ -333,6 +333,30 @@ class StartupArchiveTest {
     }
 
     @Test
+    fun `a dump replaces a stale archive from another install, though the JVM wrote it read-only`() {
+        assumeTrue(isWindows)
+        archiveFile().apply { writeText("stale"); setReadOnly() }
+        File(programData, "app-26.1.2.stamp").writeText("another install\n")
+        val temp = File(programData, "app-26.1.2.jsa.tmp").path
+        val (exit, subject) = runScript("@echo off\r\necho fresh> \"$temp\"\r\nattrib +R \"$temp\"\r\nexit /b 0\r\n")
+
+        assertEquals(0, exit)
+        assertEquals("fresh", archiveFile().readText().trim())
+        assertEquals(ArchiveState.READY, subject.inspect().state)
+        assertFalse(File(programData, "app-26.1.2.jsa.tmp").exists())
+    }
+
+    @Test
+    fun `a failed dump removes its read-only temporary file`() {
+        assumeTrue(isWindows)
+        val temp = File(programData, "app-26.1.2.jsa.tmp").path
+        val (exit, _) = runScript("@echo off\r\necho half> \"$temp\"\r\nattrib +R \"$temp\"\r\nexit /b 3\r\n")
+
+        assertEquals(1, exit)
+        assertFalse(File(temp).exists())
+    }
+
+    @Test
     fun `a dump that exits non-zero leaves a failed marker and no archive, temporary file or lock`() {
         assumeTrue(isWindows)
         val (exit, subject) = runScript("@echo off\r\nexit /b 3\r\n")
