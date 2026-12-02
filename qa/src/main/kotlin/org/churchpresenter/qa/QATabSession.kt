@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -46,7 +48,6 @@ import org.churchpresenter.strings.generated.resources.qa_session_name_label
 import org.churchpresenter.strings.generated.resources.qa_session_option
 import org.churchpresenter.strings.generated.resources.qa_start_session
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
@@ -113,14 +114,18 @@ internal fun QATabScope.NewSessionDialog() {
             )
         },
         confirmButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = start) {
-                Text(stringResource(Res.string.qa_start_session))
-            }
+            StandardButton(
+                text = stringResource(Res.string.qa_start_session),
+                onClick = start,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = { showNewSessionDialog = false }) {
-                Text(stringResource(Res.string.cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = { showNewSessionDialog = false },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
     LaunchedEffect(Unit) { focus.requestFocus() }

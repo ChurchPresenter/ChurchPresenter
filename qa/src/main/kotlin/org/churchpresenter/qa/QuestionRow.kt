@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -7,8 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -55,7 +55,6 @@ import org.churchpresenter.strings.generated.resources.qa_submitter_device
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.qa_show_less
 import org.churchpresenter.strings.generated.resources.qa_show_more
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.strings.generated.resources.tooltip_edit
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
@@ -250,17 +249,11 @@ private fun ExpandableQuestionText(question: Question, modifier: Modifier) {
             }
         )
         if (overflows) {
-            GhostButton(
+            StandardButton(
+                text = stringResource(if (expanded) Res.string.qa_show_less else Res.string.qa_show_more),
                 onClick = { expanded = !expanded },
-                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
-                modifier = Modifier.heightIn(min = 24.dp)
-            ) {
-                Text(
-                    stringResource(if (expanded) Res.string.qa_show_less else Res.string.qa_show_more),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

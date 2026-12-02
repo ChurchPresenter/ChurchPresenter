@@ -20,7 +20,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.macros_purpose
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,11 +58,13 @@ import org.churchpresenter.strings.generated.resources.macros_save
 import org.churchpresenter.strings.generated.resources.macros_title
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** Keeps the macros (`docs/SHOW_CONTROL.md`, Macros): named action lists, run from here, a key or the API. */
 @Composable
@@ -256,31 +257,40 @@ private fun RowScope.MacroButtons(
     onOpenControl: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
-    GhostButton(shape = AppShape(9.dp), onClick = onAdd, modifier = Modifier.testTag(MACRO_ADD_TAG)) {
-        Text(stringResource(Res.string.macros_add), color = MaterialTheme.colorScheme.primary)
-    }
+    StandardButton(
+        text = stringResource(Res.string.macros_add),
+        onClick = onAdd,
+        modifier = Modifier.testTag(MACRO_ADD_TAG),
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
     if (onOpenControl != null) {
-        GhostButton(
-            shape = AppShape(9.dp),
+        StandardButton(
+            text = stringResource(Res.string.control_open),
             onClick = onOpenControl,
             modifier = Modifier.testTag(MACRO_CONTROL_TAG),
-        ) { Text(stringResource(Res.string.control_open)) }
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     if (editing != null && isSaved) {
-        GhostButton(shape = AppShape(9.dp), onClick = { onDelete(editing) }) {
-            Text(stringResource(Res.string.delete_saved_string))
-        }
+        StandardButton(
+            text = stringResource(Res.string.delete_saved_string),
+            onClick = { onDelete(editing) },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     Spacer(Modifier.weight(1f))
-    KeyButton(shape = AppShape(10.dp), onClick = onDismiss) { Text(stringResource(Res.string.close)) }
+    StandardButton(
+        text = stringResource(Res.string.close),
+        onClick = onDismiss,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
     if (editing != null) {
-        RaisedButton(
-            shape = AppShape(10.dp),
+        StandardButton(
+            text = stringResource(Res.string.macros_save),
             onClick = { onSave(editing) },
             modifier = Modifier.testTag(MACRO_SAVE_TAG),
-        ) {
-            Text(stringResource(Res.string.macros_save), fontWeight = FontWeight.Bold)
-        }
+        )
     }
 }
 

@@ -3,14 +3,12 @@ package org.churchpresenter.schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.schedule_open_failed_title
 import org.churchpresenter.strings.generated.resources.schedule_open_not_a_schedule
 import org.churchpresenter.strings.generated.resources.schedule_open_unreadable
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -32,7 +30,7 @@ internal fun ScheduleOpenFailedDialog(failure: ScheduleOpenFailure, onDismiss: (
             Text(stringResource(reason, failure.fileName))
         },
         confirmButton = {
-            RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) { Text(stringResource(Res.string.ok)) }
+            StandardButton(text = stringResource(Res.string.ok), onClick = onDismiss)
         },
     )
 }

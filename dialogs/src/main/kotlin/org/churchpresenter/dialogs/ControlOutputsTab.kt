@@ -33,11 +33,10 @@ import org.churchpresenter.strings.generated.resources.control_output_save
 import org.churchpresenter.strings.generated.resources.control_output_when
 import org.churchpresenter.strings.generated.resources.control_outputs_empty
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** The saved outputs: each sends its note, control change or OSC message when its show event happens. */
 @Composable
@@ -62,27 +61,32 @@ internal fun ControlOutputsTab(outputs: List<ControlOutput>, onChange: (List<Con
             OutputEditor(draft) { editing = it }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            GhostButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.control_output_add),
                 onClick = { editing = ControlOutput(id = nextControlId("output", outputs.map { it.id })) },
                 modifier = Modifier.testTag(CONTROL_OUTPUT_ADD_TAG),
-            ) { Text(stringResource(Res.string.control_output_add)) }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
             editing?.let { draft ->
                 val saved = outputs.any { it.id == draft.id }
                 if (saved) {
-                    GhostButton(shape = AppShape(6.dp), onClick = {
-                        onChange(outputs.filterNot { it.id == draft.id })
-                        editing = null
-                    }) { Text(stringResource(Res.string.delete_saved_string)) }
+                    StandardButton(
+                        text = stringResource(Res.string.delete_saved_string),
+                        onClick = {
+                            onChange(outputs.filterNot { it.id == draft.id })
+                            editing = null
+                        },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.control_output_save),
                     onClick = {
                         onChange(if (saved) outputs.map { if (it.id == draft.id) draft else it } else outputs + draft)
                         editing = null
                     },
                     modifier = Modifier.testTag(CONTROL_OUTPUT_SAVE_TAG),
-                ) { Text(stringResource(Res.string.control_output_save)) }
+                )
             }
         }
     }

@@ -11,12 +11,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +63,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
 import androidx.compose.runtime.Stable
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * What the shortcut list is narrowed by. "Press key" mode filters by pressing a combination rather
@@ -358,11 +358,13 @@ internal fun ShortcutsFooter(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.shortcut_settings_reset_all),
             onClick = onResetAll,
-            modifier = Modifier.testTag(SHORTCUT_RESET_ALL_TAG)
-        ) { Text(stringResource(Res.string.shortcut_settings_reset_all), maxLines = 1) }
+            modifier = Modifier.testTag(SHORTCUT_RESET_ALL_TAG),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
 
         if (unsavedCount > 0) {
             Text(
@@ -379,22 +381,22 @@ internal fun ShortcutsFooter(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text("${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}")
-        }
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = "${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}",
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+        StandardButton(
+            text = stringResource(Res.string.apply),
             enabled = savable,
             onClick = onApply,
-        ) {
-            Text(stringResource(Res.string.apply))
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = "${stringResource(Res.string.symbol_ok)} ${stringResource(Res.string.ok)}",
             enabled = savable,
-            onClick = onOk
-        ) {
-            Text("${stringResource(Res.string.symbol_ok)} ${stringResource(Res.string.ok)}")
-        }
+            onClick = onOk,
+        )
     }
 }

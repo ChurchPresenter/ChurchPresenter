@@ -13,7 +13,6 @@ import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +25,8 @@ import org.churchpresenter.lottiegen.spec.VisibilityRule
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** Editor for the spec's content-block layout: slot list + block-level options. */
 @Composable
@@ -73,16 +74,18 @@ fun LayoutInspector(state: EditorState) {
                     onRemove = { update { it.copy(slots = it.slots.filterIndexed { i, _ -> i != index }) } }
                 )
             }
-            GhostButton(onClick = {
-                update {
-                    val ids = it.slots.map { slot -> slot.id }.toSet()
-                    var i = 1
-                    while ("slot$i" in ids) i++
-                    it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
-                }
-            }) {
-                Text(Strings.editorAddSlot)
-            }
+            StandardButton(
+                text = Strings.editorAddSlot,
+                onClick = {
+                    update {
+                        val ids = it.slots.map { slot -> slot.id }.toSet()
+                        var i = 1
+                        while ("slot$i" in ids) i++
+                        it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
+                    }
+                },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

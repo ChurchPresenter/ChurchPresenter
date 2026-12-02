@@ -17,7 +17,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.sharedui.guide.LocalSpotlightHost
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -25,14 +26,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -218,12 +217,12 @@ private fun CatalogModuleArea(
                 }
             }
             viewModel.catalogError != null && viewModel.modules.isEmpty() -> {
-                GhostButton(
+                StandardButton(
+                    text = stringResource(Res.string.bible_catalog_retry),
                     onClick = { viewModel.load() },
-                    modifier = Modifier.align(Alignment.Center)
-                ) {
-                    Text(stringResource(Res.string.bible_catalog_retry))
-                }
+                    modifier = Modifier.align(Alignment.Center),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
             viewModel.visibleModules.isEmpty() -> {
                 Column(
@@ -302,9 +301,7 @@ private fun CatalogFooter(onDismiss: () -> Unit) {
         )
         Spacer(Modifier.width(12.dp))
 
-        RaisedButton(onClick = onDismiss, shape = AppShape(6.dp)) {
-            Text(stringResource(Res.string.bible_catalog_done))
-        }
+        StandardButton(text = stringResource(Res.string.bible_catalog_done), onClick = onDismiss)
     }
 }
 
@@ -329,9 +326,11 @@ private fun InstalledNotice(viewModel: BibleCatalogViewModel) {
             }
         },
         confirmButton = {
-            GhostButton(onClick = { viewModel.dismissInstalledNotice() }) {
-                Text(stringResource(Res.string.ok))
-            }
+            StandardButton(
+                text = stringResource(Res.string.ok),
+                onClick = { viewModel.dismissInstalledNotice() },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
 }

@@ -20,12 +20,12 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.companionsatellite.CompanionSatelliteClient
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -138,9 +138,11 @@ fun CompanionSatelliteSettingsTab(
                 )
             }
 
-            GhostButton(onClick = { addConnection() }) {
-                Text(stringResource(Res.string.companion_satellite_add_connection))
-            }
+            StandardButton(
+                text = stringResource(Res.string.companion_satellite_add_connection),
+                onClick = { addConnection() },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         SettingsScrollbar(scrollState)
     }
@@ -207,12 +209,12 @@ private fun CompanionConnectionCard(
 
         if (canRemove) {
             Spacer(Modifier.height(8.dp))
-            GhostButton(onClick = onRemove) {
-                Text(
-                    stringResource(Res.string.companion_satellite_remove_connection),
-                    color = MaterialTheme.colorScheme.error
-                )
-            }
+            StandardButton(
+                text = stringResource(Res.string.companion_satellite_remove_connection),
+                onClick = onRemove,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }
@@ -361,11 +363,15 @@ private fun CompanionConnectRow(
             state.status == CompanionConnectionStatus.CONNECTED ||
             state.status == CompanionConnectionStatus.CONNECTING
         ) {
-            KeyButton(onClick = { viewModel.disconnectAll(connection) }) {
-                Text(stringResource(Res.string.companion_satellite_disconnect))
-            }
+            StandardButton(
+                text = stringResource(Res.string.companion_satellite_disconnect),
+                onClick = { viewModel.disconnectAll(connection) },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         } else {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.companion_satellite_connect),
                 onClick = {
                     // Companion requires a non-empty DEVICEID ("Missing DEVICEID"
                     // otherwise) — generate one on the fly if the field was cleared,
@@ -377,10 +383,8 @@ private fun CompanionConnectRow(
                     } else connection
                     viewModel.connectAll(effective)
                 },
-                enabled = connection.host.isNotBlank() && primary != null
-            ) {
-                Text(stringResource(Res.string.companion_satellite_connect))
-            }
+                enabled = connection.host.isNotBlank() && primary != null,
+            )
         }
 
         // Only surface a status label when something needs attention — the

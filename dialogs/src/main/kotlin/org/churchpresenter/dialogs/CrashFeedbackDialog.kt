@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
 import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +21,8 @@ import org.churchpresenter.strings.generated.resources.crash_feedback_message
 import org.churchpresenter.strings.generated.resources.crash_feedback_send
 import org.churchpresenter.strings.generated.resources.crash_feedback_title
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * Shown on the launch following an unexpected shutdown, inviting the user to describe
@@ -56,13 +57,19 @@ fun CrashFeedbackDialog(
             }
         },
         confirmButton = {
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.crash_feedback_send),
                 onClick = { onSend(comment.trim(), email.trim()) },
-                enabled = comment.isNotBlank()
-            ) { Text(stringResource(Res.string.crash_feedback_send)) }
+                enabled = comment.isNotBlank(),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.crash_feedback_dismiss)) }
+            StandardButton(
+                text = stringResource(Res.string.crash_feedback_dismiss),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
 }

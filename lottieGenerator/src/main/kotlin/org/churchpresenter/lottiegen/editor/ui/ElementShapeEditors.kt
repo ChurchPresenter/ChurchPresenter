@@ -12,7 +12,6 @@ import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +37,8 @@ import org.churchpresenter.lottiegen.spec.TextFieldRef
 import org.churchpresenter.lottiegen.spec.WidthBasis
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -93,9 +94,11 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                 }
             }
         }
-        GhostButton(onClick = { onChange(element.copy(verticesEm = element.verticesEm + listOf(listOf(0.0, 0.0)))) }) {
-            Text(Strings.editorAddVertex)
-        }
+        StandardButton(
+            text = Strings.editorAddVertex,
+            onClick = { onChange(element.copy(verticesEm = element.verticesEm + listOf(listOf(0.0, 0.0)))) },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         CheckboxRow(
             label = Strings.editorClosedPath,
             checked = element.closed,
@@ -150,19 +153,21 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        GhostButton(onClick = {
-            pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
-                onChange(
-                    element.copy(
-                        dataUri = imported.dataUri,
-                        naturalW = imported.width,
-                        naturalH = imported.height
+        StandardButton(
+            text = Strings.editorImageImport,
+            onClick = {
+                pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
+                    onChange(
+                        element.copy(
+                            dataUri = imported.dataUri,
+                            naturalW = imported.width,
+                            naturalH = imported.height
+                        )
                     )
-                )
-            }
-        }) {
-            Text(Strings.editorImageImport)
-        }
+                }
+            },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         OptionDropdown(
             label = Strings.editorImageScaleMode,
             options = ImageScaleMode.entries.toList(),
@@ -239,12 +244,14 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                 )
             }
         }
-        GhostButton(onClick = {
-            val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
-            onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
-        }) {
-            Text(Strings.editorAddVertex)
-        }
+        StandardButton(
+            text = Strings.editorAddVertex,
+            onClick = {
+                val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
+                onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
+            },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         CheckboxRow(
             label = Strings.editorClosedPath,
             checked = element.closed,

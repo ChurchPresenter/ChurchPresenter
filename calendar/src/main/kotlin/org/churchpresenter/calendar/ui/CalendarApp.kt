@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.graphics.vector.ImageVector
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.Icons
@@ -25,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -724,7 +725,11 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                 color = scheme.onErrorContainer,
             )
         }
-        GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.calendar_dismiss)) }
+        StandardButton(
+            text = stringResource(Res.string.calendar_dismiss),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 

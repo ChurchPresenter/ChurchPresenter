@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,6 +61,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_intro_ask_clear
 import org.churchpresenter.strings.generated.resources.helper_intro_ask_countdown
@@ -87,8 +88,6 @@ import org.churchpresenter.strings.generated.resources.helper_intro_skip
 import org.churchpresenter.strings.generated.resources.helper_intro_title_1
 import org.churchpresenter.strings.generated.resources.helper_intro_title_2
 import org.churchpresenter.strings.generated.resources.helper_intro_title_3
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -399,21 +398,17 @@ private fun IntroFooter(step: Int, onStep: (Int) -> Unit, onNext: () -> Unit) {
             }
         }
         if (step > 0) {
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.helper_intro_back),
                 onClick = { onStep(step - 1) },
-                shape = RoundedCornerShape(10.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                modifier = Modifier.height(34.dp),
-            ) { Text(stringResource(Res.string.helper_intro_back)) }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
-        RaisedButton(
+        val label = if (step == STEPS - 1) Res.string.helper_intro_finish else Res.string.helper_intro_next
+        StandardButton(
+            text = stringResource(label),
             onClick = onNext,
-            shape = RoundedCornerShape(10.dp),
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            modifier = Modifier.height(34.dp).testTag("helper.intro.next"),
-        ) {
-            val label = if (step == STEPS - 1) Res.string.helper_intro_finish else Res.string.helper_intro_next
-            Text(stringResource(label))
-        }
+            modifier = Modifier.testTag("helper.intro.next"),
+        )
     }
 }

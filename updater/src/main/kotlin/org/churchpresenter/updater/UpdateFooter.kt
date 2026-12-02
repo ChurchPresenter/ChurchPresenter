@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +22,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
@@ -38,14 +40,10 @@ import org.churchpresenter.strings.generated.resources.update_dialog_ready_to_in
 import org.churchpresenter.strings.generated.resources.update_dialog_skip
 import org.churchpresenter.strings.generated.resources.update_dialog_view_on_github
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
-private val ButtonShape = AppShape(10.dp)
 private val PillShape = AppShape(999.dp)
 
 private const val PERCENT = 100
@@ -76,25 +74,26 @@ internal fun UpdateFooter(
         when {
             downloadState is DownloadState.Downloading -> {
                 DownloadBar(downloadState.progress, info.downloadSize, Modifier.weight(1f))
-                KeyButton(shape = ButtonShape, onClick = actions.onCancel) {
-                    Text(stringResource(Res.string.cancel))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = actions.onCancel,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
             downloadState is DownloadState.Done -> {
                 ReadyToInstall(Modifier.weight(1f))
-                KeyButton(shape = ButtonShape, onClick = actions.onDismiss) {
-                    Text(stringResource(Res.string.update_dialog_dismiss))
-                }
-                RaisedButton(
-                    shape = ButtonShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.semantic.success,
-                        contentColor = MaterialTheme.semantic.onSuccess,
-                    ),
+                StandardButton(
+                    text = stringResource(Res.string.update_dialog_dismiss),
+                    onClick = actions.onDismiss,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.update_dialog_install_now),
                     onClick = { actions.onInstall(downloadState.file) },
-                ) {
-                    Text(stringResource(Res.string.update_dialog_install_now), fontWeight = FontWeight.Bold)
-                }
+                    intent = ButtonIntent.Success,
+                )
             }
             downloadState is DownloadState.Error || info.downloadUrl == null -> {
                 val error = downloadState as? DownloadState.Error
@@ -110,31 +109,32 @@ internal fun UpdateFooter(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                RaisedButton(
-                    shape = ButtonShape,
+                StandardButton(
+                    text = stringResource(Res.string.update_dialog_open_page),
                     onClick = {
                         actions.onOpenReleasePage(info.releaseUrl)
                         actions.onDismiss()
                     },
-                ) {
-                    Text(stringResource(Res.string.update_dialog_open_page))
-                }
+                )
                 CopyLinkIconButton(url = info.releaseUrl, onCopy = copyText)
             }
             else -> {
-                GhostButton(onClick = actions.onSkip) {
-                    Text(
-                        stringResource(Res.string.update_dialog_skip),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                StandardButton(
+                    text = stringResource(Res.string.update_dialog_skip),
+                    onClick = actions.onSkip,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
                 Spacer(Modifier.weight(1f))
-                KeyButton(shape = ButtonShape, onClick = actions.onDismiss) {
-                    Text(stringResource(Res.string.update_dialog_dismiss))
-                }
-                RaisedButton(shape = ButtonShape, onClick = actions.onDownload) {
-                    Text(stringResource(Res.string.update_dialog_download_install), fontWeight = FontWeight.Bold)
-                }
+                StandardButton(
+                    text = stringResource(Res.string.update_dialog_dismiss),
+                    onClick = actions.onDismiss,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.update_dialog_download_install),
+                    onClick = actions.onDownload,
+                )
             }
         }
     }
@@ -209,20 +209,18 @@ private fun ReadyToInstall(modifier: Modifier) {
 @Composable
 internal fun UpToDateFooter(onOpenReleasePage: (String) -> Unit, onDismiss: () -> Unit, copyText: (String) -> Unit) {
     FooterRow {
-        KeyButton(
-            shape = ButtonShape,
+        StandardButton(
+            text = stringResource(Res.string.update_dialog_view_on_github),
             onClick = {
                 onOpenReleasePage(UpdateChecker.RELEASES_URL)
                 onDismiss()
             },
-        ) {
-            Text(stringResource(Res.string.update_dialog_view_on_github))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         CopyLinkIconButton(url = UpdateChecker.RELEASES_URL, onCopy = copyText)
         Spacer(Modifier.weight(1f))
-        RaisedButton(shape = ButtonShape, onClick = onDismiss) {
-            Text(stringResource(Res.string.ok), fontWeight = FontWeight.Bold)
-        }
+        StandardButton(text = stringResource(Res.string.ok), onClick = onDismiss)
     }
 }
 

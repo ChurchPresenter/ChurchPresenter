@@ -11,7 +11,6 @@ import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +22,8 @@ import org.churchpresenter.lottiegen.spec.ElementSpec
 import org.churchpresenter.lottiegen.spec.OffsetUnit
 import org.churchpresenter.lottiegen.spec.SpecKeyframe
 import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 private const val TRACK_END_PCT = 100.0
@@ -78,11 +79,13 @@ internal fun TracksEditor(element: ElementSpec, onChange: (List<AnimTrack>) -> U
                 onRemove = { onChange(tracks.filterIndexed { i, _ -> i != trackIndex }) }
             )
         }
-        GhostButton(onClick = {
-            onChange(tracks + AnimTrack(AnimProperty.OPACITY, defaultKeyframes(AnimProperty.OPACITY)))
-        }) {
-            Text(Strings.editorAddTrack)
-        }
+        StandardButton(
+            text = Strings.editorAddTrack,
+            onClick = {
+                onChange(tracks + AnimTrack(AnimProperty.OPACITY, defaultKeyframes(AnimProperty.OPACITY)))
+            },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
@@ -108,7 +111,11 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 },
                 modifier = Modifier.weight(1f)
             )
-            GhostButton(onClick = onRemove) { Text(Strings.editorRemoveTrack) }
+            StandardButton(
+                text = Strings.editorRemoveTrack,
+                onClick = onRemove,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OptionDropdown(
@@ -141,11 +148,13 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
         for (align in ALIGN_KEYS) {
             val override = track.alignOverrides[align]
             if (override == null) {
-                GhostButton(onClick = {
-                    onChange(track.copy(alignOverrides = track.alignOverrides + (align to track.keyframes)))
-                }) {
-                    Text("${Strings.editorAddOverride}: ${EditorLabels.align(align)}")
-                }
+                StandardButton(
+                    text = "${Strings.editorAddOverride}: ${EditorLabels.align(align)}",
+                    onClick = {
+                        onChange(track.copy(alignOverrides = track.alignOverrides + (align to track.keyframes)))
+                    },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             } else {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -157,11 +166,13 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    GhostButton(onClick = {
-                        onChange(track.copy(alignOverrides = track.alignOverrides - align))
-                    }) {
-                        Text(Strings.editorRemoveOverride)
-                    }
+                    StandardButton(
+                        text = Strings.editorRemoveOverride,
+                        onClick = {
+                            onChange(track.copy(alignOverrides = track.alignOverrides - align))
+                        },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
                 KeyframeTable(
                     label = null,
@@ -224,12 +235,14 @@ internal fun KeyframeTable(
                 }
             }
         }
-        GhostButton(onClick = {
-            val last = keyframes.lastOrNull()
-            val newKf = SpecKeyframe(100.0, last?.values ?: List(arity) { 0.0 })
-            onChange(keyframes + newKf)
-        }) {
-            Text(Strings.editorAddKeyframe)
-        }
+        StandardButton(
+            text = Strings.editorAddKeyframe,
+            onClick = {
+                val last = keyframes.lastOrNull()
+                val newKf = SpecKeyframe(100.0, last?.values ?: List(arity) { 0.0 })
+                onChange(keyframes + newKf)
+            },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }

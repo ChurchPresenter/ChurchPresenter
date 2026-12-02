@@ -1,5 +1,7 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
@@ -236,7 +238,11 @@ private fun PlaylistRow(
             PlaylistText(playlist, Modifier.weight(1f))
         }
         if (playlist.missing) {
-            RingedGhostButton(onClick = onLocate) { Text(stringResource(Res.string.signage_locate)) }
+            StandardButton(
+                text = stringResource(Res.string.signage_locate),
+                onClick = onLocate,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         TooltipIconButton(
             painter = rememberVectorPainter(Icons.Filled.Edit),

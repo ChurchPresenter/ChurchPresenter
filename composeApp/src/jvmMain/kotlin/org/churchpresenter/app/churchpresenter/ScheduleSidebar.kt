@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
@@ -11,8 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,7 +36,6 @@ import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.churchpresenter.settings.InstanceLinkRole
-import org.churchpresenter.theme.components.GhostButton
 import org.jetbrains.compose.resources.stringResource
 
 private const val CLOCK_TICK_MS = 1000L
@@ -96,13 +95,17 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
             // != DISCONNECTED (not just CONNECTED/CONNECTING) so the operator can
             // stop an ERROR-state retry loop without reopening the dialog.
             if (canDisconnectInstanceLink(link.connectionStatus)) {
-                GhostButton(onClick = link.onDisconnect) {
-                    Text(stringResource(Res.string.menu_disconnect), style = MaterialTheme.typography.labelSmall)
-                }
+                StandardButton(
+                    text = stringResource(Res.string.menu_disconnect),
+                    onClick = link.onDisconnect,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             } else {
-                GhostButton(onClick = link.onConnect) {
-                    Text(stringResource(Res.string.connect), style = MaterialTheme.typography.labelSmall)
-                }
+                StandardButton(
+                    text = stringResource(Res.string.connect),
+                    onClick = link.onConnect,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
     }

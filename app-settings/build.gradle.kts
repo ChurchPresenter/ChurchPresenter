@@ -15,6 +15,7 @@ dependencies {
     implementation(projects.icons)
     implementation(projects.settings)
     implementation(projects.theme)
+    implementation(projects.composables)
     implementation(projects.coreModels)
     implementation(projects.diagnostics)
     implementation(projects.profiles)

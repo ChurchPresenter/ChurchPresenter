@@ -17,6 +17,7 @@ dependencies {
     implementation(projects.coreModels)
     implementation(projects.settings)
     implementation(projects.theme)
+    implementation(projects.composables)
     implementation(projects.bible)
     // The Bible editor's saved corrections, laid over each translation as it loads (dev mode only).
     implementation(projects.bibleEdits)

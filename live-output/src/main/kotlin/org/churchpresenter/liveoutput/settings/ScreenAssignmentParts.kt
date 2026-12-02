@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,6 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.isScreenUnused
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /**
  * Where a key can go: nowhere, any display but the primary, or a DeckLink port. A monitor marked
@@ -205,16 +205,11 @@ internal fun ScreenAssignmentInfoRow(
             )
         }
         Spacer(modifier = Modifier.weight(1f))
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.identify_screen),
             onClick = onIdentifyScreen,
             modifier = Modifier.guideTarget(GuideTargets.IDENTIFY_SCREENS),
-        ) {
-            Text(
-                text = stringResource(Res.string.identify_screen),
-                style = MaterialTheme.typography.labelSmall
-            )
-        }
+        )
     }
 }
 

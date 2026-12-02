@@ -25,9 +25,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.TextFormat
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -35,7 +32,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -58,6 +54,10 @@ import java.io.File
 import androidx.compose.runtime.Stable
 import kotlinx.coroutines.CoroutineScope
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 // =============================================================================
 // Duplicate Finder Tab
@@ -200,17 +200,19 @@ private fun DuplicateFinderState.DuplicateScanControls() {
     val pickers = LocalConverterPickers.current
     // Folder picker
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        RaisedButton(shape = ButtonShape, onClick = {
-            val dir = pickers.directory()
-            if (dir != null) {
-                directory = dir; scanState = ScanState.IDLE; duplicateGroups = emptyList()
-                expandedGroups = emptySet(); keepFolder = null; deleteLog = emptyList(); markedForDelete = emptySet()
-                songFolders = emptyList()
-            }
-        }, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Default.Folder, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-            Text(Strings.selectFolder)
-        }
+        StandardButton(
+            text = Strings.selectFolder,
+            onClick = {
+                val dir = pickers.directory()
+                if (dir != null) {
+                    directory = dir; scanState = ScanState.IDLE; duplicateGroups = emptyList()
+                    expandedGroups = emptySet(); keepFolder = null; deleteLog = emptyList(); markedForDelete = emptySet()
+                    songFolders = emptyList()
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            icon = rememberVectorPainter(Icons.Default.Folder),
+        )
     }
     if (directory != null) {
         Text(directory!!.absolutePath, style = MaterialTheme.typography.bodySmall,
@@ -248,37 +250,49 @@ private fun DuplicateFinderState.DuplicateScanControls() {
     // Scan button
     when (scanState) {
         ScanState.IDLE -> {
-            RaisedButton(shape = ButtonShape, onClick = {
-                scanState = ScanState.SCANNING
-                // Check for homoglyphs first
-                scope.launch {
-                    val hFiles = withContext(Dispatchers.IO) {
-                        DuplicateFinder.findHomoglyphFiles(directory!!)
+            StandardButton(
+                text = Strings.scanForDuplicates,
+                onClick = {
+                    scanState = ScanState.SCANNING
+                    // Check for homoglyphs first
+                    scope.launch {
+                        val hFiles = withContext(Dispatchers.IO) {
+                            DuplicateFinder.findHomoglyphFiles(directory!!)
+                        }
+                        if (hFiles.isNotEmpty()) {
+                            scanState = ScanState.IDLE
+                            pendingHomoglyphFiles = hFiles
+                            showHomoglyphPrompt = true
+                        } else {
+                            startScan()
+                        }
                     }
-                    if (hFiles.isNotEmpty()) {
-                        scanState = ScanState.IDLE
-                        pendingHomoglyphFiles = hFiles
-                        showHomoglyphPrompt = true
-                    } else {
-                        startScan()
-                    }
-                }
-            }, enabled = directory != null, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Search, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.scanForDuplicates)
-            }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                icon = rememberVectorPainter(Icons.Default.Search),
+                enabled = directory != null,
+            )
         }
         ScanState.SCANNING -> {
-            RaisedButton(shape = ButtonShape, enabled = false, onClick = {}, modifier = Modifier.fillMaxWidth()) {
-                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                Spacer(Modifier.width(8.dp)); Text(Strings.scanning)
-            }
+            StandardButton(
+                text = Strings.scanning,
+                onClick = {},
+                modifier = Modifier.fillMaxWidth(),
+                enabled = false,
+                loading = true,
+            )
         }
         ScanState.DONE -> {
-            KeyButton(shape = ButtonShape, onClick = {
-                scanState = ScanState.IDLE; duplicateGroups = emptyList(); expandedGroups = emptySet()
-                keepFolder = null; deleteLog = emptyList(); songFolders = emptyList(); markedForDelete = emptySet()
-            }, modifier = Modifier.fillMaxWidth()) { Text(Strings.scanAgain) }
+            StandardButton(
+                text = Strings.scanAgain,
+                onClick = {
+                    scanState = ScanState.IDLE; duplicateGroups = emptyList(); expandedGroups = emptySet()
+                    keepFolder = null; deleteLog = emptyList(); songFolders = emptyList(); markedForDelete = emptySet()
+                },
+                modifier = Modifier.fillMaxWidth(),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -324,15 +338,13 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
         }
 
         if (filesToDelete.isNotEmpty() && deleteLog.isEmpty()) {
-            RaisedButton(
-                shape = ButtonShape,
+            StandardButton(
+                text = Strings.deleteNSelected(filesToDelete.size),
                 onClick = { showDeleteConfirm = true },
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Default.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.deleteNSelected(filesToDelete.size))
-            }
+                modifier = Modifier.fillMaxWidth(),
+                intent = ButtonIntent.Critical,
+                icon = rememberVectorPainter(Icons.Default.Delete),
+            )
         }
         if (markedForDelete.isEmpty() && deleteLog.isEmpty()) {
             Text(Strings.selectHint,
@@ -345,14 +357,16 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
             Text(Strings.doneDeleted(deleted, errors),
                 style = MaterialTheme.typography.titleSmall,
                 color = if (errors > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
-            RaisedButton(shape = ButtonShape, onClick = {
-                deleteLog = emptyList(); markedForDelete = emptySet()
-                expandedGroups = emptySet(); keepFolder = null
-                startScan()
-            }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.rescan)
-            }
+            StandardButton(
+                text = Strings.rescan,
+                onClick = {
+                    deleteLog = emptyList(); markedForDelete = emptySet()
+                    expandedGroups = emptySet(); keepFolder = null
+                    startScan()
+                },
+                modifier = Modifier.fillMaxWidth(),
+                icon = rememberVectorPainter(Icons.Default.Refresh),
+            )
         }
     }
 }
@@ -363,16 +377,21 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
     HorizontalDivider()
     var homoglyphFiles by remember { mutableStateOf<List<File>?>(null) }
     var homoglyphLog by remember { mutableStateOf<List<String>>(emptyList()) }
-    KeyButton(shape = ButtonShape, onClick = {
-        scope.launch {
-            homoglyphFiles = withContext(Dispatchers.IO) {
-                DuplicateFinder.findHomoglyphFiles(directory!!)
+    StandardButton(
+        text = Strings.findHomoglyphs,
+        onClick = {
+            scope.launch {
+                homoglyphFiles = withContext(Dispatchers.IO) {
+                    DuplicateFinder.findHomoglyphFiles(directory!!)
+                }
             }
-        }
-    }, modifier = Modifier.fillMaxWidth(), enabled = directory != null) {
-        Icon(Icons.Default.TextFormat, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-        Text(Strings.findHomoglyphs)
-    }
+        },
+        modifier = Modifier.fillMaxWidth(),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = rememberVectorPainter(Icons.Default.TextFormat),
+        enabled = directory != null,
+    )
     if (homoglyphFiles != null && homoglyphFiles!!.isEmpty()) {
         Text(Strings.noHomoglyphs,
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -389,21 +408,23 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
             Text(Strings.andNMore(homoglyphFiles!!.size - 5),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        RaisedButton(shape = ButtonShape, onClick = {
-            scope.launch {
-                homoglyphLog = withContext(Dispatchers.IO) {
-                    homoglyphFiles!!.map { f ->
-                        try {
-                            val count = DuplicateFinder.fixHomoglyphs(f)
-                            "Fixed $count chars: ${f.name}"
-                        } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
+        StandardButton(
+            text = Strings.fixNFiles(homoglyphFiles!!.size),
+            onClick = {
+                scope.launch {
+                    homoglyphLog = withContext(Dispatchers.IO) {
+                        homoglyphFiles!!.map { f ->
+                            try {
+                                val count = DuplicateFinder.fixHomoglyphs(f)
+                                "Fixed $count chars: ${f.name}"
+                            } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
+                        }
                     }
                 }
-            }
-        }, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Default.Build, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-            Text(Strings.fixNFiles(homoglyphFiles!!.size))
-        }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            icon = rememberVectorPainter(Icons.Default.Build),
+        )
         Text(Strings.homoglyphFixNote,
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -422,16 +443,21 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
     HorizontalDivider()
     var sanitizeFiles by remember { mutableStateOf<List<File>?>(null) }
     var sanitizeLog by remember { mutableStateOf<List<String>>(emptyList()) }
-    KeyButton(shape = ButtonShape, onClick = {
-        scope.launch {
-            sanitizeFiles = withContext(Dispatchers.IO) {
-                TextUtils.findFilesWithControlChars(directory!!)
+    StandardButton(
+        text = Strings.findControlChars,
+        onClick = {
+            scope.launch {
+                sanitizeFiles = withContext(Dispatchers.IO) {
+                    TextUtils.findFilesWithControlChars(directory!!)
+                }
             }
-        }
-    }, modifier = Modifier.fillMaxWidth(), enabled = directory != null) {
-        Icon(Icons.Default.CleaningServices, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-        Text(Strings.findControlChars)
-    }
+        },
+        modifier = Modifier.fillMaxWidth(),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = rememberVectorPainter(Icons.Default.CleaningServices),
+        enabled = directory != null,
+    )
     if (sanitizeFiles != null && sanitizeFiles!!.isEmpty()) {
         Text(Strings.noControlChars,
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -448,21 +474,23 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
             Text(Strings.andNMore(sanitizeFiles!!.size - 5),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        RaisedButton(shape = ButtonShape, onClick = {
-            scope.launch {
-                sanitizeLog = withContext(Dispatchers.IO) {
-                    sanitizeFiles!!.map { f ->
-                        try {
-                            val changed = TextUtils.sanitizeFile(f)
-                            if (changed) "Fixed: ${f.name}" else "Unchanged: ${f.name}"
-                        } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
+        StandardButton(
+            text = Strings.fixNFiles(sanitizeFiles!!.size),
+            onClick = {
+                scope.launch {
+                    sanitizeLog = withContext(Dispatchers.IO) {
+                        sanitizeFiles!!.map { f ->
+                            try {
+                                val changed = TextUtils.sanitizeFile(f)
+                                if (changed) "Fixed: ${f.name}" else "Unchanged: ${f.name}"
+                            } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
+                        }
                     }
                 }
-            }
-        }, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Default.Build, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-            Text(Strings.fixNFiles(sanitizeFiles!!.size))
-        }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            icon = rememberVectorPainter(Icons.Default.Build),
+        )
     }
     if (sanitizeLog.isNotEmpty()) {
         val fixed = sanitizeLog.count { it.startsWith("Fixed") }
@@ -513,12 +541,14 @@ private fun DuplicateFinderState.DuplicateFilters() {
     }
 
     if (filterMinSimilarity > 0f || filterMinFiles > 2 || filterMaxFiles < 10 || filterCategories.size < 3) {
-        GhostButton(shape = ButtonShape, onClick = {
-            filterMinSimilarity = 0f; filterMinFiles = 2; filterMaxFiles = 10
-            filterCategories = setOf("Same song number", "Same title", "Similar lyrics")
-        }) {
-            Icon(Icons.Default.Clear, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp))
-            Text(Strings.clearFilters)
-        }
+        StandardButton(
+            text = Strings.clearFilters,
+            onClick = {
+                filterMinSimilarity = 0f; filterMinFiles = 2; filterMaxFiles = 10
+                filterCategories = setOf("Same song number", "Same title", "Similar lyrics")
+            },
+            hierarchy = ButtonHierarchy.Tertiary,
+            icon = rememberVectorPainter(Icons.Default.Clear),
+        )
     }
 }

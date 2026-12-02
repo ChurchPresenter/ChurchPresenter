@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -24,8 +23,6 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -34,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +53,10 @@ import kotlinx.coroutines.withContext
 import java.awt.Desktop
 import org.churchpresenter.converter.library.SongInfo
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /** Confirms deleting the marked files. */
 @Composable
@@ -87,19 +87,30 @@ internal fun DuplicateFinderState.DuplicateDeleteConfirmDialog() {
             }
         },
         confirmButton = {
-            RaisedButton(shape = ButtonShape, onClick = {
-                showDeleteConfirm = false
-                scope.launch {
-                    deleteLog = withContext(Dispatchers.IO) {
-                        filesToDelete.map { file ->
-                            try { file.delete(); "Deleted: ${file.absolutePath}" }
-                            catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
+            StandardButton(
+                text = Strings.delete,
+                onClick = {
+                    showDeleteConfirm = false
+                    scope.launch {
+                        deleteLog = withContext(Dispatchers.IO) {
+                            filesToDelete.map { file ->
+                                try { file.delete(); "Deleted: ${file.absolutePath}" }
+                                catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
+                            }
                         }
                     }
-                }
-            }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text(Strings.delete) }
+                },
+                intent = ButtonIntent.Critical,
+            )
         },
-        dismissButton = { KeyButton(shape = ButtonShape, onClick = { showDeleteConfirm = false }) { Text(Strings.cancel) } }
+        dismissButton = {
+            StandardButton(
+                text = Strings.cancel,
+                onClick = { showDeleteConfirm = false },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+        }
     )
 }
 
@@ -122,21 +133,29 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
             }
         },
         confirmButton = {
-            RaisedButton(shape = ButtonShape, onClick = {
-                showHomoglyphPrompt = false
-                scope.launch {
-                    withContext(Dispatchers.IO) {
-                        pendingHomoglyphFiles.forEach { DuplicateFinder.fixHomoglyphs(it) }
+            StandardButton(
+                text = Strings.fixAndScan,
+                onClick = {
+                    showHomoglyphPrompt = false
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            pendingHomoglyphFiles.forEach { DuplicateFinder.fixHomoglyphs(it) }
+                        }
+                        startScan()
                     }
-                    startScan()
-                }
-            }) { Text(Strings.fixAndScan) }
+                },
+            )
         },
         dismissButton = {
-            KeyButton(shape = ButtonShape, onClick = {
-                showHomoglyphPrompt = false
-                startScan()
-            }) { Text(Strings.skipAndScan) }
+            StandardButton(
+                text = Strings.skipAndScan,
+                onClick = {
+                    showHomoglyphPrompt = false
+                    startScan()
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }
@@ -235,11 +254,12 @@ private fun DuplicateFinderState.CompareFileColumn(
                 Text(Strings.markForDeletion, style = MaterialTheme.typography.labelSmall,
                     color = if (marked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
-                GhostButton(shape = ButtonShape, onClick = { Desktop.getDesktop().open(file) },
-                    modifier = Modifier.height(24.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                    Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(14.dp)); Spacer(Modifier.width(4.dp))
-                    Text(Strings.open, style = MaterialTheme.typography.labelSmall)
-                }
+                StandardButton(
+                    text = Strings.open,
+                    onClick = { Desktop.getDesktop().open(file) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
+                )
             }
         }
     }

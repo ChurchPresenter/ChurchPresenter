@@ -36,9 +36,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.converter.library.DuplicateFinder
 import org.churchpresenter.converter.library.SongAliases
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import java.io.File
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /**
  * Sets every song's alias in a folder from one pattern, `{n}` standing for each song's number.
@@ -84,17 +86,18 @@ fun SongAliasTab() {
         Spacer(Modifier.height(8.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RaisedButton(shape = ButtonShape, enabled = !working, onClick = {
-                pickers.directory()?.let { dir ->
-                    directory = dir
-                    result = null
-                    rescan(dir)
-                }
-            }) {
-                Icon(Icons.Default.Folder, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(Strings.selectFolder)
-            }
+            StandardButton(
+                text = Strings.selectFolder,
+                onClick = {
+                    pickers.directory()?.let { dir ->
+                        directory = dir
+                        result = null
+                        rescan(dir)
+                    }
+                },
+                icon = rememberVectorPainter(Icons.Default.Folder),
+                enabled = !working,
+            )
             directory?.let {
                 Text(
                     it.absolutePath,
@@ -124,11 +127,10 @@ fun SongAliasTab() {
         }
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KeyButton(
-                shape = ButtonShape,
-                enabled = !working && changing.isNotEmpty(),
+            StandardButton(
+                text = if (pattern.isBlank()) Strings.aliasClearN(changing.size) else Strings.aliasApplyN(changing.size),
                 onClick = {
-                    val dir = directory ?: return@KeyButton
+                    val dir = directory ?: return@StandardButton
                     working = true
                     scope.launch {
                         val failed = withContext(Dispatchers.IO) { writeAliases(changing) }
@@ -137,9 +139,10 @@ fun SongAliasTab() {
                         rescan(dir)
                     }
                 },
-            ) {
-                Text(if (pattern.isBlank()) Strings.aliasClearN(changing.size) else Strings.aliasApplyN(changing.size))
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                enabled = !working && changing.isNotEmpty(),
+            )
             if (working) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
             result?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }

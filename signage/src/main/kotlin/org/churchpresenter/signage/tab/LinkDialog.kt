@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,6 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_add
 import org.churchpresenter.strings.generated.resources.signage_link_address
@@ -83,7 +83,6 @@ import org.churchpresenter.strings.generated.resources.signage_link_title
 import org.churchpresenter.strings.generated.resources.signage_link_title_edit
 import org.churchpresenter.strings.generated.resources.signage_link_touch_reload_hint
 import org.churchpresenter.strings.generated.resources.signage_link_web
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 
@@ -174,7 +173,8 @@ internal fun LinkDialog(
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(if (initial == null) Res.string.signage_add else Res.string.save),
                 onClick = {
                     val web = kind == LinkKind.WEB
                     val interactive = page.interactive().takeIf { web }
@@ -193,9 +193,9 @@ internal fun LinkDialog(
                     onDismiss()
                 },
                 enabled = valid && (kind != LinkKind.WEB || page.idleValid()),
-            ) { Text(stringResource(if (initial == null) Res.string.signage_add else Res.string.save)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 

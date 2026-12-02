@@ -1,5 +1,7 @@
 package org.churchpresenter.obs
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
@@ -15,11 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.SettingsTextField
@@ -213,24 +212,18 @@ private fun ObsConnectionControls(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (status == OBSWebSocketManager.ConnectionStatus.CONNECTED) {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.obs_disconnect),
                 onClick = onDisconnect,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error
-                )
-            ) {
-                Text(stringResource(Res.string.obs_disconnect))
-            }
+                intent = ButtonIntent.Critical,
+            )
         } else {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.obs_connect),
                 onClick = onConnect,
                 enabled = status != OBSWebSocketManager.ConnectionStatus.CONNECTING,
                 modifier = Modifier.guideTarget(GuideTargets.OBS_CONNECT),
-            ) {
-                Text(stringResource(Res.string.obs_connect))
-            }
+            )
         }
 
         val (statusText, statusColor) = when (status) {

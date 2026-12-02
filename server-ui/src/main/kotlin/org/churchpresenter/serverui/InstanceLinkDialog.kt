@@ -1,5 +1,7 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.settings.LinkLayers
 import androidx.compose.runtime.Stable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,14 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -496,58 +494,40 @@ Row(
     verticalAlignment = Alignment.CenterVertically
 ) {
     if (connectionStatus != InstanceLinkStatus.DISCONNECTED) {
-        GhostButton(shape = AppShape(6.dp), onClick = onDisconnect) {
-            Text(
-                stringResource(Res.string.menu_disconnect),
-                style = MaterialTheme.typography.labelLarge
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.menu_disconnect),
+            onClick = onDisconnect,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         Spacer(modifier = Modifier.width(8.dp))
     }
 
-    GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-        Text(
-            stringResource(Res.string.cancel),
-            style = MaterialTheme.typography.labelLarge
-        )
-    }
+    StandardButton(text = stringResource(Res.string.cancel), onClick = onDismiss, hierarchy = ButtonHierarchy.Tertiary)
 
     Spacer(modifier = Modifier.width(8.dp))
 
     // Always available, including with no form.host yet: turning form.autoConnect back off, or
     // switching form.role, is a legitimate edit on its own and must not require a live
     // connection to persist.
-    GhostButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = stringResource(Res.string.save),
         onClick = {
             onSave(form.edited())
             onDismiss()
-        }
-    ) {
-        Text(
-            stringResource(Res.string.save),
-            style = MaterialTheme.typography.labelLarge
-        )
-    }
+        },
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
 
     Spacer(modifier = Modifier.width(8.dp))
 
-    RaisedButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = stringResource(Res.string.connect),
         onClick = {
-            if (form.port() == null) return@RaisedButton
+            if (form.port() == null) return@StandardButton
             onConnect(form.edited())
             onDismiss()
         },
         enabled = form.host.isNotBlank() && form.port() != null,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary
-        )
-    ) {
-        Text(
-            stringResource(Res.string.connect),
-            style = MaterialTheme.typography.labelLarge
-        )
-    }
+    )
 }
 }

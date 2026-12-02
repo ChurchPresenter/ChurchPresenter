@@ -5,13 +5,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,7 +30,6 @@ import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -41,6 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.library.DuplicateGroup
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** The groups the scan found, each expandable to its songs. */
 @Composable
@@ -66,31 +65,32 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
                         modifier = Modifier.weight(1f)
                     )
                     // Select duplicates in same folder
-                    GhostButton(shape = ButtonShape, onClick = {
-                        val toMark = mutableSetOf<String>()
-                        for (group in filteredGroups) {
-                            // Group songs by folder, mark all but one per folder
-                            val byFolder = group.songs.groupBy { it.file.parentFile.canonicalPath }
-                            for ((_, songsInFolder) in byFolder) {
-                                if (songsInFolder.size > 1) {
-                                    songsInFolder.drop(1).forEach { toMark.add(it.file.canonicalPath) }
+                    StandardButton(
+                        text = Strings.selectSameFolder,
+                        onClick = {
+                            val toMark = mutableSetOf<String>()
+                            for (group in filteredGroups) {
+                                // Group songs by folder, mark all but one per folder
+                                val byFolder = group.songs.groupBy { it.file.parentFile.canonicalPath }
+                                for ((_, songsInFolder) in byFolder) {
+                                    if (songsInFolder.size > 1) {
+                                        songsInFolder.drop(1).forEach { toMark.add(it.file.canonicalPath) }
+                                    }
                                 }
                             }
-                        }
-                        markedForDelete = markedForDelete + toMark
-                    }, modifier = Modifier.height(28.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                        Text(Strings.selectSameFolder, style = MaterialTheme.typography.labelSmall)
-                    }
+                            markedForDelete = markedForDelete + toMark
+                        },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                     // Expand/Collapse all
-                    GhostButton(shape = ButtonShape, onClick = {
-                        expandedGroups = if (expandedGroups.size >= filteredGroups.size)
-                            emptySet() else filteredGroups.indices.toSet()
-                    }, modifier = Modifier.height(28.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                        Text(
-                            if (expandedGroups.size >= filteredGroups.size) Strings.collapseAll else Strings.expandAll,
-                            style = MaterialTheme.typography.labelSmall
-                        )
-                    }
+                    StandardButton(
+                        text = if (expandedGroups.size >= filteredGroups.size) Strings.collapseAll else Strings.expandAll,
+                        onClick = {
+                            expandedGroups = if (expandedGroups.size >= filteredGroups.size)
+                                emptySet() else filteredGroups.indices.toSet()
+                        },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
 
                 val listState = rememberLazyListState()

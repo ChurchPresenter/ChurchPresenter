@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -76,9 +75,7 @@ import org.churchpresenter.strings.generated.resources.timer_start
 import org.churchpresenter.strings.generated.resources.timer_reset
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
-import androidx.compose.foundation.layout.PaddingValues
 import org.churchpresenter.theme.components.DropdownSelector
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyIntField
@@ -88,6 +85,7 @@ import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.sharedui.composables.opacityLabel
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 private const val MAX_STROKE_WIDTH = 20f
 private const val MAX_ANGLE_DEGREES = 360f
@@ -459,26 +457,17 @@ private fun ClockTimerTransport(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        RaisedButton(
+        StandardButton(
+            text = if (isRunning) stringResource(Res.string.pause) else stringResource(Res.string.timer_start),
             onClick = { TimerStateManager.setRunning(sourceId, seedSeconds, !isRunning, countUp) },
+            modifier = Modifier.weight(1f),
             enabled = canStart || isRunning,
-            modifier = Modifier.weight(1f).height(32.dp),
-            shape = AppShape(8.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
-        ) {
-            Text(
-                if (isRunning) stringResource(Res.string.pause) else stringResource(Res.string.timer_start),
-                style = MaterialTheme.typography.labelSmall
-            )
-        }
-        RaisedButton(
+        )
+        StandardButton(
+            text = stringResource(Res.string.timer_reset),
             onClick = { TimerStateManager.reset(sourceId, seedSeconds) },
-            modifier = Modifier.weight(1f).height(32.dp),
-            shape = AppShape(8.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
-        ) {
-            Text(stringResource(Res.string.timer_reset), style = MaterialTheme.typography.labelSmall)
-        }
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

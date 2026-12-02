@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.konami_dialog_blessings
 import org.churchpresenter.strings.generated.resources.konami_dialog_button
@@ -42,6 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.sin
 import kotlin.random.Random
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 private const val WOBBLE_FREQUENCY = 20f
 private const val CONFETTI_HEIGHT_DIVISOR = 4
@@ -120,9 +119,7 @@ internal fun KonamiEasterEggDialogContent(onDismiss: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(24.dp))
-        RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text(stringResource(Res.string.konami_dialog_button))
-        }
+        StandardButton(text = stringResource(Res.string.konami_dialog_button), onClick = onDismiss)
     }
 }
 

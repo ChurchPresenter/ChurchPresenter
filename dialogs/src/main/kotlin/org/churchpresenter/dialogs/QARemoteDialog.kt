@@ -24,8 +24,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -93,6 +91,9 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 @Composable
 fun QARemoteDialog(
@@ -292,16 +293,7 @@ internal fun QARemoteContent(
             }
 
             Spacer(Modifier.height(16.dp))
-            RaisedButton(
-                shape = AppShape(6.dp),
-                onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            ) {
-                Text(stringResource(Res.string.close))
-            }
+            StandardButton(text = stringResource(Res.string.close), onClick = onDismiss)
         }
     }
 }
@@ -333,16 +325,11 @@ private fun QaTunnelControls(
     }
     when (tunnelStatus) {
         TunnelStatus.Idle -> {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.qa_enable_public_access),
                 onClick = startPublic,
                 modifier = Modifier.fillMaxWidth().guideTarget(GuideTargets.QA_PUBLIC_ACCESS),
-                shape = AppShape(6.dp)
-            ) {
-                Text(
-                    stringResource(Res.string.qa_enable_public_access),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
+            )
         }
         TunnelStatus.Downloading -> {
             TunnelBusyRow(stringResource(Res.string.qa_downloading_tunnel))
@@ -361,16 +348,11 @@ private fun QaTunnelControls(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.qa_retry),
                 onClick = startPublic,
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShape(6.dp)
-            ) {
-                Text(
-                    stringResource(Res.string.qa_retry),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
+            )
         }
     }
 }
@@ -416,16 +398,12 @@ private fun QaQrColumn(
             )
         }
         Spacer(Modifier.height(8.dp))
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.qa_copy_url),
             onClick = { copyText(shownUrl) },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            )
-        ) {
-            Text(stringResource(Res.string.qa_copy_url), style = MaterialTheme.typography.labelSmall)
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 
@@ -519,60 +497,32 @@ Row(
     modifier = Modifier.fillMaxWidth()
 ) {
     val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.qa_local),
         onClick = { onQaDisplayUrlChanged(serverUrl) },
         modifier = Modifier.weight(1f),
-        colors = if (isLocal) ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ) else ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-        ),
-        shape = AppShape(6.dp)
-    ) {
-        Text(
-            stringResource(Res.string.qa_local),
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
-    RaisedButton(
+        hierarchy = if (isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+        intent = if (isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+    )
+    StandardButton(
+        text = stringResource(Res.string.qa_public),
         onClick = { onQaDisplayUrlChanged(tunnelUrl) },
         modifier = Modifier.weight(1f),
-        colors = if (!isLocal) ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ) else ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-        ),
-        shape = AppShape(6.dp)
-    ) {
-        Text(
-            stringResource(Res.string.qa_public),
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
+        hierarchy = if (!isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+        intent = if (!isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+    )
 }
 
 Spacer(Modifier.height(8.dp))
-RaisedButton(
+StandardButton(
+    text = stringResource(Res.string.qa_disable_public_access),
     onClick = {
         onStopTunnel()
         onQaDisplayUrlChanged(serverUrl)
     },
-    colors = ButtonDefaults.buttonColors(
-        containerColor = MaterialTheme.colorScheme.error,
-        contentColor = MaterialTheme.colorScheme.onError
-    ),
     modifier = Modifier.fillMaxWidth(),
-    shape = AppShape(6.dp)
-) {
-    Text(
-        stringResource(Res.string.qa_disable_public_access),
-        style = MaterialTheme.typography.labelSmall
-    )
-}
+    intent = ButtonIntent.Critical,
+)
 }
 
 /**

@@ -1,5 +1,7 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,7 +72,11 @@ internal fun HeldScreenCard(held: HeldScreen, onPairHere: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        RingedGhostButton(onClick = onPairHere) { Text(stringResource(Res.string.signage_pair_here)) }
+        StandardButton(
+            text = stringResource(Res.string.signage_pair_here),
+            onClick = onPairHere,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 

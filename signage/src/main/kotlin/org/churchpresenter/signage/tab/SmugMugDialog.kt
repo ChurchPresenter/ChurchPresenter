@@ -1,5 +1,8 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
@@ -48,7 +51,6 @@ import org.churchpresenter.signage.smugmug.SmugMugPick
 import org.churchpresenter.signage.smugmug.SmugMugSite
 import org.churchpresenter.signage.smugmug.SmugMugStatusException
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_smugmug_galleries
 import org.churchpresenter.strings.generated.resources.signage_smugmug_galleries_hint
@@ -71,9 +73,7 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted_hint
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unreachable
 import org.churchpresenter.strings.generated.resources.signage_smugmug_wrong_key
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 import java.io.IOException
 
@@ -196,7 +196,8 @@ internal fun SmugMugDialog(
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.save),
                 onClick = {
                     if (key != apiKey) onApiKey(key.trim())
                     val found = (lookup as? Lookup.Found)?.site?.nickname
@@ -214,9 +215,9 @@ internal fun SmugMugDialog(
                     onDismiss()
                 },
                 enabled = site.isNotBlank(),
-            ) { Text(stringResource(Res.string.save)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 
@@ -243,9 +244,13 @@ private fun SiteFields(
             modifier = Modifier.weight(1f).testTag(SMUGMUG_SITE_TAG),
         )
         InfoHint(stringResource(Res.string.signage_smugmug_site_hint))
-        KeyButton(onClick = onTest, enabled = site.isNotBlank() && key.isNotBlank()) {
-            Text(stringResource(Res.string.signage_smugmug_test))
-        }
+        StandardButton(
+            text = stringResource(Res.string.signage_smugmug_test),
+            onClick = onTest,
+            enabled = site.isNotBlank() && key.isNotBlank(),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
     found()
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -258,9 +263,11 @@ private fun SiteFields(
             modifier = Modifier.weight(1f).testTag(SMUGMUG_KEY_TAG),
         )
         InfoHint(stringResource(Res.string.signage_smugmug_key_hint))
-        RingedGhostButton(onClick = { openUrl(API_KEY_URL) }) {
-            Text(stringResource(Res.string.signage_smugmug_get_key))
-        }
+        StandardButton(
+            text = stringResource(Res.string.signage_smugmug_get_key),
+            onClick = { openUrl(API_KEY_URL) },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 

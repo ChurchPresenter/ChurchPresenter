@@ -28,6 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_close
@@ -48,8 +50,6 @@ import org.churchpresenter.strings.generated.resources.tooltip_move_up
 import org.churchpresenter.strings.generated.resources.tooltip_remove
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -116,15 +116,19 @@ internal fun RowActionsDialogContent(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AddActionButton { kind -> draft = draft + newAction(kind, choices, rows) }
                 Spacer(Modifier.weight(1f))
-                GhostButton(shape = AppShape(6.dp), onClick = onDismiss) { Text(stringResource(Res.string.close)) }
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.close),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.row_actions_save),
                     onClick = {
                         onSave(draft)
                         onDismiss()
                     },
                     modifier = Modifier.testTag(ROW_ACTIONS_SAVE_TAG),
-                ) { Text(stringResource(Res.string.row_actions_save)) }
+                )
             }
         }
     }
@@ -241,13 +245,12 @@ private fun CardButton(
 private fun AddActionButton(onAdd: (ActionKind) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        GhostButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.row_actions_add),
             onClick = { open = true },
             modifier = Modifier.testTag(ROW_ACTIONS_ADD_TAG),
-        ) {
-            Text(stringResource(Res.string.row_actions_add))
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             ActionKind.entries.forEach { kind ->
                 DropdownMenuItem(

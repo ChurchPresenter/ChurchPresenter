@@ -97,6 +97,7 @@ import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 private const val MAX_TEXT_CURVE = 200f
@@ -329,9 +330,10 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            RaisedButton(onClick = { showTextDialog = false }, shape = AppShape(8.dp)) {
-                                Text(stringResource(Res.string.close))
-                            }
+                            StandardButton(
+                                text = stringResource(Res.string.close),
+                                onClick = { showTextDialog = false },
+                            )
                         }
                     }
                 }

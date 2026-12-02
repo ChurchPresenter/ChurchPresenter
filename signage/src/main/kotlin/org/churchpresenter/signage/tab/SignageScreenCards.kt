@@ -1,8 +1,9 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.signage.core.CecState
 import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -144,12 +145,17 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
         }
         PairingCode(player.code)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.width(IntrinsicSize.Max)) {
-            RaisedButton(onClick = onApprove, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.signage_approve))
-            }
-            RingedGhostButton(onClick = onDecline, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.signage_decline))
-            }
+            StandardButton(
+                text = stringResource(Res.string.signage_approve),
+                onClick = onApprove,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            StandardButton(
+                text = stringResource(Res.string.signage_decline),
+                onClick = onDecline,
+                modifier = Modifier.fillMaxWidth(),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

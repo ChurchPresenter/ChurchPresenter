@@ -9,7 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,16 +17,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -74,6 +69,9 @@ import org.churchpresenter.settings.withBrowserSourceOutput
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -160,17 +158,15 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
         }
     }
 
-    RaisedButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = stringResource(Res.string.add_browser_source_output),
         onClick = {
             onSettingsChange { s ->
                 s.copy(projectionSettings = s.projectionSettings.addBrowserSourceOutput())
             }
         },
         modifier = Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_ADD),
-    ) {
-        Text(stringResource(Res.string.add_browser_source_output), style = MaterialTheme.typography.labelSmall)
-    }
+    )
 }
 }
 
@@ -258,45 +254,24 @@ private fun BrowserSourceButtons(
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (overlayUrl != null) {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.copy_url_transparent),
                 onClick = { SystemClipboard.copy(urlWithBg("transparent")) },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-            ) {
-                Text(
-                    stringResource(Res.string.copy_url_transparent),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
-            RaisedButton(
-                shape = AppShape(6.dp),
-                onClick = { SystemClipboard.copy(urlWithBg("black")) },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-            ) {
-                Text(
-                    stringResource(Res.string.copy_url_black_bg),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
-            onClick = onIdentify,
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-        ) {
-            Text(stringResource(Res.string.identify_screen), style = MaterialTheme.typography.labelSmall)
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
-            onClick = onRemove,
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer
             )
-        ) {
-            Text(stringResource(Res.string.remove), style = MaterialTheme.typography.labelSmall)
+            StandardButton(
+                text = stringResource(Res.string.copy_url_black_bg),
+                onClick = { SystemClipboard.copy(urlWithBg("black")) },
+            )
         }
+        StandardButton(
+            text = stringResource(Res.string.identify_screen),
+            onClick = onIdentify,
+        )
+        StandardButton(
+            text = stringResource(Res.string.remove),
+            onClick = onRemove,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 
@@ -310,17 +285,19 @@ private fun RemoveBrowserSourceDialog(outputLabel: String, onRemove: () -> Unit,
             Text(stringResource(Res.string.browser_source_confirm_remove_message, outputLabel))
         },
         confirmButton = {
-            GhostButton(
-                shape = AppShape(6.dp),
-                onClick = onRemove
-            ) {
-                Text(stringResource(Res.string.remove), color = MaterialTheme.colorScheme.error)
-            }
+            StandardButton(
+                text = stringResource(Res.string.remove),
+                onClick = onRemove,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
 }
@@ -400,18 +377,13 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
             )
         }
         var fpsExpanded by remember { mutableStateOf(false) }
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = output.browserSourceFps.toString(),
             onClick = { fpsExpanded = true },
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = output.browserSourceFps.toString(),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1
-            )
-        }
+            modifier = Modifier.fillMaxWidth(),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         AppDropdownMenu(
             expanded = fpsExpanded,
             onDismissRequest = { fpsExpanded = false }

@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
@@ -51,6 +52,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.composables.SectionInk
 import org.churchpresenter.sharedui.composables.SectionLabelRow
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
@@ -321,19 +325,15 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
     var open by remember { mutableStateOf(false) }
     val untitled = stringResource(Res.string.song_background_untitled_section)
     Box {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.song_order_add_section),
             onClick = { open = true },
             enabled = sections.written.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth().height(28.dp).testTag(ORDER_ADD_SECTION_TAG),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-        ) {
-            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
-            Text(
-                stringResource(Res.string.song_order_add_section),
-                fontSize = 12.sp,
-                modifier = Modifier.padding(start = 6.dp),
-            )
-        }
+            modifier = Modifier.fillMaxWidth().testTag(ORDER_ADD_SECTION_TAG),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = rememberVectorPainter(Icons.Default.Add),
+        )
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             sections.written.forEach { section ->
                 val ink = SectionInk.of(section.kind)

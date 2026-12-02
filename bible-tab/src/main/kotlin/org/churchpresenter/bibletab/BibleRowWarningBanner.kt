@@ -9,7 +9,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.churchpresenter.strings.generated.resources.Res
@@ -70,18 +71,24 @@ internal fun BibleRowWarningBanner(
                 )
                 warnings.forEach { warning -> WarningDetail(warning, showVerses) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { showVerses = !showVerses }) {
-                        Text(
-                            stringResource(
-                                if (showVerses) Res.string.bible_row_warning_hide_verses
-                                else Res.string.bible_row_warning_show,
-                            ),
-                        )
-                    }
-                    TextButton(onClick = onHide) { Text(stringResource(Res.string.bible_row_warning_hide)) }
-                    TextButton(onClick = onNeverRemind) {
-                        Text(stringResource(Res.string.bible_row_warning_never))
-                    }
+                    StandardButton(
+                        text = stringResource(
+                            if (showVerses) Res.string.bible_row_warning_hide_verses
+                            else Res.string.bible_row_warning_show,
+                        ),
+                        onClick = { showVerses = !showVerses },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
+                    StandardButton(
+                        text = stringResource(Res.string.bible_row_warning_hide),
+                        onClick = onHide,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
+                    StandardButton(
+                        text = stringResource(Res.string.bible_row_warning_never),
+                        onClick = onNeverRemind,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
             }
         }

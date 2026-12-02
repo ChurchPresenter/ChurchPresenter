@@ -16,13 +16,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
@@ -148,7 +149,12 @@ private fun LevelHeader(state: AdminState) {
         Spacer(Modifier.width(16.dp))
 
         Tip("Create a new empty level and open it for editing") {
-            KeyButton(onClick = { state.newLevel() }) { Text(Strings.newLevel) }
+            StandardButton(
+                text = Strings.newLevel,
+                onClick = { state.newLevel() },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
 
         Spacer(Modifier.width(16.dp))
@@ -244,26 +250,36 @@ private fun ActionBar(state: AdminState) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tip("Import a .txt plaintext puzzle file from disk into this level") {
-            KeyButton(onClick = {
-                openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
-                    scope.launch {
-                        state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
-                        state.say("Imported ${file.name}")
+            StandardButton(
+                text = Strings.importTxt,
+                onClick = {
+                    openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
+                        scope.launch {
+                            state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
+                            state.say("Imported ${file.name}")
+                        }
                     }
-                }
-            }) { Text(Strings.importTxt) }
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
 
         Tip("Decode and load the saved .xwp file for this level back into the editor") {
-            KeyButton(onClick = { state.loadEncoded() }) { Text(Strings.loadXwp) }
+            StandardButton(
+                text = Strings.loadXwp,
+                onClick = { state.loadEncoded() },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
 
         Tip("Encode and save this level as a .xwp file for use in the presenter") {
-            RaisedButton(onClick = { state.exportCurrent() }) { Text(Strings.exportXwp) }
+            StandardButton(text = Strings.exportXwp, onClick = { state.exportCurrent() })
         }
 
         Spacer(Modifier.width(8.dp))
@@ -273,25 +289,40 @@ private fun ActionBar(state: AdminState) {
                 "(top→bottom, left→right). Also converts simplified formats to " +
                 "standard layout."
         ) {
-            KeyButton(onClick = { state.fixReorder() }) { Text(Strings.fixReorder) }
+            StandardButton(
+                text = Strings.fixReorder,
+                onClick = { state.fixReorder() },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
 
         Spacer(Modifier.width(16.dp))
 
         Tip("Export all levels to .xwp files in one go, skipping any that are invalid or still unedited") {
-            KeyButton(onClick = {
-                state.say(exportAllLevels())
-                state.refreshLevels()
-            }) { Text(Strings.exportAll) }
+            StandardButton(
+                text = Strings.exportAll,
+                onClick = {
+                    state.say(exportAllLevels())
+                    state.refreshLevels()
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
 
         Tip("Decode all .xwp files in the encoded/ folder back to plaintext .txt files") {
-            KeyButton(onClick = {
-                state.say(decodeAllLevels())
-                state.refreshLevels()
-            }) { Text(Strings.decodeAll) }
+            StandardButton(
+                text = Strings.decodeAll,
+                onClick = {
+                    state.say(decodeAllLevels())
+                    state.refreshLevels()
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
 
         Spacer(Modifier.weight(1f))

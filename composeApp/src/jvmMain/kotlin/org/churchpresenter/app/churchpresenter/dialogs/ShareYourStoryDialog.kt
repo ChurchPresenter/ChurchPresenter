@@ -5,7 +5,6 @@ import org.churchpresenter.dialogs.DialogFrameSpec
 import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_HEIGHT
 import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_WIDTH
 import org.churchpresenter.dialogs.appDialogFrame
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -24,14 +23,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,7 +81,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 
 private val STORY_IMAGE_COLUMN_WIDTH = 250.dp
-private val STORY_BUTTON_HEIGHT = 42.dp
 private const val STORY_MONITOR_NECK_FRACTION = 0.14f
 private const val STORY_MONITOR_BASE_FRACTION = 0.42f
 private const val STORY_GLOW_HEIGHT_FRACTION = 0.6f
@@ -385,40 +383,21 @@ private fun StoryFooter(onShare: () -> Unit, onDismiss: () -> Unit) {
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(horizontal = 24.dp, vertical = 12.dp),
     ) {
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.story_prompt_share),
             onClick = onShare,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.semantic.success,
-                contentColor = MaterialTheme.semantic.onSuccess,
-            ),
-            shape = AppShape(10.dp),
-            modifier = Modifier.height(STORY_BUTTON_HEIGHT),
-        ) {
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_mail),
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-            Spacer(modifier = Modifier.width(9.dp))
-            Text(
-                text = stringResource(Res.string.story_prompt_share),
-                fontWeight = FontWeight.Bold,
-            )
-        }
+            intent = ButtonIntent.Success,
+            icon = painterResource(IconRes.drawable.ic_mail),
+        )
 
         Spacer(modifier = Modifier.width(10.dp))
 
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.story_prompt_later),
             onClick = onDismiss,
-            shape = AppShape(10.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ),
-            modifier = Modifier.height(STORY_BUTTON_HEIGHT),
-        ) {
-            Text(stringResource(Res.string.story_prompt_later))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
 
         Spacer(modifier = Modifier.weight(1f))
 

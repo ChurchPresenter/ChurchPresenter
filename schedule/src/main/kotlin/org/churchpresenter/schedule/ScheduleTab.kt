@@ -5,6 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.calendar.model.UpcomingLoad
 import org.churchpresenter.calendar.ScheduleServiceLink
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,8 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -317,20 +317,23 @@ private fun ScheduleAutoRestorePrompt(viewModel: ScheduleViewModel) {
         title = { Text(stringResource(Res.string.autosave_restore_title)) },
         text = { Text(stringResource(Res.string.autosave_restore_message, timeStr)) },
         confirmButton = {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.autosave_restore_confirm),
                 onClick = {
-                viewModel.restoreAutoSave()
-                showAutoRestoreDialog = false
-            }) { Text(stringResource(Res.string.autosave_restore_confirm)) }
+                    viewModel.restoreAutoSave()
+                    showAutoRestoreDialog = false
+                },
+            )
         },
         dismissButton = {
-            GhostButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.autosave_restore_discard),
                 onClick = {
-                viewModel.clearAutoSave()
-                showAutoRestoreDialog = false
-            }) { Text(stringResource(Res.string.autosave_restore_discard)) }
+                    viewModel.clearAutoSave()
+                    showAutoRestoreDialog = false
+                },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
 }

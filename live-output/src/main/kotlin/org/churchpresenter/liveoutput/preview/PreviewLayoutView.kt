@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +57,8 @@ import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import java.awt.Cursor
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 private val DIVIDER = 6.dp
 private val AREA_GAP = 4.dp
@@ -224,31 +225,35 @@ private fun AreaControls(
                 Constants.MIDDLE to Res.string.middle,
                 Constants.BOTTOM to Res.string.bottom,
             ).forEach { (place, label) ->
-                    TextButton(
+                    StandardButton(
+                        text = stringResource(label),
                         onClick = { edits.onRoot(root.updatedAt(path) { it.copy(place = place) }) },
+                        hierarchy = ButtonHierarchy.Tertiary,
                         enabled = area.place != place,
-                    ) { ControlLabel(stringResource(label)) }
+                    )
                 }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            TextButton(onClick = { edits.onRoot(root.splitAt(path, SPLIT_ACROSS)) }) {
-                ControlLabel(stringResource(Res.string.preview_layout_split_across))
-            }
-            TextButton(onClick = { edits.onRoot(root.splitAt(path, SPLIT_DOWN)) }) {
-                ControlLabel(stringResource(Res.string.preview_layout_split_down))
-            }
-            TextButton(onClick = { edits.onRoot(root.removedAt(path)) }) {
-                ControlLabel(stringResource(Res.string.preview_layout_remove))
-            }
+            StandardButton(
+                text = stringResource(Res.string.preview_layout_split_across),
+                onClick = { edits.onRoot(root.splitAt(path, SPLIT_ACROSS)) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+            StandardButton(
+                text = stringResource(Res.string.preview_layout_split_down),
+                onClick = { edits.onRoot(root.splitAt(path, SPLIT_DOWN)) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+            StandardButton(
+                text = stringResource(Res.string.preview_layout_remove),
+                onClick = { edits.onRoot(root.removedAt(path)) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
 
 private const val CONTROLS_ALPHA = 0.85f
-
-/** The small label on an area's control buttons. */
-@Composable
-private fun ControlLabel(text: String) = Text(text, style = MaterialTheme.typography.labelSmall)
 
 /** Which output an area shows: each one the panel can preview, or none. */
 @Composable
@@ -260,12 +265,12 @@ private fun OutputPicker(
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
-        TextButton(onClick = { open = true }, modifier = Modifier.testTag(previewAreaOutputTag(path))) {
-            Text(
-                entries[area.output]?.label ?: stringResource(Res.string.preview_layout_empty_area),
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
+        StandardButton(
+            text = entries[area.output]?.label ?: stringResource(Res.string.preview_layout_empty_area),
+            onClick = { open = true },
+            modifier = Modifier.testTag(previewAreaOutputTag(path)),
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.preview_layout_empty_area)) },

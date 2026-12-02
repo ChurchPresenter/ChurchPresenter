@@ -9,12 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +24,8 @@ import org.churchpresenter.strings.generated.resources.contact_sending
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.telemetry.ContactReporter
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * What the send attempt has to say, if anything.
@@ -59,29 +57,30 @@ internal fun ContactUsActions(
 ) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         // Always available: fall back to the full web contact form in a browser.
-        GhostButton(shape = AppShape(6.dp), onClick = onOpenInBrowser) {
-            Text(stringResource(Res.string.contact_open_browser), style = MaterialTheme.typography.labelLarge)
-        }
+        StandardButton(
+            text = stringResource(Res.string.contact_open_browser),
+            onClick = onOpenInBrowser,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         // And a way out when that browser opens where the operator cannot reach it: the operating
         // system picks the display, which on a two-screen setup is regularly the live output.
         CopyLinkIconButton(url = ContactReporter.WEB_CONTACT_URL, onCopy = onCopyLink)
 
         Spacer(modifier = Modifier.weight(1f))
 
-        GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text(stringResource(Res.string.cancel), style = MaterialTheme.typography.labelLarge)
-        }
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.contact_send),
             enabled = canSend,
             onClick = onSend,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-        ) {
-            Text(stringResource(Res.string.contact_send), style = MaterialTheme.typography.labelLarge)
-        }
+        )
     }
 }
 

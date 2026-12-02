@@ -14,8 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.PrimaryScrollableTabRow
@@ -30,8 +31,6 @@ import androidx.compose.material.icons.filled.SwitchVideo
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import org.churchpresenter.helper.ui.GuideSpotlightHost
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -47,7 +46,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.dialogSizeWithin
 import org.churchpresenter.sharedui.utils.primaryScreenSizeDp
@@ -470,41 +468,27 @@ private fun SettingsDialogButtons(onCancel: () -> Unit, onApply: () -> Unit, onO
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        GhostButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = "${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}",
             onClick = onCancel,
-            colors = ButtonDefaults.textButtonColors(
-                contentColor = MaterialTheme.colorScheme.onSurface
-            )
-        ) {
-            Text("${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}")
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.apply),
             onClick = onApply,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            )
-        ) {
-            Text(stringResource(Res.string.apply))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = "${stringResource(Res.string.symbol_ok)} ${stringResource(Res.string.ok)}",
             onClick = onOk,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Text("${stringResource(Res.string.symbol_ok)} ${stringResource(Res.string.ok)}")
-        }
+        )
     }
 }
 

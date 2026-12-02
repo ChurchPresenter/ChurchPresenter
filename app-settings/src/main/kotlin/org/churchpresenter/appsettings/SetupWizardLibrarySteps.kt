@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +69,7 @@ import org.churchpresenter.strings.generated.resources.setup_step3_step4
 import org.churchpresenter.strings.generated.resources.setup_step3_subtitle
 import org.churchpresenter.strings.generated.resources.setup_step3_title
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 @Composable
 internal fun BibleStep(onOpenSettings: () -> Unit) {
@@ -143,9 +143,10 @@ private fun ConverterCallout(onOpenConverter: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        RaisedButton(shape = AppShape(8.dp), onClick = onOpenConverter) {
-            Text(stringResource(Res.string.shortcut_description_open_converter))
-        }
+        StandardButton(
+            text = stringResource(Res.string.shortcut_description_open_converter),
+            onClick = onOpenConverter,
+        )
     }
 }
 

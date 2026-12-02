@@ -6,7 +6,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.strings.generated.resources.message_purpose
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.foundation.layout.height
 import org.churchpresenter.strings.generated.resources.message_stays_up
 import androidx.compose.foundation.layout.Arrangement
@@ -52,13 +51,14 @@ import org.churchpresenter.strings.generated.resources.message_shows_as
 import org.churchpresenter.strings.generated.resources.message_text
 import org.churchpresenter.strings.generated.resources.message_text_hint
 import org.churchpresenter.strings.generated.resources.message_title
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * Puts a message up (`docs/SHOW_CONTROL.md`, Messages): a saved one or one typed here, its
@@ -227,16 +227,26 @@ private fun RowScope.MessageButtons(
     onGoLive: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    GhostButton(shape = AppShape(9.dp), onClick = onSave, enabled = canSave) {
-        Text(stringResource(Res.string.message_save), color = MaterialTheme.colorScheme.primary)
-    }
+    StandardButton(
+        text = stringResource(Res.string.message_save),
+        onClick = onSave,
+        enabled = canSave,
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
     if (picked != null) {
-        GhostButton(shape = AppShape(9.dp), onClick = { onDelete(picked) }) {
-            Text(stringResource(Res.string.delete_saved_string))
-        }
+        StandardButton(
+            text = stringResource(Res.string.delete_saved_string),
+            onClick = { onDelete(picked) },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     Spacer(Modifier.weight(1f))
-    KeyButton(shape = AppShape(10.dp), onClick = onDismiss) { Text(stringResource(Res.string.close)) }
+    StandardButton(
+        text = stringResource(Res.string.close),
+        onClick = onDismiss,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
     LiveActionButton(
         label = stringResource(Res.string.go_live),
         enabled = canGoLive,

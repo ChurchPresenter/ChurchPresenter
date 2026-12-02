@@ -1,10 +1,12 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.background
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.SolidColor
@@ -21,7 +23,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -352,14 +353,12 @@ private fun TakedownButtons(serverUrl: String, apiKey: String, copyText: (String
     HintTooltip(hint) {
         // Outlined in red, the same height as its neighbour: a quiet button with a rim, not a raised one.
         val error = MaterialTheme.colorScheme.error
-        GhostButton(
+        StandardButton(
+            text = stringResource(Res.string.tooltip_clear_display),
             onClick = { copyText(clearDisplayUrl(serverUrl, apiKey)) },
-            shape = AppShape(8.dp),
-            contentPadding = COMPACT_PADDING,
-            border = BorderStroke(1.dp, error.copy(alpha = OUTLINE_ALPHA)),
-            modifier = Modifier.height(COMPACT_ROW),
-            colors = ButtonDefaults.textButtonColors(contentColor = error),
-        ) { Text(stringResource(Res.string.tooltip_clear_display), style = MaterialTheme.typography.labelMedium) }
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 
@@ -377,7 +376,5 @@ private class TriggerUrls(
 }
 
 private val LIST_MAX_HEIGHT = 440.dp
-private val COMPACT_ROW = 32.dp
 private const val HOVER_ALPHA = 0.06f
 private const val SEAM_ALPHA = 0.22f
-private const val OUTLINE_ALPHA = 0.45f

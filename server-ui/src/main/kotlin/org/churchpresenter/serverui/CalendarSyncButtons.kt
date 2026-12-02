@@ -1,5 +1,8 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
@@ -7,34 +10,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 
 /** A neutral raised key at the card's button height. */
 @Composable
 internal fun CompactKey(text: String, onClick: () -> Unit) {
-    KeyButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
-        shape = AppShape(8.dp),
-        contentPadding = COMPACT_PADDING,
-        modifier = Modifier.compactButton(),
-    ) {
-        Text(text, style = MaterialTheme.typography.labelMedium)
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** The filled, primary key at the card's button height -- one per group. */
 @Composable
 internal fun CompactPrimary(text: String, onClick: () -> Unit) {
-    RaisedButton(
-        onClick = onClick,
-        shape = AppShape(8.dp),
-        contentPadding = COMPACT_PADDING,
-        modifier = Modifier.compactButton(),
-    ) {
-        Text(text, style = MaterialTheme.typography.labelMedium)
-    }
+    StandardButton(text = text, onClick = onClick)
 }
 
 /** Secondary words in the muted ink. */

@@ -11,19 +11,19 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Copyright
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -105,16 +105,19 @@ internal fun LicenceConfirmation(
             }
         },
         confirmButton = {
-            RaisedButton(onClick = onConfirm, shape = AppShape(6.dp)) {
-                Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(Res.string.bible_catalog_license_accept))
-            }
+            StandardButton(
+                text = stringResource(Res.string.bible_catalog_license_accept),
+                onClick = onConfirm,
+                icon = rememberVectorPainter(Icons.Default.Download),
+            )
         },
         dismissButton = {
-            KeyButton(onClick = onDismiss, shape = AppShape(6.dp)) {
-                Text(stringResource(Res.string.cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }

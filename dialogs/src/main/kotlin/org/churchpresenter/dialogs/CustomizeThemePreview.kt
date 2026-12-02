@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,15 +35,15 @@ import org.churchpresenter.strings.generated.resources.customize_theme_preview_s
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_warning
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.rowSpan
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.RaisedFilterChip
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private val PREVIEW_GAP = 6.dp
-private val PREVIEW_BUTTON_PADDING = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
 
 /**
  * A small slice of the app drawn in the draft theme: a page, a card with a selected and a plain row,
@@ -86,13 +85,13 @@ internal fun ThemePreviewCard() {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
             ) {
-                // Tighter than a button's default padding, so both fit the column at the default size.
-                RaisedButton(onClick = {}, contentPadding = PREVIEW_BUTTON_PADDING) {
-                    Text(stringResource(Res.string.customize_theme_preview_button), maxLines = 1)
-                }
-                KeyButton(onClick = {}, contentPadding = PREVIEW_BUTTON_PADDING) {
-                    Text(stringResource(Res.string.customize_theme_preview_secondary), maxLines = 1)
-                }
+                StandardButton(text = stringResource(Res.string.customize_theme_preview_button), onClick = {})
+                StandardButton(
+                    text = stringResource(Res.string.customize_theme_preview_secondary),
+                    onClick = {},
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
             RaisedFilterChip(
                 selected = true,

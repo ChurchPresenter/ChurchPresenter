@@ -5,6 +5,7 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.settings.BackgroundContent
 import java.io.File
 import org.churchpresenter.sharedui.composables.ActionIconButton
@@ -23,24 +24,19 @@ import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.lazy.items as lazyItems
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
@@ -57,7 +53,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
@@ -152,7 +147,8 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
 /** Choose a file, and the name of the one loaded. */
 @Composable
 private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: Modifier) {
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.media_select_file),
         onClick = {
             scope.launch {
                 val f = fileChooser.chooseSingle(
@@ -195,21 +191,9 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
                 }
             }
         },
-        modifier = Modifier.height(32.dp).guideTarget(GuideTargets.MEDIA_SELECT_FILE),
-        shape = AppShape(7.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
-        ),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
-    ) {
-        Icon(painterResource(IconRes.drawable.ic_folder), contentDescription = null, modifier = Modifier.size(13.dp))
-        Spacer(Modifier.width(7.dp))
-        Text(
-            stringResource(Res.string.media_select_file),
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold),
-        )
-    }
+        modifier = Modifier.guideTarget(GuideTargets.MEDIA_SELECT_FILE),
+        icon = painterResource(IconRes.drawable.ic_folder),
+    )
     Text(
         text = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL) viewModel.mediaTitle
                else stringResource(Res.string.media_no_source),
@@ -256,7 +240,8 @@ private fun MediaTabScope.MediaUrlSource(viewModel: MediaViewModel, modifier: Mo
             )
         }
     }
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.media_load),
         onClick = {
             if (urlInput.isNotBlank()) {
                 if (presenterManager?.isLive(Presenting.MEDIA) == true) presenterManager.requestClearDisplay()
@@ -266,19 +251,7 @@ private fun MediaTabScope.MediaUrlSource(viewModel: MediaViewModel, modifier: Mo
             }
         },
         enabled = urlInput.isNotBlank(),
-        modifier = Modifier.height(32.dp),
-        shape = AppShape(7.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
-        ),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
-    ) {
-        Text(
-            stringResource(Res.string.media_load),
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold),
-        )
-    }
+    )
 }
 
 /** "Now playing", Save preset, Add to Schedule and Go Live, which wrap together. */

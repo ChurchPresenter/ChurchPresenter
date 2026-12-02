@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,7 +29,6 @@ import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -69,6 +67,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 private val DIALOG_WIDTH = 320.dp
 private val OPACITY_FIELD_WIDTH = 104.dp
@@ -307,20 +307,14 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
         }
         val alreadySaved = saved.firstOrNull() == current
         Spacer(Modifier.height(2.dp))
-        GhostButton(
+        StandardButton(
+            text = stringResource(
+                if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
+            ),
             onClick = { SavedTextBackdrops.add(current) },
+            hierarchy = ButtonHierarchy.Tertiary,
             enabled = !alreadySaved,
-            shape = AppShape(6.dp),
-            modifier = Modifier.height(28.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp),
-        ) {
-            Text(
-                text = stringResource(
-                    if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
-                ),
-                style = MaterialTheme.typography.labelSmall,
-            )
-        }
+        )
     }
 }
 

@@ -1,5 +1,7 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -113,7 +115,11 @@ internal fun LargePreviewDialog(screenName: String, preview: PlayerMessage.Previ
             }
         },
         confirmButton = {
-            RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.signage_preview_close)) }
+            StandardButton(
+                text = stringResource(Res.string.signage_preview_close),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
     )
 }

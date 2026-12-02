@@ -13,11 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +38,6 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.rememberWindowState
-import org.churchpresenter.theme.AppShape
 import churchpresenter.composeapp.generated.resources.Res as AppRes
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -170,21 +169,16 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                KeyButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.license_decline_button),
                     onClick = onDecline,
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error
-                    )
-                ) {
-                    Text(stringResource(Res.string.license_decline_button))
-                }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Critical,
+                )
 
                 Spacer(modifier = Modifier.width(12.dp))
 
-                RaisedButton(shape = AppShape(6.dp), onClick = onAccept) {
-                    Text(stringResource(Res.string.license_accept_button))
-                }
+                StandardButton(text = stringResource(Res.string.license_accept_button), onClick = onAccept)
             }
         }
     }

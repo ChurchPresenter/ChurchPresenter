@@ -1,5 +1,8 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.strings.generated.resources.signage_tv_on
 import org.churchpresenter.strings.generated.resources.signage_tv_off
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,12 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.signage.core.KioskPin
 import org.churchpresenter.signage.core.Orientation
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_device
 import org.churchpresenter.strings.generated.resources.signage_factory_reset
@@ -55,8 +55,6 @@ import org.churchpresenter.strings.generated.resources.signage_touch_gesture
 import org.churchpresenter.strings.generated.resources.signage_touch_gesture_hint
 import org.churchpresenter.strings.generated.resources.signage_touch_none
 import org.churchpresenter.strings.generated.resources.signage_touch_target
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -160,7 +158,8 @@ internal fun ScreenSettingsDialog(
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.save),
                 onClick = {
                     onSave(
                         ScreenSettingsEdit(
@@ -170,9 +169,9 @@ internal fun ScreenSettingsDialog(
                     onDismiss()
                 },
                 enabled = newName.isNotBlank() && touch.pinIsValid,
-            ) { Text(stringResource(Res.string.save)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 
@@ -317,10 +316,15 @@ private fun PinField(hasPin: Boolean, touch: TouchChoices) {
         modifier = Modifier.width(PIN_WIDTH).testTag(SCREEN_PIN_TAG),
     )
     if (hasPin && !touch.removing) {
-        KeyButton(onClick = {
-            touch.removing = true
-            touch.newPin = ""
-        }) { OneLine(stringResource(Res.string.signage_kiosk_pin_remove)) }
+        StandardButton(
+            text = stringResource(Res.string.signage_kiosk_pin_remove),
+            onClick = {
+                touch.removing = true
+                touch.newPin = ""
+            },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 
@@ -337,8 +341,18 @@ private fun DeviceSection(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(Res.string.signage_device), Modifier.weight(1f))
         if (initial.canTv) {
-            KeyButton(onClick = { onTv(true) }) { OneLine(stringResource(Res.string.signage_tv_on)) }
-            KeyButton(onClick = { onTv(false) }) { OneLine(stringResource(Res.string.signage_tv_off)) }
+            StandardButton(
+                text = stringResource(Res.string.signage_tv_on),
+                onClick = { onTv(true) },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+            StandardButton(
+                text = stringResource(Res.string.signage_tv_off),
+                onClick = { onTv(false) },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
     info()
@@ -359,18 +373,28 @@ private fun DeviceSection(
             InfoHint(stringResource(Res.string.signage_power_hint))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KeyButton(onClick = { onAsk(CardQuestion.RESTART) }, enabled = canPower) {
-                OneLine(stringResource(Res.string.signage_restart))
-            }
-            KeyButton(onClick = { onAsk(CardQuestion.SHUT_DOWN) }, enabled = canPower) {
-                OneLine(stringResource(Res.string.signage_shut_down))
-            }
+            StandardButton(
+                text = stringResource(Res.string.signage_restart),
+                onClick = { onAsk(CardQuestion.RESTART) },
+                enabled = canPower,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+            StandardButton(
+                text = stringResource(Res.string.signage_shut_down),
+                onClick = { onAsk(CardQuestion.SHUT_DOWN) },
+                enabled = canPower,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
             Spacer(Modifier.weight(1f))
             // The error red makes it the danger key.
-            KeyButton(
+            StandardButton(
+                text = stringResource(Res.string.signage_factory_reset),
                 onClick = { onAsk(CardQuestion.FACTORY_RESET) },
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            ) { OneLine(stringResource(Res.string.signage_factory_reset)) }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }
@@ -378,12 +402,6 @@ private fun DeviceSection(
 @Composable
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = modifier)
-}
-
-/** A button's label, kept to one line. */
-@Composable
-private fun OneLine(text: String) {
-    Text(text, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable

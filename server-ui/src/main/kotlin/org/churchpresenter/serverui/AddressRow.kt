@@ -1,19 +1,17 @@
 package org.churchpresenter.serverui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,8 +24,6 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.server_url_copy
 import org.churchpresenter.strings.generated.resources.show_qr_code
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
@@ -56,25 +52,18 @@ internal fun AddressRow(
             )
         }
         extraActions()
-        KeyButton(
-            shape = AppShape(8.dp),
+        StandardButton(
+            text = stringResource(Res.string.server_url_copy),
             onClick = { copyText(url) },
-            modifier = Modifier.height(36.dp),
-            contentPadding = PaddingValues(horizontal = 13.dp),
-        ) {
-            Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(Res.string.server_url_copy), style = MaterialTheme.typography.labelMedium)
-        }
-        RaisedButton(
-            shape = AppShape(8.dp),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = rememberVectorPainter(Icons.Outlined.ContentCopy),
+        )
+        StandardButton(
+            text = stringResource(Res.string.show_qr_code),
             onClick = onShowQr,
-            modifier = qrModifier.height(36.dp),
-            contentPadding = PaddingValues(horizontal = 14.dp),
-        ) {
-            Icon(Icons.Outlined.QrCode2, contentDescription = null, modifier = Modifier.size(15.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(Res.string.show_qr_code), style = MaterialTheme.typography.labelMedium)
-        }
+            modifier = qrModifier,
+            icon = rememberVectorPainter(Icons.Outlined.QrCode2),
+        )
     }
 }

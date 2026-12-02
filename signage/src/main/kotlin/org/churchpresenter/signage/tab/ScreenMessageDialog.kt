@@ -1,5 +1,8 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,7 +52,6 @@ import org.churchpresenter.strings.generated.resources.signage_message_subtitle
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.signage_message_active
 import org.churchpresenter.strings.generated.resources.signage_message_active_until
 import org.churchpresenter.strings.generated.resources.signage_message_band
@@ -67,9 +69,7 @@ import org.churchpresenter.strings.generated.resources.signage_message_title
 import org.churchpresenter.strings.generated.resources.signage_message_too_old
 import org.churchpresenter.strings.generated.resources.signage_message_until_cleared
 import org.churchpresenter.strings.generated.resources.signage_message_until_time
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
 import java.time.ZoneId
@@ -169,7 +169,8 @@ internal fun ScreenMessageDialog(
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.signage_message_show),
                 onClick = {
                     val untilMs = when (val chosen = length) {
                         MessageLength.UntilCleared -> null
@@ -183,9 +184,9 @@ internal fun ScreenMessageDialog(
                     onDismiss()
                 },
                 enabled = text.isNotBlank() && picked.isNotEmpty(),
-            ) { Text(stringResource(Res.string.signage_message_show)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 
@@ -312,8 +313,17 @@ internal fun ActiveMessageCard(
         },
         hint = listOfNotNull(where, until).joinToString(" · "),
     ) {
-        KeyButton(onClick = onEdit) { Text(stringResource(Res.string.signage_message_edit)) }
-        RingedGhostButton(onClick = onClear) { Text(stringResource(Res.string.signage_message_clear)) }
+        StandardButton(
+            text = stringResource(Res.string.signage_message_edit),
+            onClick = onEdit,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.signage_message_clear),
+            onClick = onClear,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 

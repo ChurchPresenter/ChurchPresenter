@@ -17,10 +17,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.core.models.scene.Scene
@@ -97,6 +95,9 @@ import java.awt.GraphicsEnvironment
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private const val HALF_WIDTH = 0.5f
 
@@ -534,17 +535,13 @@ private fun AudioDeviceRow(
                 // Tagged because the button's own text is the selected device's name, which is
                 // also what the matching menu item reads -- and with no device selected both
                 // read "System Default". There is no text that picks out the button alone.
-                KeyButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = currentLabel,
                     onClick = { expanded = true },
                     modifier = Modifier.testTag(AUDIO_DEVICE_BUTTON_TAG),
-                ) {
-                    Text(
-                        text = currentLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        maxLines = 1
-                    )
-                }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
                 AppDropdownMenu(
                     expanded = expanded,
                     onDismissRequest = { expanded = false }
@@ -651,8 +648,8 @@ private fun VlcPathRow(
             singleLine = true,
             modifier = Modifier.weight(1f)
         )
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.vlc_browse),
             onClick = {
             scope.launch {
                 val file = pathChooser.choose(
@@ -671,12 +668,7 @@ private fun VlcPathRow(
                     onChosen(selectedPath, recheck())
                 }
             }
-        }) {
-            Text(
-                text = stringResource(Res.string.vlc_browse),
-                style = MaterialTheme.typography.labelSmall
-            )
-        }
+        })
     }
 }
 

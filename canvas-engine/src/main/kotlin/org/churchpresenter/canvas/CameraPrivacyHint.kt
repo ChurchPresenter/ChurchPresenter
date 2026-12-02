@@ -1,14 +1,12 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_camera_open_privacy_settings
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 
 /** The macOS Camera privacy pane, opened from a panel because a panel is where it can be acted on. */
@@ -57,7 +55,9 @@ fun CameraPrivacyHint(
     openUri: (String) -> Unit = { UrlOpener.launch(it) },
 ) {
     val uri = cameraPrivacyUri(osName) ?: return
-    RaisedButton(onClick = { openUri(uri) }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(Res.string.canvas_camera_open_privacy_settings), fontSize = 12.sp)
-    }
+    StandardButton(
+        text = stringResource(Res.string.canvas_camera_open_privacy_settings),
+        onClick = { openUri(uri) },
+        modifier = Modifier.fillMaxWidth(),
+    )
 }

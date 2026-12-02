@@ -1,7 +1,8 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,7 +36,6 @@ import org.churchpresenter.signage.core.ClockTime
 import org.churchpresenter.signage.core.Day
 import org.churchpresenter.signage.core.ScheduleBlock
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_schedule_add
 import org.churchpresenter.strings.generated.resources.signage_schedule_from
@@ -176,23 +176,25 @@ internal fun ScheduleDialog(
                         onRemove = { drafts.removeAt(index) },
                     )
                 }
-                RingedGhostButton(onClick = { drafts += newDraft(playlists) }) {
-                    Icon(rememberVectorPainter(Icons.Filled.Add), null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(Res.string.signage_schedule_add))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.signage_schedule_add),
+                    onClick = { drafts += newDraft(playlists) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    icon = rememberVectorPainter(Icons.Filled.Add),
+                )
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.save),
                 onClick = {
                     onSave(drafts.mapNotNull { it.block() })
                     onDismiss()
                 },
                 enabled = valid,
-            ) { Text(stringResource(Res.string.save)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 

@@ -14,7 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.crossword_across
 import org.churchpresenter.strings.generated.resources.crossword_check
@@ -223,9 +222,7 @@ internal fun CheckBar(
         )
 
         if (canCheck) {
-            RaisedButton(shape = AppShape(6.dp), onClick = onCheck) {
-                Text(stringResource(Res.string.crossword_check))
-            }
+            StandardButton(text = stringResource(Res.string.crossword_check), onClick = onCheck)
         } else {
             Column(horizontalAlignment = Alignment.End) {
                 Text(

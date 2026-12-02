@@ -2,7 +2,6 @@ package org.churchpresenter.canvas
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,11 +53,11 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.ndi.NdiSourceInfo
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.theme.components.DropdownSelector
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 private const val MIN_CAPTURE_INTERVAL_MS = 33f
 private const val MAX_CAPTURE_INTERVAL_MS = 1000f
@@ -128,16 +127,14 @@ internal fun NdiProperties(
         looking = false
     }
 
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.canvas_ndi_refresh),
         onClick = { looks++ },
+        modifier = Modifier.fillMaxWidth(),
         // Looks are serialised on the one finder, so a second press only queues another second of
         // waiting behind the first, with nothing on screen to say anything happened.
         enabled = !looking,
-        modifier = Modifier.fillMaxWidth(),
-        shape = AppShape(8.dp)
-    ) {
-        Text(stringResource(Res.string.canvas_ndi_refresh), style = MaterialTheme.typography.labelSmall)
-    }
+    )
 
     val names = ndiSourceChoices(discovered, source.sourceName)
     if (names.isEmpty()) {
@@ -241,13 +238,11 @@ internal fun CameraProperties(
         if (host == null) CameraDeviceCatalog.refresh(deckLinkDeviceFormat)
     }
 
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.canvas_camera_refresh),
         onClick = { scope.launch { CameraDeviceCatalog.refresh(deckLinkDeviceFormat) } },
         modifier = Modifier.fillMaxWidth(),
-        shape = AppShape(8.dp)
-    ) {
-        Text(stringResource(Res.string.canvas_camera_refresh), style = MaterialTheme.typography.labelSmall)
-    }
+    )
 
     if (offered.isNotEmpty()) {
         val items = offered.map { it.displayName }
@@ -451,13 +446,11 @@ internal fun ScreenCaptureProperties(
         var windows by remember { mutableStateOf(listWindows()) }
         val windowTitles = windows.map { it.title }
 
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.canvas_capture_refresh_windows),
             onClick = { windows = listWindows() },
             modifier = Modifier.fillMaxWidth(),
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.canvas_capture_refresh_windows), style = MaterialTheme.typography.labelSmall)
-        }
+        )
 
         if (windowTitles.isNotEmpty()) {
             DropdownSelector(

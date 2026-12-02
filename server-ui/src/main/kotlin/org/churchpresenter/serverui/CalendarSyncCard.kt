@@ -1,5 +1,9 @@
 package org.churchpresenter.serverui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -299,23 +303,15 @@ private fun PhonesCard(
             count = devices.size,
             hint = stringResource(Res.string.calendar_sync_phones_hint),
         ) {
-            GhostButton(
+            StandardButton(
+                text = stringResource(
+                    if (syncing) Res.string.calendar_sync_status_syncing else Res.string.calendar_sync_sync_now,
+                ),
                 onClick = onSyncNow,
                 enabled = !syncing,
-                shape = AppShape(8.dp),
-                contentPadding = COMPACT_PADDING,
-                modifier = Modifier.compactButton(),
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
-            ) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    stringResource(
-                        if (syncing) Res.string.calendar_sync_status_syncing else Res.string.calendar_sync_sync_now,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+                icon = rememberVectorPainter(Icons.Outlined.Refresh),
+            )
             CompactPrimary(stringResource(Res.string.calendar_sync_invite), onInvite)
         }
         if (devices.isEmpty()) {
@@ -351,18 +347,13 @@ private fun PhonesCard(
 /** A quiet button that turns red under the pointer: Remove, Revoke. */
 @Composable
 internal fun RemoveButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    GhostButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
         enabled = enabled,
-        shape = AppShape(8.dp),
-        contentPadding = COMPACT_PADDING,
-        modifier = Modifier.compactButton(),
-        // Disabled, it reads in the muted ink: the theme's 38% all but vanished on the card.
-        colors = ButtonDefaults.textButtonColors(
-            contentColor = MaterialTheme.colorScheme.error,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
-    ) { Text(text, style = MaterialTheme.typography.labelMedium) }
+        hierarchy = ButtonHierarchy.Tertiary,
+        intent = ButtonIntent.Critical,
+    )
 }
 
 /** Connection details, folded away, and starting over -- kept apart from the everyday buttons. */

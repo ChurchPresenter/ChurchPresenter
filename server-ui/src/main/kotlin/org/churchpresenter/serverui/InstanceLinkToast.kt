@@ -1,5 +1,7 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.server.InstanceLinkCommandFailure
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -20,7 +22,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -90,12 +91,11 @@ fun InstanceLinkToastHost(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Spacer(Modifier.width(8.dp))
-                        GhostButton(shape = AppShape(6.dp), onClick = { onDismiss(current) }) {
-                            Text(
-                                stringResource(Res.string.remote_activity_dismiss),
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
+                        StandardButton(
+                            text = stringResource(Res.string.remote_activity_dismiss),
+                            onClick = { onDismiss(current) },
+                            hierarchy = ButtonHierarchy.Tertiary,
+                        )
                     }
                 }
                 LaunchedEffect(current) {

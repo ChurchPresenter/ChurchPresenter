@@ -15,7 +15,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +39,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** The widest and narrowest an output may be set to. Wide enough for 8K, narrow enough to stay sane. */
 private val RESOLUTION_RANGE = 16..8192
@@ -167,12 +168,18 @@ private fun CustomResolutionDialog(
             }
         },
         confirmButton = {
-            GhostButton(onClick = { onConfirm(draftWidth, draftHeight) }) {
-                Text(stringResource(Res.string.ok))
-            }
+            StandardButton(
+                text = stringResource(Res.string.ok),
+                onClick = { onConfirm(draftWidth, draftHeight) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
     )
 }

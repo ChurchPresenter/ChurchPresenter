@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,7 +54,6 @@ import androidx.compose.runtime.produceState
 import java.io.File
 import org.churchpresenter.bible.readTranslationTitle
 import org.churchpresenter.theme.components.DropdownSelector
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
@@ -65,6 +63,7 @@ import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.previewLinesFrom
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 /** The font name needs the room; its size is three digits. */
@@ -251,10 +250,11 @@ private fun BibleVersePicker(
         }
 
         if (verses.isNotEmpty()) {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.canvas_bible_insert),
                 onClick = {
                     val bookName = books.getOrElse(selectedBookIndex) { "" }
-                    val bookId = bible?.getBookId(selectedBookIndex) ?: return@RaisedButton
+                    val bookId = bible?.getBookId(selectedBookIndex) ?: return@StandardButton
                     val verseTexts = (startVerse..endVerse).mapNotNull { vNum ->
                         bible.getVerseDetails(bookId, selectedChapter, vNum)?.second
                     }
@@ -267,10 +267,7 @@ private fun BibleVersePicker(
                     onUpdate(source.copy(verseText = combinedText, referenceText = reference))
                 },
                 modifier = Modifier.fillMaxWidth(),
-                shape = AppShape(8.dp)
-            ) {
-                Text(stringResource(Res.string.canvas_bible_insert))
-            }
+            )
         }
     } else if (noBibleConfigured) {
         Text(

@@ -16,10 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,6 +66,9 @@ import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private const val GRADIENT_DARKEN = 0.45f
 
@@ -118,13 +118,13 @@ private fun IssueLinkRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = label,
             modifier = Modifier.weight(1f),
-            onClick = { onOpen(url) }
-        ) {
-            Text(label, maxLines = 2, textAlign = TextAlign.Center)
-        }
+            onClick = { onOpen(url) },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         CopyLinkIconButton(url = url, onCopy = onCopy)
     }
 }
@@ -207,9 +207,11 @@ fun AboutDialogContent(
                     onCopy = copyText,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                KeyButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.open_crash_logs),
                     modifier = Modifier.fillMaxWidth(),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
                     onClick = {
                         val crashDir = File(System.getProperty("user.home"), ".churchpresenter/crash-reports")
                         // Making the folder and asking the OS to open it both wait on the disk.
@@ -217,20 +219,16 @@ fun AboutDialogContent(
                             crashDir.mkdirs()
                             Desktop.getDesktop().open(crashDir)
                         }
-                    }
-                ) {
-                    Text(stringResource(Res.string.open_crash_logs), maxLines = 1, textAlign = TextAlign.Center)
-                }
+                    },
+                )
                 Spacer(modifier = Modifier.height(8.dp))
                 SaveDiagnosticInfoButton(appSettings, identity)
                 Spacer(modifier = Modifier.height(8.dp))
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.action_ok),
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = onDismiss
-                ) {
-                    Text(stringResource(Res.string.action_ok))
-                }
+                    onClick = onDismiss,
+                )
             }
         }
     }
@@ -268,9 +266,11 @@ private fun SaveDiagnosticInfoButton(appSettings: AppSettings, identity: Telemet
     val savedMsg = stringResource(Res.string.diagnostic_info_saved)
     val saveFailedMsg = stringResource(Res.string.diagnostic_info_save_failed)
     val saveCoroutineScope = rememberCoroutineScope()
-    KeyButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = saveTitle,
         modifier = Modifier.fillMaxWidth(),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
         onClick = {
             saveCoroutineScope.launch {
                 var path = FileChooser.platformInstance.save(
@@ -304,8 +304,6 @@ private fun SaveDiagnosticInfoButton(appSettings: AppSettings, identity: Telemet
                     }
                 }
             }
-        }
-    ) {
-        Text(saveTitle, maxLines = 1, textAlign = TextAlign.Center)
-    }
+        },
+    )
 }

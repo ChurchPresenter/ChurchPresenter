@@ -1,5 +1,8 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.composables.ZoneLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,8 +47,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.Icon
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.foundation.layout.PaddingValues
 
 /**
  * Any chord at all, built from a root and a type — for the chords a key's seven do not cover.
@@ -113,16 +114,13 @@ internal fun ChordPicker(songKey: String, flats: Boolean, onInsertChord: (String
                 ChordChip(qualityLabel(q, major), highlighted = q == quality, onClick = { quality = q })
             }
         }
-        FilledTonalButton(
+        StandardButton(
+            text = stringResource(Res.string.song_insert_named_chord, chord),
             onClick = { onInsertChord(chord) },
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
-            modifier = Modifier.padding(top = 3.dp).height(30.dp),
-        ) {
-            Text(
-                stringResource(Res.string.song_insert_named_chord, chord),
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
+            modifier = Modifier.padding(top = 3.dp),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 

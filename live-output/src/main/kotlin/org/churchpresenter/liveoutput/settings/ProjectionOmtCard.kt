@@ -7,7 +7,6 @@ import org.churchpresenter.settings.utils.Constants
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -98,14 +96,13 @@ import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.addOmtOutput
 import org.churchpresenter.settings.removeOmtOutput
 import org.churchpresenter.settings.withOmtOutput
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -168,15 +165,13 @@ internal fun OmtOutputsCard(
                     outputProfiles = proj.outputProfiles,
                 )
             }
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.add_omt_output),
                 onClick = {
                     onSettingsChange { s -> s.copy(projectionSettings = s.projectionSettings.addOmtOutput()) }
                 },
                 modifier = Modifier.guideTarget(GuideTargets.OMT_ADD),
-            ) {
-                Text(stringResource(Res.string.add_omt_output), style = MaterialTheme.typography.labelSmall)
-            }
+            )
         }
     }
 }
@@ -223,8 +218,8 @@ private fun OmtLibraryRow(
                 },
                 modifier = Modifier.width(PATH_FIELD_WIDTH),
             )
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.ndi_runtime_browse),
                 onClick = {
                     scope.launch {
                         val chosen = pathChooser.choose(
@@ -239,40 +234,31 @@ private fun OmtLibraryRow(
                         }
                     }
                 },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.ndi_runtime_browse), style = MaterialTheme.typography.labelSmall)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
             if (path.isNotBlank()) {
-                KeyButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.ffmpeg_clear),
                     onClick = {
                         onSettingsChange { s ->
                             s.copy(projectionSettings = s.projectionSettings.copy(omtLibraryPath = ""))
                         }
                     },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        stringResource(Res.string.ffmpeg_clear),
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
             if (!status.isReady) {
-                KeyButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.ndi_runtime_check_again),
                     // Off the UI thread: this is a `Native.load` of an 18 MB library.
                     onClick = {
                         scope.launch(Dispatchers.IO) { recheck(path, proj.omtDiscoveryServer) }
                     },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        stringResource(Res.string.ndi_runtime_check_again),
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
         Text(
@@ -354,18 +340,15 @@ private fun OmtDiscoveryServerRow(
                 },
                 modifier = Modifier.width(PATH_FIELD_WIDTH),
             )
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.apply),
                 enabled = draft.trim() != committed,
                 onClick = {
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(omtDiscoveryServer = draft.trim()))
                     }
                 },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.apply), style = MaterialTheme.typography.labelSmall)
-            }
+            )
         }
         Text(
             text = stringResource(Res.string.omt_discovery_server_help),
@@ -445,14 +428,11 @@ private fun OmtOutputRow(
                         modifier = Modifier.width(NAME_FIELD_WIDTH),
                     )
                 }
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.apply),
                     enabled = nameChanged,
                     onClick = { update(output.copy(omtName = draftName)) },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(stringResource(Res.string.apply), style = MaterialTheme.typography.labelSmall)
-                }
+                )
                 // Polled, for the reason the NDI card gives: the count lives in the library, not in
                 // Compose state. Bounded by the dialog being open.
                 val receivers by produceState(receiverCount(index), index) {
@@ -471,24 +451,15 @@ private fun OmtOutputRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.identify_screen),
                 onClick = { onIdentifyOmt(index) },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.identify_screen), style = MaterialTheme.typography.labelSmall)
-            }
-            RaisedButton(
-                shape = AppShape(6.dp),
+            )
+            StandardButton(
+                text = stringResource(Res.string.remove),
                 onClick = { showRemoveConfirm = true },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                ),
-            ) {
-                Text(stringResource(Res.string.remove), style = MaterialTheme.typography.labelSmall)
-            }
+                intent = ButtonIntent.Critical,
+            )
         }
 
         // The name receivers actually list this output under. Worth showing because it is not the
@@ -518,22 +489,24 @@ private fun OmtOutputRow(
                 title = { Text(stringResource(Res.string.confirm_delete)) },
                 text = { Text(stringResource(Res.string.ndi_confirm_remove_message, outputLabel)) },
                 confirmButton = {
-                    GhostButton(
-                        shape = AppShape(6.dp),
+                    StandardButton(
+                        text = stringResource(Res.string.remove),
                         onClick = {
                             showRemoveConfirm = false
                             onSettingsChange { s ->
                                 s.copy(projectionSettings = s.projectionSettings.removeOmtOutput(index))
                             }
                         },
-                    ) {
-                        Text(stringResource(Res.string.remove), color = MaterialTheme.colorScheme.error)
-                    }
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Critical,
+                    )
                 },
                 dismissButton = {
-                    GhostButton(shape = AppShape(6.dp), onClick = { showRemoveConfirm = false }) {
-                        Text(stringResource(Res.string.cancel))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.cancel),
+                        onClick = { showRemoveConfirm = false },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 },
             )
         }

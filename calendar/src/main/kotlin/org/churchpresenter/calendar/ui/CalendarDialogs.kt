@@ -4,7 +4,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
-import org.churchpresenter.theme.components.GhostButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
@@ -315,12 +316,24 @@ private fun LoadServiceConfirm(
         title = { Text(stringResource(Res.string.calendar_load_title)) },
         text = { Text(stringResource(Res.string.calendar_load_body, currentCount)) },
         confirmButton = {
-            GhostButton(onClick = onReplace) { Text(stringResource(Res.string.calendar_load_replace)) }
+            StandardButton(
+                text = stringResource(Res.string.calendar_load_replace),
+                onClick = onReplace,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
             Row {
-                GhostButton(onClick = onAppend) { Text(stringResource(Res.string.calendar_load_append)) }
-                GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.calendar_cancel)) }
+                StandardButton(
+                    text = stringResource(Res.string.calendar_load_append),
+                    onClick = onAppend,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.calendar_cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         },
     )

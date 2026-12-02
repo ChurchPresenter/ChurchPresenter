@@ -1,5 +1,9 @@
 package org.churchpresenter.serverui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Schedule
@@ -7,20 +11,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.calendar_computer_code_expiry
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -42,10 +41,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
@@ -55,8 +50,6 @@ import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 
 @Composable
@@ -76,16 +69,11 @@ internal fun StepDots(step: Int) {
 /** A small tinted button inside a field: Paste, Open file. */
 @Composable
 internal fun TokenButton(text: String, onClick: () -> Unit) {
-    GhostButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
-        shape = AppShape(7.dp),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-        modifier = Modifier.height(26.dp),
-        colors = ButtonDefaults.textButtonColors(
-            containerColor = MaterialTheme.colorScheme.primary.copy(alpha = TOKEN_ALPHA),
-            contentColor = MaterialTheme.colorScheme.primary,
-        ),
-    ) { Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold) }
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
 }
 
 /** A dialog's top: its chip, title and subtitle, and [trailing] at the right. */
@@ -182,7 +170,6 @@ private val CALENDAR_DIALOG_WIDTH = 460.dp
 private val INITIAL_HEIGHT = 440.dp
 private const val TITLE_BAR_FALLBACK = 28
 private const val DARK_LUMINANCE = 0.5f
-private const val TOKEN_ALPHA = 0.14f
 
 /**
  * A dialog's one filled button. Disabled, it is a solid gray block rather than the raised key at
@@ -190,34 +177,8 @@ private const val TOKEN_ALPHA = 0.14f
  */
 @Composable
 internal fun DialogPrimaryButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    val shape = AppShape(8.dp)
-    if (enabled) {
-        RaisedButton(shape = shape, onClick = onClick) {
-            Text(text, style = MaterialTheme.typography.labelLarge)
-        }
-    } else {
-        Box(
-            modifier = Modifier
-                .defaultMinSize(ButtonDefaults.MinWidth, ButtonDefaults.MinHeight)
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest, shape)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-                .semantics(mergeDescendants = true) {
-                    role = Role.Button
-                    disabled()
-                }
-                .padding(ButtonDefaults.ContentPadding),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_INK_ALPHA),
-            )
-        }
-    }
+    StandardButton(text = text, onClick = onClick, enabled = enabled)
 }
-
-private const val DISABLED_INK_ALPHA = 0.45f
 
 @Composable
 internal fun ExpiryChip() {
@@ -241,15 +202,13 @@ internal fun ExpiryChip() {
 
 @Composable
 internal fun RowScope.WideKey(text: String, icon: ImageVector, onClick: () -> Unit) {
-    KeyButton(
-        shape = AppShape(8.dp),
-        contentPadding = COMPACT_PADDING,
-        modifier = Modifier.weight(1f).height(34.dp),
+    StandardButton(
+        text = text,
         onClick = onClick,
-    ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp))
-        Spacer(Modifier.width(7.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium)
-    }
+        modifier = Modifier.weight(1f),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = rememberVectorPainter(icon),
+    )
 }
 private const val CHIP_WASH_ALPHA = 0.16f

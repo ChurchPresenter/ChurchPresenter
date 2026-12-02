@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,11 +34,11 @@ import org.churchpresenter.strings.generated.resources.already_running_ok
 import org.churchpresenter.strings.generated.resources.already_running_title
 import org.churchpresenter.theme.LocalThemeCustomization
 import org.churchpresenter.theme.ThemeCustomization
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.themeFromSettings
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 private val DIALOG_SIZE = DpSize(440.dp, 190.dp)
 
@@ -96,9 +95,7 @@ internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
             }
             Spacer(Modifier.weight(1f))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                RaisedButton(onClick = onDismiss, modifier = Modifier.height(36.dp)) {
-                    Text(stringResource(Res.string.already_running_ok))
-                }
+                StandardButton(text = stringResource(Res.string.already_running_ok), onClick = onDismiss)
             }
         }
     }

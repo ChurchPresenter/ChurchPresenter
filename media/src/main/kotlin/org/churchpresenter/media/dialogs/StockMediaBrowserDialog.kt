@@ -22,6 +22,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -40,7 +42,6 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -256,9 +257,11 @@ internal fun StockMediaBrowserDialogContent(
                 HorizontalDivider()
                 Spacer(Modifier.height(12.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    GhostButton(onClick = onDismiss) {
-                        Text(stringResource(Res.string.cancel))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.cancel),
+                        onClick = onDismiss,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
             }
         }
@@ -354,9 +357,11 @@ private fun StockSourcePane(
                                         if (viewModel.isLoading) {
                                             CircularProgressIndicator(modifier = Modifier.size(20.dp))
                                         } else {
-                                            GhostButton(onClick = { viewModel.loadMore(apiKey) }) {
-                                                Text(stringResource(Res.string.stock_photo_load_more))
-                                            }
+                                            StandardButton(
+                                                text = stringResource(Res.string.stock_photo_load_more),
+                                                onClick = { viewModel.loadMore(apiKey) },
+                                                hierarchy = ButtonHierarchy.Tertiary,
+                                            )
                                         }
                                     }
                                 }
@@ -525,9 +530,7 @@ private fun ApiKeyField(
                 }
             }
         ) {
-            GhostButton(onClick = { openUrl(signupUrl) }) {
-                Text(getKeyStr, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-            }
+            StandardButton(text = getKeyStr, onClick = { openUrl(signupUrl) }, hierarchy = ButtonHierarchy.Tertiary)
         }
         // The browser opens on whichever display the OS picks, which on a two-screen setup can be
         // the live output -- so the address is also reachable without it.

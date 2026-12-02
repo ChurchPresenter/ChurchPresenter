@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -34,7 +33,6 @@ import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +52,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 internal val CardShape = AppShape(10.dp)
 internal val FieldShape = AppShape(8.dp)
@@ -362,22 +363,18 @@ fun SelectedFilesCard(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            KeyButton(
-                shape = FieldShape,
+            StandardButton(
+                text = Strings.change,
                 onClick = onChange,
-                modifier = Modifier.height(26.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
-            ) {
-                Text(Strings.change, style = MaterialTheme.typography.labelSmall)
-            }
-            KeyButton(
-                shape = FieldShape,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+            StandardButton(
+                text = Strings.clear,
                 onClick = onClear,
-                modifier = Modifier.height(26.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
-            ) {
-                Text(Strings.clear, style = MaterialTheme.typography.labelSmall)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
         LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(6.dp)) {
@@ -454,9 +451,12 @@ fun DestinationRow(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            KeyButton(shape = FieldShape, onClick = onBrowse, modifier = Modifier.height(34.dp)) {
-                Text(Strings.browse, style = MaterialTheme.typography.bodySmall)
-            }
+            StandardButton(
+                text = Strings.browse,
+                onClick = onBrowse,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         if (warning != null) {
             Row(

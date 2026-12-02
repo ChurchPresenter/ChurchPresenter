@@ -1,5 +1,7 @@
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.sharedui.composables.LabeledRadioButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,9 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,7 +21,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -121,24 +120,21 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.atem_upload),
                 onClick = {
                     startAtemUpload(atemVariant(atemIsClip), atemSlot, closeDialogOnSuccess = true)
                 },
                 enabled = !atemBusy && !atemClipTooLong,
-                shape = AppShape(8.dp)
-            ) {
-                Text(stringResource(Res.string.atem_upload))
-            }
+            )
         },
         dismissButton = {
-            GhostButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.cancel),
                 onClick = { showAtemDialog = false },
-                enabled = !atemBusy
-            ) {
-                Text(stringResource(Res.string.cancel))
-            }
+                enabled = !atemBusy,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
 }

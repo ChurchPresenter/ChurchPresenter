@@ -1,9 +1,10 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.signage.core.MediaKind
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -25,7 +26,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_choose_file
 import org.churchpresenter.strings.generated.resources.signage_choose_playlist_folder
@@ -79,7 +79,8 @@ internal fun FileDialog(
         onDismiss = onDismiss,
     ) {
         SourceCard(stringResource(Res.string.signage_file_caption), kind, shown) {
-            KeyButton(
+            StandardButton(
+                text = stringResource(Res.string.signage_file_change),
                 onClick = {
                     scope.launch {
                         val filters = listOf(picturesAndVideosFilter(filterName))
@@ -88,7 +89,9 @@ internal fun FileDialog(
                             ?.let { chosen = it }
                     }
                 },
-            ) { Text(stringResource(Res.string.signage_file_change)) }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -121,12 +124,16 @@ internal fun FolderDialog(
         val shown = chosen?.toString() ?: initial.path
         SourceCard(stringResource(Res.string.signage_folder_caption), TileKind.FOLDER, shown) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                KeyButton(
+                StandardButton(
+                    text = stringResource(Res.string.signage_open_folder),
                     onClick = { location?.let { scope.launch(Dispatchers.IO) { desktop.openFolder(it) } } },
                     // The folder it plays until saved; a newly chosen one is not opened from here.
                     enabled = location != null && chosen == null,
-                ) { Text(stringResource(Res.string.signage_open_folder)) }
-                KeyButton(
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.signage_folder_change),
                     onClick = {
                         scope.launch {
                             desktop.fileChooser
@@ -134,7 +141,9 @@ internal fun FolderDialog(
                                 ?.let { chosen = it }
                         }
                     },
-                ) { Text(stringResource(Res.string.signage_folder_change)) }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -209,15 +218,16 @@ private fun NameDialog(
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.save),
                 onClick = {
                     onSave(name)
                     onDismiss()
                 },
                 enabled = name.isNotBlank(),
-            ) { Text(stringResource(Res.string.save)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 

@@ -7,7 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,17 +77,19 @@ fun CrashGuardBanner(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.crash_video_bg_reenable),
                 onClick = {
                     onReEnable()
                     showBanner = false
                 },
-            ) {
-                Text(stringResource(Res.string.crash_video_bg_reenable))
-            }
-            GhostButton(onClick = { showBanner = false }) {
-                Text(stringResource(Res.string.crash_video_bg_dismiss))
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+            StandardButton(
+                text = stringResource(Res.string.crash_video_bg_dismiss),
+                onClick = { showBanner = false },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +38,8 @@ import org.churchpresenter.lottiegen.spec.VisibilityRule
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -292,21 +293,23 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
     for (align in ALIGN_KEYS) {
         val override = placement.alignOverrides[align]
         if (override == null) {
-            GhostButton(onClick = {
-                onChange(
-                    placement.copy(
-                        alignOverrides = placement.alignOverrides +
-                            (align to PlacementOverride(
-                                anchorIn = placement.anchorIn,
-                                line = placement.line,
-                                offsetXEm = placement.offsetXEm,
-                                offsetYEm = placement.offsetYEm
-                            ))
+            StandardButton(
+                text = "${Strings.editorAddOverride}: ${EditorLabels.align(align)}",
+                onClick = {
+                    onChange(
+                        placement.copy(
+                            alignOverrides = placement.alignOverrides +
+                                (align to PlacementOverride(
+                                    anchorIn = placement.anchorIn,
+                                    line = placement.line,
+                                    offsetXEm = placement.offsetXEm,
+                                    offsetYEm = placement.offsetYEm
+                                ))
+                        )
                     )
-                )
-            }) {
-                Text("${Strings.editorAddOverride}: ${EditorLabels.align(align)}")
-            }
+                },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
@@ -319,11 +322,13 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    GhostButton(onClick = {
-                        onChange(placement.copy(alignOverrides = placement.alignOverrides - align))
-                    }) {
-                        Text(Strings.editorRemoveOverride)
-                    }
+                    StandardButton(
+                        text = Strings.editorRemoveOverride,
+                        onClick = {
+                            onChange(placement.copy(alignOverrides = placement.alignOverrides - align))
+                        },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
                 OptionDropdown(
                     label = Strings.editorAnchor,

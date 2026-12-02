@@ -14,13 +14,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -157,12 +158,11 @@ internal fun InScriptureSection(
         }
         if (interlinearVerses.size > interlinearDisplayLimit) {
             val remaining = interlinearVerses.size - interlinearDisplayLimit
-            GhostButton(shape = AppShape(6.dp), onClick = onShowMore) {
-                Text(
-                    text = stringResource(Res.string.dictionary_in_scripture_show_more, remaining),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+            StandardButton(
+                text = stringResource(Res.string.dictionary_in_scripture_show_more, remaining),
+                onClick = onShowMore,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

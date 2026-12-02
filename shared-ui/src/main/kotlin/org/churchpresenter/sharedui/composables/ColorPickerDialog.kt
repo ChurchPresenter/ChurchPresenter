@@ -27,7 +27,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,7 +54,8 @@ import org.churchpresenter.strings.generated.resources.recent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 private const val HUE_DEGREES = 360f
 private const val HUE_SECTOR_DEGREES = 60f
@@ -192,12 +192,14 @@ fun ColorPickerDialog(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                        Text(stringResource(Res.string.cancel))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.cancel),
+                        onClick = onDismiss,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                     Spacer(Modifier.width(8.dp))
-                    RaisedButton(
-                        shape = AppShape(6.dp),
+                    StandardButton(
+                        text = stringResource(Res.string.ok),
                         onClick = {
                             val hex = cpColorToHex(currentColor)
                             RecentColors.add(hex)
@@ -205,7 +207,7 @@ fun ColorPickerDialog(
                             onDismiss()
                         },
                         enabled = !hexError && cpTryParseHex(hexText) != null,
-                    ) { Text(stringResource(Res.string.ok)) }
+                    )
                 }
             }
         }

@@ -1,5 +1,7 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.strings.generated.resources.songs_empty_folder_dialog
 import org.churchpresenter.strings.generated.resources.songs_empty_open_settings
 import org.churchpresenter.strings.generated.resources.songs_empty_choose_folder
@@ -58,8 +60,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -207,19 +207,12 @@ internal fun RowScope.SongLyricsPanel(
         val dialogOpen = dialogs.editing != null || dialogs.creatingNew || dialogs.deleting != null
         val showBackToLive = isPresenting && live.songId != null && currentSong?.songId != live.songId
         if (showBackToLive && !dialogOpen) {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = backToLiveStr,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                 onClick = onBackToLiveSong,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-            ) {
-                Text(
-                    backToLiveStr,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onError,
-                    maxLines = 1
-                )
-            }
+                intent = ButtonIntent.Critical,
+            )
         }
 
         // Navigation hint — only in line mode, and drawn from the live bindings so a rebind is

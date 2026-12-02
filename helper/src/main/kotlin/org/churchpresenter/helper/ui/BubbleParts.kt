@@ -42,8 +42,9 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.resolve
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -196,22 +197,12 @@ internal fun Actions(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         buttons.forEach { (label, onClick) ->
-            val text = @Composable { Text(stringResource(label)) }
-            if (quiet) {
-                GhostButton(
-                    onClick = onClick,
-                    shape = ButtonShape,
-                    contentPadding = PaddingValues(horizontal = 14.dp),
-                    modifier = Modifier.height(BUTTON_HEIGHT),
-                ) { text() }
-            } else {
-                KeyButton(
-                    onClick = onClick,
-                    shape = ButtonShape,
-                    contentPadding = PaddingValues(horizontal = 14.dp),
-                    modifier = Modifier.height(BUTTON_HEIGHT),
-                ) { text() }
-            }
+            StandardButton(
+                text = stringResource(label),
+                onClick = onClick,
+                hierarchy = if (quiet) ButtonHierarchy.Tertiary else ButtonHierarchy.Secondary,
+                intent = if (quiet) ButtonIntent.Default else ButtonIntent.Neutral,
+            )
         }
         primary?.let { (label, onClick) ->
             RaisedButton(

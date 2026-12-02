@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -23,7 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -272,9 +273,11 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
             )
 
             if (error == BibleDownloadError.DOWNLOAD_STALLED) {
-                GhostButton(onClick = onRetryInstall) {
-                    Text(stringResource(Res.string.bible_catalog_retry))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.bible_catalog_retry),
+                    onClick = onRetryInstall,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
         Spacer(Modifier.height(8.dp))

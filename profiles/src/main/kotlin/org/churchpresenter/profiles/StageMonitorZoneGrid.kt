@@ -41,7 +41,6 @@ import org.churchpresenter.strings.generated.resources.stage_monitor_zone_width
 import org.churchpresenter.strings.generated.resources.percent_suffix
 import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.PaddingValues
 import java.awt.Cursor
 import org.churchpresenter.settings.StageMonitorZoneSizes
 import org.churchpresenter.settings.StageMonitorLayout
@@ -61,7 +60,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.getValue
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.gestures.draggable
@@ -76,6 +74,9 @@ import org.churchpresenter.sharedui.composables.TvScreenBox
 import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
 import org.churchpresenter.sharedui.composables.MetronomeDot
 import org.churchpresenter.sharedui.composables.toAlignment
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * The stage monitor grid on the Screen Content card, and the controls that resize it.
@@ -386,14 +387,12 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
 /** One of the two evening-out shortcuts: this row, or the whole grid. */
 @Composable
 private fun EvenOutButton(label: String, onClick: () -> Unit) {
-    KeyButton(
+    StandardButton(
+        text = label,
         onClick = onClick,
-        shape = AppShape(6.dp),
-        modifier = Modifier.height(26.dp),
-        contentPadding = PaddingValues(horizontal = 11.dp),
-    ) {
-        Text(label, style = MaterialTheme.typography.labelSmall)
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** How text changing in a zone is animated — one setting for every zone and the full screen. */

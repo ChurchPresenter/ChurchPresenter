@@ -24,7 +24,10 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -138,37 +141,24 @@ private fun RowScope.SessionButtons(tab: QATabScope) = with(tab) {
             modifier = Modifier.weight(1f, fill = false)
         )
     } else if (sessionActive) {
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_stop_session),
             onClick = {
                 qaManager.stopSession()
                 output.setDisplayedQuestion(null)
                 output.setShowQRCodeOnDisplay(false)
                 presenting(Presenting.NONE)
             },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError
-            ),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_stop_session))
-        }
+            intent = ButtonIntent.Critical,
+            icon = rememberVectorPainter(Icons.Default.Stop),
+        )
         RunningSessionChip(sessionName, Modifier.weight(1f, fill = false))
     } else {
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_new_session),
             onClick = { showNewSessionDialog = true },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.inverseSurface,
-                contentColor = MaterialTheme.colorScheme.inverseOnSurface
-            ),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_new_session))
-        }
+            icon = rememberVectorPainter(Icons.Default.PlayArrow),
+        )
         if (sessions.isNotEmpty()) ResumeMenu(tab)
     }
 }
@@ -232,19 +222,13 @@ private fun QATabScope.DisplayButtons() {
 @Composable
 private fun QATabScope.ClearAllButton() {
     if (questions.isNotEmpty()) {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_clear_all_questions),
             onClick = { showClearConfirm = true },
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(
-                stringResource(Res.string.qa_clear_all_questions),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+            icon = rememberVectorPainter(Icons.Default.Delete),
+        )
     }
 }
 
@@ -389,16 +373,14 @@ internal fun QATabScope.AddQuestionField() {
                 }
             }
         }
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_add),
             onClick = {
                 qaManager.addQuestion(addQuestionText)
                 addQuestionText = ""
             },
             enabled = addQuestionText.isNotBlank(),
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.qa_add))
-        }
+        )
     }
 }
 
@@ -420,17 +402,17 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.tooltip_clear_display),
             onClick = {
                 qaManager.clearDisplay()
                 output.setDisplayedQuestion(null)
                 output.setShowQRCodeOnDisplay(false)
                 presenting(Presenting.NONE)
             },
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.tooltip_clear_display))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 
