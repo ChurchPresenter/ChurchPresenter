@@ -75,6 +75,7 @@ class RowActionPassageTest {
         assertEquals(Triple(3, 1, 1), passageOf("John", books))
         assertEquals(Triple(0, 1, 1), passageOf("", books))
         assertEquals(Triple(0, 1, 1), passageOf("Genesis 0:0", books))
+        assertEquals(Triple(0, 1, 1), passageOf("Nowhere 4:2", books))
     }
 
     @Test

@@ -81,10 +81,16 @@ internal fun passageReference(books: List<PassageBook>, book: Int, chapter: Int,
  */
 internal fun passageOf(reference: String, books: List<PassageBook>): Triple<Int, Int, Int> {
     val typed = reference.trim()
-    val book = books.indices
+    val matched = books.indices
         .filter { typed.startsWith(books[it].name, ignoreCase = true) }
-        .maxByOrNull { books[it].name.length } ?: 0
-    val numbers = Regex("\\d+").findAll(typed.drop(books[book].name.length)).map { it.value.toInt() }.toList()
+        .maxByOrNull { books[it].name.length }
+    val book = matched ?: 0
+    // Numbers count only after a book the reference names: an unknown one is the first book's 1:1.
+    val numbers = if (matched == null) {
+        emptyList()
+    } else {
+        Regex("\\d+").findAll(typed.drop(books[book].name.length)).map { it.value.toInt() }.toList()
+    }
     val chapters = books[book].verses.size.coerceAtLeast(1)
     val chapter = (numbers.getOrNull(0) ?: 1).coerceIn(1, chapters)
     val verses = books[book].verses.getOrElse(chapter - 1) { 1 }.coerceAtLeast(1)
