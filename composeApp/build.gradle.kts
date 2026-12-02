@@ -399,10 +399,11 @@ compose.desktop {
             // does belong to the build, and is guarded on the build machine being a Mac.
             jvmArgs("-Xdock:name=Church Presenter")
         }
-        if (osName.contains("win")) {
-            // The class-data-sharing archive cp.app-cds builds into the installers' app resources.
-            // Named for the launcher; the JVM (-Xshare:auto) starts without it when the file is
-            // missing, unreadable or built for another runtime, as it is in an unpackaged run.
+        if (osName.contains("win") && providers.gradleProperty("cds.static").orNull == "true") {
+            // The class-data-sharing archive cp.app-cds builds into the installers' app resources, only
+            // when asked for with -Pcds.static=true (see that plugin for why it is off by default). Named
+            // for the launcher; the JVM (-Xshare:auto) starts without it when the file is missing,
+            // unreadable or built for another runtime, as it is in an unpackaged run.
             jvmArgs("-XX:SharedArchiveFile=\$APPDIR/resources/app.jsa")
         }
 

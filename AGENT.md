@@ -395,19 +395,24 @@ finds. Deliberately **off**, each for rewriting a large share of the tree: `Inde
   comparison baseline.
 
 ### Windows startup archive (`cp.app-cds`)
-The Windows installers ship a class-data-sharing archive (`app/resources/app.jsa`, built by
-`generateCdsArchive` from `composeApp/cds/app.classlist`) that the launcher names with
-`-XX:SharedArchiveFile`; the app starts without it if the file is missing or does not match.
-- **Known limit:** the JVM wants every jar the archive was dumped against to exist at its
-  dump-time path (`Required classpath entry does not exist`). The archive built here is dumped
-  against the build folder, so it maps only where that folder exists and is ignored on a user's
-  machine. The startup report's `class sharing active` line says which happened.
-- **Refresh the class list** after a large change to what the app loads before its first window:
-  run a packaged build with `-Xshare:off -XX:DumpLoadedClassList=app.classlist`, close the main
-  window, replace `composeApp/cds/app.classlist`.
-- Program Files is not writable at run time, so any archive that lives there is built at build time.
-- The JVM wants the dump-time classpath to be a prefix of the runtime one, and Compose names a
-  stub `skiko-awt-runtime-*` jar differently on every run, so the archive stops at that jar.
+Off by default: `-Pcds.static=true` builds a static class-data-sharing archive from
+`composeApp/cds/app.classlist` into the Windows installers, and the launcher names it with
+`-XX:SharedArchiveFile`. Without the property nothing is built, shipped or named.
+- **Why it is off.** JDK 21 checks every jar an archive was dumped against at its dump-time path, for
+  the exact size and time (`Required classpath entry does not exist`, `timestamp has changed`). A build-time
+  archive therefore maps only on the machine that built it. The installer cannot make it match: each package
+  task writes its own copies of the jars, and Windows Installer stores file times to two seconds.
+- **The self-test.** With the property on, `generateCdsArchive` moves the image's `app` folder aside and
+  starts the JVM with `-Xshare:on` from the moved folder; if it will not map, the build fails with the JVM's
+  reason and nothing ships. A JDK that validates run-time paths would pass it.
+- **What does work** is an archive built on the user's machine from the installed jars (any install folder, any
+  version, validated against the installed files). It is not in the build; the startup report's `class sharing
+  active` line shows whether an archive in use maps.
+- The JVM wants the dump-time classpath to be a prefix of the runtime one, in order. Compose names a stub
+  `skiko-awt-runtime-*` jar differently on every run, so the dump stops at that jar.
+- **Refresh the class list** after a large change to what the app loads before its first window: run a
+  packaged build with `-Xshare:off -XX:DumpLoadedClassList=app.classlist`, close the main window, replace
+  `composeApp/cds/app.classlist`.
 
 ### Other commands
 Presentation Engine tooling (from that module's root):
