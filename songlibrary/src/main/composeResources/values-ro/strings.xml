@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Adaugă textul în %1$s pentru %2$s…</string>
     <string name="compare_all_good">Toate secțiunile se potrivesc în limbile afișate.</string>
     <string name="compare_footer_hint">Rândurile sunt împerecheate unu la unu pe ecran, așa că fiecare traducere trebuie să aibă același număr de rânduri în fiecare secțiune.</string>
+    <string name="clear_search">Șterge căutarea</string>
+    <string name="close">Închide</string>
+    <string name="select_all_songs">Selectează toate cântările</string>
+    <string name="select_song">Selectează %1$s</string>
 </resources>

@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Añade el texto en %1$s de %2$s…</string>
     <string name="compare_all_good">Todas las secciones coinciden en los idiomas mostrados.</string>
     <string name="compare_footer_hint">Las líneas se emparejan una a una en pantalla, así que cada traducción debe tener el mismo número de líneas por sección.</string>
+    <string name="clear_search">Borrar búsqueda</string>
+    <string name="close">Cerrar</string>
+    <string name="select_all_songs">Seleccionar todas las canciones</string>
+    <string name="select_song">Seleccionar %1$s</string>
 </resources>

@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Ongeza maandishi ya %1$s kwa %2$s…</string>
     <string name="compare_all_good">Kila sehemu inalingana kati ya lugha zilizoonyeshwa.</string>
     <string name="compare_footer_hint">Mistari huoanishwa moja kwa moja kwenye skrini, kwa hiyo kila tafsiri inapaswa kuwa na idadi sawa ya mistari katika kila sehemu.</string>
+    <string name="clear_search">Futa utafutaji</string>
+    <string name="close">Funga</string>
+    <string name="select_all_songs">Chagua nyimbo zote</string>
+    <string name="select_song">Chagua %1$s</string>
 </resources>

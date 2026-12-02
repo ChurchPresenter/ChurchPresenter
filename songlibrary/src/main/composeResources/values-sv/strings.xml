@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Lägg till texten på %1$s för %2$s…</string>
     <string name="compare_all_good">Alla delar stämmer överens mellan de visade språken.</string>
     <string name="compare_footer_hint">Raderna paras ihop en mot en på skärmen, så varje översättning bör ha lika många rader per del.</string>
+    <string name="clear_search">Rensa sökning</string>
+    <string name="close">Stäng</string>
+    <string name="select_all_songs">Markera alla sånger</string>
+    <string name="select_song">Markera %1$s</string>
 </resources>

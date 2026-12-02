@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Legg til teksten på %1$s for %2$s…</string>
     <string name="compare_all_good">Alle deler stemmer overens på tvers av de viste språkene.</string>
     <string name="compare_footer_hint">Linjene pares én til én på skjermen, så hver oversettelse bør ha like mange linjer per del.</string>
+    <string name="clear_search">Tøm søk</string>
+    <string name="close">Lukk</string>
+    <string name="select_all_songs">Velg alle sanger</string>
+    <string name="select_song">Velg %1$s</string>
 </resources>

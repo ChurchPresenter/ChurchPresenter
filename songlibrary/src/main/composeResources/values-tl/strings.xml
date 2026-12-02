@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Idagdag ang tekstong %1$s para sa %2$s…</string>
     <string name="compare_all_good">Magkatugma ang bawat bahagi sa mga wikang ipinapakita.</string>
     <string name="compare_footer_hint">Isa-sa-isang magkapares ang mga linya sa screen, kaya dapat may parehong bilang ng linya ang bawat salin sa bawat bahagi.</string>
+    <string name="clear_search">I-clear ang paghahanap</string>
+    <string name="close">Isara</string>
+    <string name="select_all_songs">Piliin ang lahat ng awit</string>
+    <string name="select_song">Piliin ang %1$s</string>
 </resources>

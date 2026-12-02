@@ -87,4 +87,8 @@
     <string name="compare_placeholder">أضف النص بلغة %1$s إلى %2$s…</string>
     <string name="compare_all_good">كل المقاطع متطابقة في جميع اللغات المعروضة.</string>
     <string name="compare_footer_hint">تُقرن الأسطر واحدًا بواحد على الشاشة، لذا يجب أن يكون لكل ترجمة العدد نفسه من الأسطر في كل مقطع.</string>
+    <string name="clear_search">مسح البحث</string>
+    <string name="close">إغلاق</string>
+    <string name="select_all_songs">تحديد كل الترانيم</string>
+    <string name="select_song">تحديد %1$s</string>
 </resources>
