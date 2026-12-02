@@ -50,13 +50,14 @@ class AlignmentButtonsScreenshotTest {
         vertical: TextAlignment? = TextAlignment.Middle,
         enabled: Boolean = true,
         disabled: Set<TextAlignment> = emptySet(),
+        shown: Set<TextAlignment> = TextAlignment.entries.toSet(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             listOf(false, true).forEach { compact ->
                 TextAlignmentButtons(
                     horizontal, vertical, {}, { it.name },
                     interactionSources = frozen ?: textSources(ButtonState.Rest),
-                    compact = compact, enabled = enabled, disabled = disabled,
+                    compact = compact, enabled = enabled, disabled = disabled, shown = shown,
                 )
             }
         }
@@ -89,6 +90,11 @@ class AlignmentButtonsScreenshotTest {
     @Test
     fun textOptionDisabled() = hosannaComponent(section, "text_option_disabled") {
         Text(horizontal = TextAlignment.Left, vertical = TextAlignment.Top, disabled = setOf(TextAlignment.Justify))
+    }
+
+    @Test
+    fun textShownSubset() = hosannaComponent(section, "text_shown_subset") {
+        Text(vertical = null, shown = setOf(TextAlignment.Left, TextAlignment.Center, TextAlignment.Right))
     }
 
     @Test

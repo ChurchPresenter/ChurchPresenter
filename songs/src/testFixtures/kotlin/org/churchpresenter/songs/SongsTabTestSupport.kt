@@ -2,6 +2,8 @@
 
 package org.churchpresenter.songs
 
+import kotlinx.coroutines.flow.Flow
+
 import androidx.compose.runtime.key
 import org.churchpresenter.settings.KeyboardShortcutSettings
 import androidx.compose.material3.MaterialTheme
@@ -201,6 +203,8 @@ fun songsTab(
     onOpenSettings: () -> Unit = {},
     /** Bumped to rebuild the tab, as switching away from it and back does in the app. */
     tabVisit: MutableState<Int> = mutableStateOf(0),
+    /** What show-control steps ask of the tab; none unless a test sends some. */
+    commands: Flow<SongCommand>? = null,
     block: ComposeUiTest.(vm: SongsViewModel, reports: TabReports) -> Unit,
 ) {
     val dir = Files.createTempDirectory("cp-songs-tab").toFile()
@@ -283,6 +287,7 @@ fun songsTab(
                             selectedSongItem = scheduleSelection.value,
                             selectedSongItemVersion = scheduleSelectionVersion.value,
                             selectedSongItemAction = scheduleAction.value,
+                            commands = commands,
                         )
                        }
                       }

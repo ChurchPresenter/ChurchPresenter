@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import java.nio.file.Path
 import java.io.File
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.core.models.schedule.RowTiming
@@ -51,6 +52,10 @@ data class ScheduleActions(
      * the Schedule's clock times are reckoned from when no row carries a pin.
      */
     val setServiceStart: (startTime: String?) -> Unit = {},
+    /** Loads the schedule saved at a path; false when it cannot be read. */
+    val openScheduleFile: suspend (file: Path) -> Boolean = OPENS_NO_SCHEDULE,
+    /** Adds files as Add Files would; returns the names it could not use. */
+    val addFiles: suspend (files: List<File>) -> List<String> = ADDS_NO_FILES,
     /**
      * The two structural rows, added for the Calendar Manager.
      *
@@ -125,6 +130,8 @@ internal fun scheduleActionsFrom(
     currentTiming = actions.currentTiming,
     currentActions = actions.currentActions,
     setServiceStart = actions.setServiceStart,
+    openScheduleFile = actions.openScheduleFile,
+    addFiles = actions.addFiles,
     addLabel = actions.addLabel,
     addLowerThird = actions.addLowerThird,
     presentScene = presentScene,
@@ -155,3 +162,7 @@ fun ScheduleActions.withoutAdds(): ScheduleActions {
         addLowerThird = none.addLowerThird,
     )
 }
+
+// Shared, not written in place: a suspend lambda is a new object each time, and the actions compare by them.
+private val OPENS_NO_SCHEDULE: suspend (Path) -> Boolean = { false }
+private val ADDS_NO_FILES: suspend (List<File>) -> List<String> = { files -> files.map { it.name } }

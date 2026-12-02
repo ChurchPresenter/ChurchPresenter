@@ -1,5 +1,18 @@
 package org.churchpresenter.app.churchpresenter
 
+import kotlinx.coroutines.CompletableDeferred
+
+import org.churchpresenter.app.churchpresenter.remote.SlideCommand
+import org.churchpresenter.bibletab.BibleStep
+
+import org.churchpresenter.songs.SongCommand
+
+import kotlinx.coroutines.flow.receiveAsFlow
+
+import kotlinx.coroutines.channels.Channel
+
+import org.churchpresenter.settings.Macro
+import org.churchpresenter.macros.MacroRunStatus
 import org.churchpresenter.telemetry.LibraryTally
 import org.churchpresenter.signage.tab.SignageController
 import org.churchpresenter.core.models.songs.SongItem
@@ -182,6 +195,21 @@ internal class AppRootState(
     /** References the helper asks the Bible tab to put live, as typed: "John 3:16". */
     val helperShowReferenceFlow = MutableSharedFlow<String>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
 
+    /** What a Search Bible action asks the Bible tab to search for, as typed in its search box. */
+    val bibleSearchFlow = MutableSharedFlow<String>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
+
+    /**
+     * What show-control steps ask of the Songs tab. A channel, not a shared flow: the step opens the
+     * tab first, and what it sends waits there until the tab has come on screen to collect it.
+     */
+    val songCommands = Channel<SongCommand>(Channel.BUFFERED)
+    val songCommandFlow = songCommands.receiveAsFlow()
+    val bibleSteps = Channel<BibleStep>(Channel.BUFFERED)
+    val bibleStepFlow = bibleSteps.receiveAsFlow()
+
+    /** What show-control steps ask of the Pictures and Presentation tabs; the main screen carries them out. */
+    val slideCommands = MutableSharedFlow<SlideCommand>(extraBufferCapacity = REMOTE_FLOW_BUFFER)
+
     // What the automation engine last put on screen, or null once it blanked. The engine yields
     // to a hand on the controls: if the outputs show something other than this -- a Schedule row
     // clicked, a song sent from the Songs tab -- a due cue is skipped rather than fired over the
@@ -210,6 +238,24 @@ internal class AppRootState(
     var showStatisticsDialog by mutableStateOf(false)
     var showInstanceLinkDialog by mutableStateOf(false)
     var showKeyboardShortcutsDialog by mutableStateOf(false)
+
+    // The Macro Builder (dev mode only): open, and whether it opened on a new macro.
+    var showMacroBuilder by mutableStateOf(false)
+    var macroBuilderStartsNew by mutableStateOf(false)
+
+    // The macro running now, step by step; the last one that finished; one waiting to be confirmed.
+    var macroRun by mutableStateOf<MacroRunStatus?>(null)
+    var lastMacroRun by mutableStateOf<String?>(null)
+    var askingMacro by mutableStateOf<Macro?>(null)
+
+    /** A note a macro's step is showing the operator, until the macro ends; null for none. */
+    var macroNote by mutableStateOf<String?>(null)
+
+    /** What a Wait for operator step is showing while it waits for Continue, or null when none waits. */
+    var macroWaitingFor by mutableStateOf<String?>(null)
+
+    /** Completed by Continue, to let the waiting step run on. */
+    var macroContinue: CompletableDeferred<Unit>? = null
     var showCustomizeThemeDialog by mutableStateOf(false)
     var showAboutDialog by mutableStateOf(false)
     var showContactDialog by mutableStateOf(false)

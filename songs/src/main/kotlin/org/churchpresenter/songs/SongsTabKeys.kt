@@ -87,7 +87,7 @@ private fun SongsTabController.nextKey(isLineMode: Boolean) {
     }
 }
 
-private fun SongsTabController.previousSectionKey() {
+internal fun SongsTabController.previousSectionKey() {
     val atStart = live.titleSlideSelected ||
         (!viewModel.navigatePreviousSection() && !backToTitleSlide())
     if (atStart && !isPresenting) {
@@ -97,7 +97,7 @@ private fun SongsTabController.previousSectionKey() {
     sendToPresenter(goLive = isPresenting)
 }
 
-private fun SongsTabController.nextSectionKey() {
+internal fun SongsTabController.nextSectionKey() {
     if (!leaveTitleSlide() && !viewModel.navigateNextSection() && !isPresenting) {
         viewModel.navigateNextSong()
     }

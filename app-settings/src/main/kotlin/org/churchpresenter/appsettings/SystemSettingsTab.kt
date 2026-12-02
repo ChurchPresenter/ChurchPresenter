@@ -2,6 +2,8 @@ package org.churchpresenter.appsettings
 
 import org.churchpresenter.settings.isWickAvailable
 import androidx.compose.material3.TextButton
+import org.churchpresenter.strings.generated.resources.macros_deck_show
+import org.churchpresenter.strings.generated.resources.macros_deck_show_hint
 import org.churchpresenter.strings.generated.resources.settings_helper_title
 import org.churchpresenter.strings.generated.resources.settings_helper_tips
 import org.churchpresenter.strings.generated.resources.settings_helper_show
@@ -383,6 +385,13 @@ private fun GeneralCard(
                     CrashReporter.setReportingEnabled(enabled)
                     onSettingsChange { s -> s.copy(analyticsReportingEnabled = enabled) }
                 }
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            GeneralToggleRow(
+                label = Res.string.macros_deck_show,
+                hint = stringResource(Res.string.macros_deck_show_hint),
+                checked = settings.showMacrosDeck,
+                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } }
             )
         }
     }

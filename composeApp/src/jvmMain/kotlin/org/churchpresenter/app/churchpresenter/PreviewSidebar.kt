@@ -363,6 +363,7 @@ internal fun SidebarButtons(
         }
         ClearTextButton(presenterManager)
         ClearLayersButton(presenterManager, appSettings, showControl.devMode, onSettingsChange)
+        MacrosButton(showControl)
         if (appSettings.projectionSettings.showsProfileSetsButton()) {
             ProfileSetsButton(appSettings.projectionSettings) { updated ->
                 onSettingsChange { s -> s.copy(projectionSettings = updated) }
@@ -374,7 +375,6 @@ internal fun SidebarButtons(
             LiveToolStrip {
                 MessageButton(presenterManager, appSettings, onSettingsChange)
                 PropsButton(presenterManager, appSettings, onSettingsChange)
-                MacrosButton(appSettings, showControl, onSettingsChange)
                 LiveToolDivider()
                 PreviewModeToggle(appSettings.projectionSettings.previewModeEnabled) { on ->
                     onSettingsChange { it.withPreviewMode(on) }

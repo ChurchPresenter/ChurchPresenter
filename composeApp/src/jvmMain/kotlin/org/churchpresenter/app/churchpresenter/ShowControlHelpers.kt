@@ -33,12 +33,18 @@ internal fun runRowActionsChained(
 }
 
 /** What a media action does: [play], [pause] or [stop] the media player. */
-internal fun mediaOutlet(play: () -> Unit, pause: () -> Unit, stop: () -> Unit): (MediaCommand) -> Unit =
+internal fun mediaOutlet(
+    play: () -> Unit,
+    pause: () -> Unit,
+    stop: () -> Unit,
+    toggle: () -> Unit,
+): (MediaCommand) -> Unit =
     { command ->
         when (command) {
             MediaCommand.PLAY -> play()
             MediaCommand.PAUSE -> pause()
             MediaCommand.STOP -> stop()
+            MediaCommand.TOGGLE -> toggle()
         }
     }
 

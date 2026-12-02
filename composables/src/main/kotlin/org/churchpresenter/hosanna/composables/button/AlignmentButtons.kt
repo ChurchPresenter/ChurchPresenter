@@ -55,8 +55,8 @@ internal fun LayerAlignment.icon(): DrawableResource = when (this) {
 /**
  * Two groups of icon segments that set where text sits: across, and down.
  *
- * @param horizontal the picked horizontal alignment, or null to hide that group.
- * @param vertical the picked vertical alignment, or null to hide that group.
+ * @param horizontal the picked horizontal alignment, or null for none.
+ * @param vertical the picked vertical alignment, or null for none.
  * @param onAlignmentChange called with the alignment picked.
  * @param contentDescription each alignment's screen-reader name and tooltip.
  * @param modifier applied to the outermost layout.
@@ -64,6 +64,7 @@ internal fun LayerAlignment.icon(): DrawableResource = when (this) {
  * @param compact uses the smaller segments.
  * @param enabled whether any alignment can be picked.
  * @param disabled alignments that cannot be picked right now.
+ * @param shown the alignments drawn at all; a group left with none is not drawn.
  */
 @Composable
 fun TextAlignmentButtons(
@@ -77,6 +78,7 @@ fun TextAlignmentButtons(
     compact: Boolean = false,
     enabled: Boolean = true,
     disabled: Set<TextAlignment> = emptySet(),
+    shown: Set<TextAlignment> = TextAlignment.entries.toSet(),
 ) {
     FlowRow(
         modifier = modifier,
@@ -84,7 +86,9 @@ fun TextAlignmentButtons(
         verticalArrangement = Arrangement.spacedBy(IconSegmentDefaults.GroupGap),
     ) {
         val groups = listOf(HorizontalTextAlignments to horizontal, VerticalTextAlignments to vertical)
-        groups.forEach { (options, chosen) ->
+        groups.forEach { (all, chosen) ->
+            val options = all.filter { it in shown }
+            if (options.isEmpty()) return@forEach
             IconSegmentGroup(
                 options = options.map {
                     IconSegmentOption(

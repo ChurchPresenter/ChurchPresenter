@@ -78,7 +78,7 @@ class RowActionsTest {
             "Switch OBS scene: Wide | Wait: 2 s | Go live with a row: 1 - Amazing Grace | Clear a layer: Props | " +
                 "Show a message: Hi | Run an ATEM macro: 3 | Clear everything | Cue a row on Preview | " +
                 "Run a lower third: Pastor | Switch a prop: Logo | Clear a group: Text | Run a macro: M | " +
-                "Control media | From a newer version | Cue a row on Preview: 1 - Amazing Grace | " +
+                "Stop media | From a newer version | Cue a row on Preview: 1 - Amazing Grace | " +
                 "Go live with a row | " +
                 "Hold screen: 2, Black | Hold screen: all, Freeze last frame",
         ).assertExists()

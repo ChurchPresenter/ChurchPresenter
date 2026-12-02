@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
 import org.churchpresenter.schedule.LocalShowControlEnabled
+import org.churchpresenter.schedule.LocalShowControlDevMode
 import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.schedule.LocalActionChoices
 import org.churchpresenter.liveoutput.cuedModeOf
@@ -146,7 +147,8 @@ internal fun MainWindowScope.MainDesktopHost() {
             shouldUseRemoteContent(instanceLinkStatus, appSettings.instanceLink.role)
         CompositionLocalProvider(
             LocalActionChoices provides rememberActionChoices(),
-            LocalShowControlEnabled provides devMode,
+            LocalShowControlEnabled provides true,
+            LocalShowControlDevMode provides devMode,
         ) {
             MainDesktop(
                 hostWindow = window,
@@ -205,6 +207,7 @@ private fun MainWindowScope.liveOutputCallbacks(): LiveOutputCallbacks = with(ro
         onRowActions = { item, actions -> runRowActions(item, actions) },
         onRunMacro = ::runMacro,
         controlHub = controlHub,
+        macroHooks = macroHooks(),
         devMode = devMode,
         bibleEditsRevision = bibleEditsRevision,
         onVerseSelected = { verses -> presenterManager.previewBus.forVerses(verses).setSelectedVerses(verses) },
@@ -351,6 +354,10 @@ private fun MainWindowScope.remoteControlFlows(): RemoteControlFlows = with(root
         remotePresentationGotoFlow = companionServer.onPresentationGoto,
         selectTabFlow = helperSelectTabFlow,
         showReferenceFlow = helperShowReferenceFlow,
+        bibleSearchFlow = bibleSearchFlow,
+        songCommandFlow = songCommandFlow,
+        bibleStepFlow = bibleStepFlow,
+        slideCommandFlow = slideCommands,
     )
 }
 

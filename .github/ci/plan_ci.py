@@ -84,6 +84,7 @@ MODULES = [
     ("profiles", "Profiles", 7.7),
     ("companion-surface", "Companion Surface", 0.6),
     ("dialogs", "Dialogs", 0.6),
+    ("macros", "Macros", 0.1),
     ("signage-core", "Signage core", 0.1),
     ("signage", "Signage", 0.2),
 ]

@@ -1,0 +1,157 @@
+package org.churchpresenter.macros
+
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.macro_builder_choose_icon
+import org.churchpresenter.strings.generated.resources.macro_builder_icon_count
+import org.churchpresenter.strings.generated.resources.macro_builder_no_icon
+import org.churchpresenter.strings.generated.resources.macro_builder_search_icons
+import org.churchpresenter.strings.generated.resources.search_clear
+import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.theme.components.KeyButton
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The macro's icon: a button showing the one chosen, opening a searchable grid of every outlined
+ * Material icon, [MacroIcons.suggested] first, with No icon before them all.
+ */
+@Composable
+internal fun MacroIconPicker(icon: String, color: Color, onPick: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val vector = remember(icon) { MacroIcons.icon(icon) }
+    val noIcon = stringResource(Res.string.macro_builder_no_icon)
+    val choose = stringResource(Res.string.macro_builder_choose_icon)
+    Box {
+        KeyButton(
+            shape = AppShape(7.dp),
+            onClick = { open = true },
+            modifier = Modifier.semantics { contentDescription = choose },
+        ) {
+            Icon(
+                vector ?: Icons.Outlined.Block,
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                if (vector != null) iconLabel(icon) else noIcon,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 6.dp),
+            )
+            Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
+        }
+        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            IconGrid(icon) { picked ->
+                onPick(picked)
+                open = false
+            }
+        }
+    }
+}
+
+@Composable
+private fun IconGrid(current: String, onPick: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    // Reading the icon jars is file work, so it is done off the event thread, once per opening.
+    val names by produceState(MacroIcons.suggested) { value = withContext(Dispatchers.IO) { MacroIcons.allNames() } }
+    val shown = remember(names, query) {
+        val q = query.trim()
+        listOf("") + names.filter { q.isEmpty() || it.contains(q, ignoreCase = true) }
+    }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(10.dp).width(GRID_WIDTH + SCROLLBAR_GUTTER),
+    ) {
+        SearchField(
+            query = query,
+            onQueryChange = { query = it },
+            placeholder = stringResource(Res.string.macro_builder_search_icons),
+            clearContentDescription = stringResource(Res.string.search_clear),
+            modifier = Modifier.fillMaxWidth(),
+            compact = true,
+        )
+        val gridState = rememberLazyGridState()
+        Box(Modifier.size(GRID_WIDTH + SCROLLBAR_GUTTER, GRID_HEIGHT)) {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(COLUMNS),
+                state = gridState,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.size(GRID_WIDTH, GRID_HEIGHT),
+            ) {
+                items(shown, key = { it }) { name -> IconCell(name, name == current) { onPick(name) } }
+            }
+            VerticalScrollbar(
+                adapter = rememberScrollbarAdapter(gridState),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+            )
+        }
+        Text(
+            stringResource(Res.string.macro_builder_icon_count, names.size),
+            fontSize = 10.5.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun IconCell(name: String, selected: Boolean, onPick: () -> Unit) {
+    val vector = remember(name) { MacroIcons.icon(name) }
+    val label = if (name.isBlank()) stringResource(Res.string.macro_builder_no_icon) else iconLabel(name)
+    Tooltip(text = label) {
+        IconToggleButton(
+            icon = rememberVectorPainter(vector ?: Icons.Outlined.Block),
+            contentDescription = label,
+            checked = selected,
+            onCheckedChange = { onPick() },
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+    }
+}
+
+private const val COLUMNS = 7
+private val GRID_WIDTH = 288.dp
+private val GRID_HEIGHT = 260.dp
+private val SCROLLBAR_GUTTER = 12.dp

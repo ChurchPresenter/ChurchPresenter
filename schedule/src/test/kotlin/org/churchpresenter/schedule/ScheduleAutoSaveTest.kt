@@ -12,6 +12,7 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.io.File
+import java.util.Calendar
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -134,6 +135,15 @@ class ScheduleAutoSaveTest {
         assertTrue(autoSaveFile.setLastModified(fiveHoursAgo))
 
         assertFalse(vm().autoSaveAvailable(), "offering a stale plan mid-setup is worse than offering nothing")
+    }
+
+    @Test
+    fun `an autosave from this day a year ago is not offered`() {
+        val vm = vm()
+        plantAutoSave { addSong(1, "Last Year", "Hymnal") }
+        val yearAgo = Calendar.getInstance().apply { add(Calendar.YEAR, -1) }.timeInMillis
+        assertTrue(autoSaveFile.setLastModified(yearAgo))
+        assertFalse(vm.autoSaveAvailable())
     }
 
     // ── Discarding what can never be restored ───────────────────────────────────

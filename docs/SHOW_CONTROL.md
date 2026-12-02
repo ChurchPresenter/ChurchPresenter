@@ -109,14 +109,107 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `prop` | prop, on/off/toggle | Switches a prop |
 | `lowerThird` | preset | Runs a lower third |
 | `timer` | timer mode, target | Starts an announcement countdown or count-up |
-| `media` | play / pause / stop | Controls the playing media |
+| `media` | play / pause / stop / toggle | Controls the playing media |
 | `obsScene` | scene | Switches OBS's program scene |
 | `atemKey` | key, on/off | Puts an ATEM keyer on or off air |
 | `atemMacro` | macro index | Runs an ATEM macro (a new `:atem` command) |
 | `companion` | connection, button, placement | Presses a button on a Companion Satellite surface |
 | `next` / `previous` | -- | Goes live with the next or previous schedule row |
+| `tab` | tab | Shows that tab of the main window |
+| `bibleOrder` | translations, in order | Sets the Bible stack to those translations, in that order |
+| `bibleCycle` | forward or back | Turns the Bible stack a place: the next or previous translation on top |
+| `bibleSwap` | -- | Swaps the top two translations of the Bible stack |
+| `bibleSearch` | query | Searches the Bible tab: a reference goes there, words list what matches |
+| `passage` | reference | Puts that passage live from the Bible tab |
+| `song` | number or title | Puts that song live |
+| `songSearch` | query | Searches the Songs tab, as if typed in its search box |
+| `songSection` | forward or back | Steps the Songs tab to the next or previous section |
+| `songTitle` | -- | Puts the selected song's title slide live |
+| `songLanguageOrder` | languages, in order | Sets the order a song's languages are shown in |
+| `songLanguageCycle` | forward or back | Turns the selected song's languages a place |
+| `songbook` | songbook | Shows only that songbook in the Songs tab's list |
+| `pictures` | folder | Opens that picture folder in the Pictures tab; nothing goes live |
+| `showPictures` | folder | Puts that picture folder live from its first picture |
+| `picture` | picture number | Puts that picture of the open folder live |
+| `pictureStep` | forward or back | Steps to the next or previous picture |
+| `slideshowPlay` | loop, interval, transition, animation | Plays the picture slideshow |
+| `slideshowPause` | -- | Pauses the picture slideshow |
+| `slideshowToggle` | -- | Plays the picture slideshow, or pauses it when it is playing |
+| `presentation` | file | Opens that deck in the Presentation tab; nothing goes live |
+| `showPresentation` | file | Puts that deck live from its first slide |
+| `slide` | slide number | Puts that slide of the open deck live |
+| `slideStep` | forward or back | Steps the deck to the next or previous slide |
+| `deckPlay` | loop, interval, transition, animation | Plays the open deck through its slides |
+| `deckPause` | -- | Pauses the deck |
+| `deckToggle` | -- | Plays the deck, or pauses it when it is playing |
+| `presentationBlank` | on, off or toggle | Blanks the presentation's output to black, or brings it back |
+| `presentationClear` | -- | Closes the deck and clears it from the output |
+| `presentationLoop` | on, off or toggle | Turns the deck's loop on or off |
 | `wait` | seconds | Waits before the next action in the list |
 | `macro` | name | Runs a macro |
+| `mediaOpen` | file | Opens that media file in the Media tab; nothing goes live |
+| `mediaShow` | file | Puts that media file live and plays it |
+| `mediaVolume` | percent | Sets the media's volume |
+| `mediaMute` | on, off or toggle | Mutes or unmutes the media |
+| `mediaSubtitles` | on, off or toggle | Shows or hides the media's subtitles |
+| `mediaScale` | fit, fill or stretch | Sets how media meets every output |
+| `mediaLoop` | on, off or toggle | Turns the media's loop on or off |
+| `mediaSeek` | seconds, or on/back by | Moves the media to a time, or on or back by some seconds |
+| `announcement` | text | Puts the announcement live |
+| `announcementColor` | color | Sets the announcement's text color |
+| `announcementBackground` | color | Sets the announcement's background |
+| `announcementPosition` | position | Sets where the announcement sits on screen |
+| `announcementAlign` | alignment | Sets how the announcement's lines line up |
+| `announcementAnimation` | animation | Sets how the announcement comes on |
+| `announcementLoops` | loops | Sets how many times a moving announcement goes across |
+| `announcementShowFor` | seconds | Sets how long the announcement stays up |
+| `announcementSpeed` | seconds | Sets how long one pass of its animation takes |
+| `announcementFont` | font, size, bold, italic, underline, shadow | Sets the announcement's font |
+| `announcementTimerReset` | -- | Sets the announcement timer back to its start |
+| `stopOthers` | -- | Stops every other run going on |
+| `macroBackground` | name | Starts that macro without waiting for it |
+| `note` | text | Shows the operator a note in the Macros strip |
+| `ifLive` | content, live | Runs the next step only when that is (or is not) live |
+| `songGoTo` | label | Puts that section of the song up |
+| `songLine` | forward or back | Steps the song a line on or back |
+| `clearText` | -- | Clears the text and keeps the background |
+| `blackout` | on, off or toggle | Turns every screen black, or brings them back |
+| `releaseScreens` | -- | Lets go of every held or black screen |
+| `selectRow` | row | Selects that schedule row without putting it live |
+| `lowerThirdHide` | -- | Takes the lower third off the output |
+| `atemCut` | M/E | Cuts the ATEM's preview to program |
+| `atemAuto` | M/E | Takes the ATEM's preview to program with its transition |
+| `atemPreview` | M/E, input | Puts an input on the ATEM's preview |
+| `obsStream` | on, off or toggle | Starts or stops OBS streaming |
+| `obsRecord` | on, off or toggle | Starts or stops OBS recording |
+| `http` | url, method, body | Sends an HTTP request |
+| `oscSend` | address, argument | Sends an OSC message |
+| `midiSend` | note or control change, channel, number, value | Sends a MIDI message |
+| `tabStep` | forward or back | Moves to the next or previous tab |
+| `openWindow` | window | Opens Settings, the Song Library, the Calendar, Statistics or Keyboard Shortcuts |
+| `bibleStep` | next or previous verse or chapter | Steps the Bible as its arrow keys do |
+| `transpose` | semitones | Moves the Browser Source outputs' chords |
+| `songRow` | forward or back | Puts the next or previous song row live |
+| `scheduleAdd` | kind, value | Adds a song, file, web page or label to the schedule |
+| `scheduleLoad` | file | Opens a saved schedule |
+| `pictureFile` | file | Puts one picture live |
+| `waitEvent` | row, live or clear | Waits for the schedule, the output or a clear |
+| `sound` | file, volume | Plays a sound |
+| `vmix` | host, function, input, value | Calls a vMix function |
+| `atemAux` | aux, input | Routes an ATEM aux output |
+| `atemTransition` | M/E, style | Sets the ATEM's transition |
+| `web` | url | Puts a web page live |
+| `scene` | name | Puts a Canvas scene live |
+| `qaNext` | -- | Puts the next approved question live |
+| `qaClear` | -- | Takes the question down |
+| `captions` | on, off or toggle | Puts the live captions up or down |
+| `mediaFade` | percent, seconds | Fades the media's volume |
+| `outputProfile` | screen, profile | Gives an output a profile |
+| `outputSwitch` | kind, name, on, off or toggle | Turns NDI, OMT or Browser Source outputs on or off |
+| `waitUntil` | time of day | Waits until that time; past it, runs on at once |
+| `waitMedia` | -- | Waits for the playing media to stop, once it has started |
+| `waitOperator` | prompt | Waits for the operator to press Continue |
+| `repeat` | times | Runs the actions after it that many times, or until stopped |
 
 - **A new module, `:show-control`**: the `Action` type, the list runner and the trigger mappings,
   with no Compose and nothing of the app's -- the app supplies one `ShowHost` interface of the calls

@@ -145,7 +145,8 @@ class ControlHub(
         open.forEach { it.close() }
     }
 
-    private fun send(message: OutMessage) {
+    /** Sends [message] now, on the port it needs, when that port is open. */
+    fun send(message: OutMessage) {
         if (message.kind == TriggerKinds.OSC) {
             val osc = synchronized(lock) { oscOut }
             val args = listOfNotNull(Osc.argumentOf(message.argument))

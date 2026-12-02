@@ -1,5 +1,11 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +37,6 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
@@ -48,8 +53,6 @@ import org.churchpresenter.strings.generated.resources.tooltip_move_up
 import org.churchpresenter.strings.generated.resources.tooltip_remove
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -116,15 +119,19 @@ internal fun RowActionsDialogContent(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AddActionButton { kind -> draft = draft + newAction(kind, choices, rows) }
                 Spacer(Modifier.weight(1f))
-                GhostButton(shape = AppShape(6.dp), onClick = onDismiss) { Text(stringResource(Res.string.close)) }
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.close),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.row_actions_save),
                     onClick = {
                         onSave(draft)
                         onDismiss()
                     },
                     modifier = Modifier.testTag(ROW_ACTIONS_SAVE_TAG),
-                ) { Text(stringResource(Res.string.row_actions_save)) }
+                )
             }
         }
     }
@@ -221,19 +228,18 @@ private fun CardButton(
     error: Boolean = false,
     onClick: () -> Unit,
 ) {
-    TooltipIconButton(
-        painter = painterResource(icon),
-        text = stringResource(tooltip),
-        onClick = onClick,
-        enabled = enabled,
-        buttonSize = CARD_BUTTON_SIZE,
-        iconSize = CARD_ICON_SIZE,
-        iconTint = when {
-            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
-            error -> MaterialTheme.colorScheme.error
-            else -> MaterialTheme.colorScheme.onSurfaceVariant
-        },
-    )
+    val name = stringResource(tooltip)
+    Tooltip(text = name) {
+        IconButton(
+            icon = painterResource(icon),
+            contentDescription = name,
+            onClick = onClick,
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = if (error) ButtonIntent.Critical else ButtonIntent.Neutral,
+            enabled = enabled,
+        )
+    }
 }
 
 /** Add action, and the menu of every kind it can add. */
@@ -241,15 +247,15 @@ private fun CardButton(
 private fun AddActionButton(onAdd: (ActionKind) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        GhostButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.row_actions_add),
             onClick = { open = true },
+            hierarchy = ButtonHierarchy.Secondary,
             modifier = Modifier.testTag(ROW_ACTIONS_ADD_TAG),
-        ) {
-            Text(stringResource(Res.string.row_actions_add))
-        }
+        )
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            ActionKind.entries.forEach { kind ->
+            val devMode = LocalShowControlDevMode.current
+            ActionKind.entries.filter { devMode || !it.devOnly }.forEach { kind ->
                 DropdownMenuItem(
                     text = { Text(stringResource(kind.label)) },
                     onClick = {
@@ -278,6 +284,3 @@ internal fun addActionKindTag(kind: ActionKind) = "row_action_add_${kind.name}"
 
 private val ROW_ACTIONS_WIDTH = 620.dp
 private val ROW_ACTIONS_HEIGHT = 560.dp
-private val CARD_BUTTON_SIZE = 28.dp
-private val CARD_ICON_SIZE = 14.dp
-private const val DISABLED_ALPHA = 0.3f

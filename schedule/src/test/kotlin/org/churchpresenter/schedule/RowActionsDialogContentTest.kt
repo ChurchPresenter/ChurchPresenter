@@ -7,6 +7,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.input.key.Key
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
@@ -54,16 +63,18 @@ class RowActionsDialogContentTest {
     private fun editor(actions: List<Action>, block: ComposeUiTest.(Seen) -> Unit) = runComposeUiTest {
         val seen = Seen()
         setContent {
-            MaterialTheme {
-                Box(Modifier.size(900.dp, 1400.dp)) {
-                    RowActionsDialogContent(
-                        song,
-                        actions,
-                        rows,
-                        choices.copy(onOpen = { seen.opened++ }),
-                        onSave = { seen.saved = it },
-                        onDismiss = { seen.dismissed++ },
-                    )
+            CompositionLocalProvider(LocalTwentyFourHourClock provides true) {
+                MaterialTheme {
+                    Box(Modifier.size(900.dp, 1400.dp)) {
+                        RowActionsDialogContent(
+                            song,
+                            actions,
+                            rows,
+                            choices.copy(onOpen = { seen.opened++ }),
+                            onSave = { seen.saved = it },
+                            onDismiss = { seen.dismissed++ },
+                        )
+                    }
                 }
             }
         }
@@ -81,6 +92,11 @@ class RowActionsDialogContentTest {
         onNodeWithTag(rowActionFieldTag(field)).performClick()
         waitForIdle()
         onNodeWithText(option).performClick()
+        waitForIdle()
+    }
+
+    private fun ComposeUiTest.flip(field: String = "Switch") {
+        onNodeWithTag(rowActionFieldTag(field)).performScrollTo().performMouseInput { click(center) }
         waitForIdle()
     }
 
@@ -127,7 +143,7 @@ class RowActionsDialogContentTest {
         }
 
     @Test
-    fun `scenes, presets, groups, layers and media are picked from what is on offer`() = editor(
+    fun `scenes, presets, groups and layers are picked from what is on offer`() = editor(
         listOf(
             Action.ObsScene("Wide"), Action.LowerThird("Pastor"), Action.ClearGroup("Clear text"),
             Action.Clear("SLIDE"), Action.Media(MediaCommand.PLAY), Action.RunMacro("Walk in"),
@@ -137,11 +153,11 @@ class RowActionsDialogContentTest {
         pick("Preset", "Guest")
         pick("Group", "Clear graphics")
         pick("Layer", "Props")
-        pick("Mode", "Pause")
+        // A media step is a play, a pause or a stop by its kind, with nothing to pick: it is saved as it was.
         assertEquals(
             listOf(
                 Action.ObsScene("Band"), Action.LowerThird("Guest"), Action.ClearGroup("Clear graphics"),
-                Action.Clear("PROPS"), Action.Media(MediaCommand.PAUSE), Action.RunMacro("Walk in"),
+                Action.Clear("PROPS"), Action.Media(MediaCommand.PLAY), Action.RunMacro("Walk in"),
             ),
             save(seen),
         )
@@ -163,12 +179,12 @@ class RowActionsDialogContentTest {
 
     @Test
     fun `an ATEM key is upstream or downstream, counted from one, on or off`() =
-        editor(listOf(Action.AtemKey(downstream = true), Action.AtemMacro(0))) { seen ->
+        editor(listOf(Action.AtemKey(downstream = true, on = true), Action.AtemMacro(0))) { seen ->
             pick("Key", "Upstream")
             type("M/E", "2")
             type("Keyer", "0")
             type("Keyer", "3")
-            pick("Switch", "Off")
+            flip()
             type("Macro", "4")
             assertEquals(
                 listOf(Action.AtemKey(downstream = false, mixEffect = 1, keyer = 2, on = false), Action.AtemMacro(3)),
@@ -200,26 +216,32 @@ class RowActionsDialogContentTest {
         }
 
     @Test
-    fun `a prop goes on, off, or the other way`() = editor(listOf(Action.Prop("Logo", on = true))) { seen ->
-        pick("Switch", "Toggle")
-        assertEquals(listOf(Action.Prop("Logo", on = null)), save(seen))
-        pick("Switch", "Off")
+    fun `a prop is switched off and on`() = editor(listOf(Action.Prop("Logo", on = true))) { seen ->
+        flip()
         assertEquals(listOf(Action.Prop("Logo", on = false)), save(seen))
+        flip()
+        assertEquals(listOf(Action.Prop("Logo", on = true)), save(seen))
     }
 
     @Test
-    fun `a screen is held by its number or all, frozen or black, on, off or toggled`() =
+    fun `a step saved as a toggle reads off, and a switch sets it`() =
+        editor(listOf(Action.Prop("Logo", on = null))) { seen ->
+            onNodeWithTag(rowActionFieldTag("Switch")).assertIsOff()
+            flip()
+            assertEquals(listOf(Action.Prop("Logo", on = true)), save(seen))
+        }
+
+    @Test
+    fun `a screen is held by its number or all, frozen or black, on or off`() =
         editor(listOf(Action.HoldScreen())) { seen ->
             type("Screen (number or all)", "2")
             pick("Mode", "Black")
-            pick("Switch", "On")
+            flip()
             assertEquals(listOf(Action.HoldScreen("2", "blank", on = true)), save(seen))
             type("Screen (number or all)", " ")
             pick("Mode", "Freeze last frame")
-            pick("Switch", "Off")
+            flip()
             assertEquals(listOf(Action.HoldScreen("all", "hold", on = false)), save(seen))
-            pick("Switch", "Toggle")
-            assertEquals(listOf(Action.HoldScreen("all", "hold", on = null)), save(seen))
         }
 
     @Test
@@ -228,7 +250,11 @@ class RowActionsDialogContentTest {
         type("Seconds", "90")
         assertEquals(listOf(Action.Timer(TimerModes.DURATION, 90)), save(seen))
         pick("Mode", "Until a time")
-        type("Until (HH:mm)", "10:30:00")
+        val until = onNodeWithText("UNTIL (HH:MM)")
+        until.requestFocus()
+        waitForIdle()
+        listOf(Key.One, Key.Zero, Key.Three, Key.Zero).forEach { key -> until.performKeyInput { pressKey(key) } }
+        waitForIdle()
         assertEquals(listOf(Action.Timer(TimerModes.CLOCK, 90, "10:30")), save(seen))
         pick("Mode", "Count up")
         onNodeWithTag(rowActionFieldTag("Until (HH:mm)")).assertDoesNotExist()

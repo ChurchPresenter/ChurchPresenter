@@ -86,6 +86,8 @@ internal fun MainTabArea(
     actions: TabBarActions,
     currentTab: Tabs,
     tabContent: @Composable (Tabs) -> Unit,
+    /** What sits along the bottom, under the showing tab -- the Macros strip, when it is on. */
+    bottomBar: (@Composable () -> Unit)? = null,
 ) {
     Column(modifier = modifier) {
         TabBar(tabBar, actions)
@@ -104,6 +106,7 @@ internal fun MainTabArea(
         ) { tab ->
             tabContent(tab)
         }
+        bottomBar?.invoke()
     }
 }
 

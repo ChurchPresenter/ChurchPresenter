@@ -85,6 +85,14 @@ class FontStylingButtonsScreenshotTest {
         hosannaComponent(section, "options_hovered") { Toolbar(ButtonState.Hovered, freezeOptions = true) }
 
     @Test
+    fun shownSubset() = hosannaComponent(section, "shown_subset") {
+        TextStyleToggles(
+            mixedStates, {}, { it.name },
+            shown = setOf(TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline),
+        )
+    }
+
+    @Test
     fun optionDisabled() = hosannaComponent(section, "option_disabled") {
         TextStyleToggles(mixedStates, {}, { it.name }, disabled = setOf(TextStyleToggle.Italic))
     }

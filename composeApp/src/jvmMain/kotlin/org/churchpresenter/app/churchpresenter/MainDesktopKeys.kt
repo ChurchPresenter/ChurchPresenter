@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.settings.forKeySlot
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -49,6 +50,11 @@ internal class MainDesktopKeyActions(
     /** Takes the slide off air, its words and background both, and leaves the other layers up. */
     val clearTextAndBackground: () -> Unit = {},
     val runMacro: (Macro) -> Unit = {},
+    /** Stops the macro running now. */
+    val stopMacro: () -> Unit = {},
+    val continueMacro: () -> Unit = {},
+    /** Opens the Macro Builder. */
+    val openMacroBuilder: () -> Unit = {},
     val clearGroup: (ClearGroup) -> Unit = {},
     /** Preview mode's Take. */
     val take: () -> Unit = {},
@@ -77,6 +83,25 @@ internal class MainDesktopKeyContext(
     val actions: MainDesktopKeyActions,
 )
 
+/**
+ * Runs the macro in the Run Macro slot [keyEvent] is the key for, stops the one running, or opens the
+ * Macro Builder; whether it was one of those keys.
+ */
+private fun handleMacroKey(keyEvent: KeyEvent, context: MainDesktopKeyContext): Boolean {
+    val shortcuts = context.shortcuts
+    val actions = context.actions
+    val slot = macroSlotFor(shortcuts, keyEvent)
+    when {
+        // Swallowed whether or not that slot is filled, as the quick backgrounds are.
+        slot != null -> context.settings.macros.forKeySlot(slot + 1)?.let(actions.runMacro)
+        shortcuts.matches(ShortcutAction.STOP_MACRO, keyEvent) -> actions.stopMacro()
+        shortcuts.matches(ShortcutAction.CONTINUE_MACRO, keyEvent) -> actions.continueMacro()
+        shortcuts.matches(ShortcutAction.OPEN_MACRO_BUILDER, keyEvent) -> actions.openMacroBuilder()
+        else -> return false
+    }
+    return true
+}
+
 /** Holds or releases every screen when [keyEvent] is the key for it; whether it was one. */
 private fun handleScreenHoldKey(shortcuts: ShortcutMap, keyEvent: KeyEvent, actions: MainDesktopKeyActions): Boolean {
     val hold = when {
@@ -99,8 +124,6 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
     val settings = context.settings
     val shortcutTab = shortcuts.actionFor(keyEvent, ShortcutScope.GLOBAL)?.targetTab
     val quickBackgroundSlot = quickBackgroundSlotFor(shortcuts, keyEvent)
-    // Dev mode only: outside it the macro keys do nothing, and fall through.
-    val macroSlot = macroSlotFor(shortcuts, keyEvent)?.takeIf { context.devMode }
     val clearGroupSlot = clearGroupSlotFor(shortcuts, keyEvent)
     val live = actions.presentationLive()
     return when {
@@ -129,11 +152,7 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
         shortcuts.matches(ShortcutAction.CLEAR_TEXT_AND_BACKGROUND, keyEvent) -> {
             actions.clearTextAndBackground(); true
         }
-        macroSlot != null -> {
-            // Swallowed whether or not that slot is filled, as the quick backgrounds are.
-            settings.macros.getOrNull(macroSlot)?.let(actions.runMacro)
-            true
-        }
+        handleMacroKey(keyEvent, context) -> true
         clearGroupSlot != null -> {
             settings.clearGroups.getOrNull(clearGroupSlot)?.let(actions.clearGroup)
             true

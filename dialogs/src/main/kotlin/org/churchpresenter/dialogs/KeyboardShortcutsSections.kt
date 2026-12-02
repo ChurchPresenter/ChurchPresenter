@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -275,6 +276,8 @@ internal fun ShortcutRows(
     shortcuts: ShortcutMap,
     conflicts: Map<ShortcutAction, List<ShortcutAction>>,
     onEditOverrides: ((Map<String, List<KeyChord>>) -> Map<String, List<KeyChord>>) -> Unit,
+    /** The macro in each Run Macro key's slot, with its color, shown beside it. */
+    macroOwners: Map<ShortcutAction, Pair<String, Color>> = emptyMap(),
 ) {
     visible.actions.forEach { action ->
         val clashes = conflicts[action]
@@ -287,6 +290,7 @@ internal fun ShortcutRows(
         }
         ShortcutBindingRow(
             action = action,
+            owner = macroOwners[action],
             chords = shortcuts.chordsFor(action),
             customized = shortcuts.isCustomized(action),
             conflictsWith = clashLabel,

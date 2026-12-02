@@ -1,5 +1,8 @@
 package org.churchpresenter.dialogs
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -94,6 +97,8 @@ private val ROW_MIN_HEIGHT = 44.dp
 @Composable
 internal fun ShortcutBindingRow(
     action: ShortcutAction,
+    /** What the action runs, set beside its name with its color -- the macro in a Run Macro slot. */
+    owner: Pair<String, Color>? = null,
     chords: List<KeyChord>,
     customized: Boolean,
     conflictsWith: String?,
@@ -125,6 +130,7 @@ internal fun ShortcutBindingRow(
             description = stringResource(action.descriptionRes),
             conflictsWith = conflictsWith,
             categoryName = categoryName,
+            owner = owner,
             modifier = Modifier.weight(1f),
         )
 
@@ -252,16 +258,20 @@ private fun ShortcutRowLabel(
     conflictsWith: String?,
     categoryName: String?,
     modifier: Modifier = Modifier,
+    owner: Pair<String, Color>? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            text = description,
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.onSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            owner?.let { (name, dot) -> OwnerTag(name, dot) }
+        }
         if (conflictsWith != null) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -466,4 +476,19 @@ private fun shortcutBindingLabel(chords: List<KeyChord>): String {
     val groups = mutableListOf<String>()
     chords.forEach { chord -> groups.add(chord.keyCaps().joinToString("+")) }
     return groups.joinToString(" $CAP_GROUP_SEPARATOR ")
+}
+
+/** The macro in a Run Macro slot: its color as a small square, then its name. */
+@Composable
+private fun OwnerTag(name: String, dot: Color) {
+    Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).clip(RoundedCornerShape(2.dp)).background(dot))
+        Text(
+            name,
+            fontSize = 11.5.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }

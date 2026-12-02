@@ -63,7 +63,7 @@ class MainDesktopDevModeTest : MainDesktopComposeHarness() {
     }
 
     @Test
-    fun `outside dev mode the box, Take and the macro and clear-group keys are gone`() {
+    fun `outside dev mode the box and Take are gone, and a macro's key still runs it`() {
         val wiring = Wiring()
         val keyed = withPreviewMode(true, KeyChord.of(Key.F12, ctrl = true, shift = true)).let {
             it.copy(
@@ -80,7 +80,7 @@ class MainDesktopDevModeTest : MainDesktopComposeHarness() {
             onAllNodesWithTag(PREVIEW_TAKE_TAG).assertCountEquals(0)
             press(Key.F11, ctrl = true, shift = true)
             press(Key.F12, ctrl = true, shift = true)
-            assertTrue(wiring.macrosRun.isEmpty(), "the macro key does nothing")
+            assertEquals(listOf("Walk in"), wiring.macrosRun.map { it.name }, "macros are in production")
             assertFalse(manager.isLive(Presenting.LOWER_THIRD), "Take's key does nothing")
         }
     }

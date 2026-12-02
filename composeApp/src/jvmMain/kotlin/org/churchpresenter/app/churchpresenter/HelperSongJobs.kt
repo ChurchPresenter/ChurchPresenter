@@ -23,7 +23,7 @@ internal fun findHelperSong(songs: List<SongItem>, query: String): SongItem? {
         ?: songs.firstOrNull { it.title.lowercase().contains(q) }
 }
 
-private fun SongItem.asScheduleItem() = ScheduleItem.SongItem(
+internal fun SongItem.asScheduleItem() = ScheduleItem.SongItem(
     id = UUID.randomUUID().toString(),
     songNumber = number.toIntOrNull() ?: 0,
     title = title,

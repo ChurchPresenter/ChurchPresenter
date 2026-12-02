@@ -53,7 +53,10 @@ class SystemSettingsHoverTest {
                         )
                     }
                 }
-                waitForIdle()
+                // The folder is read off the event thread, and the button comes with the listing.
+                waitUntil(timeoutMillis = SCAN_TIMEOUT_MS) {
+                    onAllNodesWithText("Download Bibles…").fetchSemanticsNodes().isNotEmpty()
+                }
                 onAllNodesWithText("Download Bibles…")[0].performScrollTo().performClick()
                 waitForIdle()
                 onAllNodesWithText(NOT_WRITABLE, substring = true)[0].assertExists()
@@ -108,3 +111,5 @@ class SystemSettingsHoverTest {
         const val NOT_WRITABLE = "can't be written to, so Bibles can't be downloaded"
     }
 }
+
+private const val SCAN_TIMEOUT_MS = 5_000L

@@ -37,8 +37,8 @@ class ShortcutActionDefaultsTest {
         // here so it can be given one; Take and the two screen holds are left for each operator to bind, on
         // the controller or key they use. The tenth quick-background slot has no key left to take:
         // one to nine are spent on the first nine slots and Ctrl+0 on the reset, so it ships
-        // unbound rather than claiming a two-handed chord nobody asked for. The macro and clear-group slots
-        // are an operator's own: which macro sits in slot 1 is theirs to decide, and so is its key.
+        // unbound rather than claiming a two-handed chord nobody asked for. The clear-group slots are an
+        // operator's own; the macro slots ship on Ctrl+Alt and a digit, as the Macro Builder lays them out.
         val unbound = ShortcutAction.entries.filter { it.defaults.isEmpty() }
 
         assertEquals(
@@ -48,7 +48,7 @@ class ShortcutActionDefaultsTest {
                 ShortcutAction.HOLD_ALL_SCREENS,
                 ShortcutAction.RELEASE_ALL_SCREENS,
                 ShortcutAction.QUICK_BACKGROUND_10,
-            ) + MACRO_ACTIONS + CLEAR_GROUP_ACTIONS,
+            ) + CLEAR_GROUP_ACTIONS,
             unbound,
         )
     }
@@ -127,10 +127,11 @@ class ShortcutActionDefaultsTest {
     }
 
     @Test
-    fun `only Take and the macro slots are dev only`() {
+    fun `only Take is dev only`() {
         val devOnly = ShortcutAction.entries.filter { it.devOnly }.toSet()
 
-        assertEquals(setOf(ShortcutAction.TAKE) + MACRO_ACTIONS, devOnly)
+        assertEquals(setOf(ShortcutAction.TAKE), devOnly)
+        assertTrue(MACRO_ACTIONS.none { it.devOnly }, "the macro keys are in production")
         assertTrue(!ShortcutAction.SAVE_SCHEDULE.devOnly)
         assertTrue(CLEAR_GROUP_ACTIONS.none { it.devOnly }, "the clear groups are in production")
     }
@@ -149,5 +150,15 @@ class ShortcutActionDefaultsTest {
         assertEquals(listOf(KeyChord.of(Key.Tab, ctrl = true)), ShortcutAction.SWITCH_SEARCH_LIVE.defaults)
         assertEquals(ShortcutScope.TABS, ShortcutAction.GO_LIVE.scope)
         assertEquals(ShortcutScope.TABS, ShortcutAction.SWITCH_SEARCH_LIVE.scope)
+    }
+
+    @Test
+    fun `the macro and clear-group key lists hold the keys themselves, slot 1 first`() {
+        // Built while the enum was still being made, they once held nulls, and no key ever matched.
+        assertEquals(ShortcutAction.MACRO_1, MACRO_ACTIONS.first())
+        assertEquals(ShortcutAction.MACRO_12, MACRO_ACTIONS.last())
+        assertEquals(12, MACRO_ACTIONS.filterNotNull().size)
+        assertEquals(ShortcutAction.CLEAR_GROUP_1, CLEAR_GROUP_ACTIONS.first())
+        assertEquals(9, CLEAR_GROUP_ACTIONS.filterNotNull().size)
     }
 }

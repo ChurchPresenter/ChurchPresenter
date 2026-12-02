@@ -161,28 +161,7 @@ private fun RemotePresentationEffects(
         }
     }
     LaunchedEffect(selectSlideFlow) {
-        selectSlideFlow?.collect { (_, index) ->
-            if (index in presentationViewModel.slideFiles.indices) {
-                presentationViewModel.selectSlide(index)
-                val (bitmap, nextBitmap) = decodeSlideBitmaps(
-                    presentationViewModel.slideFiles,
-                    index,
-                    presentationViewModel.nextShownSlideIndex(index),
-                )
-                // The slide's file is gone from the cache: leave what is on the output alone.
-                if (bitmap == null) return@collect
-                presenterManager.setSelectedSlide(bitmap)
-                presenterManager.setLiveSlide(presentationViewModel.selectedPresentation?.name, index)
-                presenterManager.setNextSlide(nextBitmap)
-                presenterManager.setPresenterNotes(presenterNotesAt(presentationViewModel.slideNotes, index))
-                if (shouldTakePresentationLive(presenterManager.slideContent.value)) {
-                    presenterManager.setPresentingMode(Presenting.PRESENTATION)
-                    presenterManager.setShowPresenterWindow(true)
-                }
-                presentationViewModel.deck?.let { presenterManager.presentationShowSlide(it, index) }
-                    ?: presenterManager.clearPresentationPlayback()
-            }
-        }
+        selectSlideFlow?.collect { (_, index) -> showSlideAt(presentationViewModel, presenterManager, index) }
     }
     LaunchedEffect(uploadPresentationFlow) {
         uploadPresentationFlow?.collect { file ->
@@ -238,19 +217,7 @@ private fun RemotePictureEffects(
                 presenterManager.setShowPresenterWindow(true)
             } else {
                 // Fallback: resolveImageFile not wired or file not found — use VM directly.
-                val images = picturesViewModel.images
-                if (index in images.indices) {
-                    picturesViewModel.selectedImageIndex = index
-                    val currentImage = picturesViewModel.getCurrentImageFile()
-                    if (currentImage != null) {
-                        presenterManager.setSelectedImagePath(currentImage.absolutePath)
-                        presenterManager.setNextImagePath(
-                            picturesViewModel.images.getOrNull(nextImageIndex(index, images.size))?.absolutePath
-                        )
-                        presenterManager.setPresentingMode(Presenting.PICTURES)
-                        presenterManager.setShowPresenterWindow(true)
-                    }
-                }
+                showPictureAt(picturesViewModel, presenterManager, index)
             }
         }
     }
@@ -370,4 +337,51 @@ private fun RemoteTabSelectionEffects(
             onSelectTab(Tabs.MEDIA)
         }
     }
+}
+
+/** Puts picture [index] of the folder open in [picturesViewModel] live; false when the folder has none there. */
+internal fun showPictureAt(
+    picturesViewModel: PicturesViewModel,
+    presenterManager: PresenterManager,
+    index: Int,
+): Boolean {
+    val images = picturesViewModel.images
+    if (index !in images.indices) return false
+    picturesViewModel.selectedImageIndex = index
+    val currentImage = picturesViewModel.getCurrentImageFile() ?: return false
+    presenterManager.setSelectedImagePath(currentImage.absolutePath)
+    presenterManager.setNextImagePath(images.getOrNull(nextImageIndex(index, images.size))?.absolutePath)
+    presenterManager.setPresentingMode(Presenting.PICTURES)
+    presenterManager.setShowPresenterWindow(true)
+    return true
+}
+
+/**
+ * Puts slide [index] of the deck open in [presentationViewModel] live; false when the deck has no
+ * such slide, or its file is gone from the cache -- then what is on the output is left alone.
+ */
+internal suspend fun showSlideAt(
+    presentationViewModel: PresentationViewModel,
+    presenterManager: PresenterManager,
+    index: Int,
+): Boolean {
+    if (index !in presentationViewModel.slideFiles.indices) return false
+    presentationViewModel.selectSlide(index)
+    val (bitmap, nextBitmap) = decodeSlideBitmaps(
+        presentationViewModel.slideFiles,
+        index,
+        presentationViewModel.nextShownSlideIndex(index),
+    )
+    if (bitmap == null) return false
+    presenterManager.setSelectedSlide(bitmap)
+    presenterManager.setLiveSlide(presentationViewModel.selectedPresentation?.name, index)
+    presenterManager.setNextSlide(nextBitmap)
+    presenterManager.setPresenterNotes(presenterNotesAt(presentationViewModel.slideNotes, index))
+    if (shouldTakePresentationLive(presenterManager.slideContent.value)) {
+        presenterManager.setPresentingMode(Presenting.PRESENTATION)
+        presenterManager.setShowPresenterWindow(true)
+    }
+    presentationViewModel.deck?.let { presenterManager.presentationShowSlide(it, index) }
+        ?: presenterManager.clearPresentationPlayback()
+    return true
 }
