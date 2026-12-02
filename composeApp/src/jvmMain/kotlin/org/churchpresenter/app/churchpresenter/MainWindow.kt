@@ -258,8 +258,11 @@ private fun AppRootState.MainWindow(
             window.minimumSize = scaledMainWindowMinimum(uiScale, screenMaxUiScale(window))
         }
         LaunchedEffect(Unit) {
+            // The window exists and its content has been composed once; the frame is still to be drawn.
+            StartupTimeline.mark("main window created, its content composed")
             // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
             withFrameNanos { }
+            StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
             StartupTimeline.finish()
             StartupProbe.firstFrame(exit = { exitProcess(0) })
             // UI stalls count from shortly after this: a first launch stalls while it loads.

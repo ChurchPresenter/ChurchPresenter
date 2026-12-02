@@ -4,6 +4,7 @@ import org.churchpresenter.appsettings.REPLACING_PID_ARGUMENT
 import org.churchpresenter.appsettings.replacingCommand
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.diagnostics.StartupTimeline
 import org.churchpresenter.telemetry.GpuInfo
 import java.io.File
 import java.io.IOException
@@ -58,6 +59,10 @@ internal fun renderFallbackFile(dataDir: File): File = File(dataDir, FALLBACK_FI
 
 /** The adapter the fallback is saved against; null where it cannot be read. */
 internal fun renderFallbackGpu(): String? = runCatching { GpuInfo.crashTags()["gpu.adapter"] }.getOrNull()
+
+/** The graphics card for the startup report; "unknown" off Windows or when it cannot be read. */
+internal fun noteGraphicsCard(gpuTags: Map<String, String>) =
+    StartupTimeline.fact("graphics card", gpuTags["gpu.adapter"] ?: "unknown")
 
 /** Blocks until the app this one replaces has exited, so it has let go of its lock and ports. */
 internal fun awaitReplacedProcess(args: Array<String>, timeoutSeconds: Long = REPLACED_EXIT_WAIT_SECONDS) {

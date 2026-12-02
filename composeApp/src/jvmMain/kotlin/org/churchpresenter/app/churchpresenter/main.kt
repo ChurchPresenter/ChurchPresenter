@@ -80,6 +80,7 @@ internal const val OPTIONS_TAB_BACKGROUND = 2
 
 /** The launch's timing report, in the app's data folder; see StartupTimeline. */
 internal const val STARTUP_REPORT_FILE = "startup-report.txt"
+
 internal const val UPDATE_CHECK_DELAY_MS = 5_000L
 internal const val STORY_PROMPT_DELAY_MS = 8_000L
 
@@ -312,7 +313,7 @@ fun main(args: Array<String>) {
     // Intel problem is the axis such a group has to be split by, and no report carried it at all.
     // Empty off Windows and on any machine the call fails, so an absent tag means "not known"
     // rather than a guess. Beside render.api for the same reason: a render fault can arrive early.
-    CrashReporter.setConfigTags(GpuInfo.crashTags())
+    CrashReporter.setConfigTags(GpuInfo.crashTags().also(::noteGraphicsCard))
 
     if (shouldBundleDefaultBible(startupSettings.bibleSettings)) bundleDefaultBible(startupSettings)
     StartupTimeline.mark("default Bible checked")

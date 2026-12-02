@@ -1,7 +1,11 @@
 package org.churchpresenter.diagnostics
 
+import com.sun.management.HotSpotDiagnosticMXBean
 import java.io.File
 import java.lang.management.ManagementFactory
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 private const val BYTES_PER_MB = 1024L * 1024L
@@ -10,9 +14,23 @@ private const val SAMPLE_EVERY_MS = 5_000L
 private const val SAMPLE_FRAMES = 10
 private const val MAX_SAMPLES = 40
 private const val STOP_AFTER_MS = 300_000L
+private const val NANOS_PER_MS = 1_000_000L
+private const val LAUNCHES_KEPT = 3
+private const val SHARED_ARCHIVE_OPTION = "-XX:SharedArchiveFile="
+private const val NOT_MAPPED_WARNING =
+    "The class sharing archive named at launch is not in use, so startup loads every class itself"
+private const val LAUNCH_STARTED = "launch started: "
+private const val REPORT_TITLE = "ChurchPresenter startup report"
 
-/** A point in one launch: what had just finished, and when, in milliseconds since the JVM started. */
-data class StartupMark(val name: String, val atMs: Long)
+/** The line between one launch and the one before it in the report file. */
+internal const val LAUNCH_SEPARATOR = "==== earlier launch ===="
+
+/**
+ * A point in one launch: what had just finished, and when, in milliseconds since the JVM started.
+ * [cpuMs] is the process's CPU time so far and [classes] the classes loaded so far; a step whose CPU
+ * time is far below its wall time was waiting (for a disk, a virus scan, another thread).
+ */
+data class StartupMark(val name: String, val atMs: Long, val cpuMs: Long? = null, val classes: Int? = null)
 
 /** Where one thread was at [atMs], from the innermost frame out. */
 data class StartupSample(val thread: String, val atMs: Long, val frames: List<String>)
@@ -30,7 +48,69 @@ data class StartupMachine(
     val maxHeapMb: Long,
     /** Time from the OS starting the process to the JVM starting: the launcher, a virus scan, a cold disk. */
     val launcherMs: Long?,
+    /** The JVM's launch options, with the user's home folder shown as `~`. */
+    val jvmOptions: String = "",
+    val archive: ArchiveStatus? = null,
 )
+
+/**
+ * The class-data-sharing archive the launcher named, if any, and whether the JVM is using sharing.
+ * [sizeBytes] is null when the file is not there; [sharingActive] is null when the JVM cannot say.
+ */
+data class ArchiveStatus(val path: String?, val sizeBytes: Long?, val sharingActive: Boolean?) {
+    /** An archive was named and the JVM is not using it: missing, or refused when it was mapped. */
+    val notMapped: Boolean get() = path != null && (sizeBytes == null || sharingActive == false)
+
+    internal fun lines(): List<String> {
+        val file = when {
+            path == null -> "none named"
+            sizeBytes == null -> "$path (named, file not found)"
+            else -> "$path (present, ${String.format(Locale.ROOT, "%.1f", sizeBytes / BYTES_PER_MB.toDouble())} MB)"
+        }
+        val sharing = when (sharingActive) {
+            true -> "yes"
+            false -> "no"
+            null -> "unknown"
+        }
+        return listOf("class sharing archive: $file", "class sharing active: $sharing")
+    }
+}
+
+/** [text] with the user's [home] folder (either slash) shown as `~`. */
+internal fun redactHome(text: String, home: String): String {
+    if (home.isBlank()) return text
+    var out = text
+    listOf(home, home.replace('\\', '/')).distinct().forEach { out = out.replace(it, "~", ignoreCase = true) }
+    return out
+}
+
+/** What the launch options say about the archive, and how it stands: [exists] gives a file's size. */
+internal fun archiveStatus(
+    options: List<String>,
+    home: String,
+    sharingActive: Boolean?,
+    exists: (String) -> Long?,
+): ArchiveStatus {
+    val named = options.lastOrNull { it.startsWith(SHARED_ARCHIVE_OPTION) }
+        ?.removePrefix(SHARED_ARCHIVE_OPTION)
+        ?.substringBefore(File.pathSeparatorChar)
+    return ArchiveStatus(named?.let { redactHome(it, home) }, named?.let(exists), sharingActive)
+}
+
+/** Whether the JVM has class sharing on; null when it cannot be read. False after an archive failed to map. */
+private fun sharingActive(): Boolean? = runCatching {
+    ManagementFactory.getPlatformMXBean(HotSpotDiagnosticMXBean::class.java)
+        .getVMOption("UseSharedSpaces").value.toBooleanStrict()
+}.getOrNull()
+
+private fun processCpuMs(): Long? = runCatching {
+    (ManagementFactory.getOperatingSystemMXBean() as com.sun.management.OperatingSystemMXBean)
+        .processCpuTime.takeIf { it >= 0 }?.div(NANOS_PER_MS)
+}.getOrNull()
+
+private fun loadedClasses(): Int? = runCatching {
+    ManagementFactory.getClassLoadingMXBean().totalLoadedClassCount.toInt()
+}.getOrNull()
 
 /**
  * Writes what one launch did, and when, as plain text a person can send: [report] is the whole
@@ -41,19 +121,31 @@ internal fun report(
     machine: StartupMachine,
     marks: List<StartupMark>,
     samples: List<StartupSample>,
+    facts: Map<String, String> = emptyMap(),
+    startedAt: String? = null,
 ): String = buildString {
-    appendLine("ChurchPresenter startup report")
+    appendLine(REPORT_TITLE)
+    startedAt?.let { appendLine("$LAUNCH_STARTED$it") }
     appendLine("version: ${machine.version}")
     appendLine("os: ${machine.os}")
     appendLine("java: ${machine.java}")
     val ram = machine.ramGb?.let { String.format(Locale.ROOT, "%.1f GB", it) } ?: "unknown"
     appendLine("cpus: ${machine.cpus}, ram: $ram, max heap: ${machine.maxHeapMb} MB")
     appendLine("process start to JVM start: ${machine.launcherMs?.let { "$it ms" } ?: "unknown"}")
+    facts.forEach { (label, value) -> appendLine("$label: $value") }
+    machine.archive?.lines()?.forEach { appendLine(it) }
+    if (machine.jvmOptions.isNotBlank()) appendLine("jvm options: ${machine.jvmOptions}")
     appendLine()
-    appendLine("ms since JVM start | ms since previous | what had finished")
+    appendLine("ms since JVM start | ms since previous | cpu ms since previous | classes loaded | what had finished")
     var previous = 0L
+    var previousCpu = 0L
     marks.forEach {
-        appendLine("%8d | %8d | %s".format(Locale.ROOT, it.atMs, it.atMs - previous, it.name))
+        val cpu = it.cpuMs?.let { total -> (total - previousCpu).also { previousCpu = total }.toString() } ?: "-"
+        appendLine(
+            "%8d | %8d | %8s | %8s | %s".format(
+                Locale.ROOT, it.atMs, it.atMs - previous, cpu, it.classes?.toString() ?: "-", it.name,
+            ),
+        )
         previous = it.atMs
     }
     if (samples.isNotEmpty()) {
@@ -65,6 +157,14 @@ internal fun report(
         }
     }
 }
+
+/** The launches in [target] before this one, newest first: none when it is missing, unreadable or an older format. */
+private fun readEarlierLaunches(target: File): List<String> = runCatching {
+    if (!target.isFile) return@runCatching emptyList()
+    target.readText().split("\n$LAUNCH_SEPARATOR\n")
+        .filter { it.startsWith(REPORT_TITLE) && it.lines().getOrNull(1)?.startsWith(LAUNCH_STARTED) == true }
+        .take(LAUNCHES_KEPT - 1)
+}.getOrDefault(emptyList())
 
 /**
  * Times a launch against its phases. [mark] says a phase has finished; with a [file] set by [start],
@@ -78,9 +178,15 @@ class StartupTimelineRecorder(
     private val jvmStartMs: () -> Long = { ManagementFactory.getRuntimeMXBean().startTime },
     private val now: () -> Long = System::currentTimeMillis,
     private val threads: () -> Map<Thread, Array<StackTraceElement>> = Thread::getAllStackTraces,
+    private val cpuMs: () -> Long? = ::processCpuMs,
+    private val classCount: () -> Int? = ::loadedClasses,
+    private val zone: ZoneId = ZoneId.systemDefault(),
+    private val sampleEveryMs: Long = SAMPLE_EVERY_MS,
 ) {
     private val marks = mutableListOf<StartupMark>()
     private val samples = mutableListOf<StartupSample>()
+    private val facts = linkedMapOf<String, String>()
+    private var earlierLaunches: List<String> = emptyList()
     private var file: File? = null
     private var machine: StartupMachine? = null
     private var drawn = false
@@ -90,26 +196,42 @@ class StartupTimelineRecorder(
 
     /** The launch has reached [name]. */
     fun mark(name: String): Unit = synchronized(this) {
-        marks += StartupMark(name, elapsed())
+        marks += StartupMark(name, elapsed(), cpuMs(), classCount())
         write()
     }
 
-    /** From now on the report goes to [target], describing [machineInfo]; marks made before are kept. */
+    /** One more thing to say about this launch in the report's header, such as the renderer. */
+    fun fact(label: String, value: String): Unit = synchronized(this) {
+        facts[label] = value
+        write()
+    }
+
+    /**
+     * From now on the report goes to [target], describing [machineInfo]; marks made before are kept.
+     * What [target] already holds is read once: the two launches before this one stay below it.
+     */
     fun start(target: File, machineInfo: StartupMachine): Unit = synchronized(this) {
         file = target
         machine = machineInfo
+        earlierLaunches = readEarlierLaunches(target)
         write()
     }
 
     /** The main window has drawn: the sampler stops and the report is final. */
     fun finish(name: String): Unit = synchronized(this) {
         drawn = true
-        marks += StartupMark(name, elapsed())
+        marks += StartupMark(name, elapsed(), cpuMs(), classCount())
         write()
     }
 
-    /** What is written now, or null before [start]. */
-    fun text(): String? = synchronized(this) { machine?.let { report(it, marks.toList(), samples.toList()) } }
+    /** What this launch has written so far, or null before [start]. */
+    fun text(): String? = synchronized(this) { current() }
+
+    private fun current(): String? = machine?.let {
+        val startedAt = Instant.ofEpochMilli(jvmStartMs()).atZone(zone)
+        val started = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(startedAt)
+        report(it, marks.toList(), samples.toList(), facts.toMap(), started)
+    }
 
     /** Notes where the `main` and event threads are, once. */
     internal fun sample(): Unit = synchronized(this) {
@@ -130,7 +252,7 @@ class StartupTimelineRecorder(
         Thread({
             while (!synchronized(this) { drawn } && elapsed() < STOP_AFTER_MS) {
                 try {
-                    Thread.sleep(SAMPLE_EVERY_MS)
+                    Thread.sleep(sampleEveryMs)
                 } catch (_: InterruptedException) {
                     return@Thread
                 }
@@ -141,10 +263,10 @@ class StartupTimelineRecorder(
 
     private fun write() {
         val target = file ?: return
-        val info = machine ?: return
+        val now = current() ?: return
         runCatching {
             target.absoluteFile.parentFile?.mkdirs()
-            target.writeText(report(info, marks.toList(), samples.toList()))
+            target.writeText((listOf(now) + earlierLaunches).joinToString("\n$LAUNCH_SEPARATOR\n"))
         }
     }
 }
@@ -169,14 +291,32 @@ object StartupTimeline {
         Log.info("Startup", "main window drew its first frame at ${recorder.elapsed()} ms")
     }
 
+    /** One more thing to say about this launch in the report's header, such as the renderer or the graphics card. */
+    fun fact(label: String, value: String) = recorder.fact(label, value)
+
     /** From here the report is written to [file], and a sampler runs until the window has drawn. */
     fun start(file: File, version: String) {
-        recorder.start(file, machine(version))
+        val info = machine(version)
+        recorder.start(file, info)
         recorder.startSampling()
+        warnIfNotMapped(info.archive)
+    }
+
+    /**
+     * A named archive the JVM is not using is the operator's environment, not a defect: it is said as a
+     * warning (a breadcrumb), and no more.
+     */
+    internal fun warnIfNotMapped(
+        status: ArchiveStatus?,
+        warn: (String) -> Unit = { Log.warn("Startup", it) },
+    ) {
+        if (status?.notMapped == true) warn(NOT_MAPPED_WARNING)
     }
 
     internal fun machine(version: String): StartupMachine {
         val jvmStart = ManagementFactory.getRuntimeMXBean().startTime
+        val options = ManagementFactory.getRuntimeMXBean().inputArguments
+        val home = System.getProperty("user.home").orEmpty()
         val processStart = runCatching {
             ProcessHandle.current().info().startInstant().orElse(null)?.toEpochMilli()
         }.getOrNull()
@@ -188,6 +328,10 @@ object StartupTimeline {
             ramGb = physicalMemoryBytes()?.div(BYTES_PER_GB),
             maxHeapMb = Runtime.getRuntime().maxMemory() / BYTES_PER_MB,
             launcherMs = processStart?.let { (jvmStart - it).coerceAtLeast(0) },
+            jvmOptions = redactHome(options.joinToString(" "), home),
+            archive = archiveStatus(options, home, sharingActive()) { path ->
+                File(path).takeIf { it.isFile }?.length()
+            },
         )
     }
 
