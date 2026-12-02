@@ -75,12 +75,15 @@ import java.time.format.FormatStyle
 import java.time.format.DateTimeFormatter
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_remove
+import org.jetbrains.compose.resources.painterResource
 
 private val SHEET_WIDTH = 450.dp
 private val PREVIEW_MAX = 130.dp
@@ -235,17 +238,37 @@ private fun targetLabel(target: CopyTarget): String = stringResource(
 /** `How many times`, as a number with its up/down pair. */
 @Composable
 private fun CountStepper(count: Int, onChange: (Int) -> Unit) {
-    NumberField(
-        value = count.toDouble(),
-        onValueChange = { onChange(it.toInt().coerceIn(1, MAX_REPEAT_COUNT)) },
-        label = stringResource(Res.string.calendar_copy_how_many),
-        range = NumberRange(1.0, MAX_REPEAT_COUNT.toDouble()),
-        actions = NumberFieldActions(
-            increase = stringResource(Res.string.calendar_count_up),
-            decrease = stringResource(Res.string.calendar_count_down),
-        ),
-        modifier = Modifier.fillMaxWidth(),
-    )
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = stringResource(Res.string.calendar_copy_how_many),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_remove),
+            contentDescription = stringResource(Res.string.calendar_count_down),
+            onClick = { onChange((count - 1).coerceAtLeast(1)) },
+            intent = ButtonIntent.Neutral,
+            enabled = count > 1,
+        )
+        // Controlled: the text is the count itself, held inside what a copy may repeat however
+        // it is typed, and anything that is not a digit is ignored.
+        TextField(
+            value = count.toString(),
+            onValueChange = { typed ->
+                typed.filter { it.isDigit() }.toIntOrNull()?.let { onChange(it.coerceIn(1, MAX_REPEAT_COUNT)) }
+            },
+            modifier = Modifier.width(COUNT_FIELD),
+        )
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_add),
+            contentDescription = stringResource(Res.string.calendar_count_up),
+            onClick = { onChange((count + 1).coerceAtMost(MAX_REPEAT_COUNT)) },
+            intent = ButtonIntent.Neutral,
+            enabled = count < MAX_REPEAT_COUNT,
+        )
+    }
 }
 
 /**
@@ -318,3 +341,5 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
         }
     }
 }
+
+private val COUNT_FIELD = 72.dp

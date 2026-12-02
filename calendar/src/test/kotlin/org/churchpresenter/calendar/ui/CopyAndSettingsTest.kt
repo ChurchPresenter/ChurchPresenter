@@ -9,6 +9,9 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performClick
 
 /**
  * Copying a service to other dates, and everything the settings dialog can change.
@@ -69,8 +72,8 @@ class CopyAndSettingsTest {
     fun `a section added in settings is kept`() = withCalendar(documentWith(service())) { folder ->
         openSettings()
 
-        // The row is a dashed "add" button until it is pressed, and a field after it.
-        clickFirst("Add a section name")
+        // The row is an add button until it is pressed, and a field after it -- below the fold.
+        onAllNodesWithText("Add a section name")[0].performScrollTo().performClick()
         waitForIdle()
         typeIntoLastField("Baptism")
         clickLast("Done")

@@ -69,6 +69,7 @@ import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.semantics.semantics
 
 /**
  * The pane's header, as the design has it: the service's span (`10:00 – 11:09 AM · 69 min`), then
@@ -145,13 +146,16 @@ internal fun RunOfShowHeader(
 @Composable
 private fun ClockChip(now: LocalTime?, previewing: Boolean, onStep: () -> Unit, onReset: () -> Unit) {
     val hint = if (previewing) Res.string.calendar_run_clock_tip_stepped else Res.string.calendar_run_clock_tip
+    val clockName = stringResource(Res.string.calendar_run_clock)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Tooltip(stringResource(hint)) {
             ActionChip(
                 label = now?.let { clockText(it, LocalUse24HourClock.current) }
                     ?: stringResource(Res.string.calendar_run_clock),
                 onClick = onStep,
-                modifier = Modifier.onClick(matcher = PointerMatcher.mouse(PointerButton.Secondary), onClick = onReset),
+                modifier = Modifier
+                    .onClick(matcher = PointerMatcher.mouse(PointerButton.Secondary), onClick = onReset)
+                    .semantics { contentDescription = clockName },
                 icon = rememberVectorPainter(Icons.Filled.Schedule),
                 size = ChipSize.Small,
             )
@@ -178,6 +182,7 @@ private fun ArmSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
             checked = armed,
             onCheckedChange = onArmed,
             label = stringResource(if (armed) Res.string.calendar_armed else Res.string.calendar_armed_off),
+            modifier = Modifier.semantics { contentDescription = tip },
             description = null,
             layout = SwitchLayout.Inline,
             compact = true,

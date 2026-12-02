@@ -97,7 +97,11 @@ internal fun SongBookScope(songs: List<SongItem>, selected: String?, onSelect: (
         ),
     ) + counts.map { (name, number) ->
         MenuEntry.Item(BOOK_KEY_PREFIX + name, name, count = number.toString())
-    }
+    } + listOfNotNull(
+        // A book chosen before the library lost it stays named, with nothing in it.
+        selected?.takeIf { name -> counts.none { it.first == name } }
+            ?.let { MenuEntry.Item(BOOK_KEY_PREFIX + it, it, count = "0") },
+    )
     Dropdown(
         entries = entries,
         selectedKey = selected?.let { BOOK_KEY_PREFIX + it } ?: ALL_BOOKS_KEY,
