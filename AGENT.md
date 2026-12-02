@@ -398,16 +398,20 @@ finds. Deliberately **off**, each for rewriting a large share of the tree: `Inde
 Off by default: `-Pcds.static=true` builds a static class-data-sharing archive from
 `composeApp/cds/app.classlist` into the Windows installers, and the launcher names it with
 `-XX:SharedArchiveFile`. Without the property nothing is built, shipped or named.
-- **Why it is off.** JDK 21 checks every jar an archive was dumped against at its dump-time path, for
-  the exact size and time (`Required classpath entry does not exist`, `timestamp has changed`). A build-time
-  archive therefore maps only on the machine that built it. The installer cannot make it match: each package
-  task writes its own copies of the jars, and Windows Installer stores file times to two seconds.
+- **Why it is off.** JDK 21 stats every jar an archive was dumped from at its dump-time absolute path
+  (existence, size, time in UTC seconds) before it compares classpaths, so a relocated copy is refused
+  (`Required classpath entry does not exist`, `timestamp has changed`) whatever the classpath's layout or
+  order. The installer cannot reproduce those files: each package task writes fresh jar copies, the MSI stores
+  times as DOS local time in 2-second steps and reads them back in the installing PC's time zone, so installed
+  jar times differ from the build's and from one time zone to the next.
 - **The self-test.** With the property on, `generateCdsArchive` moves the image's `app` folder aside and
   starts the JVM with `-Xshare:on` from the moved folder; if it will not map, the build fails with the JVM's
   reason and nothing ships. A JDK that validates run-time paths would pass it.
-- **What does work** is an archive built on the user's machine from the installed jars (any install folder, any
-  version, validated against the installed files). It is not in the build; the startup report's `class sharing
-  active` line shows whether an archive in use maps.
+- **What does work** is an archive dumped on the user's PC from the installed jars at their installed paths
+  (any install folder, `java -Xshare:dump` with the class list and the installed `app.classpath` list; about
+  75 s and 149 MB, mapped on the next launch). It is not in the build, and the runtime ships no `java.exe` to
+  dump with. An archive for another folder, version or jar time is refused without error and the app starts at
+  normal speed; the startup report's `class sharing active` line says which happened.
 - The JVM wants the dump-time classpath to be a prefix of the runtime one, in order. Compose names a stub
   `skiko-awt-runtime-*` jar differently on every run, so the dump stops at that jar.
 - **Refresh the class list** after a large change to what the app loads before its first window: run a

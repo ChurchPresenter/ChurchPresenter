@@ -6,12 +6,16 @@ import java.util.concurrent.TimeUnit
 // OFF BY DEFAULT: pass -Pcds.static=true to build it. Nothing ships it otherwise, and the launcher does
 // not name one.
 //
-// Why it is off. On JDK 21 the JVM checks every jar an archive was dumped against AT ITS DUMP-TIME PATH,
-// for the exact size and time. The classpath comparison tolerates a different folder, but the check that
-// follows does not: `Required classpath entry does not exist: <dump-time path>`. An archive dumped here
-// therefore maps only on the machine that built it, and is ignored on a user's PC. The installer cannot
-// make it match either: each package task writes its own copies of the jars and Windows Installer stores
-// their times to two seconds, so no installed jar has the time of the jar it was dumped against.
+// Why it is off. On JDK 21 the JVM first checks every jar an archive was dumped against AT ITS DUMP-TIME
+// ABSOLUTE PATH, for existence, size and modification time (UTC seconds), and only then compares the stored
+// classpath with the run-time one. A folder that differs from the dump-time one is tolerated in the
+// comparison, but the check before it stats the old path: `Required classpath entry does not exist: <dump-time
+// path>`. Layout and order are not the cause; the packaged flat `app\` list fails the same way. An archive
+// dumped at build time therefore maps only where those exact files, at those exact paths and times, exist.
+// The installer cannot supply them: the package task writes fresh copies of the jars (new times), the MSI
+// stores each file's time as DOS local time (2-second steps: every installed jar has an even second), and
+// reads it back in the installing PC's time zone, so the installed times move with the zone (measured: all
+// 269 jars shifted by exactly -14 h installing under Tokyo time instead of US Eastern).
 //
 // What -Pcds.static=true does. It dumps against the app image's own classpath (the `app.classpath` list of
 // its launcher config, in order, up to the stub jar Compose renames on every run) and then proves the
@@ -19,7 +23,8 @@ import java.util.concurrent.TimeUnit
 // folder. If the JVM will not map the archive there, the build FAILS and says why, so an archive nothing
 // can use is never shipped. On a JDK that validates the run-time paths this passes and the archive ships.
 //
-// A per-install archive built from the INSTALLED jars does work (measured); it is not part of the build.
+// What does work is an archive dumped on the user's PC from the INSTALLED jars, at their installed paths
+// (measured; any install folder). It is not part of the build; see AGENT.md.
 
 val isWindowsBuild = System.getProperty("os.name").lowercase().contains("win")
 val staticArchiveRequested = providers.gradleProperty("cds.static").orNull == "true"
@@ -103,7 +108,8 @@ if (isWindowsBuild && staticArchiveRequested) {
                     out.delete()
                     error(
                         "CDS archive NOT shipped: the JVM does not map it from a folder other than the one it was " +
-                            "dumped against ($why). On JDK 21 a static archive is bound to its dump-time paths. " +
+                            "dumped against ($why). On JDK 21 a static archive is bound to the absolute paths, " +
+                            "sizes and times of the jars it was dumped from. " +
                             "See ${testLog.path} and the note at the top of cp.app-cds.gradle.kts.",
                     )
                 }
