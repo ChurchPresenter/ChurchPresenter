@@ -82,6 +82,7 @@ fun SimpleSongEditorDialog(
         // Above the main window but not blocking it, as the full editor is.
         modalityType = DialogModalityType.Modeless,
     ) {
+        TakesKeyboard(window)
         windowContent {
             SimpleSongEditorContent(
                 song, songbooks, existingSongs, isNewSong, theme, isVisible, onDismiss, onSave, onUseFullEditor,

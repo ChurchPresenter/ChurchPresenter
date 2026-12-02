@@ -125,6 +125,7 @@ fun EditSongDialog(
         // while this one is being typed.
         modalityType = DialogModalityType.Modeless,
     ) {
+        TakesKeyboard(window)
         windowContent {
             EditSongContent(
                 song = song,
