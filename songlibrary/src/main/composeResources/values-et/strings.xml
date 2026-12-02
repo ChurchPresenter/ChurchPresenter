@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Lisa tekst (%1$s): %2$s…</string>
     <string name="compare_all_good">Kõik osad ühtivad kõigis näidatud keeltes.</string>
     <string name="compare_footer_hint">Read paaritatakse ekraanil üks-ühele, seega peaks igal tõlkel olema igas osas sama palju ridu.</string>
+    <string name="clear_search">Tühjenda otsing</string>
+    <string name="close">Sulge</string>
+    <string name="select_all_songs">Vali kõik laulud</string>
+    <string name="select_song">Vali %1$s</string>
 </resources>

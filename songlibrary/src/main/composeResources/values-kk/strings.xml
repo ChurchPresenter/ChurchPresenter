@@ -87,4 +87,8 @@
     <string name="compare_placeholder">%2$s үшін %1$s мәтінін қосыңыз…</string>
     <string name="compare_all_good">Көрсетілген барлық тілде әр бөлім сәйкес келеді.</string>
     <string name="compare_footer_hint">Экранда жолдар бір-бірден жұпталады, сондықтан әр аударманың әр бөлімінде жол саны бірдей болуы керек.</string>
+    <string name="clear_search">Іздеуді тазалау</string>
+    <string name="close">Жабу</string>
+    <string name="select_all_songs">Барлық әндерді таңдау</string>
+    <string name="select_song">%1$s таңдау</string>
 </resources>

@@ -32,6 +32,8 @@ import kotlin.test.assertEquals
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.model.MenuSearch
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
+import androidx.compose.ui.graphics.Color
+import org.churchpresenter.hosanna.composables.foundation.FieldState
 
 class DropdownTest {
 
@@ -168,5 +170,15 @@ class DropdownTest {
         open("OFF")
         open("SHOWN")
         onNodeWithText("TIME").assertDoesNotExist()
+    }
+
+    @Test
+    fun `an inline field has no fill at rest and the usual fill otherwise`() {
+        val fill = Color.Red
+        assertEquals(Color.Transparent, dropdownContainer(fill, FieldState.Rest, inline = true))
+        FieldState.entries.filter { it != FieldState.Rest }.forEach {
+            assertEquals(fill, dropdownContainer(fill, it, inline = true), "$it")
+        }
+        FieldState.entries.forEach { assertEquals(fill, dropdownContainer(fill, it, inline = false), "$it") }
     }
 }

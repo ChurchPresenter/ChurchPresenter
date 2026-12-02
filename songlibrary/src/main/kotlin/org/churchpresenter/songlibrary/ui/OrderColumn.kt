@@ -31,6 +31,7 @@ import org.churchpresenter.songlibrary.generated.resources.order_as_written
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 
 // The Order column: the order each song is sung in, as a row of section chips. Read only -- the
 // order is set in the song editor, where the sections it names can be seen.
@@ -62,7 +63,7 @@ internal fun OrderCell(order: List<String>) {
     if (order.isEmpty()) {
         OrderChips(order)
     } else {
-        WithTooltip(order.joinToString(" ", transform = ::sectionOrderAbbreviation)) { OrderChips(order) }
+        Tooltip(order.joinToString(" ", transform = ::sectionOrderAbbreviation)) { OrderChips(order) }
     }
 }
 

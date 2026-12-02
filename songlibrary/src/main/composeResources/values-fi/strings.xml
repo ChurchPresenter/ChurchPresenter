@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Lisää teksti (%1$s): %2$s…</string>
     <string name="compare_all_good">Kaikki osat täsmäävät kaikissa näytetyissä kielissä.</string>
     <string name="compare_footer_hint">Rivit pariutuvat näytöllä yksi yhteen, joten jokaisessa käännöksessä pitäisi olla kussakin osassa yhtä monta riviä.</string>
+    <string name="clear_search">Tyhjennä haku</string>
+    <string name="close">Sulje</string>
+    <string name="select_all_songs">Valitse kaikki laulut</string>
+    <string name="select_song">Valitse %1$s</string>
 </resources>

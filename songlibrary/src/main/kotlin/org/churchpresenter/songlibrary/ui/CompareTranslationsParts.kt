@@ -1,8 +1,6 @@
 package org.churchpresenter.songlibrary.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -51,6 +48,13 @@ import org.churchpresenter.songlibrary.generated.resources.save_changes
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.list.ListRow
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
 
 // The chrome around the comparison's cards: the header, the section rail, the footer, and the
 // small controls they are built from.
@@ -91,10 +95,20 @@ internal fun CompareHeader(
         }
         Text(stringResource(Res.string.compare_show), style = LibraryType.small, color = scheme.onSurfaceVariant)
         languages.forEach { language ->
-            LanguageChip(language, language.index in shown) { onToggleLanguage(language.index) }
+            FilterChip(
+                label = language.name,
+                selected = language.index in shown,
+                onSelectedChange = { onToggleLanguage(language.index) },
+            )
         }
         Spacer(Modifier.width(4.dp))
-        SmallSwitch(onlyProblems, stringResource(Res.string.compare_only_problems), onToggleOnlyProblems)
+        Switch(
+            checked = onlyProblems,
+            onCheckedChange = { onToggleOnlyProblems() },
+            label = stringResource(Res.string.compare_only_problems),
+            layout = SwitchLayout.Inline,
+            compact = true,
+        )
     }
 }
 
@@ -114,11 +128,16 @@ internal fun CompareFooter(changed: Boolean, onDismiss: () -> Unit, onSave: () -
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        QuietButton(stringResource(Res.string.cancel), onClick = onDismiss)
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         if (changed) {
-            PrimaryButton(stringResource(Res.string.save_changes), onClick = onSave)
+            StandardButton(text = stringResource(Res.string.save_changes), onClick = onSave)
         } else {
-            PrimaryButton(stringResource(Res.string.done), onClick = onDismiss)
+            StandardButton(text = stringResource(Res.string.done), onClick = onDismiss)
         }
     }
 }
@@ -147,24 +166,12 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             rows.forEach { row ->
-                Row(
-                    Modifier.fillMaxWidth()
-                        .height(34.dp)
-                        .clip(AppShape(8.dp))
-                        .clickable { onJump(row.index) }
-                        .padding(horizontal = 9.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
-                ) {
-                    StatusDot(statusColor(row.status), 8.dp)
-                    Text(
-                        row.label,
-                        style = LibraryType.body,
-                        color = scheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                ListRow(
+                    headline = row.label,
+                    onClick = { onJump(row.index) },
+                    modifier = Modifier.fillMaxWidth(),
+                    leading = { StatusDot(statusColor(row.status), 8.dp) },
+                )
             }
         }
         Hairline()
@@ -217,68 +224,18 @@ private fun LegendRow(status: SectionStatus, label: String) {
 }
 
 @Composable
-private fun LanguageTag(language: CompareLanguage, on: Boolean = true) {
-    val scheme = MaterialTheme.colorScheme
+private fun LanguageTag(language: CompareLanguage) {
     Box(
         Modifier.height(20.dp)
             .clip(AppShape(5.dp))
-            .background(if (on) language.accent.copy(alpha = TAG_ALPHA) else scheme.surfaceContainerHigh)
+            .background(language.accent.copy(alpha = TAG_ALPHA))
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             language.code,
             style = LibraryType.columnHead.copy(fontSize = 10.5.sp, letterSpacing = 0.sp),
-            color = if (on) language.accent else scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
+            color = language.accent,
         )
-    }
-}
-
-@Composable
-private fun LanguageChip(language: CompareLanguage, on: Boolean, onToggle: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val shape = AppShape(LibraryMetrics.radius)
-    Row(
-        Modifier.height(LibraryMetrics.control)
-            .clip(shape)
-            .background(if (on) scheme.surfaceContainerHigh else Color.Transparent)
-            .border(1.dp, if (on) scheme.outlineVariant else scheme.onSurface.copy(alpha = HAIRLINE_ALPHA), shape)
-            .clickable(onClick = onToggle)
-            .padding(start = 7.dp, end = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-    ) {
-        LanguageTag(language, on)
-        Text(
-            language.name,
-            style = LibraryType.body,
-            color = if (on) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-            maxLines = 1,
-        )
-    }
-}
-
-@Composable
-private fun SmallSwitch(on: Boolean, label: String, onToggle: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        Modifier.clip(AppShape(7.dp)).clickable(onClick = onToggle).padding(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Box(
-            Modifier.width(30.dp)
-                .height(18.dp)
-                .clip(CircleShape)
-                .background(if (on) scheme.primary else scheme.surfaceContainerHighest),
-        ) {
-            Box(
-                Modifier.offset(x = if (on) 14.dp else 2.dp, y = 2.dp)
-                    .size(14.dp)
-                    .clip(CircleShape)
-                    .background(if (on) scheme.onPrimary else scheme.outline),
-            )
-        }
-        Text(label, style = LibraryType.body, color = scheme.onSurface, maxLines = 1)
     }
 }
