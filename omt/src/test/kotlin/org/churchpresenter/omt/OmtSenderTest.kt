@@ -8,7 +8,132 @@ import kotlin.test.assertTrue
 
 private const val HALF_RED = 0x80FF0000.toInt()
 
+/** More repeats than a sender waits on a silent tap. */
+private const val PAST_PATIENCE = 61
+
 class OmtSenderTest {
+
+    private fun stillSender(lib: FakeOmtLibrary) =
+        OmtSender(lib, "Still", OmtOutputMode.ALPHA, 30).apply { open(); send(intArrayOf(HALF_RED), 1, 1) }
+
+    private fun copyOf(tag: Long) = OmtCompressedFrame(tag, byteArrayOf(tag.toByte()), 1, 1)
+
+    @Test
+    fun `a repeat before any picture, or after closing, sends nothing`() {
+        val lib = FakeOmtLibrary()
+        val sender = OmtSender(lib, "Still", OmtOutputMode.ALPHA, 30)
+        sender.sendUnchanged()
+        sender.open()
+        sender.sendUnchanged()
+        sender.send(intArrayOf(HALF_RED), 1, 1)
+        sender.close()
+        sender.sendUnchanged()
+        assertEquals(1, lib.sent.size)
+        assertTrue(lib.compressedReceivers.isEmpty() && lib.compressedSent.isEmpty())
+    }
+
+    @Test
+    fun `a still picture is encoded again until its compressed copy is back, then the copy is sent`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        sender.sendUnchanged()
+        assertEquals("FAKEHOST (Still)", lib.compressedReceivers.single().second)
+        assertEquals(listOf(1L, 1L), lib.sent.map { it.tag }, "the same picture under the same tag")
+
+        lib.arriving += copyOf(1)
+        sender.sendUnchanged()
+        sender.sendUnchanged()
+        assertEquals(2, lib.sent.size, "nothing more is encoded")
+        assertEquals(listOf(1L, 1L), lib.compressedSent.map { it.second.tag })
+    }
+
+    @Test
+    fun `a copy of an earlier picture is never sent in place of the one on air`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        sender.sendUnchanged()
+        lib.arriving += copyOf(1)
+        sender.sendUnchanged()
+
+        sender.send(intArrayOf(0), 1, 1)
+        lib.arriving += copyOf(1)
+        sender.sendUnchanged()
+        assertEquals(1, lib.compressedSent.size, "only the copy sent before the picture changed")
+        assertEquals(2L, lib.sent.last().tag)
+
+        lib.arriving += copyOf(2)
+        sender.sendUnchanged()
+        assertEquals(2L, lib.compressedSent.last().second.tag)
+    }
+
+    @Test
+    fun `a frame looked at without its bytes is not kept as the copy`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        sender.sendUnchanged()
+        lib.arriving += OmtCompressedFrame(1, null, 1, 1)
+        sender.sendUnchanged()
+        assertTrue(lib.compressedSent.isEmpty())
+    }
+
+    @Test
+    fun `the sender's own tap is not counted as a receiver once it has connected`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        lib.connections = 2
+        sender.sendUnchanged()
+        assertEquals(2, sender.receiverCount(), "not yet connected, so both are somebody else's")
+        lib.arriving += copyOf(1)
+        sender.sendUnchanged()
+        assertEquals(1, sender.receiverCount())
+        lib.connections = 0
+        assertEquals(0, sender.receiverCount(), "never fewer than none")
+    }
+
+    @Test
+    fun `releasing the tap disconnects it, counts every connection again, and the next repeat reopens it`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        sender.sendUnchanged()
+        lib.arriving += copyOf(1)
+        sender.sendUnchanged()
+        lib.connections = 1
+        sender.releaseTap()
+        sender.releaseTap()
+        assertEquals(1, lib.receiversDestroyed.size)
+        assertEquals(1, sender.receiverCount())
+        sender.sendUnchanged()
+        assertEquals(2, lib.compressedReceivers.size)
+    }
+
+    @Test
+    fun `a tap that stays silent is replaced`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        repeat(PAST_PATIENCE) { sender.sendUnchanged() }
+        assertEquals(2, lib.compressedReceivers.size)
+        assertEquals(listOf(lib.compressedReceivers.first().first), lib.receiversDestroyed.toList())
+    }
+
+    @Test
+    fun `a refused tap leaves every repeat encoded, and is asked for again only after a wait`() {
+        val lib = FakeOmtLibrary().apply { refuseCompressed = true }
+        val sender = stillSender(lib)
+        repeat(PAST_PATIENCE - 1) { sender.sendUnchanged() }
+        assertEquals(1, lib.compressedAsks)
+        assertEquals(PAST_PATIENCE, lib.sent.size)
+        sender.sendUnchanged()
+        assertEquals(2, lib.compressedAsks)
+    }
+
+    @Test
+    fun `closing disconnects the tap before the source goes`() {
+        val lib = FakeOmtLibrary()
+        val sender = stillSender(lib)
+        sender.sendUnchanged()
+        sender.close()
+        assertEquals(listOf(lib.compressedReceivers.single().first), lib.receiversDestroyed.toList())
+    }
 
     @Test
     fun `a refused sender is not open and sends nothing`() {

@@ -36,6 +36,7 @@ private class FakeOmtLibC(
     val senderInfos = mutableListOf<OmtSenderInfoStruct>()
     val frames = mutableListOf<OmtMediaFrameStruct>()
     val sentPixels = mutableListOf<ByteArray>()
+    val sentMetadata = mutableListOf<ByteArray?>()
     val destroyedSenders = mutableListOf<Long>()
     val receiveCreates = mutableListOf<List<Any>>()
     val receiveFlags = mutableListOf<Pair<Long, Int>>()
@@ -81,6 +82,7 @@ private class FakeOmtLibC(
     override fun omt_send(instance: Pointer, frame: OmtMediaFrameStruct): Int {
         frames += frame
         sentPixels += frame.Data!!.getByteArray(0, frame.DataLength)
+        sentMetadata += frame.FrameMetadata?.getByteArray(0, frame.FrameMetadataLength)
         return frame.DataLength
     }
 
@@ -155,6 +157,34 @@ private fun nativeFrame(
 
 /** Native memory the tests' frames point into, kept reachable until the JVM exits. */
 private val keepAlive = mutableListOf<Any>()
+
+/** A native frame as a compressed-only receiver is handed it. */
+private fun compressedFrame(
+    metadata: String?,
+    data: ByteArray? = byteArrayOf(9, 8, 7),
+    type: Int = FRAME_TYPE_VIDEO,
+): Pointer {
+    val dataMemory = data?.let { bytes -> Memory(bytes.size.toLong()).apply { write(0, bytes, 0, bytes.size) } }
+    val metadataMemory = metadata?.let { text ->
+        Memory(text.length + 1L).apply { setString(0, text, "UTF-8") }
+    }
+    val struct = OmtMediaFrameStruct().apply {
+        Type = type
+        Width = 4
+        Height = 2
+        Flags = VIDEO_FLAG_ALPHA
+        ColorSpace = 709
+        FrameRateN = 30_000
+        FrameRateD = 1_000
+        CompressedData = dataMemory
+        CompressedLength = data?.size ?: 0
+        FrameMetadata = metadataMemory
+        FrameMetadataLength = metadata?.let { it.length + 1 } ?: 0
+    }
+    struct.write()
+    keepAlive.addAll(listOfNotNull(dataMemory, metadataMemory, struct))
+    return struct.pointer
+}
 
 /** A native array of C strings, as `omt_discovery_getaddresses` returns. */
 private fun cStringArray(vararg values: String?): Pointer {
@@ -419,6 +449,96 @@ class JnaOmtLibraryTest {
         lib.sendVideo(SENDER, OmtVideoFrame(ByteArray(4), 1, 1, true, 30_000, 1_000))
         lib.shutdown()
         assertEquals(1, c.shutdowns)
+    }
+
+    @Test
+    fun `a tagged frame carries its tag as terminated metadata, and an untagged one none`() {
+        val c = FakeOmtLibC()
+        val lib = JnaOmtLibrary(c)
+        lib.sendVideo(SENDER, OmtVideoFrame(ByteArray(4), 1, 1, true, 30_000, 1_000, tag = 7))
+        lib.sendVideo(SENDER, OmtVideoFrame(ByteArray(4), 1, 1, true, 30_000, 1_000))
+        assertContentEquals("<cp t=\"7\"/>\u0000".toByteArray(), c.sentMetadata[0])
+        assertNull(c.sentMetadata[1])
+        assertEquals(0, c.frames[1].FrameMetadataLength)
+    }
+
+    @Test
+    fun `a compressed frame goes back out as VMX1 with everything it came with`() {
+        val c = FakeOmtLibC()
+        val bytes = byteArrayOf(1, 2, 3, 4, 5)
+        JnaOmtLibrary(c).sendCompressed(SENDER, OmtCompressedFrame(3, bytes, 4, 2, 2, 709, 30_000, 1_000))
+        val frame = c.frames.single()
+        assertEquals(0x31584D56, frame.Codec)
+        assertEquals(-1L, frame.Timestamp)
+        assertEquals(listOf(4, 2, 2, 709), listOf(frame.Width, frame.Height, frame.Flags, frame.ColorSpace))
+        assertEquals(30_000 to 1_000, frame.FrameRateN to frame.FrameRateD)
+        assertEquals(2f, frame.AspectRatio)
+        assertContentEquals(bytes, c.sentPixels.single())
+        assertContentEquals("<cp t=\"3\"/>\u0000".toByteArray(), c.sentMetadata.single())
+    }
+
+    @Test
+    fun `no compressed frame is sent without bytes or a live sender, and the buffer is reused`() {
+        val c = FakeOmtLibC()
+        val lib = JnaOmtLibrary(c)
+        lib.sendCompressed(0L, OmtCompressedFrame(1, byteArrayOf(1), 1, 1))
+        lib.sendCompressed(SENDER, OmtCompressedFrame(1, null, 1, 1))
+        lib.sendCompressed(SENDER, OmtCompressedFrame(1, ByteArray(0), 1, 1))
+        assertTrue(c.frames.isEmpty())
+        for (size in listOf(8, 4, 64)) lib.sendCompressed(SENDER, OmtCompressedFrame(1, ByteArray(size), 1, 1))
+        val (first, second, third) = c.frames.map { Pointer.nativeValue(it.Data) }
+        assertEquals(first, second)
+        assertTrue(third != first)
+        lib.sendDestroy(SENDER)
+        lib.sendCompressed(SENDER + 1, OmtCompressedFrame(1, ByteArray(4), 1, 1))
+        lib.shutdown()
+        assertEquals(1, c.shutdowns)
+    }
+
+    @Test
+    fun `a compressed receiver asks for frames undecoded`() {
+        val c = FakeOmtLibC()
+        assertEquals(RECEIVER, JnaOmtLibrary(c).recvCreateCompressed("HOST (Lyrics)"))
+        assertEquals(listOf<Any>("HOST (Lyrics)", FRAME_TYPE_VIDEO, 2, 4), c.receiveCreates.single())
+        assertEquals(0L, JnaOmtLibrary(c).recvCreateCompressed(" "))
+        assertEquals(0L, JnaOmtLibrary(FakeOmtLibC(receiveCreateReturns = null)).recvCreateCompressed("x"))
+    }
+
+    @Test
+    fun `the wanted compressed frame is copied without waiting for it`() {
+        val c = FakeOmtLibC().apply { nextFrame = compressedFrame("<cp t=\"5\"/>") }
+        val frame = assertNotNull(JnaOmtLibrary(c).recvCompressed(RECEIVER, 5))
+        assertEquals(Triple(RECEIVER, FRAME_TYPE_VIDEO, 0), c.lastReceive)
+        assertEquals(5L, frame.tag)
+        assertContentEquals(byteArrayOf(9, 8, 7), frame.data)
+        assertEquals(listOf(4, 2, 2, 709), listOf(frame.width, frame.height, frame.flags, frame.colorSpace))
+        assertEquals(30_000 to 1_000, frame.frameRateN to frame.frameRateD)
+    }
+
+    @Test
+    fun `any other compressed frame is only read for its tag`() {
+        val c = FakeOmtLibC()
+        val lib = JnaOmtLibrary(c)
+        fun read(pointer: Pointer): OmtCompressedFrame {
+            c.nextFrame = pointer
+            return assertNotNull(lib.recvCompressed(RECEIVER, 5))
+        }
+        val other = read(compressedFrame("<cp t=\"4\"/>"))
+        assertEquals(4L, other.tag)
+        assertNull(other.data)
+        assertEquals(0L, read(compressedFrame(null)).tag)
+        assertEquals(0L, read(compressedFrame("<other/>")).tag)
+        assertNull(read(compressedFrame("<cp t=\"5\"/>", data = null)).data)
+    }
+
+    @Test
+    fun `no compressed frame comes of nothing waiting, a dead handle or another kind of frame`() {
+        val c = FakeOmtLibC()
+        val lib = JnaOmtLibrary(c)
+        assertNull(lib.recvCompressed(RECEIVER, 1))
+        assertNull(lib.recvCompressed(0L, 1))
+        c.nextFrame = compressedFrame(null, type = FRAME_TYPE_AUDIO)
+        assertNull(lib.recvCompressed(RECEIVER, 1))
     }
 
     @Test

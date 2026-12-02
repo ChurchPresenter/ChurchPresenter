@@ -65,6 +65,7 @@ import org.churchpresenter.diagnostics.UiStallSpec
 import org.churchpresenter.diagnostics.UiWatchdog
 import org.churchpresenter.telemetry.LiveMapReporter
 import org.churchpresenter.sharedui.utils.UsageEvents
+import java.awt.SplashScreen
 import java.io.File
 import java.lang.invoke.MethodHandles
 import java.io.IOException
@@ -167,7 +168,14 @@ private fun bundleDefaultBible(settings: AppSettings) {
  */
 private fun runAsOutputGuard(args: Array<String>): Boolean {
     val at = args.indexOf(OUTPUT_GUARD_ARGUMENT)
-    if (at < 0 || at + 1 >= args.size) return false
+    if (at < 0 || at + 1 >= args.size) {
+        // The app itself: the launcher's splash is up, and this sets it moving.
+        animateLaunchSplash()
+        return false
+    }
+    // The packaged launcher shows the splash for every process it starts, and the guard opens no
+    // window to take it down.
+    runCatching { SplashScreen.getSplashScreen()?.close() }
     runOutputGuard(File(args[at + 1]))
     return true
 }

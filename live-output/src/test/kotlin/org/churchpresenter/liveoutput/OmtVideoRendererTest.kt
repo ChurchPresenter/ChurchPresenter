@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -62,10 +63,10 @@ class OmtVideoRendererTest {
         onReceiverSeen: () -> Unit = {},
         /** Opens the sender up front, for tests that ask about receivers without starting a pump. */
         openSender: Boolean = false,
+        assignment: MutableState<ScreenAssignment> = mutableStateOf(ScreenAssignment(omtEnabled = enabled)),
     ): OmtVideoRenderer {
         lib.connections = receivers
         val sender = OmtSender(lib, OUTPUT_NAME, mode, fps = 60).apply { if (openSender) open() }
-        val assignment = mutableStateOf(ScreenAssignment(omtEnabled = enabled))
         val context = OffscreenOutputContext(
             presenterManager = PresenterManager(),
             appSettingsState = mutableStateOf(AppSettings()),
@@ -144,6 +145,20 @@ class OmtVideoRendererTest {
         waitFor("the pump to ask who is watching, twice") { lib.connectionQueries >= PARKED_POLLS }
         r.stop()
         assertTrue(lib.sent.isEmpty())
+    }
+
+    @Test
+    fun `a still picture is sent as its compressed copy, and parking lets the tap go`() {
+        val lib = FakeOmtLibrary().apply { echoCompressed = true }
+        val assignment = mutableStateOf(ScreenAssignment(omtEnabled = true))
+        // Two: the watcher and the sender's own tap.
+        val r = renderer(lib, receivers = 2, assignment = assignment)
+        r.start(scope)
+        waitFor("a compressed repeat") { lib.compressedSent.isNotEmpty() }
+        assignment.value = ScreenAssignment(omtEnabled = false)
+        waitFor("the tap to be released") { lib.receiversDestroyed.isNotEmpty() }
+        r.stop()
+        assertEquals(lib.compressedReceivers.first().first, lib.receiversDestroyed.first())
     }
 
     @Test

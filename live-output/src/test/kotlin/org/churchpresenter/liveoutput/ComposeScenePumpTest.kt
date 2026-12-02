@@ -3,6 +3,7 @@ package org.churchpresenter.liveoutput
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineScope
@@ -110,6 +111,72 @@ class ComposeScenePumpTest {
         pump.stop()
 
         assertTrue(later.get() > first.get(), "an animation driven off this clock has to move")
+    }
+
+    /** A pump that may repeat its picture, over [colour]; [renderAfterMs] is far off unless a test wants it. */
+    private fun repeatingPump(
+        repeats: AtomicInteger,
+        colour: () -> Color = { Color.Red },
+        renderAfterMs: Long = WAIT_MS * 10,
+        shouldRender: () -> Boolean = { true },
+        onPark: () -> Unit = {},
+    ) = ComposeScenePump(
+        width = W, height = H, fps = 60, shouldRender = shouldRender, onPark = onPark,
+        onUnchanged = { repeats.incrementAndGet() }, unchangedRenderMs = renderAfterMs,
+    ) {
+        Box(modifier = Modifier.fillMaxSize().background(colour()))
+    }
+
+    @Test
+    fun `a picture that is not changing is rendered once and then repeated`() {
+        val frames = AtomicInteger(0)
+        val repeats = AtomicInteger(0)
+        val pump = repeatingPump(repeats)
+        pump.start(scope) { _, _, _, _ -> frames.incrementAndGet() }
+        waitFor("several repeats") { repeats.get() >= 5 }
+        pump.stop()
+
+        assertEquals(1, frames.get())
+    }
+
+    @Test
+    fun `a change is rendered, and repeating resumes after it`() {
+        val colour = mutableStateOf(Color.Red)
+        val repeats = AtomicInteger(0)
+        val last = AtomicInteger(0)
+        val pump = repeatingPump(repeats, colour = { colour.value })
+        pump.start(scope) { argb, _, _, _ -> last.set(argb[0]) }
+        waitFor("a repeat of the first picture") { repeats.get() > 0 }
+        colour.value = Color.Blue
+        waitFor("the new picture") { last.get() == 0xFF0000FF.toInt() }
+        val repeatsAtChange = repeats.get()
+        waitFor("a repeat of the new one") { repeats.get() > repeatsAtChange }
+        pump.stop()
+    }
+
+    @Test
+    fun `a still picture is rendered again once it has been repeated long enough`() {
+        val frames = AtomicInteger(0)
+        val pump = repeatingPump(AtomicInteger(0), renderAfterMs = 20)
+        pump.start(scope) { _, _, _, _ -> frames.incrementAndGet() }
+        waitFor("a second render of an unchanged picture") { frames.get() >= 2 }
+        pump.stop()
+    }
+
+    @Test
+    fun `coming out of a park renders rather than repeats`() {
+        val watched = AtomicBoolean(true)
+        val frames = AtomicInteger(0)
+        val repeats = AtomicInteger(0)
+        val parks = AtomicInteger(0)
+        val pump = repeatingPump(repeats, shouldRender = { watched.get() }, onPark = { parks.incrementAndGet() })
+        pump.start(scope) { _, _, _, _ -> frames.incrementAndGet() }
+        waitFor("a repeat") { repeats.get() > 0 }
+        watched.set(false)
+        waitFor("the loop to park") { parks.get() > 0 }
+        watched.set(true)
+        waitFor("a fresh render") { frames.get() >= 2 }
+        pump.stop()
     }
 
     @Test

@@ -42,6 +42,8 @@ class OmtVideoRenderer(
         height = height,
         fps = fps,
         shouldRender = { shouldRenderTick() },
+        onUnchanged = { sender.sendUnchanged() },
+        onPark = { sender.releaseTap() },
     ) {
         OffscreenOutputContent(context, transparentBlanking = sender.mode == OmtOutputMode.ALPHA)
     }

@@ -29,6 +29,7 @@ class FakeOmtLibrary(
         val alpha: Boolean,
         val frameRateN: Int,
         val frameRateD: Int,
+        val tag: Long,
     )
 
     // Synchronized: a renderer sends from its own pump coroutine while the test thread reads these.
@@ -41,6 +42,24 @@ class FakeOmtLibrary(
     val receiversCreated: MutableList<Pair<String, Boolean>> = Collections.synchronizedList(mutableListOf())
     val receiversDestroyed: MutableList<Long> = Collections.synchronizedList(mutableListOf())
     val previewChanges: MutableList<Pair<Long, Boolean>> = Collections.synchronizedList(mutableListOf())
+
+    val compressedSent: MutableList<Pair<Long, OmtCompressedFrame>> = Collections.synchronizedList(mutableListOf())
+    val compressedReceivers: MutableList<Pair<Long, String>> = Collections.synchronizedList(mutableListOf())
+
+    /** Compressed frames each recvCompressed hands back in order, to whichever receiver asks. */
+    val arriving: MutableList<OmtCompressedFrame> = Collections.synchronizedList(mutableListOf())
+
+    /** Whether a tagged frame comes straight back compressed, as the real library's loopback does. */
+    @Volatile
+    var echoCompressed = false
+
+    /** Whether recvCreateCompressed refuses. */
+    @Volatile
+    var refuseCompressed = false
+
+    /** How many times a compressed receiver has been asked for, refused or not. */
+    var compressedAsks = 0
+        private set
 
     var loggingFilename: String? = "unset"
         private set
@@ -112,8 +131,28 @@ class FakeOmtLibrary(
     override fun sendVideo(sender: Long, frame: OmtVideoFrame) {
         sent += SentFrame(
             sender, frame.bgra.copyOf(), frame.width, frame.height, frame.alpha, frame.frameRateN, frame.frameRateD,
+            frame.tag,
         )
+        if (echoCompressed && frame.tag != 0L) {
+            arriving += OmtCompressedFrame(frame.tag, byteArrayOf(frame.tag.toByte()), frame.width, frame.height)
+        }
     }
+
+    override fun sendCompressed(sender: Long, frame: OmtCompressedFrame) {
+        compressedSent += sender to frame
+    }
+
+    @Synchronized
+    override fun recvCreateCompressed(address: String): Long {
+        compressedAsks++
+        if (refuseCompressed) return 0L
+        val handle = nextHandle++
+        compressedReceivers += handle to address
+        return handle
+    }
+
+    override fun recvCompressed(receiver: Long, wantedTag: Long): OmtCompressedFrame? =
+        synchronized(arriving) { if (arriving.isEmpty()) null else arriving.removeAt(0) }
 
     override fun connectionCount(sender: Long): Int {
         connectionQueries++
