@@ -33,16 +33,16 @@ import org.churchpresenter.strings.generated.resources.preset_replaces
 import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.calendar.model.cleanPresetName
 import org.churchpresenter.calendar.model.suggestedPresetName
-import org.churchpresenter.calendar.ui.CompactTextField
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.calendar.ui.FieldLabel
-import org.churchpresenter.calendar.ui.PrimaryButton
-import org.churchpresenter.calendar.ui.QuietButton
 import org.churchpresenter.calendar.ui.SheetScaffold
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
 
 private val DIALOG_WIDTH = 400.dp
-private val FIELD_HEIGHT = 38.dp
 
 /**
  * Asks what to call the preset **Save preset** is about to write — the design's small sheet: an
@@ -91,14 +91,19 @@ fun SavePresetDialogContent(
         onDismiss = onDismiss,
         footer = {
             Spacer(Modifier.weight(1f))
-            QuietButton(label = stringResource(Res.string.cancel), onClick = onDismiss)
-            PrimaryButton(label = stringResource(Res.string.ok), onClick = confirm, enabled = canSave)
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+            StandardButton(text = stringResource(Res.string.ok), onClick = confirm, enabled = canSave)
         },
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             FieldLabel(stringResource(Res.string.preset_name))
             Spacer(Modifier.height(6.dp))
-            CompactTextField(
+            TextField(
                 value = name,
                 onValueChange = { typed ->
                     // A trailing space survives the clean, so a name can still be typed one
@@ -107,9 +112,6 @@ fun SavePresetDialogContent(
                     name = if (typed.endsWith(" ")) "$clean " else clean
                 },
                 placeholder = stringResource(Res.string.preset_name_hint),
-                height = FIELD_HEIGHT,
-                fontSize = 13f,
-                focused = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .onPreviewKeyEvent { event ->

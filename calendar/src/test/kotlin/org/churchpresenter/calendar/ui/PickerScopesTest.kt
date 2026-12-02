@@ -68,7 +68,7 @@ class PickerScopesTest {
                 awaitText("Here I Am to Worship")
 
                 clickFirst("All song books")
-                clickInSheetContaining("Chorus Book")
+                clickLast("Chorus Book")
 
                 assertTrue(showsInSheet("Here I Am to Worship"))
                 // In the sheet: the run of show behind it holds an "Amazing Grace" row of its own.

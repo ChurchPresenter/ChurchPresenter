@@ -2,7 +2,6 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,8 +14,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,9 +38,16 @@ import org.churchpresenter.calendar.model.ProblemFix
 import org.churchpresenter.calendar.model.fix
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_play
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 
 /*
  * A cue row of the run of show -- what a cue looks like inside the list.
@@ -54,7 +58,6 @@ private const val DIM_ALPHA = 0.45f
 private const val CUE_TINT = 0.08f
 private const val CUE_BORDER = 0.3f
 private const val CHIP_TINT = 0.16f
-private val TICK_BOX = 15.dp
 private val CUE_ICON = 17.dp
 private val CUE_ACCENT = 2.dp
 
@@ -90,56 +93,29 @@ internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTi
 /** The `skip just for today` tick every cue row carries. */
 @Composable
 private fun CueTick(enabled: Boolean, onToggle: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Hint(stringResource(Res.string.calendar_cue_skip_tip)) {
-        Box(
-            Modifier
-                .size(TICK_BOX)
-                .then(
-                    if (enabled) {
-                        Modifier.raised(
-                            AppShape(5.dp),
-                            elevationPalette().accent,
-                            elevationPalette(),
-                            lift = 2.dp,
-                        )
-                    } else {
-                        Modifier.sunken(AppShape(5.dp), elevationPalette())
-                    }
-                )
-                .clickable(onClick = onToggle),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (enabled) {
-                Icon(
-                    Icons.Filled.Check,
-                    contentDescription = stringResource(Res.string.calendar_cue_skip_tip),
-                    tint = scheme.onPrimary,
-                    modifier = Modifier.size(10.dp),
-                )
-            }
-        }
+    val tip = stringResource(Res.string.calendar_cue_skip_tip)
+    Tooltip(tip) {
+        Checkbox(
+            checked = enabled,
+            onCheckedChange = { onToggle() },
+            label = "",
+            modifier = Modifier.semantics { contentDescription = tip },
+            compact = true,
+        )
     }
 }
 
 /** The small `▶` that fires a cue by hand. */
 @Composable
 private fun FireButton(onFire: () -> Unit) {
-    val accent = elevationPalette().accent
-    Hint(stringResource(Res.string.calendar_cue_fire_now)) {
-        Box(
-            Modifier
-                .size(CalendarMetrics.rowAction)
-                .raisedKey(CalendarMetrics.smallRadius, accent, onClick = onFire),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                Icons.Filled.PlayArrow,
-                contentDescription = stringResource(Res.string.calendar_cue_fire_now),
-                tint = accent.ink,
-                modifier = Modifier.size(12.dp),
-            )
-        }
+    Tooltip(stringResource(Res.string.calendar_cue_fire_now)) {
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_play),
+            contentDescription = stringResource(Res.string.calendar_cue_fire_now),
+            onClick = onFire,
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Primary,
+        )
     }
 }
 

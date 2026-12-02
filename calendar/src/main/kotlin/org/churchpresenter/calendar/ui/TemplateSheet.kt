@@ -40,6 +40,10 @@ import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.SavedTemplate
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalDate
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private val SHEET_WIDTH = 410.dp
 
@@ -80,9 +84,14 @@ fun TemplateSheet(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                QuietButton(label = stringResource(Res.string.calendar_cancel), onClick = onDismiss)
-                PrimaryButton(
-                    label = stringResource(Res.string.calendar_template_save),
+                StandardButton(
+                    text = stringResource(Res.string.calendar_cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.calendar_template_save),
                     onClick = { onSave(trimmed, sections, items, cues) },
                     enabled = trimmed.isNotEmpty() && (sections || items || cues),
                 )
@@ -95,12 +104,7 @@ fun TemplateSheet(
                 Column {
                     FieldLabel(stringResource(Res.string.calendar_template_name))
                     Spacer(Modifier.height(5.dp))
-                    CompactTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        focused = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    TextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth())
                     if (replaces) {
                         Spacer(Modifier.height(5.dp))
                         Text(

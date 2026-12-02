@@ -41,6 +41,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.hosanna.composables.field.TextField
 
 /** The small composables and helpers every sheet is built from, each on its own. */
 class UiHelpersTest {
@@ -117,38 +118,6 @@ class UiHelpersTest {
     }
 
     @Test
-    fun `an option chip is drawn selected or not and clicks through`() {
-        var clicks = 0
-        themed({
-            onNodeWithText("On").performClick()
-            onNodeWithText("Off").performClick()
-            waitForIdle()
-            assertEquals(2, clicks)
-        }) {
-            OptionChip("On", selected = true) { clicks++ }
-            OptionChip("Off", selected = false) { clicks++ }
-        }
-    }
-
-    // ── Fields ──────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `a compact field shows its placeholder only while empty`() = themed({
-        onNodeWithText("Type here").assertExists()
-        onNodeWithText("Filled").assertExists()
-        onNodeWithText("Never seen").assertDoesNotExist()
-    }) {
-        CompactTextField(value = "", onValueChange = {}, placeholder = "Type here", focused = true)
-        CompactTextField(
-            value = "Filled",
-            onValueChange = {},
-            placeholder = "Never seen",
-            errorBorder = true,
-            leading = { Text("»") },
-        )
-    }
-
-    @Test
     fun `pressing Enter in a field commits what changed`() {
         var commits = 0
         themed({
@@ -158,7 +127,7 @@ class UiHelpersTest {
             assertEquals(1, commits)
         }) {
             var text by remember { mutableStateOf("") }
-            CompactTextField(
+            TextField(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.commitOnExit(hasChanges = text.isNotEmpty()) { commits++ },
@@ -176,7 +145,7 @@ class UiHelpersTest {
             assertEquals(1, commits)
         }) {
             var text by remember { mutableStateOf("") }
-            CompactTextField(
+            TextField(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.commitOnExit(hasChanges = text.isNotEmpty()) { commits++ },
@@ -193,7 +162,7 @@ class UiHelpersTest {
             waitForIdle()
             assertEquals(0, commits)
         }) {
-            CompactTextField(
+            TextField(
                 value = "",
                 onValueChange = {},
                 modifier = Modifier.commitOnExit(hasChanges = false) { commits++ },

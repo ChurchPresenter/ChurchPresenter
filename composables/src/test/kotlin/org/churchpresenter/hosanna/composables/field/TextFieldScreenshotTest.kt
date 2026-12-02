@@ -25,6 +25,7 @@ class TextFieldScreenshotTest {
         state: ButtonState = ButtonState.Rest,
         filled: Boolean = false,
         error: String? = null,
+        invalid: Boolean = false,
         enabled: Boolean = true,
         readOnly: Boolean = false,
     ) {
@@ -32,18 +33,20 @@ class TextFieldScreenshotTest {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             TextField(
                 title, {}, width, interactionSource = remember { frozenSource(state) },
-                label = "Song title", placeholder = "Title", error = error, enabled = enabled, readOnly = readOnly,
+                label = "Song title", placeholder = "Title", error = error, invalid = invalid,
+                enabled = enabled, readOnly = readOnly,
             )
             TextField(
                 title, {}, width, interactionSource = remember { frozenSource(state) },
                 placeholder = "Search songs", leadingIcon = painterResource(Res.drawable.ic_search),
-                helper = "Title, lyrics or number", error = error, enabled = enabled, readOnly = readOnly,
+                helper = "Title, lyrics or number", error = error, invalid = invalid,
+                enabled = enabled, readOnly = readOnly,
             )
             TextField(
                 if (filled) "Sung slower on the last verse" else "", {}, width,
                 interactionSource = remember { frozenSource(state) },
                 label = "Comments", placeholder = "Notes", multiline = true, maxLength = 120,
-                error = error, enabled = enabled, readOnly = readOnly,
+                error = error, invalid = invalid, enabled = enabled, readOnly = readOnly,
             )
         }
     }
@@ -66,6 +69,9 @@ class TextFieldScreenshotTest {
     @Test
     fun errorFocused() =
         hosannaComponent(section, "error_focused") { Kinds(ButtonState.Focused, filled = true, error = "Required") }
+
+    @Test
+    fun invalid() = hosannaComponent(section, "invalid") { Kinds(filled = true, invalid = true) }
 
     @Test
     fun disabled() = hosannaComponent(section, "disabled") { Kinds(filled = true, enabled = false) }

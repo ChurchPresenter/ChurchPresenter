@@ -2,9 +2,7 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,9 +17,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,9 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,19 +71,21 @@ import org.churchpresenter.calendar.model.recurrenceDates
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalDate
 import java.util.Locale
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material3.LocalContentColor
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.components.SegmentTrack
 import java.time.format.FormatStyle
 import java.time.format.DateTimeFormatter
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_remove
+import org.jetbrains.compose.resources.painterResource
 
 private val SHEET_WIDTH = 450.dp
-private val TARGET_HEIGHT = 30.dp
-private val COUNT_FIELD = 34.dp
-private val STEPPER_BUTTON = 14.dp
 private val PREVIEW_MAX = 130.dp
 private val PREVIEW_INDEX = 13.dp
 private const val CLASH_TINT = 0.14f
@@ -152,9 +147,14 @@ fun CopySheet(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                QuietButton(label = stringResource(Res.string.calendar_cancel), onClick = onDismiss)
-                PrimaryButton(
-                    label = if (once) {
+                StandardButton(
+                    text = stringResource(Res.string.calendar_cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = if (once) {
                         stringResource(Res.string.calendar_copy_paste)
                     } else {
                         stringResource(Res.string.calendar_copy_create, dates.size)
@@ -215,26 +215,13 @@ private fun PasteOn(selected: CopyTarget, onSelect: (CopyTarget) -> Unit) {
     Column {
         FieldLabel(stringResource(Res.string.calendar_copy_paste_on))
         Spacer(Modifier.height(6.dp))
-        // One segmented control, the same sunken track the app's other either/or choices sit on.
-        SegmentTrack(modifier = Modifier.fillMaxWidth().height(TARGET_HEIGHT)) {
-            CopyTarget.entries.forEach { option ->
-                val on = option == selected
-                SegmentTrackItem(
-                    selected = on,
-                    onClick = { onSelect(option) },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                ) {
-                    Text(
-                        text = targetLabel(option),
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-                        fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
-                        color = LocalContentColor.current,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
+        SegmentedButton(
+            options = CopyTarget.entries.map { SegmentedOption(targetLabel(it)) },
+            selectedIndex = CopyTarget.entries.indexOf(selected),
+            onSelectionChange = { onSelect(CopyTarget.entries[it]) },
+            modifier = Modifier.fillMaxWidth(),
+            fillWidth = true,
+        )
     }
 }
 
@@ -248,66 +235,38 @@ private fun targetLabel(target: CopyTarget): String = stringResource(
     }
 )
 
-/** `How many times`, as a number with a stacked up/down pair — the design's stepper. */
+/** `How many times`, as a number with its up/down pair. */
 @Composable
 private fun CountStepper(count: Int, onChange: (Int) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(Res.string.calendar_copy_how_many),
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.5.sp),
-            color = scheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .height(TARGET_HEIGHT)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .padding(start = 6.dp, end = 4.dp),
-        ) {
-            CompactTextField(
-                value = count.toString(),
-                onValueChange = { typed -> typed.toIntOrNull()?.let { onChange(it.coerceIn(1, MAX_REPEAT_COUNT)) } },
-                height = TARGET_HEIGHT - 4.dp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.width(COUNT_FIELD),
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                StepButton(
-                    icon = Icons.Filled.KeyboardArrowUp,
-                    description = stringResource(Res.string.calendar_count_up),
-                    enabled = count < MAX_REPEAT_COUNT,
-                ) {
-                    onChange(count + 1)
-                }
-                StepButton(Icons.Filled.KeyboardArrowDown, stringResource(Res.string.calendar_count_down), count > 1) {
-                    onChange(count - 1)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StepButton(
-    icon: ImageVector,
-    description: String,
-    enabled: Boolean,
-    onClick: () -> Unit,
-) {
-    Box(
-        Modifier
-            .size(width = STEPPER_BUTTON, height = STEPPER_BUTTON - 2.dp)
-            .clip(AppShape(3.dp))
-            .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            icon,
-            contentDescription = description,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else CARD_TINT),
-            modifier = Modifier.size(STEPPER_BUTTON),
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_remove),
+            contentDescription = stringResource(Res.string.calendar_count_down),
+            onClick = { onChange((count - 1).coerceAtLeast(1)) },
+            intent = ButtonIntent.Neutral,
+            enabled = count > 1,
+        )
+        // Controlled: the text is the count itself, held inside what a copy may repeat however
+        // it is typed, and anything that is not a digit is ignored.
+        TextField(
+            value = count.toString(),
+            onValueChange = { typed ->
+                typed.filter { it.isDigit() }.toIntOrNull()?.let { onChange(it.coerceIn(1, MAX_REPEAT_COUNT)) }
+            },
+            modifier = Modifier.width(COUNT_FIELD),
+        )
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_add),
+            contentDescription = stringResource(Res.string.calendar_count_up),
+            onClick = { onChange((count + 1).coerceAtMost(MAX_REPEAT_COUNT)) },
+            intent = ButtonIntent.Neutral,
+            enabled = count < MAX_REPEAT_COUNT,
         )
     }
 }
@@ -382,3 +341,5 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
         }
     }
 }
+
+private val COUNT_FIELD = 72.dp

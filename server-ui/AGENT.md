@@ -25,7 +25,7 @@ A real Gradle module of this build: `include(":server-ui")`, `implementation(pro
 Instance Link windows, `ScheduleSidebar` the status row, `CalendarManagerWindow` the invite, and
 `MainWindowScope` holds the `RemoteClientManager`.
 
-It takes `:server`, `:shared-ui`, `:strings`, `:settings`, `:theme`, `:calendar`,
+It takes `:server`, `:shared-ui`, `:strings`, `:settings`, `:theme`, `:composables`, `:calendar`,
 `:lower-third-engine` (which JSON files are lower thirds) and `:profiles` (`LocalSettingsDevMode`,
 which gates the other computers), and nothing of `:composeApp`'s. Its suites read the folder rows
 through `:profiles`' test fixtures.

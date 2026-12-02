@@ -152,7 +152,7 @@ class SettingsDialogTest {
 
     @Test
     fun `a new section takes the first swatch no section uses`() = withDialog { heard ->
-        onNodeWithText("Add a section name").performClick()
+        onNodeWithText("Add a section name").performScrollTo().performClick()
         waitForIdle()
         lastField().performTextInput("Youth")
         lastField().performKeyInput { pressKey(Key.Enter) }
@@ -177,7 +177,7 @@ class SettingsDialogTest {
 
     @Test
     fun `a blank section name adds nothing and closes the field`() = withDialog { heard ->
-        onNodeWithText("Add a section name").performClick()
+        onNodeWithText("Add a section name").performScrollTo().performClick()
         waitForIdle()
         val open = onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
         lastField().performClick()

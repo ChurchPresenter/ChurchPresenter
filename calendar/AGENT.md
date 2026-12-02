@@ -8,7 +8,7 @@ The **Calendar Manager**: every planned service, on a month grid, each with a ru
 from the Help menu beside the Song Library Manager. A real Gradle module of this build —
 `include(":calendar")`, `implementation(projects.calendar)`.
 
-It takes `:calendar-core` (its model), `:core-models`, `:theme` and `:show-control` (what an `obsScene` or `atemKey` cue comes to,
+It takes `:calendar-core` (its model), `:core-models`, `:theme`, `:composables` (its controls), `:icons` and `:show-control` (what an `obsScene` or `atemKey` cue comes to,
 `cueAsAction`, run by the app through `CalendarHost.runAction`), and nothing else of the app's.
 
 ## The one decision the rest of this module rests on
@@ -77,7 +77,7 @@ The rows below marked *core* are there; the rest are here.
 | `CueRunner.kt` | The automation engine over the live schedule and `fireCue` (the one place a cue becomes host calls); `CueFeed`, what has fired, is *core* |
 | `ServiceAutoLoader.kt` | Loads the service that is about to start into the Schedule tab, with the window closed |
 | `ui/Sheet.kt` | The dialog scaffold and the parts every dialog is built from |
-| `ui/Fields.kt` | `CompactTextField`, `FieldLabel` and the `commitOnExit` modifier |
+| `ui/Fields.kt` | `FieldLabel` and the `commitOnExit` modifier |
 | `ui/Metrics.kt` | The design's sizes and type, named once — `CalendarMetrics` for the panes, `SheetMetrics` for the dialogs |
 | `ui/ClockFormat.kt` | `LocalUse24HourClock`, the one place the clock format is read from |
 | `ui/ReorderState.kt` | Drag-to-reorder for the run of show, by row key |
@@ -118,15 +118,16 @@ The rows below marked *core* are there; the rest are here.
 - **Every mutation saves.** `CalendarState.commit` is the only place the document changes and the
   only place it is written, so "saved immediately" is true by construction rather than by every
   author remembering. Do not add a mutation that bypasses it.
-- **Never use Material 3's `OutlinedTextField` here.** It is ~56dp tall with a floating label and
-  its own padding; in these dense panes that makes a one-line entry taller than the chip row beside
-  it and turns every dialog into a form. `ui/Fields.kt`'s `CompactTextField` is what the design
-  specifies — roughly 30dp, one border, the label above it as separate text.
+- **Controls are `:composables`' kit** — `StandardButton`, `IconButton`, `TextField`, `Dropdown`,
+  `SegmentedButton`, `Switch`, `Checkbox`, `FilterChip`/`ActionChip`, `ListRow`, `Tooltip`. No
+  hand-built button, field or chip, and no Material 3 control; a look the kit lacks is added to the
+  kit as an option, not drawn here. What stays hand-built has no kit counterpart: the month grid's
+  day cells, a service's card, a run-of-show row's frame, the date field and the section swatches.
 - **Every dialog goes through `SheetScaffold`.** The three of them have to agree on the header, the
-  tab strip, the row card and the footer rule; building each out of whatever M3 offered is exactly
+  row card and the footer rule; building each out of whatever M3 offered is exactly
   what made them drift apart the first time.
 - **An in-place edit commits on exit, never per keystroke** — `Modifier.commitOnExit`. Two traps it
-  exists for: `onFocusChanged` fires once with `isFocused=false` as a field *attaches*, which closes
+  exists for: `onFocusChanged` fires once with `hasFocus=false` as a field *attaches*, which closes
   an editor the instant it opens if acted on; and every commit rewrites `calendar.json`, so writing
   per character writes the file a dozen times for one duration.
 - **Run-of-show list keys are the row id alone, never the index.** Drag-to-reorder needs a key that

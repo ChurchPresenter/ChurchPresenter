@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,7 +46,19 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raisedHover
+import org.churchpresenter.theme.raised
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_edit
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /** The selected day's heading — `Sunday, 20 September 2026`, in the machine's own locale. */
 private val DAY_HEADING: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
@@ -124,28 +134,11 @@ fun DayPane(
 
 @Composable
 internal fun AddServiceButton(onClick: () -> Unit) {
-    val accent = elevationPalette().accent
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier
-            .height(CalendarMetrics.addServiceButtonHeight)
-            .raisedKey(CalendarMetrics.buttonRadius, accent, onClick = onClick)
-            .padding(horizontal = 11.dp),
-    ) {
-        Icon(
-            Icons.Filled.Add,
-            contentDescription = null,
-            tint = accent.ink,
-            modifier = Modifier.size(13.dp),
-        )
-        Text(
-            text = stringResource(Res.string.calendar_add_service),
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = FontWeight.Bold,
-            color = accent.ink,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.calendar_add_service),
+        onClick = onClick,
+        icon = painterResource(IconRes.drawable.ic_add),
+    )
 }
 
 @Composable
@@ -184,7 +177,7 @@ private fun ServiceChip(
     Row(
         modifier = Modifier
             .height(CalendarMetrics.serviceChipHeight)
-            .raisedHover(shape, fill, palette, lift = 2.dp),
+            .raised(shape, fill, palette, lift = 2.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -201,14 +194,26 @@ private fun ServiceChip(
                     .background(kindColor(kind))
             )
             Column {
-                Text(
-                    text = service.name,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    color = ink,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // The bold name, drawn clear underneath, holds the chip at its selected width, so
+                // picking a service does not shift the chips beside it.
+                Box {
+                    Text(
+                        text = service.name,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Transparent,
+                        maxLines = 1,
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
+                    Text(
+                        text = service.name,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
@@ -240,26 +245,21 @@ private fun ServiceChip(
             }
         }
         Box(Modifier.width(1.dp).fillMaxHeight().background(border))
-        Hint(stringResource(Res.string.calendar_edit_service)) {
-            Box(
-                Modifier
-                    .width(EDIT_TAIL_WIDTH)
-                    .fillMaxHeight()
-                    .clickable(onClick = onEdit),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    Icons.Filled.Edit,
+        Box(Modifier.fillMaxHeight().padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+            Tooltip(stringResource(Res.string.calendar_edit_service)) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_edit),
                     contentDescription = stringResource(Res.string.calendar_edit_service),
-                    tint = ink,
-                    modifier = Modifier.size(13.dp),
+                    onClick = onEdit,
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
                 )
             }
         }
     }
 }
 
-private val EDIT_TAIL_WIDTH = 26.dp
 private const val META_ALPHA = 0.8f
 private const val DIVIDER_ALPHA = 0.18f
 private val REPEAT_MARK = 9.dp

@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.itemsIndexed
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -36,7 +34,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -100,8 +97,20 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.History
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalTime
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.hosanna.composables.field.TextField
 
 private const val ROW_ALPHA = 0.45f
 private const val BADGE_ALPHA = 0.18f
@@ -338,7 +347,7 @@ private fun RunRow(
         // shown once the plan agrees -- the chip is a suggestion, and a suggestion already taken
         // is noise.
         if (measuredSeconds != null && measuredSeconds != plannedSeconds) {
-            Hint(stringResource(Res.string.calendar_usually_tip, formatDuration(measuredSeconds))) {
+            Tooltip(stringResource(Res.string.calendar_usually_tip, formatDuration(measuredSeconds))) {
                 RowChip(
                     text = stringResource(Res.string.calendar_usually, formatDuration(measuredSeconds)),
                     icon = Icons.Filled.History,
@@ -389,7 +398,7 @@ private fun TimingChips(
         )
     }
     if (timing.followsPrevious && !timing.startsOnItsOwn()) {
-        Hint(
+        Tooltip(
             stringResource(
                 if (stranded) Res.string.calendar_timing_follows_stranded else Res.string.calendar_timing_follows_hint
             )
@@ -403,7 +412,7 @@ private fun TimingChips(
         }
     }
     if (timing.startsOnItsOwn()) {
-        Hint(clockText(timing.startAt, LocalUse24HourClock.current)) {
+        Tooltip(clockText(timing.startAt, LocalUse24HourClock.current)) {
             RowChip(
                 text = startOffsetLabel(timing.startAt, serviceStartTime),
                 icon = Icons.Filled.Bolt,
@@ -416,35 +425,13 @@ private fun TimingChips(
 
 @Composable
 private fun RowChip(text: String, icon: ImageVector?, tone: Color, onClick: () -> Unit) {
-    // A raised key: the danger key when the tone is the error red (whose raw red is under 4.5:1 on
-    // a dark key), the neutral key otherwise with the tone kept on the icon.
-    val palette = elevationPalette()
-    val fill = if (tone == MaterialTheme.colorScheme.error) palette.danger else palette.key
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
-        modifier = Modifier
-            .height(CalendarMetrics.rowAction)
-            .raisedKey(CalendarMetrics.smallRadius, fill, onClick = onClick)
-            .padding(horizontal = 6.dp),
-    ) {
-        if (icon != null) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = if (fill == palette.danger) fill.ink else tone,
-                modifier = Modifier.size(9.dp),
-            )
-        }
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-            fontWeight = FontWeight.Bold,
-            color = fill.ink,
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
+    ActionChip(
+        label = text,
+        onClick = onClick,
+        icon = icon?.let { rememberVectorPainter(it) },
+        size = ChipSize.Small,
+        color = if (tone == MaterialTheme.colorScheme.error) ChipColor.Live else ChipColor.Neutral,
+    )
 }
 
 @Composable
@@ -454,27 +441,15 @@ private fun RowAction(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    Hint(description) {
-        Box(
-            Modifier
-                .size(CalendarMetrics.rowAction)
-                .then(
-                    if (enabled) {
-                        Modifier.raisedKey(CalendarMetrics.smallRadius, elevationPalette().key, onClick = onClick)
-                    } else {
-                        Modifier.clip(CalendarMetrics.smallRadius).clickable(enabled = false, onClick = onClick)
-                    }
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                icon,
-                contentDescription = description,
-                tint = scheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else DIM_ALPHA * 0.6f),
-                modifier = Modifier.size(11.dp),
-            )
-        }
+    Tooltip(description) {
+        IconButton(
+            icon = rememberVectorPainter(icon),
+            contentDescription = description,
+            onClick = onClick,
+            size = IconButtonSize.Small,
+            intent = ButtonIntent.Neutral,
+            enabled = enabled,
+        )
     }
 }
 
@@ -585,7 +560,7 @@ private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
     var editing by remember { mutableStateOf(false) }
 
     if (!editing) {
-        Hint(stringResource(Res.string.calendar_duration_tip)) {
+        Tooltip(stringResource(Res.string.calendar_duration_tip)) {
             Box(
                 Modifier
                     .height(CalendarMetrics.rowAction)
@@ -621,82 +596,47 @@ private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
-    Box(
-        Modifier
+    TextField(
+        value = text,
+        onValueChange = { text = it },
+        modifier = Modifier
             .width(CalendarMetrics.durationFieldWidth)
-            .height(20.dp)
-            .clip(CalendarMetrics.smallRadius)
-            .background(scheme.surface)
-            .border(1.dp, scheme.primary, CalendarMetrics.smallRadius)
-            .padding(horizontal = 4.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (text.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.calendar_duration_hint),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.5.sp),
-                color = scheme.onSurfaceVariant.copy(alpha = HINT_ALPHA),
-            )
-        }
-        BasicTextField(
-            value = text,
-            onValueChange = { text = it },
-            singleLine = true,
-            textStyle = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 9.5.sp,
-                color = scheme.onSurface,
-                textAlign = TextAlign.Center,
-            ),
-            cursorBrush = SolidColor(scheme.onSurface),
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusRequester(focusRequester)
-                .onFocusChanged { focus ->
-                    if (focus.isFocused) {
-                        everFocused = true
-                    } else if (everFocused) {
-                        finish(commit = true)
-                    }
+            .focusRequester(focusRequester)
+            .onFocusChanged { focus ->
+                if (focus.hasFocus) {
+                    everFocused = true
+                } else if (everFocused) {
+                    finish(commit = true)
                 }
-                .onPreviewKeyEvent { event ->
-                    when {
-                        event.type != KeyEventType.KeyDown -> false
-                        event.key == Key.Enter || event.key == Key.NumPadEnter -> {
-                            finish(commit = true)
-                            true
-                        }
-                        event.key == Key.Escape -> {
-                            finish(commit = false)
-                            true
-                        }
-                        else -> false
+            }
+            .onPreviewKeyEvent { event ->
+                when {
+                    event.type != KeyEventType.KeyDown -> false
+                    event.key == Key.Enter || event.key == Key.NumPadEnter -> {
+                        finish(commit = true)
+                        true
                     }
-                },
-        )
-    }
+                    event.key == Key.Escape -> {
+                        finish(commit = false)
+                        true
+                    }
+                    else -> false
+                }
+            },
+        placeholder = stringResource(Res.string.calendar_duration_hint),
+    )
 }
 
 /** The full-width sunken well pinned under the run of show — a click or a drop adds an item. */
 @Composable
 internal fun AddItemButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
-        modifier = modifier
-            .fillMaxWidth()
-            .height(32.dp)
-            .sunken(CalendarMetrics.rowRadius, elevationPalette())
-            .clickable(onClick = onClick),
-    ) {
-        Icon(Icons.Filled.Add, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(13.dp))
-        Text(
-            text = stringResource(Res.string.calendar_add_item),
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = FontWeight.Bold,
-            color = scheme.primary,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.calendar_add_item),
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        hierarchy = ButtonHierarchy.Tertiary,
+        icon = painterResource(IconRes.drawable.ic_add),
+    )
 }
 
 /**
@@ -748,26 +688,15 @@ fun NoServicesPane(
         Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             AddServiceButton(onClick = onAddService)
             if (copyLabel != null) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .height(CalendarMetrics.addServiceButtonHeight)
-                        .raisedKey(CalendarMetrics.buttonRadius, elevationPalette().key, onClick = onCopyLast)
-                        .padding(horizontal = 13.dp),
-                ) {
-                    Text(
-                        text = stringResource(Res.string.calendar_copy_last, copyLabel),
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-                        fontWeight = FontWeight.Bold,
-                        color = elevationPalette().key.ink,
-                        // The label carries a service name somebody typed, so it has no natural
-                        // length limit — cap it rather than let one long name stretch the button
-                        // past the pane.
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = COPY_LABEL_MAX),
-                    )
-                }
+                // The label carries a service name somebody typed, so it has no natural length
+                // limit -- cap it rather than let one long name stretch the button past the pane.
+                StandardButton(
+                    text = stringResource(Res.string.calendar_copy_last, copyLabel),
+                    onClick = onCopyLast,
+                    modifier = Modifier.widthIn(max = COPY_LABEL_MAX),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
     }

@@ -1,8 +1,5 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.material3.minimumInteractiveComponentSize
-import org.churchpresenter.theme.components.toggleRow
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,11 +10,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,10 +42,21 @@ import org.churchpresenter.calendar.model.PdfExportSettings
 import org.churchpresenter.calendar.model.SectionStyle
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
 
 private val LOGO_PREVIEW = 44.dp
 private val TEXT_FIELD = 300.dp
-private val FIELD_HEIGHT = 29.dp
 
 @Composable
 internal fun ExportTab(
@@ -88,28 +94,19 @@ internal fun ExportTab(
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         sections.forEach { section ->
-            val staffOnly = settings.isStaffOnly(section.name)
-            val staffInteraction = remember { MutableInteractionSource() }
-            SettingCard(
-                modifier = Modifier.toggleRow(
-                    checked = staffOnly,
-                    onCheckedChange = { onChange(settings.withStaffOnly(section.name, it)) },
-                    interaction = staffInteraction,
-                ),
-                verticalPadding = 5.dp,
-            ) {
+            SettingCard(verticalPadding = 5.dp) {
                 Box(
                     Modifier
                         .size(12.dp)
                         .clip(AppShape(3.dp))
                         .background(parseHex(section.colorHex))
                 )
-                CardText(title = section.name, subtitle = null)
-                RaisedSwitch(
-                    checked = staffOnly,
-                    onCheckedChange = null,
-                    interactionSource = staffInteraction,
-                    modifier = Modifier.minimumInteractiveComponentSize(),
+                Switch(
+                    checked = settings.isStaffOnly(section.name),
+                    onCheckedChange = { onChange(settings.withStaffOnly(section.name, it)) },
+                    label = section.name,
+                    modifier = Modifier.weight(1f),
+                    layout = SwitchLayout.Row,
                 )
             }
         }
@@ -148,20 +145,22 @@ private fun LogoRow(path: String, onChoose: () -> Unit, onRemove: () -> Unit) {
                 File(path).name
             } + " · " + stringResource(Res.string.calendar_export_logo_sub),
         )
-        QuietButton(
-            label = stringResource(Res.string.calendar_export_logo_choose),
+        StandardButton(
+            text = stringResource(Res.string.calendar_export_logo_choose),
             onClick = onChoose,
-            height = SheetMetrics.rowButton,
-            accent = true,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Default,
         )
         if (path.isNotBlank()) {
-            SmallIconButton(
-                icon = Icons.Filled.Close,
-                description = stringResource(Res.string.calendar_export_logo_remove),
-                onClick = onRemove,
-                destructive = true,
-                size = SheetMetrics.rowButton,
-            )
+            Tooltip(stringResource(Res.string.calendar_export_logo_remove)) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.calendar_export_logo_remove),
+                    onClick = onRemove,
+                    size = IconButtonSize.Small,
+                    intent = ButtonIntent.Critical,
+                )
+            }
         }
     }
 }
@@ -172,10 +171,9 @@ private fun TextRow(title: String, value: String, onCommit: (String) -> Unit) {
     SettingCard {
         CardText(title = title, subtitle = null)
         key(value) {
-            CompactTextField(
+            TextField(
                 value = draft,
                 onValueChange = { draft = it },
-                height = FIELD_HEIGHT,
                 modifier = Modifier
                     .width(TEXT_FIELD)
                     .commitOnExit(draft != value) { onCommit(draft) },

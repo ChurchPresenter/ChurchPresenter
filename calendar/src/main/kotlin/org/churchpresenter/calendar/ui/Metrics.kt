@@ -40,7 +40,7 @@ object CalendarMetrics {
 
     /** The same column when times carry `AM`/`PM`, which `10:00` alone was sized for. */
     val rowTimeColumnWide = 58.dp
-    val durationFieldWidth = 44.dp
+    val durationFieldWidth = 72.dp
 
     val dayCellRadius = AppShape(7.dp)
     val rowRadius = AppShape(9.dp)

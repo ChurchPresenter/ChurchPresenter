@@ -6,8 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -86,9 +87,12 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Medium,
             )
-            RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.close), style = MaterialTheme.typography.labelSmall)
-            }
+            StandardButton(
+                text = stringResource(Res.string.close),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -114,9 +118,12 @@ internal fun CalendarInviteFailedContent(status: CalendarSyncStatus, onDismiss: 
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.error,
             )
-            RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.close), style = MaterialTheme.typography.labelSmall)
-            }
+            StandardButton(
+                text = stringResource(Res.string.close),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }

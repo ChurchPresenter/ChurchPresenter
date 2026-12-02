@@ -19,13 +19,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -94,7 +92,13 @@ import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalTime
-import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * The Calendar Manager.
@@ -577,7 +581,7 @@ private fun Header(
             SyncCountdown(nextSyncAt)
         }
         if (onExport != null) {
-            ExportSplitButton(audience = exportAudience, height = HEADER_BUTTON, onExport = onExport)
+            ExportSplitButton(audience = exportAudience, onExport = onExport)
         }
         if (onInvite != null) {
             HeaderButton(
@@ -601,27 +605,13 @@ private fun HeaderButton(
     onClick: () -> Unit,
     icon: ImageVector? = null,
 ) {
-    val key = elevationPalette().key
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-        modifier = Modifier
-            .height(HEADER_BUTTON)
-            .raisedKey(CalendarMetrics.buttonRadius, key, onClick = onClick)
-            .padding(horizontal = 12.dp),
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = key.ink, modifier = Modifier.size(13.dp))
-        }
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = FontWeight.SemiBold,
-            color = key.ink,
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
+    StandardButton(
+        text = label,
+        onClick = onClick,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = icon?.let { rememberVectorPainter(it) },
+    )
 }
 
 /**
@@ -649,35 +639,19 @@ private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?
             modifier = Modifier.weight(1f),
         )
         if (onClose != null) {
-            QuietButton(
-                label = stringResource(Res.string.calendar_close),
+            StandardButton(
+                text = stringResource(Res.string.calendar_close),
                 onClick = onClose,
-                height = CalendarMetrics.addServiceButtonHeight,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
             )
         }
         if (onLoad == null) return@Row
-        val accent = elevationPalette().accent
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier
-                .height(CalendarMetrics.addServiceButtonHeight)
-                .raisedKey(CalendarMetrics.buttonRadius, accent, onClick = onLoad)
-                .padding(horizontal = 13.dp),
-        ) {
-            Icon(
-                Icons.AutoMirrored.Filled.PlaylistAdd,
-                contentDescription = null,
-                tint = accent.ink,
-                modifier = Modifier.size(15.dp),
-            )
-            Text(
-                text = stringResource(Res.string.calendar_load_into_schedule),
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-                fontWeight = FontWeight.Bold,
-                color = accent.ink,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.calendar_load_into_schedule),
+            onClick = onLoad,
+            icon = painterResource(IconRes.drawable.ic_playlist_add),
+        )
     }
 }
 
@@ -724,13 +698,17 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                 color = scheme.onErrorContainer,
             )
         }
-        GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.calendar_dismiss)) }
+        StandardButton(
+            text = stringResource(Res.string.calendar_dismiss),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 
 private val HEADER_HEIGHT = 52.dp
 private val HEADER_BADGE = 30.dp
-private val HEADER_BUTTON = 28.dp
 private const val BADGE_TINT = 0.16f
 
 private val TOAST_MARGIN = 14.dp

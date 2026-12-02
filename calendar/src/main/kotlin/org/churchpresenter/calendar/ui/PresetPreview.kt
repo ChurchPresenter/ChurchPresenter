@@ -61,6 +61,9 @@ import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.net.URI
 import java.time.LocalTime
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** How many pictures or slides a preview shows -- the first ten, and it says so. */
 const val PREVIEW_CAP: Int = 10
@@ -264,11 +267,11 @@ private fun VideoPreview(item: ScheduleItem.MediaItem, sources: PreviewSources) 
             SkeletonBox(Modifier.fillMaxSize())
             player(file.absolutePath, Modifier.fillMaxSize())
         } else {
-            QuietButton(
-                label = stringResource(Res.string.calendar_preview_play_again),
+            StandardButton(
+                text = stringResource(Res.string.calendar_preview_play_again),
                 onClick = { run++ },
-                height = SheetMetrics.smallButton,
-                accent = true,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Default,
             )
         }
     }

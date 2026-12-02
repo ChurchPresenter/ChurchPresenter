@@ -22,6 +22,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 
 /**
  * The small pieces the sheets are built from, each on its own: how a pinned start reads against
@@ -71,7 +73,9 @@ class SmallPartsTest {
             )
         }
         assertTrue(shows("Choruses"))
-        assertTrue(shows("0"))
+        onAllNodesWithText("Choruses")[0].performClick()
+        waitForIdle()
+        assertTrue(shows("0"), "named in the menu, with no songs")
     }
 
     @Test
