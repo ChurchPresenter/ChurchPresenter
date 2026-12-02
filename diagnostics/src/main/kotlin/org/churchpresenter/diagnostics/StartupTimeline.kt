@@ -1,12 +1,12 @@
 package org.churchpresenter.diagnostics
 
-import com.sun.management.HotSpotDiagnosticMXBean
 import java.io.File
 import java.lang.management.ManagementFactory
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import javax.management.ObjectName
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val BYTES_PER_GB = 1024.0 * 1024.0 * 1024.0
@@ -97,10 +97,26 @@ internal fun archiveStatus(
     return ArchiveStatus(named?.let { redactHome(it, home) }, named?.let(exists), sharingActive)
 }
 
-/** Whether the JVM has class sharing on; null when it cannot be read. False after an archive failed to map. */
-private fun sharingActive(): Boolean? = runCatching {
-    ManagementFactory.getPlatformMXBean(HotSpotDiagnosticMXBean::class.java)
-        .getVMOption("UseSharedSpaces").value.toBooleanStrict()
+/**
+ * Whether the JVM mapped a class-sharing archive, from the text of its `VM.info` report: true after a
+ * mapped archive, false when it was named but missing, refused or never given. Null when the text says
+ * neither. (`UseSharedSpaces` is not a VM option on JDK 21, so the flag cannot be read.)
+ */
+internal fun classSharingIn(vmInfo: String): Boolean? = when {
+    vmInfo.contains("CDS archive(s) not mapped") || vmInfo.contains("CDS: off") -> false
+    vmInfo.contains("CDS archive(s) mapped at") || vmInfo.contains("CDS: on") -> true
+    else -> null
+}
+
+/**
+ * What the JVM says about class sharing, through its diagnostic command. Takes 100 to 250 ms, most of it
+ * the management interface starting, so it is read off the launch's own thread.
+ */
+internal fun classSharingActive(): Boolean? = runCatching {
+    val name = ObjectName("com.sun.management:type=DiagnosticCommand")
+    val text = ManagementFactory.getPlatformMBeanServer()
+        .invoke(name, "vmInfo", arrayOf<Any?>(null), arrayOf(Array<String>::class.java.name))
+    classSharingIn(text.toString())
 }.getOrNull()
 
 private fun processCpuMs(): Long? = runCatching {
@@ -217,6 +233,13 @@ class StartupTimelineRecorder(
         write()
     }
 
+    /** What the JVM said about class sharing ([classSharingActive]); returns the archive's standing now. */
+    fun sharingKnown(active: Boolean?): ArchiveStatus? = synchronized(this) {
+        machine = machine?.let { it.copy(archive = it.archive?.copy(sharingActive = active)) }
+        write()
+        machine?.archive
+    }
+
     /** The main window has drawn: the sampler stops and the report is final. */
     fun finish(name: String): Unit = synchronized(this) {
         drawn = true
@@ -225,12 +248,12 @@ class StartupTimelineRecorder(
     }
 
     /** What this launch has written so far, or null before [start]. */
-    fun text(): String? = synchronized(this) { current() }
-
-    private fun current(): String? = machine?.let {
-        val startedAt = Instant.ofEpochMilli(jvmStartMs()).atZone(zone)
-        val started = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(startedAt)
-        report(it, marks.toList(), samples.toList(), facts.toMap(), started)
+    fun text(): String? = synchronized(this) {
+        machine?.let {
+            val startedAt = Instant.ofEpochMilli(jvmStartMs()).atZone(zone)
+            val started = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(startedAt)
+            report(it, marks.toList(), samples.toList(), facts.toMap(), started)
+        }
     }
 
     /** Notes where the `main` and event threads are, once. */
@@ -263,7 +286,7 @@ class StartupTimelineRecorder(
 
     private fun write() {
         val target = file ?: return
-        val now = current() ?: return
+        val now = text() ?: return
         runCatching {
             target.absoluteFile.parentFile?.mkdirs()
             target.writeText((listOf(now) + earlierLaunches).joinToString("\n$LAUNCH_SEPARATOR\n"))
@@ -299,7 +322,9 @@ object StartupTimeline {
         val info = machine(version)
         recorder.start(file, info)
         recorder.startSampling()
-        warnIfNotMapped(info.archive)
+        Thread({
+            warnIfNotMapped(recorder.sharingKnown(classSharingActive()))
+        }, "startup-class-sharing").apply { isDaemon = true }.start()
     }
 
     /**
@@ -329,7 +354,7 @@ object StartupTimeline {
             maxHeapMb = Runtime.getRuntime().maxMemory() / BYTES_PER_MB,
             launcherMs = processStart?.let { (jvmStart - it).coerceAtLeast(0) },
             jvmOptions = redactHome(options.joinToString(" "), home),
-            archive = archiveStatus(options, home, sharingActive()) { path ->
+            archive = archiveStatus(options, home, null) { path ->
                 File(path).takeIf { it.isFile }?.length()
             },
         )

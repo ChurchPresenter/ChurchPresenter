@@ -331,4 +331,25 @@ class StartupTimelineTest {
         assertTrue(text.contains("object fact: object value"))
         assertTrue(text.contains("main window drew its first frame"))
     }
+
+    @Test
+    fun `class sharing is read from what the JVM says about its archives`() {
+        assertEquals(true, classSharingIn("a\nCDS archive(s) mapped at: [0x1-0x2-0x2), size 5\nCDS: on\n"))
+        assertEquals(false, classSharingIn("a\nCDS archive(s) not mapped\nCDS: off\n"))
+        assertEquals(true, classSharingIn("CDS: on"))
+        assertEquals(false, classSharingIn("CDS: off"))
+        assertNull(classSharingIn("nothing about it"))
+        assertNotNull(classSharingActive())
+    }
+
+    @Test
+    fun `the answer about class sharing is added to the header when it arrives`() {
+        val recorder = recorder()
+        recorder.start(File(dir, "r.txt"), machine.copy(archive = ArchiveStatus("x.jsa", 5L, null)))
+        assertTrue(recorder.text().orEmpty().contains("class sharing active: unknown"))
+        assertEquals(true, recorder.sharingKnown(false)?.notMapped)
+        assertTrue(recorder.text().orEmpty().contains("class sharing active: no"))
+        assertEquals(false, recorder.sharingKnown(true)?.notMapped)
+        assertNull(recorder().sharingKnown(true))
+    }
 }
