@@ -49,6 +49,7 @@ import java.lang.management.ManagementFactory
 import java.lang.management.MemoryMXBean
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import androidx.compose.foundation.layout.fillMaxSize
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val REFRESH_INTERVAL_MS = 1000L
@@ -180,7 +181,7 @@ internal fun MemoryMonitorDialogContent(
 ) {
     val usedFraction = if (heapMax > 0) (heapUsed.toFloat() / heapMax.toFloat()).coerceIn(0f, 1f) else 0f
 
-    Surface(modifier = Modifier.fillMaxWidth()) {
+    Surface(modifier = Modifier.fillMaxSize()) {
         // Scrolls as a floor, not as the plan: at 440dp this window opened with the bottom 26dp of
         // its own content cut off as soon as text grew — 414dp of readings in a 440dp window is 6%
         // of slack, and OS font scaling past ~1.06x spent it. The height below is set so nothing
