@@ -266,4 +266,14 @@ class MacroBuilderModelTest {
         model.delete("m2")
         assertEquals(RemovedStep("m3", 0, Action.NextItem), model.removed)
     }
+
+    @Test
+    fun `undo does nothing once the macro its step came from is gone`() {
+        val model = MacroBuilderModel(macros(1), startNew = false)
+        model.removed = RemovedStep("gone", 0, Action.NextItem)
+        model.undoRemove()
+        assertNull(model.removed)
+        assertEquals(listOf("m1"), model.drafts.map { it.id })
+        assertEquals(emptyList(), model.drafts.single().actions)
+    }
 }

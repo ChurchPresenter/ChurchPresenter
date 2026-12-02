@@ -207,6 +207,8 @@ class RowActionStepFieldsTest {
             ),
             save(seen),
         )
+        type("Seconds a picture", "x")
+        assertEquals(null, (save(seen)[2] as Action.PlaySlideshow).interval)
         type("Seconds a picture", "0")
         type("Transition (ms)", "")
         pick("Animation", "As set in the tab")
@@ -352,7 +354,8 @@ class RowActionStepFieldsTest {
             val inputs = onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
             onAllNodes(hasContentDescription("Choose Color"))[0].performMouseInput { click(center) }
             waitForIdle()
-            assertTrue(onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size > inputs, "the picker opens with its hex")
+            val opened = onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
+            assertTrue(opened > inputs, "the picker opens with its hex")
         }
 
     @Test
@@ -381,6 +384,9 @@ class RowActionStepFieldsTest {
                 ),
                 save(seen),
             )
+            type("Size (blank keeps)", "x")
+            val size = (save(seen).single() as Action.AnnouncementFont).size
+            assertEquals(null, size, "a size that is no number keeps the tab's")
             type("Size (blank keeps)", "0")
             onNodeWithContentDescription("Bold").performClick()
             waitForIdle()
@@ -390,6 +396,29 @@ class RowActionStepFieldsTest {
                 save(seen),
             )
         }
+
+    @Test
+    fun `italic and underline switched back off keep the tab's`() =
+        editor(listOf(Action.AnnouncementFont(italic = true, underline = true))) { seen ->
+            onNodeWithContentDescription("Italic").performClick()
+            onNodeWithContentDescription("Underline").performClick()
+            waitForIdle()
+            assertEquals(listOf(Action.AnnouncementFont()), save(seen))
+        }
+
+    @Test
+    fun `an alignment the buttons do not offer leaves none picked until one is`() =
+        editor(listOf(Action.AnnouncementAlignment("Justify"))) { seen ->
+            onNodeWithContentDescription("Align Left").performClick()
+            waitForIdle()
+            assertEquals(listOf(Action.AnnouncementAlignment("Left")), save(seen))
+        }
+
+    @Test
+    fun `a media volume within range is taken as typed`() = editor(listOf(Action.MediaVolume(10))) { seen ->
+        type("Volume (0–100)", "40")
+        assertEquals(listOf(Action.MediaVolume(40)), save(seen))
+    }
 
     @Test
     fun `the draft starts over when the row's actions change`() = runComposeUiTest {

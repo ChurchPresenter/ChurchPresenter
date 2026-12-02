@@ -108,7 +108,7 @@ class MacroStripTest {
     fun `a key and the pen name themselves in a tooltip under the pointer`() =
         strip(MacroDeckRuns(null, null, null)) {
             hover(text(Res.string.macros_deck_run, "Walk in"))
-            onNodeWithText("Walk in  ·  ⌃⌥1").assertExists()
+            onNodeWithText("⌃⌥1").assertExists()
             hover(text(Res.string.macros_deck_run, "Sermon"))
             onNodeWithText("Sermon").assertExists()
             hover(text(Res.string.macros_deck_open_builder))
@@ -133,6 +133,14 @@ class MacroStripTest {
                 .assertExists()
             onNodeWithText(text(Res.string.macros_deck_stop)).performClick()
             assertEquals(1, seen.stopped)
+        }
+
+    @Test
+    fun `a note a running macro shows takes the place of its step's name`() =
+        strip(MacroDeckRuns(MacroRunStatus("walk", 0, 3), null, null, note = "Pastor to the front")) {
+            onNodeWithText("Pastor to the front").assertExists()
+            onNodeWithText("${text(Res.string.action_wait)}: ${text(Res.string.action_wait_seconds, "2")}")
+                .assertDoesNotExist()
         }
 
     @Test

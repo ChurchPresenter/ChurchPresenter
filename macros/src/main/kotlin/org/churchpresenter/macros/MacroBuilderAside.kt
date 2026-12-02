@@ -194,13 +194,14 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
                     modifier = Modifier.padding(start = 20.dp, top = 2.dp, bottom = 6.dp),
                 ) {
                     kinds.forEach { kind ->
-                        HintTooltip(stringResource(kind.hint)) {
+                        val label = stringResource(kind.label)
+                        Tooltip(text = stringResource(kind.hint)) {
                             if (kind == ActionKind.SELECT_TAB) {
-                                TabChip(stringResource(kind.label), onAddAction)
+                                TabChip(label, onAddAction)
                             } else {
-                                val label = stringResource(kind.label)
-                                val add = stringResource(Res.string.macro_builder_add_action, label)
-                                LibraryChip(label, add) { onAdd(kind) }
+                                LibraryChip(label, stringResource(Res.string.macro_builder_add_action, label)) {
+                                    onAdd(kind)
+                                }
                             }
                         }
                     }
@@ -251,10 +252,6 @@ private fun FoldHeader(
         Text(count, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.outline)
     }
 }
-
-/** What a library chip does, in the app's tooltip once the pointer rests on it. */
-@Composable
-private fun HintTooltip(hint: String, content: @Composable () -> Unit) = Tooltip(text = hint, content = content)
 
 /** The Switch tab chip: it opens the tabs, and the one picked is added as a step showing it. */
 @Composable

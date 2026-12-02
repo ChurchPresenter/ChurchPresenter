@@ -131,6 +131,15 @@ class ScheduleRowActionsTest {
     }
 
     @Test
+    fun `a row's actions with nothing to run them still present its content`() {
+        val vm = vm()
+        vm.setActions("s1", obs)
+        val seen = mutableListOf<Presenting>()
+        vm.presentItem(song, onPresenting = { seen += it })
+        assertEquals(listOf(Presenting.LYRICS), seen)
+    }
+
+    @Test
     fun `the tab's actions read every row's actions`() {
         val vm = vm()
         vm.setActions("s1", obs)

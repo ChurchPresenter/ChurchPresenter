@@ -1,8 +1,6 @@
 package org.churchpresenter.macros
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -31,10 +29,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.theme.components.ControlTooltip
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 
@@ -43,7 +39,6 @@ import org.churchpresenter.theme.raised
  * initials when it has none), a bar that fills as a run goes through its steps, and its name and
  * shortcut in a tooltip.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 @Suppress("LongParameterList")
 fun MacroStripKey(
@@ -58,16 +53,7 @@ fun MacroStripKey(
     clickLabel: String,
     modifier: Modifier = Modifier,
 ) {
-    val tip = if (keyLabel.isBlank()) name else "$name  ·  $keyLabel"
-    TooltipArea(
-        tooltip = { ControlTooltip(tip) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.TopCenter,
-            alignment = Alignment.TopCenter,
-            offset = DpOffset(0.dp, -TOOLTIP_GAP),
-        ),
-        modifier = modifier,
-    ) {
+    Tooltip(text = name, shortcut = keyLabel.ifBlank { null }, modifier = modifier) {
         StripKeyFace(name, icon, color, background, progress, onClick, clickLabel)
     }
 }
@@ -156,7 +142,6 @@ internal fun initials(name: String): String {
 /** How big a key on the Macros strip is. */
 val STRIP_KEY_SIZE: Dp = 48.dp
 
-private val TOOLTIP_GAP = 6.dp
 private const val RUNNING_TINT = 0.55f
 private const val LED_OFF = 0.45f
 private const val TRACK_ALPHA = 0.35f

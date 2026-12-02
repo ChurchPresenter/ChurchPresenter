@@ -25,6 +25,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import org.churchpresenter.strings.generated.resources.macro_builder_untitled
+import org.churchpresenter.strings.generated.resources.macro_builder_drag_step
 import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
@@ -279,6 +281,54 @@ class MacroBuilderContentTest {
     }
 
     @Test
+    fun `dragging a macro down the list drops it where it is let go, and a step moves the same way`() =
+        builder { model, _ ->
+            val rowPitch = with(density) { 38.dp.toPx() }
+            listRow("Walk in").performTouchInput {
+                down(center)
+                repeat(DRAG_STEPS) { moveBy(Offset(0f, rowPitch * 6 / DRAG_STEPS)) }
+                up()
+            }
+            waitForIdle()
+            assertEquals(listOf("sermon", "outro", "walk"), model.drafts.map { it.id })
+            model.select("walk")
+            waitForIdle()
+            val stepPitch = with(density) { 58.dp.toPx() }
+            val handle = text(Res.string.macro_builder_drag_step, 1)
+            onNodeWithContentDescription(handle, useUnmergedTree = true).performTouchInput {
+                down(center)
+                repeat(DRAG_STEPS) { moveBy(Offset(0f, stepPitch * 1.5f / DRAG_STEPS)) }
+                up()
+            }
+            waitForIdle()
+            assertEquals(listOf<Action>(Action.NextItem, Action.Wait(2.6)), model.selected?.actions)
+        }
+
+    @Test
+    fun `an untitled macro's right-click menu calls it untitled`() =
+        builder(macros = listOf(Macro("blank", ""))) { _, _ ->
+            val untitled = text(Res.string.macro_builder_untitled)
+            val before = onAllNodesWithText(untitled).fetchSemanticsNodes().size
+            listRow(untitled).performMouseInput { rightClick() }
+            waitForIdle()
+            assertEquals(before + 1, onAllNodesWithText(untitled).fetchSemanticsNodes().size, "the menu's header")
+        }
+
+    @Test
+    fun `while a search narrows the list, a macro cannot be dragged out of place`() = builder { model, _ ->
+        model.query = "a"
+        waitForIdle()
+        val rowPitch = with(density) { 38.dp.toPx() }
+        listRow("Walk in").performTouchInput {
+            down(center)
+            repeat(DRAG_STEPS) { moveBy(Offset(0f, rowPitch * 3 / DRAG_STEPS)) }
+            up()
+        }
+        waitForIdle()
+        assertEquals(listOf("walk", "sermon", "outro"), model.drafts.map { it.id })
+    }
+
+    @Test
     fun `a macro's right-click menu names it and duplicates it`() = builder(macros = listOf(sermon)) { model, _ ->
         listRow("Sermon").performMouseInput { rightClick() }
         waitForIdle()
@@ -331,6 +381,10 @@ class MacroBuilderContentTest {
         waitForIdle()
         assertEquals("", model.selected?.icon)
         assertNull(MacroIcons.icon(model.selected!!.icon))
+    }
+
+    private companion object {
+        const val DRAG_STEPS = 10
     }
 }
 

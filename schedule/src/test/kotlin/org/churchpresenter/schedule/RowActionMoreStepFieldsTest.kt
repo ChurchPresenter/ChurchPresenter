@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyAncestor
@@ -57,14 +58,14 @@ class RowActionMoreStepFieldsTest {
     }
 
     private fun ComposeUiTest.pick(field: String, option: String) {
-        onNodeWithTag(rowActionFieldTag(field)).performClick()
+        onNodeWithTag(rowActionFieldTag(field)).performScrollTo().performClick()
         waitForIdle()
         onAllNodes(hasText(option)).onLast().performClick()
         waitForIdle()
     }
 
     private fun ComposeUiTest.flip(field: String = "Switch") {
-        onNodeWithTag(rowActionFieldTag(field)).performMouseInput { click(center) }
+        onNodeWithTag(rowActionFieldTag(field)).performScrollTo().performMouseInput { click(center) }
         waitForIdle()
     }
 
@@ -125,6 +126,12 @@ class RowActionMoreStepFieldsTest {
     }
 
     @Test
+    fun `a MIDI value within range is taken as typed`() = editor(listOf(Action.SendMidi())) { seen ->
+        type("Value", "100")
+        assertEquals(100, (save(seen).single() as Action.SendMidi).value)
+    }
+
+    @Test
     fun `a cut, an auto and a recording take their M-E and switch`() {
         editor(listOf(Action.AtemCut(), Action.ObsRecord(true))) { seen ->
             type("M/E", "2")
@@ -173,7 +180,8 @@ class RowActionMoreStepFieldsTest {
     fun `schedule, picture, event, sound, vMix and ATEM routing steps take what is typed`() = editor(
         listOf(
             Action.TransposeChords(), Action.AddToSchedule(), Action.LoadSchedule("/a.cps"),
-            Action.ShowPictureFile("/logo.png"), Action.WaitForEvent(), Action.PlaySound("/b.wav"), Action.VmixFunction(),
+            Action.ShowPictureFile("/logo.png"), Action.WaitForEvent(), Action.PlaySound("/b.wav"),
+            Action.VmixFunction(),
             Action.AtemAux(), Action.AtemTransition(),
         ),
     ) { seen ->

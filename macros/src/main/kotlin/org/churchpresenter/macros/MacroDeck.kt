@@ -1,11 +1,7 @@
 package org.churchpresenter.macros
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.background
-import androidx.compose.ui.unit.DpOffset
-import org.churchpresenter.theme.components.ControlTooltip
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -254,18 +250,10 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
 }
 
 /** The pen that opens the Macro Builder, named in a tooltip above it. */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BuilderKey(onClick: () -> Unit) {
     val builder = stringResource(Res.string.macros_deck_open_builder)
-    TooltipArea(
-        tooltip = { ControlTooltip(builder) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.TopCenter,
-            alignment = Alignment.TopCenter,
-            offset = DpOffset(0.dp, -TOOLTIP_GAP),
-        ),
-    ) {
+    Tooltip(text = builder) {
         SmallKey(onClick = onClick, height = 28.dp, description = builder, modifier = Modifier.width(28.dp)) {
             Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
         }
@@ -273,7 +261,6 @@ private fun BuilderKey(onClick: () -> Unit) {
 }
 
 private val STRIP_HEIGHT = 64.dp
-private val TOOLTIP_GAP = 6.dp
 private val STRIP_RADIUS = 10.dp
 private val STATUS_MAX_WIDTH = 260.dp
 private val RUNNING_GREEN = Color(0xFF3FD08A)

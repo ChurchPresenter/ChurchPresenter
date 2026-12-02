@@ -7,12 +7,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.input.key.Key
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -51,9 +58,11 @@ class RowActionBrowseTest {
 
     private fun editor(actions: List<Action>, block: ComposeUiTest.() -> Unit) = runComposeUiTest {
         setContent {
-            MaterialTheme {
-                Box(Modifier.size(900.dp, 1400.dp)) {
-                    RowActionsDialogContent(song, actions, listOf(song), ActionChoices(), { saved = it }, {})
+            CompositionLocalProvider(LocalTwentyFourHourClock provides true) {
+                MaterialTheme {
+                    Box(Modifier.size(900.dp, 1400.dp)) {
+                        RowActionsDialogContent(song, actions, listOf(song), ActionChoices(), { saved = it }, {})
+                    }
                 }
             }
         }
@@ -95,7 +104,34 @@ class RowActionBrowseTest {
     }
 
     @Test
-    fun `a timer counts seconds typed, none for what is not a number, and takes a time to count to`() =
+    fun `every path step takes what Browse picks`() {
+        val picked: Path = Path("/picked/thing")
+        coEvery { chooser.chooseSingle(any(), any(), any(), any()) } returns picked
+        val steps = listOf(
+            Action.OpenMedia(), Action.ShowMedia(), Action.ShowPictures(), Action.OpenPresentation(),
+            Action.ShowPresentation(), Action.PlaySound(), Action.AddToSchedule("file", ""),
+        )
+        editor(steps) {
+            val count = onAllNodesWithText("Browse...").fetchSemanticsNodes().size
+            assertEquals(steps.size, count)
+            repeat(count) { i ->
+                onAllNodesWithText("Browse...")[i].performScrollTo().performClick()
+                waitForIdle()
+            }
+            val path = picked.toAbsolutePath().toString()
+            assertEquals(
+                listOf(
+                    Action.OpenMedia(path), Action.ShowMedia(path), Action.ShowPictures(path),
+                    Action.OpenPresentation(path), Action.ShowPresentation(path), Action.PlaySound(path),
+                    Action.AddToSchedule("file", path),
+                ),
+                save(),
+            )
+        }
+    }
+
+    @Test
+    fun `a timer counts seconds typed, keeps them past what is not a number, and takes a time to count to`() =
         editor(listOf(Action.Timer(TimerModes.DURATION, 60), Action.Timer(TimerModes.CLOCK))) {
             fun type(field: String, text: String) {
                 onAllNodes(hasSetTextAction() and hasAnyAncestor(hasTestTag(rowActionFieldTag(field))))[0]
@@ -103,9 +139,15 @@ class RowActionBrowseTest {
                 waitForIdle()
             }
             type("Seconds", "soon")
-            type("Until (HH:mm)", "10:30 in the morning")
+            assertEquals(Action.Timer(TimerModes.DURATION, 60), save()[0])
+            type("Seconds", "90")
+            val until = onNodeWithText("UNTIL (HH:MM)")
+            until.requestFocus()
+            waitForIdle()
+            listOf(Key.One, Key.Zero, Key.Three, Key.Zero).forEach { key -> until.performKeyInput { pressKey(key) } }
+            waitForIdle()
             assertEquals(
-                listOf(Action.Timer(TimerModes.DURATION, 0), Action.Timer(TimerModes.CLOCK, until = "10:30 in th")),
+                listOf(Action.Timer(TimerModes.DURATION, 90), Action.Timer(TimerModes.CLOCK, until = "10:30")),
                 save(),
             )
         }
