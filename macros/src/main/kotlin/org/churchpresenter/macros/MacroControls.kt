@@ -32,12 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -82,16 +78,6 @@ internal fun SmallKey(
     }
 }
 
-/** A dashed outline, as the design draws its add buttons. */
-internal fun Modifier.dashedBorder(color: Color, radius: Dp): Modifier = drawBehind {
-    val stroke = 1.dp.toPx()
-    drawRoundRect(
-        color = color,
-        cornerRadius = CornerRadius(radius.toPx()),
-        style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH, DASH))),
-    )
-}
-
 /** The custom-color swatch: a color wheel that opens the color picker. */
 @Composable
 internal fun CustomColorSwatch(selected: Boolean, label: String, onClick: () -> Unit) {
@@ -110,7 +96,6 @@ internal fun CustomColorSwatch(selected: Boolean, label: String, onClick: () -> 
 /** How big a color swatch is. */
 internal val SWATCH = 22.dp
 
-private const val DASH = 6f
 private const val SMALL_KEY_RADIUS = 7
 private val WHEEL = listOf(
     Color(0xFFEF5350), Color(0xFFE2A53B), Color(0xFFC9B445), Color(0xFF3FA679),

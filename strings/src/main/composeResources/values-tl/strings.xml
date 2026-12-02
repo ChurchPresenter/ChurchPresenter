@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Segundo bawat larawan</string>
     <string name="action_field_interval_slide">Segundo bawat slide</string>
     <string name="action_field_blank">Blank</string>
-    <string name="action_field_time">Oras</string>
+    <string name="action_field_time">Oras ng araw (hal. 18:30 o 6:30 pm)</string>
     <string name="action_field_seek_time">Oras (1:30 o segundo)</string>
     <string name="action_field_skip_seconds">Segundo (negatibo ay pabalik)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Kulay</string>
     <string name="action_field_no_color">Wala</string>
     <string name="action_field_position">Posisyon</string>
-    <string name="action_field_alignment">Alignment</string>
     <string name="action_field_loops">Ulit (0 = hanggang i-clear)</string>
     <string name="action_field_show_for">Segundo (0 = hanggang i-clear)</string>
     <string name="action_field_speed">Segundo bawat ikot</string>
     <string name="action_field_font">Font (blangko = hindi babaguhin)</string>
     <string name="action_field_font_size">Laki (blangko = hindi babaguhin)</string>
-    <string name="action_field_bold">Bold</string>
-    <string name="action_field_italic">Italic</string>
-    <string name="action_field_underline">Underline</string>
-    <string name="action_field_shadow">Shadow</string>
-    <string name="action_pick_color">Pumili ng kulay</string>
     <string name="macro_group_announcements">MGA ANUNSYO</string>
     <string name="action_choose_media">Pumili ng media</string>
     <string name="action_field_prompt">Tala para sa operator</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">I-drag para ayusin. Ang posisyon ang nagtatakda ng ayos sa deck at ng shortcut.</string>
     <string name="macro_builder_new">Bagong macro</string>
     <string name="macro_builder_delete">Burahin ang macro</string>
+    <string name="macro_builder_duplicate">Doblehin ang macro</string>
+    <string name="macro_builder_copy_name">%1$s (kopya)</string>
     <string name="macro_builder_untitled">Bagong macro</string>
     <string name="macro_builder_name">Pangalan</string>
     <string name="macro_builder_shortcut">Shortcut</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Ang key nito sa Macros deck, at ang shortcut sa itaas.</string>
     <string name="macro_builder_run_from_schedule_hint">Buksan ang Actions ng isang item ng schedule at idagdag ang Magpatakbo ng macro, piliin ito. Tatakbo ito kapag na-live ang item na iyon.</string>
+    <string name="macro_builder_copy_link">Kopyahin ang link</string>
+    <string name="macro_builder_link_copied">Nakopya</string>
     <string name="macro_builder_run_from_companion_hint">Sa Companion, ipadala sa isang button ang POST %1$s/api/macro/%2$s, o patakbuhin ito ayon sa pangalan sa WebSocket.</string>
     <string name="macro_builder_summary">%1$d hakbang · mga %2$d s</string>
     <string name="macro_builder_steps">Mga hakbang</string>

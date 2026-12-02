@@ -5164,7 +5164,7 @@
     <string name="action_field_interval">Секунд на зображення</string>
     <string name="action_field_interval_slide">Секунд на слайд</string>
     <string name="action_field_blank">Затемнення</string>
-    <string name="action_field_time">Час</string>
+    <string name="action_field_time">Час доби (наприклад, 18:30 або 6:30 pm)</string>
     <string name="action_field_seek_time">Час (1:30 або секунди)</string>
     <string name="action_field_skip_seconds">Секунди (мінус — назад)</string>
     <string name="action_field_volume">Гучність (0–100)</string>
@@ -5176,17 +5176,11 @@
     <string name="action_field_color">Колір</string>
     <string name="action_field_no_color">Немає</string>
     <string name="action_field_position">Положення</string>
-    <string name="action_field_alignment">Вирівнювання</string>
     <string name="action_field_loops">Проходи (0 = доки не приберуть)</string>
     <string name="action_field_show_for">Секунди (0 = доки не приберуть)</string>
     <string name="action_field_speed">Секунд на прохід</string>
     <string name="action_field_font">Шрифт (порожньо — без змін)</string>
     <string name="action_field_font_size">Розмір (порожньо — без змін)</string>
-    <string name="action_field_bold">Жирний</string>
-    <string name="action_field_italic">Курсив</string>
-    <string name="action_field_underline">Підкреслений</string>
-    <string name="action_field_shadow">Тінь</string>
-    <string name="action_pick_color">Вибрати колір</string>
     <string name="macro_group_announcements">ОГОЛОШЕННЯ</string>
     <string name="action_choose_media">Вибрати медіа</string>
     <string name="action_field_prompt">Примітка для оператора</string>
@@ -5233,6 +5227,8 @@
     <string name="macro_builder_list_hint">Перетягуйте, щоб змінити порядок. Позиція задає порядок на панелі та гарячу клавішу.</string>
     <string name="macro_builder_new">Новий макрос</string>
     <string name="macro_builder_delete">Видалити макрос</string>
+    <string name="macro_builder_duplicate">Дублювати макрос</string>
+    <string name="macro_builder_copy_name">%1$s (копія)</string>
     <string name="macro_builder_untitled">Новий макрос</string>
     <string name="macro_builder_name">Назва</string>
     <string name="macro_builder_shortcut">Гаряча клавіша</string>
@@ -5261,6 +5257,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Його кнопка на панелі макросів і гаряча клавіша вище.</string>
     <string name="macro_builder_run_from_schedule_hint">Відкрийте «Дії» елемента програми й додайте «Запустити макрос», вибравши цей. Він запуститься, коли елемент вийде в ефір.</string>
+    <string name="macro_builder_copy_link">Копіювати посилання</string>
+    <string name="macro_builder_link_copied">Скопійовано</string>
     <string name="macro_builder_run_from_companion_hint">У Companion налаштуйте кнопку на надсилання POST %1$s/api/macro/%2$s або запускайте макрос за назвою через WebSocket.</string>
     <string name="macro_builder_summary">Кроків: %1$d · близько %2$d с</string>
     <string name="macro_builder_steps">Кроки</string>

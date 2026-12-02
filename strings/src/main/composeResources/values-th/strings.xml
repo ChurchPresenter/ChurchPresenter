@@ -5206,7 +5206,7 @@
     <string name="action_field_interval">วินาทีต่อภาพ</string>
     <string name="action_field_interval_slide">วินาทีต่อสไลด์</string>
     <string name="action_field_blank">จอดำ</string>
-    <string name="action_field_time">เวลา</string>
+    <string name="action_field_time">เวลาของวัน (เช่น 18:30 หรือ 6:30 pm)</string>
     <string name="action_field_seek_time">เวลา (1:30 หรือวินาที)</string>
     <string name="action_field_skip_seconds">วินาที (ติดลบคือถอยหลัง)</string>
     <string name="action_field_volume">ระดับเสียง (0–100)</string>
@@ -5218,17 +5218,11 @@
     <string name="action_field_color">สี</string>
     <string name="action_field_no_color">ไม่มี</string>
     <string name="action_field_position">ตำแหน่ง</string>
-    <string name="action_field_alignment">การจัดแนว</string>
     <string name="action_field_loops">จำนวนรอบ (0 = จนกว่าจะล้าง)</string>
     <string name="action_field_show_for">วินาที (0 = จนกว่าจะล้าง)</string>
     <string name="action_field_speed">วินาทีต่อรอบ</string>
     <string name="action_field_font">แบบอักษร (เว้นว่าง = คงเดิม)</string>
     <string name="action_field_font_size">ขนาด (เว้นว่าง = คงเดิม)</string>
-    <string name="action_field_bold">ตัวหนา</string>
-    <string name="action_field_italic">ตัวเอียง</string>
-    <string name="action_field_underline">ขีดเส้นใต้</string>
-    <string name="action_field_shadow">เงา</string>
-    <string name="action_pick_color">เลือกสี</string>
     <string name="macro_group_announcements">ประกาศ</string>
     <string name="action_choose_media">เลือกสื่อ</string>
     <string name="action_field_prompt">บันทึกถึงผู้ควบคุม</string>
@@ -5275,6 +5269,8 @@
     <string name="macro_builder_list_hint">ลากเพื่อเรียงลำดับใหม่ ตำแหน่งกำหนดลำดับในแผงและปุ่มลัด</string>
     <string name="macro_builder_new">มาโครใหม่</string>
     <string name="macro_builder_delete">ลบมาโคร</string>
+    <string name="macro_builder_duplicate">ทำสำเนามาโคร</string>
+    <string name="macro_builder_copy_name">%1$s (สำเนา)</string>
     <string name="macro_builder_untitled">มาโครใหม่</string>
     <string name="macro_builder_name">ชื่อ</string>
     <string name="macro_builder_shortcut">ปุ่มลัด</string>
@@ -5303,6 +5299,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">ปุ่มของมันในแผงมาโคร และปุ่มลัดด้านบน</string>
     <string name="macro_builder_run_from_schedule_hint">เปิดการทำงานของแถวในรายการ แล้วเพิ่ม เรียกใช้มาโคร โดยเลือกมาโครนี้ มาโครจะทำงานเมื่อรายการนั้นขึ้นจอ</string>
+    <string name="macro_builder_copy_link">คัดลอกลิงก์</string>
+    <string name="macro_builder_link_copied">คัดลอกแล้ว</string>
     <string name="macro_builder_run_from_companion_hint">ใน Companion ให้ปุ่มส่ง POST %1$s/api/macro/%2$s หรือเรียกใช้ตามชื่อผ่าน WebSocket</string>
     <string name="macro_builder_summary">%1$d ขั้นตอน · ประมาณ %2$d วินาที</string>
     <string name="macro_builder_steps">ขั้นตอน</string>

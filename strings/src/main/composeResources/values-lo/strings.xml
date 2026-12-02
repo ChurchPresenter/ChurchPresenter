@@ -5206,7 +5206,7 @@
     <string name="action_field_interval">ວິນາທີຕໍ່ຮູບ</string>
     <string name="action_field_interval_slide">ວິນາທີຕໍ່ສະໄລ້</string>
     <string name="action_field_blank">ຈໍດຳ</string>
-    <string name="action_field_time">ເວລາ</string>
+    <string name="action_field_time">ເວລາໃນມື້ (ເຊັ່ນ 18:30 ຫຼື 6:30 pm)</string>
     <string name="action_field_seek_time">ເວລາ (1:30 ຫຼື ວິນາທີ)</string>
     <string name="action_field_skip_seconds">ວິນາທີ (ຄ່າລົບແມ່ນຖອຍຫຼັງ)</string>
     <string name="action_field_volume">ລະດັບສຽງ (0–100)</string>
@@ -5218,17 +5218,11 @@
     <string name="action_field_color">ສີ</string>
     <string name="action_field_no_color">ບໍ່ມີ</string>
     <string name="action_field_position">ຕຳແໜ່ງ</string>
-    <string name="action_field_alignment">ການຈັດແນວ</string>
     <string name="action_field_loops">ຈຳນວນຮອບ (0 = ຈົນກວ່າຈະລ້າງ)</string>
     <string name="action_field_show_for">ວິນາທີ (0 = ຈົນກວ່າຈະລ້າງ)</string>
     <string name="action_field_speed">ວິນາທີຕໍ່ຮອບ</string>
     <string name="action_field_font">ຟອນ (ຫວ່າງ = ຄືເກົ່າ)</string>
     <string name="action_field_font_size">ຂະໜາດ (ຫວ່າງ = ຄືເກົ່າ)</string>
-    <string name="action_field_bold">ຕົວໜາ</string>
-    <string name="action_field_italic">ຕົວອຽງ</string>
-    <string name="action_field_underline">ຂີດກ້ອງ</string>
-    <string name="action_field_shadow">ເງົາ</string>
-    <string name="action_pick_color">ເລືອກສີ</string>
     <string name="macro_group_announcements">ປະກາດ</string>
     <string name="action_choose_media">ເລືອກສື່</string>
     <string name="action_field_prompt">ບັນທຶກເຖິງຜູ້ຄວບຄຸມ</string>
@@ -5275,6 +5269,8 @@
     <string name="macro_builder_list_hint">ລາກເພື່ອຈັດລຳດັບໃໝ່. ຕຳແໜ່ງກຳນົດລຳດັບໃນແຜງ ແລະ ປຸ່ມລັດ.</string>
     <string name="macro_builder_new">ມາໂຄຣໃໝ່</string>
     <string name="macro_builder_delete">ລຶບມາໂຄຣ</string>
+    <string name="macro_builder_duplicate">ສຳເນົາມາໂຄຣ</string>
+    <string name="macro_builder_copy_name">%1$s (ສຳເນົາ)</string>
     <string name="macro_builder_untitled">ມາໂຄຣໃໝ່</string>
     <string name="macro_builder_name">ຊື່</string>
     <string name="macro_builder_shortcut">ປຸ່ມລັດ</string>
@@ -5303,6 +5299,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">ປຸ່ມຂອງມັນໃນແຜງມາໂຄຣ ແລະ ປຸ່ມລັດຂ້າງເທິງ.</string>
     <string name="macro_builder_run_from_schedule_hint">ເປີດການກະທຳຂອງແຖວໃນລາຍການ ແລ້ວເພີ່ມ ເປີດໃຊ້ມາໂຄຣ ໂດຍເລືອກອັນນີ້. ມັນຈະເຮັດວຽກເມື່ອແຖວນັ້ນຂຶ້ນຈໍ.</string>
+    <string name="macro_builder_copy_link">ສຳເນົາລິ້ງ</string>
+    <string name="macro_builder_link_copied">ສຳເນົາແລ້ວ</string>
     <string name="macro_builder_run_from_companion_hint">ໃນ Companion, ໃຫ້ປຸ່ມສົ່ງ POST %1$s/api/macro/%2$s ຫຼື ເປີດໃຊ້ຕາມຊື່ຜ່ານ WebSocket.</string>
     <string name="macro_builder_summary">%1$d ຂັ້ນຕອນ · ປະມານ %2$d ວິ</string>
     <string name="macro_builder_steps">ຂັ້ນຕອນ</string>

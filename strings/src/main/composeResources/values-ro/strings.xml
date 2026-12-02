@@ -5193,7 +5193,7 @@
     <string name="action_field_interval">Secunde pe imagine</string>
     <string name="action_field_interval_slide">Secunde pe slide</string>
     <string name="action_field_blank">Înnegrire</string>
-    <string name="action_field_time">Ora</string>
+    <string name="action_field_time">Ora din zi (ex. 18:30 sau 6:30 pm)</string>
     <string name="action_field_seek_time">Timp (1:30 sau secunde)</string>
     <string name="action_field_skip_seconds">Secunde (negativ merge înapoi)</string>
     <string name="action_field_volume">Volum (0–100)</string>
@@ -5205,17 +5205,11 @@
     <string name="action_field_color">Culoare</string>
     <string name="action_field_no_color">Niciuna</string>
     <string name="action_field_position">Poziție</string>
-    <string name="action_field_alignment">Aliniere</string>
     <string name="action_field_loops">Treceri (0 = până la golire)</string>
     <string name="action_field_show_for">Secunde (0 = până la golire)</string>
     <string name="action_field_speed">Secunde pe trecere</string>
     <string name="action_field_font">Font (gol păstrează)</string>
     <string name="action_field_font_size">Mărime (gol păstrează)</string>
-    <string name="action_field_bold">Aldin</string>
-    <string name="action_field_italic">Cursiv</string>
-    <string name="action_field_underline">Subliniat</string>
-    <string name="action_field_shadow">Umbră</string>
-    <string name="action_pick_color">Alege culoarea</string>
     <string name="macro_group_announcements">ANUNȚURI</string>
     <string name="action_choose_media">Alege media</string>
     <string name="action_field_prompt">Notă pentru operator</string>
@@ -5262,6 +5256,8 @@
     <string name="macro_builder_list_hint">Trageți pentru a reordona. Poziția stabilește ordinea din panou și scurtătura.</string>
     <string name="macro_builder_new">Macrocomandă nouă</string>
     <string name="macro_builder_delete">Șterge macrocomanda</string>
+    <string name="macro_builder_duplicate">Duplică macrocomanda</string>
+    <string name="macro_builder_copy_name">%1$s (copie)</string>
     <string name="macro_builder_untitled">Macrocomandă nouă</string>
     <string name="macro_builder_name">Nume</string>
     <string name="macro_builder_shortcut">Scurtătură</string>
@@ -5290,6 +5286,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Tasta ei din panoul Macrocomenzi și scurtătura de mai sus.</string>
     <string name="macro_builder_run_from_schedule_hint">Deschideți Acțiunile unui element de program și adăugați Rulează o macrocomandă, alegând-o pe aceasta. Rulează când acel element este proiectat.</string>
+    <string name="macro_builder_copy_link">Copiază linkul</string>
+    <string name="macro_builder_link_copied">Copiat</string>
     <string name="macro_builder_run_from_companion_hint">În Companion, setați un buton să trimită POST %1$s/api/macro/%2$s, sau rulați-o după nume prin WebSocket.</string>
     <string name="macro_builder_summary">%1$d pași · aproximativ %2$d s</string>
     <string name="macro_builder_steps">Pași</string>

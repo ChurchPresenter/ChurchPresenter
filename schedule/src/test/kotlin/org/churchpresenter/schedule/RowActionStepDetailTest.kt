@@ -5,6 +5,7 @@ package org.churchpresenter.schedule
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.showcontrol.Action
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -21,7 +22,7 @@ class RowActionStepDetailTest {
         var shown = emptyList<String>()
         runComposeUiTest {
             setContent {
-                CompositionLocalProvider(LocalActionChoices provides choices) {
+                CompositionLocalProvider(LocalActionChoices provides choices, LocalTwentyFourHourClock provides true) {
                     shown = actions.map { actionDetail(it, emptyList()) }
                 }
             }
@@ -90,6 +91,15 @@ class RowActionStepDetailTest {
             waitForIdle()
         }
         assertEquals(listOf("", ""), shown)
+    }
+
+    @Test
+    fun `a wait until time reads on the clock asked for, and as typed when it is not a time`() {
+        assertEquals("18:30", timeOfDayText("6:30 pm", twentyFourHour = true, Locale.US))
+        assertEquals("6:30 PM", timeOfDayText("18:30", twentyFourHour = false, Locale.US))
+        assertEquals("6:30:15 AM", timeOfDayText("06:30:15", twentyFourHour = false, Locale.US))
+        assertEquals("07:05:09", timeOfDayText("7:05:09", twentyFourHour = true, Locale.US))
+        assertEquals("soon", timeOfDayText("soon", twentyFourHour = true, Locale.US))
     }
 
     @Test

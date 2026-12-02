@@ -5195,7 +5195,7 @@
     <string name="action_field_interval">Sekundit pildi kohta</string>
     <string name="action_field_interval_slide">Sekundit slaidi kohta</string>
     <string name="action_field_blank">Pimenda</string>
-    <string name="action_field_time">Aeg</string>
+    <string name="action_field_time">Kellaaeg (nt 18:30 või 6:30 pm)</string>
     <string name="action_field_seek_time">Aeg (1:30 või sekundid)</string>
     <string name="action_field_skip_seconds">Sekundid (negatiivne läheb tagasi)</string>
     <string name="action_field_volume">Helitugevus (0–100)</string>
@@ -5207,17 +5207,11 @@
     <string name="action_field_color">Värv</string>
     <string name="action_field_no_color">Puudub</string>
     <string name="action_field_position">Asukoht</string>
-    <string name="action_field_alignment">Joondus</string>
     <string name="action_field_loops">Kordused (0 = kuni tühjendamiseni)</string>
     <string name="action_field_show_for">Sekundid (0 = kuni tühjendamiseni)</string>
     <string name="action_field_speed">Sekundit läbimise kohta</string>
     <string name="action_field_font">Font (tühi jätab alles)</string>
     <string name="action_field_font_size">Suurus (tühi jätab alles)</string>
-    <string name="action_field_bold">Rasvane</string>
-    <string name="action_field_italic">Kaldkiri</string>
-    <string name="action_field_underline">Allajoonitud</string>
-    <string name="action_field_shadow">Vari</string>
-    <string name="action_pick_color">Vali värv</string>
     <string name="macro_group_announcements">TEATED</string>
     <string name="action_choose_media">Vali meedia</string>
     <string name="action_field_prompt">Märkus operaatorile</string>
@@ -5264,6 +5258,8 @@
     <string name="macro_builder_list_hint">Lohista järjestuse muutmiseks. Asukoht määrab riba järjekorra ja kiirklahvi.</string>
     <string name="macro_builder_new">Uus makro</string>
     <string name="macro_builder_delete">Kustuta makro</string>
+    <string name="macro_builder_duplicate">Dubleeri makro</string>
+    <string name="macro_builder_copy_name">%1$s (koopia)</string>
     <string name="macro_builder_untitled">Uus makro</string>
     <string name="macro_builder_name">Nimi</string>
     <string name="macro_builder_shortcut">Kiirklahv</string>
@@ -5292,6 +5288,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Selle nupp makrode ribal ja ülalolev kiirklahv.</string>
     <string name="macro_builder_run_from_schedule_hint">Ava kava rea Toimingud ja lisa Käivita makro, valides selle. See käivitub, kui rida eetrisse läheb.</string>
+    <string name="macro_builder_copy_link">Kopeeri link</string>
+    <string name="macro_builder_link_copied">Kopeeritud</string>
     <string name="macro_builder_run_from_companion_hint">Companionis lase nupul saata POST %1$s/api/macro/%2$s või käivita see nime järgi üle WebSocketi.</string>
     <string name="macro_builder_summary">%1$d sammu · umbes %2$d s</string>
     <string name="macro_builder_steps">Sammud</string>

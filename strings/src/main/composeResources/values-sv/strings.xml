@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Sekunder per bild</string>
     <string name="action_field_interval_slide">Sekunder per presentationsbild</string>
     <string name="action_field_blank">Svart</string>
-    <string name="action_field_time">Tid</string>
+    <string name="action_field_time">Klockslag (t.ex. 18:30 eller 6:30 pm)</string>
     <string name="action_field_seek_time">Tid (1:30 eller sekunder)</string>
     <string name="action_field_skip_seconds">Sekunder (negativt går bakåt)</string>
     <string name="action_field_volume">Volym (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Färg</string>
     <string name="action_field_no_color">Ingen</string>
     <string name="action_field_position">Position</string>
-    <string name="action_field_alignment">Justering</string>
     <string name="action_field_loops">Varv (0 = tills det rensas)</string>
     <string name="action_field_show_for">Sekunder (0 = tills det rensas)</string>
     <string name="action_field_speed">Sekunder per passage</string>
     <string name="action_field_font">Typsnitt (tomt behåller)</string>
     <string name="action_field_font_size">Storlek (tomt behåller)</string>
-    <string name="action_field_bold">Fetstil</string>
-    <string name="action_field_italic">Kursiv</string>
-    <string name="action_field_underline">Understruken</string>
-    <string name="action_field_shadow">Skugga</string>
-    <string name="action_pick_color">Välj färg</string>
     <string name="macro_group_announcements">MEDDELANDEN</string>
     <string name="action_choose_media">Välj media</string>
     <string name="action_field_prompt">Anteckning till operatören</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">Dra för att ändra ordning. Platsen styr ordningen på panelen och kortkommandot.</string>
     <string name="macro_builder_new">Nytt makro</string>
     <string name="macro_builder_delete">Ta bort makro</string>
+    <string name="macro_builder_duplicate">Duplicera makro</string>
+    <string name="macro_builder_copy_name">%1$s (kopia)</string>
     <string name="macro_builder_untitled">Nytt makro</string>
     <string name="macro_builder_name">Namn</string>
     <string name="macro_builder_shortcut">Kortkommando</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Dess knapp på makropanelen och kortkommandot ovan.</string>
     <string name="macro_builder_run_from_schedule_hint">Öppna ett programobjekts Åtgärder och lägg till Kör ett makro, och välj det här. Det körs när objektet går live.</string>
+    <string name="macro_builder_copy_link">Kopiera länk</string>
+    <string name="macro_builder_link_copied">Kopierad</string>
     <string name="macro_builder_run_from_companion_hint">Låt en knapp i Companion skicka POST %1$s/api/macro/%2$s, eller kör det via namn över WebSocket.</string>
     <string name="macro_builder_summary">%1$d steg · cirka %2$d s</string>
     <string name="macro_builder_steps">Steg</string>

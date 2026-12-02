@@ -1,13 +1,16 @@
 package org.churchpresenter.macros
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -32,12 +34,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -47,11 +46,10 @@ import org.churchpresenter.strings.generated.resources.macro_builder_choose_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_icon_count
 import org.churchpresenter.strings.generated.resources.macro_builder_no_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_search_icons
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -105,11 +103,13 @@ private fun IconGrid(current: String, onPick: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.padding(10.dp).width(GRID_WIDTH + SCROLLBAR_GUTTER),
     ) {
-        SettingsTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = { Text(stringResource(Res.string.macro_builder_search_icons), fontSize = 12.sp) },
-            fillWidth = true,
+        SearchField(
+            query = query,
+            onQueryChange = { query = it },
+            placeholder = stringResource(Res.string.macro_builder_search_icons),
+            clearContentDescription = stringResource(Res.string.search_clear),
+            modifier = Modifier.fillMaxWidth(),
+            compact = true,
         )
         val gridState = rememberLazyGridState()
         Box(Modifier.size(GRID_WIDTH + SCROLLBAR_GUTTER, GRID_HEIGHT)) {
@@ -135,51 +135,23 @@ private fun IconGrid(current: String, onPick: (String) -> Unit) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun IconCell(name: String, selected: Boolean, onPick: () -> Unit) {
-    val shape = RoundedCornerShape(6.dp)
     val vector = remember(name) { MacroIcons.icon(name) }
     val label = if (name.isBlank()) stringResource(Res.string.macro_builder_no_icon) else iconLabel(name)
-    TooltipArea(tooltip = {
-        Text(
-            label,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(MaterialTheme.colorScheme.inverseSurface)
-                .padding(horizontal = 7.dp, vertical = 4.dp),
+    Tooltip(text = label) {
+        IconToggleButton(
+            icon = rememberVectorPainter(vector ?: Icons.Outlined.Block),
+            contentDescription = label,
+            checked = selected,
+            onCheckedChange = { onPick() },
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
         )
-    }) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(CELL)
-                .keyboardFocusRing(shape)
-                .clip(shape)
-                .background(
-                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
-                )
-                .clickable(role = Role.Button, onClick = onPick)
-                .semantics { contentDescription = label },
-        ) {
-            Icon(
-                vector ?: Icons.Outlined.Block,
-                contentDescription = null,
-                // Plain in the grid, as the design has it: the macro's color is for its key, not the choice.
-                tint = when {
-                    selected -> MaterialTheme.colorScheme.onPrimary
-                    vector != null -> MaterialTheme.colorScheme.onSurface
-                    else -> MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                modifier = Modifier.size(18.dp),
-            )
-        }
     }
 }
 
 private const val COLUMNS = 7
-private val CELL = 36.dp
 private val GRID_WIDTH = 288.dp
 private val GRID_HEIGHT = 260.dp
 private val SCROLLBAR_GUTTER = 12.dp

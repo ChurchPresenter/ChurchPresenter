@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Bir rasmga soniya</string>
     <string name="action_field_interval_slide">Bir slaydga soniya</string>
     <string name="action_field_blank">Qoraytirish</string>
-    <string name="action_field_time">Vaqt</string>
+    <string name="action_field_time">Kun vaqti (masalan, 18:30 yoki 6:30 pm)</string>
     <string name="action_field_seek_time">Vaqt (1:30 yoki soniya)</string>
     <string name="action_field_skip_seconds">Soniya (manfiy — orqaga)</string>
     <string name="action_field_volume">Ovoz (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Rang</string>
     <string name="action_field_no_color">Yoʻq</string>
     <string name="action_field_position">Joylashuv</string>
-    <string name="action_field_alignment">Tekislash</string>
     <string name="action_field_loops">Takrorlar (0 = tozalanguncha)</string>
     <string name="action_field_show_for">Soniya (0 = tozalanguncha)</string>
     <string name="action_field_speed">Bir oʻtishga soniya</string>
     <string name="action_field_font">Shrift (boʻsh — oʻzgarmaydi)</string>
     <string name="action_field_font_size">Oʻlcham (boʻsh — oʻzgarmaydi)</string>
-    <string name="action_field_bold">Qalin</string>
-    <string name="action_field_italic">Kursiv</string>
-    <string name="action_field_underline">Tagiga chizilgan</string>
-    <string name="action_field_shadow">Soya</string>
-    <string name="action_pick_color">Rang tanlash</string>
     <string name="macro_group_announcements">EʼLONLAR</string>
     <string name="action_choose_media">Media tanlash</string>
     <string name="action_field_prompt">Operatorga izoh</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">Tartibni oʻzgartirish uchun torting. Oʻrni panel tartibini va tezkor tugmani belgilaydi.</string>
     <string name="macro_builder_new">Yangi makros</string>
     <string name="macro_builder_delete">Makrosni oʻchirish</string>
+    <string name="macro_builder_duplicate">Makrosni nusxalash</string>
+    <string name="macro_builder_copy_name">%1$s (nusxa)</string>
     <string name="macro_builder_untitled">Yangi makros</string>
     <string name="macro_builder_name">Nomi</string>
     <string name="macro_builder_shortcut">Tezkor tugma</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Makroslar panelidagi tugmasi va yuqoridagi tezkor tugma.</string>
     <string name="macro_builder_run_from_schedule_hint">Jadval bandining Amallarini oching va shu makrosni tanlab, Makrosni ishga tushirish amalini qoʻshing. U band efirga chiqqanda ishga tushadi.</string>
+    <string name="macro_builder_copy_link">Havoladan nusxa olish</string>
+    <string name="macro_builder_link_copied">Nusxalandi</string>
     <string name="macro_builder_run_from_companion_hint">Companion’da tugma POST %1$s/api/macro/%2$s yuborsin yoki uni WebSocket orqali nomi bilan ishga tushiring.</string>
     <string name="macro_builder_summary">%1$d qadam · taxminan %2$d s</string>
     <string name="macro_builder_steps">Qadamlar</string>

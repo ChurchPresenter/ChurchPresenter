@@ -5208,7 +5208,7 @@
     <string name="action_field_interval">Sekundi po slici</string>
     <string name="action_field_interval_slide">Sekundi po slajdu</string>
     <string name="action_field_blank">Zatamni</string>
-    <string name="action_field_time">Vrijeme</string>
+    <string name="action_field_time">Doba dana (npr. 18:30 ili 6:30 pm)</string>
     <string name="action_field_seek_time">Vrijeme (1:30 ili sekunde)</string>
     <string name="action_field_skip_seconds">Sekunde (negativno ide natrag)</string>
     <string name="action_field_volume">Glasnoća (0–100)</string>
@@ -5220,17 +5220,11 @@
     <string name="action_field_color">Boja</string>
     <string name="action_field_no_color">Nijedna</string>
     <string name="action_field_position">Položaj</string>
-    <string name="action_field_alignment">Poravnanje</string>
     <string name="action_field_loops">Ponavljanja (0 = dok se ne očisti)</string>
     <string name="action_field_show_for">Sekunde (0 = dok se ne očisti)</string>
     <string name="action_field_speed">Sekundi po prolazu</string>
     <string name="action_field_font">Font (prazno zadržava)</string>
     <string name="action_field_font_size">Veličina (prazno zadržava)</string>
-    <string name="action_field_bold">Podebljano</string>
-    <string name="action_field_italic">Kurziv</string>
-    <string name="action_field_underline">Podcrtano</string>
-    <string name="action_field_shadow">Sjena</string>
-    <string name="action_pick_color">Odaberi boju</string>
     <string name="macro_group_announcements">OBJAVE</string>
     <string name="action_choose_media">Odaberi medij</string>
     <string name="action_field_prompt">Bilješka za operatera</string>
@@ -5277,6 +5271,8 @@
     <string name="macro_builder_list_hint">Povucite za promjenu redoslijeda. Položaj određuje redoslijed na ploči i prečac.</string>
     <string name="macro_builder_new">Nova makronaredba</string>
     <string name="macro_builder_delete">Izbriši makronaredbu</string>
+    <string name="macro_builder_duplicate">Dupliciraj makronaredbu</string>
+    <string name="macro_builder_copy_name">%1$s (kopija)</string>
     <string name="macro_builder_untitled">Nova makronaredba</string>
     <string name="macro_builder_name">Naziv</string>
     <string name="macro_builder_shortcut">Prečac</string>
@@ -5305,6 +5301,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Njezina tipka na ploči Makronaredbe i prečac iznad.</string>
     <string name="macro_builder_run_from_schedule_hint">Otvorite Radnje stavke rasporeda i dodajte Pokreni makronaredbu, odabravši ovu. Pokreće se kad ta stavka ide uživo.</string>
+    <string name="macro_builder_copy_link">Kopiraj poveznicu</string>
+    <string name="macro_builder_link_copied">Kopirano</string>
     <string name="macro_builder_run_from_companion_hint">U Companionu neka gumb šalje POST %1$s/api/macro/%2$s ili je pokrenite po nazivu preko WebSocketa.</string>
     <string name="macro_builder_summary">%1$d koraka · oko %2$d s</string>
     <string name="macro_builder_steps">Koraci</string>

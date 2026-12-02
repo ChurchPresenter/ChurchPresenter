@@ -5167,7 +5167,7 @@
     <string name="action_field_interval">Секунд на изображение</string>
     <string name="action_field_interval_slide">Секунд на слайд</string>
     <string name="action_field_blank">Затемнение</string>
-    <string name="action_field_time">Время</string>
+    <string name="action_field_time">Время дня (например, 18:30 или 6:30 pm)</string>
     <string name="action_field_seek_time">Время (1:30 или секунды)</string>
     <string name="action_field_skip_seconds">Секунды (минус — назад)</string>
     <string name="action_field_volume">Громкость (0–100)</string>
@@ -5179,17 +5179,11 @@
     <string name="action_field_color">Цвет</string>
     <string name="action_field_no_color">Нет</string>
     <string name="action_field_position">Положение</string>
-    <string name="action_field_alignment">Выравнивание</string>
     <string name="action_field_loops">Проходы (0 = пока не уберут)</string>
     <string name="action_field_show_for">Секунды (0 = пока не уберут)</string>
     <string name="action_field_speed">Секунд на проход</string>
     <string name="action_field_font">Шрифт (пусто — без изменений)</string>
     <string name="action_field_font_size">Размер (пусто — без изменений)</string>
-    <string name="action_field_bold">Жирный</string>
-    <string name="action_field_italic">Курсив</string>
-    <string name="action_field_underline">Подчёркнутый</string>
-    <string name="action_field_shadow">Тень</string>
-    <string name="action_pick_color">Выбрать цвет</string>
     <string name="macro_group_announcements">ОБЪЯВЛЕНИЯ</string>
     <string name="action_choose_media">Выбрать медиа</string>
     <string name="action_field_prompt">Заметка для оператора</string>
@@ -5236,6 +5230,8 @@
     <string name="macro_builder_list_hint">Перетаскивайте, чтобы изменить порядок. Позиция задаёт порядок на панели и сочетание клавиш.</string>
     <string name="macro_builder_new">Новый макрос</string>
     <string name="macro_builder_delete">Удалить макрос</string>
+    <string name="macro_builder_duplicate">Дублировать макрос</string>
+    <string name="macro_builder_copy_name">%1$s (копия)</string>
     <string name="macro_builder_untitled">Новый макрос</string>
     <string name="macro_builder_name">Название</string>
     <string name="macro_builder_shortcut">Сочетание клавиш</string>
@@ -5264,6 +5260,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Его кнопка на панели макросов и сочетание клавиш выше.</string>
     <string name="macro_builder_run_from_schedule_hint">Откройте «Действия» элемента программы и добавьте «Запустить макрос», выбрав этот. Он запустится, когда элемент выйдет в эфир.</string>
+    <string name="macro_builder_copy_link">Копировать ссылку</string>
+    <string name="macro_builder_link_copied">Скопировано</string>
     <string name="macro_builder_run_from_companion_hint">В Companion настройте кнопку на отправку POST %1$s/api/macro/%2$s или запускайте макрос по названию через WebSocket.</string>
     <string name="macro_builder_summary">Шагов: %1$d · около %2$d с</string>
     <string name="macro_builder_steps">Шаги</string>

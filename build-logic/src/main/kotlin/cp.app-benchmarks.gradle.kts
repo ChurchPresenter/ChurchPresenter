@@ -166,6 +166,8 @@ tasks.register("startupBenchmark") {
     val exec = objects.newInstance(InjectedExec::class.java).exec
     val launches = providers.gradleProperty("startupLaunches").orNull?.toIntOrNull() ?: 5
     val idleSeconds = providers.gradleProperty("startupIdleSeconds").orNull ?: "30"
+    // Extra JVM options for every launch, space-separated: -PstartupJvmArgs="-Xshare:off".
+    val extraJvmArgs = providers.gradleProperty("startupJvmArgs").orNull?.split(' ')?.filter { it.isNotBlank() }.orEmpty()
     val check = project.hasProperty("checkBudgets")
     val home = layout.buildDirectory.dir("startup-home").get().asFile
     val reportDir = layout.buildDirectory.dir("reports/startup").get().asFile
@@ -189,6 +191,7 @@ tasks.register("startupBenchmark") {
                 classpath = run.classpath
                 mainClass.set(run.mainClass)
                 jvmArgs(run.jvmArgs ?: emptyList<String>())
+                jvmArgs(extraJvmArgs)
                 run.javaLauncher.orNull?.let { executable = it.executablePath.asFile.absolutePath }
                 systemProperty("user.home", home.absolutePath)
                 systemProperty("churchpresenter.singleInstancePort", "47634")

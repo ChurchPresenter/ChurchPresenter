@@ -5164,7 +5164,7 @@
     <string name="action_field_interval">Sekund na obraz</string>
     <string name="action_field_interval_slide">Sekund na slajd</string>
     <string name="action_field_blank">Wygaszenie</string>
-    <string name="action_field_time">Czas</string>
+    <string name="action_field_time">Godzina (np. 18:30 lub 6:30 pm)</string>
     <string name="action_field_seek_time">Czas (1:30 lub sekundy)</string>
     <string name="action_field_skip_seconds">Sekundy (ujemne wstecz)</string>
     <string name="action_field_volume">Głośność (0–100)</string>
@@ -5176,17 +5176,11 @@
     <string name="action_field_color">Kolor</string>
     <string name="action_field_no_color">Brak</string>
     <string name="action_field_position">Pozycja</string>
-    <string name="action_field_alignment">Wyrównanie</string>
     <string name="action_field_loops">Przejścia (0 = do wyczyszczenia)</string>
     <string name="action_field_show_for">Sekundy (0 = do wyczyszczenia)</string>
     <string name="action_field_speed">Sekund na przejście</string>
     <string name="action_field_font">Czcionka (puste bez zmian)</string>
     <string name="action_field_font_size">Rozmiar (puste bez zmian)</string>
-    <string name="action_field_bold">Pogrubienie</string>
-    <string name="action_field_italic">Kursywa</string>
-    <string name="action_field_underline">Podkreślenie</string>
-    <string name="action_field_shadow">Cień</string>
-    <string name="action_pick_color">Wybierz kolor</string>
     <string name="macro_group_announcements">OGŁOSZENIA</string>
     <string name="action_choose_media">Wybierz media</string>
     <string name="action_field_prompt">Notatka dla operatora</string>
@@ -5233,6 +5227,8 @@
     <string name="macro_builder_list_hint">Przeciągnij, aby zmienić kolejność. Pozycja ustala kolejność na pasku i skrót.</string>
     <string name="macro_builder_new">Nowe makro</string>
     <string name="macro_builder_delete">Usuń makro</string>
+    <string name="macro_builder_duplicate">Duplikuj makro</string>
+    <string name="macro_builder_copy_name">%1$s (kopia)</string>
     <string name="macro_builder_untitled">Nowe makro</string>
     <string name="macro_builder_name">Nazwa</string>
     <string name="macro_builder_shortcut">Skrót</string>
@@ -5261,6 +5257,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Jego przycisk na pasku makr i skrót powyżej.</string>
     <string name="macro_builder_run_from_schedule_hint">Otwórz Działania elementu programu i dodaj Uruchom makro, wybierając to makro. Uruchomi się, gdy ten element pójdzie na żywo.</string>
+    <string name="macro_builder_copy_link">Kopiuj link</string>
+    <string name="macro_builder_link_copied">Skopiowano</string>
     <string name="macro_builder_run_from_companion_hint">W Companion ustaw przycisk tak, aby wysyłał POST %1$s/api/macro/%2$s, albo uruchamiaj makro po nazwie przez WebSocket.</string>
     <string name="macro_builder_summary">Kroki: %1$d · około %2$d s</string>
     <string name="macro_builder_steps">Kroki</string>

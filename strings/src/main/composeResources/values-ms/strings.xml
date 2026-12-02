@@ -5206,7 +5206,7 @@
     <string name="action_field_interval">Saat setiap gambar</string>
     <string name="action_field_interval_slide">Saat setiap slaid</string>
     <string name="action_field_blank">Hitamkan</string>
-    <string name="action_field_time">Masa</string>
+    <string name="action_field_time">Masa (cth. 18:30 atau 6:30 pm)</string>
     <string name="action_field_seek_time">Masa (1:30 atau saat)</string>
     <string name="action_field_skip_seconds">Saat (negatif untuk undur)</string>
     <string name="action_field_volume">Kelantangan (0–100)</string>
@@ -5218,17 +5218,11 @@
     <string name="action_field_color">Warna</string>
     <string name="action_field_no_color">Tiada</string>
     <string name="action_field_position">Kedudukan</string>
-    <string name="action_field_alignment">Penjajaran</string>
     <string name="action_field_loops">Ulangan (0 = sehingga dikosongkan)</string>
     <string name="action_field_show_for">Saat (0 = sehingga dikosongkan)</string>
     <string name="action_field_speed">Saat setiap laluan</string>
     <string name="action_field_font">Fon (kosong kekalkan)</string>
     <string name="action_field_font_size">Saiz (kosong kekalkan)</string>
-    <string name="action_field_bold">Tebal</string>
-    <string name="action_field_italic">Condong</string>
-    <string name="action_field_underline">Garis bawah</string>
-    <string name="action_field_shadow">Bayang</string>
-    <string name="action_pick_color">Pilih warna</string>
     <string name="macro_group_announcements">PENGUMUMAN</string>
     <string name="action_choose_media">Pilih media</string>
     <string name="action_field_prompt">Nota kepada pengendali</string>
@@ -5275,6 +5269,8 @@
     <string name="macro_builder_list_hint">Seret untuk menyusun semula. Kedudukan menetapkan susunan dek dan pintasan.</string>
     <string name="macro_builder_new">Makro baharu</string>
     <string name="macro_builder_delete">Padam makro</string>
+    <string name="macro_builder_duplicate">Gandakan makro</string>
+    <string name="macro_builder_copy_name">%1$s (salinan)</string>
     <string name="macro_builder_untitled">Makro baharu</string>
     <string name="macro_builder_name">Nama</string>
     <string name="macro_builder_shortcut">Pintasan</string>
@@ -5303,6 +5299,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Kekuncinya dalam dek Makro, dan pintasan di atas.</string>
     <string name="macro_builder_run_from_schedule_hint">Buka Tindakan item jadual dan tambah Jalankan makro, dengan memilih makro ini. Ia berjalan apabila item itu disiarkan.</string>
+    <string name="macro_builder_copy_link">Salin pautan</string>
+    <string name="macro_builder_link_copied">Disalin</string>
     <string name="macro_builder_run_from_companion_hint">Dalam Companion, tetapkan butang untuk menghantar POST %1$s/api/macro/%2$s, atau jalankan mengikut nama melalui WebSocket.</string>
     <string name="macro_builder_summary">%1$d langkah · kira-kira %2$d s</string>
     <string name="macro_builder_steps">Langkah</string>

@@ -12,7 +12,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.composables.DropdownSettingsField
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.TextField as AppTextField
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.strings.generated.resources.value_dialog_decrease
+import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_search
@@ -36,7 +43,6 @@ import org.churchpresenter.strings.generated.resources.clear_layer_media
 import org.churchpresenter.strings.generated.resources.clear_layer_messages
 import org.churchpresenter.strings.generated.resources.clear_layer_props
 import org.churchpresenter.strings.generated.resources.clear_layer_slide
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -170,20 +176,26 @@ internal fun NamePicker(
     if (names.isEmpty() || (value.isNotBlank() && value !in names)) {
         TextField(stringResource(label), value, WIDE, onPick)
     } else {
-        Picker(stringResource(label), value, names.map { it to it }, onPick)
+        Picker(stringResource(label), value, names.map { it to it }, onPick = onPick)
     }
 }
 
-/** A dropdown of [options] -- value to label -- showing [value]'s label. */
+/** A dropdown of [options] -- value to label -- showing [value]'s label, or [value] itself when it is none of them. */
 @Composable
-internal fun Picker(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit) {
-    val shown = options.firstOrNull { it.first == value }?.second ?: value
-    DropdownSettingsField(
-        value = shown,
-        options = options.map { it.second },
-        onValueChange = { picked -> options.firstOrNull { it.second == picked }?.let { onPick(it.first) } },
-        label = label,
-        modifier = Modifier.testTag(rowActionFieldTag(label)),
+internal fun Picker(
+    label: String,
+    value: String,
+    options: List<Pair<String, String>>,
+    width: Dp = WIDE,
+    onPick: (String) -> Unit,
+) {
+    Dropdown(
+        entries = options.map { (key, name) -> MenuEntry.Item(key, name) },
+        selectedKey = value,
+        onSelect = onPick,
+        label = label.ifEmpty { null },
+        placeholder = value,
+        modifier = Modifier.width(width).testTag(rowActionFieldTag(label)),
     )
 }
 
@@ -197,14 +209,34 @@ internal fun CountField(label: String, zeroBased: Int, onChange: (Int) -> Unit) 
 
 @Composable
 internal fun TextField(label: String, value: String, width: Dp = NARROW, onChange: (String) -> Unit) {
-    SettingsTextField(
+    AppTextField(
         value = value,
         onValueChange = onChange,
         label = label,
-        // The width given is the field's own; otherwise a labelled field shrinks to fit its text.
-        fillWidth = true,
         modifier = (if (width == FULL) Modifier.fillMaxWidth() else Modifier.width(width))
             .testTag(rowActionFieldTag(label)),
+    )
+}
+
+/** A number within [range], stepped with its arrows or typed. */
+@Composable
+internal fun StepNumber(
+    label: String,
+    value: Double,
+    range: NumberRange,
+    width: Dp = MEDIUM,
+    onChange: (Double) -> Unit,
+) {
+    NumberField(
+        value = value,
+        onValueChange = onChange,
+        label = label,
+        range = range,
+        actions = NumberFieldActions(
+            increase = stringResource(Res.string.value_dialog_increase),
+            decrease = stringResource(Res.string.value_dialog_decrease),
+        ),
+        modifier = Modifier.width(width).testTag(rowActionFieldTag(label)),
     )
 }
 

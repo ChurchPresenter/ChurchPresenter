@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Sekunder per bilde</string>
     <string name="action_field_interval_slide">Sekunder per lysbilde</string>
     <string name="action_field_blank">Svart</string>
-    <string name="action_field_time">Tid</string>
+    <string name="action_field_time">Klokkeslett (f.eks. 18:30 eller 6:30 pm)</string>
     <string name="action_field_seek_time">Tid (1:30 eller sekunder)</string>
     <string name="action_field_skip_seconds">Sekunder (negativt går bakover)</string>
     <string name="action_field_volume">Volum (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Farge</string>
     <string name="action_field_no_color">Ingen</string>
     <string name="action_field_position">Plassering</string>
-    <string name="action_field_alignment">Justering</string>
     <string name="action_field_loops">Runder (0 = til den tømmes)</string>
     <string name="action_field_show_for">Sekunder (0 = til den tømmes)</string>
     <string name="action_field_speed">Sekunder per runde</string>
     <string name="action_field_font">Skrift (tom beholder)</string>
     <string name="action_field_font_size">Størrelse (tom beholder)</string>
-    <string name="action_field_bold">Fet</string>
-    <string name="action_field_italic">Kursiv</string>
-    <string name="action_field_underline">Understreket</string>
-    <string name="action_field_shadow">Skygge</string>
-    <string name="action_pick_color">Velg farge</string>
     <string name="macro_group_announcements">KUNNGJØRINGER</string>
     <string name="action_choose_media">Velg media</string>
     <string name="action_field_prompt">Notat til operatøren</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">Dra for å endre rekkefølgen. Plasseringen bestemmer rekkefølgen i panelet og hurtigtasten.</string>
     <string name="macro_builder_new">Ny makro</string>
     <string name="macro_builder_delete">Slett makro</string>
+    <string name="macro_builder_duplicate">Dupliser makro</string>
+    <string name="macro_builder_copy_name">%1$s (kopi)</string>
     <string name="macro_builder_untitled">Ny makro</string>
     <string name="macro_builder_name">Navn</string>
     <string name="macro_builder_shortcut">Hurtigtast</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Tasten i makropanelet, og hurtigtasten ovenfor.</string>
     <string name="macro_builder_run_from_schedule_hint">Åpne Handlinger for et kjøreplanelement og legg til Kjør en makro, og velg denne. Den kjører når elementet går live.</string>
+    <string name="macro_builder_copy_link">Kopier lenke</string>
+    <string name="macro_builder_link_copied">Kopiert</string>
     <string name="macro_builder_run_from_companion_hint">I Companion lar du en knapp sende POST %1$s/api/macro/%2$s, eller kjør den etter navn over WebSocket.</string>
     <string name="macro_builder_summary">%1$d trinn · omtrent %2$d s</string>
     <string name="macro_builder_steps">Trinn</string>

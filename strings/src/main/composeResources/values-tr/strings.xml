@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Resim başına saniye</string>
     <string name="action_field_interval_slide">Slayt başına saniye</string>
     <string name="action_field_blank">Karart</string>
-    <string name="action_field_time">Saat</string>
+    <string name="action_field_time">Günün saati (ör. 18:30 veya 6:30 pm)</string>
     <string name="action_field_seek_time">Zaman (1:30 veya saniye)</string>
     <string name="action_field_skip_seconds">Saniye (negatif geri sarar)</string>
     <string name="action_field_volume">Ses düzeyi (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Renk</string>
     <string name="action_field_no_color">Yok</string>
     <string name="action_field_position">Konum</string>
-    <string name="action_field_alignment">Hizalama</string>
     <string name="action_field_loops">Döngü (0 = temizlenene kadar)</string>
     <string name="action_field_show_for">Saniye (0 = temizlenene kadar)</string>
     <string name="action_field_speed">Geçiş başına saniye</string>
     <string name="action_field_font">Yazı tipi (boş = değişmez)</string>
     <string name="action_field_font_size">Boyut (boş = değişmez)</string>
-    <string name="action_field_bold">Kalın</string>
-    <string name="action_field_italic">İtalik</string>
-    <string name="action_field_underline">Altı çizili</string>
-    <string name="action_field_shadow">Gölge</string>
-    <string name="action_pick_color">Renk seç</string>
     <string name="macro_group_announcements">DUYURULAR</string>
     <string name="action_choose_media">Medya seç</string>
     <string name="action_field_prompt">Operatöre not</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">Yeniden sıralamak için sürükleyin. Konum, deste sırasını ve kısayolu belirler.</string>
     <string name="macro_builder_new">Yeni makro</string>
     <string name="macro_builder_delete">Makroyu sil</string>
+    <string name="macro_builder_duplicate">Makroyu çoğalt</string>
+    <string name="macro_builder_copy_name">%1$s (kopya)</string>
     <string name="macro_builder_untitled">Yeni makro</string>
     <string name="macro_builder_name">Ad</string>
     <string name="macro_builder_shortcut">Kısayol</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Makro destesindeki tuşu ve yukarıdaki kısayol.</string>
     <string name="macro_builder_run_from_schedule_hint">Bir program öğesinin Eylemler'ini açın ve bunu seçerek Makro çalıştır ekleyin. O öğe yayına alındığında çalışır.</string>
+    <string name="macro_builder_copy_link">Bağlantıyı kopyala</string>
+    <string name="macro_builder_link_copied">Kopyalandı</string>
     <string name="macro_builder_run_from_companion_hint">Companion'da bir düğmenin POST %1$s/api/macro/%2$s göndermesini sağlayın veya makroyu WebSocket üzerinden adıyla çalıştırın.</string>
     <string name="macro_builder_summary">%1$d adım · yaklaşık %2$d sn</string>
     <string name="macro_builder_steps">Adımlar</string>

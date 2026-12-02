@@ -67,17 +67,17 @@ class MacroBuilderModelTest {
         val model = MacroBuilderModel(macros(3), startNew = false)
         model.select("m2")
         model.step = 1
-        model.deleteSelected()
+        model.delete(model.selectedId.orEmpty())
         assertEquals(listOf("m1", "m3"), model.drafts.map { it.id })
         assertEquals(listOf(1, 2), model.drafts.map { it.keySlot })
         assertEquals("m3", model.selectedId)
         assertEquals(0, model.step)
-        model.deleteSelected()
+        model.delete(model.selectedId.orEmpty())
         assertEquals("m1", model.selectedId)
-        model.deleteSelected()
+        model.delete(model.selectedId.orEmpty())
         assertTrue(model.drafts.isEmpty())
         assertNull(model.selectedId)
-        model.deleteSelected()
+        model.delete(model.selectedId.orEmpty())
         assertTrue(model.drafts.isEmpty())
     }
 
@@ -110,7 +110,7 @@ class MacroBuilderModelTest {
         assertEquals(listOf(1, 2, 3, 4), model.drafts.map { it.keySlot })
         assertEquals("macro4", model.selectedId)
         val empty = MacroBuilderModel(emptyList(), startNew = false)
-        empty.deleteSelected()
+        empty.delete(empty.selectedId.orEmpty())
         empty.import(emptyList())
         assertNull(empty.selectedId)
     }
@@ -200,7 +200,7 @@ class MacroBuilderModelTest {
         model.undoRemove()
         assertEquals(listOf<Action>(next), model.selected?.actions)
         model.removeStep(0)
-        model.deleteSelected()
+        model.delete(model.selectedId.orEmpty())
         model.undoRemove()
         assertNull(model.removed)
         assertEquals(listOf("b"), model.drafts.map { it.id })
@@ -230,5 +230,40 @@ class MacroBuilderModelTest {
         model.selectedId = null
         model.moveStep(0, 1)
         assertEquals(listOf(next, clear, wait), model.drafts[0].actions)
+    }
+
+    @Test
+    fun `duplicating puts a renamed copy with an id of its own just after the original, and picks it`() {
+        val model = MacroBuilderModel(
+            listOf(
+                Macro(id = "m1", name = "Walk in", actions = listOf(Action.NextItem)),
+                Macro(id = "m2", name = "Out"),
+            ),
+            startNew = false,
+        )
+        model.step = 1
+        model.duplicate("m1", "Walk in (copy)")
+        assertEquals(listOf("m1", "macro3", "m2"), model.drafts.map { it.id })
+        assertEquals(listOf(1, 2, 3), model.drafts.map { it.keySlot })
+        assertEquals("Walk in (copy)", model.selected?.name)
+        assertEquals(listOf<Action>(Action.NextItem), model.selected?.actions)
+        assertEquals(0, model.step)
+        model.duplicate("gone", "x")
+        assertEquals(3, model.drafts.size)
+    }
+
+    @Test
+    fun `deleting a macro that is not picked keeps the pick, and drops its undo`() {
+        val model = MacroBuilderModel(macros(3), startNew = false)
+        model.select("m3")
+        model.step = 0
+        model.removed = RemovedStep("m1", 0, Action.NextItem)
+        model.delete("m1")
+        assertEquals(listOf("m2", "m3"), model.drafts.map { it.id })
+        assertEquals("m3", model.selectedId)
+        assertNull(model.removed)
+        model.removed = RemovedStep("m3", 0, Action.NextItem)
+        model.delete("m2")
+        assertEquals(RemovedStep("m3", 0, Action.NextItem), model.removed)
     }
 }

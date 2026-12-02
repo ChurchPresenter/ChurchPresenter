@@ -50,13 +50,27 @@ internal class MacroBuilderModel(initial: List<Macro>, startNew: Boolean) {
         select(macro.id)
     }
 
-    fun deleteSelected() {
-        val index = drafts.indexOfFirst { it.id == selectedId }
+    /** Removes the macro [id]; the one after it is picked if it was the one picked. */
+    fun delete(id: String) {
+        val index = drafts.indexOfFirst { it.id == id }
         if (index < 0) return
         drafts.removeAt(index)
         renumber()
-        selectedId = drafts.getOrNull(index.coerceAtMost(drafts.lastIndex))?.id
-        step = 0
+        if (selectedId == id) {
+            selectedId = drafts.getOrNull(index.coerceAtMost(drafts.lastIndex))?.id
+            step = 0
+        }
+        if (removed?.macroId == id) removed = null
+    }
+
+    /** Puts a copy of the macro [id] just after it, called [name], and picks it. */
+    fun duplicate(id: String, name: String) {
+        val index = drafts.indexOfFirst { it.id == id }
+        if (index < 0) return
+        val copy = drafts[index].copy(id = newMacroId(drafts), name = name)
+        drafts.add(index + 1, copy)
+        renumber()
+        select(copy.id)
     }
 
     /** Moves the macro at [from] to [to]: its place in the list is its place on the deck and its key slot. */

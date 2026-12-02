@@ -77,16 +77,10 @@ internal fun SlideFields(action: Action, onChange: (Action) -> Unit) {
                 ),
             )
         }
-        is Action.PresentationBlank -> Picker(
-            stringResource(Res.string.action_field_blank),
-            action.on.toString(),
-            listOf(true, false, null).map { it.toString() to switchLabel(it) },
-        ) { onChange(action.copy(on = it.toBooleanStrictOrNull())) }
-        is Action.PresentationLoop -> Picker(
-            stringResource(Res.string.action_field_loop),
-            action.on.toString(),
-            listOf(true, false, null).map { it.toString() to switchLabel(it) },
-        ) { onChange(action.copy(on = it.toBooleanStrictOrNull())) }
+        is Action.PresentationBlank ->
+            StepSwitch(stringResource(Res.string.action_field_blank), action.on) { onChange(action.copy(on = it)) }
+        is Action.PresentationLoop ->
+            StepSwitch(stringResource(Res.string.action_field_loop), action.on) { onChange(action.copy(on = it)) }
         else -> Unit
     }
 }
@@ -110,7 +104,7 @@ private fun PathField(label: StringResource, value: String, directory: Boolean, 
     PathField(label, value, if (directory) null else DECK_FILTER, Res.string.action_choose_presentation, onPick)
 
 /**
- * A path, typed or chosen with Browse: a folder when [filter] is null, else a file it lets through,
+ * A path, shown read-only and chosen with Browse: a folder when [filter] is null, else a file it lets through,
  * the chooser titled [chooseTitle]. The chooser starts where the path set now is.
  */
 @Composable
@@ -132,8 +126,9 @@ internal fun PathField(
     ) {
         SettingsTextField(
             value = value,
-            onValueChange = onPick,
+            onValueChange = {},
             label = text,
+            readOnly = true,
             fillWidth = true,
             modifier = Modifier.weight(1f).testTag(rowActionFieldTag(text)),
         )

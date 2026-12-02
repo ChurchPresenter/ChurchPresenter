@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Sekunde kwa picha</string>
     <string name="action_field_interval_slide">Sekunde kwa slaidi</string>
     <string name="action_field_blank">Weusi</string>
-    <string name="action_field_time">Wakati</string>
+    <string name="action_field_time">Saa ya siku (k.m. 18:30 au 6:30 pm)</string>
     <string name="action_field_seek_time">Wakati (1:30 au sekunde)</string>
     <string name="action_field_skip_seconds">Sekunde (hasi inarudi nyuma)</string>
     <string name="action_field_volume">Sauti (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Rangi</string>
     <string name="action_field_no_color">Hakuna</string>
     <string name="action_field_position">Mahali</string>
-    <string name="action_field_alignment">Mpangilio</string>
     <string name="action_field_loops">Mizunguko (0 = hadi ifutwe)</string>
     <string name="action_field_show_for">Sekunde (0 = hadi ifutwe)</string>
     <string name="action_field_speed">Sekunde kwa mzunguko</string>
     <string name="action_field_font">Fonti (tupu huacha)</string>
     <string name="action_field_font_size">Ukubwa (tupu huacha)</string>
-    <string name="action_field_bold">Herufi nzito</string>
-    <string name="action_field_italic">Italiki</string>
-    <string name="action_field_underline">Mstari chini</string>
-    <string name="action_field_shadow">Kivuli</string>
-    <string name="action_pick_color">Chagua rangi</string>
     <string name="macro_group_announcements">MATANGAZO</string>
     <string name="action_choose_media">Chagua media</string>
     <string name="action_field_prompt">Dokezo kwa mwendeshaji</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">Buruta kupanga upya. Nafasi huweka mpangilio wa sitaha na njia ya mkato.</string>
     <string name="macro_builder_new">Makro mpya</string>
     <string name="macro_builder_delete">Futa makro</string>
+    <string name="macro_builder_duplicate">Rudufu makro</string>
+    <string name="macro_builder_copy_name">%1$s (nakala)</string>
     <string name="macro_builder_untitled">Makro mpya</string>
     <string name="macro_builder_name">Jina</string>
     <string name="macro_builder_shortcut">Njia ya mkato</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Kitufe chake kwenye sitaha ya Makro, na njia ya mkato hapo juu.</string>
     <string name="macro_builder_run_from_schedule_hint">Fungua Vitendo vya kipengee cha ratiba na uongeze Endesha makro, ukichagua hii. Inaendeshwa kipengee hicho kinapoonyeshwa live.</string>
+    <string name="macro_builder_copy_link">Nakili kiungo</string>
+    <string name="macro_builder_link_copied">Imenakiliwa</string>
     <string name="macro_builder_run_from_companion_hint">Katika Companion, fanya kitufe kitume POST %1$s/api/macro/%2$s, au iendeshe kwa jina kupitia WebSocket.</string>
     <string name="macro_builder_summary">Hatua %1$d · takriban sekunde %2$d</string>
     <string name="macro_builder_steps">Hatua</string>

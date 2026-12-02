@@ -18,13 +18,14 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -45,7 +46,9 @@ import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.macro_builder_copy_link
 import org.churchpresenter.strings.generated.resources.macro_builder_delete
+import org.churchpresenter.strings.generated.resources.macro_builder_duplicate
 import org.churchpresenter.strings.generated.resources.macro_builder_empty
 import org.churchpresenter.strings.generated.resources.macro_builder_list_title
 import org.churchpresenter.strings.generated.resources.macro_builder_new
@@ -162,12 +165,13 @@ class MacroBuilderContentTest {
     }
 
     @Test
-    fun `delete removes the macro picked until none is left`() = builder(macros = listOf(sermon)) { model, _ ->
+    fun `a macro's right-click menu deletes it`() = builder(macros = listOf(sermon)) { model, _ ->
+        listRow("Sermon").performMouseInput { rightClick() }
+        waitForIdle()
         onNodeWithText(text(Res.string.macro_builder_delete)).performClick()
         waitForIdle()
         assertTrue(model.drafts.isEmpty())
         onNodeWithText(text(Res.string.macro_builder_empty)).assertExists()
-        onNodeWithText(text(Res.string.macro_builder_delete)).assertIsNotEnabled()
     }
 
     @Test
@@ -272,6 +276,30 @@ class MacroBuilderContentTest {
         onNodeWithText(text(Res.string.macro_builder_run_from_companion)).performClick()
         onNodeWithText(text(Res.string.macro_builder_run_from_companion_hint, "http://10.0.0.2:8080", "blank"))
             .assertExists()
+    }
+
+    @Test
+    fun `a macro's right-click menu names it and duplicates it`() = builder(macros = listOf(sermon)) { model, _ ->
+        listRow("Sermon").performMouseInput { rightClick() }
+        waitForIdle()
+        onNodeWithText(text(Res.string.macro_builder_duplicate)).performClick()
+        waitForIdle()
+        assertEquals(listOf("Sermon", "Sermon (copy)"), model.drafts.map { it.name })
+        assertEquals("Sermon (copy)", model.selected?.name)
+        onNodeWithText(text(Res.string.macro_builder_duplicate)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the companion link can be copied once the server is on`() {
+        builder { _, _ ->
+            onNodeWithText(text(Res.string.macro_builder_run_from_companion)).performClick()
+            onNodeWithText(text(Res.string.macro_builder_copy_link)).assertDoesNotExist()
+        }
+        builder(serverUrl = "http://10.0.0.2:8080") { _, _ ->
+            onNodeWithText(text(Res.string.macro_builder_copy_link)).assertDoesNotExist()
+            onNodeWithText(text(Res.string.macro_builder_run_from_companion)).performClick()
+            onNodeWithText(text(Res.string.macro_builder_copy_link)).assertExists().performClick()
+        }
     }
 
     @Test

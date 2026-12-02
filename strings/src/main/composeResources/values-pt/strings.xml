@@ -5192,7 +5192,7 @@
     <string name="action_field_interval">Segundos por imagem</string>
     <string name="action_field_interval_slide">Segundos por slide</string>
     <string name="action_field_blank">Preto</string>
-    <string name="action_field_time">Horário</string>
+    <string name="action_field_time">Horário (ex.: 18:30 ou 6:30 pm)</string>
     <string name="action_field_seek_time">Tempo (1:30 ou segundos)</string>
     <string name="action_field_skip_seconds">Segundos (negativo volta)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -5204,17 +5204,11 @@
     <string name="action_field_color">Cor</string>
     <string name="action_field_no_color">Nenhuma</string>
     <string name="action_field_position">Posição</string>
-    <string name="action_field_alignment">Alinhamento</string>
     <string name="action_field_loops">Passagens (0 = até limpar)</string>
     <string name="action_field_show_for">Segundos (0 = até limpar)</string>
     <string name="action_field_speed">Segundos por passagem</string>
     <string name="action_field_font">Fonte (vazio mantém)</string>
     <string name="action_field_font_size">Tamanho (vazio mantém)</string>
-    <string name="action_field_bold">Negrito</string>
-    <string name="action_field_italic">Itálico</string>
-    <string name="action_field_underline">Sublinhado</string>
-    <string name="action_field_shadow">Sombra</string>
-    <string name="action_pick_color">Escolher cor</string>
     <string name="macro_group_announcements">ANÚNCIOS</string>
     <string name="action_choose_media">Escolher mídia</string>
     <string name="action_field_prompt">Nota para o operador</string>
@@ -5261,6 +5255,8 @@
     <string name="macro_builder_list_hint">Arraste para reordenar. A posição define a ordem na faixa e o atalho.</string>
     <string name="macro_builder_new">Nova macro</string>
     <string name="macro_builder_delete">Excluir macro</string>
+    <string name="macro_builder_duplicate">Duplicar macro</string>
+    <string name="macro_builder_copy_name">%1$s (cópia)</string>
     <string name="macro_builder_untitled">Nova macro</string>
     <string name="macro_builder_name">Nome</string>
     <string name="macro_builder_shortcut">Atalho</string>
@@ -5289,6 +5285,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Sua tecla na faixa de macros e o atalho acima.</string>
     <string name="macro_builder_run_from_schedule_hint">Abra as Ações de um item do roteiro e adicione Executar uma macro, escolhendo esta. Ela é executada quando esse item é transmitido.</string>
+    <string name="macro_builder_copy_link">Copiar link</string>
+    <string name="macro_builder_link_copied">Copiado</string>
     <string name="macro_builder_run_from_companion_hint">No Companion, faça um botão enviar POST %1$s/api/macro/%2$s, ou execute-a pelo nome via WebSocket.</string>
     <string name="macro_builder_summary">%1$d passos · cerca de %2$d s</string>
     <string name="macro_builder_steps">Passos</string>

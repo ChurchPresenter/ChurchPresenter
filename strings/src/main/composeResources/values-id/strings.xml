@@ -5206,7 +5206,7 @@
     <string name="action_field_interval">Detik per gambar</string>
     <string name="action_field_interval_slide">Detik per slide</string>
     <string name="action_field_blank">Hitamkan</string>
-    <string name="action_field_time">Waktu</string>
+    <string name="action_field_time">Waktu (mis. 18:30 atau 6:30 pm)</string>
     <string name="action_field_seek_time">Waktu (1:30 atau detik)</string>
     <string name="action_field_skip_seconds">Detik (negatif mundur)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -5218,17 +5218,11 @@
     <string name="action_field_color">Warna</string>
     <string name="action_field_no_color">Tidak ada</string>
     <string name="action_field_position">Posisi</string>
-    <string name="action_field_alignment">Perataan</string>
     <string name="action_field_loops">Putaran (0 = sampai dibersihkan)</string>
     <string name="action_field_show_for">Detik (0 = sampai dibersihkan)</string>
     <string name="action_field_speed">Detik per putaran</string>
     <string name="action_field_font">Font (kosong = tetap)</string>
     <string name="action_field_font_size">Ukuran (kosong = tetap)</string>
-    <string name="action_field_bold">Tebal</string>
-    <string name="action_field_italic">Miring</string>
-    <string name="action_field_underline">Garis bawah</string>
-    <string name="action_field_shadow">Bayangan</string>
-    <string name="action_pick_color">Pilih warna</string>
     <string name="macro_group_announcements">PENGUMUMAN</string>
     <string name="action_choose_media">Pilih media</string>
     <string name="action_field_prompt">Catatan untuk operator</string>
@@ -5275,6 +5269,8 @@
     <string name="macro_builder_list_hint">Seret untuk mengubah urutan. Posisi menentukan urutan deck dan pintasannya.</string>
     <string name="macro_builder_new">Makro baru</string>
     <string name="macro_builder_delete">Hapus makro</string>
+    <string name="macro_builder_duplicate">Duplikat makro</string>
+    <string name="macro_builder_copy_name">%1$s (salinan)</string>
     <string name="macro_builder_untitled">Makro baru</string>
     <string name="macro_builder_name">Nama</string>
     <string name="macro_builder_shortcut">Pintasan</string>
@@ -5303,6 +5299,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Tombolnya di deck Makro, dan pintasan di atas.</string>
     <string name="macro_builder_run_from_schedule_hint">Buka Aksi pada item jadwal lalu tambahkan Jalankan makro, pilih makro ini. Makro berjalan saat item itu ditayangkan.</string>
+    <string name="macro_builder_copy_link">Salin tautan</string>
+    <string name="macro_builder_link_copied">Tersalin</string>
     <string name="macro_builder_run_from_companion_hint">Di Companion, buat tombol mengirim POST %1$s/api/macro/%2$s, atau jalankan berdasarkan nama lewat WebSocket.</string>
     <string name="macro_builder_summary">%1$d langkah · sekitar %2$d dtk</string>
     <string name="macro_builder_steps">Langkah</string>

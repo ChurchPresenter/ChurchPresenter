@@ -5164,7 +5164,7 @@
     <string name="action_field_interval">Секунд на выяву</string>
     <string name="action_field_interval_slide">Секунд на слайд</string>
     <string name="action_field_blank">Зацямненне</string>
-    <string name="action_field_time">Час</string>
+    <string name="action_field_time">Час дня (напрыклад, 18:30 або 6:30 pm)</string>
     <string name="action_field_seek_time">Час (1:30 або секунды)</string>
     <string name="action_field_skip_seconds">Секунды (мінус — назад)</string>
     <string name="action_field_volume">Гучнасць (0–100)</string>
@@ -5176,17 +5176,11 @@
     <string name="action_field_color">Колер</string>
     <string name="action_field_no_color">Няма</string>
     <string name="action_field_position">Становішча</string>
-    <string name="action_field_alignment">Выраўноўванне</string>
     <string name="action_field_loops">Праходы (0 = пакуль не прыбяруць)</string>
     <string name="action_field_show_for">Секунды (0 = пакуль не прыбяруць)</string>
     <string name="action_field_speed">Секунд на праход</string>
     <string name="action_field_font">Шрыфт (пуста — без змен)</string>
     <string name="action_field_font_size">Памер (пуста — без змен)</string>
-    <string name="action_field_bold">Тоўсты</string>
-    <string name="action_field_italic">Курсіў</string>
-    <string name="action_field_underline">Падкрэслены</string>
-    <string name="action_field_shadow">Цень</string>
-    <string name="action_pick_color">Выбраць колер</string>
     <string name="macro_group_announcements">АБ'ЯВЫ</string>
     <string name="action_choose_media">Выбраць медыя</string>
     <string name="action_field_prompt">Нататка для аператара</string>
@@ -5233,6 +5227,8 @@
     <string name="macro_builder_list_hint">Перацягвайце, каб змяніць парадак. Пазіцыя задае парадак на панэлі і спалучэнне клавіш.</string>
     <string name="macro_builder_new">Новы макрас</string>
     <string name="macro_builder_delete">Выдаліць макрас</string>
+    <string name="macro_builder_duplicate">Дубляваць макрас</string>
+    <string name="macro_builder_copy_name">%1$s (копія)</string>
     <string name="macro_builder_untitled">Новы макрас</string>
     <string name="macro_builder_name">Назва</string>
     <string name="macro_builder_shortcut">Спалучэнне клавіш</string>
@@ -5261,6 +5257,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Яго кнопка на панэлі макрасаў і спалучэнне клавіш вышэй.</string>
     <string name="macro_builder_run_from_schedule_hint">Адкрыйце «Дзеянні» элемента праграмы і дадайце «Запусціць макрас», выбраўшы гэты. Ён запусціцца, калі элемент выйдзе ў эфір.</string>
+    <string name="macro_builder_copy_link">Капіяваць спасылку</string>
+    <string name="macro_builder_link_copied">Скапіявана</string>
     <string name="macro_builder_run_from_companion_hint">У Companion наладзьце кнопку на адпраўку POST %1$s/api/macro/%2$s або запускайце макрас па назве праз WebSocket.</string>
     <string name="macro_builder_summary">Крокаў: %1$d · каля %2$d с</string>
     <string name="macro_builder_steps">Крокі</string>

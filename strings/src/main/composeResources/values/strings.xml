@@ -4454,7 +4454,7 @@
     <string name="action_field_interval">Seconds a picture</string>
     <string name="action_field_interval_slide">Seconds a slide</string>
     <string name="action_field_blank">Blank</string>
-    <string name="action_field_time">Time</string>
+    <string name="action_field_time">Time of day (e.g. 18:30 or 6:30 pm)</string>
     <string name="action_field_seek_time">Time (1:30 or seconds)</string>
     <string name="action_field_skip_seconds">Seconds (negative goes back)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -4526,19 +4526,15 @@
     <string name="macro_group_lower_third">LOWER THIRD</string>
     <string name="action_field_text_announcement">Text (blank keeps the tab's)</string>
     <string name="action_field_color">Color</string>
+    <string name="color_field_recent">Recent</string>
+    <string name="color_field_invalid">Not a valid color</string>
     <string name="action_field_no_color">None</string>
     <string name="action_field_position">Position</string>
-    <string name="action_field_alignment">Alignment</string>
     <string name="action_field_loops">Loops (0 = until cleared)</string>
     <string name="action_field_show_for">Seconds (0 = until cleared)</string>
     <string name="action_field_speed">Seconds a pass</string>
     <string name="action_field_font">Font (blank keeps)</string>
     <string name="action_field_font_size">Size (blank keeps)</string>
-    <string name="action_field_bold">Bold</string>
-    <string name="action_field_italic">Italic</string>
-    <string name="action_field_underline">Underline</string>
-    <string name="action_field_shadow">Shadow</string>
-    <string name="action_pick_color">Pick color</string>
     <string name="macro_group_announcements">ANNOUNCEMENTS</string>
     <string name="action_choose_media">Choose media</string>
     <string name="action_field_prompt">Note to operator</string>
@@ -5592,6 +5588,8 @@
     <string name="macro_builder_list_hint">Drag to reorder. Position sets the deck order and the shortcut.</string>
     <string name="macro_builder_new">New macro</string>
     <string name="macro_builder_delete">Delete macro</string>
+    <string name="macro_builder_duplicate">Duplicate macro</string>
+    <string name="macro_builder_copy_name">%1$s (copy)</string>
     <string name="macro_builder_untitled">New macro</string>
     <string name="macro_builder_name">Name</string>
     <string name="macro_builder_shortcut">Shortcut</string>
@@ -5620,6 +5618,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Its key in the Macros deck, and the shortcut above.</string>
     <string name="macro_builder_run_from_schedule_hint">Open a schedule item's Actions and add Run a macro, picking this one. It runs when that item goes live.</string>
+    <string name="macro_builder_copy_link">Copy link</string>
+    <string name="macro_builder_link_copied">Copied</string>
     <string name="macro_builder_run_from_companion_hint">In Companion, have a button send POST %1$s/api/macro/%2$s, or run it by name over the WebSocket.</string>
     <string name="macro_builder_summary">%1$d steps · about %2$d s</string>
     <string name="macro_builder_steps">Steps</string>

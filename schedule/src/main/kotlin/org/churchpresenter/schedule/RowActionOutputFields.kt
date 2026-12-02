@@ -1,5 +1,9 @@
 package org.churchpresenter.schedule
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.Modifier
+import org.churchpresenter.sharedui.composables.LabeledSwitch
 import androidx.compose.runtime.Composable
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
@@ -36,7 +40,7 @@ internal fun OutputFields(action: Action, choices: ActionChoices, onChange: (Act
         is Action.ShowScene -> NamePicker(Res.string.action_field_scene_name, action.name, choices.scenes) {
             onChange(action.copy(name = it))
         }
-        is Action.Captions -> SwitchPicker(action.on) { onChange(action.copy(on = it)) }
+        is Action.Captions -> StepSwitch(action.on) { onChange(action.copy(on = it)) }
         is Action.FadeVolume -> {
             TextField(stringResource(Res.string.action_field_volume_to), action.percent.toString(), MEDIUM) { typed ->
                 val percent = typed.filter(Char::isDigit).toIntOrNull()
@@ -63,19 +67,26 @@ internal fun OutputFields(action: Action, choices: ActionChoices, onChange: (Act
             TextField(stringResource(Res.string.action_field_output_name), action.name, WIDE) {
                 onChange(action.copy(name = it))
             }
-            SwitchPicker(action.on) { onChange(action.copy(on = it)) }
+            StepSwitch(action.on) { onChange(action.copy(on = it)) }
         }
         else -> Unit
     }
 }
 
-/** On, off, or -- null -- toggle. */
+/** A step's on or off, as the app's switch: a step saved as a toggle reads as off until it is set. */
 @Composable
-internal fun SwitchPicker(on: Boolean?, onChange: (Boolean?) -> Unit) = Picker(
-    stringResource(Res.string.action_field_switch),
-    on.toString(),
-    listOf(true, false, null).map { it.toString() to switchLabel(it) },
-) { onChange(it.toBooleanStrictOrNull()) }
+internal fun StepSwitch(label: String, on: Boolean?, onChange: (Boolean) -> Unit) = LabeledSwitch(
+    checked = on == true,
+    onCheckedChange = onChange,
+    label = label,
+    spacing = 8.dp,
+    modifier = Modifier.testTag(rowActionFieldTag(label)),
+)
+
+/** A step's on or off, under the plain On label. */
+@Composable
+internal fun StepSwitch(on: Boolean?, onChange: (Boolean) -> Unit) =
+    StepSwitch(stringResource(Res.string.action_field_switch), on, onChange)
 
 /** What the window [window] names is called. */
 @Composable

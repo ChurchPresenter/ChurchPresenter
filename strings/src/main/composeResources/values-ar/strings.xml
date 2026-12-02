@@ -5211,7 +5211,7 @@
     <string name="action_field_interval">ثوانٍ لكل صورة</string>
     <string name="action_field_interval_slide">ثوانٍ لكل شريحة</string>
     <string name="action_field_blank">شاشة فارغة</string>
-    <string name="action_field_time">الوقت</string>
+    <string name="action_field_time">وقت اليوم (مثلًا 18:30 أو 6:30 pm)</string>
     <string name="action_field_seek_time">الوقت (1:30 أو ثوانٍ)</string>
     <string name="action_field_skip_seconds">الثواني (السالب يرجع)</string>
     <string name="action_field_volume">مستوى الصوت (0–100)</string>
@@ -5223,17 +5223,11 @@
     <string name="action_field_color">اللون</string>
     <string name="action_field_no_color">لا شيء</string>
     <string name="action_field_position">الموضع</string>
-    <string name="action_field_alignment">المحاذاة</string>
     <string name="action_field_loops">التكرارات (0 = حتى المسح)</string>
     <string name="action_field_show_for">الثواني (0 = حتى المسح)</string>
     <string name="action_field_speed">ثوانٍ لكل دورة</string>
     <string name="action_field_font">الخط (الفارغ يُبقيه)</string>
     <string name="action_field_font_size">الحجم (الفارغ يُبقيه)</string>
-    <string name="action_field_bold">عريض</string>
-    <string name="action_field_italic">مائل</string>
-    <string name="action_field_underline">تسطير</string>
-    <string name="action_field_shadow">ظل</string>
-    <string name="action_pick_color">اختيار لون</string>
     <string name="macro_group_announcements">الإعلانات</string>
     <string name="action_choose_media">اختيار وسائط</string>
     <string name="action_field_prompt">ملاحظة للمشغّل</string>
@@ -5280,6 +5274,8 @@
     <string name="macro_builder_list_hint">اسحب لإعادة الترتيب. يحدد الموضع ترتيب اللوحة والاختصار.</string>
     <string name="macro_builder_new">ماكرو جديد</string>
     <string name="macro_builder_delete">حذف الماكرو</string>
+    <string name="macro_builder_duplicate">تكرار الماكرو</string>
+    <string name="macro_builder_copy_name">%1$s (نسخة)</string>
     <string name="macro_builder_untitled">ماكرو جديد</string>
     <string name="macro_builder_name">الاسم</string>
     <string name="macro_builder_shortcut">الاختصار</string>
@@ -5308,6 +5304,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">مفتاحه في لوحة الماكرو، والاختصار أعلاه.</string>
     <string name="macro_builder_run_from_schedule_hint">افتح إجراءات عنصر في البرنامج وأضف «تشغيل ماكرو»، واختر هذا الماكرو. يعمل عندما يُعرض ذلك العنصر مباشرة.</string>
+    <string name="macro_builder_copy_link">نسخ الرابط</string>
+    <string name="macro_builder_link_copied">تم النسخ</string>
     <string name="macro_builder_run_from_companion_hint">في Companion، اجعل زرًا يرسل POST %1$s/api/macro/%2$s، أو شغّله باسمه عبر WebSocket.</string>
     <string name="macro_builder_summary">%1$d خطوة · حوالي %2$d ث</string>
     <string name="macro_builder_steps">الخطوات</string>

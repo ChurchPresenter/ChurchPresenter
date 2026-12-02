@@ -30,8 +30,8 @@ internal fun IntegrationFields(action: Action, onChange: (Action) -> Unit) {
                 onChange(action.copy(input = it))
             }
         }
-        is Action.ObsStream -> SwitchPicker(action.on) { onChange(action.copy(on = it)) }
-        is Action.ObsRecord -> SwitchPicker(action.on) { onChange(action.copy(on = it)) }
+        is Action.ObsStream -> StepSwitch(action.on) { onChange(action.copy(on = it)) }
+        is Action.ObsRecord -> StepSwitch(action.on) { onChange(action.copy(on = it)) }
         is Action.HttpRequest -> HttpFields(action, onChange)
         is Action.SendOsc -> {
             TextField(stringResource(Res.string.action_field_osc_address), action.address, WIDE) {

@@ -5191,7 +5191,7 @@
     <string name="action_field_interval">Secondes par image</string>
     <string name="action_field_interval_slide">Secondes par diapositive</string>
     <string name="action_field_blank">Noir</string>
-    <string name="action_field_time">Heure</string>
+    <string name="action_field_time">Heure de la journée (p. ex. 18:30 ou 6:30 pm)</string>
     <string name="action_field_seek_time">Temps (1:30 ou secondes)</string>
     <string name="action_field_skip_seconds">Secondes (négatif pour reculer)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -5203,17 +5203,11 @@
     <string name="action_field_color">Couleur</string>
     <string name="action_field_no_color">Aucune</string>
     <string name="action_field_position">Position</string>
-    <string name="action_field_alignment">Alignement</string>
     <string name="action_field_loops">Passages (0 = jusqu'à l'effacement)</string>
     <string name="action_field_show_for">Secondes (0 = jusqu'à l'effacement)</string>
     <string name="action_field_speed">Secondes par passage</string>
     <string name="action_field_font">Police (vide = inchangée)</string>
     <string name="action_field_font_size">Taille (vide = inchangée)</string>
-    <string name="action_field_bold">Gras</string>
-    <string name="action_field_italic">Italique</string>
-    <string name="action_field_underline">Souligné</string>
-    <string name="action_field_shadow">Ombre</string>
-    <string name="action_pick_color">Choisir une couleur</string>
     <string name="macro_group_announcements">ANNONCES</string>
     <string name="action_choose_media">Choisir un média</string>
     <string name="action_field_prompt">Note pour l'opérateur</string>
@@ -5260,6 +5254,8 @@
     <string name="macro_builder_list_hint">Faites glisser pour réordonner. La position définit l'ordre dans la barre et le raccourci.</string>
     <string name="macro_builder_new">Nouvelle macro</string>
     <string name="macro_builder_delete">Supprimer la macro</string>
+    <string name="macro_builder_duplicate">Dupliquer la macro</string>
+    <string name="macro_builder_copy_name">%1$s (copie)</string>
     <string name="macro_builder_untitled">Nouvelle macro</string>
     <string name="macro_builder_name">Nom</string>
     <string name="macro_builder_shortcut">Raccourci</string>
@@ -5288,6 +5284,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Sa touche dans la barre des macros, et le raccourci ci-dessus.</string>
     <string name="macro_builder_run_from_schedule_hint">Ouvrez les Actions d'un élément du programme et ajoutez Lancer une macro en choisissant celle-ci. Elle se lance quand cet élément passe en direct.</string>
+    <string name="macro_builder_copy_link">Copier le lien</string>
+    <string name="macro_builder_link_copied">Copié</string>
     <string name="macro_builder_run_from_companion_hint">Dans Companion, faites envoyer à un bouton POST %1$s/api/macro/%2$s, ou lancez-la par son nom via le WebSocket.</string>
     <string name="macro_builder_summary">%1$d étapes · environ %2$d s</string>
     <string name="macro_builder_steps">Étapes</string>

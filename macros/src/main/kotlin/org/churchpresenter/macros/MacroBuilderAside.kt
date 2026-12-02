@@ -1,18 +1,19 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_arrow_down
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -51,12 +52,6 @@ import org.churchpresenter.schedule.LocalShowControlDevMode
 import org.churchpresenter.schedule.devOnly
 import org.churchpresenter.schedule.RowActionFields
 import org.churchpresenter.schedule.hint
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Surface
-import androidx.compose.ui.unit.DpOffset
 import org.churchpresenter.schedule.SWITCHABLE_TABS
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.strings.generated.resources.macro_builder_add_tab_step
@@ -158,13 +153,12 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        SmallKey(onClick = { model.duplicateStep(step) }, height = 30.dp, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                stringResource(Res.string.macro_builder_duplicate_step),
-                fontSize = 11.5.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.macro_builder_duplicate_step),
+            onClick = { model.duplicateStep(step) },
+            hierarchy = ButtonHierarchy.Secondary,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -258,37 +252,9 @@ private fun FoldHeader(
     }
 }
 
-/**
- * What a library chip does, in a tooltip above it once the pointer rests there -- wrapped, as the
- * longer ones run past a line.
- */
-@OptIn(ExperimentalFoundationApi::class)
+/** What a library chip does, in the app's tooltip once the pointer rests on it. */
 @Composable
-private fun HintTooltip(hint: String, content: @Composable () -> Unit) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    hint,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.widthIn(max = HINT_MAX_WIDTH).padding(horizontal = 8.dp, vertical = 5.dp),
-                )
-            }
-        },
-        delayMillis = HINT_DELAY_MS,
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.TopCenter,
-            alignment = Alignment.TopCenter,
-            offset = DpOffset(0.dp, -HINT_GAP),
-        ),
-        content = content,
-    )
-}
+private fun HintTooltip(hint: String, content: @Composable () -> Unit) = Tooltip(text = hint, content = content)
 
 /** The Switch tab chip: it opens the tabs, and the one picked is added as a step showing it. */
 @Composable
@@ -310,41 +276,16 @@ private fun TabChip(label: String, onAdd: (Action) -> Unit) {
     }
 }
 
-/** One action in the library: a small raised key that adds it as a step, or opens a [dropdown] to. */
+/** One action in the library: a chip that adds it as a step, or opens a [dropdown] to. */
 @Composable
-private fun LibraryChip(label: String, description: String, dropdown: Boolean = false, onClick: () -> Unit) {
-    val shape = AppShape(6.dp)
-    val palette = elevationPalette()
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val pressed by interaction.collectIsPressedAsState()
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .height(CHIP_HEIGHT)
-            .raised(shape, palette.key, palette, pressed = pressed, hovered = hovered, lift = 1.dp)
-            .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description }
-            .padding(horizontal = 9.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(label, fontSize = 11.5.sp, maxLines = 1, color = palette.key.ink)
-            if (dropdown) {
-                Icon(
-                    Icons.Outlined.ExpandMore,
-                    contentDescription = null,
-                    tint = palette.key.ink,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-        }
-    }
-}
+private fun LibraryChip(label: String, description: String, dropdown: Boolean = false, onClick: () -> Unit) =
+    ActionChip(
+        label = label,
+        onClick = onClick,
+        icon = if (dropdown) painterResource(IconRes.drawable.ic_arrow_down) else null,
+        size = ChipSize.Small,
+        modifier = Modifier.semantics { contentDescription = description },
+    )
 
-private val CHIP_HEIGHT = 26.dp
-private val HINT_MAX_WIDTH = 260.dp
-private val HINT_GAP = 6.dp
-private const val HINT_DELAY_MS = 400
 private val GROUP_HEADER_HEIGHT = 26.dp
 private const val COLLAPSED_ROTATION = -90f

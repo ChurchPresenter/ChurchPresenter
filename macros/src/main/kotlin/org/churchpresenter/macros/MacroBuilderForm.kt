@@ -1,6 +1,12 @@
 package org.churchpresenter.macros
 
-import androidx.compose.foundation.layout.height
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.strings.generated.resources.macro_builder_empty
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Box
@@ -13,7 +19,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,13 +30,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.settings.Macro
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.macro_builder_copy_link
+import org.churchpresenter.strings.generated.resources.macro_builder_link_copied
 import org.churchpresenter.strings.generated.resources.macro_builder_name
 import org.churchpresenter.strings.generated.resources.macro_builder_option_ask
 import org.churchpresenter.strings.generated.resources.macro_builder_option_deck
@@ -46,12 +53,7 @@ import org.churchpresenter.strings.generated.resources.macro_builder_run_from_sc
 import org.churchpresenter.strings.generated.resources.macro_builder_summary
 import org.churchpresenter.strings.generated.resources.macro_builder_test
 import org.churchpresenter.strings.generated.resources.macro_builder_untitled
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedCheckbox
-import org.churchpresenter.theme.components.SegmentTrack
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.jetbrains.compose.resources.stringResource
 import java.net.URLEncoder
 import kotlin.math.roundToInt
@@ -103,12 +105,11 @@ private fun LookCard(model: MacroBuilderModel, macro: Macro, index: Int, context
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
-        SettingsTextField(
+        TextField(
             value = macro.name,
             onValueChange = { name -> model.edit { it.copy(name = name) } },
             label = stringResource(Res.string.macro_builder_name),
-            placeholder = { Text(stringResource(Res.string.macro_builder_untitled)) },
-            fillWidth = true,
+            placeholder = stringResource(Res.string.macro_builder_untitled),
             modifier = Modifier.fillMaxWidth(NAME_WIDTH_FRACTION),
         )
         MacroIconPicker(macro.icon, macroColor(macro, index)) { icon -> model.edit { it.copy(icon = icon) } }
@@ -146,23 +147,13 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MacroFieldLabel(stringResource(Res.string.macro_builder_run_from))
-            SegmentTrack(shape = AppShape(8.dp)) {
-                RunFrom.entries.forEach { option ->
-                    SegmentTrackItem(
-                        selected = option == from,
-                        onClick = { from = option },
-                        modifier = Modifier.height(SEGMENT_HEIGHT),
-                    ) {
-                        Text(
-                            stringResource(option.label()),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 12.dp),
-                        )
-                    }
-                }
-            }
+            val options = RunFrom.entries.map { SegmentedOption(stringResource(it.label())) }
+            SegmentedButton(
+                options = options,
+                selectedIndex = from.ordinal,
+                onSelectionChange = { from = RunFrom.entries[it] },
+                size = SegmentedButtonSize.Small,
+            )
             Spacer(Modifier.weight(1f))
             val waits = macro.actions.filterIsInstance<Action.Wait>().sumOf { it.seconds }
             Text(
@@ -171,17 +162,39 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        val encodedName = URLEncoder.encode(macro.name.ifBlank { macro.id }, Charsets.UTF_8).replace("+", "%20")
         val hint = when (from) {
             RunFrom.BUTTON -> stringResource(Res.string.macro_builder_run_from_button_hint)
             RunFrom.SCHEDULE -> stringResource(Res.string.macro_builder_run_from_schedule_hint)
             RunFrom.COMPANION -> stringResource(
                 Res.string.macro_builder_run_from_companion_hint,
                 serverUrl.ifBlank { "http://<server>" },
-                URLEncoder.encode(macro.name.ifBlank { macro.id }, Charsets.UTF_8).replace("+", "%20"),
+                encodedName,
             )
         }
-        Text(hint, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                hint,
+                fontSize = 11.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            if (from == RunFrom.COMPANION && serverUrl.isNotBlank()) {
+                CopyLinkButton("$serverUrl${Constants.ENDPOINT_MACRO}/$encodedName")
+            }
+        }
     }
+}
+
+/** Puts [link] on the clipboard, and says so until the link changes. */
+@Composable
+private fun CopyLinkButton(link: String) {
+    var copied by remember(link) { mutableStateOf(false) }
+    StandardButton(
+        text = stringResource(if (copied) Res.string.macro_builder_link_copied else Res.string.macro_builder_copy_link),
+        onClick = { copied = SystemClipboard.copy(link) },
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
 }
 
 private fun RunFrom.label() = when (this) {
@@ -207,18 +220,8 @@ private fun Options(macro: Macro, onChange: ((Macro) -> Macro) -> Unit) {
 }
 
 @Composable
-private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier
-            .keyboardFocusRing(AppShape(6.dp))
-            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
-    ) {
-        RaisedCheckbox(checked = checked, onCheckedChange = null)
-        Text(label, fontSize = 12.sp)
-    }
-}
+private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Unit) =
+    Checkbox(checked = checked, onCheckedChange = onChange, label = label, compact = true)
 
 /** A small capital label over a field. */
 @Composable
@@ -231,8 +234,6 @@ internal fun MacroFieldLabel(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
-
-private val SEGMENT_HEIGHT = 28.dp
 
 /** The name field's share of the card's width. */
 private const val NAME_WIDTH_FRACTION = 1f / 3

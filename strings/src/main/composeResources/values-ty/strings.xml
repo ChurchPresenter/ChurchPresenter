@@ -5325,7 +5325,7 @@
     <string name="action_field_interval">Tetoni nō te hōʻē hōhoʻa</string>
     <string name="action_field_interval_slide">Tetoni nō te hōʻē hōhoʻa faʻaʻiteraʻa</string>
     <string name="action_field_blank">ʻEreʻere</string>
-    <string name="action_field_time">Taime</string>
+    <string name="action_field_time">Hora o te mahana (ei hiʻoraʻa 18:30 aore ra 6:30 pm)</string>
     <string name="action_field_seek_time">Taime (1:30 ʻaore rā tetoni)</string>
     <string name="action_field_skip_seconds">Tetoni (tōʻaro e hoʻi i muri)</string>
     <string name="action_field_volume">Puai reo (0–100)</string>
@@ -5337,17 +5337,11 @@
     <string name="action_field_color">ʻŪ</string>
     <string name="action_field_no_color">ʻAita</string>
     <string name="action_field_position">Vāhi</string>
-    <string name="action_field_alignment">Tuʻuraʻa</string>
     <string name="action_field_loops">Haereraʻa (0 = e tae i te tāmāraʻa)</string>
     <string name="action_field_show_for">Tetoni (0 = e tae i te tāmāraʻa)</string>
     <string name="action_field_speed">Tetoni nō hōʻē haereraʻa</string>
     <string name="action_field_font">Huru reta (vata e vaiiho)</string>
     <string name="action_field_font_size">Rahi (vata e vaiiho)</string>
-    <string name="action_field_bold">Tōtōʻa</string>
-    <string name="action_field_italic">Tītaha</string>
-    <string name="action_field_underline">Reni i raro</string>
-    <string name="action_field_shadow">Ata</string>
-    <string name="action_pick_color">Māʻiti i te ʻū</string>
     <string name="macro_group_announcements">POROʻI FAʻAʻITE</string>
     <string name="action_choose_media">Māʻiti i te média</string>
     <string name="action_field_prompt">Parau haʻamanaʻo nō te taʻata faʻatere</string>
@@ -5394,6 +5388,8 @@
     <string name="macro_builder_list_hint">ʻUmeʻume nō te faʻanaho faʻahou. Te vāhi te faʻanaho i te tāpiriraʻa o te ʻāpapa ʻe te pata poto.</string>
     <string name="macro_builder_new">Macro ʻāpī</string>
     <string name="macro_builder_delete">Faʻaore i te macro</string>
+    <string name="macro_builder_duplicate">Faʻaluaʻi i te macro</string>
+    <string name="macro_builder_copy_name">%1$s (pipiʻi)</string>
     <string name="macro_builder_untitled">Macro ʻāpī</string>
     <string name="macro_builder_name">Iʻoa</string>
     <string name="macro_builder_shortcut">Pata poto</string>
@@ -5422,6 +5418,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Tōna pata i roto i te ʻāpapa Macro, ʻe te pata poto i niʻa.</string>
     <string name="macro_builder_run_from_schedule_hint">Iriti i te mau ʻOhipa o te hōʻē tuhaʻa fāʻanahoraʻa ʻe tāpiri i te Faʻahoro i te hōʻē macro, ma te māʻiti i teie. E horo ia faʻaʻitehia taua tuhaʻa ra.</string>
+    <string name="macro_builder_copy_link">Neneʻi i te taʻamu</string>
+    <string name="macro_builder_link_copied">Ua neneʻihia</string>
     <string name="macro_builder_run_from_companion_hint">I roto i te Companion, a hapono te hōʻē pītōʻe i te POST %1$s/api/macro/%2$s, ʻaore rā a faʻahoro nā roto i te iʻoa nā niʻa i te WebSocket.</string>
     <string name="macro_builder_summary">%1$d taahiraʻa · fātata %2$d tetoni</string>
     <string name="macro_builder_steps">Taahiraʻa</string>

@@ -1,6 +1,10 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.runtime.Composable
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import org.churchpresenter.showcontrol.parseTimeOfDay
+import org.churchpresenter.settings.utils.isSystemUsing24HourFormat
 import androidx.compose.runtime.staticCompositionLocalOf
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.TimerModes
@@ -353,14 +357,14 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.MEDIA_SEEK -> Action.MediaSeek()
     ActionKind.MEDIA_SKIP -> Action.MediaSeek(seconds = DEFAULT_SKIP_SECONDS, relative = true)
     ActionKind.MEDIA_VOLUME -> Action.MediaVolume()
-    ActionKind.MEDIA_MUTE -> Action.MediaMute()
-    ActionKind.MEDIA_SUBTITLES -> Action.MediaSubtitles()
+    ActionKind.MEDIA_MUTE -> Action.MediaMute(on = true)
+    ActionKind.MEDIA_SUBTITLES -> Action.MediaSubtitles(on = true)
     ActionKind.MEDIA_SCALE -> Action.MediaScale()
-    ActionKind.MEDIA_LOOP -> Action.MediaLoop()
+    ActionKind.MEDIA_LOOP -> Action.MediaLoop(on = true)
     ActionKind.CLEAR -> Action.Clear(ROW_ACTION_LAYERS.first())
     ActionKind.CLEAR_GROUP -> Action.ClearGroup(choices.clearGroups.firstOrNull().orEmpty())
     ActionKind.CLEAR_ALL -> Action.ClearAll
-    ActionKind.HOLD_SCREEN -> Action.HoldScreen()
+    ActionKind.HOLD_SCREEN -> Action.HoldScreen(on = true)
     ActionKind.GO_LIVE -> Action.GoLive(rowId = rows.firstOrNull { it.isContent() }?.id.orEmpty())
     ActionKind.PREVIEW -> Action.ToPreview(rowId = rows.firstOrNull { it.isContent() }?.id.orEmpty())
     ActionKind.TAKE -> Action.Take()
@@ -398,9 +402,9 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.PRESENTATION_PLAY -> Action.PlayPresentation()
     ActionKind.PRESENTATION_PAUSE -> Action.PausePresentation
     ActionKind.PRESENTATION_TOGGLE -> Action.TogglePresentation
-    ActionKind.PRESENTATION_BLANK -> Action.PresentationBlank()
+    ActionKind.PRESENTATION_BLANK -> Action.PresentationBlank(on = true)
     ActionKind.PRESENTATION_CLEAR -> Action.ClearPresentation
-    ActionKind.PRESENTATION_LOOP -> Action.PresentationLoop()
+    ActionKind.PRESENTATION_LOOP -> Action.PresentationLoop(on = true)
     ActionKind.WAIT -> Action.Wait(1.0)
     ActionKind.MACRO -> Action.RunMacro(choices.macros.firstOrNull().orEmpty())
     ActionKind.ANNOUNCEMENT_SHOW -> Action.ShowAnnouncement()
@@ -448,14 +452,14 @@ private fun plainAction(kind: ActionKind): Action = when (kind) {
     ActionKind.SHOW_WEB_PAGE -> Action.ShowWebPage()
     ActionKind.NEXT_QUESTION -> Action.NextQuestion
     ActionKind.CLEAR_QUESTION -> Action.ClearQuestion
-    ActionKind.CAPTIONS -> Action.Captions()
+    ActionKind.CAPTIONS -> Action.Captions(on = true)
     ActionKind.FADE_VOLUME -> Action.FadeVolume()
-    ActionKind.OUTPUT_SWITCH -> Action.SwitchOutput()
+    ActionKind.OUTPUT_SWITCH -> Action.SwitchOutput(on = true)
     ActionKind.ATEM_CUT -> Action.AtemCut()
     ActionKind.ATEM_AUTO -> Action.AtemAuto()
     ActionKind.ATEM_PREVIEW -> Action.AtemPreview()
-    ActionKind.OBS_STREAM -> Action.ObsStream()
-    ActionKind.OBS_RECORD -> Action.ObsRecord()
+    ActionKind.OBS_STREAM -> Action.ObsStream(on = true)
+    ActionKind.OBS_RECORD -> Action.ObsRecord(on = true)
     ActionKind.HTTP_REQUEST -> Action.HttpRequest()
     ActionKind.SEND_OSC -> Action.SendOsc()
     ActionKind.SEND_MIDI -> Action.SendMidi()
@@ -466,7 +470,7 @@ private fun plainAction(kind: ActionKind): Action = when (kind) {
     ActionKind.NEXT_LINE -> Action.SongLine(forward = true)
     ActionKind.PREVIOUS_LINE -> Action.SongLine(forward = false)
     ActionKind.CLEAR_TEXT -> Action.ClearText
-    ActionKind.BLACKOUT -> Action.Blackout()
+    ActionKind.BLACKOUT -> Action.Blackout(on = true)
     ActionKind.RELEASE_SCREENS -> Action.ReleaseScreens
     ActionKind.LOWER_THIRD_HIDE -> Action.HideLowerThird
     else -> error("No new action for $kind")
@@ -633,7 +637,7 @@ fun actionDetail(action: Action, rows: List<ScheduleItem>): String =
         is Action.Wait -> stringResource(Res.string.action_wait_seconds, action.seconds.secondsText())
         is Action.AtemMacro -> (action.index + 1).toString()
         is Action.RunMacro -> action.name
-        is Action.WaitUntil -> action.time
+        is Action.WaitUntil -> timeOfDayText(action.time)
         is Action.RunMacroInBackground -> action.name
         is Action.OperatorNote -> action.text
         is Action.IfLive -> liveConditionLabel(action)
@@ -719,3 +723,18 @@ val ROW_ACTION_LAYERS = listOf("MEDIA", "SLIDE", "CAPTIONS", "GRAPHICS", "PROPS"
 
 private const val DEFAULT_TIMER_SECONDS = 300
 private const val DEFAULT_SKIP_SECONDS = 10.0
+
+/** Whether a step's time of day reads on a 24-hour clock: the system's own, unless a test pins it. */
+val LocalTwentyFourHourClock = staticCompositionLocalOf { isSystemUsing24HourFormat() }
+
+@Composable
+private fun timeOfDayText(typed: String): String =
+    timeOfDayText(typed, LocalTwentyFourHourClock.current, Locale.getDefault())
+
+/** A time of day as typed, shown on a 12- or 24-hour clock; as typed when it is not one. */
+internal fun timeOfDayText(typed: String, twentyFourHour: Boolean, locale: Locale): String {
+    val time = parseTimeOfDay(typed) ?: return typed
+    val clock = if (twentyFourHour) "HH:mm" else "h:mm a"
+    val pattern = if (time.second != 0) clock.replace("mm", "mm:ss") else clock
+    return time.format(DateTimeFormatter.ofPattern(pattern, locale))
+}

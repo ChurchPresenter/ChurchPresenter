@@ -5208,7 +5208,7 @@
     <string name="action_field_interval">Sekundes attēlam</string>
     <string name="action_field_interval_slide">Sekundes slaidam</string>
     <string name="action_field_blank">Aptumšot</string>
-    <string name="action_field_time">Laiks</string>
+    <string name="action_field_time">Diennakts laiks (piem., 18:30 vai 6:30 pm)</string>
     <string name="action_field_seek_time">Laiks (1:30 vai sekundes)</string>
     <string name="action_field_skip_seconds">Sekundes (negatīvs — atpakaļ)</string>
     <string name="action_field_volume">Skaļums (0–100)</string>
@@ -5220,17 +5220,11 @@
     <string name="action_field_color">Krāsa</string>
     <string name="action_field_no_color">Nav</string>
     <string name="action_field_position">Novietojums</string>
-    <string name="action_field_alignment">Līdzinājums</string>
     <string name="action_field_loops">Atkārtojumi (0 = līdz notīrīšanai)</string>
     <string name="action_field_show_for">Sekundes (0 = līdz notīrīšanai)</string>
     <string name="action_field_speed">Sekundes vienai gaitai</string>
     <string name="action_field_font">Fonts (tukšs saglabā)</string>
     <string name="action_field_font_size">Izmērs (tukšs saglabā)</string>
-    <string name="action_field_bold">Treknraksts</string>
-    <string name="action_field_italic">Kursīvs</string>
-    <string name="action_field_underline">Pasvītrojums</string>
-    <string name="action_field_shadow">Ēna</string>
-    <string name="action_pick_color">Izvēlēties krāsu</string>
     <string name="macro_group_announcements">PAZIŅOJUMI</string>
     <string name="action_choose_media">Izvēlēties multividi</string>
     <string name="action_field_prompt">Piezīme operatoram</string>
@@ -5277,6 +5271,8 @@
     <string name="macro_builder_list_hint">Velciet, lai mainītu secību. Novietojums nosaka secību panelī un īsinājumtaustiņu.</string>
     <string name="macro_builder_new">Jauns makro</string>
     <string name="macro_builder_delete">Dzēst makro</string>
+    <string name="macro_builder_duplicate">Dublēt makro</string>
+    <string name="macro_builder_copy_name">%1$s (kopija)</string>
     <string name="macro_builder_untitled">Jauns makro</string>
     <string name="macro_builder_name">Nosaukums</string>
     <string name="macro_builder_shortcut">Īsinājumtaustiņš</string>
@@ -5305,6 +5301,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Tā taustiņš makro panelī un īsinājumtaustiņš augstāk.</string>
     <string name="macro_builder_run_from_schedule_hint">Atveriet programmas vienuma Darbības un pievienojiet Palaist makro, izvēloties šo. Tas tiek palaists, kad vienums tiek rādīts ekrānā.</string>
+    <string name="macro_builder_copy_link">Kopēt saiti</string>
+    <string name="macro_builder_link_copied">Nokopēts</string>
     <string name="macro_builder_run_from_companion_hint">Companion iestatiet pogu, kas sūta POST %1$s/api/macro/%2$s, vai palaidiet to pēc nosaukuma caur WebSocket.</string>
     <string name="macro_builder_summary">%1$d soļi · aptuveni %2$d s</string>
     <string name="macro_builder_steps">Soļi</string>

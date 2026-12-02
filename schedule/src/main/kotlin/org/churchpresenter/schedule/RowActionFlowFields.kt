@@ -43,7 +43,7 @@ internal fun FlowFields(action: Action, choices: ActionChoices, rows: List<Sched
         is Action.GoToSection -> TextField(stringResource(Res.string.action_field_section), action.label, WIDE) {
             onChange(action.copy(label = it))
         }
-        is Action.Blackout -> SwitchPicker(action.on) { onChange(action.copy(on = it)) }
+        is Action.Blackout -> StepSwitch(action.on) { onChange(action.copy(on = it)) }
         is Action.SelectRow -> Picker(
             stringResource(Res.string.action_field_row),
             action.rowId,

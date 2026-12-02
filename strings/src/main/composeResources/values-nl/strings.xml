@@ -5190,7 +5190,7 @@
     <string name="action_field_interval">Seconden per afbeelding</string>
     <string name="action_field_interval_slide">Seconden per dia</string>
     <string name="action_field_blank">Zwart</string>
-    <string name="action_field_time">Tijd</string>
+    <string name="action_field_time">Tijdstip (bijv. 18:30 of 6:30 pm)</string>
     <string name="action_field_seek_time">Tijd (1:30 of seconden)</string>
     <string name="action_field_skip_seconds">Seconden (negatief gaat terug)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -5202,17 +5202,11 @@
     <string name="action_field_color">Kleur</string>
     <string name="action_field_no_color">Geen</string>
     <string name="action_field_position">Positie</string>
-    <string name="action_field_alignment">Uitlijning</string>
     <string name="action_field_loops">Doorlopen (0 = tot gewist)</string>
     <string name="action_field_show_for">Seconden (0 = tot gewist)</string>
     <string name="action_field_speed">Seconden per doorloop</string>
     <string name="action_field_font">Lettertype (leeg houdt)</string>
     <string name="action_field_font_size">Grootte (leeg houdt)</string>
-    <string name="action_field_bold">Vet</string>
-    <string name="action_field_italic">Cursief</string>
-    <string name="action_field_underline">Onderstrepen</string>
-    <string name="action_field_shadow">Schaduw</string>
-    <string name="action_pick_color">Kleur kiezen</string>
     <string name="macro_group_announcements">MEDEDELINGEN</string>
     <string name="action_choose_media">Media kiezen</string>
     <string name="action_field_prompt">Notitie voor operator</string>
@@ -5259,6 +5253,8 @@
     <string name="macro_builder_list_hint">Sleep om de volgorde te wijzigen. De positie bepaalt de volgorde in de balk en de sneltoets.</string>
     <string name="macro_builder_new">Nieuwe macro</string>
     <string name="macro_builder_delete">Macro verwijderen</string>
+    <string name="macro_builder_duplicate">Macro dupliceren</string>
+    <string name="macro_builder_copy_name">%1$s (kopie)</string>
     <string name="macro_builder_untitled">Nieuwe macro</string>
     <string name="macro_builder_name">Naam</string>
     <string name="macro_builder_shortcut">Sneltoets</string>
@@ -5287,6 +5283,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Zijn knop in de macrobalk, en de sneltoets hierboven.</string>
     <string name="macro_builder_run_from_schedule_hint">Open de Acties van een programma-item en voeg Een macro uitvoeren toe, met deze macro. Hij wordt uitgevoerd als dat item live gaat.</string>
+    <string name="macro_builder_copy_link">Link kopiëren</string>
+    <string name="macro_builder_link_copied">Gekopieerd</string>
     <string name="macro_builder_run_from_companion_hint">Laat in Companion een knop POST %1$s/api/macro/%2$s sturen, of voer hem op naam uit via de WebSocket.</string>
     <string name="macro_builder_summary">%1$d stappen · ongeveer %2$d s</string>
     <string name="macro_builder_steps">Stappen</string>

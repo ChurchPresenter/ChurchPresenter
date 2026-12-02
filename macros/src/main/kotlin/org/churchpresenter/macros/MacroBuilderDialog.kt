@@ -1,5 +1,9 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.dialogs.DialogFrame
 import org.churchpresenter.dialogs.DialogFrameSpec
 import org.churchpresenter.dialogs.appDialogFrame
@@ -49,23 +53,16 @@ import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.macro_builder_delete
 import org.churchpresenter.strings.generated.resources.macro_builder_export
 import org.churchpresenter.strings.generated.resources.macro_builder_import
 import org.churchpresenter.strings.generated.resources.macro_builder_import_failed
 import org.churchpresenter.strings.generated.resources.macro_builder_search
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.macro_builder_subtitle
 import org.churchpresenter.strings.generated.resources.macro_builder_title
 import org.churchpresenter.strings.generated.resources.macros_title
 import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.semantic
-import androidx.compose.material3.ButtonDefaults
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.readText
@@ -168,13 +165,18 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
             )
         }
         Spacer(Modifier.weight(1f))
-        SettingsTextField(
-            value = model.query,
-            onValueChange = { model.query = it },
-            placeholder = { Text(stringResource(Res.string.macro_builder_search), fontSize = 13.sp) },
+        SearchField(
+            query = model.query,
+            onQueryChange = { model.query = it },
+            placeholder = stringResource(Res.string.macro_builder_search),
+            clearContentDescription = stringResource(Res.string.search_clear),
             modifier = Modifier.width(SEARCH_WIDTH),
+            compact = true,
         )
-        SmallKey(onClick = {
+        StandardButton(
+            text = stringResource(Res.string.macro_builder_import),
+            hierarchy = ButtonHierarchy.Secondary,
+            onClick = {
             scope.launch {
                 val file = fileChooser.chooseSingle(null, listOf(filter), title, false)
                     ?: return@launch
@@ -183,15 +185,18 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
                 importFailed = macros == null
                 macros?.let(model::import)
             }
-        }) { Text(stringResource(Res.string.macro_builder_import), fontSize = 12.sp) }
-        SmallKey(onClick = {
+        })
+        StandardButton(
+            text = stringResource(Res.string.macro_builder_export),
+            hierarchy = ButtonHierarchy.Secondary,
+            onClick = {
             scope.launch {
                 val file = fileChooser.save(null, "macros.$MACRO_EXTENSION", listOf(filter), title)
                     ?: return@launch
                 val text = macrosToJson(model.saved())
                 withContext(Dispatchers.IO) { runCatching { file.writeText(text) } }
             }
-        }) { Text(stringResource(Res.string.macro_builder_export), fontSize = 12.sp) }
+        })
     }
 }
 
@@ -208,26 +213,27 @@ private fun BuilderFooter(
             .background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp),
     ) {
         // Not built yet: Test run on Preview -- runs on the preview only, the screens untouched.
-        GhostButton(shape = AppShape(9.dp), onClick = model::deleteSelected, enabled = model.selected != null) {
-            Text(stringResource(Res.string.macro_builder_delete), color = MaterialTheme.colorScheme.error)
-        }
         Box(Modifier.weight(1f))
-        GhostButton(shape = AppShape(9.dp), onClick = onDismiss) {
-            Text(stringResource(Res.string.cancel), color = MaterialTheme.colorScheme.primary)
-        }
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         // The design's green Apply, beside the accent OK.
-        KeyButton(
-            shape = AppShape(7.dp),
+        StandardButton(
+            text = stringResource(Res.string.apply),
             onClick = { onSave(model.saved()) },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.semantic.successContainer,
-                contentColor = MaterialTheme.semantic.onSuccessContainer,
-            ),
-        ) { Text(stringResource(Res.string.apply), fontWeight = FontWeight.SemiBold) }
-        RaisedButton(shape = AppShape(7.dp), onClick = {
-            onSave(model.saved())
-            onDismiss()
-        }) { Text(stringResource(Res.string.ok), fontWeight = FontWeight.Bold) }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Success,
+        )
+        StandardButton(
+            text = stringResource(Res.string.ok),
+            onClick = {
+                onSave(model.saved())
+                onDismiss()
+            },
+            hierarchy = ButtonHierarchy.Primary,
+        )
     }
 }
 

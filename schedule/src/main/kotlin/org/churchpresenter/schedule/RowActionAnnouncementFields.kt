@@ -1,48 +1,49 @@
 package org.churchpresenter.schedule
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.ColorPickerDialog
-import org.churchpresenter.sharedui.utils.Utils
+import androidx.compose.ui.state.ToggleableState
+import org.churchpresenter.hosanna.composables.button.TextAlignmentButtons
+import org.churchpresenter.hosanna.composables.button.TextStyleToggles
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.field.PositionPicker
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.model.ScreenPosition
+import org.churchpresenter.hosanna.composables.model.TextAlignment
+import org.churchpresenter.hosanna.composables.model.TextStyleToggle
+import org.churchpresenter.sharedui.composables.cpColorToHex
+import org.churchpresenter.sharedui.composables.cpTryParseHex
+import org.churchpresenter.strings.generated.resources.align_center
+import org.churchpresenter.strings.generated.resources.align_left
+import org.churchpresenter.strings.generated.resources.align_right
+import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.color_field_invalid
+import org.churchpresenter.strings.generated.resources.color_field_recent
+import org.churchpresenter.strings.generated.resources.dialog_choose_color
+import org.churchpresenter.strings.generated.resources.none
+import org.churchpresenter.strings.generated.resources.theme
+import org.churchpresenter.strings.generated.resources.tooltip_bold
+import org.churchpresenter.strings.generated.resources.tooltip_italic
+import org.churchpresenter.strings.generated.resources.tooltip_shadow
+import org.churchpresenter.strings.generated.resources.tooltip_underline
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.action_field_alignment
 import org.churchpresenter.strings.generated.resources.action_field_animation
-import org.churchpresenter.strings.generated.resources.action_field_bold
 import org.churchpresenter.strings.generated.resources.action_field_color
 import org.churchpresenter.strings.generated.resources.action_field_font
 import org.churchpresenter.strings.generated.resources.action_field_font_size
-import org.churchpresenter.strings.generated.resources.action_field_italic
 import org.churchpresenter.strings.generated.resources.action_field_loops
 import org.churchpresenter.strings.generated.resources.action_field_no_color
 import org.churchpresenter.strings.generated.resources.action_field_position
-import org.churchpresenter.strings.generated.resources.action_field_shadow
 import org.churchpresenter.strings.generated.resources.action_field_show_for
 import org.churchpresenter.strings.generated.resources.action_field_speed
 import org.churchpresenter.strings.generated.resources.action_field_text_announcement
-import org.churchpresenter.strings.generated.resources.action_field_underline
-import org.churchpresenter.strings.generated.resources.action_keep_setting
-import org.churchpresenter.strings.generated.resources.action_pick_color
 import org.churchpresenter.strings.generated.resources.anim_slide_from_bottom
 import org.churchpresenter.strings.generated.resources.anim_slide_from_left
 import org.churchpresenter.strings.generated.resources.anim_slide_from_right
@@ -60,8 +61,6 @@ import org.churchpresenter.strings.generated.resources.right
 import org.churchpresenter.strings.generated.resources.top_center
 import org.churchpresenter.strings.generated.resources.top_left
 import org.churchpresenter.strings.generated.resources.top_right
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -75,63 +74,86 @@ internal fun AnnouncementFields(action: Action, onChange: (Action) -> Unit) {
                 onChange(action.copy(text = it))
             }
         is Action.AnnouncementTextColor ->
-            ColorField(action.color, allowNone = false) { onChange(action.copy(color = it)) }
+            StepColor(action.color, allowNone = false) { onChange(action.copy(color = it)) }
         is Action.AnnouncementBackground ->
-            ColorField(action.color, allowNone = true) { onChange(action.copy(color = it)) }
-        is Action.AnnouncementPosition ->
-            LabelledPicker(Res.string.action_field_position, action.position, POSITIONS) {
-                onChange(action.copy(position = it))
-            }
-        is Action.AnnouncementAlignment ->
-            LabelledPicker(Res.string.action_field_alignment, action.alignment, ALIGNMENTS) {
-                onChange(action.copy(alignment = it))
-            }
+            StepColor(action.color, allowNone = true) { onChange(action.copy(color = it)) }
+        is Action.AnnouncementPosition -> StepPosition(action.position) { onChange(action.copy(position = it)) }
+        is Action.AnnouncementAlignment -> TextAlignmentButtons(
+            horizontal = ALIGNMENT_KEYS.entries.firstOrNull { it.value == action.alignment }?.key,
+            vertical = null,
+            onAlignmentChange = { picked -> ALIGNMENT_KEYS[picked]?.let { onChange(action.copy(alignment = it)) } },
+            contentDescription = { alignmentName(it) },
+            disabled = TextAlignment.entries.toSet() - ALIGNMENT_KEYS.keys,
+        )
         is Action.AnnouncementAnimation ->
             LabelledPicker(Res.string.action_field_animation, action.animation, ANIMATIONS) {
                 onChange(action.copy(animation = it))
             }
-        is Action.AnnouncementLoops ->
-            TextField(stringResource(Res.string.action_field_loops), action.loops.toString(), MEDIUM) { typed ->
-                typed.filter(Char::isDigit).toIntOrNull()
-                    ?.let { onChange(action.copy(loops = it.coerceAtMost(MAX_LOOPS))) }
-            }
-        is Action.AnnouncementShowFor ->
-            TextField(stringResource(Res.string.action_field_show_for), action.seconds.toString(), MEDIUM) {
-                it.filter(Char::isDigit).toIntOrNull()?.let { seconds -> onChange(action.copy(seconds = seconds)) }
-            }
-        is Action.AnnouncementSpeed ->
-            TextField(stringResource(Res.string.action_field_speed), action.seconds.secondsText(), MEDIUM) {
-                it.toDoubleOrNull()?.takeIf { s -> s > 0 }?.let { seconds -> onChange(action.copy(seconds = seconds)) }
-            }
+        is Action.AnnouncementLoops -> StepNumber(
+            stringResource(Res.string.action_field_loops),
+            action.loops.toDouble(),
+            NumberRange(0.0, MAX_LOOPS.toDouble()),
+        ) { onChange(action.copy(loops = it.toInt())) }
+        is Action.AnnouncementShowFor -> StepNumber(
+            stringResource(Res.string.action_field_show_for),
+            action.seconds.toDouble(),
+            NumberRange(0.0, MAX_SHOW_SECONDS),
+        ) { onChange(action.copy(seconds = it.toInt())) }
+        is Action.AnnouncementSpeed -> StepNumber(
+            stringResource(Res.string.action_field_speed),
+            action.seconds,
+            NumberRange(SPEED_STEP, MAX_SPEED_SECONDS, step = SPEED_STEP, decimals = 1),
+        ) { onChange(action.copy(seconds = it)) }
         is Action.AnnouncementFont -> FontFields(action, onChange)
         else -> Unit
     }
 }
 
+/**
+ * The font an Announcement step sets: the app's font list (`:composables` has no font picker), the
+ * size, the bold, italic and underline toggles and the shadow switch. A style left off keeps what the tab has.
+ */
 @Composable
 private fun FontFields(action: Action.AnnouncementFont, onChange: (Action) -> Unit) {
-    TextField(stringResource(Res.string.action_field_font), action.font.orEmpty(), WIDE) {
-        onChange(action.copy(font = it.ifBlank { null }))
-    }
+    val label = stringResource(Res.string.action_field_font)
+    FontSettingsDropdown(
+        label = label,
+        value = action.font.orEmpty(),
+        fonts = rememberSystemFonts(),
+        modifier = Modifier.width(WIDE).testTag(rowActionFieldTag(label)),
+    ) { onChange(action.copy(font = it.ifBlank { null })) }
     TextField(stringResource(Res.string.action_field_font_size), action.size?.toString().orEmpty(), MEDIUM) {
         onChange(action.copy(size = it.filter(Char::isDigit).toIntOrNull()?.takeIf { size -> size > 0 }))
     }
-    KeepPicker(Res.string.action_field_bold, action.bold) { onChange(action.copy(bold = it)) }
-    KeepPicker(Res.string.action_field_italic, action.italic) { onChange(action.copy(italic = it)) }
-    KeepPicker(Res.string.action_field_underline, action.underline) { onChange(action.copy(underline = it)) }
-    KeepPicker(Res.string.action_field_shadow, action.shadow) { onChange(action.copy(shadow = it)) }
+    val names = mapOf(
+        TextStyleToggle.Bold to stringResource(Res.string.tooltip_bold),
+        TextStyleToggle.Italic to stringResource(Res.string.tooltip_italic),
+        TextStyleToggle.Underline to stringResource(Res.string.tooltip_underline),
+    )
+    TextStyleToggles(
+        states = mapOf(
+            TextStyleToggle.Bold to toggleState(action.bold),
+            TextStyleToggle.Italic to toggleState(action.italic),
+            TextStyleToggle.Underline to toggleState(action.underline),
+        ),
+        onToggle = { style ->
+            onChange(
+                when (style) {
+                    TextStyleToggle.Bold -> action.copy(bold = (action.bold != true).takeIf { it })
+                    TextStyleToggle.Italic -> action.copy(italic = (action.italic != true).takeIf { it })
+                    else -> action.copy(underline = (action.underline != true).takeIf { it })
+                },
+            )
+        },
+        contentDescription = { names[it].orEmpty() },
+        disabled = setOf(TextStyleToggle.Strikethrough),
+    )
+    StepSwitch(stringResource(Res.string.tooltip_shadow), action.shadow) {
+        onChange(action.copy(shadow = it.takeIf { on -> on }))
+    }
 }
 
-/** As set in the tab, On, or Off. */
-@Composable
-private fun KeepPicker(label: StringResource, on: Boolean?, onPick: (Boolean?) -> Unit) {
-    Picker(
-        stringResource(label),
-        on.toString(),
-        listOf("null" to stringResource(Res.string.action_keep_setting)) +
-            listOf(true, false).map { it.toString() to switchLabel(it) },
-    ) { onPick(it.toBooleanStrictOrNull()) }
-}
+private fun toggleState(on: Boolean?) = if (on == true) ToggleableState.On else ToggleableState.Off
 
 @Composable
 private fun LabelledPicker(
@@ -140,50 +162,50 @@ private fun LabelledPicker(
     options: List<Pair<String, StringResource>>,
     onPick: (String) -> Unit,
 ) {
-    Picker(stringResource(label), value, options.map { (key, name) -> key to stringResource(name) }, onPick)
+    Picker(stringResource(label), value, options.map { (key, name) -> key to stringResource(name) }, onPick = onPick)
 }
 
-/**
- * A color typed as `#RRGGBB`, with a swatch beside it that opens the color picker -- and, where
- * [allowNone], a None that leaves the background clear.
- */
+/** Where the announcement sits, on the miniature screen; the step keeps the tab's position names. */
 @Composable
-private fun ColorField(color: String, allowNone: Boolean, onPick: (String) -> Unit) {
-    var picking by remember { mutableStateOf(false) }
-    val none = isClear(color)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextField(stringResource(Res.string.action_field_color), if (none) "" else color, MEDIUM) {
-            val typed = it.trim()
-            if (HEX.matches(typed)) onPick(typed.uppercase())
-        }
-        val shape = AppShape(6.dp)
-        val pick = stringResource(Res.string.action_pick_color)
-        Box(
-            Modifier.size(SWATCH_SIZE)
-                .keyboardFocusRing(shape)
-                .clip(shape)
-                .background(if (none) Color.Transparent else Utils.parseHexColor(color))
-                .border(1.dp, MaterialTheme.colorScheme.outline, shape)
-                .clickable(role = Role.Button) { picking = true }
-                .semantics { contentDescription = pick },
-        )
-        if (allowNone) {
-            val noneLabel = stringResource(Res.string.action_field_no_color)
-            Picker("", if (none) "none" else "color", listOf("color" to pick, "none" to noneLabel)) {
-                if (it == "none") onPick(TRANSPARENT) else if (none) picking = true
-            }
-        }
-    }
-    if (picking) {
-        ColorPickerDialog(
-            initialHex = if (none) "#000000" else color,
-            onDismiss = { picking = false },
-            onColorSelected = {
-                onPick(it.uppercase())
-                picking = false
-            },
-        )
-    }
+private fun StepPosition(position: String, onPick: (String) -> Unit) {
+    val names = POSITIONS.map { stringResource(it.second) }
+    val index = POSITIONS.indexOfFirst { it.first == position }.coerceAtLeast(0)
+    PositionPicker(
+        position = ScreenPosition.entries[index],
+        onPositionChange = { onPick(POSITIONS[it.ordinal].first) },
+        label = stringResource(Res.string.action_field_position),
+        positionName = { names[it.ordinal] },
+        modifier = Modifier.testTag(rowActionFieldTag(stringResource(Res.string.action_field_position))),
+    )
+}
+
+/** A step's color as hex; for a background [allowNone], clearing it leaves the background transparent. */
+@Composable
+private fun StepColor(color: String, allowNone: Boolean, onPick: (String) -> Unit) {
+    val label = stringResource(Res.string.action_field_color)
+    ColorField(
+        color = if (isClear(color)) null else cpTryParseHex(color),
+        onColorChange = { picked -> onPick(picked?.let { cpColorToHex(it).uppercase() } ?: TRANSPARENT) },
+        label = label,
+        labels = ColorFieldLabels(
+            pick = stringResource(Res.string.dialog_choose_color),
+            none = stringResource(Res.string.none),
+            opacity = stringResource(Res.string.canvas_opacity),
+            theme = stringResource(Res.string.theme),
+            recent = stringResource(Res.string.color_field_recent),
+            invalid = stringResource(Res.string.color_field_invalid),
+        ),
+        allowNone = allowNone,
+        modifier = Modifier.width(WIDE).testTag(rowActionFieldTag(label)),
+    )
+}
+
+@Composable
+private fun alignmentName(alignment: TextAlignment): String = when (alignment) {
+    TextAlignment.Left -> stringResource(Res.string.align_left)
+    TextAlignment.Center -> stringResource(Res.string.align_center)
+    TextAlignment.Right -> stringResource(Res.string.align_right)
+    else -> ""
 }
 
 /** What an announcement step sets, as one line. */
@@ -239,6 +261,12 @@ private val ANIMATIONS = listOf(
 private fun isClear(color: String): Boolean = color.length == TRANSPARENT.length && color.startsWith("#00")
 
 private const val TRANSPARENT = "#00000000"
-private val HEX = Regex("#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})")
-private val SWATCH_SIZE = 28.dp
+private val ALIGNMENT_KEYS = mapOf(
+    TextAlignment.Left to Constants.LEFT,
+    TextAlignment.Center to Constants.CENTER,
+    TextAlignment.Right to Constants.RIGHT,
+)
+private const val MAX_SHOW_SECONDS = 86_400.0
+private const val MAX_SPEED_SECONDS = 600.0
+private const val SPEED_STEP = 0.5
 private const val MAX_LOOPS = 99

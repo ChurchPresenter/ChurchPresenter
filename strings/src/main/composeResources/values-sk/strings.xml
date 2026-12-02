@@ -5194,7 +5194,7 @@
     <string name="action_field_interval">Sekúnd na obrázok</string>
     <string name="action_field_interval_slide">Sekúnd na snímku</string>
     <string name="action_field_blank">Zatemniť</string>
-    <string name="action_field_time">Čas</string>
+    <string name="action_field_time">Denný čas (napr. 18:30 alebo 6:30 pm)</string>
     <string name="action_field_seek_time">Čas (1:30 alebo sekundy)</string>
     <string name="action_field_skip_seconds">Sekundy (záporné idú späť)</string>
     <string name="action_field_volume">Hlasitosť (0–100)</string>
@@ -5206,17 +5206,11 @@
     <string name="action_field_color">Farba</string>
     <string name="action_field_no_color">Žiadna</string>
     <string name="action_field_position">Poloha</string>
-    <string name="action_field_alignment">Zarovnanie</string>
     <string name="action_field_loops">Opakovania (0 = kým sa nevymaže)</string>
     <string name="action_field_show_for">Sekundy (0 = kým sa nevymaže)</string>
     <string name="action_field_speed">Sekúnd na prechod</string>
     <string name="action_field_font">Písmo (prázdne ponechá)</string>
     <string name="action_field_font_size">Veľkosť (prázdne ponechá)</string>
-    <string name="action_field_bold">Tučné</string>
-    <string name="action_field_italic">Kurzíva</string>
-    <string name="action_field_underline">Podčiarknuté</string>
-    <string name="action_field_shadow">Tieň</string>
-    <string name="action_pick_color">Vybrať farbu</string>
     <string name="macro_group_announcements">OZNAMY</string>
     <string name="action_choose_media">Vybrať médium</string>
     <string name="action_field_prompt">Poznámka pre operátora</string>
@@ -5263,6 +5257,8 @@
     <string name="macro_builder_list_hint">Presuňte na zmenu poradia. Pozícia určuje poradie na paneli a klávesovú skratku.</string>
     <string name="macro_builder_new">Nové makro</string>
     <string name="macro_builder_delete">Odstrániť makro</string>
+    <string name="macro_builder_duplicate">Duplikovať makro</string>
+    <string name="macro_builder_copy_name">%1$s (kópia)</string>
     <string name="macro_builder_untitled">Nové makro</string>
     <string name="macro_builder_name">Názov</string>
     <string name="macro_builder_shortcut">Klávesová skratka</string>
@@ -5291,6 +5287,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Jeho tlačidlo na paneli Makrá a klávesová skratka vyššie.</string>
     <string name="macro_builder_run_from_schedule_hint">Otvorte Akcie položky programu a pridajte Spustiť makro s týmto makrom. Spustí sa, keď položka ide naživo.</string>
+    <string name="macro_builder_copy_link">Kopírovať odkaz</string>
+    <string name="macro_builder_link_copied">Skopírované</string>
     <string name="macro_builder_run_from_companion_hint">V Companion nastavte tlačidlo, aby poslalo POST %1$s/api/macro/%2$s, alebo ho spustite podľa názvu cez WebSocket.</string>
     <string name="macro_builder_summary">%1$d krokov · asi %2$d s</string>
     <string name="macro_builder_steps">Kroky</string>

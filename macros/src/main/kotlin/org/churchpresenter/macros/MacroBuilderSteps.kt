@@ -1,18 +1,16 @@
 package org.churchpresenter.macros
 
-import androidx.compose.ui.graphics.vector.addPathNodes
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.hoverable
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_delete
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,13 +31,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -47,11 +41,9 @@ import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,11 +62,8 @@ import org.churchpresenter.strings.generated.resources.macro_builder_step_remove
 import org.churchpresenter.strings.generated.resources.macro_builder_steps
 import org.churchpresenter.strings.generated.resources.macro_builder_steps_hint
 import org.churchpresenter.strings.generated.resources.macro_builder_undo
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
 
 /** The macro's steps, top to bottom: picked to edit, dragged to reorder, removed with an Undo. */
 @Composable
@@ -103,8 +92,10 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
                     modifier = Modifier.padding(vertical = 12.dp),
                 )
             }
+            val pitch = with(LocalDensity.current) { (STEP_HEIGHT + STEP_GAP).toPx() }
+            val reorder = rememberMacroReorder(pitch, macro.actions.size)
             macro.actions.forEachIndexed { index, action ->
-                StepRow(model, index, action, rows)
+                StepRow(model, index, action, rows, reorder)
             }
         }
         model.removed?.takeIf { it.macroId == macro.id }?.let { removed ->
@@ -114,18 +105,22 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
 }
 
 @Composable
-private fun StepRow(model: MacroBuilderModel, index: Int, action: Action, rows: List<ScheduleItem>) {
+private fun StepRow(
+    model: MacroBuilderModel,
+    index: Int,
+    action: Action,
+    rows: List<ScheduleItem>,
+    reorder: MacroReorder,
+) {
     val shape = RoundedCornerShape(8.dp)
     val selected = index == model.step
     val group = MacroActionGroup.of(action.kind)
     val title = stringResource(action.kind?.label ?: Res.string.action_unknown)
     val detail = actionDetail(action, rows)
-    var drag by remember { mutableFloatStateOf(0f) }
-    val stepPx = with(LocalDensity.current) { (STEP_HEIGHT + STEP_GAP).toPx() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth().graphicsLayer { translationY = drag },
+        modifier = Modifier.reorderPlacement(reorder, index, shape).fillMaxWidth(),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -160,18 +155,7 @@ private fun StepRow(model: MacroBuilderModel, index: Int, action: Action, rows: 
                 Icons.Outlined.DragIndicator,
                 contentDescription = handle,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp).pointerInput(index) {
-                    detectDragGestures(
-                        onDragEnd = {
-                            model.moveStep(index, index + (drag / stepPx).roundToInt())
-                            drag = 0f
-                        },
-                        onDragCancel = { drag = 0f },
-                    ) { change, amount ->
-                        change.consume()
-                        drag += amount.y
-                    }
-                },
+                modifier = Modifier.size(18.dp).reorderDrag(reorder, index, model::moveStep),
             )
             Box(
                 contentAlignment = Alignment.Center,
@@ -199,7 +183,14 @@ private fun StepRow(model: MacroBuilderModel, index: Int, action: Action, rows: 
             }
             // Inside the card, at its end, as the design has it.
             val delete = stringResource(Res.string.macro_builder_delete_step, index + 1, title)
-            DeleteStepButton(delete) { model.removeStep(index) }
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_delete),
+                contentDescription = delete,
+                onClick = { model.removeStep(index) },
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }
@@ -231,14 +222,11 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
             .padding(start = 12.dp, end = 4.dp),
     ) {
         Text(text, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-        GhostButton(shape = AppShape(6.dp), onClick = onUndo) {
-            Text(
-                stringResource(Res.string.macro_builder_undo),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.macro_builder_undo),
+            onClick = onUndo,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
@@ -257,49 +245,3 @@ private fun altArrowStep(event: KeyEvent): Int {
         else -> 0
     }
 }
-
-/** The step's delete: the design's thin trash can on a bare square, red with a red wash under the pointer. */
-@Composable
-private fun DeleteStepButton(description: String, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(6.dp)
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val error = MaterialTheme.colorScheme.error
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.size(DELETE_SIZE)
-            .keyboardFocusRing(shape)
-            .clip(shape)
-            .background(if (hovered) error.copy(alpha = DELETE_WASH) else Color.Transparent)
-            .border(1.dp, if (hovered) error.copy(alpha = DELETE_EDGE) else Color.Transparent, shape)
-            .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-    ) {
-        Icon(
-            TrashIcon,
-            contentDescription = null,
-            tint = if (hovered) error else MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(15.dp),
-        )
-    }
-}
-
-/** The design's trash can: a lid, a body and two lines, drawn in 2-unit strokes on a 24-unit square. */
-private val TrashIcon: ImageVector = ImageVector.Builder(
-    name = "MacroTrash",
-    defaultWidth = 24.dp,
-    defaultHeight = 24.dp,
-    viewportWidth = 24f,
-    viewportHeight = 24f,
-).addPath(
-    pathData = addPathNodes("M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"),
-    stroke = SolidColor(Color.Black),
-    strokeLineWidth = 2f,
-    strokeLineCap = StrokeCap.Round,
-    strokeLineJoin = StrokeJoin.Round,
-).build()
-
-private val DELETE_SIZE = 32.dp
-private const val DELETE_WASH = 0.16f
-private const val DELETE_EDGE = 0.45f

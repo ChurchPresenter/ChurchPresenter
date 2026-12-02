@@ -20,6 +20,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -143,7 +144,7 @@ class RowActionStepFieldsTest {
         type("Search", "grace")
         type("Passage", "John 3:16")
         type("Song number or title", "12")
-        type("Time", " 10:30 ")
+        type("Time of day (e.g. 18:30 or 6:30 pm)", " 10:30 ")
         type("Note to operator", "Ready?")
         type("Times (0 = until stopped)", "x")
         type("Times (0 = until stopped)", "4")
@@ -297,8 +298,6 @@ class RowActionStepFieldsTest {
         ),
     ) { seen ->
         type("Text (blank keeps the tab's)", "Welcome")
-        type("Color", "#zz")
-        type("Color", "#ff8800")
         pick("Position", "Top Left")
         pick("Alignment", "Right")
         pick("Animation", "Fade")
@@ -310,7 +309,7 @@ class RowActionStepFieldsTest {
         type("Seconds a pass", "8.5")
         assertEquals(
             listOf(
-                Action.ShowAnnouncement("Welcome"), Action.AnnouncementTextColor("#FF8800"),
+                Action.ShowAnnouncement("Welcome"), Action.AnnouncementTextColor(),
                 Action.AnnouncementPosition("Top Left"), Action.AnnouncementAlignment("Right"),
                 Action.AnnouncementAnimation("FADE"), Action.AnnouncementLoops(99),
                 Action.AnnouncementShowFor(30), Action.AnnouncementSpeed(8.5),
@@ -320,51 +319,52 @@ class RowActionStepFieldsTest {
     }
 
     @Test
-    fun `a text color is picked from the swatch`() = editor(listOf(Action.AnnouncementTextColor("#123456"))) { seen ->
-        onNode(hasContentDescription("Pick color")).performClick()
-        waitForIdle()
-        onNodeWithText("Choose Color").assertExists()
-        onNodeWithText("OK").performClick()
-        waitForIdle()
-        onNodeWithText("Choose Color").assertDoesNotExist()
-        assertEquals(listOf(Action.AnnouncementTextColor("#123456")), save(seen))
-    }
-
-    @Test
-    fun `a background is cleared with None, and picking a color again opens the picker`() =
-        editor(listOf(Action.AnnouncementBackground("#112233"))) { seen ->
-            pick("", "None")
-            assertEquals(listOf(Action.AnnouncementBackground("#00000000")), save(seen))
-            pick("", "Pick color")
+    fun `a text color is picked in the app's color picker`() =
+        editor(listOf(Action.AnnouncementTextColor("#123456"))) { seen ->
+            onNodeWithTag(rowActionFieldTag("Color")).performClick()
+            waitForIdle()
             onNodeWithText("Choose Color").assertExists()
             onNodeWithText("OK").performClick()
             waitForIdle()
-            assertEquals(listOf(Action.AnnouncementBackground("#000000")), save(seen))
-            pick("", "Pick color")
+            onNodeWithText("Choose Color").assertDoesNotExist()
+            assertEquals(listOf(Action.AnnouncementTextColor("#123456")), save(seen))
+        }
+
+    @Test
+    fun `a background is made transparent with its button, and a color is picked again in the picker`() =
+        editor(listOf(Action.AnnouncementBackground("#112233"))) { seen ->
+            onNodeWithText("Transparent (Default)").performClick()
+            waitForIdle()
+            assertEquals(listOf(Action.AnnouncementBackground("#00000000")), save(seen))
+            onNodeWithTag(rowActionFieldTag("Color")).performClick()
+            waitForIdle()
+            onNodeWithText("Choose Color").assertExists()
+            onNodeWithText("OK").performClick()
+            waitForIdle()
             onNodeWithText("Choose Color").assertDoesNotExist()
         }
 
     @Test
-    fun `an announcement font sets a face, a size and each style, or keeps the tab's`() =
-        editor(listOf(Action.AnnouncementFont())) { seen ->
-            type("Font (blank keeps)", "Arial")
+    fun `an announcement font keeps its face, sets a size, and turns each style on or back to the tab's`() =
+        editor(listOf(Action.AnnouncementFont("Arial"))) { seen ->
+            onNodeWithTag(rowActionFieldTag("Font (blank keeps)")).assertExists()
             type("Size (blank keeps)", "24")
-            pick("Bold", "On")
-            pick("Italic", "Off")
-            pick("Underline", "On")
-            pick("Shadow", "Off")
+            listOf("Bold", "Italic", "Underline", "Shadow").forEach { style ->
+                onNodeWithContentDescription(style).performClick()
+                waitForIdle()
+            }
             assertEquals(
                 listOf(
-                    Action.AnnouncementFont("Arial", 24, bold = true, italic = false, underline = true, shadow = false),
+                    Action.AnnouncementFont("Arial", 24, bold = true, italic = true, underline = true, shadow = true),
                 ),
                 save(seen),
             )
-            type("Font (blank keeps)", "")
             type("Size (blank keeps)", "0")
-            type("Size (blank keeps)", "x")
-            pick("Bold", "As set in the tab")
+            onNodeWithContentDescription("Bold").performClick()
+            onNodeWithContentDescription("Shadow").performClick()
+            waitForIdle()
             assertEquals(
-                listOf(Action.AnnouncementFont(italic = false, underline = true, shadow = false)),
+                listOf(Action.AnnouncementFont("Arial", italic = true, underline = true)),
                 save(seen),
             )
         }

@@ -5163,7 +5163,7 @@
     <string name="action_field_interval">Sekunden pro Bild</string>
     <string name="action_field_interval_slide">Sekunden pro Folie</string>
     <string name="action_field_blank">Schwarz</string>
-    <string name="action_field_time">Zeit</string>
+    <string name="action_field_time">Uhrzeit (z. B. 18:30 oder 6:30 pm)</string>
     <string name="action_field_seek_time">Zeit (1:30 oder Sekunden)</string>
     <string name="action_field_skip_seconds">Sekunden (negativ geht zurück)</string>
     <string name="action_field_volume">Lautstärke (0–100)</string>
@@ -5175,17 +5175,11 @@
     <string name="action_field_color">Farbe</string>
     <string name="action_field_no_color">Keine</string>
     <string name="action_field_position">Position</string>
-    <string name="action_field_alignment">Ausrichtung</string>
     <string name="action_field_loops">Durchläufe (0 = bis gelöscht)</string>
     <string name="action_field_show_for">Sekunden (0 = bis gelöscht)</string>
     <string name="action_field_speed">Sekunden pro Durchlauf</string>
     <string name="action_field_font">Schrift (leer behält)</string>
     <string name="action_field_font_size">Größe (leer behält)</string>
-    <string name="action_field_bold">Fett</string>
-    <string name="action_field_italic">Kursiv</string>
-    <string name="action_field_underline">Unterstrichen</string>
-    <string name="action_field_shadow">Schatten</string>
-    <string name="action_pick_color">Farbe wählen</string>
     <string name="macro_group_announcements">ANKÜNDIGUNGEN</string>
     <string name="action_choose_media">Medien wählen</string>
     <string name="action_field_prompt">Notiz für den Bediener</string>
@@ -5232,6 +5226,8 @@
     <string name="macro_builder_list_hint">Zum Umsortieren ziehen. Die Position bestimmt die Reihenfolge in der Leiste und das Tastenkürzel.</string>
     <string name="macro_builder_new">Neues Makro</string>
     <string name="macro_builder_delete">Makro löschen</string>
+    <string name="macro_builder_duplicate">Makro duplizieren</string>
+    <string name="macro_builder_copy_name">%1$s (Kopie)</string>
     <string name="macro_builder_untitled">Neues Makro</string>
     <string name="macro_builder_name">Name</string>
     <string name="macro_builder_shortcut">Tastenkürzel</string>
@@ -5260,6 +5256,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Seine Taste in der Makroleiste und das Tastenkürzel oben.</string>
     <string name="macro_builder_run_from_schedule_hint">Öffnen Sie die Aktionen eines Programmeintrags und fügen Sie Makro ausführen hinzu, mit diesem Makro. Es läuft, wenn der Eintrag live geht.</string>
+    <string name="macro_builder_copy_link">Link kopieren</string>
+    <string name="macro_builder_link_copied">Kopiert</string>
     <string name="macro_builder_run_from_companion_hint">Lassen Sie in Companion eine Taste POST %1$s/api/macro/%2$s senden, oder führen Sie es per Namen über den WebSocket aus.</string>
     <string name="macro_builder_summary">%1$d Schritte · etwa %2$d s</string>
     <string name="macro_builder_steps">Schritte</string>

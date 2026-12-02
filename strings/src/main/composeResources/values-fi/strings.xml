@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">Sekuntia kuvaa kohden</string>
     <string name="action_field_interval_slide">Sekuntia diaa kohden</string>
     <string name="action_field_blank">Pimennä</string>
-    <string name="action_field_time">Aika</string>
+    <string name="action_field_time">Kellonaika (esim. 18:30 tai 6:30 pm)</string>
     <string name="action_field_seek_time">Aika (1:30 tai sekunteina)</string>
     <string name="action_field_skip_seconds">Sekunnit (negatiivinen menee taaksepäin)</string>
     <string name="action_field_volume">Äänenvoimakkuus (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">Väri</string>
     <string name="action_field_no_color">Ei mitään</string>
     <string name="action_field_position">Sijainti</string>
-    <string name="action_field_alignment">Tasaus</string>
     <string name="action_field_loops">Kierrokset (0 = kunnes tyhjennetään)</string>
     <string name="action_field_show_for">Sekunnit (0 = kunnes tyhjennetään)</string>
     <string name="action_field_speed">Sekuntia kierrosta kohden</string>
     <string name="action_field_font">Fontti (tyhjä säilyttää)</string>
     <string name="action_field_font_size">Koko (tyhjä säilyttää)</string>
-    <string name="action_field_bold">Lihavointi</string>
-    <string name="action_field_italic">Kursiivi</string>
-    <string name="action_field_underline">Alleviivaus</string>
-    <string name="action_field_shadow">Varjo</string>
-    <string name="action_pick_color">Valitse väri</string>
     <string name="macro_group_announcements">TIEDOTTEET</string>
     <string name="action_choose_media">Valitse media</string>
     <string name="action_field_prompt">Muistiinpano käyttäjälle</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">Järjestä vetämällä. Paikka määrää paneelin järjestyksen ja pikanäppäimen.</string>
     <string name="macro_builder_new">Uusi makro</string>
     <string name="macro_builder_delete">Poista makro</string>
+    <string name="macro_builder_duplicate">Monista makro</string>
+    <string name="macro_builder_copy_name">%1$s (kopio)</string>
     <string name="macro_builder_untitled">Uusi makro</string>
     <string name="macro_builder_name">Nimi</string>
     <string name="macro_builder_shortcut">Pikanäppäin</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Sen painike Makrot-paneelissa ja yllä oleva pikanäppäin.</string>
     <string name="macro_builder_run_from_schedule_hint">Avaa ohjelman kohteen Toiminnot ja lisää Suorita makro valiten tämän. Se suoritetaan, kun kohde menee liveen.</string>
+    <string name="macro_builder_copy_link">Kopioi linkki</string>
+    <string name="macro_builder_link_copied">Kopioitu</string>
     <string name="macro_builder_run_from_companion_hint">Määritä Companionissa painike lähettämään POST %1$s/api/macro/%2$s tai suorita makro nimellä WebSocketin kautta.</string>
     <string name="macro_builder_summary">%1$d vaihetta · noin %2$d s</string>
     <string name="macro_builder_steps">Vaiheet</string>

@@ -2,7 +2,11 @@
 
 package org.churchpresenter.macros.screenshot
 
+import org.churchpresenter.schedule.LocalTwentyFourHourClock
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.test.rightClick
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasText
@@ -49,6 +53,11 @@ class MacroBuilderScreenshotTest {
     )
 
     /** A macro of the integration steps, for its own shot: the others keep their list as it was. */
+    private val welcome = Macro(
+        "welcome", "Welcome banner",
+        actions = listOf(Action.AnnouncementFont("Inter", 48, bold = true, shadow = true)),
+    )
+
     private val stream = Macro(
         "stream", "Go live online",
         actions = listOf(
@@ -64,27 +73,31 @@ class MacroBuilderScreenshotTest {
         running: MacroRunStatus? = null,
         startNew: Boolean = false,
         shown: List<Macro> = macros,
+        rootIndex: Int = 0,
         drive: ComposeUiTest.() -> Unit = {},
     ) = bothThemes(SECTION, name) { mode, file ->
         // At the size its window opens at: the default test window is smaller, and would squeeze it.
         runDesktopComposeUiTest(WIDTH, HEIGHT) {
             setContent {
                 PinnedFonts {
-                    ChurchPresenterTheme(themeMode = mode) {
-                        Box(Modifier.fillMaxSize()) {
-                            MacroBuilderContent(
-                                MacroBuilderModel(shown, startNew),
-                                MacroBuilderContext(listOf(song), ShortcutMap.DEFAULT, "", running) {},
-                                onSave = {},
-                                onDismiss = {},
-                            )
+                    // The machine's own 12- or 24-hour clock would leak into the Wait until step.
+                    CompositionLocalProvider(LocalTwentyFourHourClock provides true) {
+                        ChurchPresenterTheme(themeMode = mode) {
+                            Box(Modifier.fillMaxSize()) {
+                                MacroBuilderContent(
+                                    MacroBuilderModel(shown, startNew),
+                                    MacroBuilderContext(listOf(song), ShortcutMap.DEFAULT, "", running) {},
+                                    onSave = {},
+                                    onDismiss = {},
+                                )
+                            }
                         }
                     }
                 }
             }
             waitUntilAtLeastOneExists(hasText("Walk in"), timeoutMillis = RESOURCE_TIMEOUT_MS)
             drive()
-            captureTo(file)
+            captureTo(file, rootIndex)
         }
     }
 
@@ -125,6 +138,18 @@ class MacroBuilderScreenshotTest {
     fun `editing a step`() = shoot("step_editor") {
         onNodeWithText("Wait until a time").performClick()
         waitForIdle()
+    }
+
+    @Test
+    fun `editing an announcement font step`() = shoot("step_editor_font", shown = macros + welcome) {
+        onNodeWithText("Welcome banner").performClick()
+        waitForIdle()
+    }
+
+    @Test
+    fun `with a macro's right-click menu open`() = shoot("context_menu", rootIndex = 1) {
+        onNodeWithText("Sermon").performMouseInput { rightClick() }
+        waitUntilAtLeastOneExists(hasText("Duplicate macro"), timeoutMillis = RESOURCE_TIMEOUT_MS)
     }
 
     private companion object {

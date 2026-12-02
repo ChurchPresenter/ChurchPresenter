@@ -17,7 +17,6 @@ import org.churchpresenter.strings.generated.resources.action_field_mode
 import org.churchpresenter.strings.generated.resources.action_field_prop
 import org.churchpresenter.strings.generated.resources.action_field_screen
 import org.churchpresenter.strings.generated.resources.action_field_seconds
-import org.churchpresenter.strings.generated.resources.action_field_switch
 import org.churchpresenter.strings.generated.resources.action_field_text
 import org.churchpresenter.strings.generated.resources.action_field_until
 import org.churchpresenter.strings.generated.resources.action_hold_mode_black
@@ -25,9 +24,6 @@ import org.churchpresenter.strings.generated.resources.action_hold_mode_freeze
 import org.churchpresenter.strings.generated.resources.action_key_downstream
 import org.churchpresenter.strings.generated.resources.action_key_upstream
 import org.churchpresenter.strings.generated.resources.action_message_typed
-import org.churchpresenter.strings.generated.resources.action_switch_off
-import org.churchpresenter.strings.generated.resources.action_switch_on
-import org.churchpresenter.strings.generated.resources.action_switch_toggle
 import org.churchpresenter.strings.generated.resources.action_timer_clock
 import org.churchpresenter.strings.generated.resources.action_timer_count_up
 import org.churchpresenter.strings.generated.resources.action_timer_countdown
@@ -69,18 +65,10 @@ internal fun TabPicker(action: Action.SelectTab, onChange: (Action) -> Unit) {
 @Composable
 internal fun PropFields(action: Action.Prop, props: List<String>, onChange: (Action) -> Unit) {
     NamePicker(Res.string.action_field_prop, action.prop, props) { onChange(action.copy(prop = it)) }
-    Picker(
-        stringResource(Res.string.action_field_switch),
-        action.on.toString(),
-        listOf(
-            "true" to stringResource(Res.string.action_switch_on),
-            "false" to stringResource(Res.string.action_switch_off),
-            "null" to stringResource(Res.string.action_switch_toggle),
-        ),
-    ) { onChange(action.copy(on = it.toBooleanStrictOrNull())) }
+    StepSwitch(action.on) { onChange(action.copy(on = it)) }
 }
 
-/** Which screen to hold, typed as a number or `all`; whether it freezes or goes black; on, off or toggled. */
+/** Which screen to hold, typed as a number or `all`; whether it freezes or goes black; and on or off. */
 @Composable
 internal fun HoldScreenFields(action: Action.HoldScreen, onChange: (Action) -> Unit) {
     TextField(stringResource(Res.string.action_field_screen), action.screen) {
@@ -94,15 +82,7 @@ internal fun HoldScreenFields(action: Action.HoldScreen, onChange: (Action) -> U
             "blank" to stringResource(Res.string.action_hold_mode_black),
         ),
     ) { onChange(action.copy(mode = it)) }
-    Picker(
-        stringResource(Res.string.action_field_switch),
-        action.on.toString(),
-        listOf(
-            "true" to stringResource(Res.string.action_switch_on),
-            "false" to stringResource(Res.string.action_switch_off),
-            "null" to stringResource(Res.string.action_switch_toggle),
-        ),
-    ) { onChange(action.copy(on = it.toBooleanStrictOrNull())) }
+    StepSwitch(action.on) { onChange(action.copy(on = it)) }
 }
 
 @Composable
@@ -144,14 +124,7 @@ internal fun AtemKeyFields(action: Action.AtemKey, onChange: (Action) -> Unit) {
         }
     }
     CountField(stringResource(Res.string.action_field_keyer), action.keyer) { onChange(action.copy(keyer = it)) }
-    Picker(
-        stringResource(Res.string.action_field_switch),
-        action.on.toString(),
-        listOf(
-            "true" to stringResource(Res.string.action_switch_on),
-            "false" to stringResource(Res.string.action_switch_off),
-        ),
-    ) { onChange(action.copy(on = it.toBoolean())) }
+    StepSwitch(action.on) { onChange(action.copy(on = it)) }
 }
 
 @Composable

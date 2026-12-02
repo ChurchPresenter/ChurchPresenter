@@ -5213,7 +5213,7 @@
     <string name="action_field_interval">ஒரு படத்துக்கு விநாடிகள்</string>
     <string name="action_field_interval_slide">ஒரு படவில்லைக்கு விநாடிகள்</string>
     <string name="action_field_blank">கருப்புத் திரை</string>
-    <string name="action_field_time">நேரம்</string>
+    <string name="action_field_time">நாளின் நேரம் (எ.கா. 18:30 அல்லது 6:30 pm)</string>
     <string name="action_field_seek_time">நேரம் (1:30 அல்லது விநாடிகள்)</string>
     <string name="action_field_skip_seconds">விநாடிகள் (எதிர்மறை பின்னே செல்லும்)</string>
     <string name="action_field_volume">ஒலியளவு (0–100)</string>
@@ -5225,17 +5225,11 @@
     <string name="action_field_color">நிறம்</string>
     <string name="action_field_no_color">எதுவுமில்லை</string>
     <string name="action_field_position">நிலை</string>
-    <string name="action_field_alignment">சீரமைப்பு</string>
     <string name="action_field_loops">சுழற்சிகள் (0 = அழிக்கும் வரை)</string>
     <string name="action_field_show_for">விநாடிகள் (0 = அழிக்கும் வரை)</string>
     <string name="action_field_speed">ஒரு சுற்றுக்கு விநாடிகள்</string>
     <string name="action_field_font">எழுத்துரு (காலி = மாற்றமில்லை)</string>
     <string name="action_field_font_size">அளவு (காலி = மாற்றமில்லை)</string>
-    <string name="action_field_bold">தடிப்பு</string>
-    <string name="action_field_italic">சாய்வு</string>
-    <string name="action_field_underline">அடிக்கோடு</string>
-    <string name="action_field_shadow">நிழல்</string>
-    <string name="action_pick_color">நிறத்தைத் தேர்ந்தெடு</string>
     <string name="macro_group_announcements">அறிவிப்புகள்</string>
     <string name="action_choose_media">ஊடகத்தைத் தேர்ந்தெடு</string>
     <string name="action_field_prompt">இயக்குநருக்கான குறிப்பு</string>
@@ -5282,6 +5276,8 @@
     <string name="macro_builder_list_hint">வரிசையை மாற்ற இழுக்கவும். நிலை தள வரிசையையும் குறுக்குவழியையும் தீர்மானிக்கும்.</string>
     <string name="macro_builder_new">புதிய மேக்ரோ</string>
     <string name="macro_builder_delete">மேக்ரோவை நீக்கு</string>
+    <string name="macro_builder_duplicate">மேக்ரோவை நகலாக்கு</string>
+    <string name="macro_builder_copy_name">%1$s (நகல்)</string>
     <string name="macro_builder_untitled">புதிய மேக்ரோ</string>
     <string name="macro_builder_name">பெயர்</string>
     <string name="macro_builder_shortcut">குறுக்குவழி</string>
@@ -5310,6 +5306,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">மேக்ரோக்கள் தளத்தில் அதன் விசை, மற்றும் மேலே உள்ள குறுக்குவழி.</string>
     <string name="macro_builder_run_from_schedule_hint">ஒரு அட்டவணை உருப்படியின் செயல்களைத் திறந்து, மேக்ரோவை இயக்கு என்பதைச் சேர்த்து, இதைத் தேர்ந்தெடுக்கவும். அந்த உருப்படி நேரலைக்குச் செல்லும்போது இது இயங்கும்.</string>
+    <string name="macro_builder_copy_link">இணைப்பை நகலெடு</string>
+    <string name="macro_builder_link_copied">நகலெடுக்கப்பட்டது</string>
     <string name="macro_builder_run_from_companion_hint">Companion-இல் ஒரு பொத்தான் POST %1$s/api/macro/%2$s அனுப்பும்படி அமைக்கவும், அல்லது WebSocket வழியாகப் பெயரால் இயக்கவும்.</string>
     <string name="macro_builder_summary">%1$d படிகள் · சுமார் %2$d வி</string>
     <string name="macro_builder_steps">படிகள்</string>

@@ -51,11 +51,11 @@ internal fun MediaFields(action: Action, onChange: (Action) -> Unit) {
             typed.filter(Char::isDigit).toIntOrNull()
                 ?.let { onChange(action.copy(percent = it.coerceIn(0, MAX_PERCENT))) }
         }
-        is Action.MediaMute -> SwitchPicker(Res.string.action_field_mute, action.on) { onChange(action.copy(on = it)) }
-        is Action.MediaSubtitles -> SwitchPicker(Res.string.action_field_subtitles, action.on) {
+        is Action.MediaMute -> StepSwitch(Res.string.action_field_mute, action.on) { onChange(action.copy(on = it)) }
+        is Action.MediaSubtitles -> StepSwitch(Res.string.action_field_subtitles, action.on) {
             onChange(action.copy(on = it))
         }
-        is Action.MediaLoop -> SwitchPicker(Res.string.action_field_loop, action.on) { onChange(action.copy(on = it)) }
+        is Action.MediaLoop -> StepSwitch(Res.string.action_field_loop, action.on) { onChange(action.copy(on = it)) }
         is Action.MediaScale -> Picker(
             stringResource(Res.string.action_field_scale),
             action.mode,
@@ -94,13 +94,8 @@ private fun MediaFileField(file: String, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun SwitchPicker(label: StringResource, on: Boolean?, onPick: (Boolean?) -> Unit) {
-    Picker(
-        stringResource(label),
-        on.toString(),
-        listOf(true, false, null).map { it.toString() to switchLabel(it) },
-    ) { onPick(it.toBooleanStrictOrNull()) }
-}
+private fun StepSwitch(label: StringResource, on: Boolean?, onPick: (Boolean) -> Unit) =
+    StepSwitch(stringResource(label), on, onPick)
 
 /** What a Seek or Skip step does, as one line: `1:30`, or `+10 s` / `-10 s`. */
 internal fun seekLabel(action: Action.MediaSeek): String =

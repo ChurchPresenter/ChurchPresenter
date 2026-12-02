@@ -5206,7 +5206,7 @@
     <string name="action_field_interval">每张图片秒数</string>
     <string name="action_field_interval_slide">每张幻灯片秒数</string>
     <string name="action_field_blank">黑屏</string>
-    <string name="action_field_time">时间</string>
+    <string name="action_field_time">时间（例如 18:30 或 6:30 pm）</string>
     <string name="action_field_seek_time">时间（1:30 或秒数）</string>
     <string name="action_field_skip_seconds">秒数（负数为后退）</string>
     <string name="action_field_volume">音量（0–100）</string>
@@ -5218,17 +5218,11 @@
     <string name="action_field_color">颜色</string>
     <string name="action_field_no_color">无</string>
     <string name="action_field_position">位置</string>
-    <string name="action_field_alignment">对齐</string>
     <string name="action_field_loops">循环次数（0 = 直到清除）</string>
     <string name="action_field_show_for">秒数（0 = 直到清除）</string>
     <string name="action_field_speed">每遍秒数</string>
     <string name="action_field_font">字体（留空不变）</string>
     <string name="action_field_font_size">字号（留空不变）</string>
-    <string name="action_field_bold">粗体</string>
-    <string name="action_field_italic">斜体</string>
-    <string name="action_field_underline">下划线</string>
-    <string name="action_field_shadow">阴影</string>
-    <string name="action_pick_color">选择颜色</string>
     <string name="macro_group_announcements">通告</string>
     <string name="action_choose_media">选择媒体</string>
     <string name="action_field_prompt">给操作员的备注</string>
@@ -5275,6 +5269,8 @@
     <string name="macro_builder_list_hint">拖动以重新排序。位置决定面板中的顺序和快捷键。</string>
     <string name="macro_builder_new">新建宏</string>
     <string name="macro_builder_delete">删除宏</string>
+    <string name="macro_builder_duplicate">复制宏</string>
+    <string name="macro_builder_copy_name">%1$s（副本）</string>
     <string name="macro_builder_untitled">新建宏</string>
     <string name="macro_builder_name">名称</string>
     <string name="macro_builder_shortcut">快捷键</string>
@@ -5303,6 +5299,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">它在宏面板中的按键，以及上方的快捷键。</string>
     <string name="macro_builder_run_from_schedule_hint">打开程序单项目的操作，添加“运行宏”并选择此宏。该项目上屏时即会运行。</string>
+    <string name="macro_builder_copy_link">复制链接</string>
+    <string name="macro_builder_link_copied">已复制</string>
     <string name="macro_builder_run_from_companion_hint">在 Companion 中让按钮发送 POST %1$s/api/macro/%2$s，或通过 WebSocket 按名称运行。</string>
     <string name="macro_builder_summary">%1$d 步 · 约 %2$d 秒</string>
     <string name="macro_builder_steps">步骤</string>

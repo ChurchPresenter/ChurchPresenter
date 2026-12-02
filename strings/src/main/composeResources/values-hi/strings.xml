@@ -5207,7 +5207,7 @@
     <string name="action_field_interval">प्रति चित्र सेकंड</string>
     <string name="action_field_interval_slide">प्रति स्लाइड सेकंड</string>
     <string name="action_field_blank">खाली</string>
-    <string name="action_field_time">समय</string>
+    <string name="action_field_time">दिन का समय (जैसे 18:30 या 6:30 pm)</string>
     <string name="action_field_seek_time">समय (1:30 या सेकंड)</string>
     <string name="action_field_skip_seconds">सेकंड (ऋणात्मक पीछे जाता है)</string>
     <string name="action_field_volume">वॉल्यूम (0–100)</string>
@@ -5219,17 +5219,11 @@
     <string name="action_field_color">रंग</string>
     <string name="action_field_no_color">कोई नहीं</string>
     <string name="action_field_position">स्थान</string>
-    <string name="action_field_alignment">संरेखण</string>
     <string name="action_field_loops">लूप (0 = साफ़ करने तक)</string>
     <string name="action_field_show_for">सेकंड (0 = साफ़ करने तक)</string>
     <string name="action_field_speed">प्रति चक्कर सेकंड</string>
     <string name="action_field_font">फ़ॉन्ट (खाली हो तो वही रहेगा)</string>
     <string name="action_field_font_size">आकार (खाली हो तो वही रहेगा)</string>
-    <string name="action_field_bold">बोल्ड</string>
-    <string name="action_field_italic">इटैलिक</string>
-    <string name="action_field_underline">रेखांकन</string>
-    <string name="action_field_shadow">छाया</string>
-    <string name="action_pick_color">रंग चुनें</string>
     <string name="macro_group_announcements">सूचनाएँ</string>
     <string name="action_choose_media">मीडिया चुनें</string>
     <string name="action_field_prompt">ऑपरेटर के लिए टिप्पणी</string>
@@ -5276,6 +5270,8 @@
     <string name="macro_builder_list_hint">क्रम बदलने के लिए खींचें। स्थान से डेक का क्रम और शॉर्टकट तय होता है।</string>
     <string name="macro_builder_new">नया मैक्रो</string>
     <string name="macro_builder_delete">मैक्रो हटाएँ</string>
+    <string name="macro_builder_duplicate">मैक्रो की प्रतिलिपि बनाएँ</string>
+    <string name="macro_builder_copy_name">%1$s (कॉपी)</string>
     <string name="macro_builder_untitled">नया मैक्रो</string>
     <string name="macro_builder_name">नाम</string>
     <string name="macro_builder_shortcut">शॉर्टकट</string>
@@ -5304,6 +5300,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">मैक्रो डेक में इसकी कुंजी, और ऊपर दिया शॉर्टकट।</string>
     <string name="macro_builder_run_from_schedule_hint">किसी कार्यक्रम आइटम के कार्य खोलें और मैक्रो चलाएँ जोड़ें, यही मैक्रो चुनकर। वह आइटम लाइव होने पर यह चलता है।</string>
+    <string name="macro_builder_copy_link">लिंक कॉपी करें</string>
+    <string name="macro_builder_link_copied">कॉपी किया गया</string>
     <string name="macro_builder_run_from_companion_hint">Companion में किसी बटन से POST %1$s/api/macro/%2$s भेजें, या इसे WebSocket पर नाम से चलाएँ।</string>
     <string name="macro_builder_summary">%1$d चरण · लगभग %2$d से</string>
     <string name="macro_builder_steps">चरण</string>

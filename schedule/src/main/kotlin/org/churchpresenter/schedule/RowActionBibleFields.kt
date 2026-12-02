@@ -38,5 +38,5 @@ internal fun placedAt(order: List<String>, index: Int, picked: String): List<Str
 @Composable
 private fun BiblePicker(label: String, value: String, bibles: List<BibleChoice>, onPick: (String) -> Unit) {
     val none = "" to stringResource(Res.string.action_field_bible_none)
-    Picker(label, value, listOf(none) + bibles.map { it.fileName to it.name }, onPick)
+    Picker(label, value, listOf(none) + bibles.map { it.fileName to it.name }, onPick = onPick)
 }

@@ -5206,7 +5206,7 @@
     <string name="action_field_interval">1 枚あたりの秒数</string>
     <string name="action_field_interval_slide">1 スライドあたりの秒数</string>
     <string name="action_field_blank">黒画面</string>
-    <string name="action_field_time">時刻</string>
+    <string name="action_field_time">時刻（例: 18:30 または 6:30 pm）</string>
     <string name="action_field_seek_time">時刻（1:30 または秒数）</string>
     <string name="action_field_skip_seconds">秒数（負の値で戻る）</string>
     <string name="action_field_volume">音量（0–100）</string>
@@ -5218,17 +5218,11 @@
     <string name="action_field_color">色</string>
     <string name="action_field_no_color">なし</string>
     <string name="action_field_position">位置</string>
-    <string name="action_field_alignment">配置</string>
     <string name="action_field_loops">ループ回数（0 = クリアするまで）</string>
     <string name="action_field_show_for">秒数（0 = クリアするまで）</string>
     <string name="action_field_speed">1 回あたりの秒数</string>
     <string name="action_field_font">フォント（空欄で変更なし）</string>
     <string name="action_field_font_size">サイズ（空欄で変更なし）</string>
-    <string name="action_field_bold">太字</string>
-    <string name="action_field_italic">斜体</string>
-    <string name="action_field_underline">下線</string>
-    <string name="action_field_shadow">影</string>
-    <string name="action_pick_color">色を選択</string>
     <string name="macro_group_announcements">お知らせ</string>
     <string name="action_choose_media">メディアを選択</string>
     <string name="action_field_prompt">オペレーターへのメモ</string>
@@ -5275,6 +5269,8 @@
     <string name="macro_builder_list_hint">ドラッグで並べ替えます。位置によってデッキの順序とショートカットが決まります。</string>
     <string name="macro_builder_new">新しいマクロ</string>
     <string name="macro_builder_delete">マクロを削除</string>
+    <string name="macro_builder_duplicate">マクロを複製</string>
+    <string name="macro_builder_copy_name">%1$s（コピー）</string>
     <string name="macro_builder_untitled">新しいマクロ</string>
     <string name="macro_builder_name">名前</string>
     <string name="macro_builder_shortcut">ショートカット</string>
@@ -5303,6 +5299,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">マクロデッキのキーと、上のショートカット。</string>
     <string name="macro_builder_run_from_schedule_hint">進行表の項目のアクションを開き、「マクロを実行」を追加してこのマクロを選びます。その項目がライブ表示されると実行されます。</string>
+    <string name="macro_builder_copy_link">リンクをコピー</string>
+    <string name="macro_builder_link_copied">コピーしました</string>
     <string name="macro_builder_run_from_companion_hint">Companion でボタンから POST %1$s/api/macro/%2$s を送信するか、WebSocket で名前を指定して実行します。</string>
     <string name="macro_builder_summary">%1$d ステップ · 約 %2$d 秒</string>
     <string name="macro_builder_steps">ステップ</string>

@@ -5163,7 +5163,7 @@
     <string name="action_field_interval">Бір суретке секунд</string>
     <string name="action_field_interval_slide">Бір слайдқа секунд</string>
     <string name="action_field_blank">Қараңғылау</string>
-    <string name="action_field_time">Уақыт</string>
+    <string name="action_field_time">Тәулік уақыты (мысалы, 18:30 немесе 6:30 pm)</string>
     <string name="action_field_seek_time">Уақыт (1:30 немесе секунд)</string>
     <string name="action_field_skip_seconds">Секунд (теріс мән — артқа)</string>
     <string name="action_field_volume">Дыбыс деңгейі (0–100)</string>
@@ -5175,17 +5175,11 @@
     <string name="action_field_color">Түс</string>
     <string name="action_field_no_color">Жоқ</string>
     <string name="action_field_position">Орны</string>
-    <string name="action_field_alignment">Туралау</string>
     <string name="action_field_loops">Қайталау (0 = тазаланғанға дейін)</string>
     <string name="action_field_show_for">Секунд (0 = тазаланғанға дейін)</string>
     <string name="action_field_speed">Бір өтуге секунд</string>
     <string name="action_field_font">Қаріп (бос болса, өзгермейді)</string>
     <string name="action_field_font_size">Өлшемі (бос болса, өзгермейді)</string>
-    <string name="action_field_bold">Қалың</string>
-    <string name="action_field_italic">Курсив</string>
-    <string name="action_field_underline">Асты сызылған</string>
-    <string name="action_field_shadow">Көлеңке</string>
-    <string name="action_pick_color">Түс таңдау</string>
     <string name="macro_group_announcements">ХАБАРЛАНДЫРУЛАР</string>
     <string name="action_choose_media">Медиа таңдау</string>
     <string name="action_field_prompt">Операторға ескертпе</string>
@@ -5232,6 +5226,8 @@
     <string name="macro_builder_list_hint">Ретін өзгерту үшін сүйреңіз. Орны панельдегі ретті және пернелер тіркесімін анықтайды.</string>
     <string name="macro_builder_new">Жаңа макрос</string>
     <string name="macro_builder_delete">Макросты жою</string>
+    <string name="macro_builder_duplicate">Макросты көшірмелеу</string>
+    <string name="macro_builder_copy_name">%1$s (көшірме)</string>
     <string name="macro_builder_untitled">Жаңа макрос</string>
     <string name="macro_builder_name">Атауы</string>
     <string name="macro_builder_shortcut">Пернелер тіркесімі</string>
@@ -5260,6 +5256,8 @@
     <string name="macro_builder_run_from_companion">Companion</string>
     <string name="macro_builder_run_from_button_hint">Макростар панеліндегі оның түймесі және жоғарыдағы пернелер тіркесімі.</string>
     <string name="macro_builder_run_from_schedule_hint">Бағдарлама элементінің Әрекеттерін ашып, осы макросты таңдап, «Макросты іске қосу» әрекетін қосыңыз. Ол элемент эфирге шыққанда іске қосылады.</string>
+    <string name="macro_builder_copy_link">Сілтемені көшіру</string>
+    <string name="macro_builder_link_copied">Көшірілді</string>
     <string name="macro_builder_run_from_companion_hint">Companion-да түйме POST %1$s/api/macro/%2$s жіберетін етіп баптаңыз немесе оны WebSocket арқылы атауы бойынша іске қосыңыз.</string>
     <string name="macro_builder_summary">%1$d қадам · шамамен %2$d с</string>
     <string name="macro_builder_steps">Қадамдар</string>
