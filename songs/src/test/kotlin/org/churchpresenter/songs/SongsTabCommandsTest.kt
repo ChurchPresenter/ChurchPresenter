@@ -136,4 +136,59 @@ class SongsTabCommandsTest {
         assertEquals("Chorus", sectionName("Chorus:"))
         assertEquals("", sectionName(""))
     }
+
+    @Test
+    fun `while another song is browsed the stepping commands hold back and only say so`() = songsTab(
+        songs = listOf(twoSections, SongFixture(number = "6", title = "Other Song")),
+        songSettings = verseMode(),
+        isPresenting = true,
+        commands = commands,
+    ) { vm, reports ->
+        vm.selectSong(vm.filteredSongItems.value.indexOfFirst { it.title == "Two Parts" })
+        waitForIdle()
+        commands.tryEmit(SongCommand.GoTo("Chorus"))
+        waitForIdle()
+        vm.selectSong(vm.filteredSongItems.value.indexOfFirst { it.title == "Other Song" })
+        waitForIdle()
+        val pushes = reports.allSections.size
+        listOf(
+            SongCommand.Section(forward = true),
+            SongCommand.TitleSlide,
+            SongCommand.GoTo("Verse 1"),
+            SongCommand.Line(forward = true),
+        ).forEach { commands.tryEmit(it) }
+        waitForIdle()
+        assertEquals(pushes, reports.allSections.size, "the browsed song must not reach the screen")
+        assertEquals(1, reports.sectionIndex)
+    }
+
+    @Test
+    fun `the title step on a title slide already up sends it again, and a line step leaves it`() = songsTab(
+        songs = listOf(twoSections),
+        songSettings = SongSettings(fullscreenDisplayMode = Constants.SONG_DISPLAY_MODE_LINE, titleSlideEnabled = true),
+        isPresenting = true,
+        commands = commands,
+    ) { vm, reports ->
+        vm.selectSong(0)
+        waitForIdle()
+        commands.tryEmit(SongCommand.TitleSlide)
+        waitForIdle()
+        val pushes = reports.allSections.size
+        commands.tryEmit(SongCommand.TitleSlide)
+        waitForIdle()
+        assertTrue(reports.allSections.size > pushes)
+        assertEquals(Constants.SECTION_TYPE_TITLE_SLIDE, reports.selectedSection?.type)
+        commands.tryEmit(SongCommand.Line(forward = true))
+        waitForIdle()
+        assertTrue(reports.selectedSection?.type != Constants.SECTION_TYPE_TITLE_SLIDE)
+    }
+
+    @Test
+    fun `a language step with no song selected leaves the order as it is`() =
+        songsTab(commands = commands) { _, reports ->
+            commands.tryEmit(SongCommand.Search("no such song anywhere"))
+            commands.tryEmit(SongCommand.CycleLanguage(forward = true))
+            waitForIdle()
+            assertEquals(listOf(0, 1, 2, 3), reports.settingsAfterChange?.songSettings?.languageDisplayOrder())
+        }
 }
