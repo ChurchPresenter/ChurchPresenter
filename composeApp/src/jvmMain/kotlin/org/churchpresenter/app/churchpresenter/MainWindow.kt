@@ -84,6 +84,7 @@ import org.churchpresenter.sharedui.composables.LocalWentLive
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.schedule.LocalOpenCalendar
 import org.churchpresenter.diagnostics.StartupProbe
+import org.churchpresenter.diagnostics.StartupTimeline
 import kotlin.system.exitProcess
 import org.churchpresenter.sharedui.guide.LocalSpotlightHost
 import androidx.compose.foundation.layout.BoxScope
@@ -95,6 +96,7 @@ private const val SPLASH_LIMIT_MS = 60_000L
 @Composable
 internal fun AppRootState.StartupEffect() {
     LaunchedEffect(Unit) {
+        StartupTimeline.mark("startup effect running (first composition done)")
         beginStartupPrompts()
         // The window comes first. Nothing below is needed to draw it: the server and its preloaded
         // data serve phones, and the JavaFX toolkit drives nothing the window shows.
@@ -258,6 +260,7 @@ private fun AppRootState.MainWindow(
         LaunchedEffect(Unit) {
             // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
             withFrameNanos { }
+            StartupTimeline.finish()
             StartupProbe.firstFrame(exit = { exitProcess(0) })
             // UI stalls count from shortly after this: a first launch stalls while it loads.
             uiStallReporter.firstFrame()

@@ -55,6 +55,7 @@ import org.churchpresenter.appsettings.AutoStartManager
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.EventThreadIoMonitor
 import org.churchpresenter.diagnostics.StartupProbe
+import org.churchpresenter.diagnostics.StartupTimeline
 import kotlin.system.exitProcess
 import org.churchpresenter.diagnostics.UiStallInjector
 import org.churchpresenter.diagnostics.UiStallReporter
@@ -76,6 +77,9 @@ import org.churchpresenter.canvas.NetworkInputs
 import org.jetbrains.compose.resources.MissingResourceException
 
 internal const val OPTIONS_TAB_BACKGROUND = 2
+
+/** The launch's timing report, in the app's data folder; see StartupTimeline. */
+internal const val STARTUP_REPORT_FILE = "startup-report.txt"
 internal const val UPDATE_CHECK_DELAY_MS = 5_000L
 internal const val STORY_PROMPT_DELAY_MS = 8_000L
 
@@ -207,13 +211,43 @@ private fun setLatchedSystemProperties() {
     if (StorePackage.isInstalled) System.setProperty(UNIX_DOMAIN_TMPDIR_PROPERTY, UNUSABLE_SOCKET_DIR)
 }
 
+/**
+ * Work that only saves a first use some time, each on its own daemon thread so none of it is on the
+ * path that opens the window: the login-item registration, and the font stack.
+ */
+private fun startBackgroundWarmups() {
+    Thread { AutoStartManager.syncRegistration() }.apply { isDaemon = true }.start()
+
+    // Warm-up only, and the whole of it is optional: what it saves is the first font picker
+    // enumerating the machine's fonts on the UI thread. It is wrapped because everything in it goes
+    // through AWT's font stack, which raises an Error rather than an Exception when the platform's
+    // native font manager will not load — reported as a fatal crash from this thread even though
+    // the app itself carried on. See LiveMapReporter.detectScreenCount for the same lesson.
+    Thread {
+        runCatching {
+            LottieFonts.bundledFontResources().forEach { resource ->
+                LottieFonts::class.java.getResourceAsStream(resource)?.let {
+                    SlideFontRegistry.registerFontStream(it)
+                }
+            }
+            SlideFontRegistry.initialize()
+            SystemFonts.families()
+            StartupTimeline.mark("fonts warmed up (background)")
+        }
+    }.apply { isDaemon = true }.start()
+}
+
 fun main(args: Array<String>) {
     // Before anything can touch AWT, the output guard included; see initXlibThreads.
     initXlibThreads()
     if (runAsOutputGuard(args)) return
     // Started by a relaunch (render fallback, Settings import): the old copy holds the lock until it exits.
     awaitReplacedProcess(args)
+    StartupTimeline.mark("main() entered")
     setLatchedSystemProperties()
+    // The launch's own report, for when startup is slow: ~/.churchpresenter/startup-report.txt.
+    StartupTimeline.start(File(AppDataDir.resolve(), STARTUP_REPORT_FILE), BuildConfig.APP_VERSION)
+    StartupTimeline.mark("system properties set")
     // Off unless the startup benchmark asked for it; see StartupProbe.
     StartupProbe.mainStarted(exit = { exitProcess(STARTUP_PROBE_NO_FRAME_EXIT) })
     if (!acquireSingleInstanceLock()) {
@@ -222,6 +256,8 @@ fun main(args: Array<String>) {
         System.exit(0)
         return
     }
+
+    StartupTimeline.mark("single-instance lock taken")
 
     // The Canvas receives NDI and OMT over the app's own libraries; hand it them before any UI.
     NetworkInputs.install(AppNetworkInputs)
@@ -248,12 +284,14 @@ fun main(args: Array<String>) {
     }
 
     val startupSettings = SettingsManager().loadSettings()
+    StartupTimeline.mark("settings loaded")
     // Before crash reporting starts, which prunes the old crash reports.
     applyLogRetention(startupSettings.logRetentionDays)
     val offscreenWeb = startupSettings.projectionSettings.offscreenWebEnabled
     if (offscreenWeb) turnOffLinuxVsync()
     startCrashReporting(startupSettings.analyticsReportingEnabled)
     reportIfInstallDamaged()
+    StartupTimeline.mark("crash reporting started, install checked")
     // Every build says where the UI thread was stuck whenever it stops answering, and a release
     // build sends the stall to Sentry -- see UiWatchdog and UiStallReporter. After the reporter is
     // set up, so the first stall it counts can be sent.
@@ -277,6 +315,7 @@ fun main(args: Array<String>) {
     CrashReporter.setConfigTags(GpuInfo.crashTags())
 
     if (shouldBundleDefaultBible(startupSettings.bibleSettings)) bundleDefaultBible(startupSettings)
+    StartupTimeline.mark("default Bible checked")
 
     val unreportedEvents = UsageEvents.unreported()
     val pendingUsageEvents = LiveMapReporter.eventsToReport(startupSettings, unreportedEvents)
@@ -319,6 +358,7 @@ fun main(args: Array<String>) {
         runCatching { runBlocking { CameraDeviceCatalog.refresh() } }
     }.apply { isDaemon = true }.start()
 
+    StartupTimeline.mark("usage ping scheduled")
     val startedAt = System.currentTimeMillis()
     recordRunAtShutdown(startedAt)
     recordRunEveryMinute(startedAt)
@@ -334,26 +374,11 @@ fun main(args: Array<String>) {
     if (CefManager.macOsUnsupported) CrashReporter.setTag("jcef.macos_unsupported", "true")
     if (CefManager.windowsUnsupported) CrashReporter.setTag("jcef.windows_unsupported", "true")
 
+    StartupTimeline.mark("web engine (CefManager) initialised")
+
     io.github.vinceglb.filekit.FileKit.init(appId = "ChurchPresenter")
 
-    Thread { AutoStartManager.syncRegistration() }.apply { isDaemon = true }.start()
-
-    // Warm-up only, and the whole of it is optional: what it saves is the first font picker
-    // enumerating the machine's fonts on the UI thread. It is wrapped because everything in it goes
-    // through AWT's font stack, which raises an Error rather than an Exception when the platform's
-    // native font manager will not load — reported as a fatal crash from this thread even though
-    // the app itself carried on. See LiveMapReporter.detectScreenCount for the same lesson.
-    Thread {
-        runCatching {
-            LottieFonts.bundledFontResources().forEach { resource ->
-                LottieFonts::class.java.getResourceAsStream(resource)?.let {
-                    SlideFontRegistry.registerFontStream(it)
-                }
-            }
-            SlideFontRegistry.initialize()
-            SystemFonts.families()
-        }
-    }.apply { isDaemon = true }.start()
+    startBackgroundWarmups()
 
     vlcCustomPath = startupSettings.projectionSettings.vlcPath
     // Loading VLC takes a second or more on Windows; done here, off the event thread, the first
@@ -366,6 +391,7 @@ fun main(args: Array<String>) {
         startupSettings.atemSettings
     )
 
+    StartupTimeline.mark("lower-third render cache ready")
     exitIfSystemFontsUnavailable(olderThanWindows10 = CefManager.windowsUnsupported)
     runApplication(
         startupSettings, coroutineExceptionHandler, relaunchedByGuard = RELAUNCHED_ARGUMENT in args, libraryTally,
@@ -384,6 +410,7 @@ private fun runApplication(
     // first composition does not read the file on the event thread. Not main's first read:
     // bundleDefaultBible may have written the file since.
     val settingsManager = SettingsManager().also { it.loadSettings() }
+    StartupTimeline.mark("opening the application windows")
 
     application(exitProcessOnExit = true) {
         // Held above every window so each one -- the main window, Settings, every dialog -- is drawn
@@ -424,9 +451,11 @@ private fun ApplicationScope.ChurchPresenterApp(
 ) {
     val coroutineScope = rememberCoroutineScope { coroutineExceptionHandler }
     val application = this
-    val root = remember { AppRootState(
+    val root = remember {
+        AppRootState(
             application, coroutineScope, settingsManager = settingsManager, libraryTally = libraryTally,
-        ) }
+        ).also { StartupTimeline.mark("app state built (view models created)") }
+    }
     with(root) {
         // The desktop's end of calendar sync with phones. Made here, beside the settings it writes
         // back to, so the startup round and the Settings card talk to the same object.
