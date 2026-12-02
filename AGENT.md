@@ -394,6 +394,19 @@ finds. Deliberately **off**, each for rewriting a large share of the tree: `Inde
   `screenshots.yml`, and `cleanup.yml` squashes the branch monthly. It is not the
   comparison baseline.
 
+### Windows startup archive (`cp.app-cds`)
+The Windows installers ship a class-data-sharing archive (`app/resources/app.jsa`, built by
+`generateCdsArchive` from `composeApp/cds/app.classlist`) that the launcher maps with
+`-XX:SharedArchiveFile`; the app starts without it if the file is missing or does not match.
+- **Refresh the class list** after a large change to what the app loads before its first window:
+  run a packaged build with `-Xshare:off -XX:DumpLoadedClassList=app.classlist`, close the main
+  window, replace `composeApp/cds/app.classlist`.
+- It is a static archive built at build time: Program Files is not writable at run time.
+- The JVM wants the dump-time classpath to be a prefix of the runtime one, and Compose names a
+  stub `skiko-awt-runtime-*` jar differently on every run, so the archive stops at that jar.
+- The installer stores file times to two seconds; the plugin sets the runtime's `lib/modules` to a
+  whole even second so the JVM's check of it passes.
+
 ### Other commands
 Presentation Engine tooling (from that module's root):
 ```bash

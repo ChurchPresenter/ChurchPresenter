@@ -399,6 +399,12 @@ compose.desktop {
             // does belong to the build, and is guarded on the build machine being a Mac.
             jvmArgs("-Xdock:name=Church Presenter")
         }
+        if (osName.contains("win")) {
+            // The class-data-sharing archive cp.app-cds builds into the installers' app resources.
+            // Named for the launcher; the JVM (-Xshare:auto) starts without it when the file is
+            // missing, unreadable or built for another runtime, as it is in an unpackaged run.
+            jvmArgs("-XX:SharedArchiveFile=\$APPDIR/resources/app.jsa")
+        }
 
         buildTypes.release.proguard {
             isEnabled.set(false)
@@ -851,3 +857,7 @@ afterEvaluate {
 // ffmpeg and the OMT libraries, fetched against pinned digests and signed, and the check that the
 // JDK jpackage bundles is self-contained.
 apply(plugin = "cp.app-natives")
+
+// The class-data-sharing archive the Windows installers ship, to cut the class loading before the
+// first window (cds/app.classlist is its input).
+apply(plugin = "cp.app-cds")
