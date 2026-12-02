@@ -1,22 +1,19 @@
 package org.churchpresenter.updater
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.update_dialog_check_interval
 import org.churchpresenter.strings.generated.resources.update_dialog_title
@@ -119,14 +115,12 @@ private fun UpdateIntervalDropdown(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = updateIntervalLabel(selected),
             onClick = { expanded = true },
-            contentPadding = PaddingValues(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp)
-        ) {
-            Text(updateIntervalLabel(selected), style = MaterialTheme.typography.bodySmall)
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             UpdateCheckInterval.entries.forEach { interval ->
                 DropdownMenuItem(

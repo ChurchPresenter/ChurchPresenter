@@ -267,7 +267,6 @@ private fun VideoPreview(item: ScheduleItem.MediaItem, sources: PreviewSources) 
             QuietButton(
                 label = stringResource(Res.string.calendar_preview_play_again),
                 onClick = { run++ },
-                height = SheetMetrics.smallButton,
                 accent = true,
             )
         }

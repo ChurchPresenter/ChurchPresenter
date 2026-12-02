@@ -32,7 +32,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -49,7 +48,10 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import org.churchpresenter.theme.AppShape
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -401,30 +403,22 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
                 }
                 val transparentLabel = stringResource(Res.string.transparent_default)
                 val transparentButton: @Composable () -> Unit = {
-                    KeyButton(
+                    StandardButton(
+                        text = transparentLabel,
                         onClick = {
                             viewModel.backgroundColor = "transparent"
                             viewModel.saveToSettings(onSettingsChange)
                         },
-                        shape = AppShape(8.dp),
-                        // Compact, so the color field beside it keeps its width.
-                        contentPadding = PaddingValues(horizontal = ANNOUNCEMENT_TRANSPARENT_KEY_PADDING),
-                        modifier = Modifier.height(42.dp)
-                    ) {
-                        Text(
-                            transparentLabel,
-                            style = MaterialTheme.typography.labelMedium,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
                 // Side by side unless the button's label leaves the field too narrow to
                 // read, as the longer translations' did -- then the button goes under it.
                 BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
                     val measurer = rememberTextMeasurer()
                     val labelWidth = with(density) {
-                        measurer.measure(transparentLabel, MaterialTheme.typography.labelMedium)
+                        measurer.measure(transparentLabel, AppTheme.typography.label)
                             .size.width.toDp()
                     }
                     val fieldWidth = maxWidth - labelWidth - ANNOUNCEMENT_TRANSPARENT_KEY_PADDING * 2 - 8.dp

@@ -151,7 +151,6 @@ private fun LogoRow(path: String, onChoose: () -> Unit, onRemove: () -> Unit) {
         QuietButton(
             label = stringResource(Res.string.calendar_export_logo_choose),
             onClick = onChoose,
-            height = SheetMetrics.rowButton,
             accent = true,
         )
         if (path.isNotBlank()) {

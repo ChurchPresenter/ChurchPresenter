@@ -28,12 +28,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -56,7 +54,6 @@ import org.churchpresenter.strings.generated.resources.qa_displaying
 import org.churchpresenter.strings.generated.resources.qa_finished
 import org.churchpresenter.strings.generated.resources.qa_hide_qr
 import org.churchpresenter.strings.generated.resources.qa_history
-import org.churchpresenter.strings.generated.resources.qa_close_history
 import org.churchpresenter.strings.generated.resources.qa_incoming
 import org.churchpresenter.strings.generated.resources.qa_new_session
 import org.churchpresenter.strings.generated.resources.qa_server_not_running
@@ -291,28 +288,13 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
 
         // History button: a toggle, so the way out of the history is the way in
         val historyOpen = selectedFilter == FILTER_HISTORY
-        KeyButton(
+        StandardButton(
+            text = "${stringResource(Res.string.qa_history)} ($historyCount)",
             onClick = { selectedFilter = if (historyOpen) 0 else FILTER_HISTORY },
-            modifier = Modifier.height(42.dp),
-            contentPadding = ButtonDefaults.TextButtonContentPadding,
-            colors = if (historyOpen) ButtonDefaults.outlinedButtonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
-            ) else ButtonDefaults.outlinedButtonColors(),
-            shape = AppShape(8.dp)
-        ) {
-            Text(
-                "${stringResource(Res.string.qa_history)} ($historyCount)",
-                style = MaterialTheme.typography.labelMedium
-            )
-            if (historyOpen) {
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.qa_close_history),
-                    modifier = Modifier.size(12.dp)
-                )
-            }
-        }
+            hierarchy = if (historyOpen) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (historyOpen) ButtonIntent.Default else ButtonIntent.Neutral,
+            icon = if (historyOpen) painterResource(IconRes.drawable.ic_close) else null,
+        )
     }
 }
 

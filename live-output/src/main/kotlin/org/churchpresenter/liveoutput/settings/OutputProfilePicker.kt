@@ -1,13 +1,13 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.composables.HintTooltip
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.output_profile_blank
@@ -54,35 +53,31 @@ internal fun OutputProfilePicker(
     if (mergedBy != null) {
         val note = stringResource(Res.string.projection_merged_by_profile, mergedBy.name.ifBlank { mergedBy.id })
         HintTooltip(note) {
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = note,
                 onClick = {},
-                enabled = false,
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                 modifier = modifier,
-            ) {
-                Text(note, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+                enabled = false,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         return
     }
     val active = profiles.find { it.id == activeProfileId }
     var expanded by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = if (activeProfileId == BLANK_OUTPUT_PROFILE_ID) {
+                stringResource(Res.string.output_profile_blank)
+            } else {
+                active?.let { it.name.ifBlank { it.id } }.orEmpty()
+            },
             onClick = { expanded = true },
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
             modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(
-                text = if (activeProfileId == BLANK_OUTPUT_PROFILE_ID) stringResource(Res.string.output_profile_blank)
-                else active?.let { it.name.ifBlank { it.id } }.orEmpty(),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             if (onDontUse != null) {
                 DropdownMenuItem(

@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.foundation.background
@@ -16,11 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +48,6 @@ import org.churchpresenter.strings.generated.resources.qa_session_name_label
 import org.churchpresenter.strings.generated.resources.qa_session_option
 import org.churchpresenter.strings.generated.resources.qa_start_session
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppDropdownMenu
@@ -60,12 +59,13 @@ import org.churchpresenter.theme.components.AppDropdownMenu
 internal fun ResumeMenu(tab: QATabScope) = with(tab) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        KeyButton(onClick = { expanded = true }, shape = AppShape(8.dp)) {
-            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_resume_session))
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
-        }
+        StandardButton(
+            text = stringResource(Res.string.qa_resume_session),
+            onClick = { expanded = true },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = rememberVectorPainter(Icons.Default.Refresh),
+        )
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             sessions.forEach { session ->
                 DropdownMenuItem(

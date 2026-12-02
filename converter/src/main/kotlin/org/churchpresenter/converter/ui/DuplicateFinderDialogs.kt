@@ -217,13 +217,13 @@ private fun DuplicateFinderState.CompareFileColumn(
         Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         var expanded by remember { mutableStateOf(false) }
         Box {
-            KeyButton(shape = ButtonShape, onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                val f = cg.songs.getOrNull(selected)?.file
-                Text(if (f != null) "${f.parentFile.name}/${f.name}" else "Select",
-                    maxLines = 1, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.width(4.dp))
-                Icon(Icons.Default.ArrowDropDown, null, Modifier.size(16.dp))
-            }
+            StandardButton(
+                text = cg.songs.getOrNull(selected)?.file?.let { "${it.parentFile.name}/${it.name}" } ?: "Select",
+                onClick = { expanded = true },
+                modifier = Modifier.fillMaxWidth(),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
             AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 cg.songs.forEachIndexed { idx, song ->
                     DropdownMenuItem(

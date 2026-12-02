@@ -357,7 +357,6 @@ private fun SectionRow(
                 QuietButton(
                     label = stringResource(Res.string.calendar_section_insert),
                     onClick = onInsert,
-                    height = SheetMetrics.rowButton,
                     accent = true,
                 )
             }

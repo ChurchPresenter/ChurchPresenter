@@ -1,5 +1,7 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -95,7 +97,6 @@ import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalTime
-import org.churchpresenter.theme.elevationPalette
 
 /**
  * The Calendar Manager.
@@ -595,34 +596,20 @@ private fun Header(
     }
 }
 
-/** One of the header's quiet bordered controls, at the design's 28dp. */
+/** One of the header's quiet controls. */
 @Composable
 private fun HeaderButton(
     label: String,
     onClick: () -> Unit,
     icon: ImageVector? = null,
 ) {
-    val key = elevationPalette().key
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-        modifier = Modifier
-            .height(HEADER_BUTTON)
-            .raisedKey(CalendarMetrics.buttonRadius, key, onClick = onClick)
-            .padding(horizontal = 12.dp),
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = key.ink, modifier = Modifier.size(13.dp))
-        }
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = FontWeight.SemiBold,
-            color = key.ink,
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
+    StandardButton(
+        text = label,
+        onClick = onClick,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = icon?.let { rememberVectorPainter(it) },
+    )
 }
 
 /**
@@ -653,32 +640,14 @@ private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?
             QuietButton(
                 label = stringResource(Res.string.calendar_close),
                 onClick = onClose,
-                height = CalendarMetrics.addServiceButtonHeight,
             )
         }
         if (onLoad == null) return@Row
-        val accent = elevationPalette().accent
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier
-                .height(CalendarMetrics.addServiceButtonHeight)
-                .raisedKey(CalendarMetrics.buttonRadius, accent, onClick = onLoad)
-                .padding(horizontal = 13.dp),
-        ) {
-            Icon(
-                Icons.AutoMirrored.Filled.PlaylistAdd,
-                contentDescription = null,
-                tint = accent.ink,
-                modifier = Modifier.size(15.dp),
-            )
-            Text(
-                text = stringResource(Res.string.calendar_load_into_schedule),
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-                fontWeight = FontWeight.Bold,
-                color = accent.ink,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.calendar_load_into_schedule),
+            onClick = onLoad,
+            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.PlaylistAdd),
+        )
     }
 }
 

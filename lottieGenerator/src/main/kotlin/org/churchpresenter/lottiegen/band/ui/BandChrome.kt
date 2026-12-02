@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,8 +36,6 @@ import org.churchpresenter.lottiegen.ui.components.ColorPickerDialog
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
-import org.churchpresenter.lottiegen.ui.components.raisedKey
-import org.churchpresenter.theme.elevationPalette
 
 /*
  * The band generator's own chrome: the small pieces every section is built from, drawn to the
@@ -211,16 +210,8 @@ internal fun BandCheckbox(label: String, checked: Boolean, onCheckedChange: (Boo
     LottieCheckbox(label, checked, onCheckedChange, Modifier.fillMaxWidth())
 }
 
-/** The pane's main action: the raised accent key, as the main generator's [AccentButton] draws it. */
+/** The pane's main action. */
 @Composable
 internal fun AccentAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val fill = elevationPalette().accent
-    Box(
-        modifier = modifier
-            .height(42.dp)
-            .raisedKey(MENU_SHAPE, fill, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = fill.ink, maxLines = 1)
-    }
+    StandardButton(text = label, onClick = onClick, modifier = modifier)
 }

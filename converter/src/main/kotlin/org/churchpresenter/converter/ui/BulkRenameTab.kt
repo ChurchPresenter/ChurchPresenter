@@ -399,11 +399,13 @@ fun BulkRenameTab() {
                                 Text(Strings.left, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 var leftExp by remember { mutableStateOf(false) }
                                 Box {
-                                    KeyButton(shape = ButtonShape, onClick = { leftExp = true }, modifier = Modifier.fillMaxWidth()) {
-                                        val lf = cFiles.getOrNull(renameCompareLeft)
-                                        Text(if (lf != null) "${lf.parentFile.name}/${lf.name}" else "", maxLines = 1, style = MaterialTheme.typography.bodySmall)
-                                        Spacer(Modifier.width(4.dp)); Icon(Icons.Default.ArrowDropDown, null, Modifier.size(16.dp))
-                                    }
+                                    StandardButton(
+                                        text = cFiles.getOrNull(renameCompareLeft)?.let { "${it.parentFile.name}/${it.name}" }.orEmpty(),
+                                        onClick = { leftExp = true },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        hierarchy = ButtonHierarchy.Secondary,
+                                        intent = ButtonIntent.Neutral,
+                                    )
                                     AppDropdownMenu(expanded = leftExp, onDismissRequest = { leftExp = false }) {
                                         cFiles.forEachIndexed { idx, f ->
                                             DropdownMenuItem(text = { Text("${f.parentFile.name}/${f.name}", style = MaterialTheme.typography.bodySmall) },
@@ -437,11 +439,13 @@ fun BulkRenameTab() {
                                 Text(Strings.right, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 var rightExp by remember { mutableStateOf(false) }
                                 Box {
-                                    KeyButton(shape = ButtonShape, onClick = { rightExp = true }, modifier = Modifier.fillMaxWidth()) {
-                                        val rf = cFiles.getOrNull(renameCompareRight)
-                                        Text(if (rf != null) "${rf.parentFile.name}/${rf.name}" else "", maxLines = 1, style = MaterialTheme.typography.bodySmall)
-                                        Spacer(Modifier.width(4.dp)); Icon(Icons.Default.ArrowDropDown, null, Modifier.size(16.dp))
-                                    }
+                                    StandardButton(
+                                        text = cFiles.getOrNull(renameCompareRight)?.let { "${it.parentFile.name}/${it.name}" }.orEmpty(),
+                                        onClick = { rightExp = true },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        hierarchy = ButtonHierarchy.Secondary,
+                                        intent = ButtonIntent.Neutral,
+                                    )
                                     AppDropdownMenu(expanded = rightExp, onDismissRequest = { rightExp = false }) {
                                         cFiles.forEachIndexed { idx, f ->
                                             DropdownMenuItem(text = { Text("${f.parentFile.name}/${f.name}", style = MaterialTheme.typography.bodySmall) },

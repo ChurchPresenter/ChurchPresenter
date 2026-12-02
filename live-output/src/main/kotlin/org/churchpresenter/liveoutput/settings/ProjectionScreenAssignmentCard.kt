@@ -92,7 +92,10 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
     // One row per screen
     for (i in 0 until numScreens) {
         val assignment = screenAssignments[i]
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(vertical = 6.dp),
+        ) {
             val simulated = i >= realWindowCount
             // Screen label — with no real output, the first simulated window is slot 0
             val defaultScreenLabel = if (simulated && i == 0) {

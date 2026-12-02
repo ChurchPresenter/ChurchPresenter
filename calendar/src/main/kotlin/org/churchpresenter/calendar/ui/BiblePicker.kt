@@ -74,7 +74,6 @@ internal fun BibleCrumbs(
             QuietButton(
                 label = stringResource(Res.string.calendar_pick_whole_chapter),
                 onClick = wholeChapter,
-                height = 23.dp,
                 accent = true,
             )
         }

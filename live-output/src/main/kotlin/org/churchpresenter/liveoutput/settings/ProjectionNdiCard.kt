@@ -7,19 +7,16 @@ import org.churchpresenter.settings.utils.Constants
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -578,19 +575,13 @@ private fun NdiModePicker(
             tooltip = { PlainTooltip { Text(helps.getValue(current)) } },
             state = rememberTooltipState(),
         ) {
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = modes.first { it.first == current }.second,
                 onClick = { expanded = true },
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    text = modes.first { it.first == current }.second,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             modes.forEach { (mode, label) ->
@@ -634,19 +625,13 @@ internal fun LabeledDropdownCell(
         }
         var expanded by remember { mutableStateOf(false) }
         val button = @Composable {
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = value,
                 onClick = { expanded = true },
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         if (help == null) {
             button()

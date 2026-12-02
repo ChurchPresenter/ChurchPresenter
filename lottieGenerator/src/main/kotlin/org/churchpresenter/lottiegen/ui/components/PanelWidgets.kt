@@ -1,5 +1,8 @@
 package org.churchpresenter.lottiegen.ui.components
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.clickable
@@ -159,50 +162,30 @@ fun SegmentedButtons(
     }
 }
 
-/** The raised primary action (Download JSON / Save Lower Third), in the accent. */
+/** The primary action (Download JSON / Save Lower Third). */
 @Composable
 fun AccentButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val fill = elevationPalette().accent
-    Box(
-        modifier = modifier
-            .height(38.dp)
-            .raisedKey(Tokens.ButtonShape, fill, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = fill.ink, maxLines = 1)
-    }
+    StandardButton(text = text, onClick = onClick, modifier = modifier)
 }
 
-/** The raised neutral secondary action. [compact] is the 25–30dp variant used inside section headers. */
+/** The neutral secondary action. */
 @Composable
 fun SubtleButton(
     text: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    compact: Boolean = false
+    modifier: Modifier = Modifier
 ) {
-    val fill = elevationPalette().key
-    val shape = if (compact) AppShape(7.dp) else Tokens.ButtonShape
-
-    Box(
-        modifier = modifier
-            .height(if (compact) 25.dp else 38.dp)
-            .raisedKey(shape, fill, onClick = onClick)
-            .padding(horizontal = if (compact) 10.dp else 14.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text,
-            fontSize = if (compact) 11.sp else 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = fill.ink,
-            maxLines = 1
-        )
-    }
+    StandardButton(
+        text = text,
+        onClick = onClick,
+        modifier = modifier,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** The small ✕ used to remove a saved preset or color theme -- a destructive key. */

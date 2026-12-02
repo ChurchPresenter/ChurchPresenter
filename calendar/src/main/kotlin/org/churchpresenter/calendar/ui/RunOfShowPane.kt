@@ -1,5 +1,8 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -748,26 +751,13 @@ fun NoServicesPane(
         Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             AddServiceButton(onClick = onAddService)
             if (copyLabel != null) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .height(CalendarMetrics.addServiceButtonHeight)
-                        .raisedKey(CalendarMetrics.buttonRadius, elevationPalette().key, onClick = onCopyLast)
-                        .padding(horizontal = 13.dp),
-                ) {
-                    Text(
-                        text = stringResource(Res.string.calendar_copy_last, copyLabel),
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-                        fontWeight = FontWeight.Bold,
-                        color = elevationPalette().key.ink,
-                        // The label carries a service name somebody typed, so it has no natural
-                        // length limit — cap it rather than let one long name stretch the button
-                        // past the pane.
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = COPY_LABEL_MAX),
-                    )
-                }
+                StandardButton(
+                    text = stringResource(Res.string.calendar_copy_last, copyLabel),
+                    onClick = onCopyLast,
+                    modifier = Modifier.widthIn(max = COPY_LABEL_MAX),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
     }

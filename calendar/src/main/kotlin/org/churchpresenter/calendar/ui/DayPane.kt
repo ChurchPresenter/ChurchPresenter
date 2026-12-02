@@ -1,5 +1,7 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -124,28 +126,11 @@ fun DayPane(
 
 @Composable
 internal fun AddServiceButton(onClick: () -> Unit) {
-    val accent = elevationPalette().accent
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier
-            .height(CalendarMetrics.addServiceButtonHeight)
-            .raisedKey(CalendarMetrics.buttonRadius, accent, onClick = onClick)
-            .padding(horizontal = 11.dp),
-    ) {
-        Icon(
-            Icons.Filled.Add,
-            contentDescription = null,
-            tint = accent.ink,
-            modifier = Modifier.size(13.dp),
-        )
-        Text(
-            text = stringResource(Res.string.calendar_add_service),
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = FontWeight.Bold,
-            color = accent.ink,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.calendar_add_service),
+        onClick = onClick,
+        icon = rememberVectorPainter(Icons.Filled.Add),
+    )
 }
 
 @Composable

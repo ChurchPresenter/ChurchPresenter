@@ -1,5 +1,8 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -292,57 +295,27 @@ fun DashedAddButton(label: String, icon: ImageVector, onClick: () -> Unit, modif
     }
 }
 
-/** A quiet action — Cancel, Insert, Browse: a neutral raised key, or the selected fill when [accent]. */
+/** A quiet action — Cancel, Insert, Browse: a neutral key, or a primary one when [accent]. */
 @Composable
 fun QuietButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    height: Dp = SheetMetrics.doneHeight,
     accent: Boolean = false,
 ) {
-    val palette = elevationPalette()
-    val fill = if (accent) palette.selected else palette.key
-    Box(
-        modifier
-            .height(height)
-            .raisedKey(AppShape(8.dp), fill, onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
-            fontWeight = FontWeight.Bold,
-            color = fill.ink,
-            // A control's label never wraps: if it cannot fit, the layout around it is wrong and
-            // should be fixed there rather than hidden by a two-line button.
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
+    StandardButton(
+        text = label,
+        onClick = onClick,
+        modifier = modifier,
+        hierarchy = if (accent) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+        intent = if (accent) ButtonIntent.Default else ButtonIntent.Neutral,
+    )
 }
 
-/** The raised accent button a sheet's footer commits with. */
+/** The button a sheet's footer commits with. */
 @Composable
 fun PrimaryButton(label: String, onClick: () -> Unit, enabled: Boolean = true) {
-    val palette = elevationPalette()
-    Box(
-        Modifier
-            .height(SheetMetrics.doneHeight)
-            .raisedKey(AppShape(8.dp), palette.accent, enabled = enabled, onClick = onClick)
-            .padding(horizontal = 17.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
-            fontWeight = FontWeight.Bold,
-            color = if (enabled) palette.accent.ink else palette.disabledInk,
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
+    StandardButton(text = label, onClick = onClick, enabled = enabled)
 }
 
 private const val ICON_TINT = 0.16f

@@ -313,12 +313,14 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
         // Keep folder
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box {
-                KeyButton(shape = ButtonShape, onClick = { keepDropdownExpanded = true }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.Shield, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                    Text(if (keepFolder != null) keepFolder!!.name else Strings.keepFolder)
-                    Spacer(Modifier.width(4.dp))
-                    Icon(Icons.Default.ArrowDropDown, null, Modifier.size(18.dp))
-                }
+                StandardButton(
+                    text = if (keepFolder != null) keepFolder!!.name else Strings.keepFolder,
+                    onClick = { keepDropdownExpanded = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = rememberVectorPainter(Icons.Default.Shield),
+                )
                 AppDropdownMenu(expanded = keepDropdownExpanded, onDismissRequest = { keepDropdownExpanded = false }) {
                     songFolders.forEach { folder ->
                         val relativePath = directory?.let {

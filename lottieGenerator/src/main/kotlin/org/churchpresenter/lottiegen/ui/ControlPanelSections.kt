@@ -390,21 +390,20 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
     SectionCard(
         Strings.sectionLibrary,
         modifier = Modifier.padding(top = 3.dp),
-        trailing = { SubtleButton(Strings.batchImport, onBatchImport, compact = true) }
+        trailing = { SubtleButton(Strings.batchImport, onBatchImport) }
     ) {
         if (viewModel.presets.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SubtleButton(Strings.applyStyleToAll, { viewModel.applyStyleToAll() }, compact = true)
+                SubtleButton(Strings.applyStyleToAll, { viewModel.applyStyleToAll() })
                 if (viewModel.hasOutputDir) {
                     SubtleButton(
                         Strings.saveAllLowerThirds,
                         { viewModel.batchDownloadAll(null) },
-                        compact = true,
                     )
                 } else {
                     SubtleButton(Strings.saveAllLowerThirds, {
                         SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
-                    }, compact = true)
+                    })
                 }
             }
         }

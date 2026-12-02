@@ -1,9 +1,9 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -36,7 +35,6 @@ import org.churchpresenter.strings.generated.resources.output_resolution_width
 import org.churchpresenter.sharedui.utils.OUTPUT_RESOLUTIONS
 import org.churchpresenter.sharedui.utils.formatAspectRatio
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -82,20 +80,13 @@ fun ResolutionPicker(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = formatResolution(width, height),
             onClick = { expanded = true },
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-            // Inset in its cell so it does not butt against the raised key beside it.
             modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
-        ) {
-            Text(
-                text = formatResolution(width, height),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             OUTPUT_RESOLUTIONS.forEach { size ->
                 DropdownMenuItem(
