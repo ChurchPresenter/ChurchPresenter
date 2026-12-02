@@ -5163,7 +5163,13 @@
     <string name="action_field_interval">Sekunden pro Bild</string>
     <string name="action_field_interval_slide">Sekunden pro Folie</string>
     <string name="action_field_blank">Schwarz</string>
-    <string name="action_field_time">Uhrzeit (z. B. 18:30 oder 6:30 pm)</string>
+    <string name="action_field_time">Zeit</string>
+    <string name="color_field_recent">Zuletzt verwendet</string>
+    <string name="time_field_hour">Stunde</string>
+    <string name="time_field_minute">Minute</string>
+    <string name="time_field_period">AM oder PM</string>
+    <string name="time_field_now">Jetzt</string>
+    <string name="color_field_invalid">Keine gültige Farbe</string>
     <string name="action_field_seek_time">Zeit (1:30 oder Sekunden)</string>
     <string name="action_field_skip_seconds">Sekunden (negativ geht zurück)</string>
     <string name="action_field_volume">Lautstärke (0–100)</string>

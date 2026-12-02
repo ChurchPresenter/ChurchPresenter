@@ -5206,7 +5206,13 @@
     <string name="action_field_interval">Saat setiap gambar</string>
     <string name="action_field_interval_slide">Saat setiap slaid</string>
     <string name="action_field_blank">Hitamkan</string>
-    <string name="action_field_time">Masa (cth. 18:30 atau 6:30 pm)</string>
+    <string name="action_field_time">Masa</string>
+    <string name="color_field_recent">Terkini</string>
+    <string name="time_field_hour">Jam</string>
+    <string name="time_field_minute">Minit</string>
+    <string name="time_field_period">AM atau PM</string>
+    <string name="time_field_now">Sekarang</string>
+    <string name="color_field_invalid">Warna tidak sah</string>
     <string name="action_field_seek_time">Masa (1:30 atau saat)</string>
     <string name="action_field_skip_seconds">Saat (negatif untuk undur)</string>
     <string name="action_field_volume">Kelantangan (0–100)</string>

@@ -5190,7 +5190,13 @@
     <string name="action_field_interval">Seconden per afbeelding</string>
     <string name="action_field_interval_slide">Seconden per dia</string>
     <string name="action_field_blank">Zwart</string>
-    <string name="action_field_time">Tijdstip (bijv. 18:30 of 6:30 pm)</string>
+    <string name="action_field_time">Tijd</string>
+    <string name="color_field_recent">Recent</string>
+    <string name="time_field_hour">Uur</string>
+    <string name="time_field_minute">Minuut</string>
+    <string name="time_field_period">AM of PM</string>
+    <string name="time_field_now">Nu</string>
+    <string name="color_field_invalid">Geen geldige kleur</string>
     <string name="action_field_seek_time">Tijd (1:30 of seconden)</string>
     <string name="action_field_skip_seconds">Seconden (negatief gaat terug)</string>
     <string name="action_field_volume">Volume (0–100)</string>

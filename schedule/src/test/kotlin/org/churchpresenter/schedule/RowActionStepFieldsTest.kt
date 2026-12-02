@@ -13,6 +13,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -55,7 +61,7 @@ class RowActionStepFieldsTest {
     ) = runComposeUiTest {
         val seen = Seen()
         setContent {
-            CompositionLocalProvider(LocalShowControlDevMode provides devMode) {
+            CompositionLocalProvider(LocalShowControlDevMode provides devMode, LocalTwentyFourHourClock provides true) {
                 MaterialTheme {
                     Box(Modifier.size(900.dp, 1400.dp)) {
                         RowActionsDialogContent(song, actions, listOf(song), choices, { seen.saved = it }, {})
@@ -77,6 +83,20 @@ class RowActionStepFieldsTest {
         onNodeWithTag(rowActionFieldTag(field)).performClick()
         waitForIdle()
         onAllNodes(hasText(option)).onLast().performClick()
+        waitForIdle()
+    }
+
+    private fun ComposeUiTest.flip(field: String) {
+        onNodeWithTag(rowActionFieldTag(field)).performMouseInput { click(center) }
+        waitForIdle()
+    }
+
+    /** Types [keys] into the time spinner labelled [field], on the 24-hour clock the editor is pinned to. */
+    private fun ComposeUiTest.setTime(field: String, keys: List<Key>) {
+        val node = onNodeWithText(field.uppercase())
+        node.requestFocus()
+        waitForIdle()
+        keys.forEach { key -> node.performKeyInput { pressKey(key) } }
         waitForIdle()
     }
 
@@ -144,7 +164,7 @@ class RowActionStepFieldsTest {
         type("Search", "grace")
         type("Passage", "John 3:16")
         type("Song number or title", "12")
-        type("Time of day (e.g. 18:30 or 6:30 pm)", " 10:30 ")
+        setTime("Time", listOf(Key.One, Key.Zero, Key.Three, Key.Zero))
         type("Note to operator", "Ready?")
         type("Times (0 = until stopped)", "x")
         type("Times (0 = until stopped)", "4")
@@ -171,10 +191,10 @@ class RowActionStepFieldsTest {
 
     @Test
     fun `picture steps take a folder, a picture counted from one, and a slideshow's playback`() = editor(
-        listOf(Action.OpenPictures(), Action.ShowPicture(), Action.PlaySlideshow()),
+        listOf(Action.OpenPictures("/pics/Easter"), Action.ShowPicture(), Action.PlaySlideshow()),
     ) { seen ->
         onNodeWithText("Browse...").assertExists()
-        type("Folder", "/pics/Easter")
+        onNodeWithText("/pics/Easter").assertExists()
         type("Picture", "3")
         pick("Loop", "On")
         type("Seconds a picture", "5")
@@ -195,22 +215,24 @@ class RowActionStepFieldsTest {
     }
 
     @Test
-    fun `a slideshow shown from a folder takes its folder`() = editor(listOf(Action.ShowPictures())) { seen ->
-        type("Folder", "/pics")
-        assertEquals(listOf(Action.ShowPictures("/pics")), save(seen))
-    }
+    fun `a slideshow shown from a folder keeps its folder, chosen only with Browse`() =
+        editor(listOf(Action.ShowPictures("/pics"))) { seen ->
+            onNodeWithText("/pics").assertExists()
+            onNodeWithText("Browse...").assertExists()
+            assertEquals(listOf(Action.ShowPictures("/pics")), save(seen))
+        }
 
     @Test
     fun `presentation steps take a deck, a slide, playback, blank and loop`() = editor(
         listOf(
-            Action.OpenPresentation(), Action.GoToSlide(), Action.PlayPresentation(),
-            Action.PresentationBlank(),
+            Action.OpenPresentation("/decks/talk.pptx"), Action.GoToSlide(), Action.PlayPresentation(),
+            Action.PresentationBlank(on = false),
         ),
     ) { seen ->
-        type("Presentation", "/decks/talk.pptx")
+        onNodeWithText("/decks/talk.pptx").assertExists()
         type("Slide", "7")
         type("Seconds a slide", "2.5")
-        pick("Blank", "On")
+        flip("Blank")
         pick("Loop", "Off")
         assertEquals(Action.PlayPresentation(loop = false, interval = 2.5), save(seen)[2])
         pick("Loop", "As set in the tab")
@@ -224,32 +246,33 @@ class RowActionStepFieldsTest {
     }
 
     @Test
-    fun `a deck shown live takes its file, and a deck loop is switched`() =
-        editor(listOf(Action.ShowPresentation(), Action.PresentationLoop())) { seen ->
-            type("Presentation", "/decks/a.pdf")
-            pick("Loop", "Off")
+    fun `a deck shown live keeps its file, and a deck loop is switched on and off`() =
+        editor(listOf(Action.ShowPresentation("/decks/a.pdf"), Action.PresentationLoop(on = false))) { seen ->
+            onNodeWithText("/decks/a.pdf").assertExists()
+            flip("Loop")
             assertEquals(
-                listOf(Action.ShowPresentation("/decks/a.pdf"), Action.PresentationLoop(on = false)),
+                listOf(Action.ShowPresentation("/decks/a.pdf"), Action.PresentationLoop(on = true)),
                 save(seen),
             )
-            pick("Loop", "Toggle")
-            assertEquals(Action.PresentationLoop(), save(seen)[1])
+            flip("Loop")
+            assertEquals(Action.PresentationLoop(on = false), save(seen)[1])
         }
 
     @Test
     fun `media steps take a file, a time, a volume, switches and a scale`() = editor(
         listOf(
-            Action.OpenMedia(), Action.MediaSeek(), Action.MediaVolume(), Action.MediaMute(), Action.MediaSubtitles(),
+            Action.OpenMedia("/media/intro.mp4"), Action.MediaSeek(), Action.MediaVolume(),
+            Action.MediaMute(on = false), Action.MediaSubtitles(on = true),
         ),
     ) { seen ->
-        type("Media file", "/media/intro.mp4")
+        onNodeWithText("/media/intro.mp4").assertExists()
         type("Time (1:30 or seconds)", "1:")
         assertEquals(Action.MediaSeek(), save(seen)[1], "half a time is not a time")
         type("Time (1:30 or seconds)", "1:30")
         type("Volume (0–100)", "abc")
         type("Volume (0–100)", "150")
-        pick("Mute", "On")
-        pick("Subtitles", "Off")
+        flip("Mute")
+        flip("Subtitles")
         assertEquals(
             listOf(
                 Action.OpenMedia("/media/intro.mp4"), Action.MediaSeek(90.0), Action.MediaVolume(100),
@@ -261,18 +284,18 @@ class RowActionStepFieldsTest {
 
     @Test
     fun `a media loop is switched and a scale picked`() =
-        editor(listOf(Action.MediaLoop(), Action.MediaScale())) { seen ->
-            pick("Loop", "On")
+        editor(listOf(Action.MediaLoop(on = false), Action.MediaScale())) { seen ->
+            flip("Loop")
             pick("Scale", "Stretch")
             assertEquals(listOf(Action.MediaLoop(on = true), Action.MediaScale("STRETCH")), save(seen))
         }
 
     @Test
-    fun `a skip goes either way, and a shown file is typed`() =
-        editor(listOf(Action.MediaSeek(10.0, relative = true), Action.ShowMedia())) { seen ->
+    fun `a skip goes either way, and a shown file is kept`() =
+        editor(listOf(Action.MediaSeek(10.0, relative = true), Action.ShowMedia("/media/song.mp3"))) { seen ->
             type("Seconds (negative goes back)", "-")
             type("Seconds (negative goes back)", "-5")
-            type("Media file", "/media/song.mp3")
+            onNodeWithText("/media/song.mp3").assertExists()
             assertEquals(
                 listOf(Action.MediaSeek(-5.0, relative = true), Action.ShowMedia("/media/song.mp3")),
                 save(seen),
@@ -298,8 +321,11 @@ class RowActionStepFieldsTest {
         ),
     ) { seen ->
         type("Text (blank keeps the tab's)", "Welcome")
-        pick("Position", "Top Left")
-        pick("Alignment", "Right")
+        onNodeWithContentDescription("Top Left").performMouseInput { click(center) }
+        waitForIdle()
+        onNodeWithContentDescription("Align Right").performClick()
+        waitForIdle()
+        onNodeWithContentDescription("Align Justify").assertDoesNotExist()
         pick("Animation", "Fade")
         type("Loops (0 = until cleared)", "x")
         type("Loops (0 = until cleared)", "150")
@@ -319,29 +345,23 @@ class RowActionStepFieldsTest {
     }
 
     @Test
-    fun `a text color is picked in the app's color picker`() =
+    fun `a text color is typed as hex, and its swatch opens the picker`() =
         editor(listOf(Action.AnnouncementTextColor("#123456"))) { seen ->
-            onNodeWithTag(rowActionFieldTag("Color")).performClick()
+            type("Color", "#ff8800")
+            assertEquals(listOf(Action.AnnouncementTextColor("#FF8800")), save(seen))
+            val inputs = onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
+            onAllNodes(hasContentDescription("Choose Color"))[0].performMouseInput { click(center) }
             waitForIdle()
-            onNodeWithText("Choose Color").assertExists()
-            onNodeWithText("OK").performClick()
-            waitForIdle()
-            onNodeWithText("Choose Color").assertDoesNotExist()
-            assertEquals(listOf(Action.AnnouncementTextColor("#123456")), save(seen))
+            assertTrue(onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size > inputs, "the picker opens with its hex")
         }
 
     @Test
-    fun `a background is made transparent with its button, and a color is picked again in the picker`() =
+    fun `a background cleared goes transparent, and a color typed brings it back`() =
         editor(listOf(Action.AnnouncementBackground("#112233"))) { seen ->
-            onNodeWithText("Transparent (Default)").performClick()
-            waitForIdle()
+            type("Color", "")
             assertEquals(listOf(Action.AnnouncementBackground("#00000000")), save(seen))
-            onNodeWithTag(rowActionFieldTag("Color")).performClick()
-            waitForIdle()
-            onNodeWithText("Choose Color").assertExists()
-            onNodeWithText("OK").performClick()
-            waitForIdle()
-            onNodeWithText("Choose Color").assertDoesNotExist()
+            type("Color", "#445566")
+            assertEquals(listOf(Action.AnnouncementBackground("#445566")), save(seen))
         }
 
     @Test
@@ -349,10 +369,12 @@ class RowActionStepFieldsTest {
         editor(listOf(Action.AnnouncementFont("Arial"))) { seen ->
             onNodeWithTag(rowActionFieldTag("Font (blank keeps)")).assertExists()
             type("Size (blank keeps)", "24")
-            listOf("Bold", "Italic", "Underline", "Shadow").forEach { style ->
+            listOf("Bold", "Italic", "Underline").forEach { style ->
                 onNodeWithContentDescription(style).performClick()
                 waitForIdle()
             }
+            onNodeWithContentDescription("Strikethrough").assertDoesNotExist()
+            flip("Shadow")
             assertEquals(
                 listOf(
                     Action.AnnouncementFont("Arial", 24, bold = true, italic = true, underline = true, shadow = true),
@@ -361,8 +383,8 @@ class RowActionStepFieldsTest {
             )
             type("Size (blank keeps)", "0")
             onNodeWithContentDescription("Bold").performClick()
-            onNodeWithContentDescription("Shadow").performClick()
             waitForIdle()
+            flip("Shadow")
             assertEquals(
                 listOf(Action.AnnouncementFont("Arial", italic = true, underline = true)),
                 save(seen),
@@ -427,7 +449,6 @@ class RowActionStepFieldsTest {
             "Color" to listOf(Action.AnnouncementTextColor("#111111"), Action.AnnouncementTextColor("#222222")),
             "Color" to listOf(Action.AnnouncementBackground("#111111"), Action.AnnouncementBackground("#222222")),
             "Position" to listOf(Action.AnnouncementPosition("Center"), Action.AnnouncementPosition("Top Left")),
-            "Alignment" to listOf(Action.AnnouncementAlignment("Left"), Action.AnnouncementAlignment("Right")),
             "Animation" to listOf(Action.AnnouncementAnimation("FADE"), Action.AnnouncementAnimation("NONE")),
             "Loops (0 = until cleared)" to listOf(Action.AnnouncementLoops(1), Action.AnnouncementLoops(2)),
             "Seconds (0 = until cleared)" to listOf(Action.AnnouncementShowFor(1), Action.AnnouncementShowFor(2)),

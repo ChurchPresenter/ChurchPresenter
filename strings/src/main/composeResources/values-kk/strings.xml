@@ -5163,7 +5163,13 @@
     <string name="action_field_interval">Бір суретке секунд</string>
     <string name="action_field_interval_slide">Бір слайдқа секунд</string>
     <string name="action_field_blank">Қараңғылау</string>
-    <string name="action_field_time">Тәулік уақыты (мысалы, 18:30 немесе 6:30 pm)</string>
+    <string name="action_field_time">Уақыт</string>
+    <string name="color_field_recent">Соңғылар</string>
+    <string name="time_field_hour">Сағат</string>
+    <string name="time_field_minute">Минут</string>
+    <string name="time_field_period">AM не PM</string>
+    <string name="time_field_now">Қазір</string>
+    <string name="color_field_invalid">Жарамсыз түс</string>
     <string name="action_field_seek_time">Уақыт (1:30 немесе секунд)</string>
     <string name="action_field_skip_seconds">Секунд (теріс мән — артқа)</string>
     <string name="action_field_volume">Дыбыс деңгейі (0–100)</string>

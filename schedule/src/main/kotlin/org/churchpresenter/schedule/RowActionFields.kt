@@ -14,20 +14,14 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.field.TextField as AppTextField
-import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.strings.generated.resources.value_dialog_decrease
-import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_search
-import org.churchpresenter.strings.generated.resources.action_field_time
 import org.churchpresenter.strings.generated.resources.action_field_prompt
 import org.churchpresenter.strings.generated.resources.action_field_times
 import org.churchpresenter.strings.generated.resources.action_field_song
-import org.churchpresenter.strings.generated.resources.action_field_passage
 import org.churchpresenter.strings.generated.resources.action_field_group
 import org.churchpresenter.strings.generated.resources.action_field_layer
 import org.churchpresenter.strings.generated.resources.action_field_macro
@@ -83,7 +77,7 @@ fun RowActionFields(
             -> MediaFields(action, onChange)
             is Action.SelectTab -> TabPicker(action, onChange)
             is Action.BibleOrder -> BibleOrderFields(action, choices.bibles, onChange)
-            is Action.ShowSong -> TextField(stringResource(Res.string.action_field_song), action.query, WIDE) {
+            is Action.ShowSong -> TextField(stringResource(Res.string.action_field_song), action.query, FULL) {
                 onChange(action.copy(query = it))
             }
             is Action.SearchSongs -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
@@ -98,11 +92,7 @@ fun RowActionFields(
             is Action.SearchBible -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
                 onChange(action.copy(query = it))
             }
-            is Action.ShowPassage -> TextField(
-                stringResource(Res.string.action_field_passage),
-                action.reference,
-                WIDE,
-            ) { onChange(action.copy(reference = it)) }
+            is Action.ShowPassage -> PassageFields(action, choices.passageBooks, onChange)
             is Action.ObsScene -> NamePicker(Res.string.action_field_scene, action.scene, choices.obsScenes) {
                 onChange(action.copy(scene = it))
             }
@@ -121,9 +111,11 @@ fun RowActionFields(
             is Action.PlaySound, is Action.VmixFunction, is Action.AtemAux, is Action.AtemTransition,
             -> MoreFields(action, onChange)
             is Action.CompanionPress -> CompanionFields(action, choices.companion, onChange)
-            is Action.Wait -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.secondsText()) {
-                it.toDoubleOrNull()?.let { seconds -> onChange(action.copy(seconds = seconds)) }
-            }
+            is Action.Wait -> StepNumber(
+                stringResource(Res.string.action_field_seconds),
+                action.seconds,
+                NumberRange(0.0, MAX_WAIT_SECONDS, step = HALF_SECOND, decimals = 1),
+            ) { onChange(action.copy(seconds = it)) }
             is Action.ShowAnnouncement, is Action.AnnouncementTextColor, is Action.AnnouncementBackground,
             is Action.AnnouncementPosition, is Action.AnnouncementAlignment, is Action.AnnouncementAnimation,
             is Action.AnnouncementLoops, is Action.AnnouncementShowFor, is Action.AnnouncementSpeed,
@@ -132,19 +124,18 @@ fun RowActionFields(
             is Action.RunMacroInBackground, is Action.OperatorNote, is Action.IfLive,
             is Action.GoToSection, is Action.Blackout, is Action.SelectRow,
             -> FlowFields(action, choices, rows, onChange)
-            is Action.WaitUntil -> TextField(stringResource(Res.string.action_field_time), action.time, WIDE) {
-                onChange(action.copy(time = it.trim()))
-            }
+            is Action.WaitUntil -> StepTime(action.time) { onChange(action.copy(time = it)) }
             is Action.WaitForOperator -> TextField(
                 stringResource(Res.string.action_field_prompt),
                 action.prompt,
                 FULL,
             ) { onChange(action.copy(prompt = it)) }
-            is Action.Repeat -> TextField(
+            is Action.Repeat -> StepNumber(
                 stringResource(Res.string.action_field_times),
-                action.times.toString(),
-                MEDIUM,
-            ) { it.filter(Char::isDigit).toIntOrNull()?.let { times -> onChange(action.copy(times = times)) } }
+                action.times.toDouble(),
+                NumberRange(0.0, MAX_REPEATS),
+                FULL,
+            ) { onChange(action.copy(times = it.toInt())) }
             is Action.RunMacro -> NamePicker(Res.string.action_field_macro, action.name, choices.macros) {
                 onChange(action.copy(name = it))
             }
@@ -174,7 +165,7 @@ internal fun NamePicker(
     onPick: (String) -> Unit,
 ) {
     if (names.isEmpty() || (value.isNotBlank() && value !in names)) {
-        TextField(stringResource(label), value, WIDE, onPick)
+        TextField(stringResource(label), value, FULL, onPick)
     } else {
         Picker(stringResource(label), value, names.map { it to it }, onPick = onPick)
     }
@@ -186,7 +177,7 @@ internal fun Picker(
     label: String,
     value: String,
     options: List<Pair<String, String>>,
-    width: Dp = WIDE,
+    width: Dp = FULL,
     onPick: (String) -> Unit,
 ) {
     Dropdown(
@@ -195,48 +186,25 @@ internal fun Picker(
         onSelect = onPick,
         label = label.ifEmpty { null },
         placeholder = value,
-        modifier = Modifier.width(width).testTag(rowActionFieldTag(label)),
+        modifier = (if (width == FULL) Modifier.fillMaxWidth() else Modifier.width(width))
+            .testTag(rowActionFieldTag(label)),
     )
 }
 
 /** A number counted from one on screen and from zero in the action, as switchers and surfaces count. */
 @Composable
 internal fun CountField(label: String, zeroBased: Int, onChange: (Int) -> Unit) {
-    TextField(label, (zeroBased + 1).toString()) { typed ->
-        typed.filter(Char::isDigit).toIntOrNull()?.takeIf { it >= 1 }?.let { onChange(it - 1) }
-    }
+    StepNumber(label, (zeroBased + 1).toDouble(), NumberRange(1.0, MAX_COUNT)) { onChange(it.toInt() - 1) }
 }
 
 @Composable
-internal fun TextField(label: String, value: String, width: Dp = NARROW, onChange: (String) -> Unit) {
+internal fun TextField(label: String, value: String, width: Dp = FULL, onChange: (String) -> Unit) {
     AppTextField(
         value = value,
         onValueChange = onChange,
         label = label,
         modifier = (if (width == FULL) Modifier.fillMaxWidth() else Modifier.width(width))
             .testTag(rowActionFieldTag(label)),
-    )
-}
-
-/** A number within [range], stepped with its arrows or typed. */
-@Composable
-internal fun StepNumber(
-    label: String,
-    value: Double,
-    range: NumberRange,
-    width: Dp = MEDIUM,
-    onChange: (Double) -> Unit,
-) {
-    NumberField(
-        value = value,
-        onValueChange = onChange,
-        label = label,
-        range = range,
-        actions = NumberFieldActions(
-            increase = stringResource(Res.string.value_dialog_increase),
-            decrease = stringResource(Res.string.value_dialog_decrease),
-        ),
-        modifier = Modifier.width(width).testTag(rowActionFieldTag(label)),
     )
 }
 
@@ -256,10 +224,9 @@ internal fun layerLabel(layer: String): String = stringResource(
 
 internal fun rowActionFieldTag(label: String) = "row_action_field_$label"
 
-private val NARROW = 72.dp
-internal val MEDIUM = 110.dp
-internal val WIDE = 220.dp
-
 /** A field that takes its whole line. */
 internal val FULL = Dp.Unspecified
-internal const val TIME_CHARS = 11
+private const val MAX_WAIT_SECONDS = 3_600.0
+private const val HALF_SECOND = 0.5
+private const val MAX_REPEATS = 999.0
+private const val MAX_COUNT = 99.0

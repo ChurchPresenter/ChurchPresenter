@@ -5167,7 +5167,13 @@
     <string name="action_field_interval">Секунд на изображение</string>
     <string name="action_field_interval_slide">Секунд на слайд</string>
     <string name="action_field_blank">Затемнение</string>
-    <string name="action_field_time">Время дня (например, 18:30 или 6:30 pm)</string>
+    <string name="action_field_time">Время</string>
+    <string name="color_field_recent">Недавние</string>
+    <string name="time_field_hour">Час</string>
+    <string name="time_field_minute">Минута</string>
+    <string name="time_field_period">AM или PM</string>
+    <string name="time_field_now">Сейчас</string>
+    <string name="color_field_invalid">Недопустимый цвет</string>
     <string name="action_field_seek_time">Время (1:30 или секунды)</string>
     <string name="action_field_skip_seconds">Секунды (минус — назад)</string>
     <string name="action_field_volume">Громкость (0–100)</string>

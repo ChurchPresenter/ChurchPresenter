@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.runtime.Composable
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
@@ -42,10 +43,12 @@ import javax.swing.filechooser.FileNameExtensionFilter
 internal fun MoreFields(action: Action, onChange: (Action) -> Unit) {
     when (action) {
         is Action.TransposeChords ->
-            TextField(stringResource(Res.string.action_field_semitones), action.steps.toString(), MEDIUM) { typed ->
-                val steps = typed.trim().toIntOrNull()
-                steps?.let { onChange(action.copy(steps = it.coerceIn(-SEMITONES, SEMITONES))) }
-            }
+            StepNumber(
+                stringResource(Res.string.action_field_semitones),
+                action.steps.toDouble(),
+                NumberRange(-SEMITONES.toDouble(), SEMITONES.toDouble()),
+                FULL,
+            ) { onChange(action.copy(steps = it.toInt())) }
         is Action.AddToSchedule -> AddFields(action, onChange)
         is Action.LoadSchedule -> PathField(
             Res.string.action_field_schedule_file,
@@ -68,17 +71,20 @@ internal fun MoreFields(action: Action, onChange: (Action) -> Unit) {
             PathField(Res.string.action_field_sound_file, action.file, SOUND_FILTER, Res.string.action_choose_sound) {
                 onChange(action.copy(file = it))
             }
-            TextField(stringResource(Res.string.action_field_volume), action.volume.toString(), MEDIUM) { typed ->
-                val volume = typed.filter(Char::isDigit).toIntOrNull()
-                volume?.let { onChange(action.copy(volume = it.coerceIn(0, PERCENT))) }
-            }
+            StepNumber(
+                stringResource(Res.string.action_field_volume),
+                action.volume.toDouble(),
+                NumberRange(0.0, PERCENT.toDouble()),
+            ) { onChange(action.copy(volume = it.toInt())) }
         }
         is Action.VmixFunction -> VmixFields(action, onChange)
         is Action.AtemAux -> {
             CountField(stringResource(Res.string.action_field_aux), action.aux) { onChange(action.copy(aux = it)) }
-            TextField(stringResource(Res.string.action_field_input), action.input.toString()) { typed ->
-                typed.filter(Char::isDigit).toIntOrNull()?.let { onChange(action.copy(input = it)) }
-            }
+            StepNumber(
+                stringResource(Res.string.action_field_input),
+                action.input.toDouble(),
+                NumberRange(0.0, MAX_INPUT),
+            ) { onChange(action.copy(input = it.toInt())) }
         }
         is Action.AtemTransition -> {
             CountField(stringResource(Res.string.action_field_me), action.mixEffect) {
@@ -122,14 +128,14 @@ private fun addValueLabel(kind: String): StringResource = when (kind) {
 
 @Composable
 private fun VmixFields(action: Action.VmixFunction, onChange: (Action) -> Unit) {
-    TextField(stringResource(Res.string.action_field_vmix_host), action.host, WIDE) { onChange(action.copy(host = it)) }
-    TextField(stringResource(Res.string.action_field_vmix_function), action.function, WIDE) {
+    TextField(stringResource(Res.string.action_field_vmix_host), action.host, FULL) { onChange(action.copy(host = it)) }
+    TextField(stringResource(Res.string.action_field_vmix_function), action.function, FULL) {
         onChange(action.copy(function = it))
     }
-    TextField(stringResource(Res.string.action_field_vmix_input), action.input, MEDIUM) {
+    TextField(stringResource(Res.string.action_field_vmix_input), action.input, FULL) {
         onChange(action.copy(input = it))
     }
-    TextField(stringResource(Res.string.action_field_vmix_value), action.value, MEDIUM) {
+    TextField(stringResource(Res.string.action_field_vmix_value), action.value, FULL) {
         onChange(action.copy(value = it))
     }
 }
@@ -179,3 +185,4 @@ private val ADDABLE_FILTER = FileNameExtensionFilter(
 )
 private const val SEMITONES = 11
 private const val PERCENT = 100
+private const val MAX_INPUT = 9_999.0

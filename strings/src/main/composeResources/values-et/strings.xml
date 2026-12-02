@@ -5195,7 +5195,13 @@
     <string name="action_field_interval">Sekundit pildi kohta</string>
     <string name="action_field_interval_slide">Sekundit slaidi kohta</string>
     <string name="action_field_blank">Pimenda</string>
-    <string name="action_field_time">Kellaaeg (nt 18:30 või 6:30 pm)</string>
+    <string name="action_field_time">Aeg</string>
+    <string name="color_field_recent">Hiljutised</string>
+    <string name="time_field_hour">Tund</string>
+    <string name="time_field_minute">Minut</string>
+    <string name="time_field_period">AM või PM</string>
+    <string name="time_field_now">Praegu</string>
+    <string name="color_field_invalid">Vigane värv</string>
     <string name="action_field_seek_time">Aeg (1:30 või sekundid)</string>
     <string name="action_field_skip_seconds">Sekundid (negatiivne läheb tagasi)</string>
     <string name="action_field_volume">Helitugevus (0–100)</string>

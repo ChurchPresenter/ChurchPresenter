@@ -5194,7 +5194,13 @@
     <string name="action_field_interval">Sekúnd na obrázok</string>
     <string name="action_field_interval_slide">Sekúnd na snímku</string>
     <string name="action_field_blank">Zatemniť</string>
-    <string name="action_field_time">Denný čas (napr. 18:30 alebo 6:30 pm)</string>
+    <string name="action_field_time">Čas</string>
+    <string name="color_field_recent">Nedávne</string>
+    <string name="time_field_hour">Hodina</string>
+    <string name="time_field_minute">Minúta</string>
+    <string name="time_field_period">AM alebo PM</string>
+    <string name="time_field_now">Teraz</string>
+    <string name="color_field_invalid">Neplatná farba</string>
     <string name="action_field_seek_time">Čas (1:30 alebo sekundy)</string>
     <string name="action_field_skip_seconds">Sekundy (záporné idú späť)</string>
     <string name="action_field_volume">Hlasitosť (0–100)</string>

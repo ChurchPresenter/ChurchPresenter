@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Sekunde kwa picha</string>
     <string name="action_field_interval_slide">Sekunde kwa slaidi</string>
     <string name="action_field_blank">Weusi</string>
-    <string name="action_field_time">Saa ya siku (k.m. 18:30 au 6:30 pm)</string>
+    <string name="action_field_time">Wakati</string>
+    <string name="color_field_recent">Za hivi karibuni</string>
+    <string name="time_field_hour">Saa</string>
+    <string name="time_field_minute">Dakika</string>
+    <string name="time_field_period">AM au PM</string>
+    <string name="time_field_now">Sasa</string>
+    <string name="color_field_invalid">Rangi si sahihi</string>
     <string name="action_field_seek_time">Wakati (1:30 au sekunde)</string>
     <string name="action_field_skip_seconds">Sekunde (hasi inarudi nyuma)</string>
     <string name="action_field_volume">Sauti (0–100)</string>

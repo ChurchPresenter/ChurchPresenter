@@ -160,6 +160,9 @@ data class CompanionChoice(val id: String, val name: String)
 /** A Bible translation the editor offers: its file name, which the action keeps, and its name. */
 data class BibleChoice(val fileName: String, val name: String)
 
+/** A book of the loaded Bible, by its name there, with how many verses each of its chapters has. */
+data class PassageBook(val name: String, val verses: List<Int>)
+
 /**
  * What the row-action editor offers to pick from: the app's saved clear groups, messages, props
  * and lower thirds, and what OBS and Companion have. The app provides it through
@@ -174,6 +177,7 @@ data class ActionChoices(
     val companion: List<CompanionChoice> = emptyList(),
     val macros: List<String> = emptyList(),
     val bibles: List<BibleChoice> = emptyList(),
+    val passageBooks: List<PassageBook> = emptyList(),
     val songbooks: List<String> = emptyList(),
     /** What each song language is called, by slot -- `0` the primary. */
     val songLanguages: List<String> = emptyList(),

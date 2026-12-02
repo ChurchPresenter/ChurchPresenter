@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Sekunder per bild</string>
     <string name="action_field_interval_slide">Sekunder per presentationsbild</string>
     <string name="action_field_blank">Svart</string>
-    <string name="action_field_time">Klockslag (t.ex. 18:30 eller 6:30 pm)</string>
+    <string name="action_field_time">Tid</string>
+    <string name="color_field_recent">Senaste</string>
+    <string name="time_field_hour">Timme</string>
+    <string name="time_field_minute">Minut</string>
+    <string name="time_field_period">FM eller EM</string>
+    <string name="time_field_now">Nu</string>
+    <string name="color_field_invalid">Ogiltig färg</string>
     <string name="action_field_seek_time">Tid (1:30 eller sekunder)</string>
     <string name="action_field_skip_seconds">Sekunder (negativt går bakåt)</string>
     <string name="action_field_volume">Volym (0–100)</string>

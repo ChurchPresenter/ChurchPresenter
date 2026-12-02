@@ -5193,7 +5193,13 @@
     <string name="action_field_interval">Secunde pe imagine</string>
     <string name="action_field_interval_slide">Secunde pe slide</string>
     <string name="action_field_blank">Înnegrire</string>
-    <string name="action_field_time">Ora din zi (ex. 18:30 sau 6:30 pm)</string>
+    <string name="action_field_time">Ora</string>
+    <string name="color_field_recent">Recente</string>
+    <string name="time_field_hour">Ora</string>
+    <string name="time_field_minute">Minutul</string>
+    <string name="time_field_period">AM sau PM</string>
+    <string name="time_field_now">Acum</string>
+    <string name="color_field_invalid">Culoare nevalidă</string>
     <string name="action_field_seek_time">Timp (1:30 sau secunde)</string>
     <string name="action_field_skip_seconds">Secunde (negativ merge înapoi)</string>
     <string name="action_field_volume">Volum (0–100)</string>

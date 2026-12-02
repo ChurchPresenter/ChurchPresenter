@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,14 +44,11 @@ internal fun MediaFields(action: Action, onChange: (Action) -> Unit) {
                 read = ::parseClock,
             ) { onChange(action.copy(seconds = it)) }
         }
-        is Action.MediaVolume -> TextField(
+        is Action.MediaVolume -> StepNumber(
             stringResource(Res.string.action_field_volume),
-            action.percent.toString(),
-            MEDIUM,
-        ) { typed ->
-            typed.filter(Char::isDigit).toIntOrNull()
-                ?.let { onChange(action.copy(percent = it.coerceIn(0, MAX_PERCENT))) }
-        }
+            action.percent.toDouble(),
+            NumberRange(0.0, MAX_PERCENT.toDouble()),
+        ) { onChange(action.copy(percent = it.toInt())) }
         is Action.MediaMute -> StepSwitch(Res.string.action_field_mute, action.on) { onChange(action.copy(on = it)) }
         is Action.MediaSubtitles -> StepSwitch(Res.string.action_field_subtitles, action.on) {
             onChange(action.copy(on = it))
@@ -82,7 +80,7 @@ private fun TypedValueField(
     // A whole value that is not this step's: another step was picked. Half-typed text is left alone.
     val typed = read(text)
     if (typed != null && typed != value) text = show(value)
-    TextField(label, text, MEDIUM) { typed ->
+    TextField(label, text, FULL) { typed ->
         text = typed
         read(typed)?.let(onValue)
     }

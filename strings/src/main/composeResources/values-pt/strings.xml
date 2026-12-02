@@ -5192,7 +5192,13 @@
     <string name="action_field_interval">Segundos por imagem</string>
     <string name="action_field_interval_slide">Segundos por slide</string>
     <string name="action_field_blank">Preto</string>
-    <string name="action_field_time">Horário (ex.: 18:30 ou 6:30 pm)</string>
+    <string name="action_field_time">Horário</string>
+    <string name="color_field_recent">Recentes</string>
+    <string name="time_field_hour">Hora</string>
+    <string name="time_field_minute">Minuto</string>
+    <string name="time_field_period">AM ou PM</string>
+    <string name="time_field_now">Agora</string>
+    <string name="color_field_invalid">Cor inválida</string>
     <string name="action_field_seek_time">Tempo (1:30 ou segundos)</string>
     <string name="action_field_skip_seconds">Segundos (negativo volta)</string>
     <string name="action_field_volume">Volume (0–100)</string>

@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">ثانیه برای هر تصویر</string>
     <string name="action_field_interval_slide">ثانیه برای هر اسلاید</string>
     <string name="action_field_blank">سیاه</string>
-    <string name="action_field_time">زمان روز (مثلاً 18:30 یا 6:30 pm)</string>
+    <string name="action_field_time">زمان</string>
+    <string name="color_field_recent">اخیر</string>
+    <string name="time_field_hour">ساعت</string>
+    <string name="time_field_minute">دقیقه</string>
+    <string name="time_field_period">ق.ظ یا ب.ظ</string>
+    <string name="time_field_now">اکنون</string>
+    <string name="color_field_invalid">رنگ نامعتبر</string>
     <string name="action_field_seek_time">زمان (1:30 یا ثانیه)</string>
     <string name="action_field_skip_seconds">ثانیه (منفی به عقب می‌رود)</string>
     <string name="action_field_volume">صدا (0–100)</string>

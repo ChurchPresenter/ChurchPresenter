@@ -35,10 +35,10 @@ internal fun PlaybackFields(playback: Playback, intervalLabel: StringResource, o
         playback.loop.toString(),
         listOf("null" to keep) + listOf(true, false).map { it.toString() to switchLabel(it) },
     ) { onChange(playback.copy(loop = it.toBooleanStrictOrNull())) }
-    TextField(stringResource(intervalLabel), playback.interval?.secondsText().orEmpty(), MEDIUM) {
+    TextField(stringResource(intervalLabel), playback.interval?.secondsText().orEmpty(), FULL) {
         onChange(playback.copy(interval = it.toDoubleOrNull()?.takeIf { seconds -> seconds > 0 }))
     }
-    TextField(stringResource(Res.string.action_field_transition), playback.transitionMs?.toString().orEmpty(), MEDIUM) {
+    TextField(stringResource(Res.string.action_field_transition), playback.transitionMs?.toString().orEmpty(), FULL) {
         onChange(playback.copy(transitionMs = it.filter(Char::isDigit).toIntOrNull()))
     }
     Picker(

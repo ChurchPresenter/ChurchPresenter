@@ -5325,7 +5325,13 @@
     <string name="action_field_interval">Tetoni nō te hōʻē hōhoʻa</string>
     <string name="action_field_interval_slide">Tetoni nō te hōʻē hōhoʻa faʻaʻiteraʻa</string>
     <string name="action_field_blank">ʻEreʻere</string>
-    <string name="action_field_time">Hora o te mahana (ei hiʻoraʻa 18:30 aore ra 6:30 pm)</string>
+    <string name="action_field_time">Taime</string>
+    <string name="color_field_recent">Faʻahou</string>
+    <string name="time_field_hour">Hora</string>
+    <string name="time_field_minute">Minuti</string>
+    <string name="time_field_period">AM aore ra PM</string>
+    <string name="time_field_now">I teie nei</string>
+    <string name="color_field_invalid">E ere i te ū tano</string>
     <string name="action_field_seek_time">Taime (1:30 ʻaore rā tetoni)</string>
     <string name="action_field_skip_seconds">Tetoni (tōʻaro e hoʻi i muri)</string>
     <string name="action_field_volume">Puai reo (0–100)</string>

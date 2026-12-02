@@ -5206,7 +5206,13 @@
     <string name="action_field_interval">1 枚あたりの秒数</string>
     <string name="action_field_interval_slide">1 スライドあたりの秒数</string>
     <string name="action_field_blank">黒画面</string>
-    <string name="action_field_time">時刻（例: 18:30 または 6:30 pm）</string>
+    <string name="action_field_time">時刻</string>
+    <string name="color_field_recent">最近</string>
+    <string name="time_field_hour">時</string>
+    <string name="time_field_minute">分</string>
+    <string name="time_field_period">午前／午後</string>
+    <string name="time_field_now">現在</string>
+    <string name="color_field_invalid">無効な色</string>
     <string name="action_field_seek_time">時刻（1:30 または秒数）</string>
     <string name="action_field_skip_seconds">秒数（負の値で戻る）</string>
     <string name="action_field_volume">音量（0–100）</string>

@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.runtime.Composable
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
@@ -34,10 +35,10 @@ internal fun IntegrationFields(action: Action, onChange: (Action) -> Unit) {
         is Action.ObsRecord -> StepSwitch(action.on) { onChange(action.copy(on = it)) }
         is Action.HttpRequest -> HttpFields(action, onChange)
         is Action.SendOsc -> {
-            TextField(stringResource(Res.string.action_field_osc_address), action.address, WIDE) {
+            TextField(stringResource(Res.string.action_field_osc_address), action.address, FULL) {
                 onChange(action.copy(address = it))
             }
-            TextField(stringResource(Res.string.action_field_osc_argument), action.argument, MEDIUM) {
+            TextField(stringResource(Res.string.action_field_osc_argument), action.argument, FULL) {
                 onChange(action.copy(argument = it))
             }
         }
@@ -84,12 +85,13 @@ private fun MidiFields(action: Action.SendMidi, onChange: (Action) -> Unit) {
 
 /** A whole number as typed, kept to [range]. */
 @Composable
-private fun NumberField(label: String, value: Int, range: IntRange = 0..Int.MAX_VALUE, onChange: (Int) -> Unit) {
-    TextField(label, value.toString()) { typed ->
-        typed.filter(Char::isDigit).toIntOrNull()?.coerceIn(range)?.let(onChange)
+private fun NumberField(label: String, value: Int, range: IntRange = 0..MAX_NUMBER, onChange: (Int) -> Unit) {
+    StepNumber(label, value.toDouble(), NumberRange(range.first.toDouble(), range.last.toDouble())) {
+        onChange(it.toInt())
     }
 }
 
 private val HTTP_METHODS = listOf("GET", "POST", "PUT", "DELETE")
 private const val MIDI_DATA_MAX = 127
+private const val MAX_NUMBER = 65_535
 private val MIDI_CHANNELS = 1..16

@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Bir rasmga soniya</string>
     <string name="action_field_interval_slide">Bir slaydga soniya</string>
     <string name="action_field_blank">Qoraytirish</string>
-    <string name="action_field_time">Kun vaqti (masalan, 18:30 yoki 6:30 pm)</string>
+    <string name="action_field_time">Vaqt</string>
+    <string name="color_field_recent">Soʻnggi</string>
+    <string name="time_field_hour">Soat</string>
+    <string name="time_field_minute">Daqiqa</string>
+    <string name="time_field_period">AM yoki PM</string>
+    <string name="time_field_now">Hozir</string>
+    <string name="color_field_invalid">Notoʻgʻri rang</string>
     <string name="action_field_seek_time">Vaqt (1:30 yoki soniya)</string>
     <string name="action_field_skip_seconds">Soniya (manfiy — orqaga)</string>
     <string name="action_field_volume">Ovoz (0–100)</string>

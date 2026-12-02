@@ -5206,7 +5206,13 @@
     <string name="action_field_interval">ວິນາທີຕໍ່ຮູບ</string>
     <string name="action_field_interval_slide">ວິນາທີຕໍ່ສະໄລ້</string>
     <string name="action_field_blank">ຈໍດຳ</string>
-    <string name="action_field_time">ເວລາໃນມື້ (ເຊັ່ນ 18:30 ຫຼື 6:30 pm)</string>
+    <string name="action_field_time">ເວລາ</string>
+    <string name="color_field_recent">ລ່າສຸດ</string>
+    <string name="time_field_hour">ຊົ່ວໂມງ</string>
+    <string name="time_field_minute">ນາທີ</string>
+    <string name="time_field_period">AM ຫຼື PM</string>
+    <string name="time_field_now">ຕອນນີ້</string>
+    <string name="color_field_invalid">ສີບໍ່ຖືກຕ້ອງ</string>
     <string name="action_field_seek_time">ເວລາ (1:30 ຫຼື ວິນາທີ)</string>
     <string name="action_field_skip_seconds">ວິນາທີ (ຄ່າລົບແມ່ນຖອຍຫຼັງ)</string>
     <string name="action_field_volume">ລະດັບສຽງ (0–100)</string>

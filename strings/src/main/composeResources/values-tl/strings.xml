@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Segundo bawat larawan</string>
     <string name="action_field_interval_slide">Segundo bawat slide</string>
     <string name="action_field_blank">Blank</string>
-    <string name="action_field_time">Oras ng araw (hal. 18:30 o 6:30 pm)</string>
+    <string name="action_field_time">Oras</string>
+    <string name="color_field_recent">Kamakailan</string>
+    <string name="time_field_hour">Oras</string>
+    <string name="time_field_minute">Minuto</string>
+    <string name="time_field_period">AM o PM</string>
+    <string name="time_field_now">Ngayon</string>
+    <string name="color_field_invalid">Hindi wastong kulay</string>
     <string name="action_field_seek_time">Oras (1:30 o segundo)</string>
     <string name="action_field_skip_seconds">Segundo (negatibo ay pabalik)</string>
     <string name="action_field_volume">Volume (0–100)</string>

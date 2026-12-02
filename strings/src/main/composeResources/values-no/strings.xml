@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Sekunder per bilde</string>
     <string name="action_field_interval_slide">Sekunder per lysbilde</string>
     <string name="action_field_blank">Svart</string>
-    <string name="action_field_time">Klokkeslett (f.eks. 18:30 eller 6:30 pm)</string>
+    <string name="action_field_time">Tid</string>
+    <string name="color_field_recent">Nylige</string>
+    <string name="time_field_hour">Time</string>
+    <string name="time_field_minute">Minutt</string>
+    <string name="time_field_period">AM eller PM</string>
+    <string name="time_field_now">Nå</string>
+    <string name="color_field_invalid">Ugyldig farge</string>
     <string name="action_field_seek_time">Tid (1:30 eller sekunder)</string>
     <string name="action_field_skip_seconds">Sekunder (negativt går bakover)</string>
     <string name="action_field_volume">Volum (0–100)</string>

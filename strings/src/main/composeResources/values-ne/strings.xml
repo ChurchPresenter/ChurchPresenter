@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">प्रति तस्बिर सेकेन्ड</string>
     <string name="action_field_interval_slide">प्रति स्लाइड सेकेन्ड</string>
     <string name="action_field_blank">कालो</string>
-    <string name="action_field_time">दिनको समय (जस्तै 18:30 वा 6:30 pm)</string>
+    <string name="action_field_time">समय</string>
+    <string name="color_field_recent">हालैका</string>
+    <string name="time_field_hour">घण्टा</string>
+    <string name="time_field_minute">मिनेट</string>
+    <string name="time_field_period">AM वा PM</string>
+    <string name="time_field_now">अहिले</string>
+    <string name="color_field_invalid">मान्य रङ होइन</string>
     <string name="action_field_seek_time">समय (1:30 वा सेकेन्ड)</string>
     <string name="action_field_skip_seconds">सेकेन्ड (ऋणात्मक भए पछाडि)</string>
     <string name="action_field_volume">आवाज (0–100)</string>

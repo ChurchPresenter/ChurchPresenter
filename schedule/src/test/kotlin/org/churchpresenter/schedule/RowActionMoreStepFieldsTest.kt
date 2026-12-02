@@ -8,6 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -61,6 +63,11 @@ class RowActionMoreStepFieldsTest {
         waitForIdle()
     }
 
+    private fun ComposeUiTest.flip(field: String = "Switch") {
+        onNodeWithTag(rowActionFieldTag(field)).performMouseInput { click(center) }
+        waitForIdle()
+    }
+
     private fun ComposeUiTest.type(field: String, text: String) {
         onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag(rowActionFieldTag(field))))
             .performTextReplacement(text)
@@ -79,7 +86,7 @@ class RowActionMoreStepFieldsTest {
         pick("When", "Songs")
         pick("", "is not live")
         type("Section", "Bridge")
-        pick("Switch", "On")
+        flip()
         pick("Row", song.displayText)
         assertEquals(
             listOf(
@@ -97,7 +104,7 @@ class RowActionMoreStepFieldsTest {
         onNodeWithTag(rowActionFieldTag("Body (optional)")).assertDoesNotExist()
         type("M/E", "2")
         type("Input (1 = Camera 1)", "3010")
-        pick("Switch", "On")
+        flip()
         pick("Method", "POST")
         type("Address (URL)", "http://x/go")
         type("Body (optional)", "{}")
@@ -119,9 +126,9 @@ class RowActionMoreStepFieldsTest {
 
     @Test
     fun `a cut, an auto and a recording take their M-E and switch`() {
-        editor(listOf(Action.AtemCut(), Action.ObsRecord())) { seen ->
+        editor(listOf(Action.AtemCut(), Action.ObsRecord(true))) { seen ->
             type("M/E", "2")
-            pick("Switch", "Off")
+            flip()
             assertEquals(listOf(Action.AtemCut(1), Action.ObsRecord(false)), save(seen))
         }
         editor(listOf(Action.AtemAuto())) { seen ->
@@ -133,14 +140,14 @@ class RowActionMoreStepFieldsTest {
     @Test
     fun `window, web, scene, captions, fade and profile steps take what is picked`() = editor(
         listOf(
-            Action.OpenWindow(), Action.ShowWebPage(), Action.ShowScene("Intro"), Action.Captions(),
+            Action.OpenWindow(), Action.ShowWebPage(), Action.ShowScene("Intro"), Action.Captions(true),
             Action.FadeVolume(), Action.SwitchOutputProfile(),
         ),
     ) { seen ->
         pick("Window", "Calendar")
         type("Web address", "https://example.com")
         pick("Scene", "Worship")
-        pick("Switch", "Off")
+        flip()
         type("Volume to (0–100)", "150")
         type("Over (seconds)", "2.5")
         type("Screen (number or all)", "2")
@@ -158,23 +165,24 @@ class RowActionMoreStepFieldsTest {
     fun `an output switch takes its kind, name and state`() = editor(listOf(Action.SwitchOutput())) { seen ->
         pick("Output", "OMT")
         type("Name (blank = all)", "Stream")
-        pick("Switch", "On")
+        flip()
         assertEquals(listOf(Action.SwitchOutput("omt", "Stream", true)), save(seen))
     }
 
     @Test
     fun `schedule, picture, event, sound, vMix and ATEM routing steps take what is typed`() = editor(
         listOf(
-            Action.TransposeChords(), Action.AddToSchedule(), Action.LoadSchedule(), Action.ShowPictureFile(),
-            Action.WaitForEvent(), Action.PlaySound(), Action.VmixFunction(), Action.AtemAux(), Action.AtemTransition(),
+            Action.TransposeChords(), Action.AddToSchedule(), Action.LoadSchedule("/a.cps"),
+            Action.ShowPictureFile("/logo.png"), Action.WaitForEvent(), Action.PlaySound("/b.wav"), Action.VmixFunction(),
+            Action.AtemAux(), Action.AtemTransition(),
         ),
     ) { seen ->
         type("Semitones (negative goes down)", "-3")
         type("Song number or title", "12")
-        type("Schedule file", "/a.cps")
-        type("Picture file", "/logo.png")
+        onNodeWithText("/a.cps").assertExists()
+        onNodeWithText("/logo.png").assertExists()
         pick("Until", "Something goes live")
-        type("Sound file", "/b.wav")
+        onNodeWithText("/b.wav").assertExists()
         type("Volume (0–100)", "40")
         type("vMix address", "10.0.0.2:8088")
         type("Function", "Fade")
@@ -206,8 +214,8 @@ class RowActionMoreStepFieldsTest {
             assertEquals(listOf(Action.AddToSchedule("web", "https://x")), save(seen))
             pick("Add", "File")
             onNodeWithText("Browse...").assertExists()
-            type("File or folder", "/v/intro.mp4")
-            assertEquals(listOf(Action.AddToSchedule("file", "/v/intro.mp4")), save(seen))
+            onNodeWithTag(rowActionFieldTag("File or folder")).assertExists()
+            assertEquals(listOf(Action.AddToSchedule("file", "")), save(seen), "a file is only chosen with Browse")
         }
 
     @Test

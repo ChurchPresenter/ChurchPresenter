@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Resim başına saniye</string>
     <string name="action_field_interval_slide">Slayt başına saniye</string>
     <string name="action_field_blank">Karart</string>
-    <string name="action_field_time">Günün saati (ör. 18:30 veya 6:30 pm)</string>
+    <string name="action_field_time">Saat</string>
+    <string name="color_field_recent">Son kullanılanlar</string>
+    <string name="time_field_hour">Saat</string>
+    <string name="time_field_minute">Dakika</string>
+    <string name="time_field_period">ÖÖ veya ÖS</string>
+    <string name="time_field_now">Şimdi</string>
+    <string name="color_field_invalid">Geçersiz renk</string>
     <string name="action_field_seek_time">Zaman (1:30 veya saniye)</string>
     <string name="action_field_skip_seconds">Saniye (negatif geri sarar)</string>
     <string name="action_field_volume">Ses düzeyi (0–100)</string>

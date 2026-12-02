@@ -5191,7 +5191,13 @@
     <string name="action_field_interval">Secondes par image</string>
     <string name="action_field_interval_slide">Secondes par diapositive</string>
     <string name="action_field_blank">Noir</string>
-    <string name="action_field_time">Heure de la journée (p. ex. 18:30 ou 6:30 pm)</string>
+    <string name="action_field_time">Heure</string>
+    <string name="color_field_recent">Récentes</string>
+    <string name="time_field_hour">Heure</string>
+    <string name="time_field_minute">Minute</string>
+    <string name="time_field_period">AM ou PM</string>
+    <string name="time_field_now">Maintenant</string>
+    <string name="color_field_invalid">Couleur non valide</string>
     <string name="action_field_seek_time">Temps (1:30 ou secondes)</string>
     <string name="action_field_skip_seconds">Secondes (négatif pour reculer)</string>
     <string name="action_field_volume">Volume (0–100)</string>

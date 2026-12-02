@@ -5164,7 +5164,13 @@
     <string name="action_field_interval">Секунд на зображення</string>
     <string name="action_field_interval_slide">Секунд на слайд</string>
     <string name="action_field_blank">Затемнення</string>
-    <string name="action_field_time">Час доби (наприклад, 18:30 або 6:30 pm)</string>
+    <string name="action_field_time">Час</string>
+    <string name="color_field_recent">Нещодавні</string>
+    <string name="time_field_hour">Година</string>
+    <string name="time_field_minute">Хвилина</string>
+    <string name="time_field_period">AM чи PM</string>
+    <string name="time_field_now">Зараз</string>
+    <string name="color_field_invalid">Неприпустимий колір</string>
     <string name="action_field_seek_time">Час (1:30 або секунди)</string>
     <string name="action_field_skip_seconds">Секунди (мінус — назад)</string>
     <string name="action_field_volume">Гучність (0–100)</string>

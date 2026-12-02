@@ -40,7 +40,7 @@ internal fun FlowFields(action: Action, choices: ActionChoices, rows: List<Sched
                 ),
             ) { onChange(action.copy(live = it.toBoolean())) }
         }
-        is Action.GoToSection -> TextField(stringResource(Res.string.action_field_section), action.label, WIDE) {
+        is Action.GoToSection -> TextField(stringResource(Res.string.action_field_section), action.label, FULL) {
             onChange(action.copy(label = it))
         }
         is Action.Blackout -> StepSwitch(action.on) { onChange(action.copy(on = it)) }

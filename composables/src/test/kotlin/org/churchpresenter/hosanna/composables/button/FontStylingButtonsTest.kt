@@ -120,6 +120,18 @@ class FontStylingButtonsTest {
     }
 
     @Test
+    fun `only the styles shown are drawn`() = runComposeUiTest {
+        val toggled = mutableListOf<TextStyleToggle>()
+        val shown = setOf(TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline)
+        setContent { HosannaSurface { TextStyleToggles(emptyMap(), { toggled += it }, { it.name }, shown = shown) } }
+        shown.forEach { onNodeWithContentDescription(it.name).assertExists() }
+        (TextStyleToggle.entries - shown).forEach { onNodeWithContentDescription(it.name).assertDoesNotExist() }
+        onNodeWithContentDescription("Italic").performClick()
+        waitForIdle()
+        assertEquals(listOf(TextStyleToggle.Italic), toggled)
+    }
+
+    @Test
     fun `a disabled style and a disabled group ignore clicks`() = runComposeUiTest {
         val toggled = mutableListOf<TextStyleToggle>()
         var enabled by mutableStateOf(true)

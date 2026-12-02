@@ -5208,7 +5208,13 @@
     <string name="action_field_interval">Sekundi po slici</string>
     <string name="action_field_interval_slide">Sekundi po slajdu</string>
     <string name="action_field_blank">Zatamni</string>
-    <string name="action_field_time">Doba dana (npr. 18:30 ili 6:30 pm)</string>
+    <string name="action_field_time">Vrijeme</string>
+    <string name="color_field_recent">Nedavne</string>
+    <string name="time_field_hour">Sat</string>
+    <string name="time_field_minute">Minuta</string>
+    <string name="time_field_period">AM ili PM</string>
+    <string name="time_field_now">Sada</string>
+    <string name="color_field_invalid">Nevažeća boja</string>
     <string name="action_field_seek_time">Vrijeme (1:30 ili sekunde)</string>
     <string name="action_field_skip_seconds">Sekunde (negativno ide natrag)</string>
     <string name="action_field_volume">Glasnoća (0–100)</string>

@@ -5211,7 +5211,13 @@
     <string name="action_field_interval">ثوانٍ لكل صورة</string>
     <string name="action_field_interval_slide">ثوانٍ لكل شريحة</string>
     <string name="action_field_blank">شاشة فارغة</string>
-    <string name="action_field_time">وقت اليوم (مثلًا 18:30 أو 6:30 pm)</string>
+    <string name="action_field_time">الوقت</string>
+    <string name="color_field_recent">الأخيرة</string>
+    <string name="time_field_hour">الساعة</string>
+    <string name="time_field_minute">الدقيقة</string>
+    <string name="time_field_period">ص أو م</string>
+    <string name="time_field_now">الآن</string>
+    <string name="color_field_invalid">لون غير صالح</string>
     <string name="action_field_seek_time">الوقت (1:30 أو ثوانٍ)</string>
     <string name="action_field_skip_seconds">الثواني (السالب يرجع)</string>
     <string name="action_field_volume">مستوى الصوت (0–100)</string>

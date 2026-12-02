@@ -70,6 +70,7 @@ internal fun TextStyleToggle.icon(): DrawableResource = when (this) {
  * @param interactionSources per style; pass them to watch or freeze each toggle's looks.
  * @param enabled whether any style can be pressed.
  * @param disabled styles that cannot be pressed right now.
+ * @param shown the styles drawn at all.
  */
 @Composable
 fun TextStyleToggles(
@@ -81,9 +82,10 @@ fun TextStyleToggles(
         remember { TextStyleToggle.entries.associateWith { MutableInteractionSource() } },
     enabled: Boolean = true,
     disabled: Set<TextStyleToggle> = emptySet(),
+    shown: Set<TextStyleToggle> = TextStyleToggle.entries.toSet(),
 ) {
     IconSegmentGroup(
-        options = TextStyleToggle.entries.map {
+        options = TextStyleToggle.entries.filter { it in shown }.map {
             IconSegmentOption(
                 icon = it.icon(),
                 contentDescription = contentDescription(it),

@@ -5164,7 +5164,13 @@
     <string name="action_field_interval">Sekund na obraz</string>
     <string name="action_field_interval_slide">Sekund na slajd</string>
     <string name="action_field_blank">Wygaszenie</string>
-    <string name="action_field_time">Godzina (np. 18:30 lub 6:30 pm)</string>
+    <string name="action_field_time">Czas</string>
+    <string name="color_field_recent">Ostatnie</string>
+    <string name="time_field_hour">Godzina</string>
+    <string name="time_field_minute">Minuta</string>
+    <string name="time_field_period">AM lub PM</string>
+    <string name="time_field_now">Teraz</string>
+    <string name="color_field_invalid">Nieprawidłowy kolor</string>
     <string name="action_field_seek_time">Czas (1:30 lub sekundy)</string>
     <string name="action_field_skip_seconds">Sekundy (ujemne wstecz)</string>
     <string name="action_field_volume">Głośność (0–100)</string>

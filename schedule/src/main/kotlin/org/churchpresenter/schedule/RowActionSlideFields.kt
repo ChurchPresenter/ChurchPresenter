@@ -3,7 +3,6 @@ package org.churchpresenter.schedule
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -12,9 +11,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField as AppTextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.absolutePathString
@@ -124,16 +123,16 @@ internal fun PathField(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        SettingsTextField(
+        AppTextField(
             value = value,
             onValueChange = {},
             label = text,
             readOnly = true,
-            fillWidth = true,
             modifier = Modifier.weight(1f).testTag(rowActionFieldTag(text)),
         )
-        GhostButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.browse_directory),
+            hierarchy = ButtonHierarchy.Secondary,
             onClick = {
                 scope.launch {
                     val start = value.takeIf { it.isNotBlank() }
@@ -146,7 +145,7 @@ internal fun PathField(
                     )?.let { onPick(it.absolutePathString()) }
                 }
             },
-        ) { Text(stringResource(Res.string.browse_directory)) }
+        )
     }
 }
 

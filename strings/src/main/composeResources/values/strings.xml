@@ -4454,7 +4454,7 @@
     <string name="action_field_interval">Seconds a picture</string>
     <string name="action_field_interval_slide">Seconds a slide</string>
     <string name="action_field_blank">Blank</string>
-    <string name="action_field_time">Time of day (e.g. 18:30 or 6:30 pm)</string>
+    <string name="action_field_time">Time</string>
     <string name="action_field_seek_time">Time (1:30 or seconds)</string>
     <string name="action_field_skip_seconds">Seconds (negative goes back)</string>
     <string name="action_field_volume">Volume (0–100)</string>
@@ -4527,6 +4527,10 @@
     <string name="action_field_text_announcement">Text (blank keeps the tab's)</string>
     <string name="action_field_color">Color</string>
     <string name="color_field_recent">Recent</string>
+    <string name="time_field_hour">Hour</string>
+    <string name="time_field_minute">Minute</string>
+    <string name="time_field_period">AM or PM</string>
+    <string name="time_field_now">Now</string>
     <string name="color_field_invalid">Not a valid color</string>
     <string name="action_field_no_color">None</string>
     <string name="action_field_position">Position</string>

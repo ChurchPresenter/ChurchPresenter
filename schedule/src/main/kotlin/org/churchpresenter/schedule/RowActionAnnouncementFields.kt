@@ -1,6 +1,6 @@
 package org.churchpresenter.schedule
 
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -78,13 +78,7 @@ internal fun AnnouncementFields(action: Action, onChange: (Action) -> Unit) {
         is Action.AnnouncementBackground ->
             StepColor(action.color, allowNone = true) { onChange(action.copy(color = it)) }
         is Action.AnnouncementPosition -> StepPosition(action.position) { onChange(action.copy(position = it)) }
-        is Action.AnnouncementAlignment -> TextAlignmentButtons(
-            horizontal = ALIGNMENT_KEYS.entries.firstOrNull { it.value == action.alignment }?.key,
-            vertical = null,
-            onAlignmentChange = { picked -> ALIGNMENT_KEYS[picked]?.let { onChange(action.copy(alignment = it)) } },
-            contentDescription = { alignmentName(it) },
-            disabled = TextAlignment.entries.toSet() - ALIGNMENT_KEYS.keys,
-        )
+        is Action.AnnouncementAlignment -> StepAlignment(action.alignment) { onChange(action.copy(alignment = it)) }
         is Action.AnnouncementAnimation ->
             LabelledPicker(Res.string.action_field_animation, action.animation, ANIMATIONS) {
                 onChange(action.copy(animation = it))
@@ -93,11 +87,13 @@ internal fun AnnouncementFields(action: Action, onChange: (Action) -> Unit) {
             stringResource(Res.string.action_field_loops),
             action.loops.toDouble(),
             NumberRange(0.0, MAX_LOOPS.toDouble()),
+            FULL,
         ) { onChange(action.copy(loops = it.toInt())) }
         is Action.AnnouncementShowFor -> StepNumber(
             stringResource(Res.string.action_field_show_for),
             action.seconds.toDouble(),
             NumberRange(0.0, MAX_SHOW_SECONDS),
+            FULL,
         ) { onChange(action.copy(seconds = it.toInt())) }
         is Action.AnnouncementSpeed -> StepNumber(
             stringResource(Res.string.action_field_speed),
@@ -120,9 +116,10 @@ private fun FontFields(action: Action.AnnouncementFont, onChange: (Action) -> Un
         label = label,
         value = action.font.orEmpty(),
         fonts = rememberSystemFonts(),
-        modifier = Modifier.width(WIDE).testTag(rowActionFieldTag(label)),
+        fillWidth = true,
+        modifier = Modifier.fillMaxWidth().testTag(rowActionFieldTag(label)),
     ) { onChange(action.copy(font = it.ifBlank { null })) }
-    TextField(stringResource(Res.string.action_field_font_size), action.size?.toString().orEmpty(), MEDIUM) {
+    TextField(stringResource(Res.string.action_field_font_size), action.size?.toString().orEmpty(), FULL) {
         onChange(action.copy(size = it.filter(Char::isDigit).toIntOrNull()?.takeIf { size -> size > 0 }))
     }
     val names = mapOf(
@@ -146,7 +143,7 @@ private fun FontFields(action: Action.AnnouncementFont, onChange: (Action) -> Un
             )
         },
         contentDescription = { names[it].orEmpty() },
-        disabled = setOf(TextStyleToggle.Strikethrough),
+        shown = setOf(TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline),
     )
     StepSwitch(stringResource(Res.string.tooltip_shadow), action.shadow) {
         onChange(action.copy(shadow = it.takeIf { on -> on }))
@@ -196,16 +193,25 @@ private fun StepColor(color: String, allowNone: Boolean, onPick: (String) -> Uni
             invalid = stringResource(Res.string.color_field_invalid),
         ),
         allowNone = allowNone,
-        modifier = Modifier.width(WIDE).testTag(rowActionFieldTag(label)),
+        modifier = Modifier.fillMaxWidth().testTag(rowActionFieldTag(label)),
     )
 }
 
+/** Left, center or right, as the text alignment buttons: an announcement has no justify, nor any vertical alignment. */
 @Composable
-private fun alignmentName(alignment: TextAlignment): String = when (alignment) {
-    TextAlignment.Left -> stringResource(Res.string.align_left)
-    TextAlignment.Center -> stringResource(Res.string.align_center)
-    TextAlignment.Right -> stringResource(Res.string.align_right)
-    else -> ""
+private fun StepAlignment(alignment: String, onPick: (String) -> Unit) {
+    val names = mapOf(
+        TextAlignment.Left to stringResource(Res.string.align_left),
+        TextAlignment.Center to stringResource(Res.string.align_center),
+        TextAlignment.Right to stringResource(Res.string.align_right),
+    )
+    TextAlignmentButtons(
+        horizontal = ALIGNMENT_KEYS.entries.firstOrNull { it.value == alignment }?.key,
+        vertical = null,
+        onAlignmentChange = { picked -> ALIGNMENT_KEYS[picked]?.let(onPick) },
+        contentDescription = { names[it].orEmpty() },
+        shown = ALIGNMENT_KEYS.keys,
+    )
 }
 
 /** What an announcement step sets, as one line. */

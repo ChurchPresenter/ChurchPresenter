@@ -5207,7 +5207,13 @@
     <string name="action_field_interval">Sekuntia kuvaa kohden</string>
     <string name="action_field_interval_slide">Sekuntia diaa kohden</string>
     <string name="action_field_blank">Pimennä</string>
-    <string name="action_field_time">Kellonaika (esim. 18:30 tai 6:30 pm)</string>
+    <string name="action_field_time">Aika</string>
+    <string name="color_field_recent">Viimeisimmät</string>
+    <string name="time_field_hour">Tunti</string>
+    <string name="time_field_minute">Minuutti</string>
+    <string name="time_field_period">AM tai PM</string>
+    <string name="time_field_now">Nyt</string>
+    <string name="color_field_invalid">Virheellinen väri</string>
     <string name="action_field_seek_time">Aika (1:30 tai sekunteina)</string>
     <string name="action_field_skip_seconds">Sekunnit (negatiivinen menee taaksepäin)</string>
     <string name="action_field_volume">Äänenvoimakkuus (0–100)</string>

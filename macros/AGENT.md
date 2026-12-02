@@ -19,8 +19,8 @@ The macro itself â€” `Macro`, its key slot (`forKeySlot`) and the macros file â€
 a step does and runs is `:show-control`'s; the step editors are `:schedule`'s (`RowActionFields`).
 
 A real Gradle module of this build: `include(":macros")`, `implementation(projects.macros)`. Its
-only consumer is `:composeApp`. An integration-layer module: it takes `:shared-ui`, `:strings`,
-`:icons` (the right-click menu's icons), `:core-models`, `:settings`, `:theme`, `:show-control`,
+only consumer is `:composeApp`. An integration-layer module: it takes `:composables` (the Macro Builder's
+controls), `:shared-ui`, `:strings`, `:icons` (the right-click menu's icons), `:core-models`, `:settings`, `:theme`, `:show-control`,
 `:schedule` and `:dialogs` (for `DialogFrame`).
 
 **Package:** `org.churchpresenter.macros`.

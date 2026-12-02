@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.runtime.Composable
 import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.showcontrol.Action
@@ -47,7 +48,7 @@ internal fun MessageFields(action: Action.Message, messages: List<MessageChoice>
             onChange(action.copy(tokens = action.tokens + (token to it)))
         }
     }
-    TextField(stringResource(Res.string.action_field_duration), action.durationSeconds?.toString().orEmpty(), MEDIUM) {
+    TextField(stringResource(Res.string.action_field_duration), action.durationSeconds?.toString().orEmpty(), FULL) {
         onChange(action.copy(durationSeconds = it.filter(Char::isDigit).toIntOrNull()))
     }
 }
@@ -71,7 +72,7 @@ internal fun PropFields(action: Action.Prop, props: List<String>, onChange: (Act
 /** Which screen to hold, typed as a number or `all`; whether it freezes or goes black; and on or off. */
 @Composable
 internal fun HoldScreenFields(action: Action.HoldScreen, onChange: (Action) -> Unit) {
-    TextField(stringResource(Res.string.action_field_screen), action.screen) {
+    TextField(stringResource(Res.string.action_field_screen), action.screen, FULL) {
         onChange(action.copy(screen = it.trim().ifBlank { "all" }))
     }
     Picker(
@@ -98,11 +99,13 @@ internal fun TimerFields(action: Action.Timer, onChange: (Action) -> Unit) {
         ),
     ) { onChange(action.copy(mode = it)) }
     when (action.mode) {
-        TimerModes.DURATION -> TextField(stringResource(Res.string.action_field_seconds), action.seconds.toString()) {
-            onChange(action.copy(seconds = it.filter(Char::isDigit).toIntOrNull() ?: 0))
-        }
-        TimerModes.CLOCK -> TextField(stringResource(Res.string.action_field_until), action.until, WIDE) {
-            onChange(action.copy(until = it.take(TIME_CHARS)))
+        TimerModes.DURATION -> StepNumber(
+            stringResource(Res.string.action_field_seconds),
+            action.seconds.toDouble(),
+            NumberRange(0.0, MAX_TIMER_SECONDS),
+        ) { onChange(action.copy(seconds = it.toInt())) }
+        TimerModes.CLOCK -> StepTime(stringResource(Res.string.action_field_until), action.until) {
+            onChange(action.copy(until = it))
         }
         else -> Unit
     }
@@ -140,3 +143,5 @@ internal fun CompanionFields(
     ) { onChange(action.copy(connection = it)) }
     CountField(stringResource(Res.string.action_field_button), action.button) { onChange(action.copy(button = it)) }
 }
+
+private const val MAX_TIMER_SECONDS = 86_400.0

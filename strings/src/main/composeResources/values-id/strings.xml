@@ -5206,7 +5206,13 @@
     <string name="action_field_interval">Detik per gambar</string>
     <string name="action_field_interval_slide">Detik per slide</string>
     <string name="action_field_blank">Hitamkan</string>
-    <string name="action_field_time">Waktu (mis. 18:30 atau 6:30 pm)</string>
+    <string name="action_field_time">Waktu</string>
+    <string name="color_field_recent">Terbaru</string>
+    <string name="time_field_hour">Jam</string>
+    <string name="time_field_minute">Menit</string>
+    <string name="time_field_period">AM atau PM</string>
+    <string name="time_field_now">Sekarang</string>
+    <string name="color_field_invalid">Warna tidak valid</string>
     <string name="action_field_seek_time">Waktu (1:30 atau detik)</string>
     <string name="action_field_skip_seconds">Detik (negatif mundur)</string>
     <string name="action_field_volume">Volume (0–100)</string>

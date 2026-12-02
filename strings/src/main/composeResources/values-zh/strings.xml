@@ -5206,7 +5206,13 @@
     <string name="action_field_interval">每张图片秒数</string>
     <string name="action_field_interval_slide">每张幻灯片秒数</string>
     <string name="action_field_blank">黑屏</string>
-    <string name="action_field_time">时间（例如 18:30 或 6:30 pm）</string>
+    <string name="action_field_time">时间</string>
+    <string name="color_field_recent">最近</string>
+    <string name="time_field_hour">小时</string>
+    <string name="time_field_minute">分钟</string>
+    <string name="time_field_period">上午或下午</string>
+    <string name="time_field_now">现在</string>
+    <string name="color_field_invalid">无效的颜色</string>
     <string name="action_field_seek_time">时间（1:30 或秒数）</string>
     <string name="action_field_skip_seconds">秒数（负数为后退）</string>
     <string name="action_field_volume">音量（0–100）</string>

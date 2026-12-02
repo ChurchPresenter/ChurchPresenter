@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.schedule.PassageBook
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.withPreviewMode
 import org.churchpresenter.showcontrol.ActionRunner
@@ -214,9 +215,15 @@ internal fun MainWindowScope.rememberActionChoices(): ActionChoices {
         settings.songSettings.languageLabel(slot).ifBlank { defaultSongLanguageName(slot) }
     }
     val scenes = root.scenesForInstanceLink
-    return remember(settings, lowerThirds, obsScenes, bibles, songbooks, songLanguages, scenes) {
+    val loadedBible = root.primaryBibleForInstanceLink
+    // Every chapter's verse count, for the Show passage step's dropdowns: read off the event thread.
+    val passageBooks by produceState(emptyList<PassageBook>(), loadedBible) {
+        value = withContext(Dispatchers.IO) { passageBooks(loadedBible) }
+    }
+    return remember(settings, lowerThirds, obsScenes, bibles, songbooks, songLanguages, scenes, passageBooks) {
         actionChoices(settings, lowerThirds, obsScenes, root.obsManager::requestScenes).copy(
             bibles = bibles,
+            passageBooks = passageBooks,
             songbooks = songbooks,
             songLanguages = songLanguages,
             scenes = scenes.map { it.name },
