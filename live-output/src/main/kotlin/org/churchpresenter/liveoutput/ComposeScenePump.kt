@@ -34,6 +34,9 @@ private const val MAX_FPS = 60
 private const val MILLIS_PER_SECOND = 1000L
 private const val BYTES_PER_PIXEL = 4
 
+/** How long a picture reporting no change goes before it is rendered again regardless. */
+private const val UNCHANGED_RENDER_MS = 1000L
+
 /**
  * What [ComposeScenePump] does with a rendered frame: its pixels in row-major ARGB, its dimensions,
  * and the virtual clock's elapsed milliseconds.
@@ -98,6 +101,13 @@ class ComposeScenePump(
      * [LowerThirdOffscreenRenderer]'s.
      */
     private val sceneDispatcher: CoroutineDispatcher = Dispatchers.Main,
+    /**
+     * Called instead of rendering on a tick whose picture has not changed, for an output that can
+     * repeat its last frame more cheaply than it can take a new one. Null renders every tick.
+     */
+    private val onUnchanged: (suspend () -> Unit)? = null,
+    /** How long [onUnchanged] stands in before a render is taken anyway; a test passes its own. */
+    private val unchangedRenderMs: Long = UNCHANGED_RENDER_MS,
     private val content: @Composable () -> Unit,
 ) {
     /**
@@ -203,10 +213,13 @@ class ComposeScenePump(
         var timeNanos = 0L
         val intBuf = IntArray(width * height)
         var parked = false
+        var lastRenderNanos: Long? = null
         while (true) {
             if (!shouldRender()) {
                 if (!parked) {
                     parked = true
+                    // Whoever connects next has no picture yet.
+                    lastRenderNanos = null
                     onPark()
                 }
                 // Keep the virtual clock on real time, so a client that connects after a long park
@@ -229,39 +242,62 @@ class ComposeScenePump(
             // queue would buy nothing and cost the whole frame.
             val img = withContext(sceneDispatcher) {
                 Snapshot.sendApplyNotifications()
-                scene.render(timeNanos)
+                if (isDue(scene, lastRenderNanos)) scene.render(timeNanos) else null
             }
-            val read = try {
-                frame.readInto(img, intBuf)
-            } finally {
-                img.close()
+            if (img == null) {
+                pace { onUnchanged?.invoke() }
+            } else {
+                lastRenderNanos = System.nanoTime()
+                deliver(img, frame, intBuf, timeNanos / NANOS_PER_MILLI, onFrame)
             }
-            // A frame that could not be read back is skipped rather than sent: the buffer still
-            // holds the previous one, and re-sending it would read as live content that has frozen.
-            val callbackStart = System.nanoTime()
+        }
+    }
+
+    /** Whether this tick's picture needs rendering -- see [onUnchanged]. */
+    private fun isDue(scene: ImageComposeScene, lastRenderNanos: Long?): Boolean {
+        if (onUnchanged == null || lastRenderNanos == null || scene.hasInvalidations()) return true
+        return System.nanoTime() - lastRenderNanos >= unchangedRenderMs * NANOS_PER_MILLI
+    }
+
+    /** Reads [img] back and hands it to [onFrame]. */
+    private suspend fun deliver(img: Image, frame: FrameBuffer, intBuf: IntArray, elapsedMs: Long, onFrame: OnFrame) {
+        val read = try {
+            frame.readInto(img, intBuf)
+        } finally {
+            img.close()
+        }
+        // A frame that could not be read back is skipped rather than sent: the buffer still
+        // holds the previous one, and re-sending it would read as live content that has frozen.
+        pace {
             if (read) {
-                onFrame(intBuf, width, height, timeNanos / NANOS_PER_MILLI)
+                onFrame(intBuf, width, height, elapsedMs)
             } else {
                 reportUnreadableFrame()
             }
-            // Whatever the callback already waited comes off this tick. For NDI it waits a whole
-            // frame interval inside the runtime -- `clock_video` paces the sender to the rate its
-            // frames declare -- so delaying a full tick on top of that made a 30fps output deliver
-            // about 15, and a fill+key one about 10, since that mode clocks two senders per tick.
-            //
-            // Deliberately the callback's time and not the whole tick's: subtracting the render too
-            // would remove all pacing from any output whose render alone overruns its budget, and
-            // Browser Source has no downstream pacer to fall back on -- it would then render as
-            // fast as it possibly can, which is the opposite of what anyone wants from it.
-            //
-            // `yield` rather than `delay(0)` when nothing is left: `delay(0)` returns without
-            // suspending, so the loop would never reschedule -- it pins a dispatcher thread, and
-            // with no suspension point a `shouldRender` flag written by another thread may never
-            // be observed at all. The park test catches exactly that.
-            val callbackMs = (System.nanoTime() - callbackStart) / NANOS_PER_MILLI
-            val remainingMs = tickDelayMs - callbackMs
-            if (remainingMs > 0) delay(remainingMs) else yield()
         }
+    }
+
+    /** Runs [send] and waits out what is left of the tick. */
+    private suspend fun pace(send: suspend () -> Unit) {
+        val callbackStart = System.nanoTime()
+        send()
+        // Whatever the callback already waited comes off this tick. For NDI it waits a whole
+        // frame interval inside the runtime -- `clock_video` paces the sender to the rate its
+        // frames declare -- so delaying a full tick on top of that made a 30fps output deliver
+        // about 15, and a fill+key one about 10, since that mode clocks two senders per tick.
+        //
+        // Deliberately the callback's time and not the whole tick's: subtracting the render too
+        // would remove all pacing from any output whose render alone overruns its budget, and
+        // Browser Source has no downstream pacer to fall back on -- it would then render as
+        // fast as it possibly can, which is the opposite of what anyone wants from it.
+        //
+        // `yield` rather than `delay(0)` when nothing is left: `delay(0)` returns without
+        // suspending, so the loop would never reschedule -- it pins a dispatcher thread, and
+        // with no suspension point a `shouldRender` flag written by another thread may never
+        // be observed at all. The park test catches exactly that.
+        val callbackMs = (System.nanoTime() - callbackStart) / NANOS_PER_MILLI
+        val remainingMs = tickDelayMs - callbackMs
+        if (remainingMs > 0) delay(remainingMs) else yield()
     }
 
     private var reportedUnreadableFrame = false

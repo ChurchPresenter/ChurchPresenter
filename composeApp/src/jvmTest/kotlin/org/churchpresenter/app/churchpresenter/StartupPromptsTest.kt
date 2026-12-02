@@ -19,6 +19,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -62,6 +63,24 @@ class StartupPromptsTest {
         root.appReady = true
         runBlocking { root.openStartupPrompts(checkForUpdate = { update }, storyDelayMs = 0) }
         return root
+    }
+
+    @Test
+    fun `the splash stays up until the main window has drawn`() {
+        val root = start()
+        root.eulaAccepted = true
+        assertTrue(root.showSplash, "ready, but nothing drawn yet")
+        root.mainWindowDrawn = true
+        assertFalse(root.showSplash)
+        root.appReady = false
+        assertTrue(root.showSplash)
+    }
+
+    @Test
+    fun `the splash gives way to the licence, which no main window comes before`() {
+        val root = start()
+        root.eulaAccepted = false
+        assertFalse(root.showSplash)
     }
 
     /** Every dialog up: each `show…` flag the app state has, and the two that are not flags. The licence is apart. */

@@ -44,6 +44,7 @@ import org.churchpresenter.strings.generated.resources.app_name
 import org.churchpresenter.icons.generated.resources.ic_app_icon
 import org.jetbrains.compose.resources.painterResource
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.settings.AppSettings
@@ -87,6 +88,9 @@ import kotlin.system.exitProcess
 import org.churchpresenter.sharedui.guide.LocalSpotlightHost
 import androidx.compose.foundation.layout.BoxScope
 
+/** The longest the splash waits for the main window's first frame. */
+private const val SPLASH_LIMIT_MS = 60_000L
+
 /** The work done once the window is up: the server's first start, the update check and the story prompt. */
 @Composable
 internal fun AppRootState.StartupEffect() {
@@ -129,6 +133,10 @@ internal fun AppRootState.StartupEffect() {
     }
 }
 
+/** Whether the splash is up: from launch until the main window has drawn, or the license needs an answer. */
+internal val AppRootState.showSplash: Boolean
+    get() = !appReady || (eulaAccepted && !mainWindowDrawn)
+
 /**
  * The app's windows: the splash while it starts, then the main window and the outputs, and the
  * first-run dialogs over them.
@@ -162,8 +170,17 @@ internal fun AppRootState.AppWindows(
         size = DpSize(startWidth.dp, startHeight.dp),
     )
 
-    if (!appReady) {
-        SplashWindow(theme = theme)
+    // Up until the main window has drawn: building it takes long enough on a slow computer that
+    // closing sooner leaves an empty screen.
+    if (showSplash) {
+        SplashWindow(over = launchSplashBounds)
+    }
+    LaunchedEffect(appReady, eulaAccepted) {
+        // A main window that never reports a frame must not be left under a splash that stays on top.
+        if (appReady && eulaAccepted) {
+            delay(SPLASH_LIMIT_MS)
+            mainWindowDrawn = true
+        }
     }
 
     if (appReady && eulaAccepted) {
@@ -249,6 +266,9 @@ private fun AppRootState.MainWindow(
             // stall groups on it.
             CrashReporter.setTag("render.api.actual", window.renderApi.name)
             uiStallReporter.renderApi(window.renderApi.name)
+            // One more frame, so the first is on the screen before the splash over it goes.
+            withFrameNanos { }
+            mainWindowDrawn = true
             // Windows only: skiko fell to OpenGL on its own, whose old drivers crash in swapBuffers.
             val actualApi = window.renderApi.name
             renderFallbackAfterFirstFrame(

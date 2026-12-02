@@ -357,6 +357,9 @@ compose.desktop {
             // Keep the stack of an exception thrown over and over: after enough throws the JVM reuses
             // one without a trace, and a Sentry report of it (CHURCH-PRESENTER-DESKTOP-PE) is empty.
             "-XX:-OmitStackTraceInFastThrow",
+            // Shown by the JVM itself as it starts, before any of the app's code can draw. $APPDIR is the
+            // packaged launcher's; a run from Gradle finds no file there and starts without one.
+            "-splash:\$APPDIR/resources/splash.png",
             // Rendering hints (renderApi is set per-platform in the blocks below / jvmArgs above)
             "-Dawt.useSystemAAFontSettings=on",
             "-Dswing.aatext=true",

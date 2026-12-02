@@ -50,6 +50,18 @@ interface OmtLibrary {
     /** Puts one [frame] on the network. */
     fun sendVideo(sender: Long, frame: OmtVideoFrame)
 
+    /** Puts an already compressed [frame] back on the network, without encoding it again. */
+    fun sendCompressed(sender: Long, frame: OmtCompressedFrame)
+
+    /** Connects a receiver to [address] that is handed frames still compressed. 0 when refused. */
+    fun recvCreateCompressed(address: String): Long
+
+    /**
+     * The next compressed frame already waiting on [receiver], or null when there is none. Never
+     * waits. [OmtCompressedFrame.data] is copied only for the frame tagged [wantedTag].
+     */
+    fun recvCompressed(receiver: Long, wantedTag: Long): OmtCompressedFrame?
+
     /**
      * How many connections the sender has.
      *
@@ -117,4 +129,21 @@ class OmtVideoFrame(
     val alpha: Boolean,
     val frameRateN: Int,
     val frameRateD: Int,
+    /** Travels with the frame, so its compressed copy can be told from every other; 0 sends none. */
+    val tag: Long = 0L,
+)
+
+/**
+ * One frame as the library compressed it, which can be sent again as it is. [data] is a copy the
+ * holder may keep, and null for a frame that was only looked at for its [tag].
+ */
+class OmtCompressedFrame(
+    val tag: Long,
+    val data: ByteArray?,
+    val width: Int,
+    val height: Int,
+    val flags: Int = 0,
+    val colorSpace: Int = 0,
+    val frameRateN: Int = 0,
+    val frameRateD: Int = 0,
 )

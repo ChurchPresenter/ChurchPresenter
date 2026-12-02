@@ -89,6 +89,19 @@ operator has to install.
   `omt://host:port` URL — so the Canvas source stores one `sourceAddress` and lets the operator type
   a URL for a source discovery cannot see.
 
+## A still picture is compressed once
+
+`ComposeScenePump` calls `OmtSender.sendUnchanged` instead of rendering while a picture is not
+changing, and the sender repeats the library's own compressed copy (`VMX1`, which `omt_send` passes
+through) at full rate. Encoding is the larger part of what an output costs.
+
+- **The copy comes back through a receiver of the source's own** (`OMTReceiveFlags_CompressedOnly`),
+  so quality and alpha stay the library's to decide.
+- **Every picture is tagged** in the frame metadata, and a copy is used only while its tag is the one
+  on air — a stale copy would put an old verse back on screen.
+- **That receiver is a connection**: `receiverCount` takes it off once it has delivered, and it is
+  released while the output is parked, so a viewer arriving is never mistaken for it.
+
 ## Layout
 
 | File | Owns |
@@ -98,6 +111,7 @@ operator has to install.
 | `OmtLibrary.kt` | The native calls as an interface, plus `OmtVideoFrame`. **The seam** |
 | `JnaOmtLibrary.kt` | The only file that knows JNA exists: the C symbols, the two ABI structs, the native buffers, the `libvmx` preload |
 | `OmtSender.kt` | One source on the network |
+| `OmtStillCopy.kt` | The compressed copy of a sender's current picture, received back from itself |
 | `OmtReceiver.kt` | One source being received — the connection, the conversion and the reused buffer |
 | `OmtDiscovery.kt` | The one serialised look at what discovery has found |
 | `OmtFormats.kt` | The FourCC codes, `OmtOutputMode` and `OmtQuality` |
