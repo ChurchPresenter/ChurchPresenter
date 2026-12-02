@@ -2,7 +2,6 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.onClick
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Schedule
@@ -22,19 +20,15 @@ import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerButton
 import androidx.compose.foundation.PointerMatcher
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +56,19 @@ import org.churchpresenter.calendar.model.parseStoredTime
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalTime
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * The pane's header, as the design has it: the service's span (`10:00 – 11:09 AM · 69 min`), then
@@ -108,20 +115,20 @@ internal fun RunOfShowHeader(
         HeaderIcon(
             icon = Icons.Filled.Timeline,
             tooltip = stringResource(Res.string.calendar_lay_out_times_tip),
-            tint = scheme.tertiary,
+            intent = ButtonIntent.Warning,
             onClick = actions.onLayOutTimes,
         )
         Box(Modifier.width(1.dp).height(HEADER_RULE_HEIGHT).background(scheme.outlineVariant))
         HeaderIcon(
             icon = Icons.Filled.ContentCopy,
             tooltip = stringResource(Res.string.calendar_copy_service_tip),
-            tint = scheme.onSurfaceVariant,
+            intent = ButtonIntent.Neutral,
             onClick = actions.onCopy,
         )
         HeaderIcon(
             icon = Icons.Filled.Dashboard,
             tooltip = stringResource(Res.string.calendar_save_template_tip),
-            tint = scheme.onSurfaceVariant,
+            intent = ButtonIntent.Neutral,
             onClick = actions.onSaveTemplate,
         )
     }
@@ -137,54 +144,27 @@ internal fun RunOfShowHeader(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ClockChip(now: LocalTime?, previewing: Boolean, onStep: () -> Unit, onReset: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val key = elevationPalette().key
-    val live = now != null
-    // The chip is a raised key; a live clock keeps its tertiary on the icon, the text stays key ink.
-    val ink = key.ink
-    val iconInk = if (live) scheme.tertiary else key.ink
     val hint = if (previewing) Res.string.calendar_run_clock_tip_stepped else Res.string.calendar_run_clock_tip
-    Hint(stringResource(hint)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            modifier = Modifier
-                .height(HEADER_ACTION_HEIGHT)
-                .onClick(matcher = PointerMatcher.mouse(PointerButton.Secondary), onClick = onReset)
-                .raisedKey(AppShape(6.dp), key, onClick = onStep)
-                .padding(horizontal = 8.dp),
-        ) {
-            Icon(
-                Icons.Filled.Schedule,
-                contentDescription = stringResource(Res.string.calendar_run_clock),
-                tint = iconInk,
-                modifier = Modifier.size(10.dp),
-            )
-            Text(
-                text = now?.let { clockText(it, LocalUse24HourClock.current) }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        Tooltip(stringResource(hint)) {
+            ActionChip(
+                label = now?.let { clockText(it, LocalUse24HourClock.current) }
                     ?: stringResource(Res.string.calendar_run_clock),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                fontWeight = FontWeight.Bold,
-                color = ink,
-                maxLines = 1,
-                softWrap = false,
+                onClick = onStep,
+                modifier = Modifier.onClick(matcher = PointerMatcher.mouse(PointerButton.Secondary), onClick = onReset),
+                icon = rememberVectorPainter(Icons.Filled.Schedule),
+                size = ChipSize.Small,
             )
-            if (previewing) {
-                Box(
-                    Modifier
-                        .size(CLOCK_RESET_BOX)
-                        .clip(AppShape(4.dp))
-                        .clickable(onClick = onReset),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        Icons.Filled.Close,
-                        contentDescription = stringResource(Res.string.calendar_run_clock_reset),
-                        tint = ink,
-                        modifier = Modifier.size(9.dp),
-                    )
-                }
-            }
+        }
+        if (previewing) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.calendar_run_clock_reset),
+                onClick = onReset,
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -192,29 +172,16 @@ private fun ClockChip(now: LocalTime?, previewing: Boolean, onStep: () -> Unit, 
 /** `Armed` and the switch that arms or disarms every cue at once. */
 @Composable
 private fun ArmSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.padding(start = 2.dp),
-    ) {
-        Text(
-            text = stringResource(if (armed) Res.string.calendar_armed else Res.string.calendar_armed_off),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-            fontWeight = FontWeight.Bold,
-            color = if (armed) scheme.tertiary else scheme.onSurfaceVariant,
-            maxLines = 1,
+    val tip = stringResource(Res.string.calendar_arm_tip)
+    Tooltip(tip) {
+        Switch(
+            checked = armed,
+            onCheckedChange = onArmed,
+            label = stringResource(if (armed) Res.string.calendar_armed else Res.string.calendar_armed_off),
+            description = null,
+            layout = SwitchLayout.Inline,
+            compact = true,
         )
-        // M3's switch is 52×32; the design's is 27×16. Scaled rather than rebuilt so it keeps
-        // the theme's colors and its accessibility role.
-        val tip = stringResource(Res.string.calendar_arm_tip)
-        Box(Modifier.height(20.dp).width(36.dp), contentAlignment = Alignment.Center) {
-            RaisedSwitch(
-                checked = armed,
-                onCheckedChange = onArmed,
-                modifier = Modifier.scale(SWITCH_SCALE).semantics { contentDescription = tip },
-            )
-        }
     }
 }
 
@@ -225,16 +192,15 @@ private fun ArmSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
  * itself, and Copy and Template were reaching the screen with neither.
  */
 @Composable
-private fun HeaderIcon(icon: ImageVector, tooltip: String, tint: Color, onClick: () -> Unit) {
-    Hint(tooltip) {
-        Box(
-            modifier = Modifier
-                .size(HEADER_ACTION_HEIGHT)
-                .raisedKey(AppShape(6.dp), elevationPalette().key, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = tooltip, tint = tint, modifier = Modifier.size(11.dp))
-        }
+private fun HeaderIcon(icon: ImageVector, tooltip: String, intent: ButtonIntent, onClick: () -> Unit) {
+    Tooltip(tooltip) {
+        IconButton(
+            icon = rememberVectorPainter(icon),
+            contentDescription = tooltip,
+            onClick = onClick,
+            size = IconButtonSize.Small,
+            intent = intent,
+        )
     }
 }
 
@@ -268,7 +234,7 @@ private fun AttentionChip(count: Int) {
     // A badge, not a control: flat, in the palette's danger colors, whose red clears 4.5:1 where the
     // raw error red on its own tint does not.
     val danger = elevationPalette().danger
-    Hint(stringResource(Res.string.calendar_needs_attention_tip)) {
+    Tooltip(stringResource(Res.string.calendar_needs_attention_tip)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -295,8 +261,6 @@ private fun AttentionChip(count: Int) {
     }
 }
 
-private const val SWITCH_SCALE = 0.7f
 private const val SECONDS_PER_MINUTE = 60
 private val HEADER_ACTION_HEIGHT = 21.dp
-private val CLOCK_RESET_BOX = 13.dp
 private val HEADER_RULE_HEIGHT = 14.dp

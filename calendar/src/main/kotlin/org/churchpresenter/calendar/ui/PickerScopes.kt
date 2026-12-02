@@ -1,33 +1,16 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_pick_all_books
 import org.churchpresenter.calendar.generated.resources.calendar_preset_kind_all
@@ -43,28 +26,13 @@ import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-
-private val SCOPE_LIST_HEIGHT = 196.dp
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
 
 @Composable
 internal fun PickChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    val palette = elevationPalette()
-    val fill = if (selected) palette.selected else palette.key
-    Box(
-        Modifier
-            .height(26.dp)
-            .raisedKey(AppShape(7.dp), fill, onClick = onClick)
-            .padding(horizontal = 11.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = fill.ink,
-        )
-    }
+    FilterChip(label = label, selected = selected, onSelectedChange = { onClick() })
 }
 
 /** The kinds a preset can be, for narrowing the Presets tab -- one per content type it can hold. */
@@ -118,89 +86,27 @@ internal fun PresetKindScope(presets: List<ItemPreset>, selected: PresetKind?, o
 /** The song-book scope selector — a library of thousands is unusable without it. */
 @Composable
 internal fun SongBookScope(songs: List<SongItem>, selected: String?, onSelect: (String?) -> Unit) {
-    var open by remember { mutableStateOf(false) }
     val counts by remember(songs) {
         derivedStateOf { songs.groupingBy { it.songbook }.eachCount().toList().sortedBy { it.first } }
     }
-    val scheme = MaterialTheme.colorScheme
-    val label = selected ?: stringResource(Res.string.calendar_pick_all_books)
-    val count = if (selected == null) songs.size else counts.firstOrNull { it.first == selected }?.second ?: 0
-
-    Column {
-        SettingCard(horizontalPadding = 10.dp, verticalPadding = 7.dp, modifier = Modifier.clickable { open = !open }) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.5.sp),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = count.toString(),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                color = scheme.onSurfaceVariant,
-            )
-        }
-        // `if (open) { ... }`, never an early `return` here: a bare return inside Column's inline
-        // lambda is a *non-local* return out of a composable lambda, which leaves the composition's
-        // group structure unbalanced. An early return at the top of a composable function body is
-        // fine; one from inside a layout's content is not.
-        if (open) {
-            // A list, not a Column: capping a Column's height does not make it scroll, so a
-            // library with more song books than fit simply lost the ones past the cap.
-            ScrollableList(
-                modifier = Modifier.padding(top = 4.dp).heightIn(max = SCOPE_LIST_HEIGHT),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                item(key = "all") {
-                    ScopeRow(stringResource(Res.string.calendar_pick_all_books), songs.size, selected == null) {
-                        onSelect(null)
-                        open = false
-                    }
-                }
-                items(counts, key = { it.first }) { (name, number) ->
-                    ScopeRow(name, number, selected == name) {
-                        onSelect(name)
-                        open = false
-                    }
-                }
-            }
-        }
+    val entries = listOf(
+        MenuEntry.Item(
+            ALL_BOOKS_KEY,
+            stringResource(Res.string.calendar_pick_all_books),
+            count = songs.size.toString(),
+        ),
+    ) + counts.map { (name, number) ->
+        MenuEntry.Item(BOOK_KEY_PREFIX + name, name, count = number.toString())
     }
+    Dropdown(
+        entries = entries,
+        selectedKey = selected?.let { BOOK_KEY_PREFIX + it } ?: ALL_BOOKS_KEY,
+        onSelect = { key -> onSelect(if (key == ALL_BOOKS_KEY) null else key.removePrefix(BOOK_KEY_PREFIX)) },
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
-@Composable
-private fun ScopeRow(label: String, count: Int, selected: Boolean, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val selectedFill = elevationPalette().selected
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                // The chosen scope is a raised row, the way a chosen list row is everywhere else.
-                if (selected) {
-                    Modifier.raisedKey(AppShape(7.dp), selectedFill, onClick = onClick)
-                } else {
-                    Modifier.clip(AppShape(7.dp)).clickable(onClick = onClick)
-                }
-            )
-            .padding(horizontal = 9.dp, vertical = 7.dp),
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.5.sp),
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            color = if (selected) selectedFill.ink else scheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = count.toString(),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-            color = if (selected) selectedFill.ink else scheme.onSurfaceVariant,
-        )
-    }
-}
+private const val ALL_BOOKS_KEY = "all"
+
+/** A song book's key: prefixed, so a book named like the key above is still that book. */
+private const val BOOK_KEY_PREFIX = "book:"

@@ -1,10 +1,7 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
@@ -37,6 +34,16 @@ import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.model.withBook
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.unit.dp
 
 /**
  * The window's dialogs, lifted out of [CalendarApp].
@@ -310,20 +317,34 @@ private fun LoadServiceConfirm(
     onAppend: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.calendar_load_title)) },
-        text = { Text(stringResource(Res.string.calendar_load_body, currentCount)) },
-        confirmButton = {
-            GhostButton(onClick = onReplace) { Text(stringResource(Res.string.calendar_load_replace)) }
-        },
-        dismissButton = {
-            Row {
-                GhostButton(onClick = onAppend) { Text(stringResource(Res.string.calendar_load_append)) }
-                GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.calendar_cancel)) }
-            }
-        },
-    )
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        SheetScaffold(
+            title = stringResource(Res.string.calendar_load_title),
+            onDismiss = onDismiss,
+            width = CONFIRM_WIDTH,
+            footer = {
+                Spacer(Modifier.weight(1f))
+                StandardButton(
+                    text = stringResource(Res.string.calendar_cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.calendar_load_append),
+                    onClick = onAppend,
+                    hierarchy = ButtonHierarchy.Secondary,
+                )
+                StandardButton(text = stringResource(Res.string.calendar_load_replace), onClick = onReplace)
+            },
+        ) {
+            Text(
+                text = stringResource(Res.string.calendar_load_body, currentCount),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(horizontal = 15.dp, vertical = 14.dp),
+            )
+        }
+    }
 }
 
 /** [this] with a typed book settled -- see `withBook`; anything else, or an unrecognised name, as it was. */
@@ -337,3 +358,5 @@ private suspend fun ScheduleItem.withBookResolved(
         ?: return this
     return withBook(book.bookId, book.name)
 }
+
+private val CONFIRM_WIDTH = 420.dp

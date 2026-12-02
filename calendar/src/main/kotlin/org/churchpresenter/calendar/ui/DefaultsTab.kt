@@ -1,10 +1,6 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.material3.minimumInteractiveComponentSize
-import org.churchpresenter.theme.components.toggleRow
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -12,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_auto_load
@@ -42,10 +37,12 @@ import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.calendar.model.parseLeadMinutes
 import org.churchpresenter.calendar.model.storedTime
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import androidx.compose.foundation.layout.fillMaxWidth
 
 private val PREF_FIELD = 88.dp
-private val PREF_FIELD_HEIGHT = 29.dp
-private val FORMAT_SELECTOR = 150.dp
 
 /** The two times the format row demonstrates with — one each side of noon, as the design's are. */
 private const val MORNING_EXAMPLE = "10:00"
@@ -76,8 +73,6 @@ internal fun DefaultsTab(
             selected = use24Hour,
             label = { stringResource(if (it) Res.string.calendar_time_24h else Res.string.calendar_time_12h) },
             onSelect = { onChange(preferences.copy(use24HourClock = it)) },
-            height = PREF_FIELD_HEIGHT,
-            modifier = Modifier.width(FORMAT_SELECTOR),
         )
     }
     PrefRow(
@@ -103,25 +98,14 @@ internal fun DefaultsTab(
         isValid = { parseDuration(it) != null },
         onCommit = { parseDuration(it)?.let { secs -> onChange(preferences.copy(defaultSermonSeconds = secs)) } },
     )
-    val autoLoadInteraction = remember { MutableInteractionSource() }
-    SettingCard(
-        modifier = Modifier.toggleRow(
-            checked = preferences.autoLoadService,
-            onCheckedChange = { onChange(preferences.copy(autoLoadService = it)) },
-            interaction = autoLoadInteraction,
-        ),
-    ) {
-        CardText(
-            title = stringResource(Res.string.calendar_auto_load),
-            subtitle = stringResource(Res.string.calendar_auto_load_sub),
-        )
-        RaisedSwitch(
-            checked = preferences.autoLoadService,
-            onCheckedChange = null,
-            interactionSource = autoLoadInteraction,
-            modifier = Modifier.minimumInteractiveComponentSize(),
-        )
-    }
+    Switch(
+        checked = preferences.autoLoadService,
+        onCheckedChange = { onChange(preferences.copy(autoLoadService = it)) },
+        label = stringResource(Res.string.calendar_auto_load),
+        modifier = Modifier.fillMaxWidth(),
+        description = stringResource(Res.string.calendar_auto_load_sub),
+        layout = SwitchLayout.Row,
+    )
     // Only while it is on: a lead for a thing that does not happen is a control with nothing to
     // do, and the tab is read top to bottom.
     if (preferences.autoLoadService) {
@@ -138,20 +122,14 @@ internal fun DefaultsTab(
         )
     }
     if (cloudSync != null) {
-        val syncInteraction = remember { MutableInteractionSource() }
-        val syncOn = cloudSync.enabled()
-        SettingCard(modifier = Modifier.toggleRow(syncOn, cloudSync.setEnabled, syncInteraction)) {
-            CardText(
-                title = stringResource(Res.string.calendar_cloud_sync),
-                subtitle = stringResource(Res.string.calendar_cloud_sync_sub),
-            )
-            RaisedSwitch(
-                checked = syncOn,
-                onCheckedChange = null,
-                interactionSource = syncInteraction,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
+        Switch(
+            checked = cloudSync.enabled(),
+            onCheckedChange = cloudSync.setEnabled,
+            label = stringResource(Res.string.calendar_cloud_sync),
+            modifier = Modifier.fillMaxWidth(),
+            description = stringResource(Res.string.calendar_cloud_sync_sub),
+            layout = SwitchLayout.Row,
+        )
     }
 }
 
@@ -177,15 +155,13 @@ private fun PrefRow(
         // `10:00` to `10:00 AM` and back. The text field keeps its horizontal scroll across a
         // value change, so a shorter text arrived drawn where the longer one had been scrolled to.
         key(value) {
-            CompactTextField(
+            TextField(
                 value = draft,
                 onValueChange = { draft = it },
-                height = PREF_FIELD_HEIGHT,
-                textAlign = TextAlign.Center,
-                errorBorder = !isValid(draft),
                 modifier = Modifier
                     .width(PREF_FIELD)
                     .commitOnExit(draft != value) { if (isValid(draft)) onCommit(draft) else draft = value },
+                invalid = !isValid(draft),
             )
         }
     }

@@ -15,14 +15,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontFamily
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -67,13 +62,21 @@ import org.churchpresenter.calendar.model.SECTION_SWATCHES
 import org.churchpresenter.calendar.model.SectionStyle
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.calendar.model.clockText
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material3.LocalContentColor
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.components.SegmentTrack
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.jetbrains.compose.resources.painterResource
 
 private val DIALOG_WIDTH = 640.dp
 private val BODY_HEIGHT = 340.dp
@@ -117,29 +120,17 @@ fun CalendarSettingsDialog(
             width = DIALOG_WIDTH,
             onDismiss = onDismiss,
             tabs = {
-                // One segmented control, the same sunken track every other choice in the app sits on.
-                SegmentTrack(modifier = Modifier.weight(1f).height(SheetMetrics.tabHeight)) {
-                    SettingsTab.entries.forEach { entry ->
-                        SegmentTrackItem(
-                            selected = entry == tab,
-                            onClick = { tab = entry },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            Text(
-                                text = tabLabel(entry),
-                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-                                fontWeight = if (entry == tab) FontWeight.Bold else FontWeight.Medium,
-                                color = LocalContentColor.current,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                }
+                SegmentedButton(
+                    options = SettingsTab.entries.map { SegmentedOption(tabLabel(it)) },
+                    selectedIndex = SettingsTab.entries.indexOf(tab),
+                    onSelectionChange = { tab = SettingsTab.entries[it] },
+                    modifier = Modifier.weight(1f),
+                    fillWidth = true,
+                )
             },
             footer = {
                 Spacer(Modifier.weight(1f))
-                PrimaryButton(stringResource(Res.string.calendar_settings_done), onDismiss)
+                StandardButton(text = stringResource(Res.string.calendar_settings_done), onClick = onDismiss)
             },
             // Done in the footer closes it; a second close in the header was one too many.
             showClose = false,
@@ -208,12 +199,15 @@ private fun TemplatesTab(templates: List<SavedTemplate>, onRemove: (String) -> U
                         template.contentItems().size,
                     ),
                 )
-                SmallIconButton(
-                    icon = Icons.Filled.Close,
-                    description = stringResource(Res.string.calendar_template_remove),
-                    onClick = { onRemove(template.id) },
-                    destructive = true,
-                )
+                Tooltip(stringResource(Res.string.calendar_template_remove)) {
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.calendar_template_remove),
+                        onClick = { onRemove(template.id) },
+                        size = IconButtonSize.Small,
+                        intent = ButtonIntent.Critical,
+                    )
+                }
             }
         }
     }
@@ -241,12 +235,15 @@ private fun PresetsTab(presets: List<ItemPreset>, onRemove: (String) -> Unit) {
                     Icon(look.icon, contentDescription = null, tint = look.color, modifier = Modifier.size(12.dp))
                 }
                 CardText(title = preset.name, subtitle = preset.item.displayText)
-                SmallIconButton(
-                    icon = Icons.Filled.Close,
-                    description = stringResource(Res.string.calendar_preset_remove),
-                    onClick = { onRemove(preset.id) },
-                    destructive = true,
-                )
+                Tooltip(stringResource(Res.string.calendar_preset_remove)) {
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.calendar_preset_remove),
+                        onClick = { onRemove(preset.id) },
+                        size = IconButtonSize.Small,
+                        intent = ButtonIntent.Critical,
+                    )
+                }
             }
         }
     }
@@ -331,43 +328,33 @@ private fun SectionRow(
                     .border(1.dp, scheme.outlineVariant, AppShape(7.dp))
                     .clickable(onClick = onPickColor)
             )
-            // Transparent and unbordered: the design edits the name in place, not in a box.
-            Box(Modifier.weight(1f)) {
-                BasicTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = scheme.onSurface,
-                    ),
-                    cursorBrush = SolidColor(scheme.onSurface),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .commitOnExit(name != section.name) { onRename(name) },
-                )
-            }
+            TextField(
+                value = name,
+                onValueChange = { name = it },
+                modifier = Modifier.weight(1f).commitOnExit(name != section.name) { onRename(name) },
+            )
             // The hex opens the picker rather than being typed into. It is a *readout* of the
             // color: the swatch beside it and this both answer "what color is this section", and
             // having one of them be a free-text field that silently rejects `#GGHHII` is worse than
             // having both open the one control that cannot produce an invalid value.
             HexReadout(hex = section.colorHex, onClick = onPickColor)
             if (canInsert) {
-                QuietButton(
-                    label = stringResource(Res.string.calendar_section_insert),
+                StandardButton(
+                    text = stringResource(Res.string.calendar_section_insert),
                     onClick = onInsert,
-                    height = SheetMetrics.rowButton,
-                    accent = true,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Default,
                 )
             }
-            SmallIconButton(
-                icon = Icons.Filled.Close,
-                description = stringResource(Res.string.calendar_section_remove),
-                onClick = onRemove,
-                destructive = true,
-                size = SheetMetrics.rowButton,
-            )
+            Tooltip(stringResource(Res.string.calendar_section_remove)) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.calendar_section_remove),
+                    onClick = onRemove,
+                    size = IconButtonSize.Small,
+                    intent = ButtonIntent.Critical,
+                )
+            }
         }
         if (paletteOpen) {
             Row(
@@ -436,22 +423,28 @@ private fun AddSectionRow(existing: List<SectionStyle>, onAdd: (String, String) 
     }
 
     if (!adding) {
-        DashedAddButton(
-            label = stringResource(Res.string.calendar_section_add),
-            icon = Icons.Filled.Add,
+        StandardButton(
+            text = stringResource(Res.string.calendar_section_add),
             onClick = { adding = true },
+            modifier = Modifier.fillMaxWidth(),
+            hierarchy = ButtonHierarchy.Tertiary,
+            icon = painterResource(IconRes.drawable.ic_add),
         )
         return
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        CompactTextField(
+        TextField(
             value = draft,
             onValueChange = { draft = it },
-            placeholder = stringResource(Res.string.calendar_section_add),
-            focused = true,
             modifier = Modifier.weight(1f).commitOnExit(true) { commit() },
+            placeholder = stringResource(Res.string.calendar_section_add),
         )
-        QuietButton(label = stringResource(Res.string.calendar_settings_done), onClick = ::commit, accent = true)
+        StandardButton(
+            text = stringResource(Res.string.calendar_settings_done),
+            onClick = ::commit,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Default,
+        )
     }
 }
 

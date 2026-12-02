@@ -6,10 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
@@ -17,8 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,6 +55,11 @@ import androidx.compose.material3.HorizontalDivider
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.songs.SongItem
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_search
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * Wide enough for the timing panel's longest row to stay on one line.
@@ -234,11 +235,11 @@ private fun RowScope.PickerFooter(
         modifier = Modifier.weight(1f),
     )
     if (onDone != null) {
-        PrimaryButton(label = stringResource(Res.string.calendar_settings_done), onClick = onDone)
+        StandardButton(text = stringResource(Res.string.calendar_settings_done), onClick = onDone)
     }
     if (pending != null) {
-        PrimaryButton(
-            label = stringResource(
+        StandardButton(
+            text = stringResource(
                 if (replacing) Res.string.calendar_pick_replace_with else Res.string.calendar_pick_add_range,
                 pending.displayText,
             ),
@@ -260,22 +261,12 @@ private fun PickerHead(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
     ) {
         // The ministry tab has nothing to search: its fields are the item, and live in the body.
-        if (picker.kind != PickKind.MINISTRY) CompactTextField(
+        if (picker.kind != PickKind.MINISTRY) TextField(
             value = picker.query,
             onValueChange = { picker.query = it },
-            placeholder = searchPlaceholder(picker.kind),
-            height = 34.dp,
-            fontSize = 12.5f,
-            focused = true,
             modifier = Modifier.fillMaxWidth(),
-            leading = {
-                Icon(
-                    Icons.Filled.Search,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp).padding(end = 2.dp),
-                )
-            },
+            placeholder = searchPlaceholder(picker.kind),
+            leadingIcon = painterResource(IconRes.drawable.ic_search),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             PickKind.entries.forEach { entry ->

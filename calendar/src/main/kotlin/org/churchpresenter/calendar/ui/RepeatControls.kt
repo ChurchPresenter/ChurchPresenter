@@ -1,23 +1,12 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
@@ -31,12 +20,8 @@ import org.churchpresenter.calendar.generated.resources.calendar_scope_this
 import org.churchpresenter.calendar.generated.resources.calendar_series_note
 import org.churchpresenter.calendar.model.ServiceRepeat
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.elevationPalette
-
-private val CHECK_BOX = 16.dp
-private const val ON_TINT = 0.16f
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import androidx.compose.foundation.layout.fillMaxWidth
 
 /**
  * For a service that is one of a series: whether Save and Delete touch this one or all of them.
@@ -87,38 +72,11 @@ fun repeatLabel(repeat: ServiceRepeat): String = stringResource(
  */
 @Composable
 fun IncludeRow(label: String, sub: String, on: Boolean, onToggle: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    SettingCard(
-        horizontalPadding = 10.dp,
-        verticalPadding = 8.dp,
-        modifier = Modifier
-            .clip(SheetMetrics.cardRadius)
-            .background(if (on) scheme.primary.copy(alpha = ON_TINT) else Color.Transparent)
-            .clickable(onClick = onToggle),
-    ) {
-        val palette = elevationPalette()
-        Box(
-            Modifier
-                .size(CHECK_BOX)
-                .then(
-                    // Ticked is a raised accent key, clear a sunken well -- the app's checkbox.
-                    if (on) {
-                        Modifier.raised(AppShape(4.dp), palette.accent, palette, lift = 2.dp)
-                    } else {
-                        Modifier.sunken(AppShape(4.dp), palette)
-                    }
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (on) {
-                Icon(
-                    Icons.Filled.Check,
-                    contentDescription = null,
-                    tint = palette.accent.ink,
-                    modifier = Modifier.size(11.dp),
-                )
-            }
-        }
-        CardText(title = label, subtitle = sub)
-    }
+    Checkbox(
+        checked = on,
+        onCheckedChange = { onToggle() },
+        label = label,
+        modifier = Modifier.fillMaxWidth(),
+        description = sub,
+    )
 }

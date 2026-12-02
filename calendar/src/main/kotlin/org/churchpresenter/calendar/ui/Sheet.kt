@@ -3,7 +3,6 @@ package org.churchpresenter.calendar.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +10,11 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.calendar.generated.resources.calendar_close
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,8 +32,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * The window's dialog shell, and the small parts its dialogs are assembled from.
@@ -111,19 +111,13 @@ fun SheetScaffold(
                     }
                 }
                 if (showClose) {
-                    Box(
-                        Modifier
-                            .size(SheetMetrics.closeButton)
-                            .raisedKey(AppShape(7.dp), elevationPalette().key, onClick = onDismiss),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            Icons.Filled.Close,
-                            contentDescription = stringResource(Res.string.calendar_close),
-                            tint = scheme.onSurfaceVariant,
-                            modifier = Modifier.size(12.dp),
-                        )
-                    }
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.calendar_close),
+                        onClick = onDismiss,
+                        size = IconButtonSize.Small,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
             }
             HorizontalDivider()
@@ -149,34 +143,6 @@ fun SheetScaffold(
                 )
             }
         }
-    }
-}
-
-/** A tab in a sheet's strip — a raised key when selected, flat otherwise. */
-@Composable
-fun SheetTab(label: String, selected: Boolean, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val palette = elevationPalette()
-    val shape = AppShape(7.dp)
-    Box(
-        Modifier
-            .height(SheetMetrics.tabHeight)
-            .then(
-                if (selected) {
-                    Modifier.raisedKey(shape, palette.selected, onClick = onClick)
-                } else {
-                    Modifier.clip(shape).clickable(onClick = onClick)
-                }
-            )
-            .padding(horizontal = 13.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected) palette.selected.ink else scheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -241,113 +207,7 @@ fun SheetOverline(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** A small square action inside a row — edit, delete. */
-@Composable
-fun SmallIconButton(
-    icon: ImageVector,
-    description: String,
-    onClick: () -> Unit,
-    destructive: Boolean = false,
-    size: Dp = SheetMetrics.smallButton,
-) {
-    val palette = elevationPalette()
-    val fill = if (destructive) palette.danger else palette.key
-    Hint(description) {
-        Box(
-            Modifier
-                .size(size)
-                .raisedKey(AppShape(6.dp), fill, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                icon,
-                contentDescription = description,
-                tint = fill.ink,
-                modifier = Modifier.size(size * ICON_RATIO),
-            )
-        }
-    }
-}
-
-/** The dashed full-width control the design ends a settings list with. */
-@Composable
-fun DashedAddButton(label: String, icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-        modifier = modifier
-            .fillMaxWidth()
-            .height(32.dp)
-            .sunken(SheetMetrics.cardRadius, elevationPalette(), rim = scheme.primary.copy(alpha = DASHED_BORDER))
-            .clickable(onClick = onClick),
-    ) {
-        Icon(icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(13.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
-            fontWeight = FontWeight.Bold,
-            color = scheme.primary,
-        )
-    }
-}
-
-/** A quiet action — Cancel, Insert, Browse: a neutral raised key, or the selected fill when [accent]. */
-@Composable
-fun QuietButton(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    height: Dp = SheetMetrics.doneHeight,
-    accent: Boolean = false,
-) {
-    val palette = elevationPalette()
-    val fill = if (accent) palette.selected else palette.key
-    Box(
-        modifier
-            .height(height)
-            .raisedKey(AppShape(8.dp), fill, onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
-            fontWeight = FontWeight.Bold,
-            color = fill.ink,
-            // A control's label never wraps: if it cannot fit, the layout around it is wrong and
-            // should be fixed there rather than hidden by a two-line button.
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
-}
-
-/** The raised accent button a sheet's footer commits with. */
-@Composable
-fun PrimaryButton(label: String, onClick: () -> Unit, enabled: Boolean = true) {
-    val palette = elevationPalette()
-    Box(
-        Modifier
-            .height(SheetMetrics.doneHeight)
-            .raisedKey(AppShape(8.dp), palette.accent, enabled = enabled, onClick = onClick)
-            .padding(horizontal = 17.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
-            fontWeight = FontWeight.Bold,
-            color = if (enabled) palette.accent.ink else palette.disabledInk,
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
-}
-
 private const val ICON_TINT = 0.16f
 
 private const val CARD_TINT = 0.4f
 private const val CARD_BORDER = 0.6f
-private const val DASHED_BORDER = 0.45f
-private const val ICON_RATIO = 0.5f
