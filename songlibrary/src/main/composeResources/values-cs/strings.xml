@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Doplňte text (%1$s) pro %2$s…</string>
     <string name="compare_all_good">Všechny oddíly souhlasí ve všech zobrazených jazycích.</string>
     <string name="compare_footer_hint">Řádky se na obrazovce párují jeden k jednomu, proto by měl mít každý překlad v každém oddílu stejný počet řádků.</string>
+    <string name="clear_search">Vymazat hledání</string>
+    <string name="close">Zavřít</string>
+    <string name="select_all_songs">Vybrat všechny písně</string>
+    <string name="select_song">Vybrat %1$s</string>
 </resources>

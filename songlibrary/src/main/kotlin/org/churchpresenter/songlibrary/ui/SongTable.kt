@@ -30,8 +30,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -69,6 +67,20 @@ import org.churchpresenter.songlibrary.generated.resources.edit_song
 import org.churchpresenter.songlibrary.generated.resources.empty_title
 import org.churchpresenter.songlibrary.generated.resources.library_empty
 import org.churchpresenter.songlibrary.generated.resources.reset_filters
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.selection.TriStateCheckbox
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.songlibrary.generated.resources.select_all_songs
+import org.churchpresenter.songlibrary.generated.resources.select_song
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 
 // The grid itself: the header row, one row per song, and what stands in when there are none.
 
@@ -149,7 +161,17 @@ private fun TableHeader(
             Modifier.height(LibraryMetrics.headerHeight).background(scheme.surfaceContainer),
             frozen = {
                 Box(Modifier.width(TICK_WIDTH), contentAlignment = Alignment.Center) {
-                    LibraryCheckbox(checked = all, indeterminate = some, onToggle = { state.toggleAll() })
+                    val selectAll = stringResource(Res.string.select_all_songs)
+                    TriStateCheckbox(
+                        state = when {
+                            all -> ToggleableState.On
+                            some -> ToggleableState.Indeterminate
+                            else -> ToggleableState.Off
+                        },
+                        onClick = { state.toggleAll() },
+                        label = "",
+                        modifier = Modifier.semantics { contentDescription = selectAll },
+                    )
                 }
                 Spacer(Modifier.width(PROBLEM_WIDTH))
                 frozen.forEach { field ->
@@ -243,7 +265,13 @@ private fun SongRow(
                         .background(if (checked) scheme.primary else Color.Transparent)
                 )
                 Box(Modifier.width(TICK_WIDTH - 2.dp), contentAlignment = Alignment.Center) {
-                    LibraryCheckbox(checked = checked, onToggle = { state.toggle(song.sourceFile) })
+                    val selectSong = stringResource(Res.string.select_song, song.title)
+                    Checkbox(
+                        checked = checked,
+                        onCheckedChange = { state.toggle(song.sourceFile) },
+                        label = "",
+                        modifier = Modifier.semantics { contentDescription = selectSong },
+                    )
                 }
                 ProblemMark(state.translationProblems[song.sourceFile])
                 SongCells(columns.first, song, state, songbooks, onNewBook)
@@ -274,9 +302,19 @@ private fun SongRow(
                         onClick = onCompare,
                     )
                     if (onEdit != null) {
-                        RowAction(Icons.Default.Edit, stringResource(Res.string.edit_song), scheme.primary, onEdit)
+                        RowAction(
+                            painterResource(IconRes.drawable.ic_edit),
+                            stringResource(Res.string.edit_song),
+                            ButtonIntent.Default,
+                            onEdit,
+                        )
                     }
-                    RowAction(Icons.Default.Delete, stringResource(Res.string.delete_song), scheme.error, onDelete)
+                    RowAction(
+                        painterResource(IconRes.drawable.ic_delete),
+                        stringResource(Res.string.delete_song),
+                        ButtonIntent.Critical,
+                        onDelete,
+                    )
                 }
             },
         )
@@ -340,9 +378,12 @@ private fun EmptyState(state: SongLibraryState) {
             color = scheme.onSurfaceVariant,
         )
         if (state.view.isFiltered) {
-            QuietButton(stringResource(Res.string.reset_filters), onClick = {
-                state.view = state.view.copy(query = "", songbook = null)
-            })
+            StandardButton(
+                text = stringResource(Res.string.reset_filters),
+                onClick = { state.view = state.view.copy(query = "", songbook = null) },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }

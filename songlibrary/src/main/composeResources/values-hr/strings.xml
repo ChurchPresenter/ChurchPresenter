@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Dodajte tekst (%1$s) za %2$s…</string>
     <string name="compare_all_good">Svaki se dio podudara u svim prikazanim jezicima.</string>
     <string name="compare_footer_hint">Retci se na zaslonu uparuju jedan na jedan, pa svaki prijevod treba imati jednak broj redaka u svakom dijelu.</string>
+    <string name="clear_search">Očisti pretragu</string>
+    <string name="close">Zatvori</string>
+    <string name="select_all_songs">Odaberi sve pjesme</string>
+    <string name="select_song">Odaberi %1$s</string>
 </resources>

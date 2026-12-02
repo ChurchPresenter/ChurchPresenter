@@ -87,4 +87,8 @@
     <string name="compare_placeholder">متن %1$s را برای %2$s اضافه کنید…</string>
     <string name="compare_all_good">همهٔ بخش‌ها در زبان‌های نمایش‌داده‌شده هم‌خوان‌اند.</string>
     <string name="compare_footer_hint">خطوط روی صفحه یک‌به‌یک جفت می‌شوند، پس هر ترجمه باید در هر بخش همان تعداد خط را داشته باشد.</string>
+    <string name="clear_search">پاک کردن جستجو</string>
+    <string name="close">بستن</string>
+    <string name="select_all_songs">انتخاب همه سرودها</string>
+    <string name="select_song">انتخاب %1$s</string>
 </resources>

@@ -2,6 +2,7 @@ package org.churchpresenter.songlibrary
 
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import java.io.File
@@ -23,7 +24,7 @@ fun main(args: Array<String>) = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = stringResource(Res.string.window_title),
-        state = rememberWindowState(width = 1420.dp, height = 880.dp),
+        state = rememberWindowState(placement = WindowPlacement.Maximized, width = 1420.dp, height = 880.dp),
     ) {
         // The same wrapper the app opens this window in, so the standalone build and the hosted
         // one are the same window -- and so `MaterialTheme.semantic` is provided either way.

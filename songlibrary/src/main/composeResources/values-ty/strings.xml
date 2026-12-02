@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Tuʻu i te parau %1$s nō %2$s…</string>
     <string name="compare_all_good">E tūʻati te mau tuhaʻa atoʻa i rōpū i te mau reo i faʻaʻitehia.</string>
     <string name="compare_footer_hint">E tūʻati tātaʻitahi te mau rēni i niʻa i te mata, nō reira e tiʻa i te mau ʻiritiraʻa atoʻa ia hōʻē ā nūmera rēni i roto i te tuhaʻa tātaʻitahi.</string>
+    <string name="clear_search">Faʻaʻāteatea i te ʻimiraʻa</string>
+    <string name="close">Tāpiri</string>
+    <string name="select_all_songs">Māʻiti i te mau hīmene atoʻa</string>
+    <string name="select_song">Māʻiti iā %1$s</string>
 </resources>
