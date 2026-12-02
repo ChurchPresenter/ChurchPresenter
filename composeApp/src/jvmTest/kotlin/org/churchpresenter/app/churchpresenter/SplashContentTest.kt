@@ -38,6 +38,8 @@ class SplashContentTest {
     fun `the loading screen takes the launch splash's place, or the middle without one`() {
         assertEquals(WindowPosition(740.dp, 470.dp), splashPosition(Rectangle(740, 470, 440, 140)))
         assertEquals(WindowPosition(Alignment.Center), splashPosition(null))
+        // At 150% the launcher reports physical pixels and the window is placed in dp.
+        assertEquals(WindowPosition(740.dp, 470.dp), splashPosition(Rectangle(1110, 705, 440, 140), 1.5f))
     }
 
     @Test

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,11 +31,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberWindowState
+import java.awt.GraphicsEnvironment
 import java.awt.Rectangle
 import java.awt.SplashScreen
 import java.util.Locale
@@ -106,9 +110,22 @@ internal val SPLASH_MESSAGES: List<StringResource> = listOf(
 /** Where the launcher's splash is on screen, or null when there is none or it has already gone. */
 internal fun launchSplashBounds(): Rectangle? = runCatching { SplashScreen.getSplashScreen()?.bounds }.getOrNull()
 
+/**
+ * The display scale (1.5 at Windows' 150%). The launcher's bounds are physical pixels and a window
+ * is placed and sized in dp, so both are divided by this to land on the same pixels.
+ */
+internal fun displayScale(): Float = runCatching {
+    GraphicsEnvironment.getLocalGraphicsEnvironment().defaultScreenDevice.defaultConfiguration
+        .defaultTransform.scaleX.toFloat()
+}.getOrNull()?.takeIf { it > 0f } ?: 1f
+
 /** Exactly over the launcher's splash, [over]; the middle of the screen when there was none. */
-internal fun splashPosition(over: Rectangle?): WindowPosition =
-    if (over == null) WindowPosition(Alignment.Center) else WindowPosition(over.x.dp, over.y.dp)
+internal fun splashPosition(over: Rectangle?, scale: Float = 1f): WindowPosition =
+    if (over == null) {
+        WindowPosition(Alignment.Center)
+    } else {
+        WindowPosition((over.x / scale).dp, (over.y / scale).dp)
+    }
 
 /**
  * The window shown while the app loads, before the real one can be built. It takes the launcher's
@@ -117,21 +134,27 @@ internal fun splashPosition(over: Rectangle?): WindowPosition =
  */
 @Composable
 internal fun SplashWindow(over: Rectangle?) {
+    // Over the launcher's picture it is that picture's size in pixels; alone it is the card's own size.
+    val scale = if (over == null) 1f else displayScale()
     Window(
         onCloseRequest = {},
         title = stringResource(Res.string.app_name),
         icon = painterResource(IconRes.drawable.ic_app_icon),
         state = rememberWindowState(
-            width = SPLASH_WIDTH.dp,
-            height = SPLASH_HEIGHT.dp,
-            position = splashPosition(over)
+            width = (SPLASH_WIDTH / scale).dp,
+            height = (SPLASH_HEIGHT / scale).dp,
+            position = splashPosition(over, scale)
         ),
         undecorated = true,
         transparent = true,
         resizable = false,
         alwaysOnTop = true
     ) {
-        SplashContent()
+        // Drawn at the launcher picture's size too: the card is laid out in dp, so undo the scale.
+        val density = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(density.density / scale, density.fontScale)) {
+            SplashContent()
+        }
     }
 }
 
