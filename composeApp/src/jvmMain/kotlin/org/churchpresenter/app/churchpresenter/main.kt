@@ -259,6 +259,8 @@ fun main(args: Array<String>) {
     }
 
     StartupTimeline.mark("single-instance lock taken")
+    // Windows: the class-sharing archive the app builds for itself once it has been up a minute.
+    StartupArchiveRunner.begin()
 
     // The Canvas receives NDI and OMT over the app's own libraries; hand it them before any UI.
     NetworkInputs.install(AppNetworkInputs)

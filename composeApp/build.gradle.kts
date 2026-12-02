@@ -399,12 +399,15 @@ compose.desktop {
             // does belong to the build, and is guarded on the build machine being a Mac.
             jvmArgs("-Xdock:name=Church Presenter")
         }
-        if (osName.contains("win") && providers.gradleProperty("cds.static").orNull == "true") {
-            // The class-data-sharing archive cp.app-cds builds into the installers' app resources, only
-            // when asked for with -Pcds.static=true (see that plugin for why it is off by default). Named
-            // for the launcher; the JVM (-Xshare:auto) starts without it when the file is missing,
-            // unreadable or built for another runtime, as it is in an unpackaged run.
-            jvmArgs("-XX:SharedArchiveFile=\$APPDIR/resources/app.jsa")
+        if (osName.contains("win")) {
+            // The class-data-sharing archive the app builds for itself on the user's PC (StartupArchive,
+            // after the first frame and a minute up). The launcher can only name a literal path: its
+            // config expands $APPDIR and $ROOTDIR and no environment variable, and a missing file is
+            // ignored (-Xshare:auto), so the first launch of a version starts at normal speed. The
+            // version is in the name so that an upgrade never meets the old archive. Forward slashes:
+            // the launcher drops a backslash from an option's value (`C:\ProgramData` reads back as
+            // `C:ProgramData`), and the JVM takes either on Windows.
+            jvmArgs("-XX:SharedArchiveFile=C:/ProgramData/ChurchPresenter/app-${appVersion()}.jsa")
         }
 
         buildTypes.release.proguard {

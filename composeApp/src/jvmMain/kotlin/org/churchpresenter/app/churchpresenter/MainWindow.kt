@@ -264,6 +264,7 @@ private fun AppRootState.MainWindow(
             withFrameNanos { }
             StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
             StartupTimeline.finish()
+            StartupArchiveRunner.firstFrameDrawn()
             StartupProbe.firstFrame(exit = { exitProcess(0) })
             // UI stalls count from shortly after this: a first launch stalls while it loads.
             uiStallReporter.firstFrame()

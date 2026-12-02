@@ -394,26 +394,37 @@ finds. Deliberately **off**, each for rewriting a large share of the tree: `Inde
   `screenshots.yml`, and `cleanup.yml` squashes the branch monthly. It is not the
   comparison baseline.
 
-### Windows startup archive (`cp.app-cds`)
-Off by default: `-Pcds.static=true` builds a static class-data-sharing archive from
-`composeApp/cds/app.classlist` into the Windows installers, and the launcher names it with
-`-XX:SharedArchiveFile`. Without the property nothing is built, shipped or named.
-- **Why it is off.** JDK 21 stats every jar an archive was dumped from at its dump-time absolute path
-  (existence, size, time in UTC seconds) before it compares classpaths, so a relocated copy is refused
-  (`Required classpath entry does not exist`, `timestamp has changed`) whatever the classpath's layout or
-  order. The installer cannot reproduce those files: each package task writes fresh jar copies, the MSI stores
-  times as DOS local time in 2-second steps and reads them back in the installing PC's time zone, so installed
-  jar times differ from the build's and from one time zone to the next.
-- **The self-test.** With the property on, `generateCdsArchive` moves the image's `app` folder aside and
-  starts the JVM with `-Xshare:on` from the moved folder; if it will not map, the build fails with the JVM's
-  reason and nothing ships. A JDK that validates run-time paths would pass it.
-- **What does work** is an archive dumped on the user's PC from the installed jars at their installed paths
-  (any install folder, `java -Xshare:dump` with the class list and the installed `app.classpath` list; about
-  75 s and 149 MB, mapped on the next launch). It is not in the build, and the runtime ships no `java.exe` to
-  dump with. An archive for another folder, version or jar time is refused without error and the app starts at
-  normal speed; the startup report's `class sharing active` line says which happened.
-- The JVM wants the dump-time classpath to be a prefix of the runtime one, in order. Compose names a stub
-  `skiko-awt-runtime-*` jar differently on every run, so the dump stops at that jar.
+### Windows startup archive (`cp.app-cds`, `StartupArchive.kt`)
+The Windows app builds its own class-data-sharing archive on the user's PC; the build ships no archive.
+- **Why not at build time.** JDK 21 stats every jar an archive was dumped from at its dump-time absolute
+  path (existence, size, time in UTC seconds) before it compares classpaths, so a relocated copy is refused
+  (`Required classpath entry does not exist`, `timestamp has changed`). The installer cannot reproduce those
+  files: each package task writes fresh jar copies, the MSI stores times as DOS local time in 2-second steps
+  and reads them back in the installing PC's time zone. An archive dumped from the INSTALLED jars at their
+  installed paths maps (any install folder).
+- **What the build ships.** `cp.app-cds` puts the JDK's `java.exe` into the runtime image (jlink's
+  `--strip-native-commands` removes it; `-Xshare:dump` needs it) and `composeApp/cds/app.classlist` into
+  `app/resources` (the dump's `-XX:SharedClassListFile`). `verifyStartupArchiveInputs` fails the package if
+  either is missing or `java.exe` does not start as the runtime's own version.
+- **How the JVM finds the archive.** The launcher config names one literal path,
+  `-XX:SharedArchiveFile=C:\ProgramData\ChurchPresenter\app-<version>.jsa`. The jpackage config expands
+  `$APPDIR` and `$ROOTDIR` only (no `%LOCALAPPDATA%`), `Program Files` is not writable at run time, and the JVM
+  ignores a named file that is not there (`-Xshare:auto`). So there is no per-user fallback folder; if
+  ProgramData cannot be written the app does nothing and the report says `failed (archive folder not writable)`.
+- **When.** `StartupArchiveRunner` (after the single-instance lock) cleans up, reports the state, waits for the
+  main window's first frame and a minute of uptime, then starts one dump if the state is `absent`.
+  States, in the report header's `startup archive:` line: `absent`, `building`, `ready`, `failed (reason)`.
+  Ready means the archive exists and its stamp equals the fingerprint of the classpath's jar paths, sizes and
+  times plus the JVM version; a different install of the same version rebuilds once. A dump that failed leaves a
+  marker for that fingerprint in `~/.churchpresenter` and is not retried. A lock file (pid and time) keeps a
+  second dump out and goes stale when its pid is dead or after 30 minutes.
+- **How.** A batch file (`~/.churchpresenter/startup-archive-<version>.cmd`) runs `java -Xshare:dump` at
+  below-normal priority into `app-<version>.jsa.tmp`, and only on success copies the stamp and renames the
+  archive; on failure it deletes the temporary files and writes the marker. It is a process of its own, so
+  closing the app does not stop it. Start-up deletes other versions' archives, stamps, locks, temporary files
+  and markers.
+- **Store (MSIX) installs** do nothing: a write to ProgramData from a packaged app is not verified, and the
+  report says so. **Not off Windows**, and not when the launcher named no archive (an IDE or Gradle run).
 - **Refresh the class list** after a large change to what the app loads before its first window: run a
   packaged build with `-Xshare:off -XX:DumpLoadedClassList=app.classlist`, close the main window, replace
   `composeApp/cds/app.classlist`.
