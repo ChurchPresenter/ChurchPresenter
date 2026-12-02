@@ -97,10 +97,13 @@ class NdiSender(
      */
     fun open(): Boolean {
         if (fillHandle != 0L) return true
-        fillHandle = library.sendCreate(name)
+        // Unclocked: the render pump already paces itself to the frame rate, and a clocked send
+        // held each finished frame back until its slot -- up to a frame of extra delay on every
+        // picture, on top of the render, before a receiver such as OBS even saw it.
+        fillHandle = library.sendCreate(name, clockVideo = false)
         if (fillHandle == 0L) return false
         if (mode.hasKeySender) {
-            keyHandle = library.sendCreate(keyName)
+            keyHandle = library.sendCreate(keyName, clockVideo = false)
         }
         return true
     }

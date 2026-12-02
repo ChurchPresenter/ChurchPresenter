@@ -50,6 +50,7 @@ class NdiVideoRenderer(
         height = height,
         fps = fps,
         shouldRender = { shouldRenderTick() },
+        paceWholeTick = true,
     ) {
         OffscreenOutputContent(context, transparentBlanking = sender.mode == NdiOutputMode.ALPHA)
     }
