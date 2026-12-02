@@ -62,7 +62,7 @@ class StartupArchiveTest {
 
     @Test
     fun `the archive is the one the launcher names, when it is ours`() {
-        val options = listOf("-Xmx3g", "-XX:SharedArchiveFile=C:\\ProgramData\\ChurchPresenter\\app-26.19.47.jsa")
+        val options = listOf("-Xmx3g", "-XX:SharedArchiveFile=/ProgramData/ChurchPresenter/app-26.19.47.jsa")
 
         assertEquals("app-26.19.47.jsa", namedArchive(options)?.name)
         assertEquals("26.19.47", archiveVersion(namedArchive(options)!!))
@@ -71,7 +71,7 @@ class StartupArchiveTest {
     @Test
     fun `no archive is named when the option is missing or names some other file`() {
         assertNull(namedArchive(listOf("-Xmx3g")))
-        assertNull(namedArchive(listOf("-XX:SharedArchiveFile=C:\\x\\other.jsa")))
+        assertNull(namedArchive(listOf("-XX:SharedArchiveFile=/x/other.jsa")))
         assertNull(archiveVersion(File("other.jsa")))
     }
 
@@ -459,7 +459,7 @@ class StartupArchiveTest {
 
     @Test
     fun `the runner is idle off Windows, without a named archive, and in a Store package`() {
-        val named = listOf("-XX:SharedArchiveFile=C:\\ProgramData\\ChurchPresenter\\app-26.1.2.jsa")
+        val named = listOf("-XX:SharedArchiveFile=/ProgramData/ChurchPresenter/app-26.1.2.jsa")
         val facts = mutableListOf<String>()
 
         assertFalse(StartupArchiveRunner.shouldRun(named, "Linux", storeInstalled = false, say = { facts += it }))

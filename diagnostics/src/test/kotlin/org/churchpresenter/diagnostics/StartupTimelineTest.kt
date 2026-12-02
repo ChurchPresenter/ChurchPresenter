@@ -207,12 +207,12 @@ class StartupTimelineTest {
 
     @Test
     fun `the archive is read from the launch options and a path under home is shown as a tilde`() {
-        val home = "C:\\Users\\Pat"
-        val options = listOf("-Xmx1g", "-XX:SharedArchiveFile=C:\\Users\\Pat\\app\\app.jsa", "-Dx=1")
+        val home = "/Users/Pat"
+        val options = listOf("-Xmx1g", "-XX:SharedArchiveFile=/Users/Pat/app/app.jsa", "-Dx=1")
         val status = archiveStatus(options, home, true) { if (it.endsWith("app.jsa")) 42L else null }
-        assertEquals(ArchiveStatus("~\\app\\app.jsa", 42L, true), status)
+        assertEquals(ArchiveStatus("~/app/app.jsa", 42L, true), status)
         assertEquals(ArchiveStatus(null, null, false), archiveStatus(listOf("-Xmx1g"), home, false) { 1L })
-        assertEquals("~/docs and ~\\docs", redactHome("c:/users/pat/docs and C:\\Users\\Pat\\docs", home))
+        assertEquals("~/docs and ~\\docs", redactHome("c:/users/pat/docs and C:\\Users\\Pat\\docs", "C:\\Users\\Pat"))
         assertEquals("unchanged", redactHome("unchanged", ""))
     }
 
