@@ -1,8 +1,6 @@
 package org.churchpresenter.songlibrary.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,13 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.songlibrary.generated.resources.song_count
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ViewColumn
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.launch
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongField
@@ -63,6 +55,24 @@ import org.churchpresenter.songlibrary.generated.resources.subhead_counts
 import org.churchpresenter.songlibrary.generated.resources.subhead_filtered
 import org.churchpresenter.songlibrary.generated.resources.unsaved_changes
 import org.churchpresenter.songlibrary.generated.resources.window_title
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.songlibrary.generated.resources.clear_search
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clip
 
 // The frame around the table: the header and its filters, the selection bar, the footer.
 
@@ -80,18 +90,25 @@ internal fun LibraryHeader(state: SongLibraryState, io: CoroutineDispatcher, onN
                 Text(subhead(state), style = LibraryType.small, color = scheme.onSurfaceVariant)
             }
 
-            SearchField(state.view.query) { state.view = state.view.copy(query = it) }
+            SearchField(
+                query = state.view.query,
+                onQueryChange = { state.view = state.view.copy(query = it) },
+                placeholder = stringResource(Res.string.search_placeholder),
+                clearContentDescription = stringResource(Res.string.clear_search),
+                modifier = Modifier.width(236.dp),
+                compact = true,
+            )
             SongBookFilter(state, onNewBook)
             ColumnsMenu(state)
             val newSongTitle = stringResource(Res.string.new_song)
             val scope = rememberCoroutineScope()
-            PrimaryButton(
-                label = newSongTitle,
+            StandardButton(
+                text = newSongTitle,
+                onClick = { scope.launch { state.newSong(newSongTitle, io) } },
+                icon = painterResource(IconRes.drawable.ic_add),
                 // Disabled without a songs folder rather than left to fail: every path built from
                 // an unset folder aims at the filesystem root, which the OS refuses.
                 enabled = !state.isWriting && state.canWrite,
-                onClick = { scope.launch { state.newSong(newSongTitle, io) } },
-                icon = { Icon(Icons.Default.Add, null, Modifier.size(13.dp), tint = scheme.onPrimary) },
             )
         }
         Hairline()
@@ -122,20 +139,23 @@ internal fun BulkBar(state: SongLibraryState, onBatchEdit: () -> Unit, onDelete:
                 color = scheme.primary,
             )
             Box(Modifier.width(1.dp).height(16.dp).background(scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA)))
-            PrimaryButton(
-                label = stringResource(Res.string.batch_edit_menu),
+            StandardButton(
+                text = stringResource(Res.string.batch_edit_menu),
                 onClick = onBatchEdit,
-                icon = { Icon(Icons.Default.Edit, null, Modifier.size(12.dp), tint = scheme.onPrimary) },
+                icon = painterResource(IconRes.drawable.ic_edit),
             )
             Spacer(Modifier.weight(1f))
-            QuietButton(stringResource(Res.string.delete), onClick = onDelete, danger = true)
-            Text(
-                stringResource(Res.string.clear),
-                style = LibraryType.button,
-                color = scheme.onSurfaceVariant,
-                modifier = Modifier.clip(AppShape(8.dp))
-                    .clickable { state.clearSelection() }
-                    .padding(horizontal = 9.dp, vertical = 7.dp),
+            StandardButton(
+                text = stringResource(Res.string.delete),
+                onClick = onDelete,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Critical,
+            )
+            StandardButton(
+                text = stringResource(Res.string.clear),
+                onClick = { state.clearSelection() },
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA)))
@@ -181,141 +201,129 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
             }
             Spacer(Modifier.weight(1f))
             val scope = rememberCoroutineScope()
-            QuietButton(
-                stringResource(Res.string.revert),
+            StandardButton(
+                text = stringResource(Res.string.revert),
                 onClick = { state.revert() },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
                 enabled = state.isDirty && !state.isWriting,
             )
-            PrimaryButton(
-                stringResource(Res.string.save_changes),
+            StandardButton(
+                text = stringResource(Res.string.save_changes),
                 onClick = { scope.launch { state.save(io) } },
                 enabled = state.isDirty && !state.isWriting,
             )
             if (onClose != null) {
                 Box(Modifier.width(1.dp).height(20.dp).background(scheme.outlineVariant))
-                QuietButton(stringResource(Res.string.done), onClick = onClose)
+                StandardButton(
+                    text = stringResource(Res.string.done),
+                    onClick = onClose,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
-    }
-}
-
-@Composable
-private fun SearchField(value: String, onChange: (String) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        Modifier.width(236.dp)
-            .height(LibraryMetrics.control)
-            .clip(AppShape(LibraryMetrics.radius))
-            .background(scheme.surfaceContainerHigh)
-            .border(1.dp, scheme.outlineVariant, AppShape(LibraryMetrics.radius))
-            .padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            Icons.Default.Search,
-            null,
-            tint = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-            modifier = Modifier.size(13.dp),
-        )
-        Spacer(Modifier.width(7.dp))
-        PlainTextField(
-            value = value,
-            onValueChange = onChange,
-            placeholder = stringResource(Res.string.search_placeholder),
-            modifier = Modifier.weight(1f),
-        )
     }
 }
 
 @Composable
 private fun SongBookFilter(state: SongLibraryState, onNewBook: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val label = when (val book = state.view.songbook) {
-        null -> stringResource(Res.string.all_song_books)
-        "" -> stringResource(Res.string.no_song_book)
-        else -> book
-    }
-    LibraryDropdown(label = label, highlighted = state.view.songbook != null, menuWidth = 250.dp) { close ->
-        MenuRow(
-            stringResource(Res.string.all_song_books),
-            selected = state.view.songbook == null,
-            count = state.songs.size,
-        ) {
-            state.view = state.view.copy(songbook = null)
-            close()
-        }
-        MenuRow(
-            stringResource(Res.string.no_song_book),
-            selected = state.view.songbook == "",
-            count = state.counts[""] ?: 0,
-        ) {
-            state.view = state.view.copy(songbook = "")
-            close()
-        }
-        MenuDivider()
+    val all = stringResource(Res.string.all_song_books)
+    val none = stringResource(Res.string.no_song_book)
+    val newBook = stringResource(Res.string.new_song_book_menu)
+    val entries = buildList {
+        add(MenuEntry.Item(ALL_BOOKS_KEY, all, count = state.songs.size.toString()))
+        add(MenuEntry.Item(NO_BOOK_KEY, none, count = (state.counts[""] ?: 0).toString()))
+        add(MenuEntry.Divider)
         state.songbooks.forEach { book ->
-            MenuRow(book, selected = state.view.songbook == book, count = state.counts[book] ?: 0) {
-                state.view = state.view.copy(songbook = book)
-                close()
-            }
+            add(MenuEntry.Item(BOOK_KEY_PREFIX + book, book, count = (state.counts[book] ?: 0).toString()))
         }
-        MenuDivider()
-        MenuRow(
-            label = stringResource(Res.string.new_song_book_menu),
-            accent = true,
-            leading = { Icon(Icons.Default.Add, null, tint = scheme.primary, modifier = Modifier.size(11.dp)) },
-        ) {
-            close()
-            onNewBook()
-        }
+        add(MenuEntry.Divider)
+        add(MenuEntry.Item(NEW_BOOK_KEY, newBook))
     }
+    val selected = when (val book = state.view.songbook) {
+        null -> ALL_BOOKS_KEY
+        "" -> NO_BOOK_KEY
+        else -> BOOK_KEY_PREFIX + book
+    }
+    Dropdown(
+        entries = entries,
+        selectedKey = selected,
+        onSelect = { key ->
+            when (key) {
+                NEW_BOOK_KEY -> onNewBook()
+                ALL_BOOKS_KEY -> state.view = state.view.copy(songbook = null)
+                NO_BOOK_KEY -> state.view = state.view.copy(songbook = "")
+                else -> state.view = state.view.copy(songbook = key.removePrefix(BOOK_KEY_PREFIX))
+            }
+        },
+        modifier = Modifier.width(210.dp),
+    )
 }
 
 @Composable
 private fun ColumnsMenu(state: SongLibraryState) {
-    val scheme = MaterialTheme.colorScheme
-    LibraryDropdown(
-        label = stringResource(Res.string.columns),
-        highlighted = state.hiddenColumns != DEFAULT_HIDDEN_COLUMNS || !state.showDuration || state.showOrder,
-        menuWidth = 224.dp,
-        leading = {
-            Icon(Icons.Default.ViewColumn, null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(13.dp))
-        },
-    ) { _ ->
-        MenuRow(stringResource(Res.string.columns_show_all), accent = true) { state.showAllColumns() }
-        MenuDivider()
-        // In the grid's own order: the number, then the title, then the rest.
-        val (number, rest) = state.availableColumns.partition { it == SongField.NUMBER }
-        number.forEach { ColumnToggle(state, it) }
-        // The title is always shown: a row identified only by its number is unreadable.
-        MenuRow(
-            label = columnLabel(SongField.TITLE),
-            leading = { LibraryCheckbox(checked = true) },
-            trailing = {
-                Text(
-                    stringResource(Res.string.columns_always),
-                    style = LibraryType.columnHead,
-                    color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-                )
-            },
-            onClick = null,
+    var open by remember { mutableStateOf(false) }
+    val customized = state.hiddenColumns != DEFAULT_HIDDEN_COLUMNS || !state.showDuration || state.showOrder
+    MenuAnchorBox { menuMaxHeight ->
+        StandardButton(
+            text = stringResource(Res.string.columns),
+            onClick = { open = true },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = if (customized) ButtonIntent.Default else ButtonIntent.Neutral,
+            icon = rememberVectorPainter(Icons.Default.ViewColumn),
         )
-        rest.forEach { ColumnToggle(state, it) }
-        MenuRow(
-            label = stringResource(Res.string.column_duration),
-            leading = { LibraryCheckbox(checked = state.showDuration) },
-        ) { state.toggleDuration() }
-        MenuRow(
-            label = stringResource(Res.string.column_order),
-            leading = { LibraryCheckbox(checked = state.showOrder) },
-        ) { state.toggleOrder() }
+        if (open) {
+            LibraryPopup(width = 224.dp, maxHeight = menuMaxHeight, onDismiss = { open = false }) {
+                StandardButton(
+                    text = stringResource(Res.string.columns_show_all),
+                    onClick = { state.showAllColumns() },
+                    modifier = Modifier.fillMaxWidth(),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                MenuDivider()
+                // In the grid's own order: the number, then the title, then the rest.
+                val (number, rest) = state.availableColumns.partition { it == SongField.NUMBER }
+                number.forEach { ColumnToggle(state, it) }
+                // The title is always shown: a row identified only by its number is unreadable.
+                Checkbox(
+                    checked = true,
+                    onCheckedChange = {},
+                    label = columnLabel(SongField.TITLE),
+                    modifier = Modifier.fillMaxWidth(),
+                    trailing = stringResource(Res.string.columns_always),
+                    compact = true,
+                    enabled = false,
+                )
+                rest.forEach { ColumnToggle(state, it) }
+                Checkbox(
+                    checked = state.showDuration,
+                    onCheckedChange = { state.toggleDuration() },
+                    label = stringResource(Res.string.column_duration),
+                    modifier = Modifier.fillMaxWidth(),
+                    compact = true,
+                )
+                Checkbox(
+                    checked = state.showOrder,
+                    onCheckedChange = { state.toggleOrder() },
+                    label = stringResource(Res.string.column_order),
+                    modifier = Modifier.fillMaxWidth(),
+                    compact = true,
+                )
+            }
+        }
     }
 }
 
 @Composable
 private fun ColumnToggle(state: SongLibraryState, field: SongField) {
-    MenuRow(
+    Checkbox(
+        checked = field !in state.hiddenColumns,
+        onCheckedChange = { state.toggleColumn(field) },
         label = columnLabel(field),
-        leading = { LibraryCheckbox(checked = field !in state.hiddenColumns) },
-    ) { state.toggleColumn(field) }
+        modifier = Modifier.fillMaxWidth(),
+        compact = true,
+    )
 }
+
+private const val ALL_BOOKS_KEY = "all"

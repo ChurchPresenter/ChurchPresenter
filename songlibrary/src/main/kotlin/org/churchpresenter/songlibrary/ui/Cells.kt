@@ -1,19 +1,10 @@
 package org.churchpresenter.songlibrary.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -39,6 +29,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_menu
 import org.churchpresenter.songlibrary.generated.resources.no_song_book
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
 
 /**
  * A cell that is text until it is clicked, and a field while it is being typed in.
@@ -84,25 +77,20 @@ fun EditableCell(value: String, strong: Boolean = false, onCommit: (String) -> U
     }
 
     Box(
-        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = 4.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = 4.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        PlainTextField(
+        TextField(
             value = draft,
             onValueChange = { draft = it },
-            style = if (strong) LibraryType.bodyStrong else LibraryType.body,
             modifier = Modifier.fillMaxWidth()
-                .clip(AppShape(6.dp))
-                .background(scheme.background)
-                .border(1.5.dp, scheme.primary, AppShape(6.dp))
-                .padding(horizontal = 6.dp, vertical = 5.dp),
-            textModifier = Modifier.focusRequester(focus)
+                .focusRequester(focus)
                 // Only once it HAS been focused. `onFocusChanged` also fires as the modifier
                 // attaches, unfocused, before the LaunchedEffect below has asked for focus --
                 // committing on that one closed the field on the frame it opened, so clicking a
                 // cell flashed a box and put the text straight back.
                 .onFocusChanged { state ->
-                    if (state.isFocused) everFocused = true else if (everFocused && editing) commit()
+                    if (state.hasFocus) everFocused = true else if (everFocused && editing) commit()
                 }
                 .onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -139,55 +127,59 @@ fun SongbookCell(
     onPick: (String) -> Unit,
     onNewBook: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    var open by remember { mutableStateOf(false) }
-    MenuAnchorBox { menuMaxHeight ->
-        Row(
-            Modifier.fillMaxWidth()
-                .height(LibraryMetrics.rowHeight)
-                .clickable { open = true }
-                .padding(start = 8.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                value.ifBlank { stringResource(Res.string.no_song_book) },
-                style = LibraryType.body,
-                color =
-                    if (value.isBlank()) scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA) else scheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            Box(Modifier.weight(1f))
-            Icon(
-                Icons.Default.ArrowDropDown,
-                null,
-                tint = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-                modifier = Modifier.size(13.dp),
-            )
-        }
-        if (open) {
-            LibraryPopup(width = 250.dp, maxHeight = menuMaxHeight, onDismiss = { open = false }) {
-                MenuRow(stringResource(Res.string.no_song_book), selected = value.isBlank()) {
-                    onPick("")
-                    open = false
-                }
-                songbooks.forEach { book ->
-                    MenuRow(book, selected = book == value) {
-                        onPick(book)
-                        open = false
-                    }
-                }
-                MenuDivider()
-                MenuRow(
-                    label = stringResource(Res.string.new_song_book_menu),
-                    accent = true,
-                    leading = { Icon(Icons.Default.Add, null, tint = scheme.primary, modifier = Modifier.size(11.dp)) },
-                ) {
-                    open = false
-                    onNewBook()
-                }
-            }
-        }
+    Box(
+        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = 4.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        SongbookDropdown(
+            value = value,
+            songbooks = songbooks,
+            onPick = onPick,
+            modifier = Modifier.fillMaxWidth(),
+            onNewBook = onNewBook,
+        )
     }
 }
+
+/**
+ * A pick of one song book, or none; with [onNewBook], a last line that asks for a new one.
+ *
+ * Each book's key is prefixed, so a book named like one of the fixed keys is still that book.
+ */
+@Composable
+internal fun SongbookDropdown(
+    value: String,
+    songbooks: List<String>,
+    onPick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onNewBook: (() -> Unit)? = null,
+) {
+    val none = stringResource(Res.string.no_song_book)
+    val newBook = stringResource(Res.string.new_song_book_menu)
+    val entries = buildList {
+        add(MenuEntry.Item(NO_BOOK_KEY, none))
+        songbooks.forEach { add(MenuEntry.Item(BOOK_KEY_PREFIX + it, it)) }
+        if (onNewBook != null) {
+            add(MenuEntry.Divider)
+            add(MenuEntry.Item(NEW_BOOK_KEY, newBook))
+        }
+    }
+    Dropdown(
+        entries = entries,
+        selectedKey = if (value.isBlank()) NO_BOOK_KEY else BOOK_KEY_PREFIX + value,
+        onSelect = { key ->
+            when (key) {
+                NEW_BOOK_KEY -> onNewBook?.invoke()
+                NO_BOOK_KEY -> onPick("")
+                else -> onPick(key.removePrefix(BOOK_KEY_PREFIX))
+            }
+        },
+        modifier = modifier,
+        enabled = enabled,
+    )
+}
+
+internal const val NO_BOOK_KEY = "none"
+internal const val NEW_BOOK_KEY = "new"
+internal const val BOOK_KEY_PREFIX = "book:"

@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Add the %1$s text for %2$s…</string>
     <string name="compare_all_good">Every section lines up across the languages shown.</string>
     <string name="compare_footer_hint">Lines pair one-to-one on screen, so each translation should have the same number of lines per section.</string>
+    <string name="clear_search">Clear search</string>
+    <string name="close">Close</string>
+    <string name="select_all_songs">Select all songs</string>
+    <string name="select_song">Select %1$s</string>
 </resources>
