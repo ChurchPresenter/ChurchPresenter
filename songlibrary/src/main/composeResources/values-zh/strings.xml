@@ -87,4 +87,8 @@
     <string name="compare_placeholder">为 %2$s 添加%1$s文本…</string>
     <string name="compare_all_good">所显示语言中的每个段落均已对应。</string>
     <string name="compare_footer_hint">屏幕上的歌词逐行一一对应，因此每种译文在每个段落中的行数应相同。</string>
+    <string name="clear_search">清除搜索</string>
+    <string name="close">关闭</string>
+    <string name="select_all_songs">选择所有歌曲</string>
+    <string name="select_song">选择 %1$s</string>
 </resources>

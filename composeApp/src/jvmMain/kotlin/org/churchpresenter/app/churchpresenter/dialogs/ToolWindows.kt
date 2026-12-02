@@ -151,7 +151,8 @@ fun SongLibraryWindow(
     // No locale plumbing here: the window's strings are Compose resources now, and the app already
     // sets the JVM default locale when the language changes — which is what picks values-xx.
     LaunchedEffect(Unit) { UsageEvents.recordOncePerRun(UsageEvent.SONG_LIBRARY_OPENED) }
-    frame(ToolWindowSpec(stringResource(Res.string.open_song_library), DpSize(1420.dp, 880.dp), onClose)) {
+    val title = stringResource(Res.string.open_song_library)
+    frame(ToolWindowSpec(title, DpSize(1420.dp, 880.dp), onClose, maximized = true)) {
         AppWindowRoot(theme = theme) {
             SongLibraryApp(
                 libraryFolder = File(songStorageDirectory),

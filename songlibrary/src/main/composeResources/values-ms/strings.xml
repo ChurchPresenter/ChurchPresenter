@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Tambah teks %1$s untuk %2$s…</string>
     <string name="compare_all_good">Setiap bahagian sejajar merentas bahasa yang ditunjukkan.</string>
     <string name="compare_footer_hint">Baris dipadankan satu dengan satu pada skrin, jadi setiap terjemahan patut mempunyai bilangan baris yang sama bagi setiap bahagian.</string>
+    <string name="clear_search">Kosongkan carian</string>
+    <string name="close">Tutup</string>
+    <string name="select_all_songs">Pilih semua lagu</string>
+    <string name="select_song">Pilih %1$s</string>
 </resources>

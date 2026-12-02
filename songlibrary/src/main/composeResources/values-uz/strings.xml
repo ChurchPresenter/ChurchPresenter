@@ -87,4 +87,8 @@
     <string name="compare_placeholder">%2$s uchun %1$s matnini qoʻshing…</string>
     <string name="compare_all_good">Koʻrsatilgan tillarda har bir boʻlim mos keladi.</string>
     <string name="compare_footer_hint">Ekranda qatorlar birma-bir juftlanadi, shuning uchun har bir tarjimada har bir boʻlimdagi qatorlar soni bir xil boʻlishi kerak.</string>
+    <string name="clear_search">Qidiruvni tozalash</string>
+    <string name="close">Yopish</string>
+    <string name="select_all_songs">Barcha qoʻshiqlarni tanlash</string>
+    <string name="select_song">%1$s ni tanlash</string>
 </resources>

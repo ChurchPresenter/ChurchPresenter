@@ -87,4 +87,8 @@
     <string name="compare_placeholder">%2$s の %1$s テキストを追加…</string>
     <string name="compare_all_good">表示中のすべての言語で、すべてのセクションが一致しています。</string>
     <string name="compare_footer_hint">画面上では行が 1 対 1 で対応するため、各翻訳はセクションごとに同じ行数にする必要があります。</string>
+    <string name="clear_search">検索をクリア</string>
+    <string name="close">閉じる</string>
+    <string name="select_all_songs">すべての曲を選択</string>
+    <string name="select_song">%1$s を選択</string>
 </resources>

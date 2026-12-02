@@ -87,4 +87,8 @@
     <string name="compare_placeholder">%2$s için %1$s metnini ekleyin…</string>
     <string name="compare_all_good">Gösterilen dillerde her bölüm örtüşüyor.</string>
     <string name="compare_footer_hint">Satırlar ekranda bire bir eşleşir, bu yüzden her çevirinin her bölümde aynı sayıda satırı olmalıdır.</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="close">Kapat</string>
+    <string name="select_all_songs">Tüm ilahileri seç</string>
+    <string name="select_song">%1$s seç</string>
 </resources>

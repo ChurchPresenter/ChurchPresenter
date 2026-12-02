@@ -87,4 +87,8 @@
     <string name="compare_placeholder">ເພີ່ມຂໍ້ຄວາມ %1$s ສຳລັບ %2$s…</string>
     <string name="compare_all_good">ທຸກພາກສ່ວນກົງກັນໃນທຸກພາສາທີ່ສະແດງ.</string>
     <string name="compare_footer_hint">ແຖວຈະຈັບຄູ່ກັນແບບໜຶ່ງຕໍ່ໜຶ່ງເທິງໜ້າຈໍ, ສະນັ້ນແຕ່ລະຄຳແປຄວນມີຈຳນວນແຖວເທົ່າກັນໃນແຕ່ລະພາກສ່ວນ.</string>
+    <string name="clear_search">ລຶບການຄົ້ນຫາ</string>
+    <string name="close">ປິດ</string>
+    <string name="select_all_songs">ເລືອກເພງທັງໝົດ</string>
+    <string name="select_song">ເລືອກ %1$s</string>
 </resources>

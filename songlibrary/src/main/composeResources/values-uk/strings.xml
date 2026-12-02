@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Додайте текст мовою «%1$s» для «%2$s»…</string>
     <string name="compare_all_good">Кожен розділ збігається в усіх показаних мовах.</string>
     <string name="compare_footer_hint">На екрані рядки йдуть у парі один до одного, тому кожен переклад повинен мати однакову кількість рядків у кожному розділі.</string>
+    <string name="clear_search">Очистити пошук</string>
+    <string name="close">Закрити</string>
+    <string name="select_all_songs">Вибрати всі пісні</string>
+    <string name="select_song">Вибрати %1$s</string>
 </resources>

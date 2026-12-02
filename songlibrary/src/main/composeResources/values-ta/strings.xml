@@ -87,4 +87,8 @@
     <string name="compare_placeholder">%2$s க்கான %1$s உரையைச் சேர்…</string>
     <string name="compare_all_good">காட்டப்படும் மொழிகளுக்கு இடையே ஒவ்வொரு பகுதியும் பொருந்துகிறது.</string>
     <string name="compare_footer_hint">திரையில் வரிகள் ஒன்றுக்கு ஒன்றாக இணைக்கப்படுவதால், ஒவ்வொரு மொழிபெயர்ப்பிலும் ஒவ்வொரு பகுதிக்கும் ஒரே எண்ணிக்கையிலான வரிகள் இருக்க வேண்டும்.</string>
+    <string name="clear_search">தேடலை அழி</string>
+    <string name="close">மூடு</string>
+    <string name="select_all_songs">எல்லா பாடல்களையும் தேர்ந்தெடு</string>
+    <string name="select_song">%1$s ஐத் தேர்ந்தெடு</string>
 </resources>

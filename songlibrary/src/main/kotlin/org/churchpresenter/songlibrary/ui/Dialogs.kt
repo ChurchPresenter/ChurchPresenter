@@ -2,7 +2,6 @@ package org.churchpresenter.songlibrary.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,8 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
@@ -66,8 +63,18 @@ import org.churchpresenter.songlibrary.generated.resources.new_song_book
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_assign
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_placeholder
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_subhead
-import org.churchpresenter.songlibrary.generated.resources.no_song_book
 import org.churchpresenter.songlibrary.generated.resources.song_count
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.songlibrary.generated.resources.close
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * The panel every dialog in this window is: an icon, a title and a line under it, a body, and a
@@ -108,15 +115,13 @@ fun LibraryDialog(
                     Text(title, style = LibraryType.bodyStrong, color = scheme.onSurface)
                     Text(subtitle, style = LibraryType.small, color = scheme.onSurfaceVariant)
                 }
-                Box(
-                    Modifier.size(28.dp)
-                        .clip(AppShape(7.dp))
-                        .background(scheme.surfaceContainerHigh)
-                        .clickable(onClick = onDismiss),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Default.Close, null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(12.dp))
-                }
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.close),
+                    onClick = onDismiss,
+                    size = IconButtonSize.Small,
+                    intent = ButtonIntent.Neutral,
+                )
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.outlineVariant))
             Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) { body() }
@@ -150,7 +155,6 @@ fun NewSongBookDialog(
     onDismiss: () -> Unit,
     onCreate: (name: String, assignSelected: Boolean) -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
     var name by remember { mutableStateOf("") }
     var assign by remember { mutableStateOf(selectedCount > 0) }
     val trimmed = name.trim().trim('/')
@@ -164,67 +168,34 @@ fun NewSongBookDialog(
         subtitle = stringResource(Res.string.new_song_book_subhead),
         onDismiss = onDismiss,
         footer = {
-            QuietButton(stringResource(Res.string.cancel), onClick = onDismiss)
-            PrimaryButton(stringResource(Res.string.create), onClick = { onCreate(trimmed, assign) }, enabled = valid)
+            CancelButton(onDismiss)
+            StandardButton(
+                text = stringResource(Res.string.create),
+                onClick = { onCreate(trimmed, assign) },
+                enabled = valid,
+            )
         },
     ) {
-        Text(
-            stringResource(Res.string.name).uppercase(),
-            style = LibraryType.columnHead,
-            color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
+        TextField(
+            value = name,
+            onValueChange = { name = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(Res.string.name),
+            placeholder = stringResource(Res.string.new_song_book_placeholder),
+            error = when {
+                clash -> stringResource(Res.string.new_song_book_exists)
+                invalid -> stringResource(Res.string.new_song_book_invalid)
+                else -> null
+            },
         )
-        Spacer(Modifier.height(6.dp))
-        Box(
-            Modifier.fillMaxWidth()
-                .height(36.dp)
-                .clip(AppShape(LibraryMetrics.radius))
-                .background(scheme.background)
-                .border(
-                    1.dp,
-                    if (clash || invalid) scheme.error else scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA),
-                    AppShape(LibraryMetrics.radius),
-                )
-                .padding(horizontal = 11.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            PlainTextField(
-                value = name,
-                onValueChange = { name = it },
-                placeholder = stringResource(Res.string.new_song_book_placeholder),
-            )
-        }
-        if (clash || invalid) {
-            Spacer(Modifier.height(6.dp))
-            Text(
-                if (clash) stringResource(Res.string.new_song_book_exists)
-                else stringResource(Res.string.new_song_book_invalid),
-                style = LibraryType.small,
-                color = scheme.error,
-            )
-        }
         if (selectedCount > 0) {
             Spacer(Modifier.height(10.dp))
-            Row(
-                Modifier.fillMaxWidth()
-                    .clip(AppShape(LibraryMetrics.radius))
-                    .background(scheme.primary.copy(alpha = ACCENT_SURFACE_ALPHA))
-                    .border(
-                        1.dp,
-                        scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA),
-                        AppShape(LibraryMetrics.radius),
-                    )
-                    .clickable { assign = !assign }
-                    .padding(horizontal = 11.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.dp),
-            ) {
-                LibraryCheckbox(checked = assign)
-                Text(
-                    stringResource(Res.string.new_song_book_assign, selectedCount),
-                    style = LibraryType.body,
-                    color = scheme.primary,
-                )
-            }
+            Checkbox(
+                checked = assign,
+                onCheckedChange = { assign = it },
+                label = stringResource(Res.string.new_song_book_assign, selectedCount),
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
@@ -263,9 +234,9 @@ fun BatchEditDialog(
                 style = LibraryType.small,
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
             )
-            QuietButton(stringResource(Res.string.cancel), onClick = onDismiss)
-            PrimaryButton(
-                stringResource(Res.string.batch_edit_apply, count),
+            CancelButton(onDismiss)
+            StandardButton(
+                text = stringResource(Res.string.batch_edit_apply, count),
                 onClick = { onApply(chosen) },
                 enabled = chosen.isNotEmpty(),
             )
@@ -285,102 +256,27 @@ fun BatchEditDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(11.dp),
             ) {
-                Row(
-                    Modifier.width(126.dp).clickable { ticked[field] = !on },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
-                ) {
-                    LibraryCheckbox(checked = on)
-                    Text(
-                        batchLabel(field),
-                        style = LibraryType.bodyStrong,
-                        color = if (on) scheme.onSurface else scheme.onSurfaceVariant,
-                    )
-                }
+                Checkbox(
+                    checked = on,
+                    onCheckedChange = { ticked[field] = it },
+                    label = batchLabel(field),
+                    modifier = Modifier.width(126.dp),
+                )
                 if (field == SongField.SONGBOOK) {
-                    BatchSongbookField(
+                    SongbookDropdown(
                         value = values[field].orEmpty(),
                         songbooks = songbooks,
-                        enabled = on,
                         onPick = { values[field] = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = on,
                     )
                 } else {
-                    Box(
-                        Modifier.fillMaxWidth()
-                            .height(32.dp)
-                            .clip(AppShape(8.dp))
-                            .background(if (on) scheme.background else scheme.surfaceContainer)
-                            .border(
-                                1.dp,
-                                if (on) scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA)
-                                else scheme.onSurface.copy(alpha = HAIRLINE_ALPHA),
-                                AppShape(8.dp),
-                            )
-                            .padding(horizontal = 10.dp),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        if (on) {
-                            PlainTextField(values[field].orEmpty(), { values[field] = it })
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun BatchSongbookField(
-    value: String,
-    songbooks: List<String>,
-    enabled: Boolean,
-    onPick: (String) -> Unit,
-) {
-    val scheme = MaterialTheme.colorScheme
-    var open by remember { mutableStateOf(false) }
-    MenuAnchorBox(Modifier.fillMaxWidth()) { menuMaxHeight ->
-        Row(
-            Modifier.fillMaxWidth()
-                .height(32.dp)
-                .clip(AppShape(8.dp))
-                .background(if (enabled) scheme.background else scheme.surfaceContainer)
-                .border(
-                    1.dp,
-                    if (enabled) scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA)
-                    else scheme.onSurface.copy(alpha = HAIRLINE_ALPHA),
-                    AppShape(8.dp),
-                )
-                .clickable(enabled = enabled) { open = true }
-                .padding(horizontal = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                value.ifBlank { stringResource(Res.string.no_song_book) },
-                style = LibraryType.body,
-                color = if (enabled) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            Spacer(Modifier.weight(1f))
-            Icon(
-                Icons.Default.ArrowDropDown,
-                null,
-                tint = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-                modifier = Modifier.size(13.dp),
-            )
-        }
-        if (open) {
-            LibraryPopup(width = 260.dp, maxHeight = menuMaxHeight, onDismiss = { open = false }) {
-                MenuRow(stringResource(Res.string.no_song_book), selected = value.isBlank()) {
-                    onPick("")
-                    open = false
-                }
-                songbooks.forEach { book ->
-                    MenuRow(book, selected = book == value) {
-                        onPick(book)
-                        open = false
-                    }
+                    TextField(
+                        value = values[field].orEmpty(),
+                        onValueChange = { values[field] = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = on,
+                    )
                 }
             }
         }
@@ -403,8 +299,12 @@ fun DeleteConfirmDialog(songs: List<SongItem>, onDismiss: () -> Unit, onConfirm:
         subtitle = stringResource(Res.string.delete_confirm_body),
         onDismiss = onDismiss,
         footer = {
-            QuietButton(stringResource(Res.string.cancel), onClick = onDismiss)
-            DangerButton(stringResource(Res.string.delete_confirm_action), onClick = onConfirm)
+            CancelButton(onDismiss)
+            StandardButton(
+                text = stringResource(Res.string.delete_confirm_action),
+                onClick = onConfirm,
+                intent = ButtonIntent.Critical,
+            )
         },
     ) {
         songs.take(DELETE_PREVIEW).forEach { song ->
@@ -426,21 +326,14 @@ fun DeleteConfirmDialog(songs: List<SongItem>, onDismiss: () -> Unit, onConfirm:
     }
 }
 
-/** The filled button for the one action that destroys something. */
 @Composable
-private fun DangerButton(label: String, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        Modifier.height(LibraryMetrics.control)
-            .clip(AppShape(LibraryMetrics.radius))
-            .background(scheme.errorContainer)
-            .border(1.dp, scheme.error, AppShape(LibraryMetrics.radius))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(label, style = LibraryType.button, color = scheme.onErrorContainer)
-    }
+private fun CancelButton(onDismiss: () -> Unit) {
+    StandardButton(
+        text = stringResource(Res.string.cancel),
+        onClick = onDismiss,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 private const val DELETE_PREVIEW = 6

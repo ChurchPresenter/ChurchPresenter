@@ -87,4 +87,8 @@
     <string name="compare_placeholder">เพิ่มข้อความ%1$sสำหรับ %2$s…</string>
     <string name="compare_all_good">ทุกท่อนตรงกันในทุกภาษาที่แสดง</string>
     <string name="compare_footer_hint">บนจอ บรรทัดจะจับคู่กันแบบหนึ่งต่อหนึ่ง ดังนั้นคำแปลแต่ละภาษาควรมีจำนวนบรรทัดเท่ากันในแต่ละท่อน</string>
+    <string name="clear_search">ล้างการค้นหา</string>
+    <string name="close">ปิด</string>
+    <string name="select_all_songs">เลือกเพลงทั้งหมด</string>
+    <string name="select_song">เลือก %1$s</string>
 </resources>
