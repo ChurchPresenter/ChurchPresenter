@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,6 +47,8 @@ import org.jetbrains.compose.resources.stringResource
 import java.lang.management.GarbageCollectorMXBean
 import java.lang.management.ManagementFactory
 import java.lang.management.MemoryMXBean
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val REFRESH_INTERVAL_MS = 1000L
@@ -194,10 +194,7 @@ internal fun MemoryMonitorDialogContent(
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(
-                progress = { usedFraction },
-                modifier = Modifier.fillMaxWidth().height(10.dp)
-            )
+            LinearProgress(progress = usedFraction, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
             StatRow(stringResource(Res.string.memory_monitor_used), formatMb(heapUsed))
             StatRow(stringResource(Res.string.memory_monitor_committed), formatMb(heapCommitted))
@@ -235,9 +232,10 @@ internal fun MemoryMonitorDialogContent(
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.height(8.dp))
-                RaisedButton(onClick = onForceGc) {
-                    Text(stringResource(Res.string.memory_monitor_force_gc))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.memory_monitor_force_gc),
+                    onClick = onForceGc,
+                )
             }
         }
     }

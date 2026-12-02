@@ -12,12 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,8 +51,6 @@ import org.churchpresenter.strings.generated.resources.shortcut_search_press_pro
 import org.churchpresenter.strings.generated.resources.shortcut_settings_reset_all
 import org.churchpresenter.strings.generated.resources.shortcut_unsaved_many
 import org.churchpresenter.strings.generated.resources.shortcut_unsaved_one
-import org.churchpresenter.strings.generated.resources.symbol_cancel
-import org.churchpresenter.strings.generated.resources.symbol_ok
 import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
@@ -67,6 +61,12 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
 import androidx.compose.runtime.Stable
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.clear
 
 /**
  * What the shortcut list is narrowed by. "Press key" mode filters by pressing a combination rather
@@ -236,23 +236,24 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
             LaunchedEffect(Unit) { pressFocus.requestFocus() }
         } else {
             SearchField(
-                value = filter.query,
-                onValueChange = { filter.query = it; filter.conflictsOnly = false },
+                query = filter.query,
+                onQueryChange = { filter.query = it; filter.conflictsOnly = false },
                 placeholder = stringResource(Res.string.shortcut_search_placeholder),
+                clearContentDescription = stringResource(Res.string.clear),
                 modifier = Modifier.weight(1f),
             )
         }
         // Toggling either way drops whatever the other mode had filtered by, so the list is
         // never narrowed by a filter the header is no longer showing.
-        RaisedFilterChip(
+        FilterChip(
+            label = stringResource(Res.string.shortcut_search_by_key),
             selected = filter.pressMode,
-            onClick = {
+            onSelectedChange = {
                 filter.pressMode = !filter.pressMode
                 filter.pressed = null
                 filter.query = ""
                 filter.conflictsOnly = false
             },
-            label = { Text(stringResource(Res.string.shortcut_search_by_key), maxLines = 1, softWrap = false) },
             modifier = Modifier.testTag(SHORTCUT_PRESS_MODE_TAG),
         )
         ConflictsFilterChip(
@@ -362,12 +363,13 @@ internal fun ShortcutsFooter(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.shortcut_settings_reset_all),
             onClick = onResetAll,
-            modifier = Modifier.testTag(SHORTCUT_RESET_ALL_TAG)
-        ) { Text(stringResource(Res.string.shortcut_settings_reset_all), maxLines = 1) }
-
+            modifier = Modifier.testTag(SHORTCUT_RESET_ALL_TAG),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         if (unsavedCount > 0) {
             Text(
                 text = if (unsavedCount == 1) {
@@ -383,22 +385,22 @@ internal fun ShortcutsFooter(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text("${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}")
-        }
-        KeyButton(
-            shape = AppShape(6.dp),
-            enabled = savable,
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.apply),
             onClick = onApply,
-        ) {
-            Text(stringResource(Res.string.apply))
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
+            hierarchy = ButtonHierarchy.Secondary,
             enabled = savable,
-            onClick = onOk
-        ) {
-            Text("${stringResource(Res.string.symbol_ok)} ${stringResource(Res.string.ok)}")
-        }
+        )
+        StandardButton(
+            text = stringResource(Res.string.ok),
+            onClick = onOk,
+            enabled = savable,
+        )
     }
 }

@@ -4,9 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +20,11 @@ import org.churchpresenter.strings.generated.resources.crash_feedback_message
 import org.churchpresenter.strings.generated.resources.crash_feedback_send
 import org.churchpresenter.strings.generated.resources.crash_feedback_title
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.foundation.layout.fillMaxWidth
 
 /**
  * Shown on the launch following an unexpected shutdown, inviting the user to describe
@@ -42,27 +45,35 @@ fun CrashFeedbackDialog(
             Column {
                 Text(stringResource(Res.string.crash_feedback_message))
                 Spacer(Modifier.height(12.dp))
-                SunkenOutlinedTextField(
+                TextField(
                     value = comment,
                     onValueChange = { comment = it },
-                    label = { Text(stringResource(Res.string.crash_feedback_comment_label)) }
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.crash_feedback_comment_label),
                 )
                 Spacer(Modifier.height(8.dp))
-                SunkenOutlinedTextField(
+                TextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text(stringResource(Res.string.crash_feedback_email_label)) }
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.crash_feedback_email_label),
                 )
             }
         },
         confirmButton = {
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.crash_feedback_send),
                 onClick = { onSend(comment.trim(), email.trim()) },
-                enabled = comment.isNotBlank()
-            ) { Text(stringResource(Res.string.crash_feedback_send)) }
+                enabled = comment.isNotBlank(),
+            )
         },
         dismissButton = {
-            GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.crash_feedback_dismiss)) }
+            StandardButton(
+                text = stringResource(Res.string.crash_feedback_dismiss),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }

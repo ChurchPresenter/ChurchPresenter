@@ -1,13 +1,8 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -15,8 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,12 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.contact_email_label
 import org.churchpresenter.strings.generated.resources.contact_error
@@ -52,16 +40,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.telemetry.TelemetryIdentity
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.TextField
 
 private const val SENT_CONFIRMATION_MS = 1500L
 
@@ -268,47 +254,27 @@ fun ContactUsDialogContent(
                         }
                     }
 
-                    SettingsTextField(
+                    TextField(
                         value = name,
                         onValueChange = onNameChange,
+                        modifier = Modifier.fillMaxWidth(),
                         label = stringResource(Res.string.contact_name_label),
-                        singleLine = true,
-                        fillWidth = true,
-                        modifier = Modifier.fillMaxWidth()
                     )
 
-                    SettingsTextField(
+                    TextField(
                         value = email,
                         onValueChange = onEmailChange,
+                        modifier = Modifier.fillMaxWidth(),
                         label = stringResource(Res.string.contact_email_label),
-                        singleLine = true,
-                        fillWidth = true,
-                        modifier = Modifier.fillMaxWidth()
                     )
 
-                    // Multi-line message box. Built inline (rather than via SettingsTextField)
-                    // so the fixed height applies to the text area itself and the caret starts
-                    // at the top-left — a labeled single-line field can't grow to a real box.
-                    Column {
-                        FieldLabel(stringResource(Res.string.contact_message_label))
-                        Spacer(modifier = Modifier.height(6.dp))
-                        BasicTextField(
-                            value = message,
-                            onValueChange = onMessageChange,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(140.dp)
-                                .sunken(AppShape(6.dp), elevationPalette())
-                                .hoverTint(AppShape(6.dp))
-                                .padding(horizontal = 9.dp, vertical = 7.dp),
-                            textStyle = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurface
-                            ),
-                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                            interactionSource = remember { MutableInteractionSource() }
-                        )
-                    }
+                    TextField(
+                        value = message,
+                        onValueChange = onMessageChange,
+                        modifier = Modifier.fillMaxWidth().height(MESSAGE_HEIGHT),
+                        label = stringResource(Res.string.contact_message_label),
+                        multiline = true,
+                    )
                 }
 
                 ContactUsStatus(status, sentText)
@@ -339,23 +305,7 @@ private fun FieldLabel(text: String) {
 
 @Composable
 private fun TypePill(label: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = AppShape(100.dp)
-    val borderColor = if (selected) MaterialTheme.colorScheme.primary
-                      else MaterialTheme.colorScheme.outlineVariant
-    Box(
-        modifier = Modifier
-            .clip(shape)
-            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
-            .border(1.dp, borderColor, shape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 6.dp)
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = FontWeight.Medium,
-            color = if (selected) MaterialTheme.colorScheme.onPrimary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
+    FilterChip(label = label, selected = selected, onSelectedChange = { onClick() })
 }
+
+private val MESSAGE_HEIGHT = 160.dp

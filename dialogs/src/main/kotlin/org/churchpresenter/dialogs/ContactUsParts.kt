@@ -9,12 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,9 +21,17 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.contact_open_browser
 import org.churchpresenter.strings.generated.resources.contact_send
 import org.churchpresenter.strings.generated.resources.contact_sending
-import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.telemetry.ContactReporter
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_copy
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 
 /**
  * What the send attempt has to say, if anything.
@@ -59,29 +63,40 @@ internal fun ContactUsActions(
 ) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         // Always available: fall back to the full web contact form in a browser.
-        GhostButton(shape = AppShape(6.dp), onClick = onOpenInBrowser) {
-            Text(stringResource(Res.string.contact_open_browser), style = MaterialTheme.typography.labelLarge)
-        }
+        StandardButton(
+            text = stringResource(Res.string.contact_open_browser),
+            onClick = onOpenInBrowser,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
         // And a way out when that browser opens where the operator cannot reach it: the operating
         // system picks the display, which on a two-screen setup is regularly the live output.
-        CopyLinkIconButton(url = ContactReporter.WEB_CONTACT_URL, onCopy = onCopyLink)
+        val copy = stringResource(Res.string.tooltip_copy_link)
+        Tooltip(copy) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_copy),
+                contentDescription = copy,
+                onClick = { onCopyLink(ContactReporter.WEB_CONTACT_URL) },
+                intent = ButtonIntent.Neutral,
+            )
+        }
 
         Spacer(modifier = Modifier.weight(1f))
 
-        GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text(stringResource(Res.string.cancel), style = MaterialTheme.typography.labelLarge)
-        }
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        RaisedButton(
-            shape = AppShape(6.dp),
-            enabled = canSend,
+        StandardButton(
+            text = stringResource(Res.string.contact_send),
             onClick = onSend,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-        ) {
-            Text(stringResource(Res.string.contact_send), style = MaterialTheme.typography.labelLarge)
-        }
+            enabled = canSend,
+        )
     }
 }
 
