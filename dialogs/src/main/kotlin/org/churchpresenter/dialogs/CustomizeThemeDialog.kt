@@ -433,11 +433,11 @@ private fun ThemeColorField(
     label: String,
     onChange: (String) -> Unit,
     enabled: Boolean,
-    modifier: Modifier = Modifier,
+    modifier: Modifier,
 ) {
     ColorField(
         color = cpTryParseHex(hex),
-        onColorChange = { picked -> picked?.let { onChange(cpColorToHex(it).uppercase()) } },
+        onColorChange = { onChange(hexOf(it)) },
         label = label,
         labels = ColorFieldLabels(
             pick = stringResource(Res.string.dialog_choose_color),

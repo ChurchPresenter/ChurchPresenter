@@ -2,6 +2,7 @@
 
 package org.churchpresenter.dialogs
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
@@ -55,21 +56,22 @@ class CustomizeThemeContentTest {
 
     private fun content(
         start: ThemeCustomizationChoice = initial,
-        maxUiScale: Float = UI_SCALES.last(),
+        maxUiScale: Float? = null,
         block: ComposeUiTest.(Result) -> Unit,
     ) = runComposeUiTest {
         val result = Result()
         setContent {
             ChurchPresenterTheme(ThemeMode.DARK) {
                 Box(Modifier.size(CUSTOMIZE_THEME_DIALOG_WIDTH, CUSTOMIZE_THEME_DIALOG_HEIGHT)) {
-                    CustomizeThemeContent(
-                        currentTheme = ThemeMode.OCEAN,
-                        initial = start,
-                        previewDensity = LocalDensity.current,
-                        onApply = { result.applied += it },
-                        onDismiss = { result.dismissed++ },
-                        maxUiScale = maxUiScale,
-                    )
+                    val density = LocalDensity.current
+                    val apply: (ThemeCustomizationChoice) -> Unit = { result.applied += it }
+                    val dismiss: () -> Unit = { result.dismissed++ }
+                    // Without a screen limit the window's own default applies, as it does in the app.
+                    if (maxUiScale == null) {
+                        CustomizeThemeContent(ThemeMode.OCEAN, start, density, apply, dismiss)
+                    } else {
+                        CustomizeThemeContent(ThemeMode.OCEAN, start, density, apply, dismiss, maxUiScale)
+                    }
                 }
             }
         }
@@ -103,6 +105,14 @@ class CustomizeThemeContentTest {
 
         assertEquals(listOf(initial.copy(dark = false)), result.applied)
         assertEquals(0, result.dismissed)
+    }
+
+    @Test
+    fun `the base can go back to dark`() = content(initial.copy(dark = false)) { result ->
+        click("Dark")
+        click("Apply")
+
+        assertEquals(listOf(initial), result.applied)
     }
 
     @Test
@@ -257,5 +267,11 @@ class CustomizeThemeContentTest {
         listOf("Amazing Grace", "How Great Thou Art", "Go Live", "Connected", "Connecting", "Failed").forEach {
             onAllNodes(hasText(it)).onFirst().assertExists()
         }
+    }
+
+    @Test
+    fun `a color field's pick is stored as upper-case hex, and no color as auto`() {
+        assertEquals("#AA3355", hexOf(Color(0xFFAA3355)))
+        assertEquals("", hexOf(null))
     }
 }
