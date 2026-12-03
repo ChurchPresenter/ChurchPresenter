@@ -28,7 +28,6 @@ import org.churchpresenter.lottiegen.model.LottieFont
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.components.TextStyleToggleButton
 import androidx.compose.material3.LocalContentColor
 import org.churchpresenter.theme.components.SegmentTrackItem
@@ -122,12 +121,11 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     }
     val text = previewTextOf(cfg, lang)
     val reference = previewReferenceOf(cfg, lang)
-    SettingsTextField(
+    TextField(
         value = text,
         onValueChange = { v -> viewModel.updateConfig { it.withPreviewText(lang, v) } },
         label = Strings.bandLabel("preview_text_1", kind).substringBefore(' '),
-        singleLine = false,
-        fillWidth = true,
+        multiline = true,
     )
     TextField(
         value = reference,
