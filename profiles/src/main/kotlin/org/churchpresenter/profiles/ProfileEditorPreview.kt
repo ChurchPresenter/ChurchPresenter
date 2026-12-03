@@ -2,14 +2,10 @@ package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenInFull
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,10 +41,13 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /**
  * What the Adjust handles can reach on the page being edited, pointed where its Text rows are --
@@ -194,16 +193,14 @@ internal fun EditorPreview(
 /** Larger: opens the preview across the whole window. */
 @Composable
 internal fun LargerKey(onClick: () -> Unit) {
-    KeyButton(
+    StandardButton(
+        text = stringResource(Res.string.profile_preview_larger),
         onClick = onClick,
-        modifier = Modifier.height(30.dp).testTag(PREVIEW_LARGER_TAG),
-        contentPadding = PaddingValues(horizontal = 10.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Icon(Icons.Filled.OpenInFull, contentDescription = null, modifier = Modifier.size(13.dp))
-            Text(stringResource(Res.string.profile_preview_larger), fontSize = 12.sp)
-        }
-    }
+        modifier = Modifier.testTag(PREVIEW_LARGER_TAG),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = rememberVectorPainter(Icons.Filled.OpenInFull),
+    )
 }
 
 /** Adjust on preview, and -- while it is on -- what the handles do. */
@@ -281,14 +278,14 @@ internal fun ResetPositionsKey(
     note: Boolean = true,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.profile_reset_positions),
             onClick = positions.onReset,
+            modifier = Modifier.testTag(RESET_POSITIONS_TAG),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
             enabled = positions.moved,
-            modifier = Modifier.height(if (note) 30.dp else 28.dp).testTag(RESET_POSITIONS_TAG),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-        ) {
-            Text(stringResource(Res.string.profile_reset_positions), fontSize = if (note) 12.sp else 11.sp)
-        }
+        )
         if (note) {
             Text(
                 stringResource(Res.string.profile_reset_positions_sub),

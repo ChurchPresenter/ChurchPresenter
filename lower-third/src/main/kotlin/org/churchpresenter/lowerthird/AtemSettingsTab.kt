@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,11 +19,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.strings.generated.resources.atem_downstream_keyer
 import org.churchpresenter.strings.generated.resources.atem_downstream_keyer_hint
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.CircularProgressIndicator
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.SettingsTextField
@@ -248,10 +245,14 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = if (isTesting) {
+                stringResource(Res.string.atem_status_connecting)
+            } else {
+                stringResource(Res.string.atem_test_connection)
+            },
             onClick = {
-                if (isTesting) return@RaisedButton
+                if (isTesting) return@StandardButton
                 isTesting = true
                 connectionStatus = null
                 connectionError = null
@@ -282,21 +283,9 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
                 }
             },
             enabled = host.isNotBlank() && !isTesting,
+            loading = isTesting,
             modifier = Modifier.guideTarget(GuideTargets.ATEM_TEST_CONNECTION),
-        ) {
-            if (isTesting) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp),
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-                Spacer(Modifier.width(8.dp))
-            }
-            Text(
-                if (isTesting) stringResource(Res.string.atem_status_connecting)
-                else stringResource(Res.string.atem_test_connection)
-            )
-        }
+        )
 
         val (statusText, statusColor) = when {
             isTesting ->

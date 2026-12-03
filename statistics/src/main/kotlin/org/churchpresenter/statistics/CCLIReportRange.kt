@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -133,8 +136,10 @@ internal fun ExportButton(
     export: (File) -> Boolean,
 ) {
     val coroutineScope = rememberCoroutineScope()
-    KeyButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = label,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
         onClick = {
             coroutineScope.launch {
                 val path = FileChooser.platformInstance.save(
@@ -146,7 +151,7 @@ internal fun ExportButton(
                 if (path != null) onExported(withContext(Dispatchers.IO) { export(path.toFile()) })
             }
         }
-    ) { Text(label) }
+    )
 }
 
 /** The quick periods, the year picker, and the From and To dates, with [filter] at the end of the date row. */

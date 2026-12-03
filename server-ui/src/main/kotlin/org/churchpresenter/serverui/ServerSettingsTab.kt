@@ -6,11 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -83,14 +81,15 @@ import org.churchpresenter.strings.generated.resources.server_stopped
 import org.churchpresenter.strings.generated.resources.server_url_interface
 import org.churchpresenter.strings.generated.resources.server_url_label
 import org.churchpresenter.strings.generated.resources.server_url_next_address
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.util.UUID
 import kotlin.math.roundToInt
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 @Composable
 fun ServerSettingsTab(
@@ -505,12 +504,12 @@ private fun ColumnScope.FileUploadSection(
 /** A key as tall as the labelled field beside it, so the row reads as one line. */
 @Composable
 private fun FieldHeightKey(text: String, onClick: () -> Unit) {
-    KeyButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
-        shape = AppShape(8.dp),
-        contentPadding = PaddingValues(horizontal = 14.dp),
-        modifier = Modifier.height(LABELLED_FIELD_HEIGHT),
-    ) { Text(text, style = MaterialTheme.typography.labelMedium) }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** About how many minutes of HD video [mb] megabytes hold, at roughly 140 MB a minute. */
@@ -518,8 +517,6 @@ internal fun hdVideoMinutes(mb: Int): Int = (mb / MB_PER_HD_MINUTE).roundToInt()
 
 private const val PORT_DIGITS = 5
 
-/** What `SettingsTextField` draws a labelled single-line field at. */
-private val LABELLED_FIELD_HEIGHT = 42.dp
 private const val MB_PER_HD_MINUTE = 140.0
 private val TWO_COLUMNS_FROM = 1100.dp
 private val CARD_GAP = 8.dp

@@ -3,7 +3,6 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -54,10 +53,11 @@ import org.churchpresenter.settings.mergeMember
 import org.churchpresenter.settings.resolveMerge
 import org.churchpresenter.settings.sideBySide
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private val MAP_HEIGHT = 120.dp
 
@@ -197,16 +197,14 @@ internal fun ProfileMergeCard(
         if (placeable) {
             SettingsWideRow {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    KeyButton(
+                    StandardButton(
+                        text = stringResource(Res.string.profile_merge_snap),
                         onClick = {
                             onMergeChange(OutputMerge(sideBySide(merge.tiles) { sizes[it]?.first }))
                         },
-                        shape = AppShape(7.dp),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                        modifier = Modifier.height(26.dp),
-                    ) {
-                        Text(stringResource(Res.string.profile_merge_snap), fontSize = 12.sp)
-                    }
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
             }
         }

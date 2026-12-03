@@ -6,13 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -24,7 +21,6 @@ import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -91,8 +87,6 @@ import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.RaisedRadioButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.elevationPalette
@@ -105,6 +99,10 @@ import java.io.File
 import java.net.URLEncoder
 import java.time.Instant
 import javax.swing.filechooser.FileNameExtensionFilter
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /**
  * Adding a computer, in two steps: its name and what it may do, then the join code to hand over --
@@ -199,9 +197,11 @@ private fun AddComputerForm(
         }
     }
     DialogFooter {
-        GhostButton(onClick = onCancel, shape = AppShape(8.dp)) {
-            Text(stringResource(Res.string.cancel), style = MaterialTheme.typography.labelLarge)
-        }
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onCancel,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         DialogPrimaryButton(
             text = stringResource(Res.string.calendar_computer_add_create),
             enabled = !working && name.isNotBlank(),
@@ -289,23 +289,15 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = CODE_LINES,
             )
-            val success = MaterialTheme.semantic.success
-            KeyButton(
-                shape = AppShape(8.dp),
-                contentPadding = COMPACT_PADDING,
-                modifier = Modifier.height(28.dp),
+            StandardButton(
+                text = stringResource(
+                    if (copied) Res.string.calendar_computer_copied else Res.string.calendar_computer_copy_code,
+                ),
                 onClick = { if (io.copy(code)) copied = true },
-            ) {
-                Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(13.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    stringResource(
-                        if (copied) Res.string.calendar_computer_copied else Res.string.calendar_computer_copy_code,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = if (copied) success else Color.Unspecified,
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = if (copied) ButtonIntent.Success else ButtonIntent.Neutral,
+                icon = rememberVectorPainter(Icons.Outlined.ContentCopy),
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WideKey(text = saveTitle, icon = Icons.Outlined.FolderOpen) {
@@ -410,9 +402,11 @@ internal fun JoinCalendarContent(
             }
         }
         DialogFooter {
-            GhostButton(onClick = onDismiss, shape = AppShape(8.dp)) {
-                Text(stringResource(Res.string.cancel), style = MaterialTheme.typography.labelLarge)
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
             DialogPrimaryButton(
                 text = stringResource(Res.string.calendar_join_join),
                 enabled = !working && parsed is JoinParse.Ok,

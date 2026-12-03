@@ -4,7 +4,6 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.strings.generated.resources.planning_center_import_button
 import org.churchpresenter.strings.generated.resources.cancel
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.minimumInteractiveComponentSize
 import org.churchpresenter.planningcenter.PcoItemType
@@ -16,11 +15,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,12 +30,13 @@ import androidx.compose.material.icons.filled.Label
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayCircle
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -116,17 +114,12 @@ Row(
         color = MaterialTheme.semantic.success
     )
     Spacer(Modifier.width(10.dp))
-    KeyButton(
+    StandardButton(
+        text = stringResource(Res.string.planning_center_disconnect),
         onClick = onDisconnect,
-        shape = AppShape(8.dp),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
-        modifier = Modifier.height(32.dp)
-    ) {
-        Text(
-            stringResource(Res.string.planning_center_disconnect),
-            style = MaterialTheme.typography.bodySmall
-        )
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 }
 
@@ -277,17 +270,10 @@ private fun RowScope.SongItemCells(
             strokeWidth = 2.dp
         )
     } else {
-        RaisedButton(
-            shape = AppShape(8.dp),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
-            modifier = Modifier.height(32.dp),
-            onClick = { onAddSong(pco) }
-        ) {
-            Text(
-                stringResource(Res.string.planning_center_import_add_song),
-                style = MaterialTheme.typography.labelMedium
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.planning_center_import_add_song),
+            onClick = { onAddSong(pco) },
+        )
     }
 }
 
@@ -465,29 +451,19 @@ internal fun PcoImportFooter(
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.cancel),
             onClick = onDismiss,
-            shape = AppShape(8.dp),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-            modifier = Modifier.padding(end = 8.dp)
-        ) {
-            Text(stringResource(Res.string.cancel))
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
-            enabled = !isImporting && canImport,
+            modifier = Modifier.padding(end = 8.dp),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.planning_center_import_button),
             onClick = onImport,
             modifier = Modifier.guideTarget(GuideTargets.PCO_IMPORT),
-        ) {
-            if (isImporting) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp),
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-                Spacer(Modifier.width(8.dp))
-            }
-            Text(stringResource(Res.string.planning_center_import_button))
-        }
+            enabled = !isImporting && canImport,
+            loading = isImporting,
+        )
     }
 }

@@ -3,8 +3,6 @@ package org.churchpresenter.serverui
 import androidx.compose.foundation.background
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.SolidColor
@@ -13,15 +11,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,7 +26,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -80,6 +73,9 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 @Composable
 internal fun CompanionTriggersCard(
@@ -268,31 +264,17 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
 /** Go Live in green joined to + Key in the accent: the row's main pair, as the design draws it. */
 @Composable
 private fun GoLiveSplit(onLive: () -> Unit, plusKey: String, keyName: String, onLiveKey: () -> Unit) {
-    val shape = AppShape(8.dp)
-    Row(modifier = Modifier.height(28.dp).clip(shape)) {
-        RaisedButton(
+    Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+        StandardButton(
+            text = stringResource(Res.string.companion_lt_copy_nokey),
             onClick = onLive,
-            shape = AppShape(0.dp),
-            contentPadding = PaddingValues(horizontal = 12.dp),
-            modifier = Modifier.fillMaxHeight(),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.semantic.success,
-                contentColor = MaterialTheme.semantic.onSuccess,
-            ),
-        ) {
-            Text(
-                stringResource(Res.string.companion_lt_copy_nokey),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-        Box(Modifier.width(1.dp).fillMaxHeight().background(Color.Black.copy(alpha = SEAM_ALPHA)))
-        RaisedButton(
+            intent = ButtonIntent.Success,
+        )
+        StandardButton(
+            text = plusKey,
             onClick = onLiveKey,
-            shape = AppShape(0.dp),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-            modifier = Modifier.fillMaxHeight().semantics { contentDescription = keyName },
-        ) { Text(plusKey, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold) }
+            modifier = Modifier.semantics { contentDescription = keyName },
+        )
     }
 }
 
@@ -350,16 +332,12 @@ private fun TakedownButtons(serverUrl: String, apiKey: String, copyText: (String
         CompactKey(stringResource(Res.string.companion_lt_copy_hide)) { copyText(lowerThirdHideUrl(serverUrl, apiKey)) }
     }
     HintTooltip(hint) {
-        // Outlined in red, the same height as its neighbour: a quiet button with a rim, not a raised one.
-        val error = MaterialTheme.colorScheme.error
-        GhostButton(
+        StandardButton(
+            text = stringResource(Res.string.tooltip_clear_display),
             onClick = { copyText(clearDisplayUrl(serverUrl, apiKey)) },
-            shape = AppShape(8.dp),
-            contentPadding = COMPACT_PADDING,
-            border = BorderStroke(1.dp, error.copy(alpha = OUTLINE_ALPHA)),
-            modifier = Modifier.height(COMPACT_ROW),
-            colors = ButtonDefaults.textButtonColors(contentColor = error),
-        ) { Text(stringResource(Res.string.tooltip_clear_display), style = MaterialTheme.typography.labelMedium) }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 
@@ -377,7 +355,4 @@ private class TriggerUrls(
 }
 
 private val LIST_MAX_HEIGHT = 440.dp
-private val COMPACT_ROW = 32.dp
 private const val HOVER_ALPHA = 0.06f
-private const val SEAM_ALPHA = 0.22f
-private const val OUTLINE_ALPHA = 0.45f
