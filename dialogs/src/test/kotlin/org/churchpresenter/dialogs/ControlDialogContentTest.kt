@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -168,7 +169,7 @@ class ControlDialogContentTest {
         waitForIdle()
         onNodeWithTag(ADD_ACTION_TAG).performClick()
         waitForIdle()
-        onNodeWithTag(ADD_TIMER_ACTION_TAG).performClick()
+        onNodeWithTag(ADD_TIMER_ACTION_TAG).performScrollTo().performClick()
         waitForIdle()
         onNodeWithTag(CONTROL_TRIGGER_SAVE_TAG).performClick()
         waitForIdle()
