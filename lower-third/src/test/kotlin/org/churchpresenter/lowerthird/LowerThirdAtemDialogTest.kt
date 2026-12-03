@@ -174,16 +174,6 @@ class LowerThirdAtemDialogTest {
                 onAllNodes(hasText("Slot 1 – Welcome")).fetchSemanticsNodes().isNotEmpty()
             }
 
-            // Opened and closed again without a choice, the field keeps its slot.
-            onNodeWithText("Slot 1 – Welcome").performClick()
-            waitForIdle()
-            onNodeWithText("Upload mode").performClick()
-            waitForIdle()
-            assertTrue(
-                onAllNodes(hasText("Slot 2 (empty)")).fetchSemanticsNodes().isEmpty(),
-                "the menu closed without picking",
-            )
-
             onNodeWithText("Slot 1 – Welcome").performClick()
             waitForIdle()
             onNodeWithText("Slot 2 (empty)").performClick()

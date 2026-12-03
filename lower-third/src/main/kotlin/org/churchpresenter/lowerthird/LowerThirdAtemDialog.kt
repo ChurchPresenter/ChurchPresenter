@@ -1,6 +1,8 @@
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.composables.LabeledRadioButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,16 +16,11 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,7 +53,6 @@ import org.churchpresenter.atem.formatAtemFps
 import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.semantic
-import org.churchpresenter.theme.components.AppExposedDropdownMenu
 
 /** The Send to ATEM dialog: mode, slot, clip capacity, and preparation and upload progress. */
 @Composable
@@ -218,39 +214,21 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                 }
             }
             atemSlots.isNotEmpty() -> {
-                var slotExpanded by remember { mutableStateOf(false) }
-                ExposedDropdownMenuBox(
-                    expanded = slotExpanded,
-                    onExpandedChange = { slotExpanded = !slotExpanded }
-                ) {
-                    SunkenOutlinedTextField(
-                        value = atemSlotLabel(atemSlot, atemSlots),
-                        onValueChange = {},
-                        readOnly = true,
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(slotExpanded) },
-                        singleLine = true,
-                        modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
-                    )
-                    AppExposedDropdownMenu(
-                        expanded = slotExpanded,
-                        onDismissRequest = { slotExpanded = false }
-                    ) {
-                        atemSlots.forEach { slot ->
-                            MenuItem(
-                                label = atemSlotLabel(slot.index, atemSlots),
-                                onClick = { atemSlot = slot.index; slotExpanded = false },
-                            )
-                        }
-                    }
-                }
+                Dropdown(
+                    entries = atemSlots.map { slot ->
+                        MenuEntry.Item(key = slot.index.toString(), label = atemSlotLabel(slot.index, atemSlots))
+                    },
+                    selectedKey = atemSlot.toString(),
+                    onSelect = { atemSlot = it.toInt() },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
             else -> {
                 // Manual entry fallback — displayed 1-based like ATEM Software Control
-                SunkenOutlinedTextField(
+                TextField(
                     value = (atemSlot + 1).toString(),
                     onValueChange = { it.toIntOrNull()?.let { v -> atemSlot = (v - 1).coerceAtLeast(0) } },
-                    singleLine = true,
-                    modifier = Modifier.width(100.dp)
+                    modifier = Modifier.width(100.dp),
                 )
                 val slotsErr = atemSlotsError
                 if (slotsErr != null) {
