@@ -179,6 +179,7 @@ internal fun ReportRangeHeader(
             val selectedYear = (range.activePeriod as? StatisticsPeriod.Year)?.year
             DropdownPicker(
                 buttonLabel = selectedYear?.toString() ?: stringResource(Res.string.stats_period_year),
+                selected = selectedYear?.toString().orEmpty(),
                 options = years.map { it.toString() },
                 modifier = Modifier.width(YEAR_PICKER_WIDTH).testTag(REPORT_YEAR_TAG),
                 onSelected = { idx -> onPeriod(StatisticsPeriod.Year(years[idx])) }
@@ -261,6 +262,7 @@ private fun LibraryPicker(
 ) {
     DropdownPicker(
         buttonLabel = label,
+        selected = label,
         options = listOf(allLabel) + groups.map { it.ifBlank { blankLabel } },
         modifier = Modifier.width(LIBRARY_PICKER_WIDTH).testTag(testTag),
         onSelected = { index -> onSelected(if (index == 0) null else groups[index - 1]) }
@@ -311,6 +313,7 @@ private fun DatePicker(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         DropdownPicker(
             buttonLabel = year.toString(),
+            selected = year.toString(),
             options = years,
             modifier = Modifier.width(YEAR_PICKER_WIDTH),
             onSelected = { idx -> onChanged(yearRange.first + idx, month, safeDay) }
@@ -319,11 +322,12 @@ private fun DatePicker(
             buttonLabel = monthsShort[month - 1],
             options = months,
             modifier = Modifier.width(MONTH_PICKER_WIDTH),
-            selectedIndex = month - 1,
+            selected = months[month - 1],
             onSelected = { idx -> onChanged(year, idx + 1, safeDay) }
         )
         DropdownPicker(
             buttonLabel = safeDay.toString(),
+            selected = safeDay.toString(),
             options = days,
             modifier = Modifier.width(DAY_PICKER_WIDTH),
             onSelected = { idx -> onChanged(year, month, idx + 1) }
@@ -335,14 +339,15 @@ private fun DatePicker(
 private fun DropdownPicker(
     buttonLabel: String,
     options: List<String>,
-    modifier: Modifier = Modifier,
-    selectedIndex: Int? = options.indexOf(buttonLabel).takeIf { it >= 0 },
+    modifier: Modifier,
+    // Keyed by the option itself: a label that is none of them (the "Year" prompt) shows as the placeholder.
+    selected: String,
     onSelected: (Int) -> Unit
 ) {
     Dropdown(
-        entries = options.mapIndexed { idx, opt -> MenuEntry.Item(idx.toString(), opt) },
-        selectedKey = selectedIndex?.toString(),
-        onSelect = { onSelected(it.toInt()) },
+        entries = options.map { MenuEntry.Item(it, it) },
+        selectedKey = selected,
+        onSelect = { onSelected(options.indexOf(it)) },
         modifier = modifier,
         placeholder = buttonLabel,
     )

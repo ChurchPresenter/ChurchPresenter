@@ -78,7 +78,10 @@ class CustomizeThemeContentTest {
     }
 
     private fun ComposeUiTest.click(text: String) {
-        onAllNodes(hasText(text) and hasClickAction()).onFirst().performClick()
+        val node = onAllNodes(hasText(text) and hasClickAction()).onFirst()
+        // The footer is outside the scrolling body, so only what can scroll is scrolled to.
+        runCatching { node.performScrollTo() }
+        node.performClick()
         waitForIdle()
     }
 
