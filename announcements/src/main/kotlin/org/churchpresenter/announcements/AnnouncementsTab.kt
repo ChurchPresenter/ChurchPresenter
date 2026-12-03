@@ -1,5 +1,7 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -331,20 +333,12 @@ internal fun AmPmToggle(isPm: Boolean, onToggle: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
     ) {
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
-        KeyButton(
+        StandardButton(
+            text = stringResource(if (isPm) Res.string.timer_pm else Res.string.timer_am),
             onClick = onToggle,
             modifier = Modifier.size(40.dp, ANNOUNCEMENT_WELL_HEIGHT),
-            shape = AppShape(10.dp),
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Text(
-                text = stringResource(if (isPm) Res.string.timer_pm else Res.string.timer_am),
-                style = MaterialTheme.typography.labelMedium,
-                maxLines = 1,
-                softWrap = false,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+        )
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
     }
 }
