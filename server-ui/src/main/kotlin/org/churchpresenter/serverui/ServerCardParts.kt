@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -37,10 +36,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 // The Server page's cards: one shell -- a tinted chip, the title, a line under it and the header's
 // own controls -- and the rows the cards are built from.
@@ -171,12 +172,13 @@ internal fun SplitKey(
 
 @Composable
 private fun SplitHalf(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    KeyButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
-        shape = AppShape(0.dp),
-        contentPadding = PaddingValues(horizontal = 10.dp),
-        modifier = modifier.fillMaxHeight(),
-    ) { Text(text, style = MaterialTheme.typography.labelMedium) }
+        modifier = modifier,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** One tab of a card's tab row: icon, label and count, underlined while selected. */

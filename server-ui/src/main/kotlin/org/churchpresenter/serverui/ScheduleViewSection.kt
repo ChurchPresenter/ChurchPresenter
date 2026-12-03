@@ -33,10 +33,9 @@ import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.schedule_view_description
 import org.churchpresenter.strings.generated.resources.schedule_view_qr_title
 import org.churchpresenter.strings.generated.resources.schedule_view_title
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 private const val DARK_LUMINANCE = 0.5f
 
@@ -112,9 +111,7 @@ internal fun ScheduleViewQrContent(url: String, onDismiss: () -> Unit) {
             SelectionContainer {
                 Text(url, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace))
             }
-            RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.close), style = MaterialTheme.typography.labelSmall)
-            }
+            StandardButton(text = stringResource(Res.string.close), onClick = onDismiss)
         }
     }
 }

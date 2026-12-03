@@ -41,8 +41,9 @@ import org.churchpresenter.settings.OutputStyleScope
 import org.churchpresenter.settings.overrideCount
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.withValueAt
-import org.churchpresenter.theme.components.GhostButton
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * Everything to the right of the profile list: the section list, the page of settings, and the
@@ -434,9 +435,19 @@ internal fun DeleteProfileDialog(
         },
         confirmButton = {
             if (userLabels.isEmpty()) {
-                GhostButton(onClick = onConfirm) { Text(stringResource(Res.string.ok)) }
+                StandardButton(
+                    text = stringResource(Res.string.ok),
+                    onClick = onConfirm,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         },
-        dismissButton = { GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = {
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        },
     )
 }

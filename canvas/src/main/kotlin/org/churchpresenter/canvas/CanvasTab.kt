@@ -14,9 +14,7 @@ import org.churchpresenter.sharedui.utils.LocalMainWindowState
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +48,9 @@ import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.canvas_layer_outside
 import org.churchpresenter.strings.generated.resources.canvas_layer_partly_outside
 import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 internal const val CANVAS_SCENE_LIST_WEIGHT = 0.4f
 internal const val CANVAS_SOURCE_LIST_WEIGHT = 0.6f
@@ -255,14 +256,19 @@ internal fun SingleLayoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> U
             Text(stringResource(Res.string.canvas_dual_layout_off_confirm), style = MaterialTheme.typography.bodyMedium)
         },
         confirmButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = onConfirm) {
-                Text(stringResource(Res.string.remove), color = MaterialTheme.colorScheme.error)
-            }
+            StandardButton(
+                text = stringResource(Res.string.remove),
+                onClick = onConfirm,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
     )
 }

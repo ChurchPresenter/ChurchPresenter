@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -70,15 +69,15 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.RaisedFilterChip
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private val DIALOG_SHAPE = AppShape(12.dp)
-private val BUTTON_SHAPE = AppShape(6.dp)
 private const val BANNER_FILL_ALPHA = 0.08f
 private const val BANNER_RIM_ALPHA = 0.28f
 
@@ -315,25 +314,19 @@ private fun DialogFooter(
     ) {
         Text(summary, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (overrideCount > 0) {
-            GhostButton(shape = BUTTON_SHAPE, onClick = onClear) { Text(stringResource(Res.string.book_names_clear)) }
+            StandardButton(
+                text = stringResource(Res.string.book_names_clear),
+                onClick = onClear,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         Spacer(Modifier.weight(1f))
-        GhostButton(
-            shape = BUTTON_SHAPE,
+        StandardButton(
+            text = stringResource(Res.string.cancel),
             onClick = onCancel,
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-        ) {
-            Text(stringResource(Res.string.cancel))
-        }
-        RaisedButton(
-            shape = BUTTON_SHAPE,
-            onClick = onSave,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-        ) {
-            Text(stringResource(Res.string.save))
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(text = stringResource(Res.string.save), onClick = onSave)
     }
 }

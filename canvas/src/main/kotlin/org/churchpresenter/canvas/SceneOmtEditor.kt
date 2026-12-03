@@ -30,12 +30,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.omt.OmtRuntimeStatus
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.DropdownSelector
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyCommitTextField
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /**
  * How many times the panel looks, a second apart, each time it opens or Refresh is pressed.
@@ -101,14 +100,12 @@ internal fun OmtProperties(
         looking = false
     }
 
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.canvas_ndi_refresh),
         onClick = { looks++ },
-        enabled = !looking,
         modifier = Modifier.fillMaxWidth(),
-        shape = AppShape(8.dp)
-    ) {
-        Text(stringResource(Res.string.canvas_ndi_refresh), style = MaterialTheme.typography.labelSmall)
-    }
+        enabled = !looking,
+    )
 
     val names = omtSourceChoices(discovered, source.sourceAddress)
     if (names.isEmpty()) {

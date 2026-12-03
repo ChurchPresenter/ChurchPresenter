@@ -71,11 +71,11 @@ import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 @Composable
 internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientManager: RemoteClientManager) {
@@ -376,9 +376,7 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
                     )
                 }
             }
-            RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.close), style = MaterialTheme.typography.labelSmall)
-            }
+            StandardButton(text = stringResource(Res.string.close), onClick = onDismiss)
         }
     }
 }
