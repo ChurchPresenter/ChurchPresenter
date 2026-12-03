@@ -32,6 +32,8 @@ import org.churchpresenter.hosanna.composables.model.MenuPositionProvider
  * @param modifier applied to the menu's list of lines.
  * @param alignEnd lines the menu's right edge up with the anchor's, for an anchor at the end of a row.
  * @param width a fixed width; the menu sizes itself to its widest line when null.
+ * @param maxHeight how tall the menu may grow before it scrolls.
+ * @param focusable whether the menu takes the keyboard; turn it off where a text field above it keeps typing.
  * @param content the menu's lines: [MenuItem], [MenuHeader] and [MenuDivider].
  */
 @Composable
@@ -41,6 +43,8 @@ fun Menu(
     modifier: Modifier = Modifier,
     alignEnd: Boolean = false,
     width: Dp? = null,
+    maxHeight: Dp = MenuDefaults.PopupMaxHeight,
+    focusable: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (!expanded) return
@@ -50,7 +54,7 @@ fun Menu(
     Popup(
         popupPositionProvider = remember(gap, alignEnd) { MenuPositionProvider(gap, alignEnd) },
         onDismissRequest = onDismiss,
-        properties = PopupProperties(focusable = true),
+        properties = PopupProperties(focusable = focusable),
     ) {
         AnimatedVisibility(
             visibleState = visible,
@@ -58,7 +62,7 @@ fun Menu(
                 slideInVertically(tween(MenuDefaults.OPEN_MILLIS)) { -slide },
         ) {
             MenuSurface(width) {
-                Box(Modifier.heightIn(max = MenuDefaults.MaxHeight)) {
+                Box(Modifier.heightIn(max = maxHeight)) {
                     Column(modifier.verticalScroll(rememberScrollState()), content = content)
                 }
             }

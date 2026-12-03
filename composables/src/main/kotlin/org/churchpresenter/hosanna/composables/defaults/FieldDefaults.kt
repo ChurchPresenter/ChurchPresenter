@@ -48,6 +48,7 @@ internal object MenuDefaults {
     val Check: Dp = 14.dp
     val Gap: Dp = 6.dp
     val MaxHeight: Dp = 314.dp
+    val PopupMaxHeight: Dp = 520.dp
     val MaxGrowWidth: Dp = 320.dp
     val KeyboardRing: Dp = 1.5.dp
     val HeaderTop: Dp = 10.dp
