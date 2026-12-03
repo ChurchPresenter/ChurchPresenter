@@ -1,5 +1,6 @@
 package org.churchpresenter.media.dialogs
 
+import org.churchpresenter.hosanna.composables.button.IconButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -312,9 +313,12 @@ private fun StockSourcePane(
                     keyboardActions = KeyboardActions(onSearch = { viewModel.search(apiKey) })
                 )
                 Spacer(Modifier.width(8.dp))
-                KeyIconButton(onClick = { viewModel.search(apiKey) }) {
-                    Icon(Icons.Default.Search, contentDescription = searchPlaceholder)
-                }
+                IconButton(
+                    icon = Icons.Default.Search,
+                    contentDescription = searchPlaceholder,
+                    onClick = { viewModel.search(apiKey) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
             Spacer(Modifier.height(12.dp))
 
@@ -503,14 +507,14 @@ private fun ApiKeyField(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
-                KeyIconButton(onClick = { showKey = !showKey }) {
-                    Icon(
-                        imageVector = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = stringResource(
+                IconButton(
+                    icon = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    contentDescription = stringResource(
                             if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key
-                        )
-                    )
-                }
+                        ),
+                    onClick = { showKey = !showKey },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         )
         Spacer(Modifier.width(8.dp))

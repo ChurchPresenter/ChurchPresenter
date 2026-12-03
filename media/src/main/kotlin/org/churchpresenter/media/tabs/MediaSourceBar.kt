@@ -5,6 +5,9 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.settings.BackgroundContent
 import java.io.File
 import org.churchpresenter.sharedui.composables.ActionIconButton
@@ -36,8 +39,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.lazy.items as lazyItems
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -374,14 +375,13 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
                     offset = DpOffset(0.dp, 4.dp),
                 )
             ) {
-                KeyIconButton(onClick = { RecentMediaFiles.clear() }, modifier = Modifier.size(20.dp)) {
-                    Icon(
-                        painterResource(IconRes.drawable.ic_close),
-                        contentDescription = stringResource(Res.string.clear),
-                        modifier = Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                    )
-                }
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.clear),
+                    onClick = { RecentMediaFiles.clear() },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
             LazyRow(
                 modifier = Modifier.weight(1f),

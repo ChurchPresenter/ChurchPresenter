@@ -5,6 +5,8 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.sharedui.utils.sharedScaleMode
 import org.churchpresenter.sharedui.utils.ScaleButtonContent
@@ -24,7 +26,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -108,7 +109,7 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
             disabledContentColor = transportTint,
         )
 
-        MediaTransport(viewModel, keyColors, litKeyColors)
+        MediaTransport(viewModel,)
 
         // (Elapsed / total time now flank the seek bar below, so the combined time is
         // no longer shown here.)
@@ -118,17 +119,17 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
 
         MediaLoopControls(viewModel, keyColors, litKeyColors)
 
-        MediaScaleButton(viewModel, keyColors, litKeyColors)
+        MediaScaleButton(viewModel,)
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
 
-        MediaSubtitlesButton(viewModel, keyColors, litKeyColors)
+        MediaSubtitlesButton(viewModel,)
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
 
-        MediaVolume(viewModel, keyColors)
+        MediaVolume(viewModel,)
     }
 }
 
@@ -136,8 +137,6 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
 @Composable
 private fun MediaTabScope.MediaTransport(
     viewModel: MediaViewModel,
-    keyColors: IconButtonColors,
-    litKeyColors: IconButtonColors,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         TooltipArea(
@@ -147,20 +146,15 @@ private fun MediaTabScope.MediaTransport(
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_fast_rewind),
+                contentDescription = stringResource(Res.string.media_seek_backward),
                 onClick = { viewModel.position.seekBackward() },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.isLoaded,
-                modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-                colors = keyColors
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_fast_rewind),
-                    contentDescription = stringResource(Res.string.media_seek_backward),
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+            )
         }
-        MediaPlayKey(viewModel, litKeyColors)
+        MediaPlayKey(viewModel,)
         TooltipArea(
             tooltip = { TransportTooltip(stringResource(Res.string.stop)) },
             tooltipPlacement = TooltipPlacement.ComponentRect(
@@ -168,18 +162,13 @@ private fun MediaTabScope.MediaTransport(
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_stop),
+                contentDescription = stringResource(Res.string.stop),
                 onClick = { viewModel.stop() },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.isLoaded,
-                modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-                colors = keyColors
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_stop),
-                    contentDescription = stringResource(Res.string.stop),
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+            )
         }
         TooltipArea(
             tooltip = { TransportTooltip(stringResource(Res.string.media_seek_forward)) },
@@ -188,24 +177,19 @@ private fun MediaTabScope.MediaTransport(
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_fast_forward),
+                contentDescription = stringResource(Res.string.media_seek_forward),
                 onClick = { viewModel.position.seekForward() },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.isLoaded,
-                modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-                colors = keyColors
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_fast_forward),
-                    contentDescription = stringResource(Res.string.media_seek_forward),
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+            )
         }
     }
 }
 
 @Composable
-private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel, litKeyColors: IconButtonColors) {
+private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel,) {
     TooltipArea(
         tooltip = { TransportTooltip(stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
@@ -213,21 +197,15 @@ private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel, litKeyColors: 
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
-            onClick = { viewModel.togglePlayPause() },
-            enabled = viewModel.isLoaded,
-            modifier = Modifier.size(MEDIA_PLAY_KEY_SIZE),
-            shape = CircleShape,
-            colors = litKeyColors
-        ) {
-            Icon(
-                painterResource(
+        IconButton(
+            icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play
                 ),
-                contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
-                modifier = Modifier.size(15.dp),
-            )
-        }
+            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+            onClick = { viewModel.togglePlayPause() },
+            hierarchy = ButtonHierarchy.Secondary,
+            enabled = viewModel.isLoaded,
+        )
     }
 }
 
@@ -292,12 +270,9 @@ private fun MediaTabScope.MediaLoopControls(
 @Composable
 private fun MediaTabScope.MediaScaleButton(
     viewModel: MediaViewModel,
-    keyColors: IconButtonColors,
-    litKeyColors: IconButtonColors,
 ) {
     val shared = sharedScaleMode(appSettings.projectionSettings.outputProfiles) { it.mediaScaleMode }
     val scaleMode = shared ?: OutputScaleMode.FIT
-    val scaled = shared != OutputScaleMode.FIT
     val scaleLabel = scaleButtonLabel(shared, scaleMode, ScaleButtonContent.MEDIA)
     TooltipArea(
         tooltip = { TransportTooltip(scaleLabel) },
@@ -306,21 +281,16 @@ private fun MediaTabScope.MediaScaleButton(
             offset = DpOffset(0.dp, 4.dp)
         )
     ) {
-        RaisedIconButton(
+        IconButton(
+            icon = scaleMode.icon,
+            contentDescription = scaleLabel,
             onClick = {
                 val next = if (shared == null) scaleMode else scaleMode.next()
                 onSettingsChange { s -> s.withMediaScaleEverywhere(next) }
             },
+            hierarchy = ButtonHierarchy.Secondary,
             enabled = viewModel.isLoaded,
-            modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-            colors = if (scaled) litKeyColors else keyColors
-        ) {
-            Icon(
-                scaleMode.icon,
-                contentDescription = scaleLabel,
-                modifier = Modifier.size(16.dp),
-            )
-        }
+        )
     }
 }
 
@@ -328,12 +298,9 @@ private fun MediaTabScope.MediaScaleButton(
 @Composable
 private fun MediaTabScope.MediaSubtitlesButton(
     viewModel: MediaViewModel,
-    keyColors: IconButtonColors,
-    litKeyColors: IconButtonColors,
 ) {
     var subtitlesExpanded by remember { mutableStateOf(false) }
     val subtitlesLabel = stringResource(Res.string.media_subtitles)
-    val subtitlesShowing = viewModel.subtitlesVisible
     val subtitleFilesLabel = stringResource(Res.string.media_subtitles_files)
     val subtitleFileTitle = stringResource(Res.string.media_subtitles_load_file)
     Box {
@@ -344,18 +311,13 @@ private fun MediaTabScope.MediaSubtitlesButton(
                 offset = DpOffset(0.dp, 4.dp)
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_subtitles),
+                contentDescription = subtitlesLabel,
                 onClick = { subtitlesExpanded = true },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.isLoaded && !viewModel.isAudioFile,
-                modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-                colors = if (subtitlesShowing) litKeyColors else keyColors
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_subtitles),
-                    contentDescription = subtitlesLabel,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+            )
         }
         AppDropdownMenu(expanded = subtitlesExpanded, onDismissRequest = { subtitlesExpanded = false }) {
             SubtitleMenuItems(
@@ -400,7 +362,7 @@ private fun MediaTabScope.MediaSubtitlesButton(
 
 /** A mute key with the slider beside it, both always in the bar. */
 @Composable
-private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel, keyColors: IconButtonColors) {
+private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel,) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -415,19 +377,14 @@ private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel, keyColors: Icon
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
-                onClick = { viewModel.audio.toggleMute() },
-                enabled = viewModel.isLoaded,
-                modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-                colors = keyColors
-            ) {
-                Icon(
-                    painter = painterResource(if (viewModel.isMuted ||
+            IconButton(
+                icon = painterResource(if (viewModel.isMuted ||
                         viewModel.volume == 0f) IconRes.drawable.ic_volume_off else IconRes.drawable.ic_volume_up),
-                    contentDescription = muteLabel,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+                contentDescription = muteLabel,
+                onClick = { viewModel.audio.toggleMute() },
+                hierarchy = ButtonHierarchy.Secondary,
+                enabled = viewModel.isLoaded,
+            )
         }
         SlimSlider(
             value = if (viewModel.isMuted) 0f else viewModel.volume,
