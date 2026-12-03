@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import org.churchpresenter.hosanna.composables.defaults.IconButtonDefaults
@@ -48,6 +50,39 @@ fun IconButton(
     IconButtonBody(
         icon, contentDescription, onClick, interactionSource, modifier,
         IconButtonDefaults.metrics(size), hierarchy, intent, enabled, loading,
+    )
+}
+
+/**
+ * [IconButton] for a caller that holds its icon as a vector rather than a painter.
+ *
+ * @param icon the icon.
+ * @param contentDescription the button's name for screen readers.
+ * @param onClick called when the button is pressed.
+ * @param modifier applied to the outermost layout.
+ * @param interactionSource drives the hover, pressed and focus looks; pass one to watch or freeze them.
+ * @param size the button's side.
+ * @param hierarchy how much the button stands out.
+ * @param intent what the button does, which picks its colors.
+ * @param enabled whether the button can be pressed.
+ * @param loading shows a spinner in place of the icon and stops presses.
+ */
+@Composable
+fun IconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    size: IconButtonSize = IconButtonSize.Medium,
+    hierarchy: ButtonHierarchy = ButtonHierarchy.Secondary,
+    intent: ButtonIntent = ButtonIntent.Default,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+) {
+    IconButton(
+        rememberVectorPainter(icon), contentDescription, onClick, modifier, interactionSource,
+        size, hierarchy, intent, enabled, loading,
     )
 }
 

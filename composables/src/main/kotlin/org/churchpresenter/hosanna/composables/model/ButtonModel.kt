@@ -15,9 +15,9 @@ enum class ButtonHierarchy { Primary, Secondary, Tertiary }
 enum class ButtonIntent { Default, Critical, Neutral, Success, Warning }
 
 /**
- * The side of an icon or circular button: [Large], [Medium] or [Small].
+ * The side of an icon or circular button: [Large], [Medium], [Small], or [Compact] for the dense rows of a list.
  */
-enum class IconButtonSize { Large, Medium, Small }
+enum class IconButtonSize { Large, Medium, Small, Compact }
 
 /**
  * The size of a floating action button: [Regular] or [Small].
