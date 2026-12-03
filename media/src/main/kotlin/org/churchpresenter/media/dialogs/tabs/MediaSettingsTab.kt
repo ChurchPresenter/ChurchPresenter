@@ -1,5 +1,6 @@
 package org.churchpresenter.media.dialogs.tabs
 
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -110,7 +110,7 @@ private fun ColumnScope.SlideshowSection(
 
     // Loop checkbox
     SettingRow(stringResource(Res.string.loop)) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = settings.pictureSettings.isLooping,
             onCheckedChange = { value ->
                 onSettingsChange { s ->
@@ -124,7 +124,7 @@ private fun ColumnScope.SlideshowSection(
     // Keynote animated playback (the parser is reverse-engineered — this is the
     // one-click escape hatch back to static slides if a .key renders wrong)
     SettingRow(stringResource(Res.string.presentation_animate_keynote)) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = settings.presentationSettings.animateKeynote,
             onCheckedChange = { value ->
                 onSettingsChange { s ->
