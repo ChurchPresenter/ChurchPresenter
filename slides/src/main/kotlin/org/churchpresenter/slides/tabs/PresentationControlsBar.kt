@@ -1,5 +1,8 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.material3.Surface
@@ -22,12 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedIconButton
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -189,14 +186,12 @@ private fun PresentationTabScope.PresentationTransport(viewModel: PresentationVi
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            KeyIconButton(onClick = { goPrevious(viewModel) }, modifier = Modifier.size(30.dp)) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_skip_previous),
-                    contentDescription = stringResource(Res.string.previous_image),
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                )
-            }
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_skip_previous),
+                contentDescription = stringResource(Res.string.previous_image),
+                onClick = { goPrevious(viewModel) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         TooltipArea(
             tooltip = {
@@ -218,22 +213,16 @@ private fun PresentationTabScope.PresentationTransport(viewModel: PresentationVi
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(
+                    if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
+                ),
+                contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
                 onClick = { viewModel.togglePlayPause() },
+                size = IconButtonSize.Large,
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.slideFiles.isNotEmpty(),
-                modifier = Modifier.size(38.dp),
-                shape = CircleShape,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            ) {
-                Icon(
-                    painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
-                    contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
-                    modifier = Modifier.size(15.dp),
-                )
-            }
+            )
         }
         TooltipArea(
             tooltip = {
@@ -255,14 +244,12 @@ private fun PresentationTabScope.PresentationTransport(viewModel: PresentationVi
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            KeyIconButton(onClick = { goNext(viewModel) }, modifier = Modifier.size(30.dp)) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_skip_next),
-                    contentDescription = stringResource(Res.string.next_image),
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                )
-            }
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_skip_next),
+                contentDescription = stringResource(Res.string.next_image),
+                onClick = { goNext(viewModel) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -331,30 +318,20 @@ private fun PresentationTabScope.PresentationLoopButton(viewModel: PresentationV
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_refresh),
+            contentDescription = stringResource(
+                    if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off,
+                ),
             onClick = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
                     presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
                 ) }
             },
-            modifier = Modifier.size(28.dp),
-            colors = if (viewModel.isLooping) IconButtonDefaults.iconButtonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            ) else IconButtonDefaults.iconButtonColors(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
-            )
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_refresh),
-                contentDescription = stringResource(
-                    if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off,
-                ),
-                modifier = Modifier.size(16.dp),
-            )
-        }
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Secondary,
+        )
     }
 }
 

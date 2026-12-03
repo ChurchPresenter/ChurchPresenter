@@ -5,6 +5,8 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -113,13 +115,13 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
         )
-        PicturesTransport(viewModel, neutralKeyColors)
+        PicturesTransport(viewModel,)
 
         PicturesImageCounter(viewModel)
 
         PicturesLoopButton(viewModel, accentKeyColors, neutralKeyColors)
 
-        PicturesScaleButton(accentKeyColors, neutralKeyColors)
+        PicturesScaleButton()
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(30.dp).background(MaterialTheme.colorScheme.outlineVariant))
@@ -137,7 +139,7 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
 
 /** Raised keys either side of the biggest one, Play. */
 @Composable
-private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel, neutralKeyColors: IconButtonColors) {
+private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -162,18 +164,13 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel, neu
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_skip_previous),
+                contentDescription = stringResource(Res.string.previous_image),
                 onClick = { viewModel.previousImage(onInstanceLinkSendPreviousPicture) },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendPreviousPicture != null,
-                modifier = Modifier.size(PICTURES_TRANSPORT_KEY_SIZE),
-                colors = neutralKeyColors
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_skip_previous),
-                    contentDescription = stringResource(Res.string.previous_image),
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            )
         }
         PicturesPlayKey(viewModel)
         TooltipArea(
@@ -196,18 +193,13 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel, neu
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_skip_next),
+                contentDescription = stringResource(Res.string.next_image),
                 onClick = { viewModel.nextImage(onInstanceLinkSendNextPicture) },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendNextPicture != null,
-                modifier = Modifier.size(PICTURES_TRANSPORT_KEY_SIZE),
-                colors = neutralKeyColors
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_skip_next),
-                    contentDescription = stringResource(Res.string.next_image),
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            )
         }
     }
 }
@@ -235,24 +227,16 @@ private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
-            onClick = { viewModel.togglePlayPause() },
-            enabled = viewModel.images.isNotEmpty(),
-            modifier = Modifier.size(PICTURES_PLAY_KEY_SIZE).guideTarget(GuideTargets.PICTURES_PLAY),
-            shape = CircleShape,
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Icon(
-                painter = painterResource(
+        IconButton(
+            icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
                 ),
-                contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
-                modifier = Modifier.size(15.dp)
-            )
-        }
+            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+            onClick = { viewModel.togglePlayPause() },
+            modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
+            hierarchy = ButtonHierarchy.Secondary,
+            enabled = viewModel.images.isNotEmpty(),
+        )
     }
 }
 
@@ -334,15 +318,11 @@ private fun PicturesTabScope.PicturesLoopButton(
  * which it says rather than naming one of them.
  */
 @Composable
-private fun PicturesTabScope.PicturesScaleButton(
-    accentKeyColors: IconButtonColors,
-    neutralKeyColors: IconButtonColors,
-) {
+private fun PicturesTabScope.PicturesScaleButton() {
     val shared = appSettings?.let { s ->
         sharedScaleMode(s.projectionSettings.outputProfiles) { it.pictureScaleMode }
     }
     val scaleMode = shared ?: OutputScaleMode.FIT
-    val scaled = shared != OutputScaleMode.FIT
     val scaleLabel = scaleButtonLabel(shared, scaleMode, ScaleButtonContent.PICTURES)
     TooltipArea(
         tooltip = {
@@ -364,20 +344,15 @@ private fun PicturesTabScope.PicturesScaleButton(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
+        IconButton(
+            icon = scaleMode.icon,
+            contentDescription = scaleLabel,
             onClick = {
                 val next = if (shared == null) scaleMode else scaleMode.next()
                 onSettingsChange { s -> s.withPictureScaleEverywhere(next) }
             },
-            modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
-            colors = if (scaled) accentKeyColors else neutralKeyColors
-        ) {
-            Icon(
-                scaleMode.icon,
-                contentDescription = scaleLabel,
-                modifier = Modifier.size(16.dp)
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+        )
     }
 }
 
