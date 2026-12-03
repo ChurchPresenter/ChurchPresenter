@@ -1,12 +1,10 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.strings.generated.resources.background_default
 import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.cancel
@@ -156,12 +154,18 @@ internal fun SetBackgroundConfirmDialog(
         title = { Text(stringResource(Res.string.set_as_background)) },
         text = { Text(stringResource(Res.string.set_as_background_confirm, content, outputs, pending.file.name)) },
         confirmButton = {
-            RaisedButton(shape = AppShape(6.dp), onClick = { onConfirm(pending) }) {
-                Text(stringResource(Res.string.set_as_background_set))
-            }
+            StandardButton(
+                text = stringResource(Res.string.set_as_background_set),
+                onClick = { onConfirm(pending) },
+                hierarchy = ButtonHierarchy.Primary,
+            )
         },
         dismissButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
     )
 }

@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.ui.Modifier
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.macros.slotKeyLabel
@@ -27,8 +29,6 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.macros_deck_ask
 import org.churchpresenter.strings.generated.resources.macros_run
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 
 /** What the Macros deck and the Macros button read and do, wired to the app's macro runs. */
@@ -98,10 +98,18 @@ internal fun MainWindowScope.MacroWindows() = with(root) {
             onDismissRequest = { askingMacro = null },
             text = { Text(stringResource(Res.string.macros_deck_ask, macro.name)) },
             confirmButton = {
-                RaisedButton(onClick = ::confirmMacro) { Text(stringResource(Res.string.macros_run)) }
+                StandardButton(
+                    text = stringResource(Res.string.macros_run),
+                    onClick = ::confirmMacro,
+                    hierarchy = ButtonHierarchy.Primary,
+                )
             },
             dismissButton = {
-                GhostButton(onClick = { askingMacro = null }) { Text(stringResource(Res.string.cancel)) }
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = { askingMacro = null },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             },
         )
     }
