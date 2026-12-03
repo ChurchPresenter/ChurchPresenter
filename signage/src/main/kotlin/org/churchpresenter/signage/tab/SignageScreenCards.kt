@@ -1,5 +1,7 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.signage.core.CecState
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
@@ -101,7 +103,6 @@ import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
@@ -462,7 +463,10 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
                 modifier = Modifier.size(16.dp),
             )
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             playlists.forEach { playlist ->
                 DropdownMenuItem(
                     text = { Text(playlist.name) },
@@ -473,8 +477,8 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
                     },
                 )
             }
-            DropdownMenuItem(
-                text = { Text(nothing) },
+            MenuItem(
+                label = nothing,
                 onClick = {
                     open = false
                     onPlay(ScreenPlan.NOTHING)

@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -83,7 +84,6 @@ import org.jetbrains.compose.resources.stringResource
 import java.time.format.TextStyle
 import java.util.Locale
 import java.util.UUID
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
@@ -317,7 +317,10 @@ private fun ShowsPicker(
                 modifier = Modifier.size(16.dp),
             )
         }
-            AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            Menu(
+                expanded = open,
+                onDismiss = { open = false },
+            ) {
                 names.forEach { name ->
                     DropdownMenuItem(
                         text = { Text(name) },

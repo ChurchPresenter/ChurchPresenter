@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -50,7 +51,6 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /**
  * A signage dialog's title: [kind]'s tile (or [icon] on [tint]), the title, and a line under it on
@@ -275,7 +275,10 @@ internal fun PickerField(
                 modifier = Modifier.size(16.dp),
             )
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             options.forEachIndexed { index, option ->
                 DropdownMenuItem(
                     text = { Text(option.label) },

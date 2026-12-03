@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -37,7 +38,6 @@ import org.churchpresenter.strings.generated.resources.signage_choose_playlist_f
 import org.churchpresenter.strings.generated.resources.signage_pictures_and_videos
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /** Add a link, a single picture or video, a rotation, or a folder, the file and folder from anywhere. */
@@ -57,7 +57,10 @@ internal fun AddPlaylistMenu(state: SignageFolderState, actions: FolderActions) 
             onClick = { open = true },
             icon = rememberVectorPainter(Icons.Filled.Add),
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             DropdownMenuItem(
                 text = { AddItemText(Res.string.signage_add_link, Res.string.signage_add_link_desc) },
                 leadingIcon = { KindTile(TileKind.WEB, size = 32.dp) },
