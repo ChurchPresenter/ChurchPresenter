@@ -90,7 +90,7 @@ fun CCLIReportDialog(
 
     DialogWindow(
         onCloseRequest = onDismiss,
-        state = rememberCenteredDialogState(mainWindowState, 940.dp, 700.dp),
+        state = rememberCenteredDialogState(mainWindowState, 1140.dp, 820.dp),
         title = stringResource(Res.string.ccli_report_title),
         resizable = true
     ) {

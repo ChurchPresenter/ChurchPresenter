@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -21,11 +20,7 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Preview
 import androidx.compose.material.icons.filled.Transform
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,6 +38,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 // =============================================================================
 // Bible Tab
@@ -74,16 +73,20 @@ fun BibleConverterTab(
     ) {
       SectionCard(Strings.bibleTitle, Strings.bibleDesc) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RaisedButton(shape = ButtonShape, onClick = {
+            StandardButton(
+                text = Strings.selectXmlFiles,
+                icon = rememberVectorPainter(Icons.Default.FileOpen),
+                onClick = {
                 val files = pickers.files(Strings.xmlBibleFiles, "xml", multiSelection = true)
                 if (files.isNotEmpty()) {
                     inputFiles = files; state = ConvertState.SELECT; previewItems = emptyList(); logMessages = emptyList()
                 }
-            }) {
-                Icon(Icons.Default.FileOpen, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.selectXmlFiles)
-            }
-            KeyButton(shape = ButtonShape, onClick = {
+            },
+            )
+            StandardButton(
+                text = Strings.selectFolder,
+                icon = rememberVectorPainter(Icons.Default.Folder),
+                onClick = {
                 val dir = pickers.directory()
                 if (dir != null) {
                     // A folder of Bibles can be a whole tree, on a network share: walked off the event thread.
@@ -92,10 +95,10 @@ fun BibleConverterTab(
                         inputFiles = files; state = ConvertState.SELECT; previewItems = emptyList(); logMessages = emptyList()
                     }
                 }
-            }) {
-                Icon(Icons.Default.Folder, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.selectFolder)
-            }
+            },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
             if (inputFiles.isNotEmpty()) {
                 Text(Strings.fileCount(inputFiles.size), style = MaterialTheme.typography.bodySmall)
             }
@@ -111,7 +114,10 @@ fun BibleConverterTab(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state) {
                 ConvertState.SELECT -> {
-                    KeyButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.preview,
+                        icon = rememberVectorPainter(Icons.Default.Preview),
+                        onClick = {
                         val chosen = inputFiles
                         val destination = outputDir
                         state = ConvertState.CONVERTING
@@ -123,10 +129,15 @@ fun BibleConverterTab(
                                 state = ConvertState.PREVIEW
                             }
                         }
-                    }, enabled = inputFiles.isNotEmpty()) {
-                        Icon(Icons.Default.Preview, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(Strings.preview)
-                    }
-                    RaisedButton(shape = ButtonShape, onClick = {
+                    },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                        enabled = inputFiles.isNotEmpty(),
+                    )
+                    StandardButton(
+                        text = Strings.convert,
+                        icon = rememberVectorPainter(Icons.Default.Transform),
+                        onClick = {
                         state = ConvertState.CONVERTING
                         scope.launch {
                             logMessages = withContext(Dispatchers.IO) {
@@ -142,13 +153,15 @@ fun BibleConverterTab(
                             if (logMessages.anyConverted()) onConverted(BIBLE_CONVERSION)
                             state = ConvertState.DONE
                         }
-                    }, enabled = inputFiles.isNotEmpty()) {
-                        Icon(Icons.Default.Transform, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(Strings.convert)
-                    }
+                    },
+                        enabled = inputFiles.isNotEmpty(),
+                    )
                 }
                 ConvertState.PREVIEW -> {
-                    RaisedButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.convertNFiles(inputFiles.size),
+                        icon = rememberVectorPainter(Icons.Default.Transform),
+                        onClick = {
                         state = ConvertState.CONVERTING
                         scope.launch {
                             logMessages = withContext(Dispatchers.IO) {
@@ -164,22 +177,31 @@ fun BibleConverterTab(
                             if (logMessages.anyConverted()) onConverted(BIBLE_CONVERSION)
                             state = ConvertState.DONE
                         }
-                    }) {
-                        Icon(Icons.Default.Transform, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(Strings.convertNFiles(inputFiles.size))
-                    }
-                    KeyButton(shape = ButtonShape, onClick = { state = ConvertState.SELECT; previewItems = emptyList() }) { Text(Strings.back) }
+                    },
+                    )
+                    StandardButton(
+                        text = Strings.back,
+                        onClick = { state = ConvertState.SELECT; previewItems = emptyList() },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
                 ConvertState.CONVERTING -> {
-                    RaisedButton(shape = ButtonShape, enabled = false, onClick = {}) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp)); Text(Strings.converting)
-                    }
+                    StandardButton(
+                        text = Strings.converting,
+                        onClick = {},
+                        loading = true,
+                    )
                 }
                 ConvertState.DONE -> {
-                    KeyButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.startOver,
+                        onClick = {
                         state = ConvertState.SELECT; inputFiles = emptyList(); previewItems = emptyList(); logMessages = emptyList()
-                    }) { Text(Strings.startOver) }
+                    },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
             }
         }
@@ -201,19 +223,23 @@ fun BibleConverterTab(
 
       SectionCard(Strings.fixVersesTitle, Strings.fixVersesDesc) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RaisedButton(shape = ButtonShape, onClick = {
+            StandardButton(
+                text = Strings.selectSpbFiles,
+                icon = rememberVectorPainter(Icons.Default.FileOpen),
+                onClick = {
                 val files = pickers.files(Strings.spbBibleFiles, "spb", multiSelection = true)
                 if (files.isNotEmpty()) {
                     spbFiles = files; fixState = ConvertState.SELECT; fixLog = emptyList()
                 }
-            }) {
-                Icon(Icons.Default.FileOpen, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.selectSpbFiles)
-            }
+            },
+            )
 
             when (fixState) {
                 ConvertState.SELECT -> {
-                    RaisedButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.fixVerses,
+                        icon = rememberVectorPainter(Icons.Default.Build),
+                        onClick = {
                         fixState = ConvertState.CONVERTING
                         scope.launch {
                             fixLog = withContext(Dispatchers.IO) {
@@ -229,21 +255,26 @@ fun BibleConverterTab(
                             }
                             fixState = ConvertState.DONE
                         }
-                    }, enabled = spbFiles.isNotEmpty()) {
-                        Icon(Icons.Default.Build, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(Strings.fixVerses)
-                    }
+                    },
+                        enabled = spbFiles.isNotEmpty(),
+                    )
                 }
                 ConvertState.CONVERTING -> {
-                    RaisedButton(shape = ButtonShape, enabled = false, onClick = {}) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp)); Text(Strings.fixingVerses)
-                    }
+                    StandardButton(
+                        text = Strings.fixingVerses,
+                        onClick = {},
+                        loading = true,
+                    )
                 }
                 ConvertState.DONE -> {
-                    KeyButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.startOver,
+                        onClick = {
                         fixState = ConvertState.SELECT; spbFiles = emptyList(); fixLog = emptyList()
-                    }) { Text(Strings.startOver) }
+                    },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
                 ConvertState.PREVIEW -> {}
             }

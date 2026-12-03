@@ -63,3 +63,6 @@ fun defaultChoice(useCustomColors: Boolean) = ThemeCustomizationChoice(
     fontFamily = "",
     fontScale = ThemeCustomization().fontScale,
 )
+
+/** A picked color as the settings store it; no color is Auto, the empty string. */
+internal fun hexOf(color: Color?): String = color?.let { cpColorToHex(it).uppercase() }.orEmpty()

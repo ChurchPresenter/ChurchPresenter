@@ -6,19 +6,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -34,21 +29,26 @@ import org.churchpresenter.strings.generated.resources.customize_theme_preview_s
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_song_selected
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_success
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_warning
-import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.sharedui.composables.rowSpan
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.RaisedFilterChip
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.composables.rowSpan
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Alignment
 
 private val PREVIEW_GAP = 6.dp
-private val PREVIEW_BUTTON_PADDING = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
 
 /**
  * A small slice of the app drawn in the draft theme: a page, a card with a selected and a plain row,
- * a field, the buttons, a chip, and the three status colours.
+ * a field, the buttons, a chip, and the three status colors.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -72,32 +72,34 @@ internal fun ThemePreviewCard() {
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant,
             )
+            // Drawn by hand, not as a ListRow: these rows follow the margin being chosen, as the app's lists do.
             PreviewRow(stringResource(Res.string.customize_theme_preview_song_selected), selected = true)
             PreviewRow(stringResource(Res.string.customize_theme_preview_song), selected = false)
-            SettingsTextField(
-                value = "",
-                onValueChange = {},
-                placeholder = { Text(stringResource(Res.string.customize_theme_preview_field), maxLines = 1) },
-                singleLine = true,
+            SearchField(
+                query = "",
+                onQueryChange = {},
+                placeholder = stringResource(Res.string.customize_theme_preview_field),
+                clearContentDescription = stringResource(Res.string.clear),
                 modifier = Modifier.fillMaxWidth(),
+                compact = true,
             )
             // Rows that wrap rather than clip: at Extra large the narrow column cannot hold them on one line.
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
             ) {
-                // Tighter than a button's default padding, so both fit the column at the default size.
-                RaisedButton(onClick = {}, contentPadding = PREVIEW_BUTTON_PADDING) {
-                    Text(stringResource(Res.string.customize_theme_preview_button), maxLines = 1)
-                }
-                KeyButton(onClick = {}, contentPadding = PREVIEW_BUTTON_PADDING) {
-                    Text(stringResource(Res.string.customize_theme_preview_secondary), maxLines = 1)
-                }
+                StandardButton(text = stringResource(Res.string.customize_theme_preview_button), onClick = {})
+                StandardButton(
+                    text = stringResource(Res.string.customize_theme_preview_secondary),
+                    onClick = {},
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
-            RaisedFilterChip(
+            FilterChip(
+                label = stringResource(Res.string.customize_theme_preview_chip),
                 selected = true,
-                onClick = {},
-                label = { Text(stringResource(Res.string.customize_theme_preview_chip)) },
+                onSelectedChange = {},
             )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),

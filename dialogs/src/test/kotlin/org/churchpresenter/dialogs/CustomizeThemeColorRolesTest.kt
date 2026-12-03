@@ -6,12 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -63,11 +63,8 @@ class CustomizeThemeColorRolesTest {
     )
 
     private fun ComposeUiTest.recolour(fromHex: String, toHex: String) {
-        onAllNodes(hasClickAction() and hasText(fromHex)).onFirst().performScrollTo().performClick()
-        waitForIdle()
-        onAllNodes(hasSetTextAction() and hasText("#", substring = true)).onLast().performTextReplacement(toHex)
-        waitForIdle()
-        onAllNodes(hasText("OK") and hasClickAction()).onLast().performClick()
+        onAllNodes(hasSetTextAction() and hasText(fromHex, ignoreCase = true)).onFirst()
+            .performScrollTo().performTextReplacement(toHex)
         waitForIdle()
     }
 
@@ -105,7 +102,7 @@ class CustomizeThemeColorRolesTest {
         content(choice(useCustomColors = false)) { applied ->
             onAllNodes(hasText("Light") and hasClickAction()).onFirst().performClick()
             waitForIdle()
-            recolour("#303030", "#313131")
+            onAllNodes(hasText("#303030", ignoreCase = true)).onFirst().assertIsNotEnabled()
             apply()
             val handed = applied.single()
             assertEquals(true, handed.dark, "the base stays dark")

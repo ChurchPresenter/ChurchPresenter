@@ -8,10 +8,14 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.every
 import io.mockk.mockkObject
@@ -525,18 +529,19 @@ class CCLIReportContentShellTest {
     fun `opening the From day picker and choosing a new day updates its label`() = report { _ ->
         onNodeWithText("1").performClick()
         waitForIdle()
-        onNodeWithText("15").performClick()
+        onNode(hasScrollToNodeAction()).performScrollToNode(hasText("15"))
+        onNodeWithText("15").performMouseInput { click(center) }
         waitForIdle()
         onNodeWithText("15").assertIsDisplayed()
     }
 
     @Test
-    fun `opening the From month picker and choosing a new month updates its short label`() = report { _ ->
-        onAllNodesWithText("Jan")[0].performClick()
+    fun `opening the From month picker and choosing a new month updates its label`() = report { _ ->
+        onAllNodesWithText("January")[0].performClick()
         waitForIdle()
-        onNodeWithText("March").performClick()
+        onNodeWithText("April").performClick()
         waitForIdle()
-        assertTrue(countOf("Mar") >= 1, "the From button must now show the short form of the chosen month")
+        assertTrue(countOf("April") >= 1, "the From field must now show the chosen month")
     }
 
     // ── Export ──────────────────────────────────────────────────────────────────

@@ -34,6 +34,10 @@ import org.churchpresenter.hosanna.composables.model.MenuSearch
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import androidx.compose.ui.graphics.Color
 import org.churchpresenter.hosanna.composables.foundation.FieldState
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import kotlin.test.assertTrue
 
 class DropdownTest {
 
@@ -180,5 +184,37 @@ class DropdownTest {
             assertEquals(fill, dropdownContainer(fill, it, inline = true), "$it")
         }
         FieldState.entries.forEach { assertEquals(fill, dropdownContainer(fill, it, inline = false), "$it") }
+    }
+
+    @Test
+    fun `a menu is as wide as its widest row needs`() {
+        assertEquals(102.dp, menuRowWidth(50.dp, null))
+        assertEquals(134.dp, menuRowWidth(50.dp, 14.dp))
+    }
+
+    @Test
+    fun `a long label widens the menu only so far`() = runComposeUiTest {
+        val long = "A very long song book name ".repeat(6)
+        setContent { HosannaSurface { Dropdown(listOf(MenuEntry.Item("a", long)), null, {}, Modifier.width(48.dp)) } }
+        onNodeWithText("").performMouseInput { click(center) }
+        waitForIdle()
+        val row = onNodeWithText(long).fetchSemanticsNode().boundsInRoot
+        assertTrue(row.width < 320f * density.density, "menu grew to ${row.width}px")
+    }
+
+    @Test
+    fun `a narrow field's menu is wide enough for every label`() = runComposeUiTest {
+        val years = (2024..2026).map { MenuEntry.Item("$it", "$it") }
+        setContent { HosannaSurface { Dropdown(years, "2025", {}, Modifier.width(48.dp)) } }
+        open("2025")
+        onAllNodesWithText("2026").fetchSemanticsNodes().forEach { node ->
+            val layout = mutableListOf<TextLayoutResult>()
+            node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)
+            val text = layout.single()
+            assertTrue(
+                text.multiParagraph.intrinsics.maxIntrinsicWidth <= text.layoutInput.constraints.maxWidth,
+                "2026 is cut off",
+            )
+        }
     }
 }

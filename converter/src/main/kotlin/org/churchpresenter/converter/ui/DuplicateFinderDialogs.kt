@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -20,25 +19,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
-import org.churchpresenter.theme.components.RaisedCheckbox
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,7 +44,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.awt.Desktop
 import org.churchpresenter.converter.library.SongInfo
-import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.selection.Checkbox
 
 /** Confirms deleting the marked files. */
 @Composable
@@ -87,7 +81,9 @@ internal fun DuplicateFinderState.DuplicateDeleteConfirmDialog() {
             }
         },
         confirmButton = {
-            RaisedButton(shape = ButtonShape, onClick = {
+            StandardButton(
+                text = Strings.delete,
+                onClick = {
                 showDeleteConfirm = false
                 scope.launch {
                     deleteLog = withContext(Dispatchers.IO) {
@@ -97,9 +93,16 @@ internal fun DuplicateFinderState.DuplicateDeleteConfirmDialog() {
                         }
                     }
                 }
-            }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text(Strings.delete) }
+            },
+                intent = ButtonIntent.Critical,
+            )
         },
-        dismissButton = { KeyButton(shape = ButtonShape, onClick = { showDeleteConfirm = false }) { Text(Strings.cancel) } }
+        dismissButton = { StandardButton(
+            text = Strings.cancel,
+            onClick = { showDeleteConfirm = false },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        ) }
     )
 }
 
@@ -122,7 +125,9 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
             }
         },
         confirmButton = {
-            RaisedButton(shape = ButtonShape, onClick = {
+            StandardButton(
+                text = Strings.fixAndScan,
+                onClick = {
                 showHomoglyphPrompt = false
                 scope.launch {
                     withContext(Dispatchers.IO) {
@@ -130,13 +135,19 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
                     }
                     startScan()
                 }
-            }) { Text(Strings.fixAndScan) }
+            },
+            )
         },
         dismissButton = {
-            KeyButton(shape = ButtonShape, onClick = {
+            StandardButton(
+                text = Strings.skipAndScan,
+                onClick = {
                 showHomoglyphPrompt = false
                 startScan()
-            }) { Text(Strings.skipAndScan) }
+            },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }
@@ -196,50 +207,37 @@ private fun DuplicateFinderState.CompareFileColumn(
 ) {
     Column(modifier = modifier) {
         Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        var expanded by remember { mutableStateOf(false) }
-        Box {
-            KeyButton(shape = ButtonShape, onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                val f = cg.songs.getOrNull(selected)?.file
-                Text(if (f != null) "${f.parentFile.name}/${f.name}" else "Select",
-                    maxLines = 1, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.width(4.dp))
-                Icon(Icons.Default.ArrowDropDown, null, Modifier.size(16.dp))
-            }
-            AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                cg.songs.forEachIndexed { idx, song ->
-                    DropdownMenuItem(
-                        text = { Text("${song.file.parentFile.name}/${song.file.name}", style = MaterialTheme.typography.bodySmall) },
-                        onClick = { onSelect(idx); expanded = false },
-                        enabled = idx != other,
-                        leadingIcon = {
-                            if (idx == selected) Icon(Icons.Default.Check, null, Modifier.size(16.dp))
-                        }
-                    )
-                }
-            }
-        }
+        Dropdown(
+            entries = cg.songs.mapIndexed { idx, song ->
+                MenuEntry.Item(idx.toString(), "${song.file.parentFile.name}/${song.file.name}", enabled = idx != other)
+            },
+            selectedKey = selected.takeIf { it in cg.songs.indices }?.toString(),
+            onSelect = { onSelect(it.toInt()) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = "Select",
+        )
         // Delete checkbox + open
         val file = cg.songs.getOrNull(selected)?.file
         val path = file?.canonicalPath
         if (path != null) {
             val marked = path in markedForDelete
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-                RaisedCheckbox(
+                Checkbox(
                     checked = marked,
                     onCheckedChange = {
                         markedForDelete = if (marked) markedForDelete - path else markedForDelete + path
                     },
-                    modifier = Modifier.size(18.dp)
+                    label = Strings.markForDeletion,
+                    compact = true,
                 )
-                Spacer(Modifier.width(4.dp))
-                Text(Strings.markForDeletion, style = MaterialTheme.typography.labelSmall,
-                    color = if (marked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
-                GhostButton(shape = ButtonShape, onClick = { Desktop.getDesktop().open(file) },
-                    modifier = Modifier.height(24.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                    Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(14.dp)); Spacer(Modifier.width(4.dp))
-                    Text(Strings.open, style = MaterialTheme.typography.labelSmall)
-                }
+                StandardButton(
+                    text = Strings.open,
+                    icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
+                    onClick = { Desktop.getDesktop().open(file) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
     }

@@ -88,11 +88,12 @@ internal fun DropdownMenu(
         mutableIntStateOf(if (selectedIndex >= 0) selectedIndex else nextPickable(shown, -1, 1))
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = maxOf(0, selectedIndex))
-    LaunchedEffect(active) { if (active in shown.indices) listState.animateScrollToItem(active) }
+    LaunchedEffect(active) { if (keyboard) scrollIntoView(listState, active, shown.size) }
     val visible = remember { MutableTransitionState(false).apply { targetState = true } }
     val density = LocalDensity.current
     val gap = with(density) { MenuDefaults.Gap.roundToPx() }
     val slide = with(density) { MenuDefaults.OpenSlide.roundToPx() }
+    val menuWidth = rememberMenuWidth(entries, width)
     Popup(
         popupPositionProvider = remember(gap) { MenuPositionProvider(gap) },
         onDismissRequest = onDismiss,
@@ -130,7 +131,7 @@ internal fun DropdownMenu(
             enter = fadeIn(tween(MenuDefaults.OPEN_MILLIS)) +
                 slideInVertically(tween(MenuDefaults.OPEN_MILLIS)) { -slide },
         ) {
-            MenuSurface(width) {
+            MenuSurface(menuWidth) {
                 if (searchable) {
                     SearchField(
                         query, { query = it }, search.placeholder, search.clearContentDescription,

@@ -9,6 +9,7 @@ plugins {
 dependencies {
     implementation(projects.sharedUi)
     implementation(projects.strings)
+    implementation(projects.icons)
     implementation(projects.settings)
     implementation(projects.theme)
     implementation(projects.composables)

@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
@@ -98,13 +99,13 @@ class AppPreviewConverterScreenshotTest {
     @Test
     fun `songs search filtered`() = converter("songs_search") {
         tab("Songs")
-        onNodeWithText("Search formats…").performTextInput("sp")
+        onNode(hasSetTextAction()).performTextInput("sp")
     }
 
     @Test
     fun `songs search with no match`() = converter("songs_search_empty") {
         tab("Songs")
-        onNodeWithText("Search formats…").performTextInput("propresenter")
+        onNode(hasSetTextAction()).performTextInput("propresenter")
     }
 
     @Test

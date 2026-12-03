@@ -2,21 +2,24 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.profiles.openColorField
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.sharedui.composables.cpColorToHex
@@ -37,10 +40,6 @@ import kotlin.test.assertTrue
  * `CustomizeThemeDialog` opens a `DialogWindow`, which cannot be composed headless, so these drive
  * `CustomizeThemeContent` — the window's whole body. The window call, its size and the density it
  * reads are what remain uncovered; its size is held by `DialogViewportTest`.
- *
- * The colour picker's own OK sits after this window's OK in the tree, being the most recently opened
- * popup, so [confirmColorPickerWith] takes the last "OK" — the same collision `AddLabelContentTest`
- * records.
  */
 class CustomizeThemeContentTest {
 
@@ -59,21 +58,22 @@ class CustomizeThemeContentTest {
 
     private fun content(
         start: ThemeCustomizationChoice = initial,
-        maxUiScale: Float = UI_SCALES.last(),
+        maxUiScale: Float? = null,
         block: ComposeUiTest.(Result) -> Unit,
     ) = runComposeUiTest {
         val result = Result()
         setContent {
             ChurchPresenterTheme(ThemeMode.DARK) {
                 Box(Modifier.size(CUSTOMIZE_THEME_DIALOG_WIDTH, CUSTOMIZE_THEME_DIALOG_HEIGHT)) {
-                    CustomizeThemeContent(
-                        currentTheme = ThemeMode.OCEAN,
-                        initial = start,
-                        previewDensity = LocalDensity.current,
-                        onApply = { result.applied += it },
-                        onDismiss = { result.dismissed++ },
-                        maxUiScale = maxUiScale,
-                    )
+                    val density = LocalDensity.current
+                    val apply: (ThemeCustomizationChoice) -> Unit = { result.applied += it }
+                    val dismiss: () -> Unit = { result.dismissed++ }
+                    // Without a screen limit the window's own default applies, as it does in the app.
+                    if (maxUiScale == null) {
+                        CustomizeThemeContent(ThemeMode.OCEAN, start, density, apply, dismiss)
+                    } else {
+                        CustomizeThemeContent(ThemeMode.OCEAN, start, density, apply, dismiss, maxUiScale)
+                    }
                 }
             }
         }
@@ -82,21 +82,23 @@ class CustomizeThemeContentTest {
     }
 
     private fun ComposeUiTest.click(text: String) {
-        onAllNodes(hasText(text) and hasClickAction()).onFirst().performClick()
+        val node = onAllNodes(hasText(text) and hasClickAction()).onFirst()
+        // The footer is outside the scrolling body, so only what can scroll is scrolled to.
+        runCatching { node.performScrollTo() }
+        // The press itself goes through the node's click action, not a pointer at its centre: a segment
+        // the host's fonts push past the dialog's edge has no on-screen centre to press.
+        node.performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 
-    private fun ComposeUiTest.openColorField(showingHex: String) {
-        onAllNodes(hasClickAction() and hasText(showingHex)).onFirst().performClick()
+    private fun ComposeUiTest.typeColor(showingHex: String, hex: String) {
+        onAllNodes(hasSetTextAction() and hasText(showingHex, ignoreCase = true)).onFirst()
+            .performScrollTo().performTextReplacement(hex)
         waitForIdle()
     }
 
-    private fun ComposeUiTest.confirmColorPickerWith(hex: String) {
-        onAllNodes(hasSetTextAction() and hasText("#", substring = true)).onLast().performTextReplacement(hex)
-        waitForIdle()
-        onAllNodes(hasText("OK") and hasClickAction()).onLast().performClick()
-        waitForIdle()
-    }
+    private fun ComposeUiTest.colorField(showingHex: String) =
+        onAllNodes(hasText(showingHex, ignoreCase = true)).onFirst()
 
     // ── The buttons ─────────────────────────────────────────────────────────────
 
@@ -107,6 +109,14 @@ class CustomizeThemeContentTest {
 
         assertEquals(listOf(initial.copy(dark = false)), result.applied)
         assertEquals(0, result.dismissed)
+    }
+
+    @Test
+    fun `the base can go back to dark`() = content(initial.copy(dark = false)) { result ->
+        click("Dark")
+        click("Apply")
+
+        assertEquals(listOf(initial), result.applied)
     }
 
     @Test
@@ -150,9 +160,8 @@ class CustomizeThemeContentTest {
     fun `turning custom colours off is handed back, and leaves the colours as they were`() = content { result ->
         onAllNodes(isToggleable()).onFirst().performClick()
         waitForIdle()
-        // With the switch off the colour controls are inert: a pick does not reach the draft.
-        openColorField("#3F7FBF")
-        confirmColorPickerWith("#AA3355")
+        // With the switch off the colour controls are disabled.
+        colorField("#3F7FBF").assertIsNotEnabled()
         click("Apply")
 
         assertEquals(listOf(initial.copy(useCustomColors = false)), result.applied)
@@ -160,8 +169,7 @@ class CustomizeThemeContentTest {
 
     @Test
     fun `a picked accent is handed back`() = content { result ->
-        openColorField("#3F7FBF")
-        confirmColorPickerWith("#AA3355")
+        typeColor("#3F7FBF", "#AA3355")
         click("Apply")
 
         assertEquals("#AA3355", result.applied.single().accentHex)
@@ -177,8 +185,7 @@ class CustomizeThemeContentTest {
 
     @Test
     fun `a colour picked in the grid is handed back on its own role`() = content { result ->
-        openColorField(cpColorToHex(customColorScheme(initial.toCustomization()).error))
-        confirmColorPickerWith("#D02040")
+        typeColor(cpColorToHex(customColorScheme(initial.toCustomization()).error), "#D02040")
         click("Apply")
 
         assertEquals(CustomThemeColors(error = "#D02040"), result.applied.single().colors)
@@ -264,5 +271,11 @@ class CustomizeThemeContentTest {
         listOf("Amazing Grace", "How Great Thou Art", "Go Live", "Connected", "Connecting", "Failed").forEach {
             onAllNodes(hasText(it)).onFirst().assertExists()
         }
+    }
+
+    @Test
+    fun `a color field's pick is stored as upper-case hex, and no color as auto`() {
+        assertEquals("#AA3355", hexOf(Color(0xFFAA3355)))
+        assertEquals("", hexOf(null))
     }
 }
