@@ -1,5 +1,7 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -47,8 +49,6 @@ import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.dictionary.data.InterlinearWord
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.RaisedChip
-import org.churchpresenter.theme.elevationPalette
 
 private const val DEFINITION_PREVIEW_CHARS = 200
 
@@ -273,21 +273,12 @@ private fun InterlinearWordChip(
     onClick: (() -> Unit)?,
     entry: StrongsEntry?,
 ) {
-    val containerColor = when {
-        isHighlighted -> MaterialTheme.colorScheme.primaryContainer
-        onClick != null -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surfaceVariant
-    }
-    val labelColor = when {
-        isHighlighted -> MaterialTheme.colorScheme.onPrimaryContainer
-        onClick != null -> MaterialTheme.colorScheme.onSecondaryContainer
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
     val chip = @Composable {
-        RaisedChip(
-            onClick = onClick ?: {},
-            fill = elevationPalette().tinted(containerColor, labelColor),
-            label = { Text(text = word.text, style = MaterialTheme.typography.labelSmall, color = labelColor) },
+        FilterChip(
+            label = word.text,
+            selected = isHighlighted,
+            onSelectedChange = { onClick?.invoke() },
+            size = ChipSize.Small,
             enabled = isHighlighted || onClick != null,
         )
     }

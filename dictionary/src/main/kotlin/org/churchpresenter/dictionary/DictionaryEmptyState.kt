@@ -1,29 +1,22 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.icons.generated.resources.ic_storage_bible
 import org.churchpresenter.sharedui.composables.EmptyStateContent
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.dictionary_empty_body
 import org.churchpresenter.strings.generated.resources.dictionary_empty_title
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 
@@ -61,29 +54,10 @@ internal fun NoEntrySelected(getEntry: ((String) -> StrongsEntry?)?, onPick: (St
 /** One example: its Strong's number, then its transliteration. */
 @Composable
 private fun ExampleEntryChip(entry: StrongsEntry, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    RaisedButton(
+    StandardButton(
+        text = entry.number,
         onClick = onClick,
         modifier = Modifier.height(30.dp),
-        shape = AppShape(8.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = colors.surfaceVariant,
-            contentColor = colors.onSurface,
-        ),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-    ) {
-        Text(
-            entry.number,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
-            fontWeight = FontWeight.Bold,
-            color = colors.tertiary,
-            maxLines = 1,
-        )
-        Text(
-            entry.transliteration.ifBlank { entry.word },
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
-            modifier = Modifier.padding(start = 6.dp),
-            maxLines = 1,
-        )
-    }
+        hierarchy = ButtonHierarchy.Primary,
+    )
 }

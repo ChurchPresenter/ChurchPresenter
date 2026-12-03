@@ -1,5 +1,6 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.ui.focus.focusProperties
@@ -32,7 +33,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.CircularProgressIndicator
-import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -131,21 +131,14 @@ private fun LanguageChips(viewModel: DictionaryViewModel) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         DictionaryLanguageFilter.entries.forEach { filter ->
-            RaisedFilterChip(
-                selected = viewModel.filterLanguage == filter,
-                onClick = { viewModel.setLanguageFilter(filter) },
-                label = {
-                    Text(
-                        text = when (filter) {
+            FilterChip(
+                label = when (filter) {
                             DictionaryLanguageFilter.ALL -> stringResource(Res.string.dictionary_filter_all)
                             DictionaryLanguageFilter.HEBREW -> stringResource(Res.string.dictionary_filter_hebrew)
                             DictionaryLanguageFilter.GREEK -> stringResource(Res.string.dictionary_filter_greek)
                         },
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                },
-                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                selected = viewModel.filterLanguage == filter,
+                onSelectedChange = { viewModel.setLanguageFilter(filter) },
             )
         }
     }
