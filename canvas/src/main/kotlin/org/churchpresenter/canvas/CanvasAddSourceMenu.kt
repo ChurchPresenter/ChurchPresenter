@@ -1,5 +1,8 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
@@ -61,7 +64,6 @@ import org.churchpresenter.strings.generated.resources.canvas_layer_group_conten
 import org.churchpresenter.strings.generated.resources.canvas_layer_group_live
 import org.churchpresenter.strings.generated.resources.canvas_layer_group_sources
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -98,17 +100,13 @@ internal fun CanvasTabScope.AddSourceButton(sceneViewModel: SceneViewModel) {
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            KeyIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_add),
+                contentDescription = stringResource(Res.string.canvas_add_source),
                 onClick = { showAddMenu = true; activeTool = "select" },
-                modifier = Modifier.size(28.dp)
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_add),
-                    contentDescription = stringResource(Res.string.canvas_add_source),
-                    modifier = Modifier.size(16.dp),
-                    tint = scheme.onSurface
-                )
-            }
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
 
         DropdownMenu(

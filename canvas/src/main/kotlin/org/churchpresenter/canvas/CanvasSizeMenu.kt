@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -39,7 +41,6 @@ import org.churchpresenter.strings.generated.resources.canvas_size_tooltip
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 
-import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppDropdownMenu
@@ -109,17 +110,14 @@ internal fun CanvasSizeMenu(
                 offset = DpOffset(0.dp, 4.dp),
             ),
         ) {
-            KeyIconButton(
+            IconButton(
+                icon = Icons.Filled.AspectRatio,
+                contentDescription = stringResource(Res.string.canvas_size),
                 onClick = { open = true },
-                modifier = Modifier.size(20.dp).testTag(CANVAS_SIZE_BUTTON_TAG),
-            ) {
-                Icon(
-                    Icons.Filled.AspectRatio,
-                    contentDescription = stringResource(Res.string.canvas_size),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+                modifier = Modifier.testTag(CANVAS_SIZE_BUTTON_TAG),
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             val choose: (Int, Int) -> Unit = { w, h ->
