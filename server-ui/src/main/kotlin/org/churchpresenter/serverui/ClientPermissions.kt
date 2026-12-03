@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,7 +34,6 @@ import org.churchpresenter.strings.generated.resources.remote_client_no_toasts
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_all
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_count
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_note
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.StringResource
@@ -104,7 +104,7 @@ private fun PermissionSwitch(
             Text(title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
             DimText(description, small = true)
         }
-        RaisedSwitch(checked = checked, onCheckedChange = null, interactionSource = interaction)
+        SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)
     }
 }
 

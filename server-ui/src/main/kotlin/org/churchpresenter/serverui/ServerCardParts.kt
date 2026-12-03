@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -36,7 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -123,7 +123,7 @@ internal fun ColumnScope.SwitchBlock(
                 Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                 DimText(description)
             }
-            RaisedSwitch(checked = checked, onCheckedChange = null, interactionSource = interaction)
+            SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)
         }
         if (checked) extra()
     }

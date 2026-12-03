@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -81,7 +82,6 @@ import org.churchpresenter.strings.generated.resources.server_stopped
 import org.churchpresenter.strings.generated.resources.server_url_interface
 import org.churchpresenter.strings.generated.resources.server_url_label
 import org.churchpresenter.strings.generated.resources.server_url_next_address
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
@@ -243,7 +243,7 @@ private fun ServerCard(
         },
         actions = {
             val name = stringResource(Res.string.enable_server)
-            RaisedSwitch(
+            SwitchControl(
                 checked = isRunning,
                 onCheckedChange = onEnable,
                 modifier = Modifier.guideTarget(GuideTargets.SERVER_ENABLE).semantics { contentDescription = name },

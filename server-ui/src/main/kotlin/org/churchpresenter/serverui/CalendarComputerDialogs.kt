@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -87,7 +88,6 @@ import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedRadioButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
@@ -248,7 +248,7 @@ private fun RoleCard(
             Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
             DimText(stringResource(hint))
         }
-        RaisedRadioButton(selected = on, onClick = null)
+        RadioControl(selected = on, onClick = null)
     }
 }
 

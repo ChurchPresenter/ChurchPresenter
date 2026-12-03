@@ -7,7 +7,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.LinkLayers
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.strings.generated.resources.Res
@@ -35,8 +34,6 @@ internal fun FollowedLayers(followed: List<String>, onFollow: (String, Boolean) 
             onCheckedChange = { onFollow(layer, it) },
             label = stringResource(linkLayerLabel(layer)),
             modifier = Modifier.fillMaxWidth().testTag(followLayerTag(layer)),
-            style = MaterialTheme.typography.bodyMedium,
-            spacing = 12.dp,
         )
     }
 }

@@ -380,8 +380,6 @@ LabeledSwitch(
     onCheckedChange = { form.autoConnect = it },
     label = stringResource(Res.string.instance_link_autoconnect),
     modifier = Modifier.fillMaxWidth(),
-    style = MaterialTheme.typography.bodyMedium,
-    spacing = 12.dp,
 )
 
 SettingRow(label = stringResource(Res.string.instance_link_reconnect_delay)) {
@@ -414,8 +412,6 @@ LabeledRadioButton(
     onClick = { form.role = InstanceLinkRole.CONTROLLED },
     label = stringResource(Res.string.instance_link_role_controlled),
     modifier = Modifier.fillMaxWidth(),
-    style = MaterialTheme.typography.bodyMedium,
-    spacing = 12.dp,
 )
 
 LabeledRadioButton(
@@ -423,8 +419,6 @@ LabeledRadioButton(
     onClick = { form.role = InstanceLinkRole.CONTROLLER },
     label = stringResource(Res.string.instance_link_role_controller),
     modifier = Modifier.fillMaxWidth(),
-    style = MaterialTheme.typography.bodyMedium,
-    spacing = 12.dp,
 )
 
 // Pushing to the schedule, the Bible sync mode and background mirroring only
@@ -437,8 +431,6 @@ if (form.role == InstanceLinkRole.CONTROLLED) {
         onCheckedChange = { form.allowPushToSchedule = it },
         label = stringResource(Res.string.instance_link_allow_push_to_schedule),
         modifier = Modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodyMedium,
-        spacing = 12.dp,
     )
 
     Text(
@@ -452,8 +444,6 @@ if (form.role == InstanceLinkRole.CONTROLLED) {
         onClick = { form.bibleSyncMode = BibleSyncMode.FULL_REPLICA },
         label = stringResource(Res.string.instance_link_bible_sync_full_replica),
         modifier = Modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodyMedium,
-        spacing = 12.dp,
     )
 
     LabeledRadioButton(
@@ -461,8 +451,6 @@ if (form.role == InstanceLinkRole.CONTROLLED) {
         onClick = { form.bibleSyncMode = BibleSyncMode.REFERENCE_ONLY },
         label = stringResource(Res.string.instance_link_bible_sync_reference_only),
         modifier = Modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodyMedium,
-        spacing = 12.dp,
     )
 
     LabeledSwitch(
@@ -470,8 +458,6 @@ if (form.role == InstanceLinkRole.CONTROLLED) {
         onCheckedChange = { form.mirrorBackgrounds = it },
         label = stringResource(Res.string.instance_link_mirror_backgrounds),
         modifier = Modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodyMedium,
-        spacing = 12.dp,
     )
 
     FollowedLayers(form.followedLayers, form::follow)
