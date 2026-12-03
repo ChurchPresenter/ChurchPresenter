@@ -203,8 +203,6 @@ private fun CompanionConnectionCard(
             onCheckedChange = { onUpdate { copy(autoConnect = it) } },
             label = stringResource(Res.string.companion_satellite_autoconnect),
             modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.bodyMedium,
-            spacing = 12.dp,
         )
 
         if (canRemove) {
@@ -251,7 +249,6 @@ private fun CompanionPlacementBlock(
             onCheckedChange = onCheckedChange,
             label = label,
             modifier = Modifier.width(156.dp),
-            spacing = 8.dp,
         )
         if (checked) {
             TextField(
