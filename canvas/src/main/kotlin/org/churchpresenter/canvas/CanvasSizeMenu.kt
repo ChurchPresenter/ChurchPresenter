@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -43,7 +44,6 @@ import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -119,7 +119,10 @@ internal fun CanvasSizeMenu(
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             val choose: (Int, Int) -> Unit = { w, h ->
                 onSetSize(w, h)
                 open = false
