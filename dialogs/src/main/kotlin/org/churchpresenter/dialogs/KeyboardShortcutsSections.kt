@@ -66,7 +66,7 @@ import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.strings.generated.resources.search_clear
 
 /**
  * What the shortcut list is narrowed by. "Press key" mode filters by pressing a combination rather
@@ -239,7 +239,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
                 query = filter.query,
                 onQueryChange = { filter.query = it; filter.conflictsOnly = false },
                 placeholder = stringResource(Res.string.shortcut_search_placeholder),
-                clearContentDescription = stringResource(Res.string.clear),
+                clearContentDescription = stringResource(Res.string.search_clear),
                 modifier = Modifier.weight(1f),
             )
         }
