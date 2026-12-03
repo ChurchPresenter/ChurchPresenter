@@ -12,6 +12,8 @@ dependencies {
     // The manager the tab drives; its API names it.
     api(projects.sttEngine)
     implementation(projects.sharedUi)
+    implementation(projects.icons)
+    implementation(projects.composables)
     implementation(projects.coreModels)
     implementation(projects.strings)
     implementation(projects.settings)
