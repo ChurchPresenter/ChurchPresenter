@@ -1,5 +1,7 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.DisposableEffect
@@ -37,7 +39,6 @@ import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -111,7 +112,6 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.semantic
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /** How long nothing has to be live before the lamp offers a tip. */
 private const val TIP_IDLE_MS = 60_000L
@@ -395,24 +395,27 @@ private fun HeaderMenu(canClear: Boolean, onClear: () -> Unit, onShareChat: (() 
             buttonSize = 30.dp,
             modifier = Modifier.testTag("helper.menu"),
         )
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(Res.string.helper_clear)) },
-                enabled = canClear,
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
+            MenuItem(
+                label = stringResource(Res.string.helper_clear),
                 onClick = {
                     expanded = false
                     onClear()
                 },
+                enabled = canClear,
                 modifier = Modifier.testTag("helper.clear"),
             )
             onShareChat?.let { share ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.helper_send_chat)) },
-                    enabled = canClear,
+                MenuItem(
+                    label = stringResource(Res.string.helper_send_chat),
                     onClick = {
                         expanded = false
                         share()
                     },
+                    enabled = canClear,
                     modifier = Modifier.testTag("helper.shareChatMenu"),
                 )
             }
