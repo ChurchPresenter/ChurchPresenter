@@ -1,5 +1,7 @@
 package org.churchpresenter.planningcenter.ui
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.strings.generated.resources.planning_center_import_button
@@ -62,7 +64,6 @@ import org.churchpresenter.strings.generated.resources.planning_center_import_se
 import org.churchpresenter.strings.generated.resources.planning_center_import_select_plan
 import org.churchpresenter.strings.generated.resources.planning_center_import_service_type
 import org.churchpresenter.strings.generated.resources.planning_center_status_connected
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.settings.PlanningCenterSettings
@@ -81,23 +82,25 @@ Row(
     modifier = Modifier.fillMaxWidth(),
     verticalAlignment = Alignment.CenterVertically
 ) {
-    DropdownSelector(
+    Dropdown(
+        entries = viewModel.serviceTypes.map { it.id to it.name }.map {
+            MenuEntry.Item(key = it.first, label = it.second)
+        },
+        selectedKey = viewModel.selectedServiceTypeId,
+        onSelect = { id -> viewModel.selectServiceType(id) },
+        modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_SERVICE_TYPE),
         label = stringResource(Res.string.planning_center_import_service_type),
-        value = viewModel.selectedServiceTypeId,
-        options = viewModel.serviceTypes.map { it.id to it.name },
-        onValueChange = { id -> viewModel.selectServiceType(id) },
-        modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_SERVICE_TYPE)
     )
     if (viewModel.plans.isNotEmpty() && !viewModel.isLoadingPlans) {
         Spacer(Modifier.width(12.dp))
-        DropdownSelector(
-            label = stringResource(Res.string.planning_center_import_select_plan),
-            value = viewModel.selectedPlanId ?: "",
-            options = viewModel.plans.map { plan ->
+        Dropdown(
+            entries = viewModel.plans.map { plan ->
                 plan.id to "${plan.title}${if (plan.dates.isNotBlank()) " — ${plan.dates}" else ""}"
-            },
-            onValueChange = { viewModel.selectPlan(it) },
-            modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_PLAN)
+            }.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = viewModel.selectedPlanId ?: "",
+            onSelect = { viewModel.selectPlan(it) },
+            modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_PLAN),
+            label = stringResource(Res.string.planning_center_import_select_plan),
         )
     }
     Spacer(Modifier.width(12.dp))
