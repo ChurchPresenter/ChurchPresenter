@@ -86,6 +86,7 @@ import org.churchpresenter.strings.generated.resources.stock_photo_source_pexels
 import org.churchpresenter.strings.generated.resources.stock_photo_source_pixabay
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.media.data.StockMediaClient
 import org.churchpresenter.media.viewmodel.StockDownloadError
@@ -302,12 +303,11 @@ private fun StockSourcePane(
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                SettingsTextField(
+                TextField(
                     value = viewModel.query,
                     onValueChange = { viewModel.query = it },
-                    placeholder = { Text(searchPlaceholder) },
+                    placeholder = searchPlaceholder,
                     modifier = Modifier.weight(1f),
-                    singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { viewModel.search(apiKey) })
                 )
