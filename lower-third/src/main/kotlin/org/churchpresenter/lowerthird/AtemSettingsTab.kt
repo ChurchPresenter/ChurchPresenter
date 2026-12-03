@@ -24,7 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -151,23 +151,21 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.widthIn(max = 350.dp)
             ) {
-                SettingsTextField(
+                TextField(
                     value = hostText,
                     onValueChange = {
                         hostText = it
                         update { copy(host = it) }
                     },
-                    placeholder = { Text(stringResource(Res.string.atem_host_hint)) },
-                    singleLine = true,
+                    placeholder = stringResource(Res.string.atem_host_hint),
                     modifier = Modifier.weight(1f)
                 )
-                SettingsTextField(
+                TextField(
                     value = portText,
                     onValueChange = { v ->
                         portText = v
                         v.toIntOrNull()?.let { update { copy(port = it) } }
                     },
-                    singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.width(68.dp)
                 )
@@ -185,22 +183,28 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
             modifier = Modifier.widthIn(max = 350.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            AtemNumberField(atem.renderWidth, stringResource(Res.string.atem_render_width)) {
+            AtemNumberField(
+                atem.renderWidth, stringResource(Res.string.atem_render_width),
+                Modifier.weight(1f),
+            ) {
                 update { copy(renderWidth = it) }
             }
-            AtemNumberField(atem.renderHeight, stringResource(Res.string.atem_render_height)) {
+            AtemNumberField(
+                atem.renderHeight, stringResource(Res.string.atem_render_height),
+                Modifier.weight(1f),
+            ) {
                 update { copy(renderHeight = it) }
             }
-            SettingsTextField(
+            TextField(
                 value = clipFpsText,
                 onValueChange = { v ->
                     clipFpsText = v
                     v.toDoubleOrNull()?.let { update { copy(clipFps = it) } }
                 },
                 label = stringResource(Res.string.atem_clip_fps_unit),
-                placeholder = { Text(stringResource(Res.string.atem_clip_fps_hint)) },
-                singleLine = true,
+                placeholder = stringResource(Res.string.atem_clip_fps_hint),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                modifier = Modifier.weight(1f),
             )
         }
 
@@ -331,12 +335,14 @@ private fun AtemLowerThirdUploadsCard(
             AtemSlotField(
                 stringResource(Res.string.atem_default_still_slot),
                 atem.defaultStillSlot, atem.detectedStillSlots,
+                modifier = Modifier.weight(1f),
             ) {
                 update { copy(defaultStillSlot = it) }
             }
             AtemSlotField(
                 stringResource(Res.string.atem_default_clip_slot),
                 atem.defaultClipSlot, atem.detectedClipSlots,
+                modifier = Modifier.weight(1f),
             ) {
                 update { copy(defaultClipSlot = it) }
             }
@@ -395,6 +401,10 @@ private fun AtemClipCapacity(atem: AtemSettings) {
     }
 }
 
+/** A slot box is narrow, and a roll box carries the longest caption on the row. */
+private const val SLOT_WEIGHT = 0.8f
+private const val ROLL_WEIGHT = 1.4f
+
 /**
  * Key sequencing defaults for the Companion / Go-Live trigger: an upstream keyer (M/E + keyer) or a
  * downstream keyer (DSK), plus the margins around the animation.
@@ -407,15 +417,30 @@ private fun AtemKeyFields(atem: AtemSettings, update: (AtemSettings.() -> AtemSe
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (atem.useDownstreamKey) {
-            AtemSlotField("DSK", atem.dskIndex, atem.detectedDownstreamKeyers) { update { copy(dskIndex = it) } }
+            AtemSlotField(
+                "DSK", atem.dskIndex, atem.detectedDownstreamKeyers,
+                Modifier.weight(SLOT_WEIGHT),
+            ) { update { copy(dskIndex = it) } }
         } else {
-            AtemSlotField("M/E", atem.keyMixEffect, atem.detectedMixEffects) { update { copy(keyMixEffect = it) } }
-            AtemSlotField("Key", atem.keyIndex, keyersOnMe) { update { copy(keyIndex = it) } }
+            AtemSlotField(
+                "M/E", atem.keyMixEffect, atem.detectedMixEffects,
+                Modifier.weight(SLOT_WEIGHT),
+            ) { update { copy(keyMixEffect = it) } }
+            AtemSlotField(
+                "Key", atem.keyIndex, keyersOnMe,
+                Modifier.weight(SLOT_WEIGHT),
+            ) { update { copy(keyIndex = it) } }
         }
-        AtemNumberField(atem.keyPreRollMs, stringResource(Res.string.atem_key_preroll)) {
+        AtemNumberField(
+            atem.keyPreRollMs, stringResource(Res.string.atem_key_preroll),
+            Modifier.weight(ROLL_WEIGHT),
+        ) {
             update { copy(keyPreRollMs = it.coerceAtLeast(0)) }
         }
-        AtemNumberField(atem.keyPostRollMs, stringResource(Res.string.atem_key_postroll)) {
+        AtemNumberField(
+            atem.keyPostRollMs, stringResource(Res.string.atem_key_postroll),
+            Modifier.weight(ROLL_WEIGHT),
+        ) {
             update { copy(keyPostRollMs = it.coerceAtLeast(0)) }
         }
     }
@@ -501,12 +526,14 @@ private fun AtemBackgroundUploadsCard(
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_1),
                 atem.backgroundSlot1, atem.detectedStillSlots,
+                modifier = Modifier.weight(1f),
             ) {
                 update { copy(backgroundSlot1 = it) }
             }
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_2),
                 atem.backgroundSlot2, atem.detectedStillSlots,
+                modifier = Modifier.weight(1f),
             ) {
                 update { copy(backgroundSlot2 = it) }
             }

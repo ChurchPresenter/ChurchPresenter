@@ -23,13 +23,13 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.AtemSettings
 import java.net.DatagramSocket
 import java.net.InetAddress
-import kotlin.math.abs
 import kotlin.test.assertEquals
 
 /**
@@ -180,37 +180,33 @@ internal fun ComposeUiTest.atemSwitches(): SemanticsNodeInteractionCollection = 
  * sharing its left edge, which is how `SettingsTextField` stacks the two.
  */
 internal fun ComposeUiTest.atemFieldUnder(base: String): SemanticsNodeInteraction {
-    val caption = onAllNodes(SemanticsMatcher("field caption \"$base\"") { node ->
-        node.config.getOrNull(SemanticsProperties.Text).orEmpty()
-            .any { it.text == base || it.text.startsWith("$base (1–") }
-    }).fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .minByOrNull { it.boundsInRoot.top }
-        ?: error("no box captioned \"$base\" on screen")
-    val box = boxes()
-        .filter { abs(it.boundsInRoot.left - caption.boundsInRoot.left) < 1f }
-        .filter { it.boundsInRoot.top >= caption.boundsInRoot.bottom }
-        .minByOrNull { it.boundsInRoot.top }
-        ?: error("no box below the caption \"$base\"")
-    return nodeAt(box.boundsInRoot)
+    check(hasFieldUnder(base)) { "no box captioned \"$base\" on screen" }
+    return onAllNodes(hasSetTextAction() and captionMatcher(base))[0]
+}
+
+private fun captionMatcher(base: String) = SemanticsMatcher("field caption \"$base\"") { node ->
+    node.config.getOrNull(SemanticsProperties.Text).orEmpty()
+        .any { it.text == base || it.text.startsWith("$base (1–") }
 }
 
 /** True when the tab is currently drawing a box captioned [base]. */
-internal fun ComposeUiTest.hasFieldUnder(base: String): Boolean =
-    onAllNodes(SemanticsMatcher("field caption \"$base\"") { node ->
-        node.config.getOrNull(SemanticsProperties.Text).orEmpty()
-            .any { it.text == base || it.text.startsWith("$base (1–") }
-    }).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+internal fun ComposeUiTest.hasFieldUnder(base: String): Boolean = captionedBox(base) != null
 
 /** The caption a box carries right now, detected-range suffix and all. */
 internal fun ComposeUiTest.captionOf(base: String): String {
-    val node = onAllNodes(SemanticsMatcher("field caption \"$base\"") { node ->
-        node.config.getOrNull(SemanticsProperties.Text).orEmpty()
-            .any { it.text == base || it.text.startsWith("$base (1–") }
-    }).fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .minByOrNull { it.boundsInRoot.top }
-        ?: error("no box captioned \"$base\" on screen")
-    return node.config.getOrNull(SemanticsProperties.Text).orEmpty().first().text
+    val node = captionedBox(base) ?: error("no box captioned \"$base\" on screen")
+    return node.config.getOrNull(SemanticsProperties.Text).orEmpty()
+        .first { it.text == base || it.text.startsWith("$base (1–") }.text
 }
+
+/** The topmost box whose own label is [base], or [base] with a detected range after it; null if none. */
+private fun ComposeUiTest.captionedBox(base: String): SemanticsNode? =
+    atemBoxes().fetchSemanticsNodes(atLeastOneRootRequired = false)
+        .filter { node ->
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty()
+                .any { it.text == base || it.text.startsWith("$base (1–") }
+        }
+        .minByOrNull { it.boundsInRoot.top }
 
 /** The IP address box — the leftmost of the two on the [AtemLabel.HOST_ROW] row. */
 internal fun ComposeUiTest.atemHostBox(): SemanticsNodeInteraction = nodeAt(hostRowBoxes()[0].boundsInRoot)
@@ -272,23 +268,25 @@ internal fun SemanticsNodeInteraction.assertShows(value: String, what: String) {
 /**
  * The colour of the outline drawn around [field].
  *
- * `SettingsTextField` publishes its `isError` state nowhere in the semantics tree — the only thing
- * that changes is the border, drawn in the theme's error colour instead of its outline colour. So it
- * is read off the rendered page instead.
+ * A field publishes its invalid state nowhere in the semantics tree — the only thing that changes is
+ * the border, drawn in the theme's error colour instead of its outline colour. So it is read off the
+ * rendered page.
  *
- * The border is *outside* every node that has bounds: `SettingsTextField` draws it before its 9dp
- * inset, so the box's semantics bounds are the padded interior and the stroke is some pixels further
- * left. Rather than bake that inset in, this walks left from the interior — mid-height, where the 6dp
- * corner radius cannot interfere — until the fill gives way to something else, and returns that. It
+ * The border is *outside* every node that has bounds: the field insets its text from the border, so
+ * the box's semantics bounds are the padded interior and the stroke is some pixels further left.
+ * Rather than bake that inset in, this walks left from the interior — mid-height, where the corner
+ * radius cannot interfere — until the fill gives way to something else, and returns that. It
  * therefore keeps working if the padding is ever retuned.
  */
 internal fun ComposeUiTest.fieldBorderColour(field: SemanticsNodeInteraction): Int {
+    field.performScrollTo()
+    waitForIdle()
     val bounds = field.fetchSemanticsNode().boundsInRoot
     val pixels = onRoot().captureToImage().toPixelMap()
     val y = ((bounds.top + bounds.bottom) / 2).toInt()
     val edge = bounds.left.toInt() - 1                 // one pixel into the padding, clear of the text
     val fill = pixels[edge, y].toArgb()
-    for (x in edge - 1 downTo edge - 16) {
+    for (x in edge - 1 downTo maxOf(0, edge - 24)) {
         val pixel = pixels[x, y].toArgb()
         if (pixel != fill) return pixel
     }
