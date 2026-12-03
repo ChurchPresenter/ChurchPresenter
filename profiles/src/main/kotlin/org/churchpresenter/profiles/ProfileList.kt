@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ContextMenuArea
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -88,7 +90,6 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyIconButton
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 
@@ -255,16 +256,13 @@ private fun ProfileListHeader(onNew: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         GroupCaption(stringResource(Res.string.output_profiles_tab), Modifier.weight(1f))
-        KeyIconButton(
+        IconButton(
+            icon = Icons.Filled.Add,
+            contentDescription = stringResource(Res.string.profile_list_new),
             onClick = onNew,
-            modifier = Modifier.size(30.dp).testTag(NEW_PROFILE_TAG).guideTarget(GuideTargets.PROFILE_NEW),
-        ) {
-            Icon(
-                Icons.Filled.Add,
-                contentDescription = stringResource(Res.string.profile_list_new),
-                modifier = Modifier.size(17.dp),
-            )
-        }
+            modifier = Modifier.testTag(NEW_PROFILE_TAG).guideTarget(GuideTargets.PROFILE_NEW),
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
