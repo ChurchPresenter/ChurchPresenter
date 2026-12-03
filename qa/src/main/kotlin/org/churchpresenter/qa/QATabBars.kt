@@ -1,5 +1,6 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -21,9 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HowToVote
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.theme.components.RaisedIconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -335,21 +333,12 @@ internal fun QATabScope.AddQuestionField() {
                 )
             }
             if (addQuestionText.isNotEmpty()) {
-                RaisedIconButton(
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.qa_clear_question_text),
                     onClick = { addQuestionText = "" },
-                    modifier = Modifier.size(30.dp),
-                    shape = AppShape(5.dp),
-                    colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = Color.Transparent,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(IconRes.drawable.ic_close),
-                        contentDescription = stringResource(Res.string.qa_clear_question_text),
-                        modifier = Modifier.size(14.dp)
-                    )
-                }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
         StandardButton(
