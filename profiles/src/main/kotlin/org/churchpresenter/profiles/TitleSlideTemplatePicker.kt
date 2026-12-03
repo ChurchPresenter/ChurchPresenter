@@ -1,7 +1,7 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -12,7 +12,6 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.lower_third_animation_none
 import org.churchpresenter.strings.generated.resources.title_slide_animation_kind_band
 import org.churchpresenter.strings.generated.resources.title_slide_animation_kind_lower_third
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -63,27 +62,18 @@ internal fun TitleSlideTemplatePicker(
     val extra = if (path.isNotBlank() && !listed) listOf(path to File(path).nameWithoutExtension) else emptyList()
     val options = listOf("" to none) + extra + templates.map { it.path to it.name }
     val kinds = templates.associate { it.path to it.kind }
-    DropdownSelector(
-        label = "",
-        value = path,
-        options = options,
-        onValueChange = onPathChange,
-        modifier = modifier,
-        compact = true,
-        itemTrailingContent = { key, _ ->
+    Dropdown(
+        entries = options.map { (key, name) ->
             val tag = when (kinds[key]) {
                 TitleSlideTemplateKind.BAND -> bandTag
                 TitleSlideTemplateKind.LOWER_THIRD -> lowerThirdTag
                 null -> null
             }
-            if (tag != null) {
-                Text(
-                    tag,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            MenuEntry.Item(key = key, label = name, count = tag)
         },
+        selectedKey = path,
+        onSelect = onPathChange,
+        modifier = modifier,
     )
 }
 

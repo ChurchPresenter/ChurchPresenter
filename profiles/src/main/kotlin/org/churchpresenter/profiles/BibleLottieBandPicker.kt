@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,7 +40,6 @@ import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.presenter.invalidateBibleLottieTemplates
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
@@ -79,13 +80,11 @@ internal fun LottieBandPickerRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        DropdownSelector(
-            label = "",
-            value = path,
-            options = options,
-            onValueChange = onPathChange,
+        Dropdown(
+            entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = path,
+            onSelect = onPathChange,
             modifier = Modifier.weight(1f),
-            compact = true,
         )
         if (onGenerate != null) {
             // Shaped like the app's other settings buttons — the Browse button beside a folder —
