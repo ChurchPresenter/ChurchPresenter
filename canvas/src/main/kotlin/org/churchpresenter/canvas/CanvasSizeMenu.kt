@@ -5,7 +5,6 @@ import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -40,12 +39,13 @@ import org.churchpresenter.strings.generated.resources.canvas_size_tooltip
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** Test handle for a scene row's canvas-size button. */
 internal const val CANVAS_SIZE_BUTTON_TAG = "canvas_size_button"
@@ -220,13 +220,12 @@ private fun CustomSizeRow(currentWidth: Int, currentHeight: Int, onChoose: (Int,
             range = CANVAS_SIDE_RANGE,
             onValueChange = { customHeight = it },
         )
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.canvas_size_set),
             onClick = { onChoose(customWidth, customHeight) },
-            shape = AppShape(6.dp),
-            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
             modifier = Modifier.testTag(CANVAS_SIZE_SET_TAG),
-        ) {
-            Text(stringResource(Res.string.canvas_size_set), style = MaterialTheme.typography.labelSmall)
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }

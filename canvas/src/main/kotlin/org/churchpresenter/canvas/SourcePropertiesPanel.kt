@@ -5,7 +5,6 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.strings.generated.resources.canvas_layout_landscape_short
 import org.churchpresenter.strings.generated.resources.canvas_layout_portrait_short
 import org.churchpresenter.strings.generated.resources.canvas_layout_reset
@@ -51,6 +50,8 @@ import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.updateName
 import org.churchpresenter.sharedui.composables.updateTransform
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 private const val MIN_SOURCE_SIZE = 0.01f
 private const val MAX_ROTATION_DEGREES = 180f
@@ -177,15 +178,19 @@ private fun TransformSection(
     // With two layouts each canvas is set up on its own, so the box can be fitted to the one being
     // edited -- or, in the second, put back where it starts.
     if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        GhostButton(
+        StandardButton(
+            text = stringResource(Res.string.canvas_fill_canvas),
             onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },
             modifier = Modifier.testTag(FILL_CANVAS_TAG),
-        ) { Text(stringResource(Res.string.canvas_fill_canvas), style = MaterialTheme.typography.labelSmall) }
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         if (alternate && layouts.movedInAlternate) {
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.canvas_layout_reset),
                 onClick = layouts.actions.onResetAlternate,
                 modifier = Modifier.testTag(RESET_LAYOUT_TAG),
-            ) { Text(stringResource(Res.string.canvas_layout_reset), style = MaterialTheme.typography.labelSmall) }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 

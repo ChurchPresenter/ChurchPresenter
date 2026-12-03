@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -33,6 +32,8 @@ import org.churchpresenter.strings.generated.resources.instance_link_command_no_
 import org.churchpresenter.strings.generated.resources.remote_activity_dismiss
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 private const val INSTANCE_LINK_TOAST_AUTO_DISMISS_MS = 6_000L
 
@@ -90,12 +91,11 @@ fun InstanceLinkToastHost(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Spacer(Modifier.width(8.dp))
-                        GhostButton(shape = AppShape(6.dp), onClick = { onDismiss(current) }) {
-                            Text(
-                                stringResource(Res.string.remote_activity_dismiss),
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
+                        StandardButton(
+                            text = stringResource(Res.string.remote_activity_dismiss),
+                            onClick = { onDismiss(current) },
+                            hierarchy = ButtonHierarchy.Tertiary,
+                        )
                     }
                 }
                 LaunchedEffect(current) {
