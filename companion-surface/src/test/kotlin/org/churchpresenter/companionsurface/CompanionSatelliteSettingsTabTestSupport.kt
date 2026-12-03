@@ -164,19 +164,14 @@ internal fun ComposeUiTest.placementBox(
     card: Int = 0,
 ): SemanticsNodeInteraction {
     val ordinal = card * Placement.entries.size + placement.ordinal
-    val captions = onAllNodes(hasText(caption) and !hasSetTextAction())
-        .fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .map { it.boundsInRoot }
-        .sortedWith(compareBy({ it.top }, { it.left }))
-    check(ordinal in captions.indices) {
-        "wanted \"$caption\" #$ordinal but only ${captions.size} are on screen — is the placement switched on?"
+    // The caption is the field's own label, drawn inside the field, so the field itself carries it; the
+    // fields come in the tree in the order the blocks run down the card.
+    val boxes = onAllNodes(hasSetTextAction() and hasText(caption))
+    val count = boxes.fetchSemanticsNodes(atLeastOneRootRequired = false).size
+    check(ordinal in 0 until count) {
+        "wanted \"$caption\" #$ordinal but only $count are on screen — is the placement switched on?"
     }
-    val caption0 = captions[ordinal]
-    val box = satelliteBoxes().fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .filter { it.boundsInRoot.top >= caption0.top && kotlin.math.abs(it.boundsInRoot.left - caption0.left) < 4f }
-        .minByOrNull { it.boundsInRoot.top }
-        ?: error("no box under \"$caption\" #$ordinal")
-    return onAllNodes(SemanticsMatcher("bounds == ${box.boundsInRoot}") { it.boundsInRoot == box.boundsInRoot })[0]
+    return boxes[ordinal]
 }
 
 /** The checkbox that turns [placement] on, for the [card]-th connection. */
