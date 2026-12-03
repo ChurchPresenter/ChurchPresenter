@@ -1,5 +1,6 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconToggleButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -48,7 +49,6 @@ import org.churchpresenter.strings.generated.resources.macro_builder_no_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_search_icons
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 
@@ -81,7 +81,10 @@ internal fun MacroIconPicker(icon: String, color: Color, onPick: (String) -> Uni
             )
             Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             IconGrid(icon) { picked ->
                 onPick(picked)
                 open = false
