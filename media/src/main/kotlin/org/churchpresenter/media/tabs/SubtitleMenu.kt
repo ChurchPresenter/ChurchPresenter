@@ -1,5 +1,6 @@
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -130,8 +131,8 @@ internal fun SubtitleMenuItems(
     }
 
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-    DropdownMenuItem(
-        text = { Text(loadFileLabel) },
+    MenuItem(
+        label = loadFileLabel,
         onClick = onLoadFile,
         modifier = Modifier.testTag(SUBTITLE_LOAD_TAG),
     )

@@ -5,6 +5,7 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.media.viewmodel.MediaViewModel
@@ -77,7 +78,6 @@ import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlinx.coroutines.launch
 import androidx.compose.material3.IconButtonColors
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable
@@ -319,7 +319,10 @@ private fun MediaTabScope.MediaSubtitlesButton(
                 enabled = viewModel.isLoaded && !viewModel.isAudioFile,
             )
         }
-        AppDropdownMenu(expanded = subtitlesExpanded, onDismissRequest = { subtitlesExpanded = false }) {
+        Menu(
+            expanded = subtitlesExpanded,
+            onDismiss = { subtitlesExpanded = false },
+        ) {
             SubtitleMenuItems(
                 state = SubtitleMenuState(
                     subtitlesVisible = viewModel.subtitlesVisible,
