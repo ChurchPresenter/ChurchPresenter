@@ -18,23 +18,15 @@ import androidx.compose.foundation.lazy.items
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.HowToVote
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SettingsRemote
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,7 +45,6 @@ import org.churchpresenter.strings.generated.resources.qa_displaying
 import org.churchpresenter.strings.generated.resources.qa_finished
 import org.churchpresenter.strings.generated.resources.qa_hide_qr
 import org.churchpresenter.strings.generated.resources.qa_history
-import org.churchpresenter.strings.generated.resources.qa_close_history
 import org.churchpresenter.strings.generated.resources.qa_incoming
 import org.churchpresenter.strings.generated.resources.qa_new_session
 import org.churchpresenter.strings.generated.resources.qa_server_not_running
@@ -85,6 +76,12 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.sunken
 import androidx.compose.foundation.layout.RowScope
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.icons.generated.resources.ic_stop
+import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.icons.generated.resources.ic_delete
 
 /** Session, counts, the display and voting toggles and Clear All, above the questions. */
 @Composable
@@ -138,37 +135,24 @@ private fun RowScope.SessionButtons(tab: QATabScope) = with(tab) {
             modifier = Modifier.weight(1f, fill = false)
         )
     } else if (sessionActive) {
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_stop_session),
             onClick = {
                 qaManager.stopSession()
                 output.setDisplayedQuestion(null)
                 output.setShowQRCodeOnDisplay(false)
                 presenting(Presenting.NONE)
             },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError
-            ),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_stop_session))
-        }
+            icon = painterResource(IconRes.drawable.ic_stop),
+            intent = ButtonIntent.Critical,
+        )
         RunningSessionChip(sessionName, Modifier.weight(1f, fill = false))
     } else {
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_new_session),
             onClick = { showNewSessionDialog = true },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.inverseSurface,
-                contentColor = MaterialTheme.colorScheme.inverseOnSurface
-            ),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_new_session))
-        }
+            icon = painterResource(IconRes.drawable.ic_play),
+        )
         if (sessions.isNotEmpty()) ResumeMenu(tab)
     }
 }
@@ -232,19 +216,13 @@ private fun QATabScope.DisplayButtons() {
 @Composable
 private fun QATabScope.ClearAllButton() {
     if (questions.isNotEmpty()) {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_clear_all_questions),
             onClick = { showClearConfirm = true },
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(
-                stringResource(Res.string.qa_clear_all_questions),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+            icon = painterResource(IconRes.drawable.ic_delete),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 
@@ -307,28 +285,13 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
 
         // History button: a toggle, so the way out of the history is the way in
         val historyOpen = selectedFilter == FILTER_HISTORY
-        KeyButton(
+        StandardButton(
+            text = "${stringResource(Res.string.qa_history)} ($historyCount)",
             onClick = { selectedFilter = if (historyOpen) 0 else FILTER_HISTORY },
-            modifier = Modifier.height(42.dp),
-            contentPadding = ButtonDefaults.TextButtonContentPadding,
-            colors = if (historyOpen) ButtonDefaults.outlinedButtonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
-            ) else ButtonDefaults.outlinedButtonColors(),
-            shape = AppShape(8.dp)
-        ) {
-            Text(
-                "${stringResource(Res.string.qa_history)} ($historyCount)",
-                style = MaterialTheme.typography.labelMedium
-            )
-            if (historyOpen) {
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.qa_close_history),
-                    modifier = Modifier.size(12.dp)
-                )
-            }
-        }
+            icon = if (historyOpen) painterResource(IconRes.drawable.ic_close) else null,
+            hierarchy = if (historyOpen) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 
@@ -389,16 +352,14 @@ internal fun QATabScope.AddQuestionField() {
                 }
             }
         }
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_add),
             onClick = {
                 qaManager.addQuestion(addQuestionText)
                 addQuestionText = ""
             },
             enabled = addQuestionText.isNotBlank(),
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.qa_add))
-        }
+        )
     }
 }
 
@@ -420,17 +381,17 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.tooltip_clear_display),
             onClick = {
                 qaManager.clearDisplay()
                 output.setDisplayedQuestion(null)
                 output.setShowQRCodeOnDisplay(false)
                 presenting(Presenting.NONE)
             },
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.tooltip_clear_display))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 

@@ -13,20 +13,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -46,11 +40,17 @@ import org.churchpresenter.strings.generated.resources.qa_session_name_label
 import org.churchpresenter.strings.generated.resources.qa_session_option
 import org.churchpresenter.strings.generated.resources.qa_start_session
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.icons.generated.resources.ic_refresh
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 // Naming, resuming and the absence of a session -- the tab's pieces that deal in sessions.
 
@@ -59,12 +59,13 @@ import org.churchpresenter.theme.components.AppDropdownMenu
 internal fun ResumeMenu(tab: QATabScope) = with(tab) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        KeyButton(onClick = { expanded = true }, shape = AppShape(8.dp)) {
-            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_resume_session))
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
-        }
+        StandardButton(
+            text = stringResource(Res.string.qa_resume_session),
+            onClick = { expanded = true },
+            icon = painterResource(IconRes.drawable.ic_refresh),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             sessions.forEach { session ->
                 DropdownMenuItem(
@@ -113,14 +114,18 @@ internal fun QATabScope.NewSessionDialog() {
             )
         },
         confirmButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = start) {
-                Text(stringResource(Res.string.qa_start_session))
-            }
+            StandardButton(
+                text = stringResource(Res.string.qa_start_session),
+                onClick = start,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = { showNewSessionDialog = false }) {
-                Text(stringResource(Res.string.cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = { showNewSessionDialog = false },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
     LaunchedEffect(Unit) { focus.requestFocus() }
