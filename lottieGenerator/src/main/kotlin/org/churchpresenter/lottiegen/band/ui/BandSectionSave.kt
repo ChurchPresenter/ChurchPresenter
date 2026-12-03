@@ -15,17 +15,16 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 
 /** The Save pane: the file name, what is about to be written, and the button that writes it. */
 @Composable
 internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
     val cfg = viewModel.config
-    SettingsTextField(
+    TextField(
         value = viewModel.fileName,
         onValueChange = viewModel::updateFileName,
         label = Strings.bandFileName,
-        fillWidth = true,
     )
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         SummaryRow(
