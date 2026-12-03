@@ -88,7 +88,7 @@ class BibleEditorAppTest {
     @Test
     fun `the book picker flags books with missing verses and opens the one picked`() = withEditor { _, _ ->
         click("Matthew")
-        assertTrue(isShowingDescription("Has missing verses"))
+        assertTrue(isShowing("Has missing verses"))
         click("Mark")
         assertTrue(isShowing("Mark 1"))
     }

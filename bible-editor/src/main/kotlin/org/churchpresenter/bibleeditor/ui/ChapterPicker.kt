@@ -82,7 +82,7 @@ import org.churchpresenter.strings.generated.resources.bible_editor_state_restor
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.field.Menu
 
 private const val MAX_CHAPTER_DIGITS = 3
 private const val GRID_COLUMNS = 7
@@ -113,7 +113,7 @@ internal fun ChapterStepper(state: BibleEditorState) {
                 onClick = { state.goToChapter(state.chapter + 1) }, size = 28.dp, iconSize = 12.dp,
             )
         }
-        AppDropdownMenu(open, onDismissRequest = { open = false }, containerColor = colors.raise) {
+        Menu(open, onDismiss = { open = false }) {
             ChapterPicker(state, onDone = { open = false })
         }
     }

@@ -14,6 +14,7 @@ dependencies {
     implementation(projects.theme)
     implementation(projects.strings)
     implementation(projects.icons)
+    implementation(projects.composables)
     implementation(projects.sharedUi)
     implementation(projects.diagnostics)
 
