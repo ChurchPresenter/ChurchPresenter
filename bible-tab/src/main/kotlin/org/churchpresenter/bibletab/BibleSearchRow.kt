@@ -182,7 +182,7 @@ internal fun BibleSearchRow(
                     onSelect = { newValue ->
                         onModeSelected(modeOptions.indexOf(newValue).coerceAtLeast(0))
                     },
-                    modifier = Modifier.width(150.dp),
+                    modifier = Modifier.width(175.dp),
                     label = stringResource(Res.string.mode),
                 )
                 SearchSubmitButton(onSubmit)

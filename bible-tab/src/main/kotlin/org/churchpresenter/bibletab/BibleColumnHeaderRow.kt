@@ -1,5 +1,10 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.layout.Box
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -19,7 +24,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,7 +38,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.BibleTranslationSettings
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
@@ -61,7 +64,6 @@ import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.bible.bibleDisplayNames
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.RaisedFilterChip
 
 /** The narrowest the "Left off" note gets before the buttons wrap below it. */
 private val LEFT_OFF_MIN_WIDTH = 220.dp
@@ -194,6 +196,8 @@ internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CrossRefsPill(crossRefsDocked: Boolean, onCrossReferencesToggle: () -> Unit) {
+    // The chip says "Refs"; its accessible name is the whole thing.
+    val crossReferencesName = stringResource(Res.string.bible_cross_references)
     TooltipArea(
         tooltip = { HeaderTooltip(stringResource(Res.string.bible_cross_references)) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
@@ -201,17 +205,13 @@ private fun CrossRefsPill(crossRefsDocked: Boolean, onCrossReferencesToggle: () 
             offset = DpOffset(0.dp, 4.dp)
         ),
     ) {
-        RaisedFilterChip(
+        FilterChip(
+            label = stringResource(Res.string.bible_cross_references_title),
             selected = crossRefsDocked,
-            onClick = onCrossReferencesToggle,
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_link),
-                    contentDescription = stringResource(Res.string.bible_cross_references),
-                    modifier = Modifier.size(12.dp),
-                )
-            },
-            label = { HeaderChipLabel(stringResource(Res.string.bible_cross_references_title)) },
+            modifier = Modifier.semantics { contentDescription = crossReferencesName },
+            onSelectedChange = { onCrossReferencesToggle() },
+            icon = painterResource(IconRes.drawable.ic_link),
+            size = ChipSize.Small,
         )
     }
 }
@@ -232,28 +232,17 @@ private fun HoldLivePill(
             offset = DpOffset(0.dp, 4.dp)
         ),
     ) {
-        val icon: @Composable () -> Unit = {
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_pause),
-                contentDescription = null,
-                modifier = Modifier.size(10.dp),
-            )
-        }
-        val label: @Composable () -> Unit = { HeaderChipLabel(stringResource(Res.string.hold_live_modifier_hint)) }
         // Red while the hold is live. Where it cannot apply it is shown but not pressable -- its
         // tooltip then explains Ctrl/Shift selection instead.
-        if (holdAvailable) {
-            RaisedFilterChip(
-                selected = holdLive,
-                onClick = onHoldLiveToggle,
-                selectedContainerColor = MaterialTheme.colorScheme.error,
-                selectedLabelColor = MaterialTheme.colorScheme.onError,
-                leadingIcon = icon,
-                label = label,
-            )
-        } else {
-            InertChip(leadingIcon = icon, label = label)
-        }
+        FilterChip(
+            label = stringResource(Res.string.hold_live_modifier_hint),
+            selected = holdLive,
+            onSelectedChange = { onHoldLiveToggle() },
+            icon = painterResource(IconRes.drawable.ic_pause),
+            size = ChipSize.Small,
+            color = if (holdLive) ChipColor.Live else ChipColor.Neutral,
+            enabled = holdAvailable,
+        )
     }
 }
 
@@ -338,11 +327,6 @@ private fun HeaderTooltip(text: String) {
             style = MaterialTheme.typography.bodySmall,
         )
     }
-}
-
-@Composable
-private fun HeaderChipLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp), maxLines = 1)
 }
 
 /** The height of every Bible list card's heading row: the buttons' touch target. */

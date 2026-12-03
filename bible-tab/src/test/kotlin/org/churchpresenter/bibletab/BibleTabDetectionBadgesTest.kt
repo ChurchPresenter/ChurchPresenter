@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
@@ -302,7 +303,7 @@ class BibleTabDetectionBadgesTest {
 
     /** Whether the pill labelled [label] currently carries a click action. */
     private fun ComposeUiTest.clickable(label: String): Boolean =
-        onAllNodes(hasText(label) and hasClickAction())
+        onAllNodes(hasText(label) and hasClickAction() and isEnabled())
             .fetchSemanticsNodes(atLeastOneRootRequired = false)
             .isNotEmpty()
 

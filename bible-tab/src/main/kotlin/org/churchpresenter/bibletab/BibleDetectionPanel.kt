@@ -1,5 +1,8 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -107,8 +110,6 @@ import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.RaisedFilterChip
-import androidx.compose.material3.LocalContentColor
 
 private const val SELECTION_BAR_WIDTH = 4f
 
@@ -306,7 +307,6 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         icon = Icons.Filled.Flag,
         label = stringResource(Res.string.bible_stt_flag_wrong),
         tooltip = stringResource(Res.string.bible_stt_flag_wrong_hint),
-        tint = MaterialTheme.colorScheme.error,
 
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
@@ -316,7 +316,6 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         icon = Icons.Filled.FastForward,
         label = stringResource(Res.string.bible_stt_flag_premature),
         tooltip = stringResource(Res.string.bible_stt_flag_premature_hint),
-        tint = MaterialTheme.colorScheme.tertiary,
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
         onClick = { onFlag("premature") }
@@ -325,8 +324,6 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         icon = Icons.Filled.SearchOff,
         label = stringResource(Res.string.bible_stt_flag_missed),
         tooltip = stringResource(Res.string.bible_stt_flag_missed_hint),
-
-        tint = MaterialTheme.colorScheme.secondary,
         onClick = { onFlag("missed_passage") }
     )
 }
@@ -506,7 +503,6 @@ private fun FlagPillButton(
     icon: ImageVector,
     label: String,
     tooltip: String,
-    tint: Color,
     onClick: () -> Unit,
     enabled: Boolean = true,
     disabledTooltip: String? = null,
@@ -520,39 +516,19 @@ private fun FlagPillButton(
     }
 
     TooltipArea(tooltip = { EngineTooltip(if (enabled) tooltip else (disabledTooltip ?: tooltip)) }) {
-        val leading: @Composable () -> Unit = {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(12.dp),
-                tint = if (flashing || !enabled) LocalContentColor.current else tint,
-            )
-        }
-        val text: @Composable () -> Unit = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        // A raised key in the neutral colour, filling with its own colour for a moment when pressed.
-        // With nothing live to describe it is shown but not pressable, rather than swallowing clicks.
-        if (enabled) {
-            RaisedFilterChip(
-                selected = flashing,
-                onClick = {
-                    flashing = true
-                    onClick()
-                },
-                selectedContainerColor = tint,
-                selectedLabelColor = MaterialTheme.colorScheme.surface,
-                leadingIcon = leading,
-                label = text,
-            )
-        } else {
-            InertChip(leadingIcon = leading, label = text)
-        }
+        // A key that fills for a moment when pressed. With nothing live to describe it is shown but not
+        // pressable, rather than swallowing clicks.
+        FilterChip(
+            label = label,
+            selected = flashing,
+            onSelectedChange = {
+                flashing = true
+                onClick()
+            },
+            icon = rememberVectorPainter(icon),
+            size = ChipSize.Small,
+            enabled = enabled,
+        )
     }
 }
 
@@ -569,17 +545,12 @@ private fun EngineChip(
     onClick: () -> Unit,
 ) {
     TooltipArea(tooltip = { EngineTooltip(tooltip) }) {
-        RaisedFilterChip(
+        FilterChip(
+            label = label,
             selected = selected,
-            onClick = onClick,
-            leadingIcon = { Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(12.dp)) },
-            label = {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium),
-                    maxLines = 1,
-                )
-            },
+            onSelectedChange = { onClick() },
+            icon = rememberVectorPainter(icon),
+            size = ChipSize.Small,
         )
     }
 }

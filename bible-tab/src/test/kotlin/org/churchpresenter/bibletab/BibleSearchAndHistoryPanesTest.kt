@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -124,29 +123,6 @@ class BibleSearchAndHistoryPanesTest {
         entries = emptyList()
         waitForIdle()
         assertTrue(!has("History"))
-    }
-
-    @Test
-    fun `an inert chip shows its label with or without a leading icon`() = runComposeUiTest {
-        var icon by mutableStateOf(false)
-        setContent {
-            MaterialTheme {
-                Column {
-                    InertChip(label = { Text("Hold") })
-                    InertChip(
-                        label = { Text("Live") },
-                        modifier = Modifier.width(120.dp),
-                        leadingIcon = if (icon) ({ Text("*") }) else null,
-                    )
-                }
-            }
-        }
-        waitForIdle()
-        assertTrue(has("Hold") && has("Live") && !has("*"))
-
-        icon = true
-        waitForIdle()
-        assertTrue(has("*"))
     }
 
     @Test
