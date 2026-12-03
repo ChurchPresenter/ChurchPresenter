@@ -13,11 +13,13 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.sharedui.composables.cpColorToHex
@@ -83,7 +85,9 @@ class CustomizeThemeContentTest {
         val node = onAllNodes(hasText(text) and hasClickAction()).onFirst()
         // The footer is outside the scrolling body, so only what can scroll is scrolled to.
         runCatching { node.performScrollTo() }
-        node.performClick()
+        // The press itself goes through the node's click action, not a pointer at its centre: a segment
+        // the host's fonts push past the dialog's edge has no on-screen centre to press.
+        node.performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 
