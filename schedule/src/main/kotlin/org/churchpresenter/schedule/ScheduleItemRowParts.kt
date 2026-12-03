@@ -178,8 +178,6 @@ internal fun ScheduleRowTitle(
     item: ScheduleItem,
     look: ScheduleRowTitleLook,
     legacyRowActions: Boolean,
-    note: String,
-    noteExpanded: Boolean,
     actionsAlpha: Float,
     cardBg: Color,
     onSelect: () -> Unit,
@@ -190,7 +188,6 @@ internal fun ScheduleRowTitle(
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
     modifier: Modifier = Modifier,
-    hasActions: Boolean = false,
     onEditActions: () -> Unit = {},
 ) {
     val isSection = item is ScheduleItem.LabelItem
@@ -230,8 +227,6 @@ internal fun ScheduleRowTitle(
             if (!legacyRowActions) {
                 ScheduleRowHoverActions(
                     isSection = isSection,
-                    note = note,
-                    noteExpanded = noteExpanded,
                     alpha = actionsAlpha,
                     cardBg = cardBg,
                     onSelect = onSelect,
@@ -241,7 +236,6 @@ internal fun ScheduleRowTitle(
                     onRemove = onRemove,
                     onPresent = onPresent,
                     onEditLabel = onEditLabel,
-                    hasActions = hasActions,
                     onEditActions = onEditActions,
                 )
             }

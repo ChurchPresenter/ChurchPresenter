@@ -1,7 +1,9 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,9 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.IconButtonColors
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -39,13 +38,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -214,16 +211,12 @@ internal fun ScheduleRowActionButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-
-    buttonSize: Dp = 30.dp,
-    iconSize: Dp = 13.dp,
-    iconTint: Color? = null,
-    colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     /**
      * Below the button instead of to its left. A button at the panel's left edge has no room on
      * that side, so its tooltip would be pushed back over the button and take its clicks.
      */
     tooltipBelow: Boolean = false,
+    size: IconButtonSize = IconButtonSize.Small,
 ) {
     ConditionalTooltipArea(
         tooltipPlacement = if (tooltipBelow) {
@@ -254,14 +247,14 @@ internal fun ScheduleRowActionButton(
             }
         }
     ) {
-        KeyIconButton(onClick = onClick, modifier = modifier.size(buttonSize), colors = colors) {
-            Image(
-                painter = painter,
-                contentDescription = text,
-                modifier = Modifier.size(iconSize),
-                colorFilter = iconTint?.let { ColorFilter.tint(it) }
-            )
-        }
+        IconButton(
+            icon = painter,
+            contentDescription = text,
+            onClick = onClick,
+            modifier = modifier,
+            size = size,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
