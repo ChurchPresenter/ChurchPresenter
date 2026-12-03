@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,7 +42,6 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -223,7 +223,7 @@ internal fun AdjustSwitch(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            RaisedSwitch(checked = checked, onCheckedChange = null)
+            SwitchControl(checked = checked, onCheckedChange = null)
             Text(
                 stringResource(Res.string.profile_adjust),
                 fontSize = 13.sp,

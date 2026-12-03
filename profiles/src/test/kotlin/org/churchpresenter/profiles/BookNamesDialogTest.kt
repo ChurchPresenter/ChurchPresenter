@@ -274,7 +274,7 @@ class BookNamesDialogTest {
         setContent { MaterialTheme { BookNamesKey(status, onClick = { clicks++ }) } }
         waitForIdle()
 
-        onNodeWithText("BOOK NAMES").performClick()
+        onNodeWithText("Book names").performClick()
         waitForIdle()
         assertEquals(0, clicks, "nothing to open while the file is being read")
 
@@ -290,7 +290,7 @@ class BookNamesDialogTest {
             assertShown(label)
         }
 
-        onNodeWithText("BOOK NAMES").performClick()
+        onNodeWithText("Book names").performClick()
         waitForIdle()
         assertEquals(1, clicks)
     }

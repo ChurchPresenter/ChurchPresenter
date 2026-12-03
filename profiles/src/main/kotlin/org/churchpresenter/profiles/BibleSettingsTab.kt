@@ -399,11 +399,8 @@ private fun MiscellaneousSection(
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(splitBrowseMode = enabled)) }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_split_browse_mode),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.crossReferencesEnabled,
@@ -412,33 +409,24 @@ private fun MiscellaneousSection(
                         s.copy(bibleSettings = s.bibleSettings.copy(crossReferencesEnabled = enabled))
                     }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_cross_references_enable),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.verseAutoScroll,
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(verseAutoScroll = enabled)) }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_verse_auto_scroll),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.showLeftOffNote,
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(showLeftOffNote = enabled)) }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_left_off_show),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }

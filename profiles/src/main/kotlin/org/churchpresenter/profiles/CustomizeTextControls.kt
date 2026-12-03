@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
@@ -17,7 +16,6 @@ internal fun ToggleControl(
         checked = checked,
         onCheckedChange = onCheckedChange,
         label = label,
-        style = MaterialTheme.typography.bodySmall,
         modifier = modifier,
     )
 }

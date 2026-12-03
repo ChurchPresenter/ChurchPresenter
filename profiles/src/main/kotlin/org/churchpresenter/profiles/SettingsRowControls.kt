@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -44,7 +45,6 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
@@ -175,7 +175,7 @@ private val COMPACT_TRACK_ENDS = 6.dp
 /** An on/off setting: the app's raised switch, slate when on. */
 @Composable
 internal fun RowSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
-    RaisedSwitch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier)
+    SwitchControl(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier)
 }
 
 /** A colour: the swatch-and-hex field, at the row's height. */

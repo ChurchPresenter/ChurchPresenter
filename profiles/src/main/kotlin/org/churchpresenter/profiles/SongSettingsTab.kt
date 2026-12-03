@@ -171,7 +171,6 @@ private fun SongTitleSlideOptions(
                     onSettingsChange { s -> s.copy(songSettings = s.songSettings.withShownOnTitleSlide(element, on)) }
                 },
                 label = stringResource(Res.string.song_show_on_title_slide),
-                style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.testTag("song_show_on_title_slide"),
             )
             // The number only: on the title's row ahead of it, or on a row of its own above.
@@ -187,7 +186,6 @@ private fun SongTitleSlideOptions(
                     // Nothing to lead when the number is not in the flow at all.
                     enabled = song.titleSlideShowSongNumber && !cornered,
                     label = stringResource(Res.string.show_song_number_before_title),
-                    style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.testTag("song_titleSlideNumberBeforeTitle"),
                 )
             }
@@ -358,7 +356,6 @@ private fun SongAppearanceRow(
                     onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(songNumberBeforeTitle = on)) }
                 },
                 label = stringResource(Res.string.number_before_title),
-                style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.testTag("song_songNumberBeforeTitle"),
             )
         }
