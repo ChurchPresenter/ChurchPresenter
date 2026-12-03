@@ -10,6 +10,7 @@ dependencies {
     implementation(projects.strings)
     implementation(projects.theme)
     implementation(projects.composables)
+    implementation(projects.icons)
     implementation(projects.settings)
 
     implementation(libs.kotlinx.coroutines.core)

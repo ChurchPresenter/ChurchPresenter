@@ -11,12 +11,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_arrow_left
+import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +34,7 @@ import org.churchpresenter.strings.generated.resources.crossword_level_label
 import org.churchpresenter.strings.generated.resources.crossword_loading
 import org.churchpresenter.strings.generated.resources.crossword_no_puzzles
 import org.churchpresenter.crosswordtab.data.RenderedCrossword
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.platform.testTag
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -74,19 +75,13 @@ internal fun LevelHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_arrow_left),
+            contentDescription = stringResource(Res.string.crossword_prev_level),
             onClick = onBack,
-            enabled = canGoBack
-        ) {
-            Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(Res.string.crossword_prev_level),
-                tint = if (canGoBack)
-                    MaterialTheme.colorScheme.onSurface
-                else
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
-            )
-        }
+            enabled = canGoBack,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
 
         Text(
             text = stringResource(Res.string.crossword_level_label, level),
@@ -95,19 +90,13 @@ internal fun LevelHeader(
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_arrow_right),
+            contentDescription = stringResource(Res.string.crossword_next_level),
             onClick = onForward,
-            enabled = canGoForward
-        ) {
-            Icon(
-                Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = stringResource(Res.string.crossword_next_level),
-                tint = if (canGoForward)
-                    MaterialTheme.colorScheme.onSurface
-                else
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
-            )
-        }
+            enabled = canGoForward,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
