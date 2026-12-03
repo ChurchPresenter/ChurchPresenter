@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
@@ -309,15 +310,15 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
                     color = MaterialTheme.colorScheme.background
                 ) {
                     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-                        StyledTextField(
+                        TextField(
                             value = textValue,
                             onValueChange = {
                                 textValue = it
                                 onUpdate(source.copy(text = it))
                             },
                             label = stringResource(Res.string.canvas_text_content),
-                            singleLine = false,
-                            modifier = Modifier.fillMaxWidth().weight(1f)
+                            multiline = true,
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

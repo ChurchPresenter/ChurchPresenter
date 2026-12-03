@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.text.KeyboardOptions
@@ -226,7 +227,7 @@ private fun BibleVersePicker(
                 )
             }
             if (verses.isNotEmpty()) {
-                StyledTextField(
+                TextField(
                     value = startVerse.toString(),
                     onValueChange = { v ->
                         v.toIntOrNull()?.let { sv ->
@@ -236,9 +237,9 @@ private fun BibleVersePicker(
                     },
                     label = stringResource(Res.string.canvas_bible_start_verse),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
-                StyledTextField(
+                TextField(
                     value = endVerse.toString(),
                     onValueChange = { v ->
                         v.toIntOrNull()?.let { ev ->
@@ -247,7 +248,7 @@ private fun BibleVersePicker(
                     },
                     label = stringResource(Res.string.canvas_bible_end_verse),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
             }
         }
@@ -299,14 +300,14 @@ private fun BibleTextFields(source: SceneSource.BibleSource, onUpdate: (SceneSou
     )
 
     var refTextValue by remember(source.referenceText) { mutableStateOf(source.referenceText) }
-    StyledTextField(
+    TextField(
         value = refTextValue,
         onValueChange = {
             refTextValue = it
             onUpdate(source.copy(referenceText = it))
         },
         label = stringResource(Res.string.canvas_bible_reference),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 
