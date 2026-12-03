@@ -2,15 +2,9 @@ package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,8 +45,8 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.math.roundToInt
 import org.churchpresenter.sharedui.utils.previewOutputSize
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
-private val PICKER_ROW_HEIGHT = 32.dp
 private val GENERATOR_WINDOW_WIDTH = 1240.dp
 private val GENERATOR_WINDOW_HEIGHT = 820.dp
 private const val PERCENT = 100f
@@ -96,21 +90,10 @@ internal fun LottieBandPickerRow(
         if (onGenerate != null) {
             // Shaped like the app's other settings buttons — the Browse button beside a folder —
             // not Material's default pill.
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.lower_third_animation_generate),
                 onClick = onGenerate,
-                modifier = Modifier.height(PICKER_ROW_HEIGHT),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-                shape = AppShape(8.dp),
-                contentPadding = PaddingValues(horizontal = 14.dp),
-            ) {
-                Text(
-                    stringResource(Res.string.lower_third_animation_generate),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+            )
         }
     }
 }

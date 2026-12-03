@@ -13,7 +13,6 @@ import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -24,8 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -74,6 +71,8 @@ import org.churchpresenter.strings.generated.resources.canvas_aspect_ratio_warni
 import org.churchpresenter.strings.generated.resources.canvas_fix_aspect_ratio
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /* The Canvas tab's centre: the toolbar, the warnings, and the scene's canvas (or both layouts). */
 
@@ -108,9 +107,10 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(8.dp))
-                    RaisedButton(onClick = { sceneViewModel.addScene() }, shape = AppShape(8.dp)) {
-                        Text(stringResource(Res.string.canvas_create_scene))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.canvas_create_scene),
+                        onClick = { sceneViewModel.addScene() },
+                    )
                 }
             }
         }
@@ -293,7 +293,8 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onErrorContainer
             )
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.canvas_fix_aspect_ratio),
                 onClick = {
                     // The second layout is the main canvas turned sideways, so matching
                     // it means setting the main canvas to the output turned sideways.
@@ -303,16 +304,8 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
                         sceneViewModel.updateCanvasSize(displayW, displayH)
                     }
                 },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
-                ),
-                modifier = Modifier.height(28.dp),
-                shape = AppShape(8.dp),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
-            ) {
-                Text(stringResource(Res.string.canvas_fix_aspect_ratio), style = MaterialTheme.typography.labelSmall)
-            }
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }
@@ -343,7 +336,8 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onErrorContainer
             )
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.canvas_bring_into_view),
                 onClick = {
                     outsideLayers.forEach { layer ->
                         canvasLayouts.misplacements(layer.id).forEach { (layout, _) ->
@@ -356,19 +350,9 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
-                ),
-                modifier = Modifier.height(28.dp).testTag(CANVAS_BRING_INTO_VIEW_TAG),
-                shape = AppShape(8.dp),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_bring_into_view),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
+                modifier = Modifier.testTag(CANVAS_BRING_INTO_VIEW_TAG),
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }

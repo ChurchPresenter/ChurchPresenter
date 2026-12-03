@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -51,8 +50,10 @@ import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.isScreenUnused
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** Which of the three output lists a tile stands for. */
 internal enum class OutputKind { SCREEN, NDI, OMT, BROWSER_SOURCE }
@@ -162,14 +163,12 @@ internal fun ProfileOutputsPage(
         caption = stringResource(Res.string.profile_outputs_group),
         key = "outputs",
         action = {
-            KeyButton(
+            StandardButton(
+                text = stringResource(Res.string.identify_screen),
                 onClick = onIdentify,
-                shape = AppShape(7.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                modifier = Modifier.height(26.dp),
-            ) {
-                Text(stringResource(Res.string.identify_screen), fontSize = 12.sp)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     ) {
         SettingsWideRow {
