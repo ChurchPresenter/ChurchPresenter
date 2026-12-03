@@ -112,10 +112,15 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        env:
+          # Restores the `app` job's entry: a job's own name is part of the key it falls back to, and
+          # a read-only job never refreshes its own, so it would keep restoring one from before the
+          # last Gradle bump and fetch build-logic's plugins from the Plugin Portal on every run.
+          GRADLE_BUILD_ACTION_CACHE_KEY_JOB: app
         with:
           # Reads the Gradle cache but never writes it: on Linux only test.yml's `app` job saves one, so
-          # main keeps one copy that every job restores from (setup-gradle falls back to the newest
-          # entry for the same OS) instead of a copy per job that pushes the rest out of the 10 GB.
+          # main keeps one copy that every job restores instead of a copy per job that pushes the rest
+          # out of the 10 GB.
           cache-read-only: true
       - name: Resolve the build's own plugins (retried)
         # build-logic's `kotlin-dsl` is published only on the Gradle Plugin Portal, which now and then drops
@@ -124,7 +129,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done
@@ -199,10 +204,15 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        env:
+          # Restores the `app` job's entry: a job's own name is part of the key it falls back to, and
+          # a read-only job never refreshes its own, so it would keep restoring one from before the
+          # last Gradle bump and fetch build-logic's plugins from the Plugin Portal on every run.
+          GRADLE_BUILD_ACTION_CACHE_KEY_JOB: app
         with:
           # Reads the Gradle cache but never writes it: on Linux only test.yml's `app` job saves one, so
-          # main keeps one copy that every job restores from (setup-gradle falls back to the newest
-          # entry for the same OS) instead of a copy per job that pushes the rest out of the 10 GB.
+          # main keeps one copy that every job restores instead of a copy per job that pushes the rest
+          # out of the 10 GB.
           cache-read-only: true
       - name: Resolve the build's own plugins (retried)
         # build-logic's `kotlin-dsl` is published only on the Gradle Plugin Portal, which now and then drops
@@ -211,7 +221,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done
@@ -246,7 +256,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done
@@ -348,10 +358,15 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        env:
+          # Restores the `app` job's entry: a job's own name is part of the key it falls back to, and
+          # a read-only job never refreshes its own, so it would keep restoring one from before the
+          # last Gradle bump and fetch build-logic's plugins from the Plugin Portal on every run.
+          GRADLE_BUILD_ACTION_CACHE_KEY_JOB: app
         with:
           # Reads the Gradle cache but never writes it: on Linux only test.yml's `app` job saves one, so
-          # main keeps one copy that every job restores from (setup-gradle falls back to the newest
-          # entry for the same OS) instead of a copy per job that pushes the rest out of the 10 GB.
+          # main keeps one copy that every job restores instead of a copy per job that pushes the rest
+          # out of the 10 GB.
           cache-read-only: true
       - name: Resolve the build's own plugins (retried)
         # build-logic's `kotlin-dsl` is published only on the Gradle Plugin Portal, which now and then drops
@@ -360,7 +375,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done
@@ -410,10 +425,15 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        env:
+          # Restores the `app` job's entry: a job's own name is part of the key it falls back to, and
+          # a read-only job never refreshes its own, so it would keep restoring one from before the
+          # last Gradle bump and fetch build-logic's plugins from the Plugin Portal on every run.
+          GRADLE_BUILD_ACTION_CACHE_KEY_JOB: app
         with:
           # Reads the Gradle cache but never writes it: on Linux only test.yml's `app` job saves one, so
-          # main keeps one copy that every job restores from (setup-gradle falls back to the newest
-          # entry for the same OS) instead of a copy per job that pushes the rest out of the 10 GB.
+          # main keeps one copy that every job restores instead of a copy per job that pushes the rest
+          # out of the 10 GB.
           cache-read-only: true
       - name: Resolve the build's own plugins (retried)
         # build-logic's `kotlin-dsl` is published only on the Gradle Plugin Portal, which now and then drops
@@ -422,7 +442,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done
@@ -460,10 +480,15 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        env:
+          # Restores the `app` job's entry: a job's own name is part of the key it falls back to, and
+          # a read-only job never refreshes its own, so it would keep restoring one from before the
+          # last Gradle bump and fetch build-logic's plugins from the Plugin Portal on every run.
+          GRADLE_BUILD_ACTION_CACHE_KEY_JOB: app
         with:
           # Reads the Gradle cache but never writes it: on Linux only test.yml's `app` job saves one, so
-          # main keeps one copy that every job restores from (setup-gradle falls back to the newest
-          # entry for the same OS) instead of a copy per job that pushes the rest out of the 10 GB.
+          # main keeps one copy that every job restores instead of a copy per job that pushes the rest
+          # out of the 10 GB.
           cache-read-only: true
       - name: Resolve the build's own plugins (retried)
         # build-logic's `kotlin-dsl` is published only on the Gradle Plugin Portal, which now and then drops
@@ -472,7 +497,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done
