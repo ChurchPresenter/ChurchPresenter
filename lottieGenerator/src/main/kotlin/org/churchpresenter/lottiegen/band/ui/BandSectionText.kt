@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -25,7 +27,6 @@ import org.churchpresenter.lottiegen.lottie.rememberSystemFonts
 import org.churchpresenter.lottiegen.model.LottieFont
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.components.TextStyleToggleButton
@@ -52,12 +53,12 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
             val bundledFontNames = LottieFont.entries.map { it.familyName }
             val systemFontNames = rememberSystemFonts().filterNot { it in bundledFontNames }
             val fonts = bundledFontNames + systemFontNames
-            DropdownSelector(
-                label = Strings.bandPreviewFont,
-                value = cfg.previewFontFamily,
-                options = fonts.map { it to it },
-                onValueChange = onFont,
+            Dropdown(
+                entries = fonts.map { it to it }.map { MenuEntry.Item(key = it.first, label = it.second) },
+                selectedKey = cfg.previewFontFamily,
+                onSelect = onFont,
                 modifier = Modifier.weight(1f),
+                label = Strings.bandPreviewFont,
             )
         }
         // The app's style row, less what Lottie text cannot carry: no underline, no strikethrough.
