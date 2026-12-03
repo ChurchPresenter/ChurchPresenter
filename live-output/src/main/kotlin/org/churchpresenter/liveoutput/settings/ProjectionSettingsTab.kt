@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.utils.previewOutputSize
@@ -21,7 +22,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.core.models.scene.Scene
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -633,20 +633,13 @@ private fun VlcPathRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        SettingsTextField(
+        TextField(
             value = vlcPathText,
             onValueChange = {},
             readOnly = true,
-            placeholder = {
-                Text(
-                    stringResource(Res.string.vlc_directory_chooser_title),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            },
-            isError = vlcPathError,
-            supportingText = if (vlcPathError) { { Text(stringResource(Res.string.vlc_path_invalid)) } } else null,
-            singleLine = true,
-            modifier = Modifier.weight(1f)
+            placeholder = stringResource(Res.string.vlc_directory_chooser_title),
+            error = if (vlcPathError) stringResource(Res.string.vlc_path_invalid) else null,
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.vlc_browse),

@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
@@ -22,7 +23,6 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.settings.AppSettings
@@ -190,20 +190,11 @@ private fun FfmpegPathRow(
     }
 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SettingsTextField(
+        TextField(
             value = path,
             onValueChange = {},
             readOnly = true,
-            singleLine = true,
-            placeholder = {
-                Text(
-                    text = stringResource(Res.string.ffmpeg_path_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
+            placeholder = stringResource(Res.string.ffmpeg_path_hint),
             modifier = Modifier.width(PATH_FIELD_WIDTH),
         )
         StandardButton(

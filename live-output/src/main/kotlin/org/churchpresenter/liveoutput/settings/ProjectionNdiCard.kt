@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -36,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -92,7 +92,6 @@ import org.churchpresenter.settings.removeNdiOutput
 import org.churchpresenter.settings.withNdiOutput
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
@@ -236,20 +235,11 @@ private fun NdiRuntimeRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Read-only plus a Browse button, exactly as the VLC path field on this same tab is: a
             // folder is picked, not typed, and a path typed halfway is a path that does not exist.
-            SettingsTextField(
+            TextField(
                 value = path,
                 onValueChange = {},
                 readOnly = true,
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        text = stringResource(Res.string.ndi_runtime_path),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
+                placeholder = stringResource(Res.string.ndi_runtime_path),
                 modifier = Modifier.width(PATH_FIELD_WIDTH),
             )
             StandardButton(
@@ -389,18 +379,10 @@ private fun NdiOutputRow(
                     tooltip = { PlainTooltip { Text(stringResource(Res.string.ndi_name_tooltip)) } },
                     state = rememberTooltipState(),
                 ) {
-                    SettingsTextField(
+                    TextField(
                         value = draftName,
                         onValueChange = { draftName = it },
-                        placeholder = {
-                            Text(
-                                text = defaultLabel,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
+                        placeholder = defaultLabel,
                         modifier = Modifier.width(NAME_FIELD_WIDTH)
                             .then(if (index == 0) Modifier.guideTarget(GuideTargets.NDI_FIRST_NAME) else Modifier),
                     )

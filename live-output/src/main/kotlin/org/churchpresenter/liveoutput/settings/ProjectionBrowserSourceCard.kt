@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
@@ -61,7 +62,6 @@ import org.churchpresenter.strings.generated.resources.output_profile_picker_too
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.addBrowserSourceOutput
 import org.churchpresenter.settings.removeBrowserSourceOutput
@@ -208,22 +208,14 @@ private fun BrowserSourceHeaderRow(
             tooltip = { PlainTooltip { Text(stringResource(Res.string.browser_source_name_tooltip)) } },
             state = rememberTooltipState()
         ) {
-            SettingsTextField(
+            TextField(
                 value = output.browserSourceName,
                 onValueChange = { name ->
                     update(output.copy(browserSourceName = name))
                 },
-                placeholder = {
-                    Text(
-                        text = defaultLabel,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
+                placeholder = defaultLabel,
                 modifier = Modifier.width(NAME_FIELD_WIDTH)
-                    .then(if (index == 0) Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_FIRST_NAME) else Modifier)
+                    .then(if (index == 0) Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_FIRST_NAME) else Modifier),
             )
         }
             if (overlayUrl != null) {

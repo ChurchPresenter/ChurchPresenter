@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.settings.mergingProfileOf
@@ -33,7 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_omt_output
@@ -96,7 +96,6 @@ import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.addOmtOutput
 import org.churchpresenter.settings.removeOmtOutput
 import org.churchpresenter.settings.withOmtOutput
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
@@ -202,20 +201,11 @@ private fun OmtLibraryRow(
         val folderTitle = stringResource(Res.string.omt_library_path)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Read-only plus a Browse button, as the NDI and VLC folders on this tab are.
-            SettingsTextField(
+            TextField(
                 value = path,
                 onValueChange = {},
                 readOnly = true,
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        text = folderTitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
+                placeholder = folderTitle,
                 modifier = Modifier.width(PATH_FIELD_WIDTH),
             )
             StandardButton(
@@ -326,18 +316,10 @@ private fun OmtDiscoveryServerRow(
             color = MaterialTheme.colorScheme.primary,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SettingsTextField(
+            TextField(
                 value = draft,
                 onValueChange = { draft = it },
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        text = stringResource(Res.string.omt_discovery_server_placeholder),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                    )
-                },
+                placeholder = stringResource(Res.string.omt_discovery_server_placeholder),
                 modifier = Modifier.width(PATH_FIELD_WIDTH),
             )
             StandardButton(
@@ -410,18 +392,10 @@ private fun OmtOutputRow(
                     tooltip = { PlainTooltip { Text(stringResource(Res.string.ndi_name_tooltip)) } },
                     state = rememberTooltipState(),
                 ) {
-                    SettingsTextField(
+                    TextField(
                         value = draftName,
                         onValueChange = { draftName = it },
-                        placeholder = {
-                            Text(
-                                text = defaultLabel,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
+                        placeholder = defaultLabel,
                         modifier = Modifier.width(NAME_FIELD_WIDTH),
                     )
                 }
