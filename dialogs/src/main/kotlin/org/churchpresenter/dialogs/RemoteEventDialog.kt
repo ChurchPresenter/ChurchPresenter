@@ -1,8 +1,9 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,10 +32,8 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.ExperimentalMaterial3Api
-import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
@@ -388,55 +387,53 @@ private fun ActionIconButton(
     icon: ImageVector,
     style: ActionIconStyle
 ) {
-    val errorColor = MaterialTheme.colorScheme.error
-    val primaryColor = MaterialTheme.colorScheme.primary
-
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = { PlainTooltip { Text(tooltip) } },
         state = rememberTooltipState()
     ) {
         when (style) {
-            ActionIconStyle.ErrorOutlined -> RaisedIconButton(
+            ActionIconStyle.ErrorOutlined -> IconButton(
+                icon = icon,
+                contentDescription = tooltip,
                 onClick = onClick,
-                colors = IconButtonDefaults.outlinedIconButtonColors(contentColor = errorColor),
-                border = BorderStroke(1.dp, errorColor.copy(alpha = 0.5f))
-            ) { Icon(icon, contentDescription = tooltip) }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
 
-            ActionIconStyle.ErrorFilled -> RaisedIconButton(
+            ActionIconStyle.ErrorFilled -> IconButton(
+                icon = icon,
+                contentDescription = tooltip,
                 onClick = onClick,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = errorColor,
-                    contentColor = MaterialTheme.colorScheme.onError
-                )
-            ) { Icon(icon, contentDescription = tooltip) }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
 
-            ActionIconStyle.Outlined -> RaisedIconButton(
+            ActionIconStyle.Outlined -> IconButton(
+                icon = icon,
+                contentDescription = tooltip,
                 onClick = onClick,
-                colors = IconButtonDefaults.outlinedIconButtonColors()
-            ) { Icon(icon, contentDescription = tooltip) }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
 
-            ActionIconStyle.PrimaryOutlined -> RaisedIconButton(
+            ActionIconStyle.PrimaryOutlined -> IconButton(
+                icon = icon,
+                contentDescription = tooltip,
                 onClick = onClick,
-                colors = IconButtonDefaults.outlinedIconButtonColors(contentColor = primaryColor),
-                border = BorderStroke(1.dp, primaryColor.copy(alpha = 0.5f))
-            ) { Icon(icon, contentDescription = tooltip) }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
 
-            ActionIconStyle.SuccessFilled -> RaisedIconButton(
+            ActionIconStyle.SuccessFilled -> IconButton(
+                icon = icon,
+                contentDescription = tooltip,
                 onClick = onClick,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.semantic.success,
-                    contentColor = MaterialTheme.semantic.onSuccess
-                )
-            ) { Icon(icon, contentDescription = tooltip) }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
 
-            ActionIconStyle.PrimaryFilled -> RaisedIconButton(
+            ActionIconStyle.PrimaryFilled -> IconButton(
+                icon = icon,
+                contentDescription = tooltip,
                 onClick = onClick,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = primaryColor,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            ) { Icon(icon, contentDescription = tooltip) }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
     }
 }

@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -24,10 +25,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,7 +34,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -457,23 +454,14 @@ Column(modifier = modifier) {
                 }
             )
         }
-        RaisedIconButton(
+        IconButton(
+            icon = Icons.Default.Refresh,
+            contentDescription = stringResource(Res.string.qa_qr_message_reset),
             onClick = {
                 onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
             },
-            modifier = Modifier.size(30.dp),
-            shape = AppShape(5.dp),
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        ) {
-            Icon(
-                Icons.Default.Refresh,
-                contentDescription = stringResource(Res.string.qa_qr_message_reset),
-                modifier = Modifier.size(16.dp)
-            )
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     Spacer(Modifier.height(8.dp))
 }
@@ -586,23 +574,14 @@ private fun QaAdminPasswordField(
                     visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
                 )
             }
-            RaisedIconButton(
-                onClick = { shown = !shown },
-                modifier = Modifier.size(30.dp),
-                shape = AppShape(5.dp),
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            ) {
-                Icon(
-                    if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = stringResource(
+            IconButton(
+                icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = stringResource(
                         if (shown) Res.string.qa_hide_password else Res.string.qa_show_password
                     ),
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+                onClick = { shown = !shown },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         Spacer(Modifier.height(4.dp))
         Text(
