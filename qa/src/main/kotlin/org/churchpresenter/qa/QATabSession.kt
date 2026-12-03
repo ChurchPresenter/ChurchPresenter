@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,7 +43,6 @@ import org.churchpresenter.strings.generated.resources.qa_start_session
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -66,14 +66,17 @@ internal fun ResumeMenu(tab: QATabScope) = with(tab) {
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
             sessions.forEach { session ->
-                DropdownMenuItem(
-                    text = { Text(sessionLabel(session)) },
+                MenuItem(
+                    label = sessionLabel(session),
                     onClick = {
                         expanded = false
                         qaManager.resumeSession(session.id)
-                    }
+                    },
                 )
             }
         }
