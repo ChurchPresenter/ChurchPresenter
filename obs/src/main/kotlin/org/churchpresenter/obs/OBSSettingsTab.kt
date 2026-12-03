@@ -21,7 +21,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -139,23 +139,21 @@ fun OBSSettingsTab(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.widthIn(max = 350.dp)
                         ) {
-                            SettingsTextField(
+                            TextField(
                                 value = hostText,
                                 onValueChange = {
                                     hostText = it
                                     update { copy(host = it) }
                                 },
-                                placeholder = { Text(stringResource(Res.string.obs_host_hint)) },
-                                singleLine = true,
+                                placeholder = stringResource(Res.string.obs_host_hint),
                                 modifier = Modifier.weight(1f)
                             )
-                            SettingsTextField(
+                            TextField(
                                 value = portText,
                                 onValueChange = { v ->
                                     portText = v
                                     v.toIntOrNull()?.let { update { copy(port = it) } }
                                 },
-                                singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 modifier = Modifier.width(68.dp)
                             )
@@ -165,15 +163,14 @@ fun OBSSettingsTab(
                     Spacer(Modifier.height(4.dp))
 
                     SettingRow(label = Res.string.obs_password) {
-                        SettingsTextField(
+                        TextField(
                             value = passwordText,
                             onValueChange = {
                                 passwordText = it
                                 update { copy(password = it) }
                             },
-                            placeholder = { Text(stringResource(Res.string.obs_password_hint)) },
+                            placeholder = stringResource(Res.string.obs_password_hint),
                             visualTransformation = PasswordVisualTransformation(),
-                            singleLine = true,
                             modifier = Modifier.widthIn(max = 350.dp)
                         )
                     }
@@ -258,11 +255,10 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
 
         // Default scene
         SettingRow(label = Res.string.obs_default_scene) {
-            SettingsTextField(
+            TextField(
                 value = obs.defaultScene,
                 onValueChange = { update { copy(defaultScene = it) } },
-                placeholder = { Text(stringResource(Res.string.obs_default_scene_hint)) },
-                singleLine = true,
+                placeholder = stringResource(Res.string.obs_default_scene_hint),
                 modifier = Modifier.widthIn(max = 350.dp).guideTarget(GuideTargets.OBS_DEFAULT_SCENE)
             )
         }
@@ -328,15 +324,14 @@ private fun SceneMappingField(
     update: (OBSSettings.() -> OBSSettings) -> Unit,
     modifier: Modifier,
 ) {
-    SettingsTextField(
+    TextField(
         value = obs.sceneMappings[mode.name] ?: "",
         onValueChange = { scene ->
             val updated = obs.sceneMappings.toMutableMap()
             if (scene.isBlank()) updated.remove(mode.name) else updated[mode.name] = scene
             update { copy(sceneMappings = updated) }
         },
-        placeholder = { Text(stringResource(Res.string.obs_scene_hint)) },
-        singleLine = true,
+        placeholder = stringResource(Res.string.obs_scene_hint),
         modifier = modifier
     )
 }
