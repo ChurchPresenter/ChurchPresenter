@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
@@ -205,8 +206,9 @@ internal fun MenuSurface(width: Dp?, padding: Dp = MenuDefaults.Padding, content
     }
 }
 
+/** A small title over a group of [MenuItem]s in a [Menu]. */
 @Composable
-internal fun MenuHeader(title: String) {
+fun MenuHeader(title: String) {
     BasicText(
         title.asOverline(),
         Modifier.padding(
@@ -219,8 +221,9 @@ internal fun MenuHeader(title: String) {
     )
 }
 
+/** A line between groups of [MenuItem]s in a [Menu]. */
 @Composable
-internal fun MenuDivider() {
+fun MenuDivider() {
     Box(
         Modifier
             .fillMaxWidth()
@@ -231,12 +234,14 @@ internal fun MenuDivider() {
 }
 
 @Composable
-private fun MenuRow(
+internal fun MenuRow(
     item: MenuEntry.Item,
     selected: Boolean,
     active: Boolean,
     onHover: () -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    leadingIcon: Painter? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
@@ -250,7 +255,7 @@ private fun MenuRow(
         else -> colors.onSurface
     }
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(if (item.supporting != null) MenuDefaults.TwoLineRowHeight else MenuDefaults.RowHeight)
             .background(colors.menuRowContainer(selected, item.enabled && (hovered || active)), shape)
@@ -261,6 +266,7 @@ private fun MenuRow(
         horizontalArrangement = Arrangement.spacedBy(MenuDefaults.Gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        leadingIcon?.let { FieldGlyph(it, ink, MenuDefaults.Check) }
         Column(Modifier.weight(1f)) {
             BasicText(
                 item.label,
