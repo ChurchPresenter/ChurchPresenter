@@ -1,5 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -25,7 +28,6 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.hide_from_slideshow
 import org.churchpresenter.strings.generated.resources.show_in_slideshow
 import org.churchpresenter.strings.generated.resources.slideshow_hidden
-import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.stringResource
 
 /** Test handle for a tile's hide/show button: this plus the tile's position. */
@@ -95,16 +97,13 @@ fun SlideshowHideToggle(
         ),
         modifier = modifier,
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = if (hidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+            contentDescription = label,
             onClick = onToggle,
-            modifier = Modifier.size(20.dp).testTag(SLIDESHOW_HIDE_TOGGLE_TAG + position),
-        ) {
-            Icon(
-                if (hidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                contentDescription = label,
-                modifier = Modifier.size(14.dp),
-                tint = if (hidden) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+            modifier = Modifier.testTag(SLIDESHOW_HIDE_TOGGLE_TAG + position),
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
