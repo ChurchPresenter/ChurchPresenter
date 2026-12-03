@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +37,6 @@ import org.churchpresenter.sharedui.utils.OUTPUT_RESOLUTIONS
 import org.churchpresenter.sharedui.utils.formatAspectRatio
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -88,7 +89,10 @@ fun ResolutionPicker(
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
             OUTPUT_RESOLUTIONS.forEach { size ->
                 DropdownMenuItem(
                     text = {
@@ -104,13 +108,8 @@ fun ResolutionPicker(
                 )
             }
             HorizontalDivider()
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = stringResource(Res.string.output_resolution_custom),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                },
+            MenuItem(
+                label = stringResource(Res.string.output_resolution_custom),
                 onClick = { expanded = false; customOpen = true },
             )
         }

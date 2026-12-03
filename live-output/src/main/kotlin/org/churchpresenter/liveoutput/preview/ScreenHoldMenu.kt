@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -10,8 +12,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +31,6 @@ import org.churchpresenter.strings.generated.resources.screen_release
 import org.churchpresenter.strings.generated.resources.screen_release_all
 import org.churchpresenter.strings.generated.resources.unlock_screen
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /** The hold menu for screen [screenIndex]. */
 @Composable
@@ -82,43 +81,42 @@ internal fun ScreenHoldMenuButton(
             size = IconButtonSize.Compact,
             hierarchy = ButtonHierarchy.Tertiary,
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             fun pick(action: () -> Unit) {
                 open = false
                 action()
             }
             if (menu.hold == null) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.screen_hold)) },
+                MenuItem(
+                    label = stringResource(Res.string.screen_hold),
                     onClick = { pick { menu.onHold(ScreenHold.HOLD) } },
                 )
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.screen_blank)) },
+                MenuItem(
+                    label = stringResource(Res.string.screen_blank),
                     onClick = { pick { menu.onHold(ScreenHold.BLANK) } },
                 )
             } else {
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.screen_release)) },
+                MenuItem(
+                    label = stringResource(Res.string.screen_release),
                     onClick = { pick { menu.onHold(null) } },
                 )
             }
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        stringResource(
+            MenuItem(
+                label = stringResource(
                             if (lockedMode != null) Res.string.unlock_screen else Res.string.lock_screen_to_tab,
                         ),
-                    )
-                },
                 onClick = { pick { onToggleLock(if (lockedMode != null) null else effectiveMode) } },
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(Res.string.screen_hold_all)) },
+            MenuItem(
+                label = stringResource(Res.string.screen_hold_all),
                 onClick = { pick { menu.onHoldAll(ScreenHold.HOLD) } },
             )
             if (menu.anyHeld) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.screen_release_all)) },
+                MenuItem(
+                    label = stringResource(Res.string.screen_release_all),
                     onClick = { pick { menu.onHoldAll(null) } },
                 )
             }

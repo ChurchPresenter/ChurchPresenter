@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.utils.previewOutputSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.theme.components.SettingsTextField
@@ -94,7 +95,6 @@ import org.jetbrains.compose.resources.stringResource
 import java.awt.GraphicsEnvironment
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -542,24 +542,24 @@ private fun AudioDeviceRow(
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                 )
-                AppDropdownMenu(
+                Menu(
                     expanded = expanded,
-                    onDismissRequest = { expanded = false }
+                    onDismiss = { expanded = false },
                 ) {
                     // System default option
-                    DropdownMenuItem(
-                        text = { Text(defaultLabel, style = MaterialTheme.typography.bodySmall) },
+                    MenuItem(
+                        label = defaultLabel,
                         onClick = {
                             expanded = false
                             onSettingsChange { s ->
                                 s.copy(projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = ""))
                             }
-                        }
+                        },
                     )
                     // VLC-detected devices
                     audioDevices.orEmpty().forEach { device ->
-                        DropdownMenuItem(
-                            text = { Text(device.description, style = MaterialTheme.typography.bodySmall) },
+                        MenuItem(
+                            label = device.description,
                             onClick = {
                                 expanded = false
                                 onSettingsChange { s ->
@@ -567,7 +567,7 @@ private fun AudioDeviceRow(
                                         projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = device.id)
                                     )
                                 }
-                            }
+                            },
                         )
                     }
                 }

@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -65,7 +66,7 @@ class ResolutionPickerTest {
         onNodeWithText("1920×1080").performClick()
         waitForIdle()
         val portrait = OUTPUT_RESOLUTIONS.first { it.aspectRatio < 1f }
-        onNodeWithText("${portrait.width}×${portrait.height}", substring = true).performClick()
+        onNodeWithText("${portrait.width}×${portrait.height}", substring = true).performScrollTo().performClick()
         waitForIdle()
         assertEquals(portrait.width to portrait.height, read())
     }
@@ -74,7 +75,7 @@ class ResolutionPickerTest {
     fun `a custom resolution is reported once confirmed`() = picker { read ->
         onNodeWithText("1920×1080").performClick()
         waitForIdle()
-        onNodeWithText("Custom", substring = true).performClick()
+        onNodeWithText("Custom", substring = true).performScrollTo().performClick()
         waitForIdle()
 
         // The two fields are told apart by what they already hold — 1920 is the width, 1080 the
@@ -97,7 +98,7 @@ class ResolutionPickerTest {
     fun `cancelling a custom resolution changes nothing`() = picker { read ->
         onNodeWithText("1920×1080").performClick()
         waitForIdle()
-        onNodeWithText("Custom", substring = true).performClick()
+        onNodeWithText("Custom", substring = true).performScrollTo().performClick()
         waitForIdle()
         onNodeWithText("Cancel").performClick()
         waitForIdle()
@@ -118,7 +119,7 @@ class ResolutionPickerTest {
     fun `a custom height is reported with the width`() = picker { read ->
         onNodeWithText("1920×1080").performClick()
         waitForIdle()
-        onNodeWithText("Custom", substring = true).performClick()
+        onNodeWithText("Custom", substring = true).performScrollTo().performClick()
         waitForIdle()
         onNodeWithText("1080").performTextReplacement("1200")
         waitForIdle()

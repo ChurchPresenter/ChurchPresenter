@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.settings.mergingProfileOf
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -98,7 +99,6 @@ import kotlin.io.path.absolutePathString
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -582,10 +582,13 @@ private fun NdiModePicker(
                 intent = ButtonIntent.Neutral,
             )
         }
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
             modes.forEach { (mode, label) ->
-                DropdownMenuItem(
-                    text = { Text(label, style = MaterialTheme.typography.bodySmall) },
+                MenuItem(
+                    label = label,
                     onClick = {
                         expanded = false
                         onPick(NdiVideoRenderer.storedModeOf(mode))
@@ -642,10 +645,13 @@ internal fun LabeledDropdownCell(
                 state = rememberTooltipState(),
             ) { button() }
         }
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
             options.forEach { (optionLabel, optionValue) ->
-                DropdownMenuItem(
-                    text = { Text(optionLabel, style = MaterialTheme.typography.bodySmall) },
+                MenuItem(
+                    label = optionLabel,
                     onClick = {
                         expanded = false
                         onPick(optionValue)

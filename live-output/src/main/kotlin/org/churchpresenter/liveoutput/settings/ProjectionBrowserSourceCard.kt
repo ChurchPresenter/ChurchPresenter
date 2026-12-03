@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.settings.ProjectionSettings
@@ -18,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
 import org.churchpresenter.theme.components.RaisedCheckbox
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -68,7 +69,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBrowserSourceOutput
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -383,17 +383,17 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        AppDropdownMenu(
+        Menu(
             expanded = fpsExpanded,
-            onDismissRequest = { fpsExpanded = false }
+            onDismiss = { fpsExpanded = false },
         ) {
             BROWSER_SOURCE_FRAME_RATES.forEach { fps ->
-                DropdownMenuItem(
-                    text = { Text(fps.toString(), style = MaterialTheme.typography.bodySmall) },
+                MenuItem(
+                    label = fps.toString(),
                     onClick = {
                         fpsExpanded = false
                         update(output.copy(browserSourceFps = fps))
-                    }
+                    },
                 )
             }
         }
