@@ -1,5 +1,8 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -62,7 +65,6 @@ import org.churchpresenter.strings.generated.resources.song_tempo
 import org.churchpresenter.strings.generated.resources.tune
 import org.churchpresenter.strings.generated.resources.unit_bpm
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppExposedDropdownMenu
 
@@ -349,16 +351,13 @@ private fun RowScope.SongbookCard(
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier.weight(1f),
                 )
-                KeyIconButton(
+                IconButton(
+                    icon = Icons.Default.Close,
+                    contentDescription = stringResource(Res.string.cancel),
                     onClick = { onSongbookChange(originalSongbook); isAddingNew = false },
-                    modifier = Modifier.size(20.dp),
-                ) {
-                    Icon(
-                        Icons.Default.Close,
-                        contentDescription = stringResource(Res.string.cancel),
-                        modifier = Modifier.size(14.dp)
-                    )
-                }
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
     } else {

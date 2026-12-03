@@ -6,6 +6,9 @@
 
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.strings.generated.resources.song_alias_column
 import org.churchpresenter.strings.generated.resources.song_order
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -47,7 +50,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
@@ -447,17 +449,12 @@ private fun SongListScope.SongSearchField(modifier: Modifier) {
         if (searchQuery.isNotEmpty()) {
             // Focus goes back to the tab, not to this button — left on the IconButton, a
             // following Enter or Space would just re-fire the clear. Matches BibleTab.
-            KeyIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.search_clear),
                 onClick = { onSearchQueryChange(""); tabFocusRequester.requestFocus() },
-                modifier = Modifier.size(30.dp),
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.search_clear),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -560,16 +557,14 @@ private fun SongListScope.SongFavoritesHeader() {
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            KeyIconButton(onClick = {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_delete),
+                contentDescription = stringResource(Res.string.song_favorites_clear),
+                onClick = {
                 onClearFavorites()
-            }) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_delete),
-                    contentDescription = stringResource(Res.string.song_favorites_clear),
-                    modifier = Modifier.size(20.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -600,19 +595,15 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
             modifier = Modifier.weight(1f, fill = false)
         )
         if (onAddToSchedule != null) {
-            KeyIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = stringResource(Res.string.add_to_schedule),
                 onClick = {
                     onAddToSchedule(song.number.toIntOrNull() ?: 0, song.title, song.songbook, song.songId)
                 },
-                modifier = Modifier.size(20.dp)
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_playlist_add),
-                    contentDescription = stringResource(Res.string.add_to_schedule),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.secondary
-                )
-            }
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

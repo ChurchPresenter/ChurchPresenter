@@ -1,5 +1,7 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -72,7 +74,6 @@ import org.churchpresenter.strings.generated.resources.song_order_slides
 import org.churchpresenter.strings.generated.resources.song_order_unused
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.components.AppDropdownMenu
@@ -245,14 +246,13 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        KeyIconButton(onClick = onRemove, modifier = Modifier.size(20.dp)) {
-            Icon(
-                Icons.Default.Close,
-                contentDescription = stringResource(Res.string.song_order_remove, name),
-                tint = ink,
-                modifier = Modifier.size(12.dp),
-            )
-        }
+        IconButton(
+            icon = Icons.Default.Close,
+            contentDescription = stringResource(Res.string.song_order_remove, name),
+            onClick = onRemove,
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
