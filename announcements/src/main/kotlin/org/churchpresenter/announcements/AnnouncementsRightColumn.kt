@@ -1,6 +1,7 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.theme.components.DropdownSelector
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.composables.SlimSlider
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.ui.text.TextStyle
@@ -465,11 +466,10 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
-            DropdownSelector(
-                label = stringResource(Res.string.announcement_animation),
-                items = animItems,
-                selected = viewModel.selectedAnim,
-                onSelectedChange = { sel ->
+            Dropdown(
+                entries = animItems.map { MenuEntry.Item(key = it, label = it) },
+                selectedKey = viewModel.selectedAnim,
+                onSelect = { sel ->
                     val key = when (sel) {
                         slideFromLeftText       -> Constants.ANIMATION_SLIDE_FROM_LEFT
                         slideFromRightText      -> Constants.ANIMATION_SLIDE_FROM_RIGHT
@@ -480,7 +480,9 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                     }
                     viewModel.animationType = key
                     viewModel.saveToSettings(onSettingsChange)
-                }
+                },
+                modifier = Modifier.width(150.dp),
+                label = stringResource(Res.string.announcement_animation),
             )
             HintedNumberField(
                 label = stringResource(Res.string.announcement_loop_count),
