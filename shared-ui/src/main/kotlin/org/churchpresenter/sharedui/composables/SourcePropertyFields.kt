@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.focus.onFocusChanged
@@ -37,14 +38,14 @@ fun PropertyTextField(
     onValueChange: (String) -> Unit
 ) {
     var text by remember(value) { mutableStateOf(value) }
-    StyledTextField(
+    TextField(
         value = text,
         onValueChange = {
             text = it
             onValueChange(it)
         },
         label = label,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     )
 }
 
@@ -63,7 +64,7 @@ fun PropertyCommitTextField(
 ) {
     var text by remember(value) { mutableStateOf(value) }
     var hasFocus by remember { mutableStateOf(false) }
-    StyledTextField(
+    TextField(
         value = text,
         onValueChange = { text = it },
         label = label,
@@ -103,7 +104,7 @@ fun PropertyIntField(
             if (committed != value) onValueChange(committed)
         }
     }
-    StyledTextField(
+    TextField(
         value = text,
         onValueChange = { text = it },
         label = label,
@@ -125,7 +126,7 @@ fun PropertyFloatField(
 ) {
     var text by remember(value) { mutableStateOf("%.3f".format(value)) }
     var hasFocus by remember { mutableStateOf(false) }
-    StyledTextField(
+    TextField(
         value = text,
         onValueChange = { text = it },
         label = label,
@@ -140,7 +141,7 @@ fun PropertyFloatField(
         keyboardActions = KeyboardActions(onDone = {
             text.toFloatOrNull()?.let(onValueChange)
                 ?: run { text = "%.3f".format(value) }
-        })
+        }),
     )
 }
 

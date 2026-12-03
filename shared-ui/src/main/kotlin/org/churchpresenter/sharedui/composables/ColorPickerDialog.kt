@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.Canvas
@@ -55,7 +56,6 @@ import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.recent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
-import org.churchpresenter.theme.components.SettingsTextField
 
 private const val HUE_DEGREES = 360f
 private const val HUE_SECTOR_DEGREES = 60f
@@ -243,12 +243,11 @@ private fun HexRow(currentColor: Color, hexText: String, hexError: Boolean, onHe
                     AppShape(8.dp),
                 ),
         )
-        SettingsTextField(
+        TextField(
             value = hexText,
             onValueChange = onHexChange,
             label = stringResource(Res.string.label_hex),
-            isError = hexError,
-            singleLine = true,
+            invalid = hexError,
             modifier = Modifier.weight(1f),
         )
     }
