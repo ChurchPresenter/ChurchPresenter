@@ -1,9 +1,8 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -23,12 +22,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.delay
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_left_off_name
 import org.churchpresenter.strings.generated.resources.bible_left_off_placeholder
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 
 internal const val BIBLE_LEFT_OFF_TAG = "bible_left_off"
@@ -81,7 +78,7 @@ internal fun BibleLeftOffField(note: BibleLeftOffNote, modifier: Modifier = Modi
         save()
         note.onDone()
     }
-    SettingsTextField(
+    TextField(
         value = typed,
         onValueChange = { typed = it.replace("\n", " ") },
         modifier = modifier
@@ -96,15 +93,7 @@ internal fun BibleLeftOffField(note: BibleLeftOffNote, modifier: Modifier = Modi
                 if (enter && event.type == KeyEventType.KeyDown) done()
                 enter
             },
-        placeholder = {
-            Text(
-                text = stringResource(Res.string.bible_left_off_placeholder),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
+        placeholder = stringResource(Res.string.bible_left_off_placeholder),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { done() }),
     )
