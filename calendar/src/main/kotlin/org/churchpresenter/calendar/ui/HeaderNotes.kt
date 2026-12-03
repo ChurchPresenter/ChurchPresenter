@@ -26,8 +26,10 @@ import org.churchpresenter.calendar.generated.resources.calendar_dismiss
 import org.churchpresenter.calendar.generated.resources.calendar_next_sync_in
 import org.churchpresenter.calendar.generated.resources.calendar_syncing
 import org.churchpresenter.calendar.model.formatDuration
-import org.churchpresenter.theme.components.GhostButton
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 // What the window says about the app around it: when it next syncs, and whether it loads services.
 
@@ -83,8 +85,17 @@ internal fun AutoLoadOffBanner(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
             color = scheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        GhostButton(onClick = onTurnOn) { Text(stringResource(Res.string.calendar_auto_load_turn_on)) }
-        GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.calendar_dismiss)) }
+        StandardButton(
+            text = stringResource(Res.string.calendar_auto_load_turn_on),
+            onClick = onTurnOn,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+        StandardButton(
+            text = stringResource(Res.string.calendar_dismiss),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 

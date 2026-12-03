@@ -110,6 +110,12 @@ class ContactUsContentTest {
     }
 
     @Test
+    fun `Send is disabled with a name but no message`() = dialog {
+        nameField().performTextInput("A Church")
+        onNodeWithText("Send").assertIsNotEnabled()
+    }
+
+    @Test
     fun `Send becomes enabled once both name and message are filled in`() = dialog {
         nameField().performTextInput("A Church")
         messageField().performTextInput("Loving the app!")

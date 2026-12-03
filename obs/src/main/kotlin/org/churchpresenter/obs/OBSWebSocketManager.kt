@@ -55,6 +55,17 @@ internal fun sceneListIn(frame: String): List<String>? {
 }
 
 /** Whether [frame] is an event after which OBS's scene list has changed. */
+/** The obs-websocket request that starts, stops or -- [on] null -- toggles the stream or the recording. */
+internal fun outputRequestType(stream: Boolean, on: Boolean?): String {
+    val what = if (stream) "Stream" else "Record"
+    val verb = when (on) {
+        true -> "Start"
+        false -> "Stop"
+        null -> "Toggle"
+    }
+    return "$verb$what"
+}
+
 internal fun changesSceneList(frame: String): Boolean =
     obsFrame(frame, OP_EVENT)?.get("eventType")?.jsonPrimitive?.contentOrNull in SCENE_LIST_EVENTS
 
@@ -176,6 +187,11 @@ class OBSWebSocketManager {
 
     fun setScene(sceneName: String) {
         sendRequest("SetCurrentProgramScene", buildJsonObject { put("sceneName", sceneName) })
+    }
+
+    /** Starts OBS streaming -- or recording, when not [stream] -- stops it, or, null, toggles it. */
+    fun setOutput(stream: Boolean, on: Boolean?) {
+        sendRequest(outputRequestType(stream, on))
     }
 
     /** Asks OBS for its scenes; [scenes] holds them once it answers, and follows them as they change. */

@@ -9,21 +9,15 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.draw.alpha
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as lazyItems
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
@@ -39,7 +33,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
@@ -81,6 +74,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /* The Presentation tab's top bar: the file bar, the recent files, and the playback controls. */
 
@@ -169,26 +163,12 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
 
 @Composable
 private fun PresentationTabScope.OpenPresentationButton(viewModel: PresentationViewModel) {
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.select_presentation_file_button),
         onClick = { openPresentationChooser(viewModel) },
-        modifier = Modifier.height(32.dp).guideTarget(GuideTargets.PRESENTATION_SELECT_FILE),
-        shape = AppShape(7.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
-        ),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
-    ) {
-        Icon(painterResource(IconRes.drawable.ic_folder), contentDescription = null, modifier = Modifier.size(13.dp))
-        Spacer(Modifier.width(7.dp))
-        Text(
-            stringResource(Res.string.select_presentation_file_button),
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        )
-    }
+        modifier = Modifier.guideTarget(GuideTargets.PRESENTATION_SELECT_FILE),
+        icon = painterResource(IconRes.drawable.ic_folder),
+    )
 }
 
 @Composable

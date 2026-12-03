@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
 import org.churchpresenter.calendar.generated.resources.calendar_preview_toggle
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ExpandLess
@@ -44,8 +43,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
@@ -77,10 +74,19 @@ import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_edit
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.hosanna.composables.chip.Tag
+import org.churchpresenter.hosanna.composables.list.ListRow
 
 private val RESULT_ICON = 24.dp
-private val ADD_BADGE = 21.dp
 private const val DEFAULT_SECTION_COLOR = "#5B9DF5"
 
 @Composable
@@ -203,21 +209,20 @@ internal fun MinistryResults(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(WHAT_WEIGHT), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 FieldLabel(stringResource(Res.string.calendar_ministry_what))
-                CompactTextField(
+                TextField(
                     value = title,
                     onValueChange = onTitle,
-                    placeholder = stringResource(Res.string.calendar_ministry_hint),
-                    focused = true,
                     modifier = Modifier.fillMaxWidth().then(enterAdds),
+                    placeholder = stringResource(Res.string.calendar_ministry_hint),
                 )
             }
             Column(Modifier.weight(WHO_WEIGHT), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 FieldLabel(stringResource(Res.string.calendar_ministry_who))
-                CompactTextField(
+                TextField(
                     value = detail,
                     onValueChange = onDetail,
-                    placeholder = stringResource(Res.string.calendar_ministry_detail_hint),
                     modifier = Modifier.fillMaxWidth().then(enterAdds),
+                    placeholder = stringResource(Res.string.calendar_ministry_detail_hint),
                 )
             }
             // At least the field's width, and wider when the caption needs it: fixed at 92dp, a longer
@@ -227,12 +232,12 @@ internal fun MinistryResults(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 FieldLabel(stringResource(Res.string.calendar_duration))
-                CompactTextField(
+                TextField(
                     value = duration,
                     onValueChange = onDuration,
-                    placeholder = stringResource(Res.string.calendar_duration_hint),
-                    errorBorder = duration.isNotBlank() && parseDuration(duration) == null,
                     modifier = Modifier.fillMaxWidth().then(enterAdds),
+                    placeholder = stringResource(Res.string.calendar_duration_hint),
+                    invalid = duration.isNotBlank() && parseDuration(duration) == null,
                 )
             }
         }
@@ -345,81 +350,23 @@ internal fun ResultRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val tint = color ?: scheme.onSurfaceVariant
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .raisedKey(SheetMetrics.cardRadius, elevationPalette().key, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-    ) {
-        Box(
-            Modifier.size(RESULT_ICON).clip(AppShape(7.dp)).background(tint.copy(alpha = 0.16f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(Modifier.size(8.dp).clip(CircleShape).background(tint))
-        }
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.5.sp),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (badge != null) {
-                    Box(
-                        Modifier
-                            .clip(AppShape(4.dp))
-                            .background(scheme.primary.copy(alpha = 0.18f))
-                            .padding(horizontal = 5.dp, vertical = 1.5.dp),
-                    ) {
-                        Text(
-                            text = badge.uppercase(),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 8.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                letterSpacing = 0.5.sp,
-                            ),
-                            color = scheme.primary,
-                        )
-                    }
-                }
-            }
-            if (subtitle.isNotBlank()) {
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                    color = scheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        if (onEdit != null) {
-            SmallIconButton(
-                icon = Icons.Filled.Edit,
-                description = stringResource(Res.string.calendar_edit_song),
-                onClick = onEdit,
-                size = ADD_BADGE,
-            )
-        }
-        if (onToggle != null) {
-            SmallIconButton(
-                icon = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                description = stringResource(Res.string.calendar_preview_toggle),
-                onClick = onToggle,
-                size = ADD_BADGE,
-            )
-        }
-        val addTip = stringResource(Res.string.calendar_pick_add_tip)
-        Hint(addTip) {
+    val addTip = stringResource(Res.string.calendar_pick_add_tip)
+    ListRow(
+        headline = title,
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        supporting = subtitle.ifBlank { null },
+        leading = {
             Box(
-                Modifier.size(ADD_BADGE).clip(AppShape(6.dp)).background(scheme.primary.copy(alpha = 0.16f)),
+                Modifier.size(RESULT_ICON).clip(AppShape(7.dp)).background(tint.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
+                Box(Modifier.size(8.dp).clip(CircleShape).background(tint))
+            }
+        },
+        trailing = {
+            if (badge != null) Tag(badge)
+            Tooltip(addTip) {
                 Icon(
                     Icons.Filled.Add,
                     contentDescription = addTip,
@@ -427,8 +374,37 @@ internal fun ResultRow(
                     modifier = Modifier.size(12.dp),
                 )
             }
-        }
-    }
+        },
+        actions = if (onEdit == null && onToggle == null) null else {
+            {
+                if (onEdit != null) {
+                    Tooltip(stringResource(Res.string.calendar_edit_song)) {
+                        IconButton(
+                            icon = painterResource(IconRes.drawable.ic_edit),
+                            contentDescription = stringResource(Res.string.calendar_edit_song),
+                            onClick = onEdit,
+                            size = IconButtonSize.Small,
+                            intent = ButtonIntent.Neutral,
+                        )
+                    }
+                }
+                if (onToggle != null) {
+                    Tooltip(stringResource(Res.string.calendar_preview_toggle)) {
+                        IconButton(
+                            icon = rememberVectorPainter(
+                                if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                            ),
+                            contentDescription = stringResource(Res.string.calendar_preview_toggle),
+                            onClick = onToggle,
+                            size = IconButtonSize.Small,
+                            intent = ButtonIntent.Neutral,
+                        )
+                    }
+                }
+            }
+        },
+        keepActions = true,
+    )
 }
 
 private const val WHAT_WEIGHT = 2f

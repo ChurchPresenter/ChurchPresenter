@@ -20,14 +20,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -292,28 +291,23 @@ internal fun PlanningCenterConnectDialogContent(
                 }
             }
             Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-                GhostButton(onClick = onDismiss, modifier = Modifier.padding(end = 8.dp)) {
-                    Text(stringResource(Res.string.cancel))
-                }
-                RaisedButton(
-                    shape = AppShape(6.dp),
-                    enabled = !isConnecting,
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = onDismiss,
+                    modifier = Modifier.padding(end = 8.dp),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = if (isConnecting) {
+                        stringResource(Res.string.planning_center_status_connecting)
+                    } else {
+                        stringResource(Res.string.planning_center_connect)
+                    },
                     onClick = onConnectClick,
                     modifier = Modifier.guideTarget(GuideTargets.PCO_CONNECT),
-                ) {
-                    if (isConnecting) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary
-                        )
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    Text(
-                        if (isConnecting) stringResource(Res.string.planning_center_status_connecting)
-                        else stringResource(Res.string.planning_center_connect)
-                    )
-                }
+                    enabled = !isConnecting,
+                    loading = isConnecting,
+                )
             }
         }
     }

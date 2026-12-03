@@ -144,9 +144,9 @@ class MainDesktopKeyHandlerTest {
     }
 
     @Test
-    fun `a macro key falls through outside dev mode and is swallowed in it`() {
+    fun `a macro key is swallowed in dev mode and out of it`() {
         val settings = bound(ShortcutAction.MACRO_1, Key.Insert)
-        assertFalse(handleMainDesktopKey(keyDown(Key.Insert), context(devMode = false, settings = settings)))
+        assertTrue(handleMainDesktopKey(keyDown(Key.Insert), context(devMode = false, settings = settings)))
         assertTrue(handleMainDesktopKey(keyDown(Key.Insert), context(devMode = true, settings = settings)))
     }
 

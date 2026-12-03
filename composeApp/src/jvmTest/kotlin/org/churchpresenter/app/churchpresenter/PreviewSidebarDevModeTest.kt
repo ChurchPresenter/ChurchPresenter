@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.settings.AppSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -55,13 +54,11 @@ class PreviewSidebarDevModeTest {
         setContent {
             MaterialTheme {
                 MacrosButton(
-                    appSettings = AppSettings(),
                     showControl = SidebarShowControl(
                         rows = listOf(ScheduleItem.AnnouncementItem("a1", "Welcome")),
                         controlHub = if (withHub) hub else null,
                         devMode = true,
                     ),
-                    onSettingsChange = {},
                 )
             }
         }

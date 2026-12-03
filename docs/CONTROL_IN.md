@@ -1,9 +1,9 @@
 # MIDI and OSC control (`:control-in`)
 
-**Dev mode only**, like the rest of show control (`docs/SHOW_CONTROL.md`). Outside dev mode every
+**Dev mode only**. Outside dev mode every
 port stays closed -- the app hands the hub an empty `ControlSettings` (`ControlWiring.kt`), so saved
 mappings and outputs do nothing until dev mode is on again. The **MIDI & OSC** dialog is opened
-from the Macros dialog, whose button sits in the preview sidebar's Dev mode only box.
+from the Macro Builder, whose Macros button sits in the preview sidebar's row of buttons.
 
 What this covers: how a lighting desk, Ableton or a stage controller drives the show over MIDI or
 OSC, and how the show sends MIDI or OSC back out. Source: `control-in/src/main/kotlin/org/
@@ -121,15 +121,108 @@ this build does not know is kept and skipped.
 | `prop` | `prop` (id or name), `on` (`true`, `false`, or absent to toggle) | Switches a prop |
 | `lowerThird` | `preset` (name) | Runs a lower-third preset |
 | `timer` | `mode` (`duration`, `clock`, `count_up`), `seconds`, `until` (`HH:mm`) | Starts an announcement timer |
-| `media` | `command` (`play`, `pause`, `stop`) | Controls the loaded media |
+| `media` | `command` (`play`, `pause`, `stop`, `toggle`) | Controls the loaded media |
 | `obsScene` | `scene` | Switches OBS's program scene |
 | `atemKey` | `downstream`, `mixEffect`, `keyer` (from 0), `on` | Puts an ATEM keyer on or off air |
 | `atemMacro` | `index` (from 0) | Runs an ATEM macro |
 | `companion` | `connection`, `button`, `placement` (`TAB`, `LEFT_SIDEBAR`, `RIGHT_SIDEBAR`, or blank for any) | Presses a button on a Companion Satellite surface |
 | `next` | -- | Goes live with the next schedule row |
 | `previous` | -- | Goes live with the previous schedule row |
+| `tab` | `tab` (`BIBLE`, `SONGS`, …) | Shows that tab of the main window |
+| `bibleOrder` | `translations` (file names, in order) | Sets the Bible stack to those translations, in that order |
+| `bibleCycle` | `forward` (true or false) | Turns the Bible stack a place: the next or previous translation on top |
+| `bibleSwap` | -- | Swaps the top two translations of the Bible stack |
+| `bibleSearch` | `query` | Searches the Bible tab: a reference goes there, words list what matches |
+| `passage` | `reference` (`Psalm 23:1-6`) | Puts that passage live from the Bible tab |
+| `song` | `query` (a number or a title) | Puts that song live |
+| `songSearch` | `query` | Searches the Songs tab, as if typed in its search box |
+| `songSection` | `forward` (true or false) | Steps the Songs tab to the next or previous section |
+| `songTitle` | -- | Puts the selected song's title slide live |
+| `songLanguageOrder` | `languages` (slots, `0` the primary) | Sets the order a song's languages are shown in |
+| `songLanguageCycle` | `forward` (true or false) | Turns the selected song's languages a place |
+| `songbook` | `songbook` (blank for all) | Shows only that songbook in the Songs tab's list |
+| `pictures` | `folder` | Opens that picture folder in the Pictures tab; nothing goes live |
+| `showPictures` | `folder` | Puts that picture folder live from its first picture |
+| `picture` | `index` (from 0) | Puts that picture of the open folder live |
+| `pictureStep` | `forward` (true or false) | Steps to the next or previous picture |
+| `slideshowPlay` | `loop`, `interval` (seconds), `transitionMs`, `animation` (`CROSSFADE`, `FADE`, `SLIDE_LEFT`, `SLIDE_RIGHT`, `NONE`); each absent keeps the Pictures tab's | Plays the picture slideshow |
+| `slideshowPause` | -- | Pauses the picture slideshow |
+| `slideshowToggle` | -- | Plays the picture slideshow, or pauses it when it is playing |
+| `presentation` | `file` | Opens that deck in the Presentation tab; nothing goes live |
+| `showPresentation` | `file` | Puts that deck live from its first slide |
+| `slide` | `index` (from 0) | Puts that slide of the open deck live |
+| `slideStep` | `forward` (true or false) | Steps the deck to the next or previous slide |
+| `deckPlay` | `loop`, `interval` (seconds), `transitionMs`, `animation`; each absent keeps the Presentation tab's | Plays the open deck through its slides |
+| `deckPause` | -- | Pauses the deck |
+| `deckToggle` | -- | Plays the deck, or pauses it when it is playing |
+| `presentationBlank` | `on` (true, false, or absent to toggle) | Blanks the presentation's output to black, or brings it back |
+| `presentationClear` | -- | Closes the deck and clears it from the output |
+| `presentationLoop` | `on` (true, false, or absent to toggle) | Turns the deck's loop on or off |
 | `wait` | `seconds` (decimal) | Waits before the next action |
 | `macro` | `name` | Runs a macro |
+| `mediaOpen` | `file` | Opens that media file in the Media tab; nothing goes live |
+| `mediaShow` | `file` | Puts that media file live and plays it |
+| `mediaVolume` | `percent` (0 to 100) | Sets the media's volume |
+| `mediaMute` | `on` (true, false, or absent to toggle) | Mutes or unmutes the media |
+| `mediaSubtitles` | `on` (true, false, or absent to toggle) | Shows or hides the media's subtitles |
+| `mediaScale` | `mode` (`FIT`, `FILL`, `STRETCH`) | Sets how media meets every output |
+| `mediaLoop` | `on` (true, false, or absent to toggle) | Turns the media's loop on or off |
+| `mediaSeek` | `seconds`, `relative` (true to move by them) | Moves the media to a time, or on or back by some seconds |
+| `announcement` | `text` (blank keeps the tab's) | Puts the announcement live |
+| `announcementColor` | `color` (`#RRGGBB`) | Sets the announcement's text color |
+| `announcementBackground` | `color` (`#RRGGBB`, or `#00000000` for none) | Sets the announcement's background |
+| `announcementPosition` | `position` (`Top Left` ... `Bottom Right`) | Sets where the announcement sits on screen |
+| `announcementAlign` | `alignment` (`Left`, `Center`, `Right`) | Sets how the announcement's lines line up |
+| `announcementAnimation` | `animation` (`SLIDE_FROM_BOTTOM`, `SLIDE_FROM_TOP`, `SLIDE_FROM_LEFT`, `SLIDE_FROM_RIGHT`, `FADE`, `NONE`) | Sets how the announcement comes on |
+| `announcementLoops` | `loops` (0 = until cleared) | Sets how many times a moving announcement goes across |
+| `announcementShowFor` | `seconds` (0 = until cleared) | Sets how long the announcement stays up |
+| `announcementSpeed` | `seconds` | Sets how long one pass of its animation takes |
+| `announcementFont` | `font`, `size`, `bold`, `italic`, `underline`, `shadow`; each absent keeps the tab's | Sets the announcement's font |
+| `announcementTimerReset` | -- | Sets the announcement timer back to its start |
+| `stopOthers` | -- | Stops every other run going on -- other macros and schedule rows' actions |
+| `macroBackground` | `name` | Starts that macro and runs on without waiting for it |
+| `note` | `text` | Shows the operator a note in the Macros strip; nothing goes on the output |
+| `ifLive` | `content` (`ANY`, `NOTHING`, `BIBLE`, `LYRICS`, `MEDIA` ...), `live` (true or false) | Runs the next step only when that is live -- or, `live` false, when it is not |
+| `songGoTo` | `label` (`Chorus`, `Verse 2`, `Bridge`) | Puts that section of the song up |
+| `songLine` | `forward` (true or false) | Steps the song a line on or back |
+| `clearText` | -- | Clears the text from the output and keeps its background |
+| `blackout` | `on` (true, false, or absent to toggle) | Turns every screen black, or brings them back |
+| `releaseScreens` | -- | Lets go of every held or black screen |
+| `selectRow` | `rowId` | Selects that schedule row without putting it live |
+| `lowerThirdHide` | -- | Takes the lower third off the output |
+| `atemCut` | `mixEffect` (from 0) | Cuts the ATEM's preview to program |
+| `atemAuto` | `mixEffect` (from 0) | Takes the ATEM's preview to program with its set transition |
+| `atemPreview` | `mixEffect` (from 0), `input` (the switcher's number: 1 is Camera 1) | Puts that input on the ATEM's preview |
+| `obsStream` | `on` (true, false, or absent to toggle) | Starts or stops OBS streaming |
+| `obsRecord` | `on` (true, false, or absent to toggle) | Starts or stops OBS recording |
+| `http` | `url`, `method` (`GET`, `POST`, `PUT`, `DELETE`), `body` | Sends an HTTP request; an error status fails the step |
+| `oscSend` | `address`, `argument` | Sends an OSC message on the OSC output port |
+| `midiSend` | `controlChange` (true or false), `channel` (from 1), `number`, `value` | Sends a MIDI note or control change on the MIDI output port |
+| `tabStep` | `forward` (true or false) | Moves to the next or previous tab of the main window |
+| `openWindow` | `window` (`SETTINGS`, `SONG_LIBRARY`, `CALENDAR`, `STATISTICS`, `SHORTCUTS`) | Opens that window |
+| `bibleStep` | `step` (`NEXT_VERSE`, `PREVIOUS_VERSE`, `NEXT_CHAPTER`, `PREVIOUS_CHAPTER`) | Steps the Bible as its arrow keys do |
+| `transpose` | `steps` (semitones, negative goes down) | Moves the chords the Browser Source outputs show |
+| `songRow` | `forward` (true or false) | Puts the next or previous song row of the schedule live |
+| `scheduleAdd` | `kind` (`song`, `file`, `web`, `label`), `value` | Adds a row to the schedule without putting it live |
+| `scheduleLoad` | `file` | Opens that saved schedule |
+| `pictureFile` | `file` | Puts that one picture live |
+| `waitEvent` | `event` (`row`, `live`, `clear`) | Waits until the schedule moves on, something goes live, or the output is cleared |
+| `sound` | `file` (WAV, AIFF or AU), `volume` (0-100) | Plays a sound without waiting for it |
+| `vmix` | `host`, `function`, `input`, `value` | Calls a vMix function over its web API |
+| `atemAux` | `aux` (from 0), `input` | Sends an input to an ATEM aux output |
+| `atemTransition` | `mixEffect` (from 0), `style` (`MIX`, `DIP`, `WIPE`, `DVE`, `STING`) | Sets the transition an ATEM auto runs |
+| `web` | `url` | Puts that web page live |
+| `scene` | `name` | Puts that saved Canvas scene live |
+| `qaNext` | -- | Puts the next approved Q&A question live |
+| `qaClear` | -- | Takes the Q&A question off the output |
+| `captions` | `on` (true, false, or absent to toggle) | Puts the live captions up or takes them down |
+| `mediaFade` | `percent` (0-100), `seconds` | Fades the media's volume to that level |
+| `outputProfile` | `screen` (a number, or `all`), `profile` (its name) | Gives the output that profile |
+| `outputSwitch` | `kind` (`ndi`, `omt`, `browser`), `name` (blank for all), `on` (true, false, or absent to toggle) | Turns those outputs on or off |
+| `waitUntil` | `time` (`10:29:30` or `10:30`) | Waits until that time of day; past it, runs on at once |
+| `waitMedia` | -- | Waits for the playing media to stop, once it has started |
+| `waitOperator` | `prompt` | Waits for the operator to press Continue, showing them the prompt |
+| `repeat` | `times` (0 = until stopped) | Runs the actions after it that many times |
 
 Layers are named as the live show spells them (`SLIDE`, `MESSAGES`, ...). See `Action.kt` in
 `:show-control` and `docs/SHOW_CONTROL.md`, Actions.

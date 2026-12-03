@@ -13,7 +13,8 @@ A real Gradle module of this build: `include(":schedule")`, `implementation(proj
 commands, the calendar, Instance Link) and `LocalOpenCalendar`.
 
 It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:theme`, `:calendar`,
-`:diagnostics` and `:show-control` (a row's cue actions), and nothing of `:composeApp`'s.
+`:diagnostics`, `:show-control` (a row's cue actions) and `:composables` (the step editors'
+fields, switches and buttons), and nothing of `:composeApp`'s.
 
 ## Seams to the app
 

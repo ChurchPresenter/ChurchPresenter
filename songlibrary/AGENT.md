@@ -11,7 +11,8 @@ Help menu beside the converter. A real Gradle module of this build — `include(
 It **owns no model**. The song, the `.song` format and the library that loads a folder of them are
 `:core-models`' (`org.churchpresenter.core.models.songs`), so what this window writes is what the app reads on its next
 scan. It takes `:core-models`, `:song-chords` (the section-header and slide-break rules the
-translation comparison splits lyrics by) and `:theme`, and nothing else of the app's.
+translation comparison splits lyrics by), `:theme`, `:composables` (its buttons, fields, dropdowns,
+tick boxes, chips, switch and tooltips) and `:icons` (their glyphs), and nothing else of the app's.
 
 ## Package
 

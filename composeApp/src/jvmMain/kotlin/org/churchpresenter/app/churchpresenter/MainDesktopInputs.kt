@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.bibletab.BibleStep
 import org.churchpresenter.server.ScheduleViewEntry
 import org.churchpresenter.signage.tab.SignageController
 import org.churchpresenter.showcontrol.Action
@@ -10,6 +11,8 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.server.ScheduleItemDto
 import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.songs.SongCommand
+import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import org.churchpresenter.server.SongCatalogResponse
 import org.churchpresenter.server.SongDetailDto
 import org.churchpresenter.server.TunnelStatus
@@ -49,6 +52,8 @@ data class LiveOutputCallbacks(
     val onRunMacro: (Macro) -> Unit = {},
     /** The MIDI and OSC ports, for the dialog that sets them up and learns triggers. */
     val controlHub: ControlHub? = null,
+    /** The macro running, the one asking, Stop and the Macro Builder -- for the Macros deck. */
+    val macroHooks: MacroHooks = MacroHooks(),
     /** Dev mode: the features not ready for production are offered -- see `AppRootState.devMode`. */
     val devMode: Boolean = false,
     /** Goes up each time the Bible editor saves, so the Bible tab loads the corrections. */
@@ -136,6 +141,14 @@ data class RemoteControlFlows(
     val selectTabFlow: Flow<Tabs>? = null,
     /** References the helper asks the Bible tab to put live, read as its search box reads them. */
     val showReferenceFlow: Flow<String>? = null,
+    /** What a Search Bible action searches the Bible tab for. */
+    val bibleSearchFlow: Flow<String>? = null,
+    /** What show-control steps ask of the Songs tab. */
+    val songCommandFlow: Flow<SongCommand>? = null,
+    /** The Bible tab's verse and chapter steps a macro asks for. */
+    val bibleStepFlow: Flow<BibleStep>? = null,
+    /** What show-control steps ask of the Pictures and Presentation tabs. */
+    val slideCommandFlow: Flow<SlideCommand>? = null,
 )
 
 /** This instance's side of an Instance Link, as a follower, a controller or a primary. */

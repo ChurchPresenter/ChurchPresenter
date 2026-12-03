@@ -71,11 +71,6 @@ class RecomposedDialogsTest {
     }
 
     @Test
-    fun `the macros dialog`() = recomposes("Macros") { changed, _ ->
-        MacrosDialog(true, emptyList(), emptyList(), {}, {}, {}, if (changed) ({}) else null, inPlace)
-    }
-
-    @Test
     fun `the clear groups dialog`() = recomposes("Clear groups") { changed, _ ->
         ClearGroupsDialog(true, emptyList(), {}, {}, if (changed) ({}) else DISMISS, inPlace, CLEARABLE_LAYERS)
     }

@@ -1,22 +1,17 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.foundation.layout.PaddingValues
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.output_profile_delete
 import org.churchpresenter.strings.generated.resources.output_profile_duplicate
@@ -32,10 +27,12 @@ import org.churchpresenter.strings.generated.resources.profile_name
 import org.churchpresenter.settings.DISPLAY_MODE_PATH
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /**
  * General: the profile's name and what kind of screen it is for, and what can be done to it.
@@ -147,17 +144,15 @@ internal fun ActionKey(
     enabled: Boolean = true,
     danger: Boolean = false,
 ) {
-    val tint = if (danger && enabled) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    KeyButton(
+    StandardButton(
+        text = label,
         onClick = onClick,
-        enabled = enabled,
-        shape = AppShape(7.dp),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
         modifier = Modifier.testTag(actionKeyTag(label)),
-    ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
-        Text("  $label", fontSize = 12.sp, color = tint, maxLines = 1)
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = if (danger) ButtonIntent.Critical else ButtonIntent.Neutral,
+        icon = rememberVectorPainter(icon),
+        enabled = enabled,
+    )
 }
 
 /** Test handle for the name field on General. */

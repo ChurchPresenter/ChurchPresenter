@@ -80,6 +80,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param clearContentDescription turns on the clear button and names it for screen readers.
  * @param helper an optional line under the field.
  * @param error an error under the field, which also turns its edge red.
+ * @param invalid turns the edge red with no line under it, where the reason is said elsewhere.
  * @param maxLength shows a counter and marks the field when the text is longer.
  * @param enabled whether the field can be used.
  * @param readOnly shows the text but stops editing.
@@ -100,6 +101,7 @@ fun TextField(
     clearContentDescription: String? = null,
     helper: String? = null,
     error: String? = null,
+    invalid: Boolean = false,
     maxLength: Int? = null,
     enabled: Boolean = true,
     readOnly: Boolean = false,
@@ -111,7 +113,7 @@ fun TextField(
     val overLimit = isOverLimit(value, maxLength)
     val colors = AppTheme.colors.fieldColors(
         fieldState(enabled, readOnly, hovered, focused),
-        error = error != null || overLimit,
+        error = error != null || invalid || overLimit,
     )
     val spec = tween<Color>(FieldDefaults.TRANSITION_MILLIS, easing = EaseOut)
     val container by animateColorAsState(colors.container, spec)

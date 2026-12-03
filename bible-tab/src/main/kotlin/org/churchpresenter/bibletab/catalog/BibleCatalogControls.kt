@@ -23,7 +23,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -51,6 +50,8 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_title
 import org.churchpresenter.sharedui.composables.PaneTab
 import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 @Composable
 internal fun IconBadge(
@@ -272,9 +273,11 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
             )
 
             if (error == BibleDownloadError.DOWNLOAD_STALLED) {
-                GhostButton(onClick = onRetryInstall) {
-                    Text(stringResource(Res.string.bible_catalog_retry))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.bible_catalog_retry),
+                    onClick = onRetryInstall,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
         Spacer(Modifier.height(8.dp))

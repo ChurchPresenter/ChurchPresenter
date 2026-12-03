@@ -14,6 +14,8 @@ import kotlin.io.path.isDirectory
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import org.churchpresenter.core.models.schedule.RowTiming
@@ -86,26 +88,38 @@ suspend fun ScheduleViewModel.loadSchedule(
         selectDirectory = false
     )
     if (file == null || !file.exists()) return
-    try {
-        val raw = file.readText()
+    openScheduleFile(file)
+}
+
+/**
+ * Loads the schedule saved at [file] in place of this one -- read off the event thread. False when it
+ * cannot be read or is not a schedule; the tab then says so, as it does for one picked by hand.
+ */
+suspend fun ScheduleViewModel.openScheduleFile(file: Path): Boolean {
+    if (_isFollowingRemote.value) return false
+    return try {
+        val raw = withContext(Dispatchers.IO) { file.readText() }
         val jsonText = try { ScheduleCipher.decrypt(raw) } catch (_: Exception) { raw }
         val decoded = decodeSchedule(jsonText)
         replaceSchedule(decoded, filePath = file.absolutePathString())
         CrashReporter.breadcrumb(
             "Schedule opened (${file.fileName}, ${decoded.items.size} items)", category = "schedule"
         )
+        true
     } catch (e: CancellationException) {
         // The file dialog this runs behind is cancellable; abandoning it is not a fault.
         throw e
     } catch (e: IOException) {
         Log.warn("Schedule", "Could not read ${file.fileName}: ${e.message}")
         openFailure = ScheduleOpenFailure(file.fileName.toString(), unreadable = true)
+        false
     } catch (e: IllegalArgumentException) {
         // Not a schedule: serialization errors are this type. The operator picked the file,
         // so they are the one to tell -- a web page saved under a schedule's name is not a
         // fault in the app (CHURCH-PRESENTER-DESKTOP-9N).
         Log.warn("Schedule", "${file.fileName} is not a schedule: ${e.message?.take(OPEN_FAILURE_DETAIL)}")
         openFailure = ScheduleOpenFailure(file.fileName.toString(), unreadable = false)
+        false
     }
 }
 

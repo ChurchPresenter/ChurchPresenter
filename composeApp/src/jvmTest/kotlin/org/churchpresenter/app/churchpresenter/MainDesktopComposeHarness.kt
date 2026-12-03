@@ -4,6 +4,7 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.ui.geometry.Offset
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
+import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
@@ -188,6 +189,7 @@ abstract class MainDesktopComposeHarness {
                         uploadPresentationFlow = flows.uploadPresentation,
                         selectTabFlow = flows.selectTab,
                         showReferenceFlow = flows.showReference,
+                        slideCommandFlow = flows.slideCommand,
                     ),
                 )
             }
@@ -215,6 +217,7 @@ abstract class MainDesktopComposeHarness {
         val uploadPresentation = MutableSharedFlow<File>(extraBufferCapacity = 4)
         val selectTab = MutableSharedFlow<Tabs>(extraBufferCapacity = 4)
         val showReference = MutableSharedFlow<String>(extraBufferCapacity = 4)
+        val slideCommand = MutableSharedFlow<SlideCommand>(extraBufferCapacity = 16)
     }
 
     /** Settings that leave [tab] as the only visible one, so the root builds that branch. */

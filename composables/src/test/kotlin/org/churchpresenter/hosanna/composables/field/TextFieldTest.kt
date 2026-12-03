@@ -125,6 +125,17 @@ class TextFieldTest {
     }
 
     @Test
+    fun `an invalid field keeps its helper and says nothing under it`() = runComposeUiTest {
+        setContent {
+            HosannaSurface {
+                TextField("10:7x", {}, Modifier.width(240.dp), helper = "Start time", invalid = true)
+            }
+        }
+        onNodeWithText("10:7x").assertExists()
+        onNodeWithText("Start time").assertExists()
+    }
+
+    @Test
     fun `a disabled field cannot be edited`() = runComposeUiTest {
         var value by mutableStateOf("Fixed")
         setContent { HosannaSurface { TextField(value, { value = it }, Modifier.width(240.dp), enabled = false) } }

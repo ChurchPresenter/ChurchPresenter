@@ -1,7 +1,10 @@
 package org.churchpresenter.appsettings
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import org.churchpresenter.settings.isWickAvailable
-import androidx.compose.material3.TextButton
+import org.churchpresenter.strings.generated.resources.macros_deck_show
+import org.churchpresenter.strings.generated.resources.macros_deck_show_hint
 import org.churchpresenter.strings.generated.resources.settings_helper_title
 import org.churchpresenter.strings.generated.resources.settings_helper_tips
 import org.churchpresenter.strings.generated.resources.settings_helper_show
@@ -28,7 +31,6 @@ import org.churchpresenter.strings.generated.resources.import_settings_use_file_
 import org.churchpresenter.strings.generated.resources.settings_exported_no_passwords
 import org.churchpresenter.theme.components.toggleRow
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,30 +38,22 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -113,11 +107,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import javax.swing.JOptionPane
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.profiles.LocalSettingsDevMode
 import org.churchpresenter.profiles.SettingsCard
-
-private const val DANGER_EDGE_ALPHA = 0.3f
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 @Composable
 fun SystemSettingsTab(
@@ -217,13 +211,13 @@ private fun HelperCard(
                 onCheckedChange = { update(helper.copy(tipsEnabled = it)) }
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-            TextButton(
+            StandardButton(
+                text = stringResource(Res.string.settings_helper_reset),
                 onClick = { update(helper.resettingSuggestions()) },
+                modifier = Modifier.padding(vertical = 4.dp),
+                hierarchy = ButtonHierarchy.Tertiary,
                 enabled = helper.dismissedSuggestions.isNotEmpty() || helper.snoozedUntil.isNotEmpty(),
-                modifier = Modifier.padding(vertical = 4.dp)
-            ) {
-                Text(stringResource(Res.string.settings_helper_reset))
-            }
+            )
         }
     }
 }
@@ -384,6 +378,13 @@ private fun GeneralCard(
                     onSettingsChange { s -> s.copy(analyticsReportingEnabled = enabled) }
                 }
             )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            GeneralToggleRow(
+                label = Res.string.macros_deck_show,
+                hint = stringResource(Res.string.macros_deck_show_hint),
+                checked = settings.showMacrosDeck,
+                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } }
+            )
         }
     }
 }
@@ -474,7 +475,8 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
                 modifier = Modifier.padding(top = 2.dp)
             )
         }
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.send_test_event),
             onClick = {
                 scope.launch {
                     val ok = withContext(Dispatchers.IO) { CrashReporter.sendTestEvent() }
@@ -486,17 +488,10 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
                     )
                 }
             },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
             enabled = enabled,
-            modifier = Modifier.height(32.dp),
-            shape = AppShape(8.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            ),
-            contentPadding = PaddingValues(horizontal = 15.dp)
-        ) {
-            Text(stringResource(Res.string.send_test_event), style = MaterialTheme.typography.labelMedium)
-        }
+        )
     }
 }
 
@@ -576,21 +571,10 @@ private fun ManageRow(content: @Composable FlowRowScope.() -> Unit) {
 
 @Composable
 private fun ManageButton(text: String, danger: Boolean = false, onClick: () -> Unit) {
-    KeyButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
-        modifier = Modifier.height(34.dp),
-        shape = AppShape(8.dp),
-        contentPadding = PaddingValues(horizontal = 15.dp),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-        // Destructive: the palette's red-tinted key, whose label clears 4.5:1 in every theme, with
-        // a faint red edge.
-        fill = if (danger) elevationPalette().danger else null,
-        border = if (danger) {
-            BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = DANGER_EDGE_ALPHA))
-        } else {
-            null
-        }
-    ) {
-        Text(text = text, style = MaterialTheme.typography.labelMedium)
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = if (danger) ButtonIntent.Critical else ButtonIntent.Neutral,
+    )
 }

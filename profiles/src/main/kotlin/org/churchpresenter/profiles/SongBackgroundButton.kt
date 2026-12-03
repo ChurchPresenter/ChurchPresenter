@@ -20,9 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +49,9 @@ import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.core.models.songs.SongBackground
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 const val SONG_BACKGROUND_BUTTON_TAG = "song_background_button"
 
@@ -188,22 +188,19 @@ private fun SongBackgroundPanelFooter(onCancel: () -> Unit, onSave: () -> Unit) 
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GhostButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.cancel),
             onClick = onCancel,
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             modifier = Modifier.testTag(SONG_BACKGROUND_CANCEL_TAG),
-        ) {
-            Text(stringResource(Res.string.cancel))
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
         Spacer(Modifier.width(8.dp))
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.save),
             onClick = onSave,
             modifier = Modifier.testTag(SONG_BACKGROUND_SAVE_TAG),
-        ) {
-            Text(stringResource(Res.string.save))
-        }
+        )
     }
 }
 

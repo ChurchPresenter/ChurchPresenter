@@ -1,9 +1,9 @@
 package org.churchpresenter.signage.tab
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,7 +44,6 @@ import org.churchpresenter.strings.generated.resources.signage_no_screens
 import org.churchpresenter.strings.generated.resources.signage_server_off_title
 import org.churchpresenter.strings.generated.resources.signage_summary
 import org.churchpresenter.strings.generated.resources.tab_signage
-import org.churchpresenter.theme.components.KeyButton
 import java.io.IOException
 import java.nio.file.Path
 import java.time.Clock
@@ -67,9 +65,11 @@ import org.churchpresenter.strings.generated.resources.signage_no_screens_hint
 import org.churchpresenter.strings.generated.resources.signage_screens
 import org.churchpresenter.strings.generated.resources.signage_server_off
 import org.churchpresenter.strings.generated.resources.signage_turn_on_server
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * The Signage tab: the lobby screens this ChurchPresenter owns, the ones asking to
@@ -217,11 +217,14 @@ private fun SignageHeader(
             )
         }
         SignageHelpButton()
-        KeyButton(onClick = onMessage, enabled = canMessage) {
-            Icon(Icons.Filled.Campaign, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(Res.string.signage_message_button))
-        }
+        StandardButton(
+            text = stringResource(Res.string.signage_message_button),
+            onClick = onMessage,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = rememberVectorPainter(Icons.Filled.Campaign),
+            enabled = canMessage,
+        )
         addMenu()
     }
 }
@@ -434,7 +437,10 @@ private fun ServerOffBanner(onTurnOnServer: () -> Unit) {
         },
         hint = stringResource(Res.string.signage_server_off),
     ) {
-        RaisedButton(onClick = onTurnOnServer) { Text(stringResource(Res.string.signage_turn_on_server)) }
+        StandardButton(
+            text = stringResource(Res.string.signage_turn_on_server),
+            onClick = onTurnOnServer,
+        )
     }
 }
 

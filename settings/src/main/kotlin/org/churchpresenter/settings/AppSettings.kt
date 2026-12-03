@@ -192,6 +192,10 @@ data class AppSettings(
     val clearGroups: List<ClearGroup> = emptyList(),
     /** The action lists an operator runs by name -- see [Macro]. */
     val macros: List<Macro> = emptyList(),
+    /** Whether the main window shows the Macros deck under the live preview (dev mode only). */
+    val showMacrosDeck: Boolean = false,
+    /** Whether that deck is open or folded to its header. */
+    val macrosDeckExpanded: Boolean = true,
     /** The MIDI and OSC ports, and what arriving and leaving messages do -- see [ControlSettings]. */
     val control: ControlSettings = ControlSettings(),
     /**

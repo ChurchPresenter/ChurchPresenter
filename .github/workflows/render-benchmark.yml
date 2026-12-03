@@ -117,7 +117,7 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            ./gradlew -p build-logic help -q && exit 0
+            ./gradlew -p build-logic help -q --stacktrace && exit 0
             echo "The Plugin Portal did not answer (attempt $attempt of 3); trying again in 20s..."
             sleep 20
           done

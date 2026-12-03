@@ -92,6 +92,21 @@ class AlignmentButtonsTest {
     }
 
     @Test
+    fun `only the alignments shown are drawn, and a group with none shown is left out`() = runComposeUiTest {
+        val picked = mutableListOf<TextAlignment>()
+        val shown = setOf(TextAlignment.Left, TextAlignment.Center, TextAlignment.Right)
+        setContent {
+            HosannaSurface {
+                TextAlignmentButtons(TextAlignment.Left, null, { picked += it }, { it.name }, shown = shown)
+            }
+        }
+        shown.forEach { onNodeWithContentDescription(it.name).assertExists() }
+        (TextAlignment.entries - shown).forEach { onNodeWithContentDescription(it.name).assertDoesNotExist() }
+        onNodeWithContentDescription("Right").performClick()
+        assertEquals(listOf(TextAlignment.Right), picked)
+    }
+
+    @Test
     fun `a disabled option and a disabled control ignore clicks`() = runComposeUiTest {
         val picked = mutableListOf<TextAlignment>()
         var enabled by mutableStateOf(true)

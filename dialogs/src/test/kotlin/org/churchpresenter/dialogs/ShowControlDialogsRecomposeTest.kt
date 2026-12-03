@@ -27,12 +27,10 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.ClearGroup
-import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.MessageTemplate
 import org.churchpresenter.settings.PropCorner
 import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.PropKind
-import org.churchpresenter.showcontrol.Action
 import kotlin.test.Test
 
 /**
@@ -82,27 +80,6 @@ class ShowControlDialogsRecomposeTest {
         onNodeWithTag(messageTemplateTag("m2")).assertExists()
         onAir = null
         templates = emptyList()
-        waitForIdle()
-    }
-
-    @Test
-    fun `the macro editor follows the macros and the schedule's rows`() = runComposeUiTest {
-        val walkIn = Macro("macro1", "Walk in", listOf(Action.ClearAll))
-        var macros by mutableStateOf(listOf(walkIn))
-        var rows by mutableStateOf(emptyList<ScheduleItem>())
-        var control by mutableStateOf<(() -> Unit)?>(null)
-        framed { MacrosDialogContent(macros, rows, {}, {}, {}, control) }
-        waitForIdle()
-        onNodeWithTag(macroEditTag("macro1")).performClick()
-        waitForIdle()
-        rows = listOf(ScheduleItem.AnnouncementItem("a1", "Welcome"))
-        control = {}
-        waitForIdle()
-        macros = listOf(walkIn.copy(name = "Doors"), Macro("macro2", "Out"))
-        waitForIdle()
-        onNodeWithTag(macroRunTag("macro2")).assertExists()
-        control = null
-        macros = emptyList()
         waitForIdle()
     }
 

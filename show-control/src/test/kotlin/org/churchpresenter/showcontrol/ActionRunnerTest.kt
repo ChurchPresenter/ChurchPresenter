@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import java.io.IOException
+import java.time.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -68,6 +69,90 @@ class ActionRunnerTest {
             note("next")
         }
         override suspend fun previous() = note("previous")
+        override suspend fun selectTab(tab: String) = note("tab:$tab")
+        override suspend fun bibleOrder(translations: List<String>) =
+            note("bibleOrder:${translations.joinToString(",")}")
+        override suspend fun cycleBible(forward: Boolean) = note("bibleCycle:$forward")
+        override suspend fun swapBibles() = note("bibleSwap")
+        override suspend fun searchBible(query: String) = note("bibleSearch:$query")
+        override suspend fun showPassage(reference: String) = note("passage:$reference")
+        override suspend fun showSong(query: String) = note("song:$query")
+        override suspend fun searchSongs(query: String) = note("songSearch:$query")
+        override suspend fun songSection(forward: Boolean) = note("songSection:$forward")
+        override suspend fun songTitle() = note("songTitle")
+        override suspend fun songLanguageOrder(languages: List<Int>) = note("songLanguageOrder:$languages")
+        override suspend fun cycleSongLanguage(forward: Boolean) = note("songLanguageCycle:$forward")
+        override suspend fun filterSongbook(songbook: String) = note("songbook:$songbook")
+        override suspend fun openPictures(folder: String) = note("pictures:$folder")
+        override suspend fun showPictures(folder: String) = note("showPictures:$folder")
+        override suspend fun showPicture(index: Int) = note("picture:$index")
+        override suspend fun stepPicture(forward: Boolean) = note("pictureStep:$forward")
+        override suspend fun playSlideshow(action: Action.PlaySlideshow) =
+            note("slideshowPlay:${action.loop}/${action.interval}/${action.transitionMs}/${action.animation}")
+        override suspend fun pauseSlideshow() = note("slideshowPause")
+        override suspend fun toggleSlideshow() = note("slideshowToggle")
+        override suspend fun openPresentation(file: String) = note("presentation:$file")
+        override suspend fun showPresentation(file: String) = note("showPresentation:$file")
+        override suspend fun goToSlide(index: Int) = note("slide:$index")
+        override suspend fun stepSlide(forward: Boolean) = note("slideStep:$forward")
+        override suspend fun playPresentation(action: Action.PlayPresentation) =
+            note("deckPlay:${action.loop}/${action.interval}/${action.transitionMs}/${action.animation}")
+        override suspend fun pausePresentation() = note("deckPause")
+        override suspend fun togglePresentation() = note("deckToggle")
+        override suspend fun presentationBlank(on: Boolean?) = note("presentationBlank:$on")
+        override suspend fun clearPresentation() = note("presentationClear")
+        override suspend fun awaitMediaEnd() = note("waitMedia")
+        override suspend fun showNote(text: String) = note("note:$text")
+        override suspend fun goToSection(label: String) = note("songGoTo:$label")
+        override suspend fun songLine(forward: Boolean) = note("songLine:$forward")
+        override suspend fun clearText() = note("clearText")
+        override suspend fun atemCut(mixEffect: Int) = note("atemCut:$mixEffect")
+        override suspend fun showWebPage(url: String) = note("web:$url")
+        override suspend fun stepTab(forward: Boolean) = note("tab:$forward")
+        override suspend fun stepBible(step: String) = note("bible:$step")
+        override suspend fun transposeChords(steps: Int) = note("transpose:$steps")
+        override suspend fun stepSongRow(forward: Boolean) = note("songRow:$forward")
+        override suspend fun addToSchedule(kind: String, value: String) = note("add:$kind:$value")
+        override suspend fun loadSchedule(file: String) = note("load:$file")
+        override suspend fun showPictureFile(file: String) = note("picture:$file")
+        override suspend fun playSound(file: String, volume: Int) = note("sound:$file:$volume")
+        override suspend fun vmix(action: Action.VmixFunction) = note("vmix:${action.function}")
+        override suspend fun atemAux(aux: Int, input: Int) = note("aux:$aux:$input")
+        override suspend fun atemTransition(mixEffect: Int, style: String) = note("transition:$mixEffect:$style")
+        override suspend fun awaitEvent(event: String) = note("event:$event")
+        override suspend fun openWindow(window: String) = note("window:$window")
+        override suspend fun showScene(name: String) = note("scene:$name")
+        override suspend fun nextQuestion() = note("qaNext")
+        override suspend fun clearQuestion() = note("qaClear")
+        override suspend fun captions(on: Boolean?) = note("captions:$on")
+        override suspend fun fadeVolume(percent: Int, seconds: Double) = note("fade:$percent:$seconds")
+        override suspend fun switchOutputProfile(screen: String, profile: String) = note("profile:$screen:$profile")
+        override suspend fun switchOutput(action: Action.SwitchOutput) = note("output:${action.kind}:${action.on}")
+        override suspend fun atemAuto(mixEffect: Int) = note("atemAuto:$mixEffect")
+        override suspend fun atemPreview(mixEffect: Int, input: Int) = note("atemPreview:$mixEffect:$input")
+        override suspend fun obsOutput(stream: Boolean, on: Boolean?) = note("obs:$stream:$on")
+        override suspend fun httpRequest(action: Action.HttpRequest) = note("http:${action.url}")
+        override suspend fun sendOsc(action: Action.SendOsc) = note("osc:${action.address}")
+        override suspend fun sendMidi(action: Action.SendMidi) = note("midi:${action.number}")
+        override suspend fun blackout(on: Boolean?) = note("blackout:$on")
+        override suspend fun releaseScreens() = note("releaseScreens")
+        override suspend fun selectRow(rowId: String) = note("selectRow:$rowId")
+        override suspend fun hideLowerThird() = note("lowerThirdHide")
+        var live = setOf("ANY", "LYRICS")
+        override fun isLive(content: String): Boolean = check(content != "BOOM") { "no such" }.let { content in live }
+        override suspend fun openMedia(file: String) = note("mediaOpen:$file")
+        override suspend fun showMedia(file: String) = note("mediaShow:$file")
+        override suspend fun mediaVolume(percent: Int) = note("mediaVolume:$percent")
+        override suspend fun mediaMute(on: Boolean?) = note("mediaMute:$on")
+        override suspend fun mediaSubtitles(on: Boolean?) = note("mediaSubtitles:$on")
+        override suspend fun mediaScale(mode: String) = note("mediaScale:$mode")
+        override suspend fun mediaLoop(on: Boolean?) = note("mediaLoop:$on")
+        override suspend fun mediaSeek(seconds: Double, relative: Boolean) = note("mediaSeek:$seconds/$relative")
+        override suspend fun showAnnouncement(text: String) = note("announcement:$text")
+        override suspend fun styleAnnouncement(action: Action) = note("announcementStyle:$action")
+        override suspend fun resetAnnouncementTimer() = note("announcementTimerReset")
+        override suspend fun awaitOperator(prompt: String) = note("waitOperator:$prompt")
+        override suspend fun presentationLoop(on: Boolean?) = note("presentationLoop:$on")
         override fun macro(name: String): List<Action>? = macros[name]
         override fun reportError(action: Action, error: Throwable) {
             errors += action to error.message.orEmpty()
@@ -91,7 +176,34 @@ class ActionRunnerTest {
                 Action.Prop("Badge"),
                 Action.LowerThird("Pastor"), Action.Timer(), Action.Media(MediaCommand.STOP), Action.ObsScene("Wide"),
                 Action.AtemKey(keyer = 2), Action.AtemMacro(1), Action.CompanionPress("S", 5), Action.NextItem,
-                Action.PreviousItem,
+                Action.PreviousItem, Action.SelectTab("SONGS"), Action.BibleOrder(listOf("a.spb", "b.spb")),
+                Action.CycleBible(forward = false), Action.SwapBibles,
+                Action.SearchBible("love"), Action.ShowPassage("Psalm 23:1-6"), Action.ShowSong("123"),
+                Action.SearchSongs("grace"), Action.SongSection(forward = false), Action.SongTitle,
+                Action.SongLanguageOrder(listOf(1, 0)), Action.CycleSongLanguage(), Action.FilterSongbook("Hymns"),
+                Action.OpenPictures("/p"), Action.ShowPictures("/p"), Action.ShowPicture(2), Action.StepPicture(),
+                Action.PlaySlideshow(loop = true, interval = 4.0, transitionMs = 300, animation = "FADE"),
+                Action.PauseSlideshow, Action.ToggleSlideshow, Action.OpenPresentation("/d.pptx"),
+                Action.ShowPresentation("/d.pptx"), Action.GoToSlide(3), Action.StepSlide(forward = false),
+                Action.PlayPresentation(interval = 8.0), Action.PausePresentation, Action.TogglePresentation,
+                Action.PresentationBlank(on = true), Action.ClearPresentation, Action.PresentationLoop(on = false),
+                Action.WaitForMediaEnd, Action.WaitForOperator("Ready?"), Action.OpenMedia("/v.mp4"),
+                Action.ShowMedia("/v.mp4"), Action.MediaVolume(40), Action.MediaMute(),
+                Action.MediaSubtitles(on = true),
+                Action.MediaScale("FILL"), Action.MediaLoop(on = false), Action.MediaSeek(-10.0, relative = true),
+                Action.ShowAnnouncement("Welcome"), Action.AnnouncementLoops(2), Action.ResetAnnouncementTimer,
+                Action.OperatorNote("Pastor up"), Action.GoToSection("Chorus"), Action.SongLine(forward = false),
+                Action.ClearText, Action.Blackout(on = true), Action.ReleaseScreens, Action.SelectRow("r1"),
+                Action.HideLowerThird, Action.AtemCut(1), Action.AtemAuto(0), Action.AtemPreview(0, 2),
+                Action.ObsStream(true), Action.ObsRecord(), Action.HttpRequest("http://x"), Action.SendOsc("/go"),
+                Action.SendMidi(number = 60), Action.ShowWebPage("http://x"), Action.ShowScene("Intro"),
+                Action.NextQuestion, Action.ClearQuestion, Action.Captions(true), Action.FadeVolume(20, 2.0),
+                Action.SwitchOutputProfile("1", "Stage"), Action.SwitchOutput("ndi", on = false),
+                Action.StepTab(forward = false), Action.OpenWindow("CALENDAR"), Action.StepBible("NEXT_CHAPTER"),
+                Action.TransposeChords(-2), Action.StepSongRow(true), Action.AddToSchedule("web", "http://x"),
+                Action.LoadSchedule("a.cps"), Action.ShowPictureFile("logo.png"), Action.PlaySound("bell.wav", 50),
+                Action.VmixFunction(function = "Fade"), Action.AtemAux(1, 2), Action.AtemTransition(0, "DIP"),
+                Action.WaitForEvent("clear"),
             ),
         )
         assertEquals(
@@ -100,6 +212,23 @@ class ActionRunnerTest {
                 "holdScreen:2/blank/true",
                 "message:Hi[]null", "prop:Logo=true", "prop:Badge=null", "lowerThird:Pastor", "timer:duration/0/",
                 "media:STOP", "obs:Wide", "atemKey:false/0/2=true", "atemMacro:1", "companion:S//5", "next", "previous",
+                "tab:SONGS", "bibleOrder:a.spb,b.spb", "bibleCycle:false", "bibleSwap",
+                "bibleSearch:love", "passage:Psalm 23:1-6", "song:123", "songSearch:grace", "songSection:false",
+                "songTitle", "songLanguageOrder:[1, 0]", "songLanguageCycle:true", "songbook:Hymns",
+                "pictures:/p", "showPictures:/p", "picture:2", "pictureStep:true",
+                "slideshowPlay:true/4.0/300/FADE", "slideshowPause", "slideshowToggle",
+                "presentation:/d.pptx", "showPresentation:/d.pptx", "slide:3", "slideStep:false",
+                "deckPlay:null/8.0/null/null", "deckPause", "deckToggle", "presentationBlank:true",
+                "presentationClear", "presentationLoop:false", "waitMedia", "waitOperator:Ready?",
+                "mediaOpen:/v.mp4", "mediaShow:/v.mp4", "mediaVolume:40", "mediaMute:null", "mediaSubtitles:true",
+                "mediaScale:FILL", "mediaLoop:false", "mediaSeek:-10.0/true", "announcement:Welcome",
+                "announcementStyle:${Action.AnnouncementLoops(2)}", "announcementTimerReset", "note:Pastor up",
+                "songGoTo:Chorus", "songLine:false", "clearText", "blackout:true", "releaseScreens", "selectRow:r1",
+                "lowerThirdHide", "atemCut:1", "atemAuto:0", "atemPreview:0:2", "obs:true:true", "obs:false:null",
+                "http:http://x", "osc:/go", "midi:60", "web:http://x", "scene:Intro", "qaNext", "qaClear",
+                "captions:true", "fade:20:2.0", "profile:1:Stage", "output:ndi:false", "tab:false", "window:CALENDAR",
+                "bible:NEXT_CHAPTER", "transpose:-2", "songRow:true", "add:web:http://x", "load:a.cps",
+                "picture:logo.png", "sound:bell.wav:50", "vmix:Fade", "aux:1:2", "transition:0:DIP", "event:clear",
             ).map { "$it@0" },
             host.calls,
         )
@@ -111,6 +240,60 @@ class ActionRunnerTest {
         val flow = listOf(Action.Wait(1.0), Action.RunMacro("m"), Action.Unknown(JsonObject(emptyMap())))
         flow.forEach { host.dispatch(it) }
         assertEquals(emptyList(), host.calls)
+    }
+
+    @Test
+    fun `wait until holds the list until that time of day, and runs on at once past it`() = runTest {
+        val host = recorder()
+        val runner = ActionRunner(host, this, clock = { LocalTime.of(10, 0) })
+        runner.run(listOf(Action.WaitUntil("10:00:05"), Action.ClearAll, Action.WaitUntil("9:00"), Action.NextItem))
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@5000", "next@5000"), host.calls)
+    }
+
+    @Test
+    fun `a time that is not one is reported, and the list runs on`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).run(listOf(Action.WaitUntil("noon-ish"), Action.ClearAll))
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0"), host.calls)
+        assertEquals(Action.WaitUntil("noon-ish"), host.errors.single().first)
+    }
+
+    @Test
+    fun `repeat runs the steps after it that many times, telling each step by its place`() = runTest {
+        val host = recorder()
+        val steps = mutableListOf<Int>()
+        ActionRunner(host, this).run(
+            listOf(Action.ClearAll, Action.Repeat(3), Action.NextItem, Action.Wait(1.0)),
+            onStep = { steps += it },
+        )
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0", "next@0", "next@1000", "next@2000"), host.calls)
+        assertEquals(listOf(0, 1, 2, 3, 2, 3, 2, 3), steps)
+    }
+
+    @Test
+    fun `an endless repeat goes on until stopped, and one with nothing to wait on runs once`() = runTest {
+        val host = recorder()
+        val runner = ActionRunner(host, this)
+        runner.run(listOf(Action.Repeat(0), Action.NextItem, Action.WaitUntil("23:59:59")), key = "loop")
+        runner.run(listOf(Action.Repeat(0), Action.ClearAll), key = "spin")
+        runner.run(listOf(Action.ClearAll, Action.Repeat(5)), key = "empty")
+        runCurrent()
+        assertEquals(listOf("next@0", "clearAll@0", "clearAll@0"), host.calls)
+        assertEquals(Action.Repeat(0), host.errors.single().first, "the one with no wait is reported")
+        runner.cancel("loop")
+        advanceUntilIdle()
+        assertFalse(runner.isRunning("loop"))
+    }
+
+    @Test
+    fun `a host's own waits reach it, as calls`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).run(listOf(Action.WaitForMediaEnd, Action.WaitForOperator("Ready?")))
+        advanceUntilIdle()
+        assertEquals(listOf("waitMedia@0", "waitOperator:Ready?@0"), host.calls)
     }
 
     @Test
@@ -216,5 +399,38 @@ class ActionRunnerTest {
 
         runner.perform(listOf(Action.NextItem))
         assertEquals(0, host.chainDepthAtNext)
+    }
+
+    @Test
+    fun `if live runs the next step only when the condition holds, and one that cannot be read holds`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).run(
+            listOf(
+                Action.IfLive("LYRICS"), Action.NextItem, Action.IfLive("BIBLE"), Action.PreviousItem,
+                Action.IfLive("LYRICS", live = false), Action.PreviousItem, Action.IfLive("BOOM"), Action.ClearAll,
+            ),
+        )
+        advanceUntilIdle()
+        assertEquals(listOf("next@0", "clearAll@0"), host.calls)
+        assertEquals(Action.IfLive("BOOM"), host.errors.single().first)
+    }
+
+    @Test
+    fun `a macro run in the background does not hold the list up`() = runTest {
+        val host = recorder(mapOf("m" to listOf(Action.Wait(10.0), Action.NextItem)))
+        ActionRunner(host, this).run(listOf(Action.RunMacroInBackground("m"), Action.ClearAll))
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0", "next@10000"), host.calls)
+    }
+
+    @Test
+    fun `stop other macros stops every other keyed run and runs on`() = runTest {
+        val host = recorder()
+        val runner = ActionRunner(host, this)
+        runner.run(listOf(Action.Wait(5.0), Action.NextItem), key = "a")
+        runner.run(listOf(Action.StopOtherMacros, Action.ClearAll, Action.Wait(1.0), Action.PreviousItem), key = "b")
+        advanceUntilIdle()
+        assertEquals(listOf("clearAll@0", "previous@1000"), host.calls)
+        assertFalse(runner.isRunning("a"))
     }
 }

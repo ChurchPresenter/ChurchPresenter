@@ -9,6 +9,7 @@ dependencies {
     implementation(projects.sharedUi)
     implementation(projects.strings)
     implementation(projects.icons)
+    implementation(projects.composables)
     implementation(projects.coreModels)
     implementation(projects.settings)
     implementation(projects.theme)

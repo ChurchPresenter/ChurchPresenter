@@ -14,6 +14,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.onNodeWithTag
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.testing.renderedText
 
@@ -99,5 +102,43 @@ class ScheduleTabDefaultsTest {
         waitForIdle()
 
         assertTrue(renderedText().any { it.contains("Amazing Grace") })
+    }
+
+    @Test
+    fun `with no host callbacks the options menu and Add Label answer without changing anything`() =
+        runComposeUiTest {
+            setContent { MaterialTheme { ScheduleTab() } }
+            waitForIdle()
+            button(ScheduleLabel.ADD_LABEL).performClick()
+            onNodeWithTag(ScheduleToolbarTags.OPTIONS).performClick()
+            waitForIdle()
+            listOf(
+                ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS, ScheduleToolbarTags.OPTIONS_THUMBNAILS,
+                ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE, ScheduleToolbarButton.ZOOM.menuTag,
+                ScheduleToolbarIconSize.LARGE.menuTag,
+            ).forEach {
+                onNodeWithTag(it).performClick()
+                waitForIdle()
+            }
+            onNodeWithTag(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).assertIsOff()
+            onNodeWithTag(ScheduleToolbarTags.OPTIONS_THUMBNAILS).assertIsOff()
+            onNodeWithTag(ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE).assertIsOff()
+            onNodeWithTag(ScheduleToolbarButton.ZOOM.menuTag).assertIsOn()
+            onNodeWithText(ScheduleLabel.EMPTY).performClick()
+            waitForIdle()
+            onNodeWithTag(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).assertDoesNotExist()
+        }
+
+    @Test
+    fun `with highlight live on and no host to ask, a row sent live is not taken as on air`() = runComposeUiTest {
+        var actions: ScheduleTabActions? = null
+        setContent { MaterialTheme { ScheduleTab(highlightLive = true, onActionsReady = { actions = it }) } }
+        waitForIdle()
+        actions!!.addSong(42, "Amazing Grace", "Hymnal", "")
+        waitForIdle()
+        onNodeWithText("Amazing Grace", substring = true).performClick()
+        button(ScheduleLabel.GO_LIVE).performClick()
+        waitForIdle()
+        onNodeWithTag(SCHEDULE_ROW_LIVE_BADGE_TAG).assertDoesNotExist()
     }
 }

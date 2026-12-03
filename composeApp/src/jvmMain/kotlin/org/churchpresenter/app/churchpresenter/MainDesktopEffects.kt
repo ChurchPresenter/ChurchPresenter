@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.sharedui.models.Tabs
 import androidx.compose.runtime.withFrameNanos
 import org.churchpresenter.bibletab.goLiveWithReference
+import org.churchpresenter.bibletab.searchFor
 import org.churchpresenter.songs.ScheduleSongAction
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -71,11 +72,10 @@ internal fun MainDesktopScope.LeadingEffects() {
         SoftwareVideoPlayer(
             viewModel = mediaViewModel,
             modifier = Modifier.size(0.dp),
-            // This decoder only exists to keep rendering a frame while off the Media tab.
-            // The only control that can set isPlaying = true lives on the Media tab itself,
-            // so if this mounts paused it stays paused for its whole lifetime here — safe to
-            // disable its audio track outright rather than rely on a volume of 0.
-            audioEnabled = mediaViewModel.isPlaying
+            // Off the Media tab this is the only decoder, so it carries the sound. Its audio is
+            // always on: VLC takes it when the clip opens, and a clip opened paused can still be
+            // played from here -- by a macro, a remote or a cue -- which with it off was silent.
+            audioEnabled = true
         )
     }
 }
@@ -155,6 +155,19 @@ internal fun MainDesktopScope.TrailingEffects() {
             selectTab(Tabs.BIBLE)
             repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
             bibleViewModel.goLiveWithReference(reference)
+        }
+    }
+
+    // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
+    LaunchedEffect(flows.slideCommandFlow) {
+        flows.slideCommandFlow?.collect { command -> runSlideCommand(command) }
+    }
+
+    LaunchedEffect(flows.bibleSearchFlow) {
+        flows.bibleSearchFlow?.collect { query ->
+            selectTab(Tabs.BIBLE)
+            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
+            bibleViewModel.searchFor(query)
         }
     }
 

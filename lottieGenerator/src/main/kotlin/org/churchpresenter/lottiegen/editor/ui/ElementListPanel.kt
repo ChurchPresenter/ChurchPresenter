@@ -24,10 +24,8 @@ import androidx.compose.material.icons.outlined.ChangeHistory
 import androidx.compose.material.icons.outlined.Photo
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +51,12 @@ import org.churchpresenter.lottiegen.spec.RectElement
 import org.churchpresenter.lottiegen.spec.TextElement
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.theme.components.AppDropdownMenu
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 
 /**
  * The layer stack: elements listed top → bottom in z-order (first = topmost layer),
@@ -85,9 +89,11 @@ private fun AddElementButton(state: EditorState) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         EditorTooltip(Strings.editorTipAddElement) {
-            GhostButton(onClick = { expanded = true }) {
-                Text(Strings.editorAddElement)
-            }
+            StandardButton(
+                text = Strings.editorAddElement,
+                onClick = { expanded = true },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             for (kind in NewElementKind.entries) {
@@ -134,35 +140,37 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
             modifier = Modifier.weight(1f).padding(start = 8.dp)
         )
         EditorTooltip(Strings.editorTipMoveUp) {
-            KeyIconButton(onClick = { state.updateSpec { it.moveElement(element.id, -1) } }) {
-                Icon(
-                    Icons.Default.KeyboardArrowUp,
-                    contentDescription = Strings.editorMoveUp,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.KeyboardArrowUp),
+                contentDescription = Strings.editorMoveUp,
+                onClick = { state.updateSpec { it.moveElement(element.id, -1) } },
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         EditorTooltip(Strings.editorTipMoveDown) {
-            KeyIconButton(onClick = { state.updateSpec { it.moveElement(element.id, +1) } }) {
-                Icon(
-                    Icons.Default.KeyboardArrowDown,
-                    contentDescription = Strings.editorMoveDown,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.KeyboardArrowDown),
+                contentDescription = Strings.editorMoveDown,
+                onClick = { state.updateSpec { it.moveElement(element.id, +1) } },
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         EditorTooltip(Strings.editorTipDeleteElement) {
-            KeyIconButton(onClick = {
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.Delete),
+                contentDescription = Strings.editorDelete,
+                onClick = {
                 if (selected) state.selectElement(null)
                 state.updateSpec { it.removeElement(element.id) }
-            }) {
-                Icon(
-                    Icons.Default.Delete,
-                    contentDescription = Strings.editorDelete,
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            },
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }

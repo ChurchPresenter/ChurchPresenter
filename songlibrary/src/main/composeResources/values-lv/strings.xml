@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Pievienojiet tekstu (%1$s) daļai %2$s…</string>
     <string name="compare_all_good">Katra daļa sakrīt visās parādītajās valodās.</string>
     <string name="compare_footer_hint">Rindas ekrānā tiek sapārotas viena pret vienu, tāpēc katram tulkojumam katrā daļā jābūt vienādam rindu skaitam.</string>
+    <string name="clear_search">Notīrīt meklēšanu</string>
+    <string name="close">Aizvērt</string>
+    <string name="select_all_songs">Atlasīt visas dziesmas</string>
+    <string name="select_song">Atlasīt %1$s</string>
 </resources>

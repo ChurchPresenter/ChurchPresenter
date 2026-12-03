@@ -36,6 +36,8 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skia.Image as SkiaImage
 import java.util.Base64
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * A small picture of what a screen shows, as it last sent one; black with [placeholder] until the
@@ -113,7 +115,11 @@ internal fun LargePreviewDialog(screenName: String, preview: PlayerMessage.Previ
             }
         },
         confirmButton = {
-            RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.signage_preview_close)) }
+            StandardButton(
+                text = stringResource(Res.string.signage_preview_close),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
     )
 }

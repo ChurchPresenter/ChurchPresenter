@@ -36,7 +36,8 @@ demand.
 - A user-facing feature that is built but not approved for production goes in the preview
   sidebar's **Dev mode only** box (`DevModeBox` in `PreviewSidebar.kt`), or gates on dev mode
   where it has no button there: `AppRootState.devMode` in the app, `LiveOutputCallbacks.devMode`
-  on the main screen, `LocalShowControlEnabled` in `:schedule`, `CompanionServer.devMode` (with
+  on the main screen, `LocalShowControlDevMode` and `ActionKind.devOnly` in `:schedule` for the
+  show-control steps, `CompanionServer.devMode` (with
   `requireDevMode`) on the remote API, `ShortcutAction.devOnly` for its keys.
 - Gate the behaviour, not only the button: a saved setting must not keep working unseen when dev
   mode is off.
@@ -173,6 +174,7 @@ module-specific notes there, not here.**
 | `app-settings/`        | `:app-settings`        | The System settings page, the setup wizard, auto-start and the `.sps` converter    | [AGENT.md](app-settings/AGENT.md)        |
 | `telemetry/`           | `:telemetry`           | What the app reports about itself: the live-map ping, usage events, the contact form, the device report | [AGENT.md](telemetry/AGENT.md)           |
 | `dialogs/`             | `:dialogs`             | The dialogs and small windows: About, Contact Us, keyboard shortcuts, Customize Theme, the remote and show-control dialogs | [AGENT.md](dialogs/AGENT.md)             |
+| `macros/`              | `:macros`              | The Macros deck under the live preview, the Macro Builder window and the icons a macro's key shows | [AGENT.md](macros/AGENT.md)              |
 
 Every one is a real Gradle module of this build and is committed directly (no git submodules, no
 second wrapper): tested with `./gradlew :<module>:test` on the root wrapper, dependency versions
@@ -216,7 +218,7 @@ fixtures declare; a test's own classpath may reach anything.
 | engine | protocols, file formats and rendering: bible-engine, bible-formats, presentation-engine, atem, ndi, omt, companion-satellite, live-show, lottieGenerator, presenter, output-api, output-guard, calendar-core, bible-edits, and the tabs' engines (slides-engine, media-engine, canvas-engine, lower-third-engine, web-engine, stt-engine) | foundation, engine |
 | feature | a tab or a window with its view model | foundation, engine |
 | output | live-output | foundation, engine |
-| integration | server, server-ui, profiles, dialogs, app-settings, telemetry | everything below, and integration |
+| integration | server, server-ui, profiles, dialogs, macros, app-settings, telemetry | everything below, and integration |
 | app | composeApp | everything |
 
 So a tab never depends on another tab or on the output: what it needs of the output is a port

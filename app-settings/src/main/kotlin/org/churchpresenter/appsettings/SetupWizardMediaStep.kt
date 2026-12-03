@@ -12,10 +12,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,6 +55,9 @@ import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** The real probe: re-runs [recheckVlcAvailability] and reads the two detail flags it leaves behind. */
 private fun vlcCheckResultFromRecheck(): VlcCheckResult =
@@ -131,22 +132,18 @@ internal fun VlcStep(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RaisedButton(
-                    shape = AppShape(8.dp),
-                    onClick = { onOpenDownloadPage(downloadUrl) }
-                ) {
-                    Text(
-                        stringResource(
+                StandardButton(
+                    text = stringResource(
                             when {
                                 isMac && isArm -> Res.string.setup_step5_download_silicon
                                 isMac -> Res.string.setup_step5_download_intel
                                 else -> Res.string.setup_step5_download
                             }
-                        )
-                    )
-                }
-                KeyButton(
-                    shape = AppShape(8.dp),
+                        ),
+                    onClick = { onOpenDownloadPage(downloadUrl) },
+                )
+                StandardButton(
+                    text = stringResource(Res.string.setup_step5_recheck),
                     onClick = {
                         scope.launch {
                             rechecking = true
@@ -157,10 +154,10 @@ internal fun VlcStep(
                             rechecking = false
                         }
                     },
-                    enabled = !rechecking
-                ) {
-                    Text(stringResource(Res.string.setup_step5_recheck))
-                }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    enabled = !rechecking,
+                )
                 CopyLinkIconButton(url = downloadUrl, onCopy = copyText)
             }
         }

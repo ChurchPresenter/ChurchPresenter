@@ -417,6 +417,7 @@ private fun AppRootState.MainWindowContent(
         // emitted above this line is painted over and never seen.
         CrashGuardBanner(bannerModifier)
         SettingsDialogs()
+        MacroWindows()
         InfoDialogs()
         ToolWindows()
         CalendarManagerWindow()

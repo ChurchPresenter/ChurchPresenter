@@ -11,15 +11,12 @@ import org.churchpresenter.canvas.reducedRatio
 import org.churchpresenter.canvas.sizeForRatio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
@@ -47,10 +44,12 @@ import org.churchpresenter.strings.generated.resources.output_profile_shape_widt
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /** The value the Custom entry stands for among the preset names. */
 private const val CUSTOM = "CUSTOM"
@@ -58,7 +57,6 @@ private const val CUSTOM = "CUSTOM"
 private val SHAPE_SEGMENT_HEIGHT = 28.dp
 private val MODE_SEGMENT_WIDTH = 82.dp
 private val FIELD_WIDTH = 86.dp
-private val TRIGGER_HEIGHT = 28.dp
 
 /**
  * The preview's shape, held for one profile: which entry the menu shows, whether Custom's fields
@@ -112,19 +110,14 @@ internal fun PreviewShapeMenu(
         state = rememberTooltipState(),
     ) {
         Box {
-            KeyButton(
+            StandardButton(
+                text = previewShapeLabel(profile.previewWidth, profile.previewHeight),
                 onClick = { open = true },
-                shape = AppShape(7.dp),
-                contentPadding = PaddingValues(start = 10.dp, end = 6.dp),
-                modifier = Modifier.height(TRIGGER_HEIGHT).testTag(PREVIEW_SHAPE_TRIGGER_TAG),
-            ) {
-                Text(
-                    text = previewShapeLabel(profile.previewWidth, profile.previewHeight),
-                    style = MaterialTheme.typography.labelMedium,
-                    maxLines = 1,
-                )
-                Icon(Icons.Filled.UnfoldMore, contentDescription = null, modifier = Modifier.size(14.dp))
-            }
+                modifier = Modifier.testTag(PREVIEW_SHAPE_TRIGGER_TAG),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = rememberVectorPainter(Icons.Filled.UnfoldMore),
+            )
             AppDropdownMenu(
                 expanded = open,
                 onDismissRequest = { open = false },

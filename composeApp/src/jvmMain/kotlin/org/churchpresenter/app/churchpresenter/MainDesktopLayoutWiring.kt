@@ -51,6 +51,11 @@ internal fun MainDesktopScope.panelSlots() = MainDesktopPanelSlots(
             ),
             currentTab = currentTab,
             tabContent = { tab -> TabContentPane(tab) },
+            bottomBar = if (appSettings.showMacrosDeck) {
+                { MacroStripPane(appSettings, live.showControlFor(scheduleViewModel.scheduleItems)) }
+            } else {
+                null
+            },
         )
     },
     previewSidebar = { geometry -> PreviewSidebarPane(geometry) },
@@ -97,6 +102,9 @@ internal fun MainDesktopScope.keyContext() = MainDesktopKeyContext(
         clearText = { presenterManager.clearTextOnly() },
         clearTextAndBackground = { presenterManager.clearLayer(Layer.SLIDE) },
         runMacro = live.onRunMacro,
+        stopMacro = live.macroHooks.onStop,
+        continueMacro = live.macroHooks.onContinue,
+        openMacroBuilder = { live.macroHooks.onOpenBuilder(false) },
         clearGroup = { presenterManager.clearGroup(it) },
         take = { presenterManager.previewBus.take() },
         holdAllScreens = presenterManager::holdAllScreens,

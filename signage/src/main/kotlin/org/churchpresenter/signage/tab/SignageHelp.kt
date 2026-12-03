@@ -1,8 +1,8 @@
 package org.churchpresenter.signage.tab
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -15,7 +15,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,17 +40,19 @@ import org.churchpresenter.strings.generated.resources.signage_help_updates
 import org.churchpresenter.strings.generated.resources.signage_help_updates_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** The Help button beside Add, and the dialog it opens: how playlists, folders and sharing work. */
 @Composable
 internal fun SignageHelpButton() {
     var open by remember { mutableStateOf(false) }
-    RingedGhostButton(onClick = { open = true }) {
-        Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(stringResource(Res.string.signage_help))
-    }
+    StandardButton(
+        text = stringResource(Res.string.signage_help),
+        onClick = { open = true },
+        hierarchy = ButtonHierarchy.Tertiary,
+        icon = rememberVectorPainter(Icons.AutoMirrored.Outlined.HelpOutline),
+    )
     if (open) SignageHelpDialog(onDismiss = { open = false })
 }
 
@@ -77,7 +78,12 @@ internal fun SignageHelpDialog(onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { RaisedButton(onClick = onDismiss) { Text(stringResource(Res.string.signage_help_got_it)) } },
+        confirmButton = {
+            StandardButton(
+                text = stringResource(Res.string.signage_help_got_it),
+                onClick = onDismiss,
+            )
+        },
     )
 }
 

@@ -156,11 +156,12 @@ jobs:
                 count++;
                 bytes += a.size_in_bytes;
                 if (!dryRun) {
+                  // Already gone (expired, or removed by a run beside this one) is the goal reached.
                   await github.rest.actions.deleteArtifact({
                     owner: context.repo.owner,
                     repo: context.repo.repo,
                     artifact_id: a.id,
-                  });
+                  }).catch((e) => { if (e.status !== 404) throw e; });
                 }
               }
             }
@@ -308,7 +309,10 @@ jobs:
             let bytes = 0;
             for (const a of artifacts) {
               bytes += a.size_in_bytes;
-              if (!dryRun) await github.rest.actions.deleteArtifact({ ...repo, artifact_id: a.id });
+              if (!dryRun) {
+                await github.rest.actions.deleteArtifact({ ...repo, artifact_id: a.id })
+                  .catch((e) => { if (e.status !== 404) throw e; });
+              }
             }
             console.log(`${verb} ${artifacts.length} artifact(s), ${(bytes / 1024 ** 3).toFixed(2)} GB`);
 

@@ -3,25 +3,17 @@ package org.churchpresenter.statistics
 import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -76,7 +67,9 @@ import java.time.LocalDate
 import java.time.ZoneId
 import javax.swing.filechooser.FileNameExtensionFilter
 import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 
 /** The report's date range as the From and To pickers show it, and the quick period that set it. */
 @Stable
@@ -133,8 +126,10 @@ internal fun ExportButton(
     export: (File) -> Boolean,
 ) {
     val coroutineScope = rememberCoroutineScope()
-    KeyButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = label,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
         onClick = {
             coroutineScope.launch {
                 val path = FileChooser.platformInstance.save(
@@ -146,7 +141,7 @@ internal fun ExportButton(
                 if (path != null) onExported(withContext(Dispatchers.IO) { export(path.toFile()) })
             }
         }
-    ) { Text(label) }
+    )
 }
 
 /** The quick periods, the year picker, and the From and To dates, with [filter] at the end of the date row. */
@@ -184,8 +179,9 @@ internal fun ReportRangeHeader(
             val selectedYear = (range.activePeriod as? StatisticsPeriod.Year)?.year
             DropdownPicker(
                 buttonLabel = selectedYear?.toString() ?: stringResource(Res.string.stats_period_year),
+                selected = selectedYear?.toString().orEmpty(),
                 options = years.map { it.toString() },
-                modifier = Modifier.width(96.dp).testTag(REPORT_YEAR_TAG),
+                modifier = Modifier.width(YEAR_PICKER_WIDTH).testTag(REPORT_YEAR_TAG),
                 onSelected = { idx -> onPeriod(StatisticsPeriod.Year(years[idx])) }
             )
         }
@@ -266,6 +262,7 @@ private fun LibraryPicker(
 ) {
     DropdownPicker(
         buttonLabel = label,
+        selected = label,
         options = listOf(allLabel) + groups.map { it.ifBlank { blankLabel } },
         modifier = Modifier.width(LIBRARY_PICKER_WIDTH).testTag(testTag),
         onSelected = { index -> onSelected(if (index == 0) null else groups[index - 1]) }
@@ -313,23 +310,26 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_dec)
     )
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         DropdownPicker(
             buttonLabel = year.toString(),
+            selected = year.toString(),
             options = years,
-            modifier = Modifier.width(78.dp),
+            modifier = Modifier.width(YEAR_PICKER_WIDTH),
             onSelected = { idx -> onChanged(yearRange.first + idx, month, safeDay) }
         )
         DropdownPicker(
             buttonLabel = monthsShort[month - 1],
             options = months,
-            modifier = Modifier.width(82.dp),
+            modifier = Modifier.width(MONTH_PICKER_WIDTH),
+            selected = months[month - 1],
             onSelected = { idx -> onChanged(year, idx + 1, safeDay) }
         )
         DropdownPicker(
             buttonLabel = safeDay.toString(),
+            selected = safeDay.toString(),
             options = days,
-            modifier = Modifier.width(64.dp),
+            modifier = Modifier.width(DAY_PICKER_WIDTH),
             onSelected = { idx -> onChanged(year, month, idx + 1) }
         )
     }
@@ -339,62 +339,25 @@ private fun DatePicker(
 private fun DropdownPicker(
     buttonLabel: String,
     options: List<String>,
-    modifier: Modifier = Modifier,
+    modifier: Modifier,
+    // Keyed by the option itself: a label that is none of them (the "Year" prompt) shows as the placeholder.
+    selected: String,
     onSelected: (Int) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        KeyButton(
-            shape = AppShape(6.dp),
-            onClick = { expanded = true },
-            modifier = modifier.height(36.dp),
-            contentPadding = PaddingValues(start = 10.dp, end = 4.dp, top = 0.dp, bottom = 0.dp)
-        ) {
-            Text(
-                buttonLabel,
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = TextOverflow.Clip
-            )
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEachIndexed { idx, opt ->
-                DropdownMenuItem(
-                    text = { Text(opt, style = MaterialTheme.typography.bodySmall) },
-                    onClick = { onSelected(idx); expanded = false },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp)
-                )
-            }
-        }
-    }
+    Dropdown(
+        entries = options.map { MenuEntry.Item(it, it) },
+        selectedKey = selected,
+        onSelect = { onSelected(options.indexOf(it)) },
+        modifier = modifier,
+        placeholder = buttonLabel,
+    )
 }
 
 // ── Small helpers ─────────────────────────────────────────────────────────────
 
 @Composable
 private fun PresetButton(label: String, active: Boolean, onClick: () -> Unit) {
-    val contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)
-    if (active) {
-        RaisedButton(
-            shape = AppShape(PILL_CORNER_PERCENT),
-            onClick = onClick,
-            contentPadding = contentPadding,
-            modifier = Modifier.height(32.dp)
-        ) {
-            Text(label, style = MaterialTheme.typography.labelSmall)
-        }
-    } else {
-        KeyButton(
-            shape = AppShape(PILL_CORNER_PERCENT),
-            onClick = onClick,
-            contentPadding = contentPadding,
-            modifier = Modifier.height(32.dp)
-        ) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
+    FilterChip(label = label, selected = active, onSelectedChange = { onClick() })
 }
 
 private const val LAST_HOUR = 23
@@ -403,7 +366,10 @@ private const val LAST_MINUTE = 59
 
 private const val LAST_SECOND = 59
 
-private val LIBRARY_PICKER_WIDTH = 190.dp
+private val LIBRARY_PICKER_WIDTH = 220.dp
+private val YEAR_PICKER_WIDTH = 100.dp
+private val MONTH_PICKER_WIDTH = 136.dp
+private val DAY_PICKER_WIDTH = 76.dp
 
 /** Test tags: the pickers, and the per-row clear, which appends its row's label. */
 internal const val REPORT_YEAR_TAG = "reportYear"
@@ -411,5 +377,3 @@ internal const val REPORT_YEAR_TAG = "reportYear"
 internal const val REPORT_SONGBOOK_TAG = "reportSongbook"
 
 internal const val REPORT_BIBLE_TAG = "reportBible"
-
-private const val PILL_CORNER_PERCENT = 50

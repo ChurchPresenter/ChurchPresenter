@@ -14,10 +14,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -67,7 +65,6 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
 import org.churchpresenter.strings.generated.resources.calendar_sync_card_title
 import org.churchpresenter.strings.generated.resources.calendar_sync_unpair_available_on
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
@@ -77,6 +74,10 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /** The card that enrolls phones to this computer's calendar and says how the sync is doing. */
 @Composable
@@ -299,23 +300,16 @@ private fun PhonesCard(
             count = devices.size,
             hint = stringResource(Res.string.calendar_sync_phones_hint),
         ) {
-            GhostButton(
+            StandardButton(
+                text = stringResource(
+                    if (syncing) Res.string.calendar_sync_status_syncing else Res.string.calendar_sync_sync_now,
+                ),
                 onClick = onSyncNow,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+                icon = rememberVectorPainter(Icons.Outlined.Refresh),
                 enabled = !syncing,
-                shape = AppShape(8.dp),
-                contentPadding = COMPACT_PADDING,
-                modifier = Modifier.compactButton(),
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
-            ) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    stringResource(
-                        if (syncing) Res.string.calendar_sync_status_syncing else Res.string.calendar_sync_sync_now,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+            )
             CompactPrimary(stringResource(Res.string.calendar_sync_invite), onInvite)
         }
         if (devices.isEmpty()) {
@@ -351,18 +345,13 @@ private fun PhonesCard(
 /** A quiet button that turns red under the pointer: Remove, Revoke. */
 @Composable
 internal fun RemoveButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    GhostButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
+        hierarchy = ButtonHierarchy.Tertiary,
+        intent = ButtonIntent.Critical,
         enabled = enabled,
-        shape = AppShape(8.dp),
-        contentPadding = COMPACT_PADDING,
-        modifier = Modifier.compactButton(),
-        // Disabled, it reads in the muted ink: the theme's 38% all but vanished on the card.
-        colors = ButtonDefaults.textButtonColors(
-            contentColor = MaterialTheme.colorScheme.error,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
-    ) { Text(text, style = MaterialTheme.typography.labelMedium) }
+    )
 }
 
 /** Connection details, folded away, and starting over -- kept apart from the everyday buttons. */
@@ -377,24 +366,13 @@ private fun ColumnScope.CardFooter(
 ) {
     var open by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        GhostButton(
+        StandardButton(
+            text = stringResource(Res.string.calendar_sync_connection_details),
             onClick = { open = !open },
-            shape = AppShape(8.dp),
-            contentPadding = COMPACT_PADDING,
-            modifier = Modifier.compactButton(),
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
-        ) {
-            Icon(
-                Icons.Outlined.ChevronRight,
-                contentDescription = null,
-                modifier = Modifier.size(14.dp).rotate(if (open) CHEVRON_OPEN_DEGREES else 0f),
-            )
-            Spacer(Modifier.width(4.dp))
-            Text(
-                stringResource(Res.string.calendar_sync_connection_details),
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+            icon = rememberVectorPainter(if (open) Icons.Outlined.ExpandMore else Icons.Outlined.ChevronRight),
+        )
         Spacer(Modifier.weight(1f))
         RemoveButton(
             stringResource(Res.string.calendar_sync_start_over),
@@ -448,5 +426,3 @@ internal class LocalTimeText(private val zone: ZoneId, locale: Locale) {
     fun format(iso: String): String =
         runCatching { formatter.format(Instant.parse(iso).atZone(zone)) }.getOrDefault(iso)
 }
-
-private const val CHEVRON_OPEN_DEGREES = 90f

@@ -1,12 +1,10 @@
 package org.churchpresenter.schedule
 
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.AlertDialog
@@ -14,7 +12,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,13 +40,13 @@ import org.churchpresenter.strings.generated.resources.schedule_autoload_notice_
 import kotlinx.coroutines.delay
 import org.churchpresenter.calendar.ScheduleServiceLink
 import org.churchpresenter.calendar.model.UpcomingLoad
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.time.Duration
 import java.time.LocalDateTime
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * `Loading Sunday Morning in 1 h 20 min` and a **Load now** button: the calendar's next planned
@@ -133,18 +130,23 @@ internal fun LoadServiceNowConfirm(
         title = { Text(stringResource(Res.string.schedule_load_confirm_title, serviceName)) },
         text = { Text(stringResource(Res.string.schedule_load_confirm_body, itemCount)) },
         confirmButton = {
-            RaisedButton(shape = AppShape(6.dp), onClick = { onChoose(true) }) {
-                Text(stringResource(Res.string.schedule_load_confirm_replace))
-            }
+            StandardButton(
+                text = stringResource(Res.string.schedule_load_confirm_replace),
+                onClick = { onChoose(true) },
+            )
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                    Text(stringResource(Res.string.cancel))
-                }
-                GhostButton(shape = AppShape(6.dp), onClick = { onChoose(false) }) {
-                    Text(stringResource(Res.string.schedule_load_confirm_append))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.schedule_load_confirm_append),
+                    onClick = { onChoose(false) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         },
     )
@@ -168,14 +170,12 @@ private fun NoticeRow(icon: Painter, text: String, action: String, onAction: () 
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        KeyButton(
+        StandardButton(
+            text = action,
             onClick = onAction,
-            shape = AppShape(6.dp),
-            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-            modifier = Modifier.height(26.dp)
-        ) {
-            Text(text = action, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
 

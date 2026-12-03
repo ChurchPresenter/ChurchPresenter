@@ -1,18 +1,15 @@
 package org.churchpresenter.signage.tab
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,10 +35,10 @@ import org.churchpresenter.strings.generated.resources.signage_add_smugmug_desc
 import org.churchpresenter.strings.generated.resources.signage_choose_file
 import org.churchpresenter.strings.generated.resources.signage_choose_playlist_folder
 import org.churchpresenter.strings.generated.resources.signage_pictures_and_videos
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /** Add a link, a single picture or video, a rotation, or a folder, the file and folder from anywhere. */
 @Composable
@@ -55,13 +52,11 @@ internal fun AddPlaylistMenu(state: SignageFolderState, actions: FolderActions) 
     val chooseFolderTitle = stringResource(Res.string.signage_choose_playlist_folder)
     val filterName = stringResource(Res.string.signage_pictures_and_videos)
     Box {
-        RaisedButton(onClick = { open = true }) {
-            Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(Res.string.signage_add_playlist))
-            Spacer(Modifier.width(4.dp))
-            Icon(Icons.Filled.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
+        StandardButton(
+            text = stringResource(Res.string.signage_add_playlist),
+            onClick = { open = true },
+            icon = rememberVectorPainter(Icons.Filled.Add),
+        )
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { AddItemText(Res.string.signage_add_link, Res.string.signage_add_link_desc) },

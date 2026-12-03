@@ -47,14 +47,13 @@ import org.churchpresenter.strings.generated.resources.clear_layer_props
 import org.churchpresenter.strings.generated.resources.clear_layer_slide
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** Keeps the clear groups (`docs/SHOW_CONTROL.md`, Clear groups): named sets of layers cleared together. */
 @Composable
@@ -143,11 +142,11 @@ internal fun ClearGroupsDialogContent(
 @Composable
 private fun ClearGroupRow(group: ClearGroup, editing: Boolean, onClear: () -> Unit, onEdit: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.clear_group_clear),
             onClick = onClear,
             modifier = Modifier.testTag(clearGroupButtonTag(group.id)),
-        ) { Text(stringResource(Res.string.clear_group_clear)) }
+        )
         Spacer(Modifier.width(12.dp))
         val layers = group.knownLayers().map { stringResource(it.clearLabel) }
         FilterChip(
@@ -200,25 +199,32 @@ private fun ClearGroupButtons(
     onDismiss: () -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        GhostButton(shape = AppShape(6.dp), onClick = onAdd, modifier = Modifier.testTag(CLEAR_GROUP_ADD_TAG)) {
-            Text(stringResource(Res.string.clear_groups_add))
-        }
+        StandardButton(
+            text = stringResource(Res.string.clear_groups_add),
+            onClick = onAdd,
+            modifier = Modifier.testTag(CLEAR_GROUP_ADD_TAG),
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         if (editing != null && isSaved) {
-            GhostButton(shape = AppShape(6.dp), onClick = { onDelete(editing) }) {
-                Text(stringResource(Res.string.delete_saved_string))
-            }
+            StandardButton(
+                text = stringResource(Res.string.delete_saved_string),
+                onClick = { onDelete(editing) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         Spacer(Modifier.weight(1f))
-        GhostButton(shape = AppShape(6.dp), onClick = onDismiss) { Text(stringResource(Res.string.close)) }
+        StandardButton(
+            text = stringResource(Res.string.close),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         if (editing != null) {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.clear_groups_save),
                 onClick = { onSave(editing) },
-                enabled = editing.layers.isNotEmpty(),
                 modifier = Modifier.testTag(CLEAR_GROUP_SAVE_TAG),
-            ) {
-                Text(stringResource(Res.string.clear_groups_save))
-            }
+                enabled = editing.layers.isNotEmpty(),
+            )
         }
     }
 }

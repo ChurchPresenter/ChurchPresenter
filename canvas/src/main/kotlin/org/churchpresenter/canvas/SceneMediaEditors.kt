@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -83,7 +80,6 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import org.churchpresenter.theme.components.DropdownSelector
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
@@ -97,6 +93,10 @@ import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 private const val MAX_TEXT_CURVE = 200f
@@ -148,7 +148,9 @@ internal fun ImageProperties(
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
         }
-        RaisedButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_folder),
+            contentDescription = strBrowse,
             onClick = {
                 scope.launch {
                     val imageFilter = FileNameExtensionFilter(
@@ -169,17 +171,9 @@ internal fun ImageProperties(
                     }
                 }
             },
-            // A square icon key: the default text-button padding made it far wider than its icon.
-            modifier = Modifier.size(40.dp),
-            shape = AppShape(8.dp),
-            contentPadding = PaddingValues(0.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_folder),
-                contentDescription = strBrowse,
-                modifier = Modifier.size(16.dp)
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
     val scaleOptions = listOf(fitLabel, fillLabel, stretchLabel, noneLabel)
     val scaleMap = mapOf("FIT" to fitLabel, "FILL" to fillLabel, "STRETCH" to stretchLabel, "NONE" to noneLabel)
@@ -329,9 +323,10 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            RaisedButton(onClick = { showTextDialog = false }, shape = AppShape(8.dp)) {
-                                Text(stringResource(Res.string.close))
-                            }
+                            StandardButton(
+                                text = stringResource(Res.string.close),
+                                onClick = { showTextDialog = false },
+                            )
                         }
                     }
                 }
@@ -455,7 +450,9 @@ internal fun VideoProperties(
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
         }
-        RaisedButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_folder),
+            contentDescription = strBrowse,
             onClick = {
                 scope.launch {
                     val videoFilter = FileNameExtensionFilter(
@@ -476,17 +473,9 @@ internal fun VideoProperties(
                     }
                 }
             },
-            // A square icon key: the default text-button padding made it far wider than its icon.
-            modifier = Modifier.size(40.dp),
-            shape = AppShape(8.dp),
-            contentPadding = PaddingValues(0.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_folder),
-                contentDescription = strBrowse,
-                modifier = Modifier.size(16.dp)
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 
     LabeledCheckbox(

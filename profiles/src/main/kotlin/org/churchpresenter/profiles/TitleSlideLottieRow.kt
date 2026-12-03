@@ -3,8 +3,6 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -23,11 +21,12 @@ import org.churchpresenter.strings.generated.resources.title_slide_animation
 import org.churchpresenter.strings.generated.resources.title_slide_animation_browse
 import org.churchpresenter.strings.generated.resources.title_slide_animation_files
 import org.churchpresenter.strings.generated.resources.title_slide_animation_sub
-import org.churchpresenter.theme.components.GhostButton
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * The Lottie template this output's title slide plays (#971): one of the band templates, one of the
@@ -68,15 +67,12 @@ internal fun TitleSlideLottieRow(
                 folders = folders,
                 modifier = Modifier.weight(1f).testTag(TITLE_SLIDE_LOTTIE_PICKER_TAG),
             )
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.title_slide_animation_browse),
                 onClick = { scope.launch { browse(filterLabel)?.let(setPath) } },
                 modifier = Modifier.testTag(TITLE_SLIDE_LOTTIE_BROWSE_TAG),
-            ) {
-                Text(
-                    stringResource(Res.string.title_slide_animation_browse),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

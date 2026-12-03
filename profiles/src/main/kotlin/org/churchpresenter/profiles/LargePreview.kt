@@ -39,8 +39,10 @@ import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private const val SCRIM_ALPHA = 0.94f
 private val SIDE_ROOM = 120.dp
@@ -104,9 +106,13 @@ internal fun LargePreview(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    KeyButton(onClick = onClose, modifier = Modifier.testTag(LARGE_PREVIEW_DONE_TAG)) {
-                        Text(stringResource(Res.string.preview_layout_done), fontSize = 12.sp)
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.preview_layout_done),
+                        onClick = onClose,
+                        modifier = Modifier.testTag(LARGE_PREVIEW_DONE_TAG),
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
                 PreviewToolbar(
                     pageLabel = pane.navLabel(),

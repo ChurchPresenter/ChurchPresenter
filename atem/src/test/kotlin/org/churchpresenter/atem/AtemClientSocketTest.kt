@@ -465,6 +465,48 @@ class AtemClientSocketTest {
     }
 
     @Test
+    fun `a cut, an auto and a preview input go to the M-E they name`() {
+        FakeAtemSwitcher().use { fake ->
+            val client = connected(fake)
+            try {
+                runBlocking {
+                    client.cut(1)
+                    client.auto(0)
+                    client.setPreviewInput(1, 1000)
+                }
+            } finally {
+                client.disconnect()
+            }
+            assertEquals(1, fake.commandsNamed("DCut").single()[0].toInt())
+            assertEquals(0, fake.commandsNamed("DAut").single()[0].toInt())
+            val preview = fake.commandsNamed("CPvI").single()
+            assertEquals(1, preview[0].toInt(), "the M/E")
+            val input = (preview[2].toInt() and 0xFF shl 8) or (preview[3].toInt() and 0xFF)
+            assertEquals(1000, input, "the input, big-endian")
+        }
+    }
+
+    @Test
+    fun `an aux source and a transition style carry their set mask, target and value`() {
+        FakeAtemSwitcher().use { fake ->
+            val client = connected(fake)
+            try {
+                runBlocking {
+                    client.setAuxSource(2, 3010)
+                    client.setTransitionStyle(1, 2)
+                }
+            } finally {
+                client.disconnect()
+            }
+            val aux = fake.commandsNamed("CAuS").single()
+            assertEquals(listOf(1, 2), listOf(aux[0].toInt(), aux[1].toInt()), "the set mask, then the aux")
+            assertEquals(3010, (aux[2].toInt() and 0xFF shl 8) or (aux[3].toInt() and 0xFF), "the input, big-endian")
+            val style = fake.commandsNamed("CTTp").single()
+            assertEquals(listOf(1, 1, 2), listOf(style[0].toInt(), style[1].toInt(), style[2].toInt()))
+        }
+    }
+
+    @Test
     fun `putting a downstream keyer on air sends a one on-air byte`() {
         FakeAtemSwitcher().use { fake ->
             val client = connected(fake)

@@ -382,6 +382,52 @@ class AtemClient(
         }
     }
 
+    /** Cut what is on preview to program on M/E [mixEffect] (DCut), 0-based. */
+    suspend fun cut(mixEffect: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait("DCut", byteArrayOf(mixEffect.toByte(), 0, 0, 0), expectedResponse = null)
+        }
+    }
+
+    /** Take preview to program on M/E [mixEffect] with its set transition (DAut), 0-based. */
+    suspend fun auto(mixEffect: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait("DAut", byteArrayOf(mixEffect.toByte(), 0, 0, 0), expectedResponse = null)
+        }
+    }
+
+    /**
+     * Put input [source] -- the switcher's own input number: 1 for Camera 1, 1000 for Color Bars --
+     * on preview on M/E [mixEffect] (CPvI), the number big-endian.
+     */
+    suspend fun setPreviewInput(mixEffect: Int, source: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait(
+                "CPvI",
+                byteArrayOf(mixEffect.toByte(), 0, (source shr BITS_PER_BYTE).toByte(), source.toByte()),
+                expectedResponse = null,
+            )
+        }
+    }
+
+    /** Send input [source] -- the switcher's own number -- to aux output [aux], 0-based (CAuS). */
+    suspend fun setAuxSource(aux: Int, source: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait(
+                "CAuS",
+                byteArrayOf(1, aux.toByte(), (source shr BITS_PER_BYTE).toByte(), source.toByte()),
+                expectedResponse = null,
+            )
+        }
+    }
+
+    /** Set the transition style an auto runs on M/E [mixEffect] (CTTp): 0 mix, 1 dip, 2 wipe, 3 DVE, 4 sting. */
+    suspend fun setTransitionStyle(mixEffect: Int, style: Int) = withContext(Dispatchers.IO) {
+        opMutex.withLock {
+            sendCommandAndWait("CTTp", byteArrayOf(1, mixEffect.toByte(), style.toByte(), 0), expectedResponse = null)
+        }
+    }
+
     /** Cut the key [target] names on or off air, downstream or upstream as it says. */
     suspend fun setKeyOnAir(target: AtemKey, onAir: Boolean) {
         if (target.useDsk) setDownstreamKeyerOnAir(target.keyer, onAir)

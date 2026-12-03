@@ -24,8 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
@@ -84,6 +82,7 @@ import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /* The Canvas tab's left panel: the scenes, and the selected scene's sources. */
 
@@ -107,16 +106,12 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         CanvasSceneList(sceneViewModel, Modifier.weight(CANVAS_SCENE_LIST_WEIGHT).fillMaxWidth())
 
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.canvas_new_scene),
                 onClick = { sceneViewModel.addScene() },
                 modifier = Modifier.weight(1f),
-                shape = AppShape(8.dp),
-                contentPadding = ButtonDefaults.ContentPadding
-            ) {
-                Icon(painterResource(IconRes.drawable.ic_add), null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(Res.string.canvas_new_scene), style = MaterialTheme.typography.labelSmall)
-            }
+                icon = painterResource(IconRes.drawable.ic_add),
+            )
         }
 
         Spacer(Modifier.height(12.dp))

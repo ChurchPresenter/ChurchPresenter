@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -77,6 +76,12 @@ import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 internal val ORDER_COLUMN_WIDTH = 176.dp
 private val CHIP_HEIGHT = 30.dp
@@ -321,19 +326,15 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
     var open by remember { mutableStateOf(false) }
     val untitled = stringResource(Res.string.song_background_untitled_section)
     Box {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.song_order_add_section),
             onClick = { open = true },
+            modifier = Modifier.fillMaxWidth().testTag(ORDER_ADD_SECTION_TAG),
+            icon = painterResource(IconRes.drawable.ic_add),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
             enabled = sections.written.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth().height(28.dp).testTag(ORDER_ADD_SECTION_TAG),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-        ) {
-            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
-            Text(
-                stringResource(Res.string.song_order_add_section),
-                fontSize = 12.sp,
-                modifier = Modifier.padding(start = 6.dp),
-            )
-        }
+        )
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             sections.written.forEach { section ->
                 val ink = SectionInk.of(section.kind)

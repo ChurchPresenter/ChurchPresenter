@@ -79,8 +79,6 @@ class DuplicateFinderTabTest {
             awaitShowing(Strings.groupSummary(1, 2, 3))
 
             click(Strings.keepFolder)
-            clickOutside()
-            click(Strings.keepFolder)
             click("A")
             awaitShowing(Strings.deleteNSelected(1))
             click(Strings.expandAll)

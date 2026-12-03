@@ -1,6 +1,5 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -27,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -61,14 +58,17 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.list.ListRow
 
 private val SHEET_WIDTH = 460.dp
 
 /** `Start time` and `Type` share the row as 1 : 1.3, so three segment labels are not truncated. */
-private const val TYPE_FLEX = 1.3f
 
 /**
  * Everything the sheet collects, handed back whole on Save.
@@ -141,15 +141,22 @@ fun ServiceSheet(
             onDismiss = onDismiss,
             footer = {
                 if (onDelete != null) {
-                    QuietButton(
-                        label = stringResource(Res.string.calendar_delete),
+                    StandardButton(
+                        text = stringResource(Res.string.calendar_delete),
                         onClick = { onDelete(form.wholeSeries) },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
                 }
                 Spacer(Modifier.weight(1f))
-                QuietButton(label = stringResource(Res.string.calendar_cancel), onClick = onDismiss)
-                PrimaryButton(
-                    label = if (existing == null) {
+                StandardButton(
+                    text = stringResource(Res.string.calendar_cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = if (existing == null) {
                         stringResource(Res.string.calendar_add_service_save)
                     } else {
                         stringResource(Res.string.calendar_save)
@@ -194,12 +201,11 @@ private fun ServiceFields(
         Column {
             FieldLabel(stringResource(Res.string.calendar_service_name))
             Spacer(Modifier.height(5.dp))
-            CompactTextField(
+            TextField(
                 value = form.name,
                 onValueChange = { onChange(form.copy(name = it)) },
-                placeholder = stringResource(Res.string.calendar_service_name_hint),
-                focused = true,
                 modifier = Modifier.fillMaxWidth(),
+                placeholder = stringResource(Res.string.calendar_service_name_hint),
             )
         }
 
@@ -218,14 +224,14 @@ private fun ServiceFields(
             Column(Modifier.weight(1f)) {
                 FieldLabel(stringResource(Res.string.calendar_service_start))
                 Spacer(Modifier.height(5.dp))
-                CompactTextField(
+                TextField(
                     value = form.startTime,
                     onValueChange = { onChange(form.copy(startTime = it)) },
-                    errorBorder = !timeValid,
                     modifier = Modifier.fillMaxWidth(),
+                    invalid = !timeValid,
                 )
             }
-            Column(Modifier.weight(TYPE_FLEX)) {
+            Column {
                 FieldLabel(stringResource(Res.string.calendar_service_type))
                 Spacer(Modifier.height(5.dp))
                 SegmentedSelector(
@@ -371,38 +377,14 @@ private val DATE_PICKER_HEIGHT = 300.dp
 /** One `Start from` option: a radio dot, a label and the line under it. */
 @Composable
 private fun TemplateRow(label: String, sub: String, selected: Boolean, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    SettingCard(
-        horizontalPadding = 10.dp,
-        verticalPadding = 8.dp,
-        modifier = Modifier
-            .clip(SheetMetrics.cardRadius)
-            .background(if (selected) scheme.primary.copy(alpha = ON_TINT) else Color.Transparent)
-            .clickable(onClick = onClick),
-    ) {
-        val palette = elevationPalette()
-        // The app's radio: a sunken well, or a raised accent disc with a dot when chosen.
-        Box(
-            Modifier
-                .size(14.dp)
-                .then(
-                    if (selected) {
-                        Modifier.raised(CircleShape, palette.accent, palette, lift = 2.dp)
-                    } else {
-                        Modifier.sunken(CircleShape, palette)
-                    }
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (selected) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(palette.accent.ink))
-            }
-        }
-        CardText(title = label, subtitle = sub)
-    }
+    ListRow(
+        headline = label,
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        supporting = sub.ifBlank { null },
+        selected = selected,
+    )
 }
-
-private const val ON_TINT = 0.16f
 
 /** The time the invalid-time hint is written with, in whichever format is on. */
 private const val EXAMPLE_TIME = "10:00"

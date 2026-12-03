@@ -1,5 +1,7 @@
 package org.churchpresenter.appsettings
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -8,7 +10,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,8 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,11 +25,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -94,6 +91,8 @@ import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.profiles.SettingsCardBadge
 import org.churchpresenter.profiles.SettingsCard
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** What a chosen folder turned out to be, once the check on it has run. */
 internal enum class DirStatus { NOT_SET, CHECKING, WRITABLE, READ_ONLY, NOT_FOUND, INVALID }
@@ -483,42 +482,22 @@ private fun StorageRow(
         )
         val useDefault = folder.onUseDefault
         if (useDefault != null) {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.use_default_directory),
                 onClick = useDefault,
+                intent = ButtonIntent.Success,
                 enabled = !folder.isDefault,
-                modifier = Modifier.height(CONTROL_HEIGHT),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.semantic.successContainer,
-                    contentColor = MaterialTheme.semantic.onSuccessContainer,
-                ),
-                shape = AppShape(8.dp),
-                contentPadding = PaddingValues(horizontal = 13.dp),
-            ) {
-                Text(
-                    text = stringResource(Res.string.use_default_directory),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+            )
         } else {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.set_all_directories),
                 onClick = { if (folder.path.isNotEmpty()) onSetAll(folder.path) },
-                enabled = folder.path.isNotEmpty(),
-                modifier = Modifier.height(CONTROL_HEIGHT),
                 // Green while the folder is usable: the button copies *this* path over the other
                 // content folders, so its colour is the same "this one is good" the row's dot and
                 // status line report.
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.semantic.successContainer,
-                    contentColor = MaterialTheme.semantic.onSuccessContainer,
-                ),
-                shape = AppShape(8.dp),
-                contentPadding = PaddingValues(horizontal = 13.dp),
-            ) {
-                Text(
-                    text = stringResource(Res.string.set_all_directories),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+                intent = ButtonIntent.Success,
+                enabled = folder.path.isNotEmpty(),
+            )
         }
     }
 }

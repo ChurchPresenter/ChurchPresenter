@@ -8,7 +8,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithText
@@ -24,6 +23,9 @@ import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasText
 
 class KeyboardShortcutsContentTest {
     private fun dialog(
@@ -72,9 +74,9 @@ class KeyboardShortcutsContentTest {
             ShortcutScope.entries.forEach { scope ->
                 onNodeWithTag(shortcutCategoryTag(scope)).assertExists()
             }
-            onNodeWithTag(shortcutCategoryTag(null)).assertTextContains("Mouse")
+            onNode(hasTestTag(shortcutCategoryTag(null)) and hasAnyDescendant(hasText("Mouse"))).assertExists()
         }
-        assertEquals(9, categories.size, "a new scope needs a rail entry and a heading of its own")
+        assertEquals(10, categories.size, "a new scope needs a rail entry and a heading of its own")
     }
 
     @Test

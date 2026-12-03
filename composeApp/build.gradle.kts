@@ -204,6 +204,7 @@ kotlin {
             implementation(projects.serverUi)
             // The dialogs and small windows: About, Contact Us, keyboard shortcuts, remote, show control.
             implementation(projects.dialogs)
+            implementation(projects.macros)
             // The ATEM protocol client: the UDP conversation with the switcher — connect, state
             // dump, key control and media-pool upload. AtemBridge is the app-side wiring.
             implementation(projects.atem)
@@ -216,6 +217,7 @@ kotlin {
             // OmtFrameCache are the app-side wiring.
             implementation(projects.omt)
             implementation(projects.theme)
+            implementation(projects.composables)
             implementation(projects.coreModels)
             implementation(projects.lottieGenerator)
             implementation(projects.bibleEngine)

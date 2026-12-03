@@ -13,7 +13,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.props_purpose
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,14 +65,14 @@ import org.churchpresenter.strings.generated.resources.props_picture
 import org.churchpresenter.strings.generated.resources.props_save
 import org.churchpresenter.strings.generated.resources.props_size
 import org.churchpresenter.strings.generated.resources.props_title
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * Switches props on and off air, and keeps them (`docs/SHOW_CONTROL.md`, Props): a logo bug, a
@@ -282,9 +281,13 @@ private fun PropEditor(
                     modifier = Modifier.weight(1f).testTag(PROP_PICTURE_TAG),
                 )
                 Spacer(Modifier.width(8.dp))
-                GhostButton(shape = AppShape(6.dp), onClick = {
-                    scope.launch { onChoosePicture()?.let { onChange(draft.copy(imagePath = it)) } }
-                }) { Text(stringResource(Res.string.props_choose_picture)) }
+                StandardButton(
+                    text = stringResource(Res.string.props_choose_picture),
+                    onClick = {
+                        scope.launch { onChoosePicture()?.let { onChange(draft.copy(imagePath = it)) } }
+                    },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
             PropKind.BADGE -> SettingsTextField(
                 value = draft.text,
@@ -313,24 +316,32 @@ private fun RowScope.PropButtons(
     onDelete: (PropDefinition) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    GhostButton(shape = AppShape(9.dp), onClick = onAdd, modifier = Modifier.testTag(PROP_ADD_TAG)) {
-        Text(stringResource(Res.string.props_add), color = MaterialTheme.colorScheme.primary)
-    }
+    StandardButton(
+        text = stringResource(Res.string.props_add),
+        onClick = onAdd,
+        modifier = Modifier.testTag(PROP_ADD_TAG),
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
     if (editing != null && isSaved) {
-        GhostButton(shape = AppShape(9.dp), onClick = { onDelete(editing) }) {
-            Text(stringResource(Res.string.delete_saved_string))
-        }
+        StandardButton(
+            text = stringResource(Res.string.delete_saved_string),
+            onClick = { onDelete(editing) },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     Spacer(Modifier.weight(1f))
-    KeyButton(shape = AppShape(10.dp), onClick = onDismiss) { Text(stringResource(Res.string.close)) }
+    StandardButton(
+        text = stringResource(Res.string.close),
+        onClick = onDismiss,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
     if (editing != null) {
-        RaisedButton(
-            shape = AppShape(10.dp),
+        StandardButton(
+            text = stringResource(Res.string.props_save),
             onClick = { onSave(editing) },
             modifier = Modifier.testTag(PROP_SAVE_TAG),
-        ) {
-            Text(stringResource(Res.string.props_save), fontWeight = FontWeight.Bold)
-        }
+        )
     }
 }
 

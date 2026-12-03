@@ -20,12 +20,9 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +42,9 @@ import org.churchpresenter.strings.generated.resources.setup_wizard_back
 import org.churchpresenter.strings.generated.resources.setup_wizard_step
 import org.churchpresenter.strings.generated.resources.setup_wizard_title
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /*
  * The wizard's chrome: the left step rail and the right panel's header and footer.
@@ -136,12 +136,12 @@ internal fun WizardRail(
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            GhostButton(shape = AppShape(6.dp), onClick = onSkip) {
-                Text(
-                    text = stringResource(Res.string.setup_wizard_skip),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            StandardButton(
+                text = stringResource(Res.string.setup_wizard_skip),
+                onClick = onSkip,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -344,9 +344,12 @@ internal fun WizardPanelFooter(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canGoBack) {
-            KeyButton(shape = AppShape(8.dp), onClick = onBack) {
-                Text(stringResource(Res.string.setup_wizard_back))
-            }
+            StandardButton(
+                text = stringResource(Res.string.setup_wizard_back),
+                onClick = onBack,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         Spacer(modifier = Modifier.weight(1f))
         if (status.isNotEmpty()) {
@@ -357,12 +360,10 @@ internal fun WizardPanelFooter(
                 modifier = Modifier.padding(end = 14.dp),
             )
         }
-        RaisedButton(shape = AppShape(8.dp), onClick = onContinue) {
-            Text(
-                text = if (isLastStep) continueLabel else stringResource(Res.string.setup_wizard_next),
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = if (isLastStep) continueLabel else stringResource(Res.string.setup_wizard_next),
+            onClick = onContinue,
+        )
     }
 }
 

@@ -8,7 +8,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -34,8 +33,6 @@ import org.churchpresenter.strings.generated.resources.calendar_joined_take_over
 import org.churchpresenter.strings.generated.resources.calendar_joined_take_over_hint
 import org.churchpresenter.strings.generated.resources.calendar_joined_viewer
 import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.time.Duration
@@ -44,6 +41,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * The main computer's list of the computers that joined its calendar, with adding one and joining
@@ -108,17 +107,11 @@ private fun ComputerRow(
         },
     ) {
         if (!viewer && joined) {
-            GhostButton(
+            StandardButton(
+                text = stringResource(Res.string.calendar_computers_make_main),
                 onClick = { onMakeMain(computer.id) },
-                shape = AppShape(8.dp),
-                contentPadding = COMPACT_PADDING,
-                modifier = Modifier.compactButton(),
-            ) {
-                Text(
-                    stringResource(Res.string.calendar_computers_make_main),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         RemoveButton(stringResource(Res.string.calendar_computers_remove)) { onRemove(computer.id) }
     }

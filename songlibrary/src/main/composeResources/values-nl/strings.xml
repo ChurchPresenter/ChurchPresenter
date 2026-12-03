@@ -87,4 +87,8 @@
     <string name="compare_placeholder">Voeg de %1$s tekst toe voor %2$s…</string>
     <string name="compare_all_good">Elk deel loopt gelijk in de getoonde talen.</string>
     <string name="compare_footer_hint">Regels worden op het scherm één-op-één gekoppeld, dus elke vertaling moet per deel hetzelfde aantal regels hebben.</string>
+    <string name="clear_search">Zoekopdracht wissen</string>
+    <string name="close">Sluiten</string>
+    <string name="select_all_songs">Alle liederen selecteren</string>
+    <string name="select_song">%1$s selecteren</string>
 </resources>

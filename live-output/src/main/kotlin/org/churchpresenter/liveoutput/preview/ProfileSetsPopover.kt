@@ -3,10 +3,7 @@ package org.churchpresenter.liveoutput.preview
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -57,9 +54,11 @@ import org.churchpresenter.strings.generated.resources.profile_sets_none
 import org.churchpresenter.strings.generated.resources.profile_sets_outputs
 import org.churchpresenter.strings.generated.resources.profile_sets_rename
 import org.churchpresenter.strings.generated.resources.profile_sets_save
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** Test handles for the profile sets menu. */
 internal fun profileSetTag(id: String) = "profile_set_$id"
@@ -122,7 +121,8 @@ private fun ProfileSetsSection(proj: ProjectionSettings, onChange: (ProjectionSe
             onDelete = { onChange(proj.withoutProfileSet(set.id)) },
         )
     }
-    KeyButton(
+    StandardButton(
+        text = stringResource(Res.string.profile_sets_save),
         onClick = {
             val saved = proj.withProfileSetSaved(name = "")
             onChange(saved)
@@ -131,14 +131,11 @@ private fun ProfileSetsSection(proj: ProjectionSettings, onChange: (ProjectionSe
         modifier = Modifier
             .fillMaxWidth()
             .padding(6.dp)
-            .height(ROW_HEIGHT)
             .testTag(TAG_SAVE_PROFILE_SET),
-        contentPadding = PaddingValues(horizontal = 12.dp),
-    ) {
-        Icon(painterResource(IconRes.drawable.ic_save), contentDescription = null, modifier = Modifier.size(14.dp))
-        Spacer(Modifier.width(7.dp))
-        Text(stringResource(Res.string.profile_sets_save), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = painterResource(IconRes.drawable.ic_save),
+    )
 }
 
 /**

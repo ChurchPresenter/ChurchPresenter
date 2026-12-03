@@ -55,19 +55,21 @@ class DropdownScreenshotTest {
         error: String? = null,
         enabled: Boolean = true,
         readOnly: Boolean = false,
+        inline: Boolean = false,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Dropdown(
                 sort, null, {}, width, interactionSource = remember { frozenSource(state) },
                 label = "Sort", placeholder = "Choose…", error = error, enabled = enabled, readOnly = readOnly,
+                inline = inline,
             )
             Dropdown(
                 sort, "most", {}, width, interactionSource = remember { frozenSource(state) },
-                label = "Sort", error = error, enabled = enabled, readOnly = readOnly,
+                label = "Sort", error = error, enabled = enabled, readOnly = readOnly, inline = inline,
             )
             Dropdown(
                 sort, "new", {}, width, interactionSource = remember { frozenSource(state) },
-                placeholder = "Scope", error = error, enabled = enabled, readOnly = readOnly,
+                placeholder = "Scope", error = error, enabled = enabled, readOnly = readOnly, inline = inline,
             )
         }
     }
@@ -97,11 +99,26 @@ class DropdownScreenshotTest {
     fun fieldDisabled() = hosannaComponent(section, "field_disabled") { Fields(enabled = false) }
 
     @Test
+    fun fieldInlineRest() = hosannaComponent(section, "field_inline_rest") { Fields(inline = true) }
+
+    @Test
+    fun fieldInlineHovered() = hosannaComponent(section, "field_inline_hovered") {
+        Fields(ButtonState.Hovered, inline = true)
+    }
+
+    @Test
     fun fieldReadOnly() = hosannaComponent(section, "field_read_only") { Fields(readOnly = true) }
 
     @Test
     fun menu() = hosannaPopup(section, "menu", drive = { openSort() }) {
         Anchored { Dropdown(sort, "most", {}, width, label = "Sort") }
+    }
+
+    @Test
+    fun menuNarrowField() = hosannaPopup(section, "menu_narrow_field", drive = {
+        onNodeWithText("2025").performMouseInput { click(center) }
+    }) {
+        Anchored { Dropdown((2020..2026).map { MenuEntry.Item("$it", "$it") }, "2025", {}, Modifier.width(48.dp)) }
     }
 
     @Test

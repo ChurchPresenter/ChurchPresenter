@@ -7,24 +7,18 @@ import org.churchpresenter.settings.utils.Constants
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -105,6 +99,9 @@ import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -192,15 +189,13 @@ internal fun NdiOutputsCard(
                     outputProfiles = proj.outputProfiles,
                 )
             }
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.add_ndi_output),
                 onClick = {
                     onSettingsChange { s -> s.copy(projectionSettings = s.projectionSettings.addNdiOutput()) }
                 },
                 modifier = Modifier.guideTarget(GuideTargets.NDI_ADD),
-            ) {
-                Text(stringResource(Res.string.add_ndi_output), style = MaterialTheme.typography.labelSmall)
-            }
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -257,8 +252,8 @@ private fun NdiRuntimeRow(
                 },
                 modifier = Modifier.width(PATH_FIELD_WIDTH),
             )
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.ndi_runtime_browse),
                 onClick = {
                     scope.launch {
                         val chosen = pathChooser.choose(
@@ -273,30 +268,22 @@ private fun NdiRuntimeRow(
                         withContext(Dispatchers.IO) { NdiManager.ensureStarted(selected) }
                     }
                 },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.ndi_runtime_browse), style = MaterialTheme.typography.labelSmall)
-            }
-            KeyButton(
-                shape = AppShape(6.dp),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+            StandardButton(
+                text = stringResource(Res.string.ndi_runtime_check_again),
                 // Off the UI thread for the same reason main.kt's first start is: this is a
                 // `Native.load`, and on the click handler it would freeze the dialog while it ran.
                 onClick = { scope.launch(Dispatchers.IO) { NdiManager.ensureStarted(path) } },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.ndi_runtime_check_again), style = MaterialTheme.typography.labelSmall)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
             if (!status.isReady) {
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.ndi_runtime_install_link),
                     onClick = { openUrl(NDI_RUNTIME_URL) },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        text = stringResource(Res.string.ndi_runtime_install_link),
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
+                )
                 CopyLinkIconButton(url = NDI_RUNTIME_URL, onCopy = copyText)
             }
         }
@@ -423,14 +410,11 @@ private fun NdiOutputRow(
                 }
                 // Only enabled once the draft differs, so it reads as "there is something to
                 // commit" rather than as a button that might do nothing.
-                RaisedButton(
-                    shape = AppShape(6.dp),
-                    enabled = nameChanged,
+                StandardButton(
+                    text = stringResource(Res.string.apply),
                     onClick = { update(output.copy(ndiName = draftName)) },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(stringResource(Res.string.apply), style = MaterialTheme.typography.labelSmall)
-                }
+                    enabled = nameChanged,
+                )
                 // An NDI source nobody has subscribed to looks exactly like a broken one without
                 // this, which is why the count is worth the space.
                 //
@@ -458,24 +442,15 @@ private fun NdiOutputRow(
             // Flashes this output's name into the feed itself, the way the Browser Source card
             // does. Worth having even though an NDI source is named in the receiver's list: with
             // several outputs live, it answers "which of these am I actually looking at".
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.identify_screen),
                 onClick = { onIdentifyNdi(index) },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.identify_screen), style = MaterialTheme.typography.labelSmall)
-            }
-            RaisedButton(
-                shape = AppShape(6.dp),
+            )
+            StandardButton(
+                text = stringResource(Res.string.remove),
                 onClick = { showRemoveConfirm = true },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                ),
-            ) {
-                Text(stringResource(Res.string.remove), style = MaterialTheme.typography.labelSmall)
-            }
+                intent = ButtonIntent.Critical,
+            )
         }
 
         if (showRemoveConfirm) {
@@ -484,22 +459,23 @@ private fun NdiOutputRow(
                 title = { Text(stringResource(Res.string.confirm_delete)) },
                 text = { Text(stringResource(Res.string.ndi_confirm_remove_message, outputLabel)) },
                 confirmButton = {
-                    GhostButton(
-                        shape = AppShape(6.dp),
+                    StandardButton(
+                        text = stringResource(Res.string.remove),
                         onClick = {
                             showRemoveConfirm = false
                             onSettingsChange { s ->
                                 s.copy(projectionSettings = s.projectionSettings.removeNdiOutput(index))
                             }
                         },
-                    ) {
-                        Text(stringResource(Res.string.remove), color = MaterialTheme.colorScheme.error)
-                    }
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 },
                 dismissButton = {
-                    GhostButton(shape = AppShape(6.dp), onClick = { showRemoveConfirm = false }) {
-                        Text(stringResource(Res.string.cancel))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.cancel),
+                        onClick = { showRemoveConfirm = false },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 },
             )
         }
@@ -598,19 +574,13 @@ private fun NdiModePicker(
             tooltip = { PlainTooltip { Text(helps.getValue(current)) } },
             state = rememberTooltipState(),
         ) {
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = modes.first { it.first == current }.second,
                 onClick = { expanded = true },
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    text = modes.first { it.first == current }.second,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             modes.forEach { (mode, label) ->
@@ -654,19 +624,13 @@ internal fun LabeledDropdownCell(
         }
         var expanded by remember { mutableStateOf(false) }
         val button = @Composable {
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = value,
                 onClick = { expanded = true },
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         if (help == null) {
             button()

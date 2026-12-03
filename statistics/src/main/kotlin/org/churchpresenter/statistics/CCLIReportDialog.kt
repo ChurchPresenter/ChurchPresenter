@@ -11,17 +11,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -91,7 +90,7 @@ fun CCLIReportDialog(
 
     DialogWindow(
         onCloseRequest = onDismiss,
-        state = rememberCenteredDialogState(mainWindowState, 940.dp, 700.dp),
+        state = rememberCenteredDialogState(mainWindowState, 1140.dp, 820.dp),
         title = stringResource(Res.string.ccli_report_title),
         resizable = true
     ) {
@@ -333,20 +332,15 @@ private fun ReportFooter(
     ) {
         exports()
 
-        RaisedButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.clear_statistics),
             onClick = onClearAll,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError
-            )
-        ) { Text(stringResource(Res.string.clear_statistics)) }
+            intent = ButtonIntent.Critical,
+        )
 
         Spacer(Modifier.weight(1f))
 
-        RaisedButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text(stringResource(Res.string.close))
-        }
+        StandardButton(text = stringResource(Res.string.close), onClick = onDismiss)
     }
 }
 
@@ -360,14 +354,19 @@ private fun ConfirmClearDialog(message: String, onConfirm: () -> Unit, onDismiss
         title = { Text(stringResource(Res.string.confirm_delete)) },
         text = { Text(message, style = MaterialTheme.typography.bodyMedium) },
         confirmButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = onConfirm) {
-                Text(stringResource(Res.string.delete_saved_string), color = MaterialTheme.colorScheme.error)
-            }
+            StandardButton(
+                text = stringResource(Res.string.delete_saved_string),
+                onClick = onConfirm,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                Text(stringResource(Res.string.cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     )
 }

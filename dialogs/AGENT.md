@@ -6,13 +6,13 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 The app's dialogs and small windows: About, Contact Us, the keyboard shortcuts, Customize Theme, the
 remote-permission and remote-control dialogs (`RemoteEventDialog`, `PresentationRemoteDialog`,
-`QARemoteDialog`, `RemoteActivityToast`), the show-control dialogs (Control, Macros, Props, Message,
+`QARemoteDialog`, `RemoteActivityToast`), the show-control dialogs (Control, Props, Message,
 Clear groups), Add Label, Add Website, STT settings, the memory monitor, the crash-feedback and
 already-running dialogs, and the frames they open in (`DialogFrame`, `ToolWindowFrame`,
 `DialogSizes`).
 
 A real Gradle module of this build: `include(":dialogs")`, `implementation(projects.dialogs)`. Its
-only consumer is `:composeApp`. It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`,
+only consumer is `:composeApp`. It takes `:shared-ui`, `:strings`, `:icons`, `:composables`, `:core-models`,
 `:settings`, `:theme`, `:telemetry`, `:live-show`, `:live-output`, `:control-in`, `:schedule`,
 `:helper`, `:server`, `:calendar`, `:profiles` and `:songs`, and nothing of `:composeApp`'s.
 

@@ -1,16 +1,13 @@
 package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,8 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
@@ -59,7 +54,9 @@ import org.churchpresenter.calendar.model.parseStoredTime
 import org.churchpresenter.core.models.schedule.RowEnd
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalTime
-import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 
 /** The start chips, in minutes before the service; `0` is on time. */
 private val START_OFFSETS = listOf(60, 45, 30, 20, 15, 10, 5, 0)
@@ -71,8 +68,6 @@ private val REPEAT_CHOICES = listOf(1, 0, 2, 3)
 private val LABEL_COLUMN = 58.dp
 private val FIELD_WIDTH = 84.dp
 private val REPEATS_FIELD = 44.dp
-private val FIELD_HEIGHT = 28.dp
-private val CHIP_PADDING = 9.dp
 private const val DISABLED_ALPHA = 0.35f
 private const val SECONDS_PER_MINUTE = 60
 private const val SECONDS_PER_HOUR = 3600
@@ -131,7 +126,6 @@ private fun StartRows(
                 label = stringResource(Res.string.calendar_timing_follows),
                 hint = stringResource(Res.string.calendar_timing_follows_hint),
                 selected = draft.followsPrevious && draft.startText.isBlank(),
-                accent = true,
                 onClick = { onChange(draft.copy(startText = "", followsPrevious = true)) },
             )
             if (start != null) {
@@ -147,14 +141,13 @@ private fun StartRows(
                         // service moves, and a hover answers "so when is that?" without arithmetic.
                         hint = clockText(at, use24Hour),
                         selected = pickedStart == at,
-                        accent = true,
-                        onClick = {
+                                onClick = {
                             onChange(draft.copy(startText = clockText(at, use24Hour), followsPrevious = false))
                         },
                     )
                 }
                 // Any other offset, typed: the chips stop at 60 and step in fives.
-                CompactTextField(
+                TextField(
                     value = pickedStart
                         ?.let { start.toSecondOfDay() - it.toSecondOfDay() }
                         ?.takeIf { it >= 0 }
@@ -173,11 +166,8 @@ private fun StartRows(
                             )
                         )
                     },
-                    placeholder = stringResource(Res.string.calendar_timing_minus_hint),
-                    height = FIELD_HEIGHT,
-                    fontSize = 11f,
-                    textAlign = TextAlign.Center,
                     modifier = Modifier.width(REPEATS_FIELD),
+                    placeholder = stringResource(Res.string.calendar_timing_minus_hint),
                 )
                 Text(
                     text = stringResource(Res.string.calendar_timing_before),
@@ -213,8 +203,7 @@ private fun RunRows(draft: TimingDraft, measuredSeconds: Int?, onChange: (Timing
                     label = stringResource(Res.string.calendar_usually, formatDuration(measuredSeconds)),
                     hint = stringResource(Res.string.calendar_timing_usually_hint),
                     selected = draft.runSeconds() == measuredSeconds,
-                    accent = true,
-                    onClick = { onChange(draft.copy(durationText = formatDuration(measuredSeconds))) },
+                        onClick = { onChange(draft.copy(durationText = formatDuration(measuredSeconds))) },
                 )
             }
             RUN_CHOICES.forEach { seconds ->
@@ -254,24 +243,20 @@ private fun RepeatRows(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
                         count,
                     ),
                     selected = draft.repeats == count,
-                    accent = count == 0,
                     onClick = {
                         onChange(draft.copy(repeats = count, repeatsText = if (count > 1) count.toString() else ""))
                     },
                 )
             }
-            CompactTextField(
+            TextField(
                 value = draft.repeatsText,
                 onValueChange = { text ->
                     val typed = text.filter { it.isDigit() }.take(2)
                     val count = typed.toIntOrNull()?.takeIf { it > 1 } ?: draft.repeats
                     onChange(draft.copy(repeatsText = typed, repeats = count))
                 },
-                placeholder = stringResource(Res.string.calendar_timing_times_hint),
-                height = FIELD_HEIGHT,
-                fontSize = 11f,
-                textAlign = TextAlign.Center,
                 modifier = Modifier.width(REPEATS_FIELD),
+                placeholder = stringResource(Res.string.calendar_timing_times_hint),
             )
         }
     }
@@ -298,7 +283,6 @@ private fun EndRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
                         }
                     ),
                     selected = draft.atEnd == end,
-                    accent = end == RowEnd.NEXT,
                     onClick = { onChange(draft.copy(atEnd = end)) },
                 )
             }
@@ -353,15 +337,12 @@ private fun OrField(value: String, placeholder: String, onValueChange: (String) 
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        CompactTextField(
+        TextField(
             value = value,
             onValueChange = onValueChange,
-            placeholder = placeholder,
-            height = FIELD_HEIGHT,
-            fontSize = 11f,
-            textAlign = TextAlign.Center,
-            errorBorder = errorBorder,
             modifier = Modifier.width(FIELD_WIDTH),
+            placeholder = placeholder,
+            invalid = errorBorder,
         )
     }
 }
@@ -372,34 +353,10 @@ private fun TimingChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
-    accent: Boolean = false,
     /** What the chip does, on hover -- for a chip whose label is an offset or a word like `Loop`. */
     hint: String = "",
 ) {
-    val scheme = MaterialTheme.colorScheme
-    val palette = elevationPalette()
-    // A raised key, lit when chosen: the selected fill, or the tertiary key for an accent chip.
-    val fill = when {
-        !selected -> palette.key
-        accent -> palette.tinted(scheme.tertiary, scheme.onTertiary)
-        else -> palette.selected
-    }
-    Hint(hint) {
-        Box(
-            Modifier
-                .height(FIELD_HEIGHT)
-                .raisedKey(AppShape(7.dp), fill, onClick = onClick)
-                .padding(horizontal = CHIP_PADDING),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = fill.ink,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
+    Tooltip(hint, enabled = hint.isNotEmpty()) {
+        FilterChip(label = label, selected = selected, onSelectedChange = { onClick() })
     }
 }

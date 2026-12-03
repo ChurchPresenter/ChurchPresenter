@@ -1,5 +1,8 @@
 package org.churchpresenter.dialogs
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -55,13 +57,16 @@ import org.churchpresenter.strings.generated.resources.shortcut_recording_stop
 import org.churchpresenter.strings.generated.resources.shortcut_settings_clear
 import org.churchpresenter.strings.generated.resources.shortcut_settings_reset
 import org.churchpresenter.strings.generated.resources.shortcut_unbound
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.keyCaps
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 
 /** Chords of a multi-key binding are drawn as two cap groups separated by this. */
 private const val CAP_GROUP_SEPARATOR = "/"
@@ -94,6 +99,8 @@ private val ROW_MIN_HEIGHT = 44.dp
 @Composable
 internal fun ShortcutBindingRow(
     action: ShortcutAction,
+    /** What the action runs, set beside its name with its color -- the macro in a Run Macro slot. */
+    owner: Pair<String, Color>? = null,
     chords: List<KeyChord>,
     customized: Boolean,
     conflictsWith: String?,
@@ -125,6 +132,7 @@ internal fun ShortcutBindingRow(
             description = stringResource(action.descriptionRes),
             conflictsWith = conflictsWith,
             categoryName = categoryName,
+            owner = owner,
             modifier = Modifier.weight(1f),
         )
 
@@ -149,29 +157,34 @@ internal fun ShortcutBindingRow(
         }
 
         if (recording) {
-            TooltipIconButton(
-                painter = painterResource(IconRes.drawable.ic_close),
-                text = stringResource(Res.string.shortcut_recording_stop),
-                onClick = onStopRecording,
-                iconSize = 11.dp,
-                buttonSize = 26.dp,
-                iconTint = colors.primary,
-            )
+            val stop = stringResource(Res.string.shortcut_recording_stop)
+            Tooltip(stop) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stop,
+                    onClick = onStopRecording,
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            }
         } else {
             // One button, two meanings: an untouched row can only be unbound, a customized one can
             // be put back. Offering both at once would widen every row for a control most never
             // need.
-            TooltipIconButton(
-                painter = painterResource(if (customized) IconRes.drawable.ic_undo else IconRes.drawable.ic_close),
-                text = stringResource(
-                    if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear
-                ),
-                onClick = onRevert,
-                iconSize = 13.dp,
-                buttonSize = 26.dp,
-                iconTint = colors.onSurfaceVariant.copy(alpha = if (customized) 1f else 0.4f),
-                modifier = Modifier.testTag(shortcutRevertTag(action)),
+            val revert = stringResource(
+                if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear
             )
+            Tooltip(revert) {
+                IconButton(
+                    icon = painterResource(if (customized) IconRes.drawable.ic_undo else IconRes.drawable.ic_close),
+                    contentDescription = revert,
+                    onClick = onRevert,
+                    modifier = Modifier.testTag(shortcutRevertTag(action)),
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
     }
 }
@@ -252,16 +265,20 @@ private fun ShortcutRowLabel(
     conflictsWith: String?,
     categoryName: String?,
     modifier: Modifier = Modifier,
+    owner: Pair<String, Color>? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            text = description,
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.onSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            owner?.let { (name, dot) -> OwnerTag(name, dot) }
+        }
         if (conflictsWith != null) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -327,7 +344,7 @@ private fun KeycapBinding(
         else -> colors.onSurface
     }
 
-    ConditionalTooltipArea(tooltip = { RebindTooltip() }) {
+    Tooltip(stringResource(Res.string.shortcut_rebind_hint)) {
     Row(
         modifier = modifier
             .heightIn(min = 30.dp)
@@ -372,23 +389,6 @@ private fun KeycapBinding(
             }
         }
     }
-    }
-}
-
-/** Says the caps are a control, which nothing else in the row does. */
-@Composable
-private fun RebindTooltip() {
-    Surface(
-        color = MaterialTheme.colorScheme.inverseSurface,
-        shape = MaterialTheme.shapes.extraSmall,
-        tonalElevation = 4.dp,
-    ) {
-        Text(
-            text = stringResource(Res.string.shortcut_rebind_hint),
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-        )
     }
 }
 
@@ -466,4 +466,19 @@ private fun shortcutBindingLabel(chords: List<KeyChord>): String {
     val groups = mutableListOf<String>()
     chords.forEach { chord -> groups.add(chord.keyCaps().joinToString("+")) }
     return groups.joinToString(" $CAP_GROUP_SEPARATOR ")
+}
+
+/** The macro in a Run Macro slot: its color as a small square, then its name. */
+@Composable
+private fun OwnerTag(name: String, dot: Color) {
+    Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).clip(RoundedCornerShape(2.dp)).background(dot))
+        Text(
+            name,
+            fontSize = 11.5.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }

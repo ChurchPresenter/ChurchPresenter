@@ -8,6 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.flow.Flow
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -118,6 +120,8 @@ fun BibleTab(
     sttManager: STTManager? = null,
     engineStatus: BibleEngineStatus? = null,
     dialogDismissSignal: Int = 0,
+    /** Verse and chapter steps asked of the tab from outside it -- a macro's. */
+    steps: Flow<BibleStep>? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
     val crossRefs = rememberBibleTabCrossRefs(viewModel, appSettings, crossReferences, verseSequenceLog)
@@ -179,6 +183,9 @@ fun BibleTab(
     tab.BibleSelectionEffects(viewModel)
 
     val focusRescue = rememberFocusLostRescue(hostWindow, focusRequester)
+    LaunchedEffect(steps, tab) {
+        steps?.collect { tab.step(viewModel, it) }
+    }
     Column(
         modifier = modifier
             .fillMaxSize()

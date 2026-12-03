@@ -87,4 +87,8 @@
     <string name="compare_placeholder">%2$s के लिए %1$s पाठ जोड़ें…</string>
     <string name="compare_all_good">दिखाई गई सभी भाषाओं में हर भाग मेल खाता है।</string>
     <string name="compare_footer_hint">स्क्रीन पर पंक्तियाँ एक-से-एक जोड़ी बनाती हैं, इसलिए हर अनुवाद के प्रत्येक भाग में पंक्तियों की संख्या समान होनी चाहिए।</string>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="close">बंद करें</string>
+    <string name="select_all_songs">सभी गीत चुनें</string>
+    <string name="select_song">%1$s चुनें</string>
 </resources>

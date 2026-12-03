@@ -15,11 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -62,6 +59,9 @@ import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 @Composable
 fun PresentationRemoteDialog(
@@ -238,16 +238,10 @@ internal fun PresentationRemoteDialogContent(
                 }
 
                 Spacer(Modifier.height(16.dp))
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.close),
                     onClick = onDismiss,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary
-                    )
-                ) {
-                    Text(stringResource(Res.string.close))
-                }
+                )
             }
         }
     }
@@ -294,19 +288,12 @@ private fun PresentationRemoteQr(
         )
     }
     Spacer(Modifier.height(8.dp))
-    RaisedButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = stringResource(Res.string.presentation_remote_copy_url),
         onClick = { copyText(qrUrl) },
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-        )
-    ) {
-        Text(
-            stringResource(Res.string.presentation_remote_copy_url),
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** Public access through the tunnel: start it, watch it come up, pick local or public, stop it. */
@@ -327,19 +314,12 @@ private fun PresentationTunnelControls(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.qa_enable_public_access),
                 onClick = onStartTunnel,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Text(
-                    stringResource(Res.string.qa_enable_public_access),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         is TunnelStatus.Downloading -> {
             TunnelBusyRow(stringResource(Res.string.qa_downloading_tunnel))
@@ -356,16 +336,12 @@ private fun PresentationTunnelControls(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.qa_retry),
                 onClick = onStartTunnel,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Text(stringResource(Res.string.qa_retry), style = MaterialTheme.typography.labelSmall)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -379,62 +355,26 @@ private fun PresentationPublicToggle(
     onPresentationDisplayUrlChanged: (String) -> Unit,
     onStopTunnel: () -> Unit,
 ) {
+val localShown = presentationDisplayUrl.isEmpty() || presentationDisplayUrl == serverUrl
 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-    RaisedButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = stringResource(Res.string.qa_local),
         onClick = { onPresentationDisplayUrlChanged(serverUrl) },
-        colors = if (
-            presentationDisplayUrl.isEmpty() || presentationDisplayUrl == serverUrl
-        ) {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                contentColor = MaterialTheme.colorScheme.primary
-            )
-        } else {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            )
-        }
-    ) {
-        Text(
-            stringResource(Res.string.qa_local),
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
-    RaisedButton(
-        shape = AppShape(6.dp),
+        hierarchy = if (localShown) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+        intent = if (localShown) ButtonIntent.Default else ButtonIntent.Neutral,
+    )
+    StandardButton(
+        text = stringResource(Res.string.qa_public),
         onClick = { onPresentationDisplayUrlChanged(tunnelUrl) },
-        colors = if (presentationDisplayUrl == tunnelUrl) {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                contentColor = MaterialTheme.colorScheme.primary
-            )
-        } else {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            )
-        }
-    ) {
-        Text(
-            stringResource(Res.string.qa_public),
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
+        hierarchy = if (presentationDisplayUrl == tunnelUrl) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+        intent = if (presentationDisplayUrl == tunnelUrl) ButtonIntent.Default else ButtonIntent.Neutral,
+    )
 }
 Spacer(Modifier.height(8.dp))
-RaisedButton(
-    shape = AppShape(6.dp),
+StandardButton(
+    text = stringResource(Res.string.qa_disable_public_access),
     onClick = onStopTunnel,
-    colors = ButtonDefaults.buttonColors(
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-    )
-) {
-    Text(
-        stringResource(Res.string.qa_disable_public_access),
-        style = MaterialTheme.typography.labelSmall
-    )
-}
+    hierarchy = ButtonHierarchy.Secondary,
+    intent = ButtonIntent.Neutral,
+)
 }
