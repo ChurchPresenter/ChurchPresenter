@@ -1,5 +1,6 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -19,7 +20,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -399,20 +399,20 @@ private fun RowScope.SongbookCard(
                 }
             }
             AppExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.song_book_none)) },
+                MenuItem(
+                    label = stringResource(Res.string.song_book_none),
                     onClick = { onSongbookChange(""); expanded = false },
                 )
                 // The library lists its top-level songs as "/"; here that is the entry above.
                 songbooks.filter { it.isNotBlank() && it != ROOT_SONGBOOK }.forEach { book ->
-                    DropdownMenuItem(
-                        text = { Text(book) },
+                    MenuItem(
+                        label = book,
                         onClick = { onSongbookChange(book); expanded = false },
                     )
                 }
                 HorizontalDivider()
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.song_book_new)) },
+                MenuItem(
+                    label = stringResource(Res.string.song_book_new),
                     onClick = { expanded = false; onSongbookChange(""); isAddingNew = true },
                 )
             }

@@ -1,5 +1,6 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
@@ -76,7 +77,6 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -270,7 +270,10 @@ private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
             Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
         }
         val checkInk = MaterialTheme.colorScheme.primary
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             orderPresetsOf(sections).forEach { preset ->
                 val selected = preset.keys == state.order
                 val sequence = preset.keys.ifEmpty { sections.defaultOrder }
@@ -335,7 +338,10 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
             intent = ButtonIntent.Neutral,
             enabled = sections.written.isNotEmpty(),
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             sections.written.forEach { section ->
                 val ink = SectionInk.of(section.kind)
                 val count = effective.count { it == section.key }
