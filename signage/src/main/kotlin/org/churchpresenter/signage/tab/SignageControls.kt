@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -48,7 +49,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.keyboardFocusRing
 
@@ -138,7 +138,7 @@ internal fun InfoSwitch(
             InfoHint(info)
         }
         Spacer(Modifier.weight(1f).size(12.dp))
-        RaisedSwitch(checked = checked, onCheckedChange = null)
+        SwitchControl(checked = checked, onCheckedChange = null)
     }
 }
 
