@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.ui.components
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.runtime.mutableStateListOf
 import org.churchpresenter.lottiegen.lottie.hexToRgb
 import androidx.compose.foundation.Canvas
@@ -22,11 +24,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,8 +60,6 @@ private const val SEXTANT_BLUE_TO_MAGENTA = 4
 
 /** `RRGGBB` -- the only hex form the field accepts. */
 private const val HEX_RGB_LENGTH = 6
-
-private val ButtonShape = AppShape(6.dp)
 
 /** Shared recent colors, persisted to the same file as ChurchPresenter's color picker. */
 private object RecentColors {
@@ -277,11 +275,18 @@ private fun DialogButtons(confirmEnabled: Boolean, onDismiss: () -> Unit, onConf
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GhostButton(onClick = onDismiss, shape = ButtonShape) { Text(Strings.cancelBtn) }
+        StandardButton(
+            text = Strings.cancelBtn,
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         Spacer(Modifier.width(8.dp))
-        RaisedButton(onClick = onConfirm, enabled = confirmEnabled, shape = ButtonShape) {
-            Text(Strings.ok)
-        }
+        StandardButton(
+            text = Strings.ok,
+            onClick = onConfirm,
+            hierarchy = ButtonHierarchy.Primary,
+            enabled = confirmEnabled,
+        )
     }
 }
 
