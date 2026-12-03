@@ -1,7 +1,7 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -457,13 +457,12 @@ private class ScheduleColours(private val playlists: List<PlaylistSummary>) {
 
 @Composable
 private fun TimeField(label: String, value: String, onChange: (String) -> Unit) {
-    SettingsTextField(
+    TextField(
         value = value,
         onValueChange = onChange,
         label = label,
-        placeholder = { Text(TIME_PLACEHOLDER, style = MaterialTheme.typography.bodySmall) },
-        isError = runCatching { ClockTime.parse(value.trim()) }.isFailure,
-        fillWidth = true,
+        placeholder = TIME_PLACEHOLDER,
+        invalid = runCatching { ClockTime.parse(value.trim()) }.isFailure,
         modifier = Modifier.width(TIME_WIDTH),
     )
 }

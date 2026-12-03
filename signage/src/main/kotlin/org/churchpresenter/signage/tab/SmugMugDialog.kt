@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
@@ -70,7 +71,6 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted_hint
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unreachable
 import org.churchpresenter.strings.generated.resources.signage_smugmug_wrong_key
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import java.io.IOException
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -167,11 +167,10 @@ internal fun SmugMugDialog(
                         found = { LookupLine(lookup, unlisted, excluded) },
                         openUrl = openUrl,
                     )
-                    SettingsTextField(
+                    TextField(
                         value = name,
                         onValueChange = { name = it },
                         label = stringResource(Res.string.signage_smugmug_name),
-                        fillWidth = true,
                         modifier = Modifier.fillMaxWidth().testTag(SMUGMUG_NAME_TAG),
                     )
                     NumberFields(
@@ -236,11 +235,10 @@ private fun SiteFields(
     openUrl: (String) -> Unit,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        SettingsTextField(
+        TextField(
             value = site,
             onValueChange = onSite,
             label = stringResource(Res.string.signage_smugmug_site),
-            fillWidth = true,
             modifier = Modifier.weight(1f).testTag(SMUGMUG_SITE_TAG),
         )
         InfoHint(stringResource(Res.string.signage_smugmug_site_hint))
@@ -254,12 +252,11 @@ private fun SiteFields(
     }
     found()
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        SettingsTextField(
+        TextField(
             value = key,
             onValueChange = onKey,
             label = stringResource(Res.string.signage_smugmug_key),
             visualTransformation = PasswordVisualTransformation(),
-            fillWidth = true,
             modifier = Modifier.weight(1f).testTag(SMUGMUG_KEY_TAG),
         )
         InfoHint(stringResource(Res.string.signage_smugmug_key_hint))

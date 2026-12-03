@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.strings.generated.resources.signage_tv_on
 import org.churchpresenter.strings.generated.resources.signage_tv_off
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +53,6 @@ import org.churchpresenter.strings.generated.resources.signage_touch_gesture
 import org.churchpresenter.strings.generated.resources.signage_touch_gesture_hint
 import org.churchpresenter.strings.generated.resources.signage_touch_none
 import org.churchpresenter.strings.generated.resources.signage_touch_target
-import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -121,11 +121,10 @@ internal fun ScreenSettingsDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.width(DIALOG_WIDTH).verticalScroll(rememberScrollState()),
             ) {
-                SettingsTextField(
+                TextField(
                     value = newName,
                     onValueChange = { newName = it },
                     label = stringResource(Res.string.signage_screen_name),
-                    fillWidth = true,
                     modifier = Modifier.fillMaxWidth().testTag(SCREEN_NAME_TAG),
                 )
                 Column {
@@ -302,17 +301,16 @@ private fun MountTile(
 /** A new PIN, short as the PIN is, and removing the one set. */
 @Composable
 private fun PinField(hasPin: Boolean, touch: TouchChoices) {
-    SettingsTextField(
+    TextField(
         value = touch.newPin,
         onValueChange = { typed ->
             touch.newPin = typed.filter(Char::isDigit).take(KioskPin.MAX_DIGITS)
             if (touch.newPin.isNotEmpty()) touch.removing = false
         },
         label = stringResource(Res.string.signage_kiosk_pin_new),
-        isError = !touch.pinIsValid,
+        invalid = !touch.pinIsValid,
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-        fillWidth = true,
         modifier = Modifier.width(PIN_WIDTH).testTag(SCREEN_PIN_TAG),
     )
     if (hasPin && !touch.removing) {
