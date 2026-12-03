@@ -147,8 +147,6 @@ private fun ColumnScope.SttStartupFields(
         },
         label = stringResource(Res.string.stt_connect_on_startup),
         modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.onSurface,
-        spacing = 4.dp,
     )
     AnimatedVisibility(visible = stt.connectOnStartup) {
         Column {
@@ -159,8 +157,6 @@ private fun ColumnScope.SttStartupFields(
                 },
                 label = stringResource(Res.string.stt_go_live_on_startup),
                 modifier = Modifier.fillMaxWidth().padding(start = 24.dp),
-                color = MaterialTheme.colorScheme.onSurface,
-                spacing = 4.dp,
             )
             Text(
                 stringResource(Res.string.stt_go_live_on_startup_hint),
@@ -192,7 +188,6 @@ private fun ColumnScope.BibleEngineFields(
                 }
             },
             label = stringResource(Res.string.bible_engine_detect),
-            color = MaterialTheme.colorScheme.onSurface,
         )
         // Toggle hidden for now — engine always runs locally (runLocal defaults true).
         // Flip to true to expose the local/remote choice again.
@@ -209,7 +204,6 @@ private fun ColumnScope.BibleEngineFields(
                     }
                 },
                 label = stringResource(Res.string.bible_engine_run_local),
-                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -223,8 +217,6 @@ private fun ColumnScope.BibleEngineFields(
             },
             label = stringResource(Res.string.stt_help_dev_mode),
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.onSurface,
-            spacing = 4.dp,
         )
     }
     AnimatedVisibility(visible = engine.enabled && !engine.runLocal) {

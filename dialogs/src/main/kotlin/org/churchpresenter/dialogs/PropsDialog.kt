@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.RowScope
@@ -13,7 +14,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.props_purpose
-import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -223,7 +223,7 @@ private fun PropRow(
                 maxLines = 1,
             )
         }
-        RaisedSwitch(checked = on, onCheckedChange = onSwitch, modifier = Modifier.testTag(propSwitchTag(prop.id)))
+        SwitchControl(checked = on, onCheckedChange = onSwitch, modifier = Modifier.testTag(propSwitchTag(prop.id)))
     }
 }
 

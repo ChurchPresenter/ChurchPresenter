@@ -118,7 +118,5 @@ private fun Check(label: String, checked: Boolean, onChange: (Boolean) -> Unit) 
         checked = checked,
         onCheckedChange = onChange,
         label = label,
-        color = MaterialTheme.colorScheme.onSurface,
-        spacing = 4.dp,
     )
 }
