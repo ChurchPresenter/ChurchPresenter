@@ -16,6 +16,7 @@ plugins {
 dependencies {
     api(projects.strings)
     api(projects.icons)
+    implementation(projects.composables)
     implementation(projects.coreModels)
     implementation(projects.settings)
     implementation(projects.theme)
