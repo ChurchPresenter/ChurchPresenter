@@ -21,28 +21,16 @@ import org.churchpresenter.sharedui.composables.EmptyStateButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
-import org.churchpresenter.theme.components.GhostButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -79,6 +67,11 @@ import java.util.Locale
 import java.io.IOException
 import javax.swing.filechooser.FileNameExtensionFilter
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.icons.generated.resources.ic_delete
 
 /** What an empty list says, which depends on the filter and on whether a session is running. */
 @Composable
@@ -166,36 +159,40 @@ internal fun QATabScope.HistoryActions(session: QASession) {
             onValueChange = { selectedSessionId = it },
             modifier = Modifier.weight(1f, fill = false)
         )
-        KeyButton(onClick = {
-            qaManager.resumeSession(session.id)
-            selectedFilter = 0
-        }, shape = AppShape(8.dp)) {
-            Text(stringResource(Res.string.qa_resume_session), color = MaterialTheme.colorScheme.onSurface)
-        }
-        KeyButton(onClick = { exportQuestions(session.questions) }, shape = AppShape(8.dp)) {
-            Text(stringResource(Res.string.qa_export_to_file), color = MaterialTheme.colorScheme.onSurface)
-        }
-        KeyButton(onClick = { importQuestions() }, shape = AppShape(8.dp)) {
-            Text(stringResource(Res.string.qa_import_from_file), color = MaterialTheme.colorScheme.onSurface)
-        }
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.qa_resume_session),
+            onClick = {
+                qaManager.resumeSession(session.id)
+                selectedFilter = 0
+            },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_export_to_file),
+            onClick = { exportQuestions(session.questions) },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_import_from_file),
+            onClick = { importQuestions() },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_delete_session),
             onClick = { qaManager.deleteSession(session.id) },
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.qa_delete_session))
-        }
-        KeyButton(
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_delete_all_history),
             onClick = { qaManager.clearHistory() },
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = MaterialTheme.colorScheme.error
-            ),
-            shape = AppShape(8.dp)
-        ) {
-            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.qa_delete_all_history))
-        }
+            icon = painterResource(IconRes.drawable.ic_delete),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 
@@ -319,20 +316,24 @@ internal fun QATabScope.ClearAllDialog() {
         title = { Text(stringResource(Res.string.qa_clear_all_questions)) },
         text = { Text(stringResource(Res.string.qa_clear_all_confirm_message)) },
         confirmButton = {
-            GhostButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.qa_clear),
                 onClick = {
-                qaManager.clearAll()
-                output.setDisplayedQuestion(null)
-                output.setShowQRCodeOnDisplay(false)
-                presenting(Presenting.NONE)
-                showClearConfirm = false
-            }) { Text(stringResource(Res.string.qa_clear), color = MaterialTheme.colorScheme.error) }
+                    qaManager.clearAll()
+                    output.setDisplayedQuestion(null)
+                    output.setShowQRCodeOnDisplay(false)
+                    presenting(Presenting.NONE)
+                    showClearConfirm = false
+                },
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                GhostButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.qa_export_clear),
+                    hierarchy = ButtonHierarchy.Tertiary,
                     onClick = {
                     // Close the confirm dialog before the save dialog opens and snapshot
                     // the questions so a concurrent clear cannot empty the export
@@ -367,10 +368,12 @@ internal fun QATabScope.ClearAllDialog() {
                             presenting(Presenting.NONE)
                         }
                     }
-                }) { Text(stringResource(Res.string.qa_export_clear)) }
-                GhostButton(shape = AppShape(6.dp), onClick = { showClearConfirm = false }) {
-                    Text(stringResource(Res.string.cancel))
-                }
+                })
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = { showClearConfirm = false },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
     )
