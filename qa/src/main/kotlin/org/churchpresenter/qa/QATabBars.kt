@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -15,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.items
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -65,7 +66,6 @@ import org.churchpresenter.strings.generated.resources.qa_denied
 import org.churchpresenter.strings.generated.resources.qa_done
 import org.churchpresenter.strings.generated.resources.qa_incoming_approved
 import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
 import org.churchpresenter.sharedui.models.Presenting
@@ -261,22 +261,24 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        DropdownSelector(
-            label = stringResource(Res.string.qa_filter_label),
-            items = filterItemsWithCount,
-            selected = if (selectedFilter < FILTER_HISTORY) {
+        Dropdown(
+            entries = filterItemsWithCount.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = if (selectedFilter < FILTER_HISTORY) {
                 filterItemsWithCount[selectedFilter]
             } else {
                 filterItemsWithCount[0]
             },
-            onSelectedChange = { sel -> selectedFilter = filterItemsWithCount.indexOf(sel).coerceAtLeast(0) }
+            onSelect = { sel -> selectedFilter = filterItemsWithCount.indexOf(sel).coerceAtLeast(0) },
+            modifier = Modifier.width(170.dp),
+            label = stringResource(Res.string.qa_filter_label),
         )
 
-        DropdownSelector(
+        Dropdown(
+            entries = sortLabels.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = sortLabels[sortMode],
+            onSelect = { sel -> sortMode = sortLabels.indexOf(sel).coerceAtLeast(0) },
+            modifier = Modifier.width(150.dp),
             label = stringResource(Res.string.qa_sort_label),
-            items = sortLabels,
-            selected = sortLabels[sortMode],
-            onSelectedChange = { sel -> sortMode = sortLabels.indexOf(sel).coerceAtLeast(0) }
         )
 
         Spacer(Modifier.weight(1f))
