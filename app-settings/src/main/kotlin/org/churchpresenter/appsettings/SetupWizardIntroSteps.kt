@@ -1,5 +1,7 @@
 package org.churchpresenter.appsettings
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,17 +25,14 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.SunkenOutlinedTextField
+import org.churchpresenter.hosanna.composables.field.SearchField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.icons.generated.resources.ic_app_icon
 import org.churchpresenter.strings.generated.resources.setup_language_none
@@ -101,27 +101,12 @@ internal fun LanguageStep(selectedLanguage: Language, onLanguageSelected: (Langu
         title = stringResource(Res.string.setup_step0_title),
         subtitle = stringResource(Res.string.setup_step0_subtitle),
     )
-    SunkenOutlinedTextField(
-        value = query,
-        onValueChange = { query = it },
-        singleLine = true,
-        shape = AppShape(9.dp),
+    SearchField(
+        query = query,
+        onQueryChange = { query = it },
+        placeholder = stringResource(Res.string.setup_language_search, Language.entries.size),
+        clearContentDescription = stringResource(Res.string.search_clear),
         modifier = Modifier.fillMaxWidth(),
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Filled.Search,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-        placeholder = {
-            Text(
-                text = stringResource(Res.string.setup_language_search, Language.entries.size),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
     )
     if (matches.isEmpty()) {
         Text(

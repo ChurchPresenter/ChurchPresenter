@@ -22,15 +22,12 @@ import org.churchpresenter.strings.generated.resources.output_guard_on_hang_hint
 import org.churchpresenter.strings.generated.resources.preview_mode
 import org.churchpresenter.liveoutput.withPreviewMode
 import androidx.compose.foundation.layout.FlowRowScope
-import androidx.compose.material3.minimumInteractiveComponentSize
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.export_settings_no_passwords
 import org.churchpresenter.strings.generated.resources.import_settings_keep_secrets
 import org.churchpresenter.strings.generated.resources.import_settings_secrets
 import org.churchpresenter.strings.generated.resources.import_settings_use_file_secrets
 import org.churchpresenter.strings.generated.resources.settings_exported_no_passwords
-import org.churchpresenter.theme.components.toggleRow
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +44,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.RaisedSwitch
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -238,46 +236,18 @@ internal fun GeneralToggleRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    val interaction = remember { MutableInteractionSource() }
-    Row(
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        label = stringResource(label),
         modifier = Modifier
             .guideTarget(GuideTargets.settingsRow(label.key))
             .fillMaxWidth()
-            .toggleRow(checked, onCheckedChange, interaction)
             .padding(vertical = 11.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(label),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (hint != null) {
-                Text(
-                    text = hint,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 2.dp)
-                )
-            }
-            if (problem != null) {
-                Text(
-                    text = problem,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(top = 2.dp)
-                )
-            }
-        }
-        RaisedSwitch(
-            checked = checked,
-            onCheckedChange = null,
-            interactionSource = interaction,
-            modifier = Modifier.minimumInteractiveComponentSize(),
-        )
-    }
+        description = hint,
+        error = problem,
+        layout = SwitchLayout.Row,
+    )
 }
 
 /** The switch Launch at login drives: the app's [AutoStartManager], unless a test provides another. */
