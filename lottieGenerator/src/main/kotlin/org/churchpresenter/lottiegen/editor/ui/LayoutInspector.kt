@@ -9,11 +9,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +23,13 @@ import org.churchpresenter.lottiegen.spec.VisibilityRule
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 
 /** Editor for the spec's content-block layout: slot list + block-level options. */
 @Composable
@@ -73,16 +77,18 @@ fun LayoutInspector(state: EditorState) {
                     onRemove = { update { it.copy(slots = it.slots.filterIndexed { i, _ -> i != index }) } }
                 )
             }
-            GhostButton(onClick = {
+            StandardButton(
+                text = Strings.editorAddSlot,
+                onClick = {
                 update {
                     val ids = it.slots.map { slot -> slot.id }.toSet()
                     var i = 1
                     while ("slot$i" in ids) i++
                     it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
                 }
-            }) {
-                Text(Strings.editorAddSlot)
-            }
+            },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -106,28 +112,30 @@ private fun SlotEditor(
                 label = Strings.editorSlotId,
                 modifier = Modifier.weight(1f)
             )
-            KeyIconButton(onClick = { onMove(-1) }) {
-                Icon(
-                    Icons.Default.KeyboardArrowUp,
-                    contentDescription = Strings.editorMoveUp,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-            KeyIconButton(onClick = { onMove(+1) }) {
-                Icon(
-                    Icons.Default.KeyboardArrowDown,
-                    contentDescription = Strings.editorMoveDown,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-            KeyIconButton(onClick = onRemove) {
-                Icon(
-                    Icons.Default.Delete,
-                    contentDescription = Strings.editorDelete,
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.KeyboardArrowUp),
+                contentDescription = Strings.editorMoveUp,
+                onClick = { onMove(-1) },
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.KeyboardArrowDown),
+                contentDescription = Strings.editorMoveDown,
+                onClick = { onMove(+1) },
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.Delete),
+                contentDescription = Strings.editorDelete,
+                onClick = onRemove,
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         }
         OptionDropdown(
             label = Strings.editorSlotKind,

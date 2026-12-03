@@ -156,6 +156,8 @@ class AboutContentTest {
 
     /** A save dialog that "returns" [picked] without opening anything. */
     private class FakeChooser(private val picked: String?) : FileChooser() {
+        @Volatile var asked = false
+
         override suspend fun chooseImpl(
             path: NioPath,
             filters: List<FileNameExtensionFilter>,
@@ -169,12 +171,17 @@ class AboutContentTest {
             suggestedName: String,
             filters: List<FileNameExtensionFilter>,
             title: String
-        ): NioPath? = picked?.let { Path(it) }
+        ): NioPath? {
+            asked = true
+            return picked?.let { Path(it) }
+        }
     }
 
-    private fun givenSaveChooserReturns(picked: String?) {
+    private fun givenSaveChooserReturns(picked: String?): FakeChooser {
+        val chooser = FakeChooser(picked)
         mockkObject(FileChooser.Companion)
-        every { FileChooser.platformInstance } returns FakeChooser(picked)
+        every { FileChooser.platformInstance } returns chooser
+        return chooser
     }
 
     /** What the dialog told the operator, in order. */
@@ -210,6 +217,20 @@ class AboutContentTest {
         } finally {
             dir.deleteRecursively()
         }
+    }
+
+    @Test
+    fun `cancelling the save dialog writes nothing and says nothing`() {
+        val chooser = givenSaveChooserReturns(null)
+        stubSwingDialogs()
+
+        dialog {
+            onNodeWithText("Save Diagnostic Info…").performClick()
+            waitUntil(timeoutMillis = 5_000) { chooser.asked }
+            waitForIdle()
+        }
+
+        assertTrue(told.isEmpty())
     }
 
     @Test

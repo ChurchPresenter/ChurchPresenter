@@ -8,11 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +35,13 @@ import org.churchpresenter.lottiegen.spec.TextFieldRef
 import org.churchpresenter.lottiegen.spec.WidthBasis
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -82,20 +86,23 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                     },
                     modifier = Modifier.weight(1f)
                 )
-                KeyIconButton(onClick = {
+                IconButton(
+                    icon = rememberVectorPainter(Icons.Default.Delete),
+                    contentDescription = Strings.editorDelete,
+                    onClick = {
                     onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
-                }) {
-                    Icon(
-                        Icons.Default.Delete,
-                        contentDescription = Strings.editorDelete,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
+                },
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Critical,
+                )
             }
         }
-        GhostButton(onClick = { onChange(element.copy(verticesEm = element.verticesEm + listOf(listOf(0.0, 0.0)))) }) {
-            Text(Strings.editorAddVertex)
-        }
+        StandardButton(
+            text = Strings.editorAddVertex,
+            onClick = { onChange(element.copy(verticesEm = element.verticesEm + listOf(listOf(0.0, 0.0)))) },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         CheckboxRow(
             label = Strings.editorClosedPath,
             checked = element.closed,
@@ -150,7 +157,9 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        GhostButton(onClick = {
+        StandardButton(
+            text = Strings.editorImageImport,
+            onClick = {
             pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
                 onChange(
                     element.copy(
@@ -160,9 +169,9 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
                     )
                 )
             }
-        }) {
-            Text(Strings.editorImageImport)
-        }
+        },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         OptionDropdown(
             label = Strings.editorImageScaleMode,
             options = ImageScaleMode.entries.toList(),
@@ -206,15 +215,16 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                     onCommit = { new -> edit { it.copy(y = new) } },
                     modifier = Modifier.weight(1f)
                 )
-                KeyIconButton(onClick = {
+                IconButton(
+                    icon = rememberVectorPainter(Icons.Default.Delete),
+                    contentDescription = Strings.editorDelete,
+                    onClick = {
                     onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
-                }) {
-                    Icon(
-                        Icons.Default.Delete,
-                        contentDescription = Strings.editorDelete,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
+                },
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Critical,
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
@@ -239,12 +249,14 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                 )
             }
         }
-        GhostButton(onClick = {
+        StandardButton(
+            text = Strings.editorAddVertex,
+            onClick = {
             val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
             onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
-        }) {
-            Text(Strings.editorAddVertex)
-        }
+        },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         CheckboxRow(
             label = Strings.editorClosedPath,
             checked = element.closed,

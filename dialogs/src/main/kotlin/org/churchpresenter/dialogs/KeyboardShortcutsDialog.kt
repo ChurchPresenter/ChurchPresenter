@@ -16,8 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedFilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -61,6 +59,8 @@ import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.model.ChipColor
 
 /** Test tag for the reset-everything button, which several tests need to locate. */
 internal const val SHORTCUT_RESET_ALL_TAG = "shortcut_reset_all"
@@ -336,31 +336,17 @@ private fun sectionSubtitle(
  */
 @Composable
 internal fun ConflictsFilterChip(count: Int, selected: Boolean, onClick: () -> Unit) {
-    RaisedFilterChip(
+    FilterChip(
+        label = when (count) {
+            0 -> stringResource(Res.string.shortcut_conflicts_none)
+            1 -> stringResource(Res.string.shortcut_conflicts_one)
+            else -> stringResource(Res.string.shortcut_conflicts_many, count)
+        },
         selected = selected,
-        enabled = count > 0,
-        onClick = onClick,
-        leadingIcon = {
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_warning),
-                contentDescription = null,
-                modifier = Modifier.size(14.dp),
-                tint = if (count > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-        selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
-        selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
-        label = {
-            Text(
-                text = when (count) {
-                    0 -> stringResource(Res.string.shortcut_conflicts_none)
-                    1 -> stringResource(Res.string.shortcut_conflicts_one)
-                    else -> stringResource(Res.string.shortcut_conflicts_many, count)
-                },
-                maxLines = 1,
-                softWrap = false,
-            )
-        },
+        onSelectedChange = { onClick() },
         modifier = Modifier.testTag(SHORTCUT_CONFLICTS_FILTER_TAG),
+        icon = painterResource(IconRes.drawable.ic_warning),
+        color = if (count > 0) ChipColor.Live else ChipColor.Neutral,
+        enabled = count > 0,
     )
 }
