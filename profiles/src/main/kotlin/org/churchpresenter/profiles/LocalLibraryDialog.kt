@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -58,7 +59,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.media.data.StockMediaClient
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skia.Image as SkiaImage
@@ -218,12 +218,11 @@ internal fun LocalLibraryDialogContent(
             HorizontalDivider()
             Spacer(Modifier.height(12.dp))
 
-            SettingsTextField(
+            TextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text(stringResource(Res.string.stock_library_search_placeholder)) },
+                placeholder = stringResource(Res.string.stock_library_search_placeholder),
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
             )
             Spacer(Modifier.height(12.dp))
 

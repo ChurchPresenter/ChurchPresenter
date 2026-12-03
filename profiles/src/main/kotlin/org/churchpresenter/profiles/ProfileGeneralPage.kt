@@ -1,12 +1,12 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -27,7 +27,6 @@ import org.churchpresenter.strings.generated.resources.profile_name
 import org.churchpresenter.settings.DISPLAY_MODE_PATH
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -58,15 +57,14 @@ internal fun ProfileGeneralPage(
 ) {
     SettingsGroup(stringResource(Res.string.profile_nav_profile), key = "profile") {
         SettingsRow(Res.string.profile_name) {
-            SettingsTextField(
+            TextField(
                 value = profile.name,
                 onValueChange = onRename,
-                placeholder = { Text(profile.id) },
+                placeholder = profile.id,
                 modifier = Modifier
                     .width(NAME_FIELD_WIDTH)
                     .testTag(PROFILE_NAME_FIELD_TAG)
                     .guideTarget(GuideTargets.PROFILE_NAME),
-                fillWidth = true,
             )
         }
         SettingsRow(

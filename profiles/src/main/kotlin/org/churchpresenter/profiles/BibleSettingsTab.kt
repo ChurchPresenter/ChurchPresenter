@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -342,13 +343,12 @@ private fun TranslationIdentityRow(
         horizontalArrangement = Arrangement.spacedBy(ROW_GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SettingsTextField(
+        TextField(
             value = translation.customName,
             onValueChange = { typed -> edit { it.copy(customName = typed) } },
             label = stringResource(Res.string.bible_custom_name),
-            placeholder = { Text(moduleTitle.ifBlank { translation.fileName.substringBeforeLast('.') }) },
+            placeholder = moduleTitle.ifBlank { translation.fileName.substringBeforeLast('.') },
             modifier = Modifier.weight(1f),
-            fillWidth = true,
         )
         SettingsTextField(
             value = translation.customAbbreviation,
