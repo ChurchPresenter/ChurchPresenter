@@ -60,6 +60,7 @@ private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
  * @param modifier applied to the outermost layout.
  * @param interactionSource drives the hover, pressed and focus looks; pass one to watch or freeze them.
  * @param description an optional line under the label.
+ * @param error why the last change did not take, shown under the description in the error color.
  * @param trailing optional text at the end, such as "3 phones connected".
  * @param live draws [trailing] in the success color while on.
  * @param layout where the switch sits beside its label.
@@ -76,6 +77,7 @@ fun Switch(
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     description: String? = null,
+    error: String? = null,
     trailing: String? = null,
     live: Boolean = false,
     layout: SwitchLayout = SwitchLayout.Form,
@@ -89,7 +91,7 @@ fun Switch(
     val focused by interactionSource.collectIsFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.switchColors(checked, state, isLoading)
-    val described = description != null && !compact && layout != SwitchLayout.Inline
+    val described = (description != null || error != null) && !compact && layout != SwitchLayout.Inline
     val minHeight = when {
         compact -> SwitchDefaults.CompactHeight
         layout == SwitchLayout.Row -> SwitchDefaults.RowHeight
@@ -122,6 +124,7 @@ fun Switch(
         SwitchText(
             label = label,
             description = if (described) description else null,
+            error = if (described) error else null,
             strong = compact || layout == SwitchLayout.Inline,
             colors = colors,
             fill = trailing != null || layout == SwitchLayout.Row,
@@ -142,6 +145,7 @@ fun Switch(
 private fun RowScope.SwitchText(
     label: String,
     description: String?,
+    error: String?,
     strong: Boolean,
     colors: SwitchColors,
     fill: Boolean,
@@ -153,6 +157,7 @@ private fun RowScope.SwitchText(
     ) {
         BasicText(label, style = (if (strong) typography.label else typography.bodyStrong).copy(color = colors.label))
         description?.let { BasicText(it, style = typography.caption.copy(color = colors.description)) }
+        error?.let { BasicText(it, style = typography.caption.copy(color = AppTheme.colors.error)) }
     }
 }
 
