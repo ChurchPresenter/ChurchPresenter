@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -60,9 +62,7 @@ import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.strings.generated.resources.value_dialog_keys_hint
 import org.churchpresenter.strings.generated.resources.value_dialog_out_of_range
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
 import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.isDarkScheme
 import org.churchpresenter.theme.sunken
@@ -178,17 +178,17 @@ fun ValueDialog(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = VALUE_KEYS_HINT_ALPHA),
                 )
-                GhostButton(onClick = onDismiss, shape = AppShape(10.dp)) {
-                    Text(stringResource(Res.string.cancel), color = MaterialTheme.colorScheme.onSurface)
-                }
-                RaisedButton(
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.ok),
                     onClick = ::confirm,
+                    hierarchy = ButtonHierarchy.Primary,
                     enabled = valid,
-                    shape = AppShape(10.dp),
-                    contentPadding = PaddingValues(horizontal = 22.dp),
-                ) {
-                    Text(stringResource(Res.string.ok), fontWeight = FontWeight.Bold)
-                }
+                )
             }
         }
     }

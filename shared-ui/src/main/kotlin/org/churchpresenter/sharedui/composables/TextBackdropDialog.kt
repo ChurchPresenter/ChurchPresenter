@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,7 +30,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -303,20 +302,15 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
         }
         val alreadySaved = saved.firstOrNull() == current
         Spacer(Modifier.height(2.dp))
-        GhostButton(
-            onClick = { SavedTextBackdrops.add(current) },
-            enabled = !alreadySaved,
-            shape = AppShape(6.dp),
-            modifier = Modifier.height(28.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp),
-        ) {
-            Text(
-                text = stringResource(
+        StandardButton(
+            text = stringResource(
                     if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
                 ),
-                style = MaterialTheme.typography.labelSmall,
-            )
-        }
+            onClick = { SavedTextBackdrops.add(current) },
+            modifier = Modifier.height(28.dp),
+            hierarchy = ButtonHierarchy.Tertiary,
+            enabled = !alreadySaved,
+        )
     }
 }
 
@@ -375,7 +369,6 @@ private fun FillFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit)
             checked = backdrop.lineBackgroundUniformWidth,
             onCheckedChange = { onChange(backdrop.copy(lineBackgroundUniformWidth = it)) },
             label = stringResource(Res.string.backdrop_fill_uniform_width),
-            style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag(BACKDROP_UNIFORM_WIDTH_TAG),
         )
     }

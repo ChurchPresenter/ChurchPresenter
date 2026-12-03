@@ -1,13 +1,11 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,8 +14,6 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -41,33 +37,21 @@ internal fun StyleDialogButtons(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GhostButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.cancel),
             onClick = onCancel,
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-        ) {
-            Text(stringResource(Res.string.cancel))
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+        StandardButton(
+            text = stringResource(Res.string.apply),
             onClick = onApply,
+            hierarchy = ButtonHierarchy.Primary,
             enabled = changed,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            ),
-        ) {
-            Text(stringResource(Res.string.apply))
-        }
-        RaisedButton(
-            shape = AppShape(6.dp),
+        )
+        StandardButton(
+            text = stringResource(Res.string.ok),
             onClick = onOk,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-        ) {
-            Text(stringResource(Res.string.ok))
-        }
+            hierarchy = ButtonHierarchy.Primary,
+        )
     }
 }

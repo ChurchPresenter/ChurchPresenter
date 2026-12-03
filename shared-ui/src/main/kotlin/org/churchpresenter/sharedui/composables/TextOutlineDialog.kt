@@ -94,7 +94,6 @@ fun TextOutlineDialog(
                         checked = draft.enabled,
                         onCheckedChange = { draft = draft.copy(enabled = it) },
                         label = stringResource(Res.string.outline_show),
-                        style = MaterialTheme.typography.bodySmall,
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),

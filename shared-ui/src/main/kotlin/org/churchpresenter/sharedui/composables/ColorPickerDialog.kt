@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,7 +29,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,7 +56,6 @@ import org.churchpresenter.strings.generated.resources.recent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.RaisedButton
 
 private const val HUE_DEGREES = 360f
 private const val HUE_SECTOR_DEGREES = 60f
@@ -187,28 +187,41 @@ fun ColorPickerDialog(
                 }
 
                 // ── Buttons ─────────────────────────────────────────────────
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-                        Text(stringResource(Res.string.cancel))
-                    }
-                    Spacer(Modifier.width(8.dp))
-                    RaisedButton(
-                        shape = AppShape(6.dp),
-                        onClick = {
-                            val hex = cpColorToHex(currentColor)
-                            RecentColors.add(hex)
-                            onColorSelected(hex)
-                            onDismiss()
-                        },
-                        enabled = !hexError && cpTryParseHex(hexText) != null,
-                    ) { Text(stringResource(Res.string.ok)) }
-                }
+                ColorPickerButtons(
+                    canConfirm = !hexError && cpTryParseHex(hexText) != null,
+                    onCancel = onDismiss,
+                    onConfirm = {
+                        val hex = cpColorToHex(currentColor)
+                        RecentColors.add(hex)
+                        onColorSelected(hex)
+                        onDismiss()
+                    },
+                )
             }
         }
+    }
+}
+
+/** Cancel and OK, at the end of the dialog. */
+@Composable
+private fun ColorPickerButtons(canConfirm: Boolean, onCancel: () -> Unit, onConfirm: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onCancel,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+        Spacer(Modifier.width(8.dp))
+        StandardButton(
+            text = stringResource(Res.string.ok),
+            onClick = onConfirm,
+            hierarchy = ButtonHierarchy.Primary,
+            enabled = canConfirm,
+        )
     }
 }
 

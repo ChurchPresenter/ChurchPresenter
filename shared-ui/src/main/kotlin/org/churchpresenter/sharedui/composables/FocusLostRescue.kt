@@ -1,12 +1,10 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,7 +26,6 @@ import java.awt.Canvas
 import java.awt.Component
 import java.awt.Container
 import java.awt.Window as AwtWindow
-import org.churchpresenter.theme.components.RaisedButton
 
 /** The banner's gap from what is above and below it. */
 private val BANNER_GAP = 8.dp
@@ -111,25 +108,19 @@ fun FocusHintBanner(
      */
     topPadding: Dp = BANNER_GAP,
 ) {
-    RaisedButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, top = topPadding, bottom = BANNER_GAP)
-            // min-height, not fixed: in narrow panels the text wraps to two lines.
-            .heightIn(min = 48.dp)
             // MUST stay non-focusable: a click on a focusable button takes focus, which
             // hides this very banner, which destroys the focused node, which clears focus,
             // which re-shows the banner — an infinite show/hide oscillation (observed live
             // via focus logging).
             .focusProperties { canFocus = false },
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-        )
-    ) {
-        Text(text = text, style = MaterialTheme.typography.titleSmall)
-    }
+        hierarchy = ButtonHierarchy.Primary,
+    )
 }
 
 /** Root-modifier press hook: heals the AWT window-focus wedge on any press inside the tab
