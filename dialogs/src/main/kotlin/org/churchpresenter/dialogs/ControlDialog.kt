@@ -46,14 +46,13 @@ import org.churchpresenter.strings.generated.resources.control_tab_outputs
 import org.churchpresenter.strings.generated.resources.control_tab_ports
 import org.churchpresenter.strings.generated.resources.control_tab_triggers
 import org.churchpresenter.strings.generated.resources.control_title
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** What the MIDI & OSC dialog shows: how the ports stand, the devices there are, and the schedule's rows. */
 class ControlPanelData(
@@ -164,17 +163,21 @@ internal fun ControlDialogContent(
             Spacer(Modifier.padding(top = 12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Spacer(Modifier.weight(1f))
-                GhostButton(shape = AppShape(6.dp), onClick = {
-                    actions.onCancelLearn()
-                    onDismiss()
-                }) { Text(stringResource(Res.string.close)) }
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.close),
+                    onClick = {
+                        actions.onCancelLearn()
+                        onDismiss()
+                    },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.control_save),
                     onClick = {
                         actions.onSave(draft)
                     },
                     modifier = Modifier.testTag(CONTROL_SAVE_TAG),
-                ) { Text(stringResource(Res.string.control_save)) }
+                )
             }
         }
     }

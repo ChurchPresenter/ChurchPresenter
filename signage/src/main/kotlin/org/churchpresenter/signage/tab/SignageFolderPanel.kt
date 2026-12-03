@@ -76,6 +76,8 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_picked
 import org.churchpresenter.strings.generated.resources.signage_smugmug_picking
 import org.churchpresenter.strings.generated.resources.signage_smugmug_title_edit
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** The playlists screens can play, and the Add menu that makes them. */
 @Composable
@@ -236,7 +238,11 @@ private fun PlaylistRow(
             PlaylistText(playlist, Modifier.weight(1f))
         }
         if (playlist.missing) {
-            RingedGhostButton(onClick = onLocate) { Text(stringResource(Res.string.signage_locate)) }
+            StandardButton(
+                text = stringResource(Res.string.signage_locate),
+                onClick = onLocate,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         TooltipIconButton(
             painter = rememberVectorPainter(Icons.Filled.Edit),

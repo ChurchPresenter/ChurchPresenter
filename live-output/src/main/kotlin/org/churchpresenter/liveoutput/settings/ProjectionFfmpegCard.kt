@@ -1,13 +1,9 @@
 package org.churchpresenter.liveoutput.settings
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +41,9 @@ import org.churchpresenter.strings.generated.resources.ffmpeg_section_title
 import org.jetbrains.compose.resources.stringResource
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** Where an operator who wants their own build gets one. Only shown when we could not find any. */
 internal const val FFMPEG_DOWNLOAD_URL = "https://ffmpeg.org/download.html"
@@ -207,8 +206,8 @@ private fun FfmpegPathRow(
             },
             modifier = Modifier.width(PATH_FIELD_WIDTH),
         )
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.ffmpeg_browse),
             onClick = {
                 scope.launch {
                     val chosen = pathChooser.choose(
@@ -219,36 +218,30 @@ private fun FfmpegPathRow(
                     applyPath(chosen.absolutePathString())
                 }
             },
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-        ) {
-            Text(stringResource(Res.string.ffmpeg_browse), style = MaterialTheme.typography.labelSmall)
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         if (path.isNotBlank()) {
-            KeyButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.ffmpeg_clear),
                 onClick = { applyPath("") },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.ffmpeg_clear), style = MaterialTheme.typography.labelSmall)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = stringResource(Res.string.ndi_runtime_check_again),
             // Off the UI thread: this launches `ffmpeg -version`, and on the click handler it
             // would freeze the dialog for as long as that takes to answer.
             onClick = { scope.launch { onStatus(withContext(Dispatchers.IO) { onApply(path) }) } },
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-        ) {
-            Text(stringResource(Res.string.ndi_runtime_check_again), style = MaterialTheme.typography.labelSmall)
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         if (status?.available == false) {
-            RaisedButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.ffmpeg_download_link),
                 onClick = { openUrl(FFMPEG_DOWNLOAD_URL) },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(stringResource(Res.string.ffmpeg_download_link), style = MaterialTheme.typography.labelSmall)
-            }
+            )
             CopyLinkIconButton(url = FFMPEG_DOWNLOAD_URL, onCopy = copyText)
         }
     }

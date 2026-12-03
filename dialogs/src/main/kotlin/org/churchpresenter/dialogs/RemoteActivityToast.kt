@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.server.RemoteActivityNotification
 import org.churchpresenter.server.RemoteEventType
 import androidx.compose.animation.AnimatedVisibility
@@ -22,10 +23,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,6 +72,9 @@ import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.size
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 internal const val TOAST_AUTO_DISMISS_MS = 10_000L
 
@@ -297,26 +299,24 @@ private fun ToastButtons(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        KeyButton(shape = AppShape(6.dp), onClick = onBlockForSession) {
-            Icon(
-                Icons.Filled.RemoveCircle,
-                contentDescription = stringResource(Res.string.block_for_session),
-                tint = MaterialTheme.colorScheme.error
-            )
-        }
-        GhostButton(shape = AppShape(6.dp), onClick = onDismiss) {
-            Text(
-                stringResource(Res.string.remote_activity_dismiss),
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
+        StandardButton(
+            icon = rememberVectorPainter(Icons.Filled.RemoveCircle),
+            contentDescription = stringResource(Res.string.block_for_session),
+            onClick = onBlockForSession,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+        )
+        StandardButton(
+            text = stringResource(Res.string.remote_activity_dismiss),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         if (remaining > 0) {
-            GhostButton(shape = AppShape(6.dp), onClick = onDismissAll) {
-                Text(
-                    stringResource(Res.string.remote_activity_dismiss_all),
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
+            StandardButton(
+                text = stringResource(Res.string.remote_activity_dismiss_all),
+                onClick = onDismissAll,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
