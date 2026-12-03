@@ -22,15 +22,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
@@ -73,6 +68,7 @@ import androidx.compose.foundation.lazy.items as lazyItems
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /** The top card: the folder bar, the recent folders, the playback controls and the key hints. */
 @Composable
@@ -99,30 +95,12 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.select_folder),
             onClick = { chooseFolder(viewModel) },
-            modifier = Modifier.height(32.dp).guideTarget(GuideTargets.PICTURES_SELECT_FOLDER),
-            shape = AppShape(7.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_folder),
-                contentDescription = null,
-                modifier = Modifier.size(13.dp),
-            )
-            Spacer(Modifier.width(7.dp))
-            Text(
-                stringResource(Res.string.select_folder),
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = TextUnit(PICTURES_CAPTION_FONT_SP, TextUnitType.Sp),
-                    fontWeight = FontWeight.SemiBold
-                )
-            )
-        }
+            modifier = Modifier.guideTarget(GuideTargets.PICTURES_SELECT_FOLDER),
+            icon = painterResource(IconRes.drawable.ic_folder),
+        )
         Text(
             text = viewModel.selectedFolderDisplayPath ?: stringResource(Res.string.no_folder_selected),
             style = MaterialTheme.typography.bodySmall,
