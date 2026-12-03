@@ -403,9 +403,6 @@ private fun OmtOutputRow(
                     checked = output.omtEnabled,
                     onCheckedChange = { update(output.copy(omtEnabled = it)) },
                     label = stringResource(Res.string.ndi_enabled),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    spacing = 4.dp,
                 )
                 @OptIn(ExperimentalMaterial3Api::class)
                 TooltipBox(

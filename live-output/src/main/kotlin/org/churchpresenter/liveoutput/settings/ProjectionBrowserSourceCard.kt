@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -201,9 +201,6 @@ private fun BrowserSourceHeaderRow(
                 checked = output.browserSourceEnabled,
                 onCheckedChange = { checked -> update(output.copy(browserSourceEnabled = checked)) },
                 label = stringResource(Res.string.browser_source_enabled),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                spacing = 4.dp,
             )
         @OptIn(ExperimentalMaterial3Api::class)
         TooltipBox(
@@ -432,7 +429,7 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
             },
             state = rememberTooltipState()
         ) {
-            RaisedCheckbox(
+            CheckboxControl(
                 checked = output.browserSourceApiKeyRequired,
                 onCheckedChange = { checked ->
                     update(output.copy(browserSourceApiKeyRequired = checked))
