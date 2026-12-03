@@ -26,17 +26,12 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Preview
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Transform
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -65,6 +60,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 
 // =============================================================================
 // Songs Tab — "convert from" rail plus a stepped conversion panel
@@ -116,13 +117,13 @@ private fun SourceRail(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(8.dp))
-            ConverterTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                modifier = Modifier.fillMaxWidth(),
+            SearchField(
+                query = query,
+                onQueryChange = onQueryChange,
                 placeholder = Strings.searchFormats,
-                leadingIcon = Icons.Default.Search,
-                height = 32.dp
+                clearContentDescription = Strings.clear,
+                modifier = Modifier.fillMaxWidth(),
+                compact = true,
             )
         }
         if (matches.isEmpty()) {
@@ -290,25 +291,29 @@ private fun BatchFilePanel(
                 )
                 if (files.isEmpty()) {
                     FileDropZone(Strings.dropFilesHere(source.ext), source.accepts) {
-                        RaisedButton(shape = ButtonShape, onClick = {
+                        StandardButton(
+                            text = Strings.selectFiles,
+                            icon = rememberVectorPainter(Icons.Default.FileOpen),
+                            onClick = {
                             val picked = pickers.sourceFiles(source, format)
                             choose(picked, Strings.filesSelected(picked.size))
-                        }) {
-                            Icon(Icons.Default.FileOpen, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                            Text(Strings.selectFiles)
-                        }
-                        KeyButton(shape = ButtonShape, onClick = {
-                            val dir = pickers.directory() ?: return@KeyButton
+                        },
+                        )
+                        StandardButton(
+                            text = Strings.selectFolder,
+                            icon = rememberVectorPainter(Icons.Default.Folder),
+                            onClick = {
+                            val dir = pickers.directory() ?: return@StandardButton
                             // Walked on IO: a big or network folder held the window while it was searched
                             // (CHURCH-PRESENTER-DESKTOP-ZD).
                             scope.launch {
                                 val picked = withContext(Dispatchers.IO) { findFormatInputs(dir, format) }
                                 choose(picked, Strings.folderSelected(dir.absolutePath, picked.size))
                             }
-                        }) {
-                            Icon(Icons.Default.Folder, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                            Text(Strings.selectFolder)
-                        }
+                        },
+                            hierarchy = ButtonHierarchy.Secondary,
+                            intent = ButtonIntent.Neutral,
+                        )
                     }
                 } else {
                     SelectedFilesCard(
@@ -458,25 +463,29 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
                 )
                 if (files.isEmpty()) {
                     FileDropZone(Strings.dropFilesHere(spsSource.ext), spsSource.accepts) {
-                        RaisedButton(shape = ButtonShape, onClick = {
+                        StandardButton(
+                            text = Strings.selectFiles,
+                            icon = rememberVectorPainter(Icons.Default.FileOpen),
+                            onClick = {
                             val picked = pickers.sourceFiles(spsSource, SoftProjectorFormat)
                             choose(picked, Strings.filesSelected(picked.size))
-                        }) {
-                            Icon(Icons.Default.FileOpen, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                            Text(Strings.selectFiles)
-                        }
-                        KeyButton(shape = ButtonShape, onClick = {
-                            val dir = pickers.directory() ?: return@KeyButton
+                        },
+                        )
+                        StandardButton(
+                            text = Strings.selectFolder,
+                            icon = rememberVectorPainter(Icons.Default.Folder),
+                            onClick = {
+                            val dir = pickers.directory() ?: return@StandardButton
                             // Walked on IO: a big or network folder held the window while it was searched
                             // (CHURCH-PRESENTER-DESKTOP-ZD).
                             scope.launch {
                                 val picked = withContext(Dispatchers.IO) { findFormatInputs(dir, SoftProjectorFormat) }
                                 choose(picked, Strings.folderSelected(dir.absolutePath, picked.size))
                             }
-                        }) {
-                            Icon(Icons.Default.Folder, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                            Text(Strings.selectFolder)
-                        }
+                        },
+                            hierarchy = ButtonHierarchy.Secondary,
+                            intent = ButtonIntent.Neutral,
+                        )
                     }
                 } else {
                     SelectedFilesCard(
@@ -655,23 +664,27 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                 )
                 if (files.isEmpty()) {
                     FileDropZone(Strings.dropFilesHere(source.ext), source.accepts) {
-                        RaisedButton(shape = ButtonShape, onClick = {
+                        StandardButton(
+                            text = Strings.selectFiles,
+                            icon = rememberVectorPainter(Icons.Default.FileOpen),
+                            onClick = {
                             val picked = pick()
                             if (picked.isNotEmpty()) { files = picked; clearResults() }
-                        }) {
-                            Icon(Icons.Default.FileOpen, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                            Text(Strings.selectFiles)
-                        }
-                        KeyButton(shape = ButtonShape, onClick = {
-                            val dir = pickers.directory() ?: return@KeyButton
+                        },
+                        )
+                        StandardButton(
+                            text = Strings.selectFolder,
+                            icon = rememberVectorPainter(Icons.Default.Folder),
+                            onClick = {
+                            val dir = pickers.directory() ?: return@StandardButton
                             scope.launch {
                                 val picked = withContext(Dispatchers.IO) { findFormatInputs(dir, DocumentFormat) }
                                 if (picked.isNotEmpty()) { files = picked; clearResults() }
                             }
-                        }) {
-                            Icon(Icons.Default.Folder, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                            Text(Strings.selectFolder)
-                        }
+                        },
+                            hierarchy = ButtonHierarchy.Secondary,
+                            intent = ButtonIntent.Neutral,
+                        )
                     }
                 } else {
                     SelectedFilesCard(
@@ -747,15 +760,15 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                     Text(Strings.songsExtracted(parsedSongs.size), style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(4.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        RaisedFilterChip(
+                        FilterChip(
+                            label = Strings.docPreviewSong,
                             selected = !showMarkdown,
-                            onClick = { showMarkdown = false },
-                            label = { Text(Strings.docPreviewSong) }
+                            onSelectedChange = { showMarkdown = false },
                         )
-                        RaisedFilterChip(
+                        FilterChip(
+                            label = Strings.docPreviewMarkdown,
                             selected = showMarkdown,
-                            onClick = { showMarkdown = true },
-                            label = { Text(Strings.docPreviewMarkdown) }
+                            onSelectedChange = { showMarkdown = true },
                         )
                     }
                 }
@@ -833,23 +846,35 @@ private fun ConversionActionBar(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             when (state) {
                 ConvertState.SELECT, ConvertState.PREVIEW -> {
-                    KeyButton(shape = ButtonShape, onClick = onPreview, enabled = canPreview) {
-                        Icon(Icons.Default.Preview, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                        Text(Strings.preview)
-                    }
-                    RaisedButton(shape = ButtonShape, onClick = onConvert, enabled = canConvert) {
-                        Icon(Icons.Default.Transform, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-                        Text(convertLabel)
-                    }
+                    StandardButton(
+                        text = Strings.preview,
+                        icon = rememberVectorPainter(Icons.Default.Preview),
+                        onClick = onPreview,
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                        enabled = canPreview,
+                    )
+                    StandardButton(
+                        text = convertLabel,
+                        icon = rememberVectorPainter(Icons.Default.Transform),
+                        onClick = onConvert,
+                        enabled = canConvert,
+                    )
                 }
                 ConvertState.CONVERTING -> {
-                    RaisedButton(shape = ButtonShape, enabled = false, onClick = {}) {
-                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp)); Text(Strings.converting)
-                    }
+                    StandardButton(
+                        text = Strings.converting,
+                        onClick = {},
+                        loading = true,
+                    )
                 }
                 ConvertState.DONE -> {
-                    KeyButton(shape = ButtonShape, onClick = onStartOver) { Text(Strings.startOver) }
+                    StandardButton(
+                        text = Strings.startOver,
+                        onClick = onStartOver,
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
             }
             Spacer(Modifier.weight(1f))

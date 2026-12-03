@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -23,7 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.Delete
@@ -32,22 +30,13 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Preview
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import org.churchpresenter.theme.components.RaisedCheckbox
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
-import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -71,7 +60,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.awt.Desktop
 import java.io.File
-import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.button.IconButton
 
 // =============================================================================
 // Bulk Rename Tab
@@ -112,15 +109,16 @@ fun BulkRenameTab() {
         Spacer(Modifier.height(8.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RaisedButton(shape = ButtonShape, onClick = {
+            StandardButton(
+                text = Strings.selectFolder,
+                icon = rememberVectorPainter(Icons.Default.Folder),
+                onClick = {
                 val dir = pickers.directory()
                 if (dir != null) {
                     directory = dir; state = ConvertState.SELECT; preview = emptyList(); logMessages = emptyList()
                 }
-            }) {
-                Icon(Icons.Default.Folder, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(Strings.selectFolder)
-            }
+            },
+            )
             if (directory != null) {
                 Text(directory!!.absolutePath, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -154,11 +152,11 @@ fun BulkRenameTab() {
                     "UPPERCASE" to Strings.caseUpper
                 )
                 caseOptions.forEach { (id, label) ->
-                    RaisedFilterChip(
+                    FilterChip(
+                        label = label,
                         selected = caseOption == id,
-                        onClick = { caseOption = id },
-                        label = { Text(label, style = MaterialTheme.typography.labelSmall) },
-                        enabled = state != ConvertState.CONVERTING
+                        onSelectedChange = { caseOption = id },
+                        enabled = state != ConvertState.CONVERTING,
                     )
                 }
             }
@@ -181,16 +179,24 @@ fun BulkRenameTab() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state) {
                 ConvertState.SELECT -> {
-                    KeyButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.preview,
+                        icon = rememberVectorPainter(Icons.Default.Preview),
+                        onClick = {
                         preview = buildRenamePreview(directory!!, stripNumbers, renameToFirstVerse, caseOption)
                         state = ConvertState.PREVIEW
-                    }, enabled = directory != null) {
-                        Icon(Icons.Default.Preview, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(Strings.preview)
-                    }
+                    },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                        enabled = directory != null,
+                    )
                 }
                 ConvertState.PREVIEW -> {
                     val renameCount = preview.count { it.file.name != it.newName }
-                    RaisedButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.renameNFiles(renameCount),
+                        icon = rememberVectorPainter(Icons.Default.DriveFileRenameOutline),
+                        onClick = {
                         state = ConvertState.CONVERTING
                         scope.launch {
                             logMessages = withContext(Dispatchers.IO) {
@@ -215,22 +221,32 @@ fun BulkRenameTab() {
                             }
                             state = ConvertState.DONE
                         }
-                    }, enabled = renameCount > 0) {
-                        Icon(Icons.Default.DriveFileRenameOutline, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(Strings.renameNFiles(renameCount))
-                    }
-                    KeyButton(shape = ButtonShape, onClick = { state = ConvertState.SELECT; preview = emptyList() }) { Text(Strings.back) }
+                    },
+                        enabled = renameCount > 0,
+                    )
+                    StandardButton(
+                        text = Strings.back,
+                        onClick = { state = ConvertState.SELECT; preview = emptyList() },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
                 ConvertState.CONVERTING -> {
-                    RaisedButton(shape = ButtonShape, enabled = false, onClick = {}) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp)); Text(Strings.renaming)
-                    }
+                    StandardButton(
+                        text = Strings.renaming,
+                        onClick = {},
+                        loading = true,
+                    )
                 }
                 ConvertState.DONE -> {
-                    KeyButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.startOver,
+                        onClick = {
                         state = ConvertState.SELECT; preview = emptyList(); logMessages = emptyList()
-                    }) { Text(Strings.startOver) }
+                    },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
             }
         }
@@ -245,21 +261,21 @@ fun BulkRenameTab() {
                 // Delete marked files button
                 if (renameMarkedForDelete.isNotEmpty()) {
                     var showDeleteConfirm by remember { mutableStateOf(false) }
-                    RaisedButton(
-                        shape = ButtonShape,
+                    StandardButton(
+                        text = Strings.deleteNMarked(renameMarkedForDelete.size),
+                        icon = rememberVectorPainter(Icons.Default.Delete),
                         onClick = { showDeleteConfirm = true },
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-                    ) {
-                        Icon(Icons.Default.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(Strings.deleteNMarked(renameMarkedForDelete.size))
-                    }
+                        intent = ButtonIntent.Critical,
+                    )
                     if (showDeleteConfirm) {
                         AlertDialog(
                             onDismissRequest = { showDeleteConfirm = false },
                             title = { Text(Strings.deleteFilesTitle) },
                             text = { Text(Strings.permanentlyDeleteShort(renameMarkedForDelete.size)) },
                             confirmButton = {
-                                RaisedButton(shape = ButtonShape, onClick = {
+                                StandardButton(
+                                    text = Strings.delete,
+                                    onClick = {
                                     showDeleteConfirm = false
                                     scope.launch {
                                         withContext(Dispatchers.IO) {
@@ -268,9 +284,16 @@ fun BulkRenameTab() {
                                         renameMarkedForDelete = emptySet()
                                         preview = buildRenamePreview(directory!!, stripNumbers, renameToFirstVerse, caseOption)
                                     }
-                                }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text(Strings.delete) }
+                                },
+                                    intent = ButtonIntent.Critical,
+                                )
                             },
-                            dismissButton = { KeyButton(shape = ButtonShape, onClick = { showDeleteConfirm = false }) { Text(Strings.cancel) } }
+                            dismissButton = { StandardButton(
+                                text = Strings.cancel,
+                                onClick = { showDeleteConfirm = false },
+                                hierarchy = ButtonHierarchy.Secondary,
+                                intent = ButtonIntent.Neutral,
+                            ) }
                         )
                     }
                 }
@@ -307,14 +330,17 @@ fun BulkRenameTab() {
                                         other.file.parentFile.canonicalPath == entry.file.parentFile.canonicalPath
                                     }
                                     if (sameNameFiles.isNotEmpty()) {
-                                        KeyIconButton(shape = ButtonShape, onClick = {
-                                            val allFiles = listOf(entry.file) + sameNameFiles.map { it.file }
-                                            renameCompareFiles = allFiles
-                                            renameCompareLeft = 0
-                                            renameCompareRight = 1
-                                        }, modifier = Modifier.size(24.dp)) {
-                                            Icon(Icons.AutoMirrored.Filled.CompareArrows, "Compare", Modifier.size(16.dp))
-                                        }
+                                        IconButton(
+                                            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.CompareArrows),
+                                            contentDescription = "Compare",
+                                            onClick = {
+                                                val allFiles = listOf(entry.file) + sameNameFiles.map { it.file }
+                                                renameCompareFiles = allFiles
+                                                renameCompareLeft = 0
+                                                renameCompareRight = 1
+                                            },
+                                            intent = ButtonIntent.Neutral,
+                                        )
                                     }
                                     if (entry.conflict) {
                                         Text(Strings.conflict, style = MaterialTheme.typography.labelSmall,
@@ -369,74 +395,66 @@ fun BulkRenameTab() {
                             // Left
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(Strings.left, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                var leftExp by remember { mutableStateOf(false) }
-                                Box {
-                                    KeyButton(shape = ButtonShape, onClick = { leftExp = true }, modifier = Modifier.fillMaxWidth()) {
-                                        val lf = cFiles.getOrNull(renameCompareLeft)
-                                        Text(if (lf != null) "${lf.parentFile.name}/${lf.name}" else "", maxLines = 1, style = MaterialTheme.typography.bodySmall)
-                                        Spacer(Modifier.width(4.dp)); Icon(Icons.Default.ArrowDropDown, null, Modifier.size(16.dp))
-                                    }
-                                    AppDropdownMenu(expanded = leftExp, onDismissRequest = { leftExp = false }) {
-                                        cFiles.forEachIndexed { idx, f ->
-                                            DropdownMenuItem(text = { Text("${f.parentFile.name}/${f.name}", style = MaterialTheme.typography.bodySmall) },
-                                                onClick = { renameCompareLeft = idx; leftExp = false }, enabled = idx != renameCompareRight)
-                                        }
-                                    }
-                                }
+                                Dropdown(
+                                    entries = cFiles.mapIndexed { idx, f ->
+                                        MenuEntry.Item(idx.toString(), "${f.parentFile.name}/${f.name}", enabled = idx != renameCompareRight)
+                                    },
+                                    selectedKey = renameCompareLeft.takeIf { it in cFiles.indices }?.toString(),
+                                    onSelect = { renameCompareLeft = it.toInt() },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
                                 val leftFileR = cFiles.getOrNull(renameCompareLeft)
                                 val leftPath = leftFileR?.canonicalPath
                                 if (leftPath != null) {
                                     val leftMarked = leftPath in renameMarkedForDelete
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-                                        RaisedCheckbox(checked = leftMarked, onCheckedChange = {
-                                            renameMarkedForDelete = if (leftMarked) renameMarkedForDelete - leftPath else renameMarkedForDelete + leftPath
-                                        }, modifier = Modifier.size(18.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text(Strings.markForDeletion, style = MaterialTheme.typography.labelSmall,
-                                            color = if (leftMarked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Checkbox(
+                                            checked = leftMarked,
+                                            onCheckedChange = { renameMarkedForDelete = if (leftMarked) renameMarkedForDelete - leftPath else renameMarkedForDelete + leftPath },
+                                            label = Strings.markForDeletion,
+                                            compact = true,
+                                        )
                                         Spacer(Modifier.weight(1f))
-                                        GhostButton(shape = ButtonShape, onClick = { Desktop.getDesktop().open(leftFileR) },
-                                            modifier = Modifier.height(24.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                                            Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(14.dp)); Spacer(Modifier.width(4.dp))
-                                            Text(Strings.open, style = MaterialTheme.typography.labelSmall)
-                                        }
+                                        StandardButton(
+                                            text = Strings.open,
+                                            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
+                                            onClick = { Desktop.getDesktop().open(leftFileR) },
+                                            hierarchy = ButtonHierarchy.Tertiary,
+                                            intent = ButtonIntent.Neutral,
+                                        )
                                     }
                                 }
                             }
                             // Right
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(Strings.right, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                var rightExp by remember { mutableStateOf(false) }
-                                Box {
-                                    KeyButton(shape = ButtonShape, onClick = { rightExp = true }, modifier = Modifier.fillMaxWidth()) {
-                                        val rf = cFiles.getOrNull(renameCompareRight)
-                                        Text(if (rf != null) "${rf.parentFile.name}/${rf.name}" else "", maxLines = 1, style = MaterialTheme.typography.bodySmall)
-                                        Spacer(Modifier.width(4.dp)); Icon(Icons.Default.ArrowDropDown, null, Modifier.size(16.dp))
-                                    }
-                                    AppDropdownMenu(expanded = rightExp, onDismissRequest = { rightExp = false }) {
-                                        cFiles.forEachIndexed { idx, f ->
-                                            DropdownMenuItem(text = { Text("${f.parentFile.name}/${f.name}", style = MaterialTheme.typography.bodySmall) },
-                                                onClick = { renameCompareRight = idx; rightExp = false }, enabled = idx != renameCompareLeft)
-                                        }
-                                    }
-                                }
+                                Dropdown(
+                                    entries = cFiles.mapIndexed { idx, f ->
+                                        MenuEntry.Item(idx.toString(), "${f.parentFile.name}/${f.name}", enabled = idx != renameCompareLeft)
+                                    },
+                                    selectedKey = renameCompareRight.takeIf { it in cFiles.indices }?.toString(),
+                                    onSelect = { renameCompareRight = it.toInt() },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
                                 val rightFileR = cFiles.getOrNull(renameCompareRight)
                                 val rightPath = rightFileR?.canonicalPath
                                 if (rightPath != null) {
                                     val rightMarked = rightPath in renameMarkedForDelete
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-                                        RaisedCheckbox(checked = rightMarked, onCheckedChange = {
-                                            renameMarkedForDelete = if (rightMarked) renameMarkedForDelete - rightPath else renameMarkedForDelete + rightPath
-                                        }, modifier = Modifier.size(18.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text(Strings.markForDeletion, style = MaterialTheme.typography.labelSmall,
-                                            color = if (rightMarked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Checkbox(
+                                            checked = rightMarked,
+                                            onCheckedChange = { renameMarkedForDelete = if (rightMarked) renameMarkedForDelete - rightPath else renameMarkedForDelete + rightPath },
+                                            label = Strings.markForDeletion,
+                                            compact = true,
+                                        )
                                         Spacer(Modifier.weight(1f))
-                                        GhostButton(shape = ButtonShape, onClick = { Desktop.getDesktop().open(rightFileR) },
-                                            modifier = Modifier.height(24.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                                            Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(14.dp)); Spacer(Modifier.width(4.dp))
-                                            Text(Strings.open, style = MaterialTheme.typography.labelSmall)
-                                        }
+                                        StandardButton(
+                                            text = Strings.open,
+                                            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
+                                            onClick = { Desktop.getDesktop().open(rightFileR) },
+                                            hierarchy = ButtonHierarchy.Tertiary,
+                                            intent = ButtonIntent.Neutral,
+                                        )
                                     }
                                 }
                             }

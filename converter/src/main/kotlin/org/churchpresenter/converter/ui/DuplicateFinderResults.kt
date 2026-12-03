@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -26,13 +25,10 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -41,6 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.library.DuplicateGroup
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.button.IconButton
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /** The groups the scan found, each expandable to its songs. */
 @Composable
@@ -66,7 +68,9 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
                         modifier = Modifier.weight(1f)
                     )
                     // Select duplicates in same folder
-                    GhostButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = Strings.selectSameFolder,
+                        onClick = {
                         val toMark = mutableSetOf<String>()
                         for (group in filteredGroups) {
                             // Group songs by folder, mark all but one per folder
@@ -78,19 +82,20 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
                             }
                         }
                         markedForDelete = markedForDelete + toMark
-                    }, modifier = Modifier.height(28.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                        Text(Strings.selectSameFolder, style = MaterialTheme.typography.labelSmall)
-                    }
+                    },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
+                    )
                     // Expand/Collapse all
-                    GhostButton(shape = ButtonShape, onClick = {
+                    StandardButton(
+                        text = if (expandedGroups.size >= filteredGroups.size) Strings.collapseAll else Strings.expandAll,
+                        onClick = {
                         expandedGroups = if (expandedGroups.size >= filteredGroups.size)
                             emptySet() else filteredGroups.indices.toSet()
-                    }, modifier = Modifier.height(28.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
-                        Text(
-                            if (expandedGroups.size >= filteredGroups.size) Strings.collapseAll else Strings.expandAll,
-                            style = MaterialTheme.typography.labelSmall
-                        )
-                    }
+                    },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
 
                 val listState = rememberLazyListState()
@@ -158,9 +163,12 @@ private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: Dupl
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            KeyIconButton(shape = ButtonShape, onClick = { compareLeft = 0; compareRight = minOf(1, group.songs.size - 1); compareGroup = group }, modifier = Modifier.size(28.dp)) {
-                Icon(Icons.AutoMirrored.Filled.CompareArrows, "Compare", Modifier.size(18.dp))
-            }
+            IconButton(
+                icon = rememberVectorPainter(Icons.AutoMirrored.Filled.CompareArrows),
+                contentDescription = "Compare",
+                onClick = { compareLeft = 0; compareRight = minOf(1, group.songs.size - 1); compareGroup = group },
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -187,16 +195,14 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                RaisedCheckbox(
+                Checkbox(
                     checked = isMarked,
                     onCheckedChange = {
                         markedForDelete = if (isMarked) markedForDelete - canonPath
                             else markedForDelete + canonPath
                     },
-                    modifier = Modifier.size(20.dp)
+                    label = song.file.name,
                 )
-                Spacer(Modifier.width(6.dp))
-                Text(song.file.name, style = MaterialTheme.typography.bodyMedium)
                 if (isKept && !isMarked) {
                     Spacer(Modifier.width(6.dp))
                     Text(Strings.labelKeep, style = MaterialTheme.typography.labelSmall,

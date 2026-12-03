@@ -115,6 +115,13 @@ class DropdownScreenshotTest {
     }
 
     @Test
+    fun menuNarrowField() = hosannaPopup(section, "menu_narrow_field", drive = {
+        onNodeWithText("2025").performMouseInput { click(center) }
+    }) {
+        Anchored { Dropdown((2020..2026).map { MenuEntry.Item("$it", "$it") }, "2025", {}, Modifier.width(48.dp)) }
+    }
+
+    @Test
     fun menuRowHovered() = hosannaPopup(
         section,
         "menu_row_hovered",

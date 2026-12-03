@@ -1,8 +1,5 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.material3.minimumInteractiveComponentSize
-import org.churchpresenter.theme.components.toggleRow
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,14 +9,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -90,23 +85,22 @@ import kotlin.math.roundToInt
 import kotlin.math.abs
 import org.churchpresenter.theme.uiScaleSteps
 import org.churchpresenter.theme.UI_SCALES
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.components.RaisedSwitch
-import org.churchpresenter.theme.components.SegmentTrack
-import org.churchpresenter.theme.components.SegmentTrackItem
 import org.churchpresenter.theme.customColorScheme
 import org.churchpresenter.theme.customSemanticColorsFor
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.Switch
 
 private val PREVIEW_COLUMN_WIDTH = 320.dp
 private val SECTION_GAP = 8.dp
 private val SECTION_PADDING = 10.dp
 private val ROW_GAP = 6.dp
-private val SEGMENT_TRACK_HEIGHT = 36.dp
 private val BASE_TRACK_WIDTH = 150.dp
 private const val COLOR_GRID_COLUMNS = 4
 private const val DISABLED_ALPHA = 0.45f
@@ -255,14 +249,29 @@ private fun DialogButtons(onReset: () -> Unit, onCancel: () -> Unit, onApply: ()
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GhostButton(onClick = onReset) { Text(stringResource(Res.string.customize_theme_reset)) }
+        StandardButton(
+            text = stringResource(Res.string.customize_theme_reset),
+            onClick = onReset,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
         Spacer(Modifier.weight(1f))
         // Apply keeps the window open to try another look; OK applies and closes.
-        GhostButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onCancel,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
         Spacer(Modifier.size(8.dp))
-        KeyButton(onClick = onApply) { Text(stringResource(Res.string.apply)) }
+        StandardButton(
+            text = stringResource(Res.string.apply),
+            onClick = onApply,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         Spacer(Modifier.size(8.dp))
-        RaisedButton(onClick = onOk) { Text(stringResource(Res.string.ok)) }
+        StandardButton(text = stringResource(Res.string.ok), onClick = onOk)
     }
 }
 
@@ -272,29 +281,13 @@ private fun ColorsSection(draft: ThemeCustomizationChoice, onChange: (ThemeCusto
     SettingsSection(title = stringResource(Res.string.customize_theme_colors)) {
         Column(modifier = Modifier.padding(SECTION_PADDING), verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
             val setUseCustomColors: (Boolean) -> Unit = { onChange(draft.copy(useCustomColors = it)) }
-            val interaction = remember { MutableInteractionSource() }
-            Row(
-                modifier = Modifier.toggleRow(enabled, setUseCustomColors, interaction),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        stringResource(Res.string.customize_theme_use_custom_colors),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        stringResource(Res.string.customize_theme_use_custom_colors_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                RaisedSwitch(
-                    checked = enabled,
-                    onCheckedChange = null,
-                    interactionSource = interaction,
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                )
-            }
+            Switch(
+                checked = enabled,
+                onCheckedChange = setUseCustomColors,
+                label = stringResource(Res.string.customize_theme_use_custom_colors),
+                modifier = Modifier.fillMaxWidth(),
+                description = stringResource(Res.string.customize_theme_use_custom_colors_hint),
+            )
             Column(
                 modifier = if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA),
                 verticalArrangement = Arrangement.spacedBy(ROW_GAP),
@@ -325,16 +318,14 @@ private fun AccentAndBaseRow(
             false to Res.string.setup_theme_section_light,
             true to Res.string.setup_theme_section_dark,
         )
-        SegmentTrack(modifier = Modifier.width(BASE_TRACK_WIDTH).height(SEGMENT_TRACK_HEIGHT)) {
-            options.forEach { (dark, label) ->
-                SegmentTrackItem(
-                    selected = draft.dark == dark,
-                    // The track has no disabled state of its own; the row around it is dimmed instead.
-                    onClick = { if (enabled) onChange(draft.copy(dark = dark)) },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                ) { Text(stringResource(label), color = LocalContentColor.current, maxLines = 1) }
-            }
-        }
+        SegmentedButton(
+            options = options.map { (_, label) -> SegmentedOption(stringResource(label)) },
+            selectedIndex = if (draft.dark) 1 else 0,
+            onSelectionChange = { onChange(draft.copy(dark = options[it].first)) },
+            modifier = Modifier.width(BASE_TRACK_WIDTH),
+            fillWidth = true,
+            enabled = enabled,
+        )
     }
 }
 
@@ -453,59 +444,45 @@ private fun TextSection(
                     fillWidth = true,
                     onValueChange = onFontChange,
                 )
-                GhostButton(onClick = { onFontChange(defaultLabel) }, enabled = fontFamily.isNotBlank()) {
-                    Text(stringResource(Res.string.customize_theme_use_default_font))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.customize_theme_use_default_font),
+                    onClick = { onFontChange(defaultLabel) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                    enabled = fontFamily.isNotBlank(),
+                )
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FieldLabel(stringResource(Res.string.profile_box_size))
-                SegmentTrack(modifier = Modifier.weight(1f).height(SEGMENT_TRACK_HEIGHT)) {
-                    UI_FONT_SCALES.forEachIndexed { index, scale ->
-                        SegmentTrackItem(
-                            selected = sizes.fontScale == scale,
-                            onClick = { onScaleChange(scale) },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            Text(
-                                stringResource(FONT_SCALE_LABELS[index]),
-                                color = LocalContentColor.current,
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                }
+                SegmentedButton(
+                    options = FONT_SCALE_LABELS.map { SegmentedOption(stringResource(it)) },
+                    selectedIndex = UI_FONT_SCALES.indexOf(sizes.fontScale),
+                    onSelectionChange = { onScaleChange(UI_FONT_SCALES[it]) },
+                    modifier = Modifier.weight(1f),
+                    fillWidth = true,
+                )
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FieldLabel(stringResource(Res.string.customize_theme_interface_size))
-                SegmentTrack(modifier = Modifier.weight(1f).height(SEGMENT_TRACK_HEIGHT)) {
-                    sizes.uiScales.forEach { scale ->
-                        SegmentTrackItem(
-                            selected = abs(sizes.uiScale - scale) < SCALE_MATCH,
-                            onClick = { onUiScaleChange(scale) },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            Text("${(scale * PERCENT).roundToInt()}%", color = LocalContentColor.current, maxLines = 1)
-                        }
-                    }
-                }
+                SegmentedButton(
+                    options = sizes.uiScales.map { SegmentedOption("${(it * PERCENT).roundToInt()}%") },
+                    selectedIndex = sizes.uiScales.indexOfFirst { abs(sizes.uiScale - it) < SCALE_MATCH },
+                    onSelectionChange = { onUiScaleChange(sizes.uiScales[it]) },
+                    modifier = Modifier.weight(1f),
+                    fillWidth = true,
+                )
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FieldLabel(stringResource(Res.string.customize_theme_margin))
-                SegmentTrack(modifier = Modifier.weight(1f).height(SEGMENT_TRACK_HEIGHT)) {
-                    ListRowSpacing.entries.forEach { spacing ->
-                        SegmentTrackItem(
-                            selected = rowSpacing == spacing,
-                            onClick = { onRowSpacingChange(spacing) },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            Text(
-                                stringResource(ROW_SPACING_LABELS.getValue(spacing)),
-                                color = LocalContentColor.current,
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                }
+                SegmentedButton(
+                    options = ListRowSpacing.entries.map {
+                        SegmentedOption(stringResource(ROW_SPACING_LABELS.getValue(it)))
+                    },
+                    selectedIndex = ListRowSpacing.entries.indexOf(rowSpacing),
+                    onSelectionChange = { onRowSpacingChange(ListRowSpacing.entries[it]) },
+                    modifier = Modifier.weight(1f),
+                    fillWidth = true,
+                )
             }
             Text(
                 stringResource(Res.string.customize_theme_text_size_hint),

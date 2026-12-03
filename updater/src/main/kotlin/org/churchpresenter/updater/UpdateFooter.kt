@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -35,7 +34,13 @@ import org.churchpresenter.strings.generated.resources.update_dialog_view_on_git
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_copy
+import org.churchpresenter.strings.generated.resources.tooltip_copy_link
+import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
@@ -110,7 +115,7 @@ internal fun UpdateFooter(
                         actions.onDismiss()
                     },
                 )
-                CopyLinkIconButton(url = info.releaseUrl, onCopy = copyText)
+                CopyLinkButton(url = info.releaseUrl, onCopy = copyText)
             }
             else -> {
                 StandardButton(
@@ -188,7 +193,7 @@ internal fun UpToDateFooter(onOpenReleasePage: (String) -> Unit, onDismiss: () -
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        CopyLinkIconButton(url = UpdateChecker.RELEASES_URL, onCopy = copyText)
+        CopyLinkButton(url = UpdateChecker.RELEASES_URL, onCopy = copyText)
         Spacer(Modifier.weight(1f))
         StandardButton(
             text = stringResource(Res.string.ok),
@@ -205,4 +210,17 @@ private fun FooterRow(content: @Composable RowScope.() -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
+}
+
+@Composable
+private fun CopyLinkButton(url: String, onCopy: (String) -> Unit) {
+    val copy = stringResource(Res.string.tooltip_copy_link)
+    Tooltip(copy) {
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_copy),
+            contentDescription = copy,
+            onClick = { onCopy(url) },
+            intent = ButtonIntent.Neutral,
+        )
+    }
 }

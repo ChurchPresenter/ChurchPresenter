@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -32,9 +31,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +51,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 
 internal val CardShape = AppShape(10.dp)
 internal val FieldShape = AppShape(8.dp)
@@ -362,22 +364,18 @@ fun SelectedFilesCard(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            KeyButton(
-                shape = FieldShape,
+            StandardButton(
+                text = Strings.change,
                 onClick = onChange,
-                modifier = Modifier.height(26.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
-            ) {
-                Text(Strings.change, style = MaterialTheme.typography.labelSmall)
-            }
-            KeyButton(
-                shape = FieldShape,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+            StandardButton(
+                text = Strings.clear,
                 onClick = onClear,
-                modifier = Modifier.height(26.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
-            ) {
-                Text(Strings.clear, style = MaterialTheme.typography.labelSmall)
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
         LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(6.dp)) {
@@ -454,9 +452,12 @@ fun DestinationRow(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            KeyButton(shape = FieldShape, onClick = onBrowse, modifier = Modifier.height(34.dp)) {
-                Text(Strings.browse, style = MaterialTheme.typography.bodySmall)
-            }
+            StandardButton(
+                text = Strings.browse,
+                onClick = onBrowse,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         if (warning != null) {
             Row(
@@ -536,79 +537,24 @@ fun OptionToggleRow(
     enabled: Boolean = true,
     onToggle: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(FieldShape)
-            .background(if (checked) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
-            .border(
-                1.dp,
-                if (checked) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                else MaterialTheme.colorScheme.outlineVariant,
-                FieldShape
-            )
-            .clickable(enabled = enabled, onClick = onToggle)
-            .padding(horizontal = 10.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(16.dp)
-                .clip(AppShape(5.dp))
-                .background(
-                    if (checked) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.surfaceContainerHighest
-                )
-                .border(
-                    1.dp,
-                    if (checked) Color.Transparent else MaterialTheme.colorScheme.outline,
-                    AppShape(5.dp)
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            if (checked) {
-                Icon(
-                    Icons.Default.Check, null, Modifier.size(11.dp),
-                    tint = MaterialTheme.colorScheme.onPrimary
-                )
-            }
-        }
-        Text(
-            label,
-            style = MaterialTheme.typography.bodySmall,
-            color = if (checked) MaterialTheme.colorScheme.onSurface
-            else MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
+    Checkbox(
+        checked = checked,
+        onCheckedChange = { onToggle() },
+        label = label,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled,
+    )
 }
 
 /** Progress label plus bar; a null [fraction] renders an indeterminate bar. */
 @Composable
 fun ConversionProgressRow(label: String, fraction: Float?) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(label, style = MaterialTheme.typography.bodySmall)
-            if (fraction != null) {
-                Text(
-                    "${(fraction * 100).toInt()}%",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        if (fraction != null) {
-            LinearProgressIndicator(
-                progress = { fraction },
-                modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape)
-            )
-        } else {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape))
-        }
-    }
+    LinearProgress(
+        progress = fraction,
+        modifier = Modifier.fillMaxWidth(),
+        label = label,
+        detail = fraction?.let { "${(it * 100).toInt()}%" },
+    )
 }
 
 /** Rounded "n converted" confirmation pill. */
