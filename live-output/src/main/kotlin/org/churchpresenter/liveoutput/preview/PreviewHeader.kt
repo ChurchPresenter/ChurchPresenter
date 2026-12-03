@@ -1,5 +1,8 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.BorderStroke
@@ -25,7 +28,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -135,18 +137,13 @@ private fun OutputProfileSwapMenu(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        KeyIconButton(
+        IconButton(
+            icon = Icons.Default.SwapHoriz,
+            contentDescription = stringResource(Res.string.output_profile_swap_menu_tooltip),
             onClick = { expanded = true },
-            modifier = Modifier.size(18.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Default.SwapHoriz,
-                contentDescription = stringResource(Res.string.output_profile_swap_menu_tooltip),
-                modifier = Modifier.size(14.dp),
-                tint = if (activeProfileId != null) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         ProfileMenu(expanded, { expanded = false }, profiles, activeProfileId, heading, onPick)
     }
 }
