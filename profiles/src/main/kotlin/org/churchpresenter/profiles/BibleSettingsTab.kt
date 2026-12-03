@@ -56,7 +56,6 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.SettingsSection
 import org.churchpresenter.sharedui.composables.rememberDropdownWidthFor
 import org.churchpresenter.bible.defaultTranslationAbbreviation
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.moveBibleTranslation
@@ -350,15 +349,14 @@ private fun TranslationIdentityRow(
             placeholder = moduleTitle.ifBlank { translation.fileName.substringBeforeLast('.') },
             modifier = Modifier.weight(1f),
         )
-        SettingsTextField(
+        TextField(
             value = translation.customAbbreviation,
             onValueChange = { typed -> edit { it.copy(customAbbreviation = typed) } },
             label = stringResource(Res.string.bible_abbreviation_short),
             // The module's own abbreviation, which is exactly what a blank box falls back to on
             // screen -- so the placeholder is the live value rather than a hint about one.
-            placeholder = { Text(defaultTranslationAbbreviation(moduleTitle, translation.fileName)) },
+            placeholder = defaultTranslationAbbreviation(moduleTitle, translation.fileName),
             modifier = Modifier.width(ABBREVIATION_FIELD_WIDTH),
-            fillWidth = true,
         )
         BookNamesButton(
             translationName = translation.customName.ifBlank {
