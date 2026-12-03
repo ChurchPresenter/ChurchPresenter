@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.settings.LinkLayers
 import androidx.compose.runtime.Stable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,7 +71,6 @@ import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import kotlinx.coroutines.delay
 import org.churchpresenter.sharedui.composables.SettingRow
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.settings.InstanceLinkSettings
@@ -347,31 +347,28 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
 @Composable
 private fun ConnectionFields(form: InstanceLinkForm) {
 SettingRow(label = stringResource(Res.string.instance_link_host)) {
-    SettingsTextField(
+    TextField(
         value = form.host,
         onValueChange = { form.host = it },
-        placeholder = { Text(stringResource(Res.string.instance_link_host_hint)) },
+        placeholder = stringResource(Res.string.instance_link_host_hint),
         modifier = Modifier.fillMaxWidth(),
-        singleLine = true
     )
 }
 
 SettingRow(label = stringResource(Res.string.server_port)) {
-    SettingsTextField(
+    TextField(
         value = form.portText,
         onValueChange = { new -> if (new.all(Char::isDigit)) form.portText = new },
         modifier = Modifier.fillMaxWidth(),
-        singleLine = true
     )
 }
 
 SettingRow(label = stringResource(Res.string.api_key_label)) {
-    SettingsTextField(
+    TextField(
         value = form.apiKey,
         onValueChange = { form.apiKey = it },
-        placeholder = { Text(stringResource(Res.string.api_key_hint)) },
+        placeholder = stringResource(Res.string.api_key_hint),
         modifier = Modifier.fillMaxWidth(),
-        singleLine = true
     )
 }
 
@@ -383,12 +380,11 @@ LabeledSwitch(
 )
 
 SettingRow(label = stringResource(Res.string.instance_link_reconnect_delay)) {
-    SettingsTextField(
+    TextField(
         value = form.reconnectDelayText,
         onValueChange = { new -> if (new.all(Char::isDigit)) form.reconnectDelayText = new },
-        placeholder = { Text(stringResource(Res.string.unit_ms)) },
+        placeholder = stringResource(Res.string.unit_ms),
         modifier = Modifier.fillMaxWidth(),
-        singleLine = true
     )
 }
 Text(

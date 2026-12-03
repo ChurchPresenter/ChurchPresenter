@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +21,6 @@ import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.CompanionServer
@@ -82,7 +81,6 @@ import org.churchpresenter.strings.generated.resources.server_stopped
 import org.churchpresenter.strings.generated.resources.server_url_interface
 import org.churchpresenter.strings.generated.resources.server_url_label
 import org.churchpresenter.strings.generated.resources.server_url_next_address
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.util.UUID
@@ -317,13 +315,12 @@ private fun ServerPortField(
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         FieldLabel(stringResource(Res.string.server_port))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SettingsTextField(
+            TextField(
                 value = portText,
                 onValueChange = { v -> if (v.length <= PORT_DIGITS && v.all(Char::isDigit)) onPortText(v) },
                 modifier = Modifier.width(88.dp),
-                singleLine = true,
                 enabled = !isRunning,
-                placeholder = { Text(stringResource(Res.string.server_port_hint)) },
+                placeholder = stringResource(Res.string.server_port_hint),
             )
             if (isRunning) {
                 TooltipIconButton(
@@ -347,21 +344,12 @@ private fun ServerHostField(
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
         FieldLabel(stringResource(Res.string.server_host_label))
-        SettingsTextField(
+        TextField(
             value = hostText,
             onValueChange = onHostText,
             modifier = Modifier.fillMaxWidth(),
-            fillWidth = true,
-            singleLine = true,
             enabled = !isRunning,
-            placeholder = {
-                Text(
-                    stringResource(Res.string.server_host_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
+            placeholder = stringResource(Res.string.server_host_hint),
         )
         // Under the field, not beside its label: a note that wraps there pushes the field below the Port one.
         DimText(stringResource(Res.string.server_host_note), small = true)
@@ -431,16 +419,12 @@ private fun ColumnScope.ApiKeySection(
             onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(apiKey = key)) }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SettingsTextField(
+            TextField(
                 value = apiKeyText,
                 onValueChange = setApiKey,
                 label = stringResource(Res.string.api_key_label),
                 modifier = Modifier.weight(1f),
-                fillWidth = true,
-                singleLine = true,
-                placeholder = {
-                    Text(stringResource(Res.string.api_key_hint), style = MaterialTheme.typography.bodySmall)
-                },
+                placeholder = stringResource(Res.string.api_key_hint),
             )
             FieldHeightKey(stringResource(Res.string.generate_api_key)) {
                 setApiKey(UUID.randomUUID().toString().replace("-", ""))
@@ -468,7 +452,7 @@ private fun ColumnScope.FileUploadSection(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             DimText(stringResource(Res.string.max_media_upload_label))
-            SettingsTextField(
+            TextField(
                 value = maxMbText,
                 onValueChange = { v ->
                     if (v.length <= PORT_DIGITS && v.all(Char::isDigit)) {
@@ -481,8 +465,7 @@ private fun ColumnScope.FileUploadSection(
                     }
                 },
                 modifier = Modifier.width(88.dp),
-                singleLine = true,
-                placeholder = { Text(Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString()) },
+                placeholder = Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(),
             )
             val minutes = hdVideoMinutes(maxMbText.toIntOrNull() ?: 0)
             DimText(

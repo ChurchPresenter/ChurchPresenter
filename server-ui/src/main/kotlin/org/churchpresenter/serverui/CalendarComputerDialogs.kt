@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,7 +89,6 @@ import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.semantic
@@ -164,12 +164,11 @@ private fun AddComputerForm(
     var working by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     DialogBody {
-        SettingsTextField(
+        TextField(
             value = name,
             onValueChange = onNameChange,
             label = stringResource(Res.string.calendar_computer_add_name),
-            placeholder = { Text(stringResource(Res.string.calendar_computer_add_name_placeholder)) },
-            fillWidth = true,
+            placeholder = stringResource(Res.string.calendar_computer_add_name_placeholder),
         )
         FieldHeading(stringResource(Res.string.calendar_computer_add_role), Modifier.padding(top = 6.dp))
         RoleCard(
