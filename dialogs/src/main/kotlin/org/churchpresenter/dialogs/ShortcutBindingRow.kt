@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,13 +57,16 @@ import org.churchpresenter.strings.generated.resources.shortcut_recording_stop
 import org.churchpresenter.strings.generated.resources.shortcut_settings_clear
 import org.churchpresenter.strings.generated.resources.shortcut_settings_reset
 import org.churchpresenter.strings.generated.resources.shortcut_unbound
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.keyCaps
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 
 /** Chords of a multi-key binding are drawn as two cap groups separated by this. */
 private const val CAP_GROUP_SEPARATOR = "/"
@@ -155,29 +157,34 @@ internal fun ShortcutBindingRow(
         }
 
         if (recording) {
-            TooltipIconButton(
-                painter = painterResource(IconRes.drawable.ic_close),
-                text = stringResource(Res.string.shortcut_recording_stop),
-                onClick = onStopRecording,
-                iconSize = 11.dp,
-                buttonSize = 26.dp,
-                iconTint = colors.primary,
-            )
+            val stop = stringResource(Res.string.shortcut_recording_stop)
+            Tooltip(stop) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stop,
+                    onClick = onStopRecording,
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            }
         } else {
             // One button, two meanings: an untouched row can only be unbound, a customized one can
             // be put back. Offering both at once would widen every row for a control most never
             // need.
-            TooltipIconButton(
-                painter = painterResource(if (customized) IconRes.drawable.ic_undo else IconRes.drawable.ic_close),
-                text = stringResource(
-                    if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear
-                ),
-                onClick = onRevert,
-                iconSize = 13.dp,
-                buttonSize = 26.dp,
-                iconTint = colors.onSurfaceVariant.copy(alpha = if (customized) 1f else 0.4f),
-                modifier = Modifier.testTag(shortcutRevertTag(action)),
+            val revert = stringResource(
+                if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear
             )
+            Tooltip(revert) {
+                IconButton(
+                    icon = painterResource(if (customized) IconRes.drawable.ic_undo else IconRes.drawable.ic_close),
+                    contentDescription = revert,
+                    onClick = onRevert,
+                    modifier = Modifier.testTag(shortcutRevertTag(action)),
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
     }
 }
@@ -337,7 +344,7 @@ private fun KeycapBinding(
         else -> colors.onSurface
     }
 
-    ConditionalTooltipArea(tooltip = { RebindTooltip() }) {
+    Tooltip(stringResource(Res.string.shortcut_rebind_hint)) {
     Row(
         modifier = modifier
             .heightIn(min = 30.dp)
@@ -382,23 +389,6 @@ private fun KeycapBinding(
             }
         }
     }
-    }
-}
-
-/** Says the caps are a control, which nothing else in the row does. */
-@Composable
-private fun RebindTooltip() {
-    Surface(
-        color = MaterialTheme.colorScheme.inverseSurface,
-        shape = MaterialTheme.shapes.extraSmall,
-        tonalElevation = 4.dp,
-    ) {
-        Text(
-            text = stringResource(Res.string.shortcut_rebind_hint),
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-        )
     }
 }
 

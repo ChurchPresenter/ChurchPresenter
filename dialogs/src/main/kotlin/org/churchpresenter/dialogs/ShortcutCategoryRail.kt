@@ -2,16 +2,12 @@ package org.churchpresenter.dialogs
 
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,20 +18,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.models.ShortcutScope
+import org.churchpresenter.hosanna.composables.list.ListRow
+import androidx.compose.ui.draw.alpha
 
 /** Wide enough for "Presentation Tab" at the rail's text size without ellipsis. */
 private val RAIL_WIDTH = 178.dp
-
-private val RAIL_ITEM_SHAPE = AppShape(8.dp)
 
 /**
  * One entry in the rail.
@@ -110,58 +102,30 @@ private fun ShortcutCategoryItem(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val label = when {
-        active -> colors.onSurface
-        muted -> colors.onSurfaceVariant.copy(alpha = 0.6f)
-        else -> colors.onSurfaceVariant
-    }
-
-    Row(
+    ListRow(
+        headline = category.title,
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .height(33.dp)
-            .background(
-                if (active) colors.secondaryContainer.copy(alpha = 0.7f) else Color.Transparent,
-                RAIL_ITEM_SHAPE,
-            )
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-            )
-            .padding(horizontal = 9.dp)
+            .alpha(if (muted) MUTED_ALPHA else 1f)
             .testTag(shortcutCategoryTag(category.scope)),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(width = 3.dp, height = 15.dp)
-                .background(
-                    if (active) colors.primary else Color.Transparent,
-                    AppShape(2.dp),
+        trailing = {
+            if (category.hasConflict) {
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .background(colors.error, AppShape(3.dp))
                 )
-        )
-        Text(
-            text = category.title,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-            color = label,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        if (category.hasConflict) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .background(colors.error, AppShape(3.dp))
+            }
+            Text(
+                text = category.count.toString(),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant,
             )
-        }
-        Text(
-            text = category.count.toString(),
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.onSurfaceVariant.copy(alpha = if (active) 0.9f else 0.6f),
-        )
-    }
+        },
+        selected = active,
+    )
 }
+
+/** A rail dimmed while a filter spans every category: still readable, plainly not the selection. */
+private const val MUTED_ALPHA = 0.6f

@@ -1,27 +1,18 @@
 package org.churchpresenter.updater
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -31,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.update_dialog_check_interval
 import org.churchpresenter.strings.generated.resources.update_dialog_title
@@ -53,7 +43,9 @@ import java.io.InputStream
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import androidx.compose.foundation.layout.width
 
 /**
  * The temp-file suffix for a downloaded installer, inferred from the release asset's URL so the
@@ -117,28 +109,12 @@ private fun UpdateIntervalDropdown(
     selected: UpdateCheckInterval,
     onSelected: (UpdateCheckInterval) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        KeyButton(
-            shape = AppShape(6.dp),
-            onClick = { expanded = true },
-            contentPadding = PaddingValues(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp)
-        ) {
-            Text(updateIntervalLabel(selected), style = MaterialTheme.typography.bodySmall)
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            UpdateCheckInterval.entries.forEach { interval ->
-                DropdownMenuItem(
-                    text = { Text(updateIntervalLabel(interval), style = MaterialTheme.typography.bodySmall) },
-                    onClick = {
-                        onSelected(interval)
-                        expanded = false
-                    }
-                )
-            }
-        }
-    }
+    Dropdown(
+        entries = UpdateCheckInterval.entries.map { MenuEntry.Item(it.name, updateIntervalLabel(it)) },
+        selectedKey = selected.name,
+        onSelect = { key -> onSelected(UpdateCheckInterval.valueOf(key)) },
+        modifier = Modifier.width(INTERVAL_WIDTH),
+    )
 }
 
 @Composable
@@ -295,3 +271,5 @@ internal fun UpdateAvailableContent(
         }
     }
 }
+
+private val INTERVAL_WIDTH = 190.dp

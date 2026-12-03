@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,6 +42,9 @@ import org.churchpresenter.lottiegen.editor.ui.TimelinePanel
 import org.churchpresenter.lottiegen.ui.LottieGenTheme
 import org.churchpresenter.lottiegen.ui.Strings
 import java.awt.Cursor
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
+import org.churchpresenter.lottiegen.ui.paletteFrom
 
 /** How far the spec/timeline splitter may be dragged, in dp. */
 private const val MIN_LEFT_PANE_DP = 300f
@@ -64,7 +66,7 @@ fun StyleEditorApp(standalone: Boolean = false) {
     if (standalone) {
         LottieGenTheme { content() }
     } else {
-        content()
+        ProvideLottieGenPalette(paletteFrom(MaterialTheme.colorScheme)) { content() }
     }
 }
 
@@ -123,18 +125,18 @@ private fun EditorToolbar(state: EditorState) {
         ProjectToolbarActions(state)
         Row(verticalAlignment = Alignment.CenterVertically) {
             EditorTooltip(Strings.editorTipModePreview) {
-                RaisedFilterChip(
+                FilterChip(
+                    label = Strings.editorModePreview,
                     selected = !state.matrixMode,
-                    onClick = { state.setMatrixModeEnabled(false) },
-                    label = { Text(Strings.editorModePreview) }
+                    onSelectedChange = { state.setMatrixModeEnabled(false) },
                 )
             }
             Spacer(modifier = Modifier.width(8.dp))
             EditorTooltip(Strings.editorTipModeMatrix) {
-                RaisedFilterChip(
+                FilterChip(
+                    label = Strings.editorModeMatrix,
                     selected = state.matrixMode,
-                    onClick = { state.setMatrixModeEnabled(true) },
-                    label = { Text(Strings.editorModeMatrix) }
+                    onSelectedChange = { state.setMatrixModeEnabled(true) },
                 )
             }
         }

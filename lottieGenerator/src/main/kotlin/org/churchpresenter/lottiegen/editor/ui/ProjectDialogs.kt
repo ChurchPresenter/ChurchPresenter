@@ -9,11 +9,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +29,13 @@ import org.churchpresenter.lottiegen.persistence.StyleSpecStorage
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import androidx.compose.foundation.layout.Arrangement
 
 /**
  * Toolbar project actions (New/Open/Save/Save As/Export) plus the dialogs they open —
@@ -59,27 +63,52 @@ fun ProjectToolbarActions(state: EditorState) {
 /** New / Open / Save / Save As / Export. */
 @Composable
 private fun ToolbarRow(state: EditorState, d: ProjectDialogState) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         EditorTooltip(Strings.editorTipNew) {
-            GhostButton(onClick = {
-                if (state.dirty) d.confirmDiscardFor = PendingAction.NEW else d.showNewDialog = true
-            }) { Text(Strings.editorNew) }
+            StandardButton(
+                text = Strings.editorNew,
+                onClick = {
+                    if (state.dirty) d.confirmDiscardFor = PendingAction.NEW else d.showNewDialog = true
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         EditorTooltip(Strings.editorTipOpen) {
-            GhostButton(onClick = {
-                if (state.dirty) d.confirmDiscardFor = PendingAction.OPEN else d.showOpenDialog = true
-            }) { Text(Strings.editorOpen) }
+            StandardButton(
+                text = Strings.editorOpen,
+                onClick = {
+                    if (state.dirty) d.confirmDiscardFor = PendingAction.OPEN else d.showOpenDialog = true
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         EditorTooltip(Strings.editorTipSave) {
-            GhostButton(onClick = {
-                if (!state.saveProject()) d.showSaveAsDialog = true
-            }) { Text(Strings.editorSave) }
+            StandardButton(
+                text = Strings.editorSave,
+                onClick = {
+                    if (!state.saveProject()) d.showSaveAsDialog = true
+                },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         EditorTooltip(Strings.editorTipSaveAs) {
-            GhostButton(onClick = { d.showSaveAsDialog = true }) { Text(Strings.editorSaveAs) }
+            StandardButton(
+                text = Strings.editorSaveAs,
+                onClick = { d.showSaveAsDialog = true },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         EditorTooltip(Strings.editorTipExport) {
-            GhostButton(onClick = { d.showExportDialog = true }) { Text(Strings.editorExport) }
+            StandardButton(
+                text = Strings.editorExport,
+                onClick = { d.showExportDialog = true },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -126,7 +155,10 @@ private fun ProjectDialogHost(state: EditorState, d: ProjectDialogState) {
                 )
             },
             confirmButton = {
-                GhostButton(onClick = { d.registered = null }) { Text(Strings.ok) }
+                StandardButton(
+                    text = Strings.ok,
+                    onClick = { d.registered = null },
+                )
             }
         )
     }
@@ -137,7 +169,10 @@ private fun ProjectDialogHost(state: EditorState, d: ProjectDialogState) {
             title = { Text(Strings.editorExportDoneTitle) },
             text = { Text(EditorStrings.exportDoneSteps(state.spec.id, fileName, state.spec.name)) },
             confirmButton = {
-                GhostButton(onClick = { d.exportedFileName = null }) { Text(Strings.ok) }
+                StandardButton(
+                    text = Strings.ok,
+                    onClick = { d.exportedFileName = null },
+                )
             }
         )
     }
@@ -152,16 +187,24 @@ private fun DiscardConfirmDialog(d: ProjectDialogState) {
             title = { Text(Strings.editorUnsavedTitle) },
             text = { Text(Strings.editorUnsavedMessage) },
             confirmButton = {
-                GhostButton(onClick = {
+                StandardButton(
+                    text = Strings.editorDiscard,
+                    onClick = {
                     d.confirmDiscardFor = null
                     when (pending) {
                         PendingAction.NEW -> d.showNewDialog = true
                         PendingAction.OPEN -> d.showOpenDialog = true
                     }
-                }) { Text(Strings.editorDiscard) }
+                },
+                )
             },
             dismissButton = {
-                GhostButton(onClick = { d.confirmDiscardFor = null }) { Text(Strings.cancelBtn) }
+                StandardButton(
+                    text = Strings.cancelBtn,
+                    onClick = { d.confirmDiscardFor = null },
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         )
     }
@@ -176,10 +219,13 @@ private fun NewProjectDialog(state: EditorState, d: ProjectDialogState) {
             title = { Text(Strings.editorNewTitle) },
             text = {
                 ScrollableDialogColumn {
-                    GhostButton(onClick = {
+                    StandardButton(
+                        text = Strings.editorNewBlank,
+                        onClick = {
                         d.showNewDialog = false
                         state.newProject(null)
-                    }) { Text(Strings.editorNewBlank) }
+                    },
+                    )
                     val bundled = EditorViewModel.BUNDLED_TEMPLATES.map { template ->
                         val label = template.styleId?.let { StyleCatalog.labelFor(it) }
                             ?: template.labelKey?.let { Strings.byKey(it) }
@@ -191,16 +237,24 @@ private fun NewProjectDialog(state: EditorState, d: ProjectDialogState) {
                         .mapNotNull { info -> info.specResource?.let { info.label to it } }
                         .filterNot { (_, resource) -> bundled.any { it.second == resource } }
                     for ((label, resource) in bundled + fromRegistry) {
-                        GhostButton(onClick = {
+                        StandardButton(
+                            text = label,
+                            onClick = {
                             d.showNewDialog = false
                             state.newProject(resource)
-                        }) { Text(label) }
+                        },
+                        )
                     }
                 }
             },
             confirmButton = {},
             dismissButton = {
-                GhostButton(onClick = { d.showNewDialog = false }) { Text(Strings.cancelBtn) }
+                StandardButton(
+                    text = Strings.cancelBtn,
+                    onClick = { d.showNewDialog = false },
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         )
 }
@@ -237,24 +291,29 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.weight(1f)
                         )
-                        KeyIconButton(onClick = {
+                        IconButton(
+                            icon = rememberVectorPainter(Icons.Default.Delete),
+                            contentDescription = Strings.editorDelete,
+                            onClick = {
                             StyleSpecStorage.delete(file)
                             files = StyleSpecStorage.list()
-                        }) {
-                            Icon(
-                                Icons.Default.Delete,
-                                contentDescription = Strings.editorDelete,
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
+                        },
+                            size = IconButtonSize.Small,
+                            hierarchy = ButtonHierarchy.Tertiary,
+                            intent = ButtonIntent.Critical,
+                        )
                     }
                 }
             }
         },
         confirmButton = {},
         dismissButton = {
-            GhostButton(onClick = onClose) { Text(Strings.cancelBtn) }
+            StandardButton(
+                text = Strings.cancelBtn,
+                onClick = onClose,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }
@@ -274,15 +333,21 @@ private fun SaveAsDialog(state: EditorState, onClose: () -> Unit) {
             )
         },
         confirmButton = {
-            GhostButton(
+            StandardButton(
+                text = Strings.editorSave,
                 onClick = {
                     state.saveProjectAs(name.trim().ifEmpty { "Untitled" })
                     onClose()
-                }
-            ) { Text(Strings.editorSave) }
+                },
+            )
         },
         dismissButton = {
-            GhostButton(onClick = onClose) { Text(Strings.cancelBtn) }
+            StandardButton(
+                text = Strings.cancelBtn,
+                onClick = onClose,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }
@@ -357,27 +422,34 @@ private fun ExportDialog(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (canRegister) {
                     EditorTooltip(Strings.editorTipRegister) {
-                        GhostButton(
-                            enabled = issues.isEmpty(),
+                        StandardButton(
+                            text = Strings.editorRegisterBuild,
                             onClick = {
                                 state.registerIntoBuild()?.let(onRegistered)
-                            }
-                        ) { Text(Strings.editorRegisterBuild) }
+                            },
+                            enabled = issues.isEmpty(),
+                        )
                     }
                 }
-                GhostButton(
-                    enabled = issues.isEmpty(),
+                StandardButton(
+                    text = Strings.editorExportChoose,
                     onClick = {
                         val suggested = "style${state.spec.id}_${StyleSpecStorage.slugify(state.spec.name)}.json"
                         pickers.saveFile(Strings.editorExportTitle, suggested)?.let { target ->
                             if (state.exportTo(target)) onExported(target.name)
                         }
-                    }
-                ) { Text(Strings.editorExportChoose) }
+                    },
+                    enabled = issues.isEmpty(),
+                )
             }
         },
         dismissButton = {
-            GhostButton(onClick = onClose) { Text(Strings.cancelBtn) }
+            StandardButton(
+                text = Strings.cancelBtn,
+                onClick = onClose,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }
