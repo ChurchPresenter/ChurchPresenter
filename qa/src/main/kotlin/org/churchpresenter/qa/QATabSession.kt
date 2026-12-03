@@ -1,5 +1,6 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
@@ -41,7 +42,6 @@ import org.churchpresenter.strings.generated.resources.qa_session_name_label
 import org.churchpresenter.strings.generated.resources.qa_session_option
 import org.churchpresenter.strings.generated.resources.qa_start_session
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -104,7 +104,7 @@ internal fun QATabScope.NewSessionDialog() {
         onDismissRequest = { showNewSessionDialog = false },
         title = { Text(stringResource(Res.string.qa_new_session)) },
         text = {
-            SettingsTextField(
+            TextField(
                 value = name,
                 onValueChange = { name = it },
                 label = stringResource(Res.string.qa_session_name_label),
@@ -113,7 +113,6 @@ internal fun QATabScope.NewSessionDialog() {
                     if (enter && event.type == KeyEventType.KeyDown) start()
                     enter
                 },
-                fillWidth = true,
             )
         },
         confirmButton = {
