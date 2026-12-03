@@ -477,7 +477,6 @@ private fun AtemUploadSwitches(atem: AtemSettings, update: (AtemSettings.() -> A
         label = stringResource(Res.string.atem_downstream_keyer),
         supporting = stringResource(Res.string.atem_downstream_keyer_hint),
         modifier = Modifier.fillMaxWidth().guideTarget(GuideTargets.ATEM_DSK_SWITCH),
-        spacing = 12.dp,
     )
 
     Spacer(Modifier.height(8.dp))
@@ -489,7 +488,6 @@ private fun AtemUploadSwitches(atem: AtemSettings, update: (AtemSettings.() -> A
         label = stringResource(Res.string.atem_quick_upload),
         supporting = stringResource(Res.string.atem_quick_upload_hint),
         modifier = Modifier.fillMaxWidth(),
-        spacing = 12.dp,
     )
 
     Spacer(Modifier.height(8.dp))
@@ -501,7 +499,6 @@ private fun AtemUploadSwitches(atem: AtemSettings, update: (AtemSettings.() -> A
         label = stringResource(Res.string.atem_golive_key),
         supporting = stringResource(Res.string.atem_golive_key_hint),
         modifier = Modifier.fillMaxWidth(),
-        spacing = 12.dp,
     )
 }
 
