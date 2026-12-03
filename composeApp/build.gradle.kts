@@ -401,6 +401,28 @@ compose.desktop {
             // does belong to the build, and is guarded on the build machine being a Mac.
             jvmArgs("-Xdock:name=Church Presenter")
         }
+        if (osName.contains("win")) {
+            // The class-data-sharing archive the app builds for itself on the user's PC (StartupArchive,
+            // after the first frame and a minute up). The launcher can only name a literal path: its
+            // config expands $APPDIR and $ROOTDIR and no environment variable, and a missing file is
+            // ignored (-Xshare:auto), so the first launch of a version starts at normal speed. The
+            // version is in the name so that an upgrade never meets the old archive. Forward slashes:
+            // the launcher drops a backslash from an option's value (`C:\ProgramData` reads back as
+            // `C:ProgramData`), and the JVM takes either on Windows. The archive has a folder of its own
+            // (the app makes it closed to other users: ArchiveTrust); `ChurchPresenter` itself is shared.
+            jvmArgs("-XX:SharedArchiveFile=C:/ProgramData/ChurchPresenter/startup/app-${appVersion()}.jsa")
+            // C2 starts ten times later (the HotSpot defaults are 5000 / 600 / 15000 / 40000). Measured in
+            // issue #1117, round 6, at 4 and at 2 cores: the C2 compiler threads no longer compete with the
+            // startup path for the CPU, so first frame arrives sooner on a small machine. The cost is that
+            // hot code stays in C1 code for longer; round 7 checks that against the render benchmark, a soak
+            // run and the first 60 seconds after launch.
+            jvmArgs(
+                "-XX:Tier4InvocationThreshold=50000",
+                "-XX:Tier4MinInvocationThreshold=6000",
+                "-XX:Tier4CompileThreshold=150000",
+                "-XX:Tier4BackEdgeThreshold=400000",
+            )
+        }
 
         buildTypes.release.proguard {
             isEnabled.set(false)
@@ -853,3 +875,7 @@ afterEvaluate {
 // ffmpeg and the OMT libraries, fetched against pinned digests and signed, and the check that the
 // JDK jpackage bundles is self-contained.
 apply(plugin = "cp.app-natives")
+
+// The class-data-sharing archive the Windows installers ship, to cut the class loading before the
+// first window (cds/app.classlist is its input).
+apply(plugin = "cp.app-cds")

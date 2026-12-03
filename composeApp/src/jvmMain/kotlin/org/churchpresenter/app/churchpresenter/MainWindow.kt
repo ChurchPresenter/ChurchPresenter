@@ -84,6 +84,7 @@ import org.churchpresenter.sharedui.composables.LocalWentLive
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.schedule.LocalOpenCalendar
 import org.churchpresenter.diagnostics.StartupProbe
+import org.churchpresenter.diagnostics.StartupTimeline
 import kotlin.system.exitProcess
 import org.churchpresenter.sharedui.guide.LocalSpotlightHost
 import androidx.compose.foundation.layout.BoxScope
@@ -95,6 +96,7 @@ private const val SPLASH_LIMIT_MS = 60_000L
 @Composable
 internal fun AppRootState.StartupEffect() {
     LaunchedEffect(Unit) {
+        StartupTimeline.mark("startup effect running (first composition done)")
         beginStartupPrompts()
         // The window comes first. Nothing below is needed to draw it: the server and its preloaded
         // data serve phones, and the JavaFX toolkit drives nothing the window shows.
@@ -256,8 +258,13 @@ private fun AppRootState.MainWindow(
             window.minimumSize = scaledMainWindowMinimum(uiScale, screenMaxUiScale(window))
         }
         LaunchedEffect(Unit) {
+            // The window exists and its content has been composed once; the frame is still to be drawn.
+            StartupTimeline.mark("main window created, its content composed")
             // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
             withFrameNanos { }
+            StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
+            StartupTimeline.finish()
+            StartupArchiveRunner.firstFrameDrawn()
             StartupProbe.firstFrame(exit = { exitProcess(0) })
             // UI stalls count from shortly after this: a first launch stalls while it loads.
             uiStallReporter.firstFrame()
