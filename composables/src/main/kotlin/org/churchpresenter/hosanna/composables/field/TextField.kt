@@ -1,5 +1,9 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.runtime.Immutable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -89,6 +93,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param keyboardOptions passed to the text input.
  * @param keyboardActions passed to the text input.
  * @param visualTransformation changes how the text is drawn, such as hiding a password.
+ * @param trailing an optional control after the text, such as a copy or show button.
  */
 @Composable
 fun TextField(
@@ -111,60 +116,166 @@ fun TextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    TextFieldFrame(
+        text = value,
+        onClear = { onValueChange("") },
+        modifier = modifier,
+        interactionSource = interactionSource,
+        look = FieldLook(
+            label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
+            maxLength, enabled, readOnly, trailing,
+        ),
+    ) { fieldModifier, textStyle, cursor, decoration ->
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = fieldModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            singleLine = !multiline,
+            cursorBrush = cursor,
+            interactionSource = interactionSource,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
+            decorationBox = decoration,
+        )
+    }
+}
+
+/**
+ * [TextField] for a caller that places the cursor or the selection itself — a field that starts with
+ * text in it and is typed after it, say. The parameters are [TextField]'s.
+ */
+@Composable
+fun TextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    label: String? = null,
+    placeholder: String? = null,
+    multiline: Boolean = false,
+    leadingIcon: Painter? = null,
+    suffix: String? = null,
+    clearContentDescription: String? = null,
+    helper: String? = null,
+    error: String? = null,
+    invalid: Boolean = false,
+    maxLength: Int? = null,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    TextFieldFrame(
+        text = value.text,
+        onClear = { onValueChange(TextFieldValue("")) },
+        modifier = modifier,
+        interactionSource = interactionSource,
+        look = FieldLook(
+            label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
+            maxLength, enabled, readOnly, trailing,
+        ),
+    ) { fieldModifier, textStyle, cursor, decoration ->
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = fieldModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            singleLine = !multiline,
+            cursorBrush = cursor,
+            interactionSource = interactionSource,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
+            decorationBox = decoration,
+        )
+    }
+}
+
+/** What a [TextField] shows around its text, the same for both overloads. */
+@Immutable
+internal class FieldLook(
+    val label: String? = null,
+    val placeholder: String? = null,
+    val multiline: Boolean = false,
+    val leadingIcon: Painter? = null,
+    val suffix: String? = null,
+    val clearContentDescription: String? = null,
+    val helper: String? = null,
+    val error: String? = null,
+    val invalid: Boolean = false,
+    val maxLength: Int? = null,
+    val enabled: Boolean = true,
+    val readOnly: Boolean = false,
+    val trailing: (@Composable () -> Unit)? = null,
+)
+
+@Composable
+internal fun TextFieldFrame(
+    text: String,
+    onClear: () -> Unit,
+    modifier: Modifier,
+    interactionSource: MutableInteractionSource,
+    look: FieldLook,
+    editor: @Composable (Modifier, TextStyle, Brush, @Composable (@Composable () -> Unit) -> Unit) -> Unit,
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val focused by interactionSource.collectIsFocusedAsState()
-    val overLimit = isOverLimit(value, maxLength)
+    val overLimit = isOverLimit(text, look.maxLength)
     val colors = AppTheme.colors.fieldColors(
-        fieldState(enabled, readOnly, hovered, focused),
-        error = error != null || invalid || overLimit,
+        fieldState(look.enabled, look.readOnly, hovered, focused),
+        error = look.error != null || look.invalid || overLimit,
     )
     val spec = tween<Color>(FieldDefaults.TRANSITION_MILLIS, easing = EaseOut)
     val container by animateColorAsState(colors.container, spec)
     val border by animateColorAsState(colors.border, spec)
     val shape = AppTheme.shapes.m
     val typography = AppTheme.typography
-    val clear = showClear(clearContentDescription != null, value, enabled && !readOnly, hovered || focused)
+    val multiline = look.multiline
+    val clear = showClear(
+        look.clearContentDescription != null, text, look.enabled && !look.readOnly, hovered || focused,
+    )
     Column(modifier) {
-        Box(Modifier.fillMaxWidth().hoverable(interactionSource, enabled)) {
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier
+        Box(Modifier.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
+            val fieldModifier = Modifier
                 .fillMaxWidth()
                 .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)
                 .background(container, shape)
                 .then(
-                    if (readOnly) {
+                    if (look.readOnly) {
                         Modifier.dashedBorder(border, FieldDefaults.Border, AppRadius.M)
                     } else {
                         Modifier.border(FieldDefaults.Border, border, shape)
                     },
                 )
-                .then(fieldHeight(multiline, label != null))
+                .then(fieldHeight(multiline, look.label != null))
                 .padding(
                     horizontal = FieldDefaults.HorizontalPadding,
                     vertical = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
-                ),
-            enabled = enabled,
-            readOnly = readOnly,
-            textStyle = typography.body.copy(color = colors.value),
-            singleLine = !multiline,
-            cursorBrush = SolidColor(colors.caret),
-            interactionSource = interactionSource,
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            visualTransformation = visualTransformation,
-            decorationBox = { inner ->
+                )
+            editor(
+                fieldModifier,
+                typography.body.copy(color = colors.value),
+                SolidColor(colors.caret),
+            ) { inner ->
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(FieldDefaults.IconGap),
                     verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
                 ) {
-                    leadingIcon?.let { FieldGlyph(it, colors.icon, FieldDefaults.Icon) }
+                    look.leadingIcon?.let { FieldGlyph(it, colors.icon, FieldDefaults.Icon) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                        if (label != null) {
+                        if (look.label != null) {
                             BasicText(
-                                label.asOverline(),
+                                look.label.asOverline(),
                                 style = typography.overline.copy(color = colors.label),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -172,20 +283,24 @@ fun TextField(
                             Spacer(Modifier.height(FieldDefaults.LabelGap))
                         }
                         Box {
-                            if (value.isEmpty() && placeholder != null) {
-                                BasicText(placeholder, style = typography.body.copy(color = colors.icon), maxLines = 1)
+                            if (text.isEmpty() && look.placeholder != null) {
+                                BasicText(
+                                    look.placeholder,
+                                    style = typography.body.copy(color = colors.icon),
+                                    maxLines = 1,
+                                )
                             }
                             inner()
                         }
                     }
-                    suffix?.let { BasicText(it, style = typography.caption.copy(color = colors.icon)) }
+                    look.suffix?.let { BasicText(it, style = typography.caption.copy(color = colors.icon)) }
+                    look.trailing?.invoke()
                     if (clear) Spacer(Modifier.width(FieldDefaults.ClearCircle))
                 }
-            },
-        )
+            }
             if (clear) {
                 ClearButton(
-                    contentDescription = clearContentDescription.orEmpty(),
+                    contentDescription = look.clearContentDescription.orEmpty(),
                     tint = colors.icon,
                     modifier = Modifier
                         .align(if (multiline) Alignment.TopEnd else Alignment.CenterEnd)
@@ -193,10 +308,11 @@ fun TextField(
                             end = FieldDefaults.HorizontalPadding,
                             top = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
                         ),
-                ) { onValueChange("") }
+                    onClear = onClear,
+                )
             }
         }
-        Supporting(value, helper, error, maxLength, enabled)
+        Supporting(text, look.helper, look.error, look.maxLength, look.enabled)
     }
 }
 
