@@ -6,6 +6,9 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.foundation.layout.width
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -102,7 +105,6 @@ import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.strings.generated.resources.tune
 import org.churchpresenter.strings.generated.resources.author
 import org.churchpresenter.strings.generated.resources.composer
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
@@ -332,23 +334,24 @@ private fun SongListScope.SongSearchBar() {
         SongSearchField(Modifier.weight(1f).guideTarget(GuideTargets.SONG_SEARCH))
 
         if (songbooks.size > 1) {
-            DropdownSelector(
+            Dropdown(
+                entries = songbookOptions.map { MenuEntry.Item(key = it, label = it) },
+                selectedKey = selectedSongbook.ifEmpty { allSongBooksText },
+                onSelect = { onSongbookChange(it) },
+                modifier = Modifier.width(150.dp),
                 label = stringResource(Res.string.song_book),
-                items = songbookOptions,
-                selected = selectedSongbook.ifEmpty { allSongBooksText },
-                onSelectedChange = { onSongbookChange(it) }
             )
         }
 
-        DropdownSelector(
-            label = stringResource(Res.string.filter),
-            modifier = Modifier.guideTarget(GuideTargets.SONG_SEARCH_FILTER),
-            items = filterTypes,
-            selected = filterTypeDisplayMap[filterType] ?: containsText,
-            onSelectedChange = { displayText ->
+        Dropdown(
+            entries = filterTypes.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = filterTypeDisplayMap[filterType] ?: containsText,
+            onSelect = { displayText ->
                 val internalKey = filterTypeMap[displayText] ?: Constants.CONTAINS
                 onFilterTypeChange(internalKey)
-            }
+            },
+            modifier = Modifier.width(120.dp).guideTarget(GuideTargets.SONG_SEARCH_FILTER),
+            label = stringResource(Res.string.filter),
         )
 
         // Hidden rebuild: 3 rapid clicks on the search button force-reloads songs from disk
