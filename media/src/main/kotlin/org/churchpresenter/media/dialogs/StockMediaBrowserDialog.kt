@@ -88,7 +88,6 @@ import org.churchpresenter.strings.generated.resources.stock_photo_source_pixaba
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.media.data.StockMediaClient
 import org.churchpresenter.media.viewmodel.StockDownloadError
 import org.churchpresenter.media.viewmodel.StockMediaViewModel
@@ -497,16 +496,14 @@ private fun ApiKeyField(
     val getKeyStr = stringResource(Res.string.stock_photo_get_key)
     val hintStr = stringResource(Res.string.stock_photo_get_key_hint)
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        SettingsTextField(
+        TextField(
             value = value,
             onValueChange = onValueChange,
             label = label,
             modifier = Modifier.weight(1f),
-            fillWidth = true,
-            singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-            trailingIcon = {
+            trailing = {
                 IconButton(
                     icon = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                     contentDescription = stringResource(
