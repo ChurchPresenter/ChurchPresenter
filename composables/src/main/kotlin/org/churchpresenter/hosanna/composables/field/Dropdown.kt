@@ -41,6 +41,9 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
@@ -145,7 +148,9 @@ fun Dropdown(
                         if (interactive) {
                             Modifier.clickable(interactionSource, null, role = Role.DropdownList) { open() }
                         } else {
-                            Modifier.focusable(enabled, interactionSource)
+                            Modifier
+                                .focusable(enabled, interactionSource)
+                                .semantics(mergeDescendants = true) { if (!enabled) disabled() }
                         },
                     )
                     .padding(horizontal = FieldDefaults.HorizontalPadding),
@@ -154,13 +159,19 @@ fun Dropdown(
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
                     if (label != null) {
-                        BasicText(label.asOverline(), style = typography.overline.copy(color = colors.label))
+                        BasicText(
+                            label.asOverline(),
+                            style = typography.overline.copy(color = colors.label),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                         Spacer(Modifier.height(FieldDefaults.LabelGap))
                     }
                     BasicText(
                         value ?: placeholder.orEmpty(),
                         style = typography.body.copy(color = if (value != null) colors.value else colors.icon),
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 if (!readOnly) {
