@@ -37,6 +37,14 @@ class ScheduleViewModel(
     private val autoSaveIntervalMs: Long = AUTOSAVE_INTERVAL_MS,
     /** The folder Open and Save As start in -- the System settings' Schedules folder; blank for home. */
     internal val scheduleFolder: () -> String = { "" },
+    /**
+     * Returns once the key may be derived: the app passes the main window's first frame, so the
+     * ~100 ms of PBKDF2 does not compete with startup. The default returns at once. A save or open
+     * that comes first derives the key itself, as before (`ScheduleCipher.key` is a synchronized lazy).
+     */
+    private val warmCipherAfter: suspend () -> Unit = {},
+    /** The derivation itself; a test counts it. */
+    private val warmCipher: () -> Unit = ScheduleCipher::warm,
 ) {
     internal val _scheduleItems: SnapshotStateList<ScheduleItem> = mutableStateListOf()
     val scheduleItems: List<ScheduleItem> get() = _scheduleItems
@@ -110,8 +118,11 @@ class ScheduleViewModel(
         // after the installer has started overwriting the app's own files.
         shutdownHook = addGuardedShutdownHook("schedule") { scope.cancel() }
         // Opening and saving a schedule run on the event thread; the key they need is derived
-        // here, off it, so neither pays for it.
-        scope.launch { ScheduleCipher.warm() }
+        // here, off it, so neither pays for it -- once [warmCipherAfter] says startup is over.
+        scope.launch {
+            warmCipherAfter()
+            warmCipher()
+        }
         scope.launch {
             while (true) {
                 delay(autoSaveIntervalMs)

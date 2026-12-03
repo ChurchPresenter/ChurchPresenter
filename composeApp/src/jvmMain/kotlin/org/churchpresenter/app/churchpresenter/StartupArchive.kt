@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import kotlinx.coroutines.CompletableDeferred
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.diagnostics.StartupTimeline
 import org.churchpresenter.settings.utils.AppDataDir
@@ -353,9 +354,16 @@ internal fun runDump(archive: StartupArchive, env: DumpEnvironment) {
 internal object StartupArchiveRunner : DumpEnvironment {
     private const val REPORT_LABEL = "startup archive"
     private val firstFrame = CountDownLatch(1)
+    private val firstFrameSignal = CompletableDeferred<Unit>()
 
     /** The main window drew its first frame. */
-    fun firstFrameDrawn() = firstFrame.countDown()
+    fun firstFrameDrawn() {
+        firstFrame.countDown()
+        firstFrameSignal.complete(Unit)
+    }
+
+    /** Returns once the first frame is drawn, without holding a thread; cancellable. Not Windows-only. */
+    suspend fun awaitFirstFrameDrawn() = firstFrameSignal.await()
 
     /** Whether to run for this launch; says so in the report when a Store package is why not. */
     internal fun shouldRun(

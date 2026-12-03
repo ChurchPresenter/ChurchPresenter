@@ -71,6 +71,7 @@ internal class MainDesktopViewModels(
     val scheduleViewModel = ScheduleViewModel(
         onScheduleChanged = { items -> publish.value.onScheduleChanged?.invoke(items) },
         scheduleFolder = { settings.value.scheduleStorageDirectory },
+        warmCipherAfter = StartupArchiveRunner::awaitFirstFrameDrawn,
     )
 
     /** Disposes them newest first, the order their separate disposal effects used to run in. */

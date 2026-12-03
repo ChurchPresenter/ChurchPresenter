@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -576,6 +577,7 @@ class StartupArchiveTest {
         StartupArchiveRunner.begin()
         StartupArchiveRunner.firstFrameDrawn()
         StartupArchiveRunner.awaitFirstFrame()
+        runBlocking { StartupArchiveRunner.awaitFirstFrameDrawn() }
         StartupArchiveRunner.pause(0)
         StartupArchiveRunner.report(ArchiveInspection(ArchiveState.ABSENT))
         StartupArchiveRunner.onProcessEnd(Long.MAX_VALUE) { error("no such process") }

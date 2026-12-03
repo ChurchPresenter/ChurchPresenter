@@ -441,6 +441,11 @@ The Windows app builds its own class-data-sharing archive on the user's PC; the 
   move and force-deletes the temporary file on failure. It is a process of its own, so
   closing the app does not stop it. Start-up deletes other versions' archives, stamps, locks, temporary files
   and markers.
+- **C2 delay (Windows launcher).** The launcher also carries `-XX:Tier4InvocationThreshold=50000`,
+  `-XX:Tier4MinInvocationThreshold=6000`, `-XX:Tier4CompileThreshold=150000` and
+  `-XX:Tier4BackEdgeThreshold=400000` (HotSpot's defaults ×10), in the same `os.name` gate in
+  `composeApp/build.gradle.kts`, so C2's compiler threads stay off the startup path on a small machine.
+  They appear in the report header's `jvm options`.
 - **Store (MSIX) installs** do nothing: a write to ProgramData from a packaged app is not verified, and the
   report says so. **Not off Windows**, and not when the launcher named no archive (an IDE or Gradle run).
 - **Refresh the class list** after a large change to what the app loads before its first window: run a

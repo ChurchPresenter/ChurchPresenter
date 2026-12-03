@@ -409,6 +409,17 @@ compose.desktop {
             // `C:ProgramData`), and the JVM takes either on Windows. The archive has a folder of its own
             // (the app makes it closed to other users: ArchiveTrust); `ChurchPresenter` itself is shared.
             jvmArgs("-XX:SharedArchiveFile=C:/ProgramData/ChurchPresenter/startup/app-${appVersion()}.jsa")
+            // C2 starts ten times later (the HotSpot defaults are 5000 / 600 / 15000 / 40000). Measured in
+            // issue #1117, round 6, at 4 and at 2 cores: the C2 compiler threads no longer compete with the
+            // startup path for the CPU, so first frame arrives sooner on a small machine. The cost is that
+            // hot code stays in C1 code for longer; round 7 checks that against the render benchmark, a soak
+            // run and the first 60 seconds after launch.
+            jvmArgs(
+                "-XX:Tier4InvocationThreshold=50000",
+                "-XX:Tier4MinInvocationThreshold=6000",
+                "-XX:Tier4CompileThreshold=150000",
+                "-XX:Tier4BackEdgeThreshold=400000",
+            )
         }
 
         buildTypes.release.proguard {

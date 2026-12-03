@@ -37,6 +37,11 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
   and a "Left off" bar under it once it does not. The app answers it from `PresenterManager`
   (`scheduleRowOnAir` in `OnAirState.kt`): the same song, verse or range, picture, deck, clip,
   page, scene, preset or word. The default says no.
+- **`warmCipherAfter`** (#1117): returns once the `.cps` key may be derived. The app passes the main
+  window's first frame (`StartupArchiveRunner.awaitFirstFrameDrawn`), so PBKDF2 does not compete with
+  startup; the default returns at once. A save, open or autosave restore that comes first derives the key
+  itself (`ScheduleCipher.key` is a synchronized lazy), so nothing is wrong, only no faster.
+  `warmCipher` is the derivation, which a test counts.
 - **`ScheduleViewModel(autoSaveIntervalMs = …)`** is defaulted, so the app never passes it. Tests
   shorten it to drive the autosave loop.
 
