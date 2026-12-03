@@ -1,5 +1,7 @@
 package org.churchpresenter.web.tabs
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
@@ -21,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -201,17 +202,12 @@ private fun WebTabScope.WebUrlBar(modifier: Modifier) {
             )
         }
         if (urlInput.isNotEmpty() && urlInput != "https://") {
-            KeyIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.web_clear_url),
                 onClick = { urlInput = "" },
-                modifier = Modifier.size(30.dp)
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.web_clear_url),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -390,14 +386,12 @@ private fun WebTabScope.WebTypeToPage() {
                 )
             }
             if (typeBuffer.isNotEmpty()) {
-                KeyIconButton(onClick = { typeBuffer = "" }, modifier = Modifier.size(30.dp)) {
-                    Icon(
-                        painter = painterResource(IconRes.drawable.ic_close),
-                        contentDescription = stringResource(Res.string.web_clear_typed_text),
-                        modifier = Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.web_clear_typed_text),
+                    onClick = { typeBuffer = "" },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         }
         TooltipIconButton(
