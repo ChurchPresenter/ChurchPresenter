@@ -5,6 +5,8 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
@@ -35,7 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
@@ -80,7 +81,6 @@ import org.churchpresenter.strings.generated.resources.previous_image
 import org.churchpresenter.strings.generated.resources.transition_duration
 import org.churchpresenter.strings.generated.resources.unit_s
 import org.churchpresenter.strings.generated.resources.unit_ms
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.OutputScaleMode
@@ -482,11 +482,12 @@ private fun PicturesTabScope.PicturesAnimationDropdown(viewModel: PicturesViewMo
         Constants.ANIMATION_NONE -> noneText
         else -> crossfadeText
     }
-    DropdownSelector(
-        label = stringResource(Res.string.animation_type),
-        items = listOf(crossfadeText, fadeText, slideLeftText, slideRightText, noneText),
-        selected = currentAnimationLabel,
-        onSelectedChange = { selected ->
+    Dropdown(
+        entries = listOf(crossfadeText, fadeText, slideLeftText, slideRightText, noneText).map {
+            MenuEntry.Item(key = it, label = it)
+        },
+        selectedKey = currentAnimationLabel,
+        onSelect = { selected ->
             viewModel.animationType = when (selected) {
                 fadeText -> AnimationType.FADE
                 slideLeftText -> AnimationType.SLIDE_LEFT
@@ -504,6 +505,8 @@ private fun PicturesTabScope.PicturesAnimationDropdown(viewModel: PicturesViewMo
                 }
                 s.copy(pictureSettings = s.pictureSettings.copy(animationType = newType))
             }
-        }
+        },
+        modifier = Modifier.width(150.dp),
+        label = stringResource(Res.string.animation_type),
     )
 }

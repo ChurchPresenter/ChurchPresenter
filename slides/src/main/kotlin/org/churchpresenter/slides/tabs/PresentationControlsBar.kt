@@ -1,5 +1,7 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -71,7 +73,6 @@ import org.churchpresenter.strings.generated.resources.slide_counter_with_hidden
 import org.churchpresenter.strings.generated.resources.transition_duration
 import org.churchpresenter.strings.generated.resources.unit_ms
 import org.churchpresenter.strings.generated.resources.unit_s
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.settings.utils.Constants
@@ -454,11 +455,12 @@ private fun PresentationTabScope.PresentationAnimationDropdown(viewModel: Presen
         Constants.ANIMATION_NONE -> noneText
         else -> crossfadeText
     }
-    DropdownSelector(
-        label = stringResource(Res.string.animation_type),
-        items = listOf(crossfadeText, fadeText, slideLeftText, slideRightText, noneText),
-        selected = currentAnimationLabel,
-        onSelectedChange = { selected ->
+    Dropdown(
+        entries = listOf(crossfadeText, fadeText, slideLeftText, slideRightText, noneText).map {
+            MenuEntry.Item(key = it, label = it)
+        },
+        selectedKey = currentAnimationLabel,
+        onSelect = { selected ->
             viewModel.animationType = when (selected) {
                 fadeText -> AnimationType.FADE
                 slideLeftText -> AnimationType.SLIDE_LEFT
@@ -475,6 +477,8 @@ private fun PresentationTabScope.PresentationAnimationDropdown(viewModel: Presen
                     else -> Constants.ANIMATION_CROSSFADE
                 }))
             }
-        }
+        },
+        modifier = Modifier.width(150.dp),
+        label = stringResource(Res.string.animation_type),
     )
 }
