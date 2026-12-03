@@ -1,5 +1,6 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,7 +60,6 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -347,7 +347,10 @@ private fun DateField(
                 maxLines = 1,
             )
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             MonthPane(
                 month = month,
                 selected = date,
