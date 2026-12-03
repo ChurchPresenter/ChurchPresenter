@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,7 +39,6 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /** The style the field draws its current value in. Shared with [rememberDropdownWidthFor] so a width
  *  measured for a set of options matches the text that will actually be drawn in it. */
@@ -145,18 +145,17 @@ fun DropdownSettingsField(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        AppDropdownMenu(
+        Menu(
             expanded = expanded,
-            onDismissRequest = { expanded = false },
-            containerColor = MaterialTheme.colorScheme.surface
+            onDismiss = { expanded = false },
         ) {
             options.forEach { option ->
-                DropdownMenuItem(
-                    text = { Text(option, style = MaterialTheme.typography.bodySmall) },
+                MenuItem(
+                    label = option,
                     onClick = {
                         onValueChange(option)
                         expanded = false
-                    }
+                    },
                 )
             }
         }
