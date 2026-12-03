@@ -120,7 +120,7 @@ class RowActionsDialogContentTest {
         listOf(ActionKind.OBS_SCENE, ActionKind.COMPANION, ActionKind.LOWER_THIRD).forEach { kind ->
             onNodeWithTag(ROW_ACTIONS_ADD_TAG).performClick()
             waitForIdle()
-            onNodeWithTag(addActionKindTag(kind)).performClick()
+            onNodeWithTag(addActionKindTag(kind)).performScrollTo().performClick()
             waitForIdle()
         }
         assertEquals(
