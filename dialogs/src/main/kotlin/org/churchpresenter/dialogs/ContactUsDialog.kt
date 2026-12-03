@@ -271,7 +271,7 @@ fun ContactUsDialogContent(
                     TextField(
                         value = message,
                         onValueChange = onMessageChange,
-                        modifier = Modifier.fillMaxWidth().height(MESSAGE_HEIGHT),
+                        modifier = Modifier.fillMaxWidth(),
                         label = stringResource(Res.string.contact_message_label),
                         multiline = true,
                     )
@@ -307,5 +307,3 @@ private fun FieldLabel(text: String) {
 private fun TypePill(label: String, selected: Boolean, onClick: () -> Unit) {
     FilterChip(label = label, selected = selected, onSelectedChange = { onClick() })
 }
-
-private val MESSAGE_HEIGHT = 160.dp
