@@ -16,7 +16,6 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -380,26 +379,12 @@ private fun DropdownPicker(
 
 @Composable
 private fun PresetButton(label: String, active: Boolean, onClick: () -> Unit) {
-    val contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)
-    if (active) {
-        RaisedButton(
-            shape = AppShape(PILL_CORNER_PERCENT),
-            onClick = onClick,
-            contentPadding = contentPadding,
-            modifier = Modifier.height(32.dp)
-        ) {
-            Text(label, style = MaterialTheme.typography.labelSmall)
-        }
-    } else {
-        KeyButton(
-            shape = AppShape(PILL_CORNER_PERCENT),
-            onClick = onClick,
-            contentPadding = contentPadding,
-            modifier = Modifier.height(32.dp)
-        ) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
+    StandardButton(
+        text = label,
+        onClick = onClick,
+        hierarchy = if (active) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+        intent = if (active) ButtonIntent.Default else ButtonIntent.Neutral,
+    )
 }
 
 private const val LAST_HOUR = 23
@@ -416,5 +401,3 @@ internal const val REPORT_YEAR_TAG = "reportYear"
 internal const val REPORT_SONGBOOK_TAG = "reportSongbook"
 
 internal const val REPORT_BIBLE_TAG = "reportBible"
-
-private const val PILL_CORNER_PERCENT = 50

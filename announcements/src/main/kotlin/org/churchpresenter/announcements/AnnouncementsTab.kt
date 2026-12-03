@@ -64,7 +64,7 @@ import androidx.compose.material3.LocalContentColor
 import org.churchpresenter.sharedui.composables.DragHandle
 
 internal val ANNOUNCEMENT_STEP_KEY_HEIGHT = 20.dp
-internal val ANNOUNCEMENT_TRANSPARENT_KEY_PADDING = 10.dp
+internal val ANNOUNCEMENT_TRANSPARENT_KEY_PADDING = 14.dp
 internal val ANNOUNCEMENT_MIN_BACKGROUND_FIELD_WIDTH = 150.dp
 
 /** The preview, fitted to the output's shape inside the right panel. */

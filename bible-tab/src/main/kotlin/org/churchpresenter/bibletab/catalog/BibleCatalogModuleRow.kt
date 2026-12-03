@@ -3,7 +3,6 @@ package org.churchpresenter.bibletab.catalog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.animation.animateColorAsState
@@ -20,14 +19,10 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,6 +48,13 @@ import org.churchpresenter.bibleformats.catalog.BibleModule
 import org.churchpresenter.bibleformats.catalog.InstallPhase
 import org.churchpresenter.bibleformats.catalog.Testament
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.icons.generated.resources.ic_download
+import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val BADGE_CHARS = 3
 
@@ -178,32 +180,20 @@ private fun ModuleRowAction(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        isInstalled -> KeyButton(
+        isInstalled -> StandardButton(
+            text = stringResource(Res.string.bible_catalog_redownload),
             onClick = onInstall,
+            icon = painterResource(IconRes.drawable.ic_refresh),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
             enabled = !anyInstallRunning,
-            shape = AppShape(6.dp),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-        ) {
-            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = stringResource(Res.string.bible_catalog_redownload),
-                style = MaterialTheme.typography.labelMedium
-            )
-        }
-        else -> RaisedButton(
+        )
+        else -> StandardButton(
+            text = stringResource(Res.string.bible_catalog_download),
             onClick = onInstall,
+            icon = painterResource(IconRes.drawable.ic_download),
             enabled = !anyInstallRunning,
-            shape = AppShape(6.dp),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-        ) {
-            Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = stringResource(Res.string.bible_catalog_download),
-                style = MaterialTheme.typography.labelMedium
-            )
-        }
+        )
     }
 }
 
