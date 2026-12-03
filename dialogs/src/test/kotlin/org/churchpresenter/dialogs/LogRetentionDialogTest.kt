@@ -75,6 +75,14 @@ class LogRetentionDialogTest {
     }
 
     @Test
+    fun `a key other than Escape leaves it open`() = dialog { result ->
+        onNode(isFocused()).performKeyInput { pressKey(Key.A) }
+        waitForIdle()
+
+        assertEquals(0, result.dismissed)
+    }
+
+    @Test
     fun `the dialog window shows the same sheet`() = dialog(days = 90, windowed = true) { result ->
         onNodeWithText("90 days").assertIsSelected()
         onNodeWithText("Forever").performClick()

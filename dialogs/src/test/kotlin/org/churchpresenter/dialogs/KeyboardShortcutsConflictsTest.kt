@@ -71,6 +71,13 @@ class KeyboardShortcutsConflictsTest {
     }
 
     @Test
+    fun `the filter counts a single conflict in the singular`() = runComposeUiTest {
+        setContent { MaterialTheme { ConflictsFilterChip(count = 1, selected = false, onClick = {}) } }
+
+        onNodeWithText("1 conflict").assertExists()
+    }
+
+    @Test
     fun `a clashing row names what already answers to the combination`() = dialog {
         show(ShortcutAction.MEDIA_MUTE)
         onNodeWithTag(shortcutChipTag(ShortcutAction.MEDIA_MUTE)).performScrollTo().performClick()
