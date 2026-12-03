@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -75,7 +77,6 @@ import org.churchpresenter.strings.generated.resources.timer_start
 import org.churchpresenter.strings.generated.resources.timer_reset
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyIntField
@@ -219,12 +220,12 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
     // Half each: sized to their labels, a long mode name left the format a sliver at the end.
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         ClockModeDropdown(source, onUpdate, Modifier.weight(1f))
-        DropdownSelector(
-            label = stringResource(Res.string.canvas_clock_format),
-            items = listOf(format24hLabel, format12hLabel),
-            selected = if (source.timeFormat == "12h") format12hLabel else format24hLabel,
-            onSelectedChange = { onUpdate(source.copy(timeFormat = if (it == format12hLabel) "12h" else "24h")) },
+        Dropdown(
+            entries = listOf(format24hLabel, format12hLabel).map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = if (source.timeFormat == "12h") format12hLabel else format24hLabel,
+            onSelect = { onUpdate(source.copy(timeFormat = if (it == format12hLabel) "12h" else "24h")) },
             modifier = Modifier.weight(1f),
+            label = stringResource(Res.string.canvas_clock_format),
         )
     }
     // Flowing, so a pair too long for the column puts the second box on a line of its own rather
@@ -322,16 +323,16 @@ private fun ClockModeDropdown(source: SceneSource.ClockSource, onUpdate: (SceneS
         ClockModes.COUNT_UP to stringResource(Res.string.canvas_clock_mode_count_up),
         ClockModes.TARGET_TIME to stringResource(Res.string.timer_mode_clock),
     )
-    DropdownSelector(
-        label = stringResource(Res.string.canvas_clock_mode),
-        items = modes.map { it.second },
-        selected = modes.firstOrNull { it.first == source.mode }?.second ?: modes.first().second,
-        onSelectedChange = { picked ->
+    Dropdown(
+        entries = modes.map { it.second }.map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = modes.firstOrNull { it.first == source.mode }?.second ?: modes.first().second,
+        onSelect = { picked ->
             val mode = modes.firstOrNull { it.second == picked }?.first ?: ClockModes.CLOCK
             TimerStateManager.reset(source.id, if (mode == ClockModes.COUNTDOWN) source.durationSeconds() else 0)
             onUpdate(source.copy(mode = mode))
         },
         modifier = modifier,
+        label = stringResource(Res.string.canvas_clock_mode),
     )
 }
 
@@ -503,11 +504,10 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
         urlLabel to "url", textLabel to "text", emailLabel to "email", phoneLabel to "phone",
         smsLabel to "sms", wifiLabel to "wifi", vcardLabel to "vcard"
     )
-    DropdownSelector(
-        label = stringResource(Res.string.canvas_qr_type),
-        items = typeOptions,
-        selected = typeMap[source.contentType] ?: "URL",
-        onSelectedChange = { newType ->
+    Dropdown(
+        entries = typeOptions.map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = typeMap[source.contentType] ?: "URL",
+        onSelect = { newType ->
             val type = reverseTypeMap[newType] ?: "url"
             val prefill = when (type) {
                 "url" -> "https://example.com"
@@ -520,7 +520,8 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
             }
             onUpdate(source.copy(contentType = type, content = if (type != "wifi") prefill else source.content))
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.canvas_qr_type),
     )
 
     if (source.contentType == "wifi") {
@@ -530,12 +531,12 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
         PropertyTextField(stringResource(Res.string.canvas_qr_wifi_password), source.wifiPassword) { v ->
             onUpdate(source.copy(wifiPassword = v))
         }
-        DropdownSelector(
+        Dropdown(
+            entries = listOf("WPA", "WPA2", "WPA3", "WEP", "None").map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = source.wifiEncryption,
+            onSelect = { onUpdate(source.copy(wifiEncryption = it)) },
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(Res.string.canvas_qr_wifi_encryption),
-            items = listOf("WPA", "WPA2", "WPA3", "WEP", "None"),
-            selected = source.wifiEncryption,
-            onSelectedChange = { onUpdate(source.copy(wifiEncryption = it)) },
-            modifier = Modifier.fillMaxWidth()
         )
         LabeledCheckbox(
             checked = source.wifiHidden,
@@ -570,11 +571,11 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
             label = stringResource(Res.string.canvas_qr_background)
         )
     }
-    DropdownSelector(
+    Dropdown(
+        entries = listOf("L", "M", "Q", "H").map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = source.errorCorrection,
+        onSelect = { onUpdate(source.copy(errorCorrection = it)) },
+        modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.canvas_qr_error_correction),
-        items = listOf("L", "M", "Q", "H"),
-        selected = source.errorCorrection,
-        onSelectedChange = { onUpdate(source.copy(errorCorrection = it)) },
-        modifier = Modifier.fillMaxWidth()
     )
 }

@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +55,6 @@ import org.churchpresenter.bible.Bible
 import androidx.compose.runtime.produceState
 import java.io.File
 import org.churchpresenter.bible.readTranslationTitle
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
@@ -114,12 +115,12 @@ internal fun BibleProperties(
     )
 
     if (bibleOptions.isNotEmpty()) {
-        DropdownSelector(
+        Dropdown(
+            entries = bibleOptions.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = selectedBibleFile,
+            onSelect = { selectedBibleFile = it },
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(Res.string.canvas_bible_version),
-            value = selectedBibleFile,
-            options = bibleOptions,
-            onValueChange = { selectedBibleFile = it },
-            modifier = Modifier.fillMaxWidth()
         )
     }
 
@@ -203,23 +204,25 @@ private fun BibleVersePicker(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            DropdownSelector(
-                label = stringResource(Res.string.book),
-                value = books.getOrElse(selectedBookIndex) { "" },
-                options = books.map { it to it },
-                onValueChange = { bookName ->
+            Dropdown(
+                entries = books.map { it to it }.map { MenuEntry.Item(key = it.first, label = it.second) },
+                selectedKey = books.getOrElse(selectedBookIndex) { "" },
+                onSelect = { bookName ->
                     val idx = books.indexOf(bookName)
                     if (idx >= 0) browser.loadChapter(idx, 1)
                 },
-                modifier = Modifier.weight(BOOK_WEIGHT)
+                modifier = Modifier.weight(BOOK_WEIGHT),
+                label = stringResource(Res.string.book),
             )
             if (chapterCount > 0) {
-                DropdownSelector(
+                Dropdown(
+                    entries = (1..chapterCount).map { it.toString() to it.toString() }.map {
+                        MenuEntry.Item(key = it.first, label = it.second)
+                    },
+                    selectedKey = selectedChapter.toString(),
+                    onSelect = { browser.loadChapter(selectedBookIndex, it.toIntOrNull() ?: 1) },
+                    modifier = Modifier.weight(1f),
                     label = stringResource(Res.string.chapter),
-                    value = selectedChapter.toString(),
-                    options = (1..chapterCount).map { it.toString() to it.toString() },
-                    onValueChange = { browser.loadChapter(selectedBookIndex, it.toIntOrNull() ?: 1) },
-                    modifier = Modifier.weight(1f)
                 )
             }
             if (verses.isNotEmpty()) {

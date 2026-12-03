@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Surface
@@ -79,7 +81,6 @@ import org.jetbrains.compose.resources.painterResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
@@ -178,12 +179,12 @@ internal fun ImageProperties(
     val scaleOptions = listOf(fitLabel, fillLabel, stretchLabel, noneLabel)
     val scaleMap = mapOf("FIT" to fitLabel, "FILL" to fillLabel, "STRETCH" to stretchLabel, "NONE" to noneLabel)
     val reverseMap = mapOf(fitLabel to "FIT", fillLabel to "FILL", stretchLabel to "STRETCH", noneLabel to "NONE")
-    DropdownSelector(
+    Dropdown(
+        entries = scaleOptions.map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = scaleMap[source.contentScale] ?: fitLabel,
+        onSelect = { onUpdate(source.copy(contentScale = reverseMap[it] ?: "FIT")) },
+        modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.canvas_scale),
-        items = scaleOptions,
-        selected = scaleMap[source.contentScale] ?: fitLabel,
-        onSelectedChange = { onUpdate(source.copy(contentScale = reverseMap[it] ?: "FIT")) },
-        modifier = Modifier.fillMaxWidth()
     )
 }
 

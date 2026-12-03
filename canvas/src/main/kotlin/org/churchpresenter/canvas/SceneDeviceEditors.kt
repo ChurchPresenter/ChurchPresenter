@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -52,7 +54,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.ndi.NdiSourceInfo
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
@@ -146,12 +147,12 @@ internal fun NdiProperties(
             modifier = Modifier.padding(vertical = 4.dp)
         )
     } else {
-        DropdownSelector(
+        Dropdown(
+            entries = names.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = source.sourceName,
+            onSelect = { chosen -> onUpdate(ndiSourceOn(source, discovered, chosen)) },
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(Res.string.canvas_ndi_source),
-            items = names,
-            selected = source.sourceName,
-            onSelectedChange = { chosen -> onUpdate(ndiSourceOn(source, discovered, chosen)) },
-            modifier = Modifier.fillMaxWidth()
         )
     }
 
@@ -246,17 +247,17 @@ internal fun CameraProperties(
 
     if (offered.isNotEmpty()) {
         val items = offered.map { it.displayName }
-        DropdownSelector(
-            label = stringResource(Res.string.canvas_camera_device),
-            items = items,
-            selected = selectedCameraName(offered, source),
-            onSelectedChange = { selected ->
+        Dropdown(
+            entries = items.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = selectedCameraName(offered, source),
+            onSelect = { selected ->
                 val device = offered.find { it.displayName == selected }
                 if (device != null) {
                     onUpdate(cameraSourceOn(source, device))
                 }
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(Res.string.canvas_camera_device),
         )
 
         // Only reachable for a source saved before displays were dropped from the list, or one
@@ -333,27 +334,26 @@ private fun DeckLinkInputSettings(
 
     if (connections.isNotEmpty()) {
         val connItems = connections.map { it.name }
-        DropdownSelector(
-            label = stringResource(Res.string.canvas_camera_connection),
-            items = connItems,
-            selected = selectedConnectionName(connections, source.videoConnection),
-            onSelectedChange = { selected ->
+        Dropdown(
+            entries = connItems.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = selectedConnectionName(connections, source.videoConnection),
+            onSelect = { selected ->
                 val conn = connections.find { it.name == selected }
                 if (conn != null) {
                     onUpdate(source.copy(videoConnection = conn.value))
                 }
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(Res.string.canvas_camera_connection),
         )
     }
 
     val autoLabel = stringResource(Res.string.canvas_camera_mode_auto)
     val modeItems = listOf(autoLabel) + modes.map { it.name }
-    DropdownSelector(
-        label = stringResource(Res.string.canvas_clock_mode),
-        items = modeItems,
-        selected = selectedModeName(modes, source.videoFormat, autoLabel),
-        onSelectedChange = { selected ->
+    Dropdown(
+        entries = modeItems.map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = selectedModeName(modes, source.videoFormat, autoLabel),
+        onSelect = { selected ->
             if (selected == autoLabel) {
                 onUpdate(source.copy(videoFormat = ""))
             } else {
@@ -363,7 +363,8 @@ private fun DeckLinkInputSettings(
                 }
             }
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.canvas_clock_mode),
     )
 }
 
@@ -383,11 +384,10 @@ private fun CameraFormatSettings(
 
     val autoLabel = stringResource(Res.string.canvas_camera_format_auto)
     val formatItems = listOf(autoLabel) + formats.map { it.displayName }
-    DropdownSelector(
-        label = stringResource(Res.string.canvas_camera_format),
-        items = formatItems,
-        selected = selectedFormatName(formats, source.videoFormat, autoLabel),
-        onSelectedChange = { selected ->
+    Dropdown(
+        entries = formatItems.map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = selectedFormatName(formats, source.videoFormat, autoLabel),
+        onSelect = { selected ->
             if (selected == autoLabel) {
                 onUpdate(source.copy(videoFormat = ""))
             } else {
@@ -397,7 +397,8 @@ private fun CameraFormatSettings(
                 }
             }
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.canvas_camera_format),
     )
 }
 
@@ -432,15 +433,15 @@ internal fun ScreenCaptureProperties(
     )
     val regionLabel = stringResource(Res.string.canvas_capture_mode_region)
     val windowLabel = stringResource(Res.string.canvas_capture_mode_window)
-    DropdownSelector(
-        label = stringResource(Res.string.canvas_capture_mode),
-        items = listOf(regionLabel, windowLabel),
-        selected = if (source.captureMode == "window") windowLabel else regionLabel,
-        onSelectedChange = {
+    Dropdown(
+        entries = listOf(regionLabel, windowLabel).map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = if (source.captureMode == "window") windowLabel else regionLabel,
+        onSelect = {
             val mode = if (it == windowLabel) "window" else "region"
             onUpdate(source.copy(captureMode = mode))
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.canvas_capture_mode),
     )
     if (source.captureMode == "window") {
         var windows by remember { mutableStateOf(listWindows()) }
@@ -453,16 +454,16 @@ internal fun ScreenCaptureProperties(
         )
 
         if (windowTitles.isNotEmpty()) {
-            DropdownSelector(
-                label = stringResource(Res.string.canvas_capture_mode_window),
-                items = windowTitles,
-                selected = if (source.windowTitle in windowTitles) source.windowTitle else windowTitles.first(),
-                onSelectedChange = { selected ->
+            Dropdown(
+                entries = windowTitles.map { MenuEntry.Item(key = it, label = it) },
+                selectedKey = if (source.windowTitle in windowTitles) source.windowTitle else windowTitles.first(),
+                onSelect = { selected ->
                     val win = windows.find { it.title == selected }
                     val idStr = if (win != null && win.id != 0L) "0x%x".format(win.id) else ""
                     onUpdate(source.copy(windowTitle = selected, windowId = idStr))
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                label = stringResource(Res.string.canvas_capture_mode_window),
             )
         }
     } else {
