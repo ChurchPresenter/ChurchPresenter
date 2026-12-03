@@ -1,5 +1,7 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.Box
@@ -33,7 +35,6 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_search
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.verse
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.elevationPalette
@@ -53,12 +54,12 @@ internal fun InScriptureBookDropdown(
 ) {
     val options = listOf("" to allBooksLabel) +
         availableBooks.map { it.toString() to (getBookName?.invoke(it) ?: "Book $it") }
-    DropdownSelector(
-        label = stringResource(Res.string.book),
-        value = selectedBookId?.toString() ?: "",
-        options = options,
-        onValueChange = { onSelect(it.toIntOrNull()) },
+    Dropdown(
+        entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = selectedBookId?.toString() ?: "",
+        onSelect = { onSelect(it.toIntOrNull()) },
         modifier = modifier,
+        label = stringResource(Res.string.book),
         enabled = enabled,
     )
 }
@@ -73,12 +74,12 @@ internal fun InScriptureChapterDropdown(
 ) {
     val options = listOf("" to allChaptersLabel) +
         availableChapters.map { it.toString() to it.toString() }
-    DropdownSelector(
-        label = stringResource(Res.string.chapter),
-        value = selectedChapter?.toString() ?: "",
-        options = options,
-        onValueChange = { onSelect(it.toIntOrNull()) },
+    Dropdown(
+        entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = selectedChapter?.toString() ?: "",
+        onSelect = { onSelect(it.toIntOrNull()) },
         modifier = modifier,
+        label = stringResource(Res.string.chapter),
     )
 }
 
@@ -92,12 +93,12 @@ internal fun InScriptureVerseDropdown(
 ) {
     val options = listOf("" to allVersesLabel) +
         availableVerses.map { it.toString() to it.toString() }
-    DropdownSelector(
-        label = stringResource(Res.string.verse),
-        value = selectedVerse?.toString() ?: "",
-        options = options,
-        onValueChange = { onSelect(it.toIntOrNull()) },
+    Dropdown(
+        entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = selectedVerse?.toString() ?: "",
+        onSelect = { onSelect(it.toIntOrNull()) },
         modifier = modifier,
+        label = stringResource(Res.string.verse),
     )
 }
 

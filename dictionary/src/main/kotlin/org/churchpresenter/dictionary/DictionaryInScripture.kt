@@ -102,6 +102,7 @@ internal fun InScriptureSection(
                     availableBooks = cardAvailableBooks,
                     getBookName = getBookName,
                     onSelect = onFilterCardsByBook,
+                    modifier = Modifier.weight(1f),
                 )
                 if (cardBookFilter != null && cardAvailableChapters.size > 1) {
                     InScriptureChapterDropdown(
@@ -109,6 +110,7 @@ internal fun InScriptureSection(
                         selectedChapter = cardChapterFilter,
                         availableChapters = cardAvailableChapters,
                         onSelect = onFilterCardsByChapter,
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
