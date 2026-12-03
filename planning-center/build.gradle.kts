@@ -20,6 +20,7 @@ dependencies {
     implementation(projects.sharedUi)
     implementation(projects.strings)
     implementation(projects.theme)
+    implementation(projects.composables)
     implementation(projects.coreModels)
     // The operator's primary Bible, which the scripture a plan names is read from.
     implementation(projects.bible)

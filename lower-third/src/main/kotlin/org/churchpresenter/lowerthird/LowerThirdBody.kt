@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -167,7 +167,8 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
             )
         }
 
-        RaisedButton(
+        StandardButton(
+            text = stringResource(Res.string.generate_lower_third),
             onClick = {
                 onOpenLottieGen(appSettings.streamingSettings.lowerThirdFolder) {
                     scope.launch { refreshKey++ }
@@ -177,10 +178,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 8.dp)
                 .guideTarget(GuideTargets.LOWER_THIRD_GENERATE),
-            shape = AppShape(8.dp)
-        ) {
-            Text(stringResource(Res.string.generate_lower_third), style = MaterialTheme.typography.labelMedium)
-        }
+        )
     }
 }
 
