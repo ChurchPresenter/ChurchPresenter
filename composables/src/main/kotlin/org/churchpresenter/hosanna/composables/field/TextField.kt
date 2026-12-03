@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.StateAlpha
@@ -162,7 +163,12 @@ fun TextField(
                     leadingIcon?.let { FieldGlyph(it, colors.icon, FieldDefaults.Icon) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
                         if (label != null) {
-                            BasicText(label.asOverline(), style = typography.overline.copy(color = colors.label))
+                            BasicText(
+                                label.asOverline(),
+                                style = typography.overline.copy(color = colors.label),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                             Spacer(Modifier.height(FieldDefaults.LabelGap))
                         }
                         Box {
