@@ -90,7 +90,6 @@ import org.churchpresenter.sharedui.composables.PropertyIntField
 import org.churchpresenter.sharedui.composables.PropertySlider
 import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.opacityLabel
@@ -279,16 +278,14 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
 private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSource) -> Unit) {
     var textValue by remember(source.text) { mutableStateOf(source.text) }
     var showTextDialog by remember { mutableStateOf(false) }
-    StyledTextField(
+    TextField(
         value = textValue,
         onValueChange = {
             textValue = it
             onUpdate(source.copy(text = it))
         },
         label = stringResource(Res.string.canvas_text_content),
-        singleLine = false,
-        minLines = 2,
-        maxLines = 5,
+        multiline = true,
         modifier = Modifier.fillMaxWidth()
     )
     Text(

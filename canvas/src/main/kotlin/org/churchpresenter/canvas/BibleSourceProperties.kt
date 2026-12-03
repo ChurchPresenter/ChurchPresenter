@@ -61,7 +61,6 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.PropertyIntField
 import org.churchpresenter.sharedui.composables.PropertySliderWithInput
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.previewLinesFrom
@@ -286,16 +285,14 @@ private fun BibleVersePicker(
 @Composable
 private fun BibleTextFields(source: SceneSource.BibleSource, onUpdate: (SceneSource) -> Unit) {
     var verseTextValue by remember(source.verseText) { mutableStateOf(source.verseText) }
-    StyledTextField(
+    TextField(
         value = verseTextValue,
         onValueChange = {
             verseTextValue = it
             onUpdate(source.copy(verseText = it))
         },
         label = stringResource(Res.string.canvas_bible_verse_text),
-        singleLine = false,
-        minLines = 2,
-        maxLines = 6,
+        multiline = true,
         modifier = Modifier.fillMaxWidth()
     )
 
