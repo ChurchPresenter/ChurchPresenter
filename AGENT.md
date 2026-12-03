@@ -407,10 +407,26 @@ The Windows app builds its own class-data-sharing archive on the user's PC; the 
   `app/resources` (the dump's `-XX:SharedClassListFile`). `verifyStartupArchiveInputs` fails the package if
   either is missing or `java.exe` does not start as the runtime's own version.
 - **How the JVM finds the archive.** The launcher config names one literal path,
-  `-XX:SharedArchiveFile=C:\ProgramData\ChurchPresenter\app-<version>.jsa`. The jpackage config expands
+  `-XX:SharedArchiveFile=C:\ProgramData\ChurchPresenter\startup\app-<version>.jsa`. The jpackage config expands
   `$APPDIR` and `$ROOTDIR` only (no `%LOCALAPPDATA%`), `Program Files` is not writable at run time, and the JVM
   ignores a named file that is not there (`-Xshare:auto`). So there is no per-user fallback folder; if
   ProgramData cannot be written the app does nothing and the report says `failed (archive folder not writable)`.
+  `ChurchPresenter` itself is shared with the web engine's cache and keeps ProgramData's default access rules,
+  so the archive has a folder of its own, `startup`.
+- **Who may be trusted with that folder (`ArchiveTrust.kt`).** The JVM maps whatever file is at the named path
+  before any app code runs, so a folder or file another user made or can write to hands them code in the next
+  launch. The app makes `startup` itself, closed to others (`icacls`: SYSTEM and Administrators full, this user
+  modify, Users read and run, no inherited rules), and before it reports `ready` or dumps it reads the access
+  rules of the folder and every file in it through JNA (SIDs, never account names, which are localized): the
+  owner must be this user, Administrators, SYSTEM or TrustedInstaller; no one else may hold a right to add,
+  delete or re-own (even "create files only", which would let a file be planted); the folder must be a plain
+  folder, not a junction. Otherwise: no dump, and `failed (archive folder not trusted)`. **What the check
+  cannot do:** stop the JVM mapping a file that is already there (the launcher's option is fixed and read
+  before our code), so a hostile pre-made folder is reported, not neutralized; delete it as an administrator
+  and the app makes it anew. A second Windows user of the same install therefore sees `failed (archive folder
+  not trusted)` for the first user's folder, builds nothing, and still benefits from the first user's archive
+  (the JVM maps it: the jars are the same) — the first user to start the app owns the folder. Files an earlier
+  build left directly in `ChurchPresenter` are removed at start-up.
 - **When.** `StartupArchiveRunner` (after the single-instance lock) cleans up, reports the state, waits for the
   main window's first frame and a minute of uptime, then starts one dump if the state is `absent`.
   States, in the report header's `startup archive:` line: `absent`, `building`, `ready`, `failed (reason)`.

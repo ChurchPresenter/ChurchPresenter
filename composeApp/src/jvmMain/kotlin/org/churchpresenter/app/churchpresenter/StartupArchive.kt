@@ -35,7 +35,15 @@ internal data class ArchiveInspection(val state: ArchiveState, val detail: Strin
 }
 
 /** Why no dump was started. */
-internal enum class DumpSkip { NOT_ABSENT, NO_CLASS_LIST, NO_JAVA, LOCK_TAKEN, LAUNCH_FAILED }
+internal enum class DumpSkip(val folderDetail: String? = null) {
+    NOT_ABSENT, NO_CLASS_LIST, NO_JAVA,
+    FOLDER_NOT_WRITABLE(FOLDER_NOT_WRITABLE_DETAIL), FOLDER_NOT_TRUSTED(FOLDER_NOT_TRUSTED_DETAIL),
+    LOCK_TAKEN, LAUNCH_FAILED
+}
+
+/** What the startup report says when the archive's folder is the reason, and that this is what [FAILED] says. */
+internal const val FOLDER_NOT_TRUSTED_DETAIL = "archive folder not trusted"
+internal const val FOLDER_NOT_WRITABLE_DETAIL = "archive folder not writable"
 
 /** What [StartupArchive.start] did. */
 internal sealed interface DumpOutcome {
@@ -60,6 +68,9 @@ internal data class DumpJob(
 private const val ARCHIVE_OPTION = "-XX:SharedArchiveFile="
 private const val MS_PER_SECOND = 1000L
 private val ARCHIVE_NAME = Regex("app-(.+)\\.jsa")
+
+/** What an earlier build left in the shared `ChurchPresenter` folder, before the archive had a folder of its own. */
+private val LEGACY_NAME = Regex("app-[0-9.]+\\.(jsa|stamp|lock|jsa\\.tmp)")
 private val OWN_SUFFIXES = listOf(".jsa", ".stamp", ".lock", ".tmp")
 
 /** A dump that has not finished in this long is taken for a dead one, whatever its pid says. */
@@ -161,9 +172,11 @@ internal class StartupArchive(
     private val now: () -> Long = System::currentTimeMillis,
     private val isAlive: (Long) -> Boolean = { pid -> ProcessHandle.of(pid).map { it.isAlive }.orElse(false) },
     private val command: (DumpJob) -> String = ::dumpCommand,
+    trust: ArchiveTrust = WindowsArchiveTrust(),
 ) {
     private val version = archiveVersion(archive) ?: ""
     private val folder: File = archive.absoluteFile.parentFile
+    private val place = ArchiveFolder(folder, trust)
     private val stamp = File(folder, "app-$version.stamp")
     private val lock = File(folder, "app-$version.lock")
     private val temp = File(folder, "app-$version.jsa.tmp")
@@ -185,14 +198,16 @@ internal class StartupArchive(
     /** Where the archive stands now. */
     fun inspect(): ArchiveInspection {
         val stamped = stamp.isFile && readLines(stamp).firstOrNull() == current
+        val untrusted = place.untrustedReason()
         return when {
+            untrusted != null -> ArchiveInspection(ArchiveState.FAILED, FOLDER_NOT_TRUSTED_DETAIL)
             archive.isFile && stamped -> ArchiveInspection(ArchiveState.READY)
             lockHeld() -> ArchiveInspection(ArchiveState.BUILDING)
             else -> failure()?.let { ArchiveInspection(ArchiveState.FAILED, it) }
-                ?: if (folderWritable()) {
+                ?: if (place.writable()) {
                     ArchiveInspection(ArchiveState.ABSENT)
                 } else {
-                    ArchiveInspection(ArchiveState.FAILED, "archive folder not writable")
+                    ArchiveInspection(ArchiveState.FAILED, FOLDER_NOT_WRITABLE_DETAIL)
                 }
         }
     }
@@ -212,6 +227,8 @@ internal class StartupArchive(
             inspect().state != ArchiveState.ABSENT -> DumpSkip.NOT_ABSENT
             !classList.isFile -> DumpSkip.NO_CLASS_LIST
             !java.isFile -> DumpSkip.NO_JAVA
+            !place.prepare() -> DumpSkip.FOLDER_NOT_WRITABLE
+            place.untrustedReason() != null -> DumpSkip.FOLDER_NOT_TRUSTED
             !takeLock() -> DumpSkip.LOCK_TAKEN
             else -> null
         }
@@ -250,6 +267,7 @@ internal class StartupArchive(
         userDir.listFiles()
             ?.filter { it.name.startsWith("startup-archive-") && !it.name.startsWith("startup-archive-$version.") }
             ?.forEach(::remove)
+        folder.parentFile?.listFiles()?.filter { LEGACY_NAME.matches(it.name) }?.forEach(::remove)
         if (!lockHeld()) {
             remove(temp)
             if (!archive.isFile) remove(stamp)
@@ -272,16 +290,9 @@ internal class StartupArchive(
     }
 
     private fun takeLock(): Boolean {
-        folder.mkdirs()
         if (runCatching { lock.createNewFile() }.getOrDefault(false)) return true
         return !lockHeld() && runCatching { lock.createNewFile() }.getOrDefault(false)
     }
-
-    private fun folderWritable(): Boolean = runCatching {
-        folder.mkdirs()
-        val probe = File.createTempFile("probe", ".tmp", folder)
-        probe.delete()
-    }.getOrDefault(false)
 
     private fun readLines(file: File): List<String> =
         runCatching { file.readLines().map { it.trim() } }.getOrDefault(emptyList())
@@ -326,7 +337,10 @@ internal fun runDump(archive: StartupArchive, env: DumpEnvironment) {
             env.report(archive.inspect())
             archive.dumpPid()?.let { pid -> env.onProcessEnd(pid) { env.report(archive.inspect()) } }
         }
-        is DumpOutcome.Skipped -> Log.info("StartupArchive", "no dump started: ${outcome.why}")
+        is DumpOutcome.Skipped -> {
+            Log.info("StartupArchive", "no dump started: ${outcome.why}")
+            outcome.why.folderDetail?.let { env.report(ArchiveInspection(ArchiveState.FAILED, it)) }
+        }
     }
 }
 
@@ -373,6 +387,7 @@ internal object StartupArchiveRunner : DumpEnvironment {
                         System.getProperty("compose.application.resources.dir").orEmpty(),
                         "app.classlist",
                     ),
+                    trust = WindowsArchiveTrust(),
                 ),
                 this,
             )

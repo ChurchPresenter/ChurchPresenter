@@ -24,6 +24,12 @@ class StartupArchiveTest {
     private var clock = 1_000_000L
     private val alive = mutableSetOf<Long>()
 
+    /** A trust that vouches for any folder and makes one as a plain directory, for the decisions around it. */
+    private val trusting = object : ArchiveTrust {
+        override fun problem(folder: File): String? = null
+        override fun create(folder: File): Boolean = folder.mkdirs()
+    }
+
     @BeforeTest
     fun setUp() {
         root = createTempDirectory("startup-archive").toFile()
@@ -47,9 +53,11 @@ class StartupArchiveTest {
         javaExe: File = java,
         list: File = classList,
         command: (DumpJob) -> String = ::dumpCommand,
+        trust: ArchiveTrust = trusting,
     ) = StartupArchive(
         archive = archiveFile(version), userDir = userDir, classpath = classpath, vmVersion = "21.0.10+7",
         java = javaExe, classList = list, now = { clock }, isAlive = { it in alive }, command = command,
+        trust = trust,
     )
 
     /** Makes the archive and its stamp as a finished dump leaves them. */
@@ -177,10 +185,97 @@ class StartupArchiveTest {
         val archive = StartupArchive(
             archive = File(blocker, "ChurchPresenter/app-26.1.2.jsa"), userDir = userDir, classpath = listOf(jar),
             vmVersion = "21.0.10+7", java = java, classList = classList, now = { clock }, isAlive = { false },
+            trust = trusting,
         )
 
         assertEquals(ArchiveInspection(ArchiveState.FAILED, "archive folder not writable"), archive.inspect())
         assertEquals(DumpOutcome.Skipped(DumpSkip.NOT_ABSENT), archive.start { error("must not launch") })
+    }
+
+    // ── the folder's trust ─────────────────────────────────────────────────────────────────
+
+    /** A trust that answers [problem] and counts what it is asked to make. */
+    private class ScriptedTrust(var problem: String? = null, var creates: Boolean = true) : ArchiveTrust {
+        var created = 0
+        override fun problem(folder: File): String? = problem
+        override fun create(folder: File): Boolean {
+            created++
+            if (creates) folder.mkdirs()
+            return creates
+        }
+    }
+
+    @Test
+    fun `an untrusted folder is failed, even with a ready archive in it, and nothing is dumped`() {
+        finishedDump()
+        val trust = ScriptedTrust(problem = "owned by S-1-5-21-1")
+        val subject = subject(trust = trust)
+
+        assertEquals(ArchiveInspection(ArchiveState.FAILED, "archive folder not trusted"), subject.inspect())
+        assertEquals("failed (archive folder not trusted)", subject.inspect().reportLine)
+        assertEquals(DumpOutcome.Skipped(DumpSkip.NOT_ABSENT), subject.start { error("must not launch") })
+    }
+
+    @Test
+    fun `a folder that is not there is made through the trust, and the dump then starts`() {
+        programData.deleteRecursively()
+        val trust = ScriptedTrust()
+
+        val outcome = subject(trust = trust).start { 5L }
+
+        assertEquals(DumpOutcome.Started, outcome)
+        assertEquals(1, trust.created)
+        assertTrue(programData.isDirectory)
+    }
+
+    @Test
+    fun `a folder that cannot be made, or that is untrusted once made, starts no dump`() {
+        programData.deleteRecursively()
+        val cannot = ScriptedTrust(creates = false)
+        assertEquals(DumpOutcome.Skipped(DumpSkip.FOLDER_NOT_WRITABLE), subject(trust = cannot).start { error("no") })
+
+        val foreign = ScriptedTrust()
+        val subject = subject(trust = foreign)
+        // The trust vouches for an absent folder, and finds fault only once it was made.
+        val made = object : ArchiveTrust by foreign {
+            override fun problem(folder: File): String? = if (folder.exists()) "writable by others" else null
+        }
+        assertEquals(
+            DumpOutcome.Skipped(DumpSkip.FOLDER_NOT_TRUSTED),
+            subject(trust = made).start { error("no") },
+        )
+        assertFalse(File(programData, "app-26.1.2.lock").exists())
+        assertTrue(subject.inspect().state == ArchiveState.ABSENT)
+    }
+
+    @Test
+    fun `the runner says why the folder stopped the dump`() {
+        val env = FakeEnvironment()
+        programData.deleteRecursively()
+
+        runDump(subject(trust = ScriptedTrust(creates = false)), env)
+
+        assertEquals("report failed (archive folder not writable)", env.events.last())
+        val untrusted = FakeEnvironment()
+        programData.mkdirs()
+        runDump(subject(trust = ScriptedTrust(problem = "owned by S-1-5-21-1")), untrusted)
+
+        assertEquals("report failed (archive folder not trusted)", untrusted.events.first())
+        assertFalse(untrusted.events.contains("launch"))
+    }
+
+    @Test
+    fun `clean-up removes what an earlier build left in the shared folder above`() {
+        val shared = programData.parentFile
+        listOf("app-26.1.1.jsa", "app-26.1.1.stamp", "app-26.1.1.jsa.tmp", "app-26.1.1.lock").forEach {
+            File(shared, it).writeText("old")
+        }
+        val keep = File(shared, "app-notes.txt").apply { writeText("not ours") }
+
+        subject().cleanUp()
+
+        assertEquals(listOf("app-notes.txt"), shared.listFiles()!!.filter { it.isFile }.map { it.name })
+        assertTrue(keep.exists())
     }
 
     // ── starting a dump ────────────────────────────────────────────────────────────────────
@@ -293,7 +388,7 @@ class StartupArchiveTest {
     fun `clean-up in a folder that is not there does nothing`() {
         val archive = StartupArchive(
             archive = File(root, "nowhere/app-26.1.2.jsa"), userDir = File(root, "none"), classpath = listOf(jar),
-            vmVersion = "v", java = java, classList = classList,
+            vmVersion = "v", java = java, classList = classList, trust = trusting,
         )
 
         assertTrue(archive.cleanUp().isEmpty())

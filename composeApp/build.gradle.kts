@@ -406,8 +406,9 @@ compose.desktop {
             // ignored (-Xshare:auto), so the first launch of a version starts at normal speed. The
             // version is in the name so that an upgrade never meets the old archive. Forward slashes:
             // the launcher drops a backslash from an option's value (`C:\ProgramData` reads back as
-            // `C:ProgramData`), and the JVM takes either on Windows.
-            jvmArgs("-XX:SharedArchiveFile=C:/ProgramData/ChurchPresenter/app-${appVersion()}.jsa")
+            // `C:ProgramData`), and the JVM takes either on Windows. The archive has a folder of its own
+            // (the app makes it closed to other users: ArchiveTrust); `ChurchPresenter` itself is shared.
+            jvmArgs("-XX:SharedArchiveFile=C:/ProgramData/ChurchPresenter/startup/app-${appVersion()}.jsa")
         }
 
         buildTypes.release.proguard {
