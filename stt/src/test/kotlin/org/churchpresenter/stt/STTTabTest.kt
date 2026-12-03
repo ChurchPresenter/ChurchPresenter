@@ -56,6 +56,9 @@ class STTTabTest {
     @Test
     fun `an empty url field disables Connect and hides its clear button`() {
         sttTab { _, _, _ ->
+            // The clear button shows while the field is in use.
+            urlField().performClick()
+            waitForIdle()
             assertTrue(hasSttButton(STTLabel.CLEAR))
 
             urlField().performTextClearance()
@@ -68,6 +71,8 @@ class STTTabTest {
     @Test
     fun `the clear button empties the url field`() {
         sttTab { _, _, _ ->
+            urlField().performClick()
+            waitForIdle()
             sttButton(STTLabel.CLEAR).performClick()
 
             assertEquals("", urlFieldText())
