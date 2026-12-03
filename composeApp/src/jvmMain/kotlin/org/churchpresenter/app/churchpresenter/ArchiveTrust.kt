@@ -101,10 +101,47 @@ internal fun accessProblem(owner: String?, entries: List<AllowEntry>?, trusted: 
     return other?.let { "${it.sid} may write" }
 }
 
+private const val ACCESS_ALLOWED_TYPE: Byte = 0
+private const val INHERIT_ONLY = 0x08
+
+/** The kinds of access-allowed entry this reads no further (object, callback): counted as open. */
+private val OTHER_ALLOW_TYPES = setOf<Byte>(4, 5, 9, 11)
+
+/** One entry of an access list as Windows reports it: its kind, who it names (if anyone), its rights and flags. */
+internal data class RawAce(val type: Byte, val sid: String?, val mask: Int, val flags: Int)
+
+/** The access-allowed entries among [aces], as [AllowEntry]s; an allow of a kind not read further counts as open. */
+internal fun allowEntriesOf(aces: List<RawAce>): List<AllowEntry> = aces.mapNotNull { ace ->
+    when {
+        ace.type == ACCESS_ALLOWED_TYPE && ace.sid != null ->
+            AllowEntry(ace.sid, ace.mask, ace.flags and INHERIT_ONLY != 0)
+        ace.type in OTHER_ALLOW_TYPES -> AllowEntry("an unreadable entry", GENERIC_ALL, false)
+        else -> null
+    }
+}
+
+/** Who owns a file or folder and which accounts its access list allows; no list at all is [entries] null. */
+internal data class FileRules(val owner: String?, val entries: List<AllowEntry>?)
+
+private fun rawAce(header: WinNT.ACE_HEADER): RawAce =
+    if (header is WinNT.ACCESS_ACEStructure) {
+        RawAce(header.AceType, header.sidString, header.Mask, header.AceFlags.toInt())
+    } else {
+        RawAce(header.AceType, null, 0, 0)
+    }
+
+/** [file]'s rules as Windows holds them, read through JNA. */
+private fun windowsRules(file: File): FileRules {
+    val descriptor = Advapi32Util.getFileSecurityDescriptor(file, false)
+    val owner = descriptor.owner?.let(Advapi32Util::convertSidToStringSid)
+    return FileRules(owner, descriptor.discretionaryACL?.let { acl -> allowEntriesOf(acl.getACEs().map(::rawAce)) })
+}
+
 /** [ArchiveTrust] over the Windows security descriptors, read through JNA and written through icacls. */
 internal class WindowsArchiveTrust(
     private val me: () -> String? = ::currentUserSid,
     private val icacls: List<String> = listOf(systemTool("icacls.exe")),
+    private val rules: (File) -> FileRules = ::windowsRules,
 ) : ArchiveTrust {
     private val trusted: Set<String>? by lazy {
         me()?.let { setOf(it, Sids.SYSTEM, Sids.ADMINISTRATORS, Sids.TRUSTED_INSTALLER) }
@@ -123,22 +160,8 @@ internal class WindowsArchiveTrust(
         if (!isPlainDirectory(folder)) return "not a plain folder (link or junction)"
         val entries = folder.listFiles().orEmpty()
         return (listOf(folder) + entries).firstNotNullOfOrNull { file ->
-            val descriptor = Advapi32Util.getFileSecurityDescriptor(file, false)
-            val owner = descriptor.owner?.let(Advapi32Util::convertSidToStringSid)
-            accessProblem(owner, allowEntries(descriptor), sids)?.let { "${file.name}: $it" }
-        }
-    }
-
-    private fun allowEntries(descriptor: WinNT.SECURITY_DESCRIPTOR_RELATIVE): List<AllowEntry>? {
-        val acl = descriptor.discretionaryACL ?: return null
-        return acl.getACEs().mapNotNull { header ->
-            when {
-                header is WinNT.ACCESS_ACEStructure && header.AceType == ACCESS_ALLOWED_TYPE ->
-                    AllowEntry(header.sidString, header.Mask, header.AceFlags.toInt() and INHERIT_ONLY != 0)
-                // An allow entry of a kind this reads no further (object, callback): count it as open.
-                header.AceType in OTHER_ALLOW_TYPES -> AllowEntry("an unreadable entry", GENERIC_ALL, false)
-                else -> null
-            }
+            val found = rules(file)
+            accessProblem(found.owner, found.entries, sids)?.let { "${file.name}: $it" }
         }
     }
 
@@ -171,10 +194,7 @@ internal class WindowsArchiveTrust(
     }
 
     private companion object {
-        const val ACCESS_ALLOWED_TYPE: Byte = 0
-        const val INHERIT_ONLY = 0x08
         const val ICACLS_TIMEOUT_SECONDS = 30L
-        val OTHER_ALLOW_TYPES = setOf<Byte>(4, 5, 9, 11)
     }
 }
 

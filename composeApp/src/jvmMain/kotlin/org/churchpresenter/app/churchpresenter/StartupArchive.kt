@@ -382,25 +382,20 @@ internal object StartupArchiveRunner : DumpEnvironment {
         val options = ManagementFactory.getRuntimeMXBean().inputArguments
         val named = namedArchive(options)
         if (named == null || !shouldRun(options, System.getProperty("os.name", ""), StorePackage.isInstalled)) return
-        Thread({
-            runDump(
-                StartupArchive(
-                    archive = named,
-                    userDir = AppDataDir.resolve(),
-                    classpath = System.getProperty("java.class.path").orEmpty().split(File.pathSeparatorChar)
-                        .filter { it.isNotBlank() }.map(::File),
-                    vmVersion = System.getProperty("java.vm.version").orEmpty(),
-                    java = File(System.getProperty("java.home"), "bin/java.exe"),
-                    classList = File(
-                        System.getProperty("compose.application.resources.dir").orEmpty(),
-                        "app.classlist",
-                    ),
-                    trust = WindowsArchiveTrust(),
-                ),
-                this,
-            )
-        }, "startup-archive").apply { isDaemon = true }.start()
+        Thread({ runDump(archiveFor(named), this) }, "startup-archive").apply { isDaemon = true }.start()
     }
+
+    /** The archive [named] by the launcher, over what this running app is made of. */
+    internal fun archiveFor(named: File): StartupArchive = StartupArchive(
+        archive = named,
+        userDir = AppDataDir.resolve(),
+        classpath = System.getProperty("java.class.path").orEmpty().split(File.pathSeparatorChar)
+            .filter { it.isNotBlank() }.map(::File),
+        vmVersion = System.getProperty("java.vm.version").orEmpty(),
+        java = File(System.getProperty("java.home"), "bin/java.exe"),
+        classList = File(System.getProperty("compose.application.resources.dir").orEmpty(), "app.classlist"),
+        trust = WindowsArchiveTrust(),
+    )
 
     override fun awaitFirstFrame() = firstFrame.await()
 
