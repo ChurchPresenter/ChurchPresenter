@@ -1,5 +1,6 @@
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.sharedui.composables.LabeledRadioButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +13,6 @@ import androidx.compose.material3.AlertDialog
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -236,9 +236,9 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                         onDismissRequest = { slotExpanded = false }
                     ) {
                         atemSlots.forEach { slot ->
-                            DropdownMenuItem(
-                                text = { Text(atemSlotLabel(slot.index, atemSlots)) },
-                                onClick = { atemSlot = slot.index; slotExpanded = false }
+                            MenuItem(
+                                label = atemSlotLabel(slot.index, atemSlots),
+                                onClick = { atemSlot = slot.index; slotExpanded = false },
                             )
                         }
                     }
