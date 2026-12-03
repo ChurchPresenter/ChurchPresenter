@@ -2,6 +2,8 @@
 
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -16,12 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,7 +56,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.aspect_ratio_mismatch
 import org.churchpresenter.sharedui.utils.PreviewOutput
-import androidx.compose.material3.IconButtonColors
 import org.churchpresenter.sharedui.composables.topBarCard
 
 /** The one bar over the preview: the preset name, then ATEM, then Play, Add to Schedule and Go Live. */
@@ -131,49 +128,28 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
 @Composable
 private fun LowerThirdTabScope.LowerThirdAtemButtons() {
     if (atemConfigured && atemEverConnected) {
-        val atemButtonColors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.tertiary,
-            contentColor = MaterialTheme.colorScheme.onTertiary,
-            disabledContainerColor = MaterialTheme.colorScheme.outlineVariant,
-            disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-        )
         val unreachableTooltip = stringResource(Res.string.atem_unreachable, appSettings.atemSettings.host)
         val goLiveKey = appSettings.atemSettings.goLiveKey
         // One string for the tooltip and the button's name, so they cannot drift apart.
         val goLiveKeyLabel = stringResource(Res.string.atem_golive_key)
         Tooltip(goLiveKeyLabel) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_key),
+                contentDescription = goLiveKeyLabel,
                 onClick = { onSettingsChangeState.value { s -> s.copy(
                     atemSettings = s.atemSettings.copy(goLiveKey = !s.atemSettings.goLiveKey),
                 ) } },
-                modifier = Modifier.size(34.dp),
-                shape = AppShape(8.dp),
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = if (goLiveKey) {
-                        MaterialTheme.colorScheme.tertiary
-                    } else {
-                        MaterialTheme.colorScheme.surfaceVariant
-                    },
-                    contentColor = if (goLiveKey) {
-                        MaterialTheme.colorScheme.onTertiary
-                    } else {
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
-                    }
-                )
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_key),
-                    contentDescription = goLiveKeyLabel,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         if (appSettings.atemSettings.quickUpload) {
-            LowerThirdQuickUploadButtons(atemButtonColors, unreachableTooltip)
+            LowerThirdQuickUploadButtons(unreachableTooltip)
         } else {
             Tooltip(if (atemReachable) stringResource(Res.string.atem_send_to_atem) else unreachableTooltip) {
-                RaisedIconButton(
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_upload),
+                    contentDescription = stringResource(Res.string.atem_send_to_atem),
                     onClick = {
                         atemSlot = if (atemIsClip) {
                             appSettings.atemSettings.defaultClipSlot
@@ -184,27 +160,16 @@ private fun LowerThirdTabScope.LowerThirdAtemButtons() {
                         atemProgress = null
                         showAtemDialog = true
                     },
+                    hierarchy = ButtonHierarchy.Secondary,
                     enabled = canPlay && !atemBusy && atemReachable,
-                    modifier = Modifier.size(34.dp),
-                    shape = AppShape(8.dp),
-                    colors = atemButtonColors
-                ) {
-                    Icon(
-                        painterResource(IconRes.drawable.ic_upload),
-                        contentDescription = stringResource(Res.string.atem_send_to_atem),
-                        modifier = Modifier.size(16.dp),
-                    )
-                }
+                )
             }
         }
     }
 }
 
 @Composable
-private fun LowerThirdTabScope.LowerThirdQuickUploadButtons(
-    atemButtonColors: IconButtonColors,
-    unreachableTooltip: String,
-) {
+private fun LowerThirdTabScope.LowerThirdQuickUploadButtons(unreachableTooltip: String) {
     val stillSlot = appSettings.atemSettings.defaultStillSlot
     val clipSlot = appSettings.atemSettings.defaultClipSlot
     val quickEnabled = canPlay && !atemBusy && atemReachable
@@ -216,7 +181,9 @@ private fun LowerThirdTabScope.LowerThirdQuickUploadButtons(
     val quickStillLabel =
         if (!atemReachable) unreachableTooltip else stringResource(Res.string.atem_quick_still_tooltip, stillSlot + 1)
     Tooltip(quickStillLabel) {
-        RaisedIconButton(
+        IconButton(
+            icon = Icons.Filled.Image,
+            contentDescription = quickStillLabel,
             onClick = {
                 startAtemUpload(
                     atemVariant(isClip = false, useDetectedFps = false),
@@ -224,13 +191,9 @@ private fun LowerThirdTabScope.LowerThirdQuickUploadButtons(
                     closeDialogOnSuccess = false
                 )
             },
+            hierarchy = ButtonHierarchy.Secondary,
             enabled = quickEnabled,
-            modifier = Modifier.size(34.dp),
-            shape = AppShape(8.dp),
-            colors = atemButtonColors
-        ) {
-            Icon(Icons.Filled.Image, contentDescription = quickStillLabel, modifier = Modifier.size(16.dp))
-        }
+        )
     }
     val quickClipLabel = when {
         !atemReachable -> unreachableTooltip
@@ -247,26 +210,26 @@ private fun LowerThirdTabScope.LowerThirdQuickUploadButtons(
         else -> stringResource(Res.string.atem_quick_clip_tooltip, clipSlot + 1)
     }
     Tooltip(quickClipLabel) {
-        RaisedIconButton(
+        IconButton(
+            icon = Icons.Filled.Movie,
+            contentDescription = quickClipLabel,
             onClick = {
                 quickClipVariant?.let { variant ->
                     startAtemUpload(variant, clipSlot, closeDialogOnSuccess = false)
                 }
             },
+            hierarchy = ButtonHierarchy.Secondary,
             enabled = quickEnabled && !quickClipTooLong,
-            modifier = Modifier.size(34.dp),
-            shape = AppShape(8.dp),
-            colors = atemButtonColors
-        ) {
-            Icon(Icons.Filled.Movie, contentDescription = quickClipLabel, modifier = Modifier.size(16.dp))
-        }
+        )
     }
 }
 
 @Composable
 private fun LowerThirdTabScope.LowerThirdPlayButton() {
     Tooltip(stringResource(if (isPlaying) Res.string.pause else Res.string.play)) {
-        RaisedIconButton(
+        IconButton(
+            icon = painterResource(if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
+            contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
             onClick = {
                 if (canPlay) {
                     if (isPlaying) {
@@ -278,20 +241,9 @@ private fun LowerThirdTabScope.LowerThirdPlayButton() {
                     }
                 }
             },
+            hierarchy = ButtonHierarchy.Secondary,
             enabled = canPlay,
-            modifier = Modifier.size(34.dp),
-            shape = AppShape(8.dp),
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Icon(
-                painterResource(if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
-                contentDescription = stringResource(if (isPlaying) Res.string.pause else Res.string.play),
-                modifier = Modifier.size(15.dp),
-            )
-        }
+        )
     }
 }
 
