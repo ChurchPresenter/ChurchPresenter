@@ -64,7 +64,9 @@ object MacroIcons {
 
     private fun load(name: String): ImageVector? = runCatching {
         val owner = Class.forName("$PACKAGE.${name}Kt")
-        val getter = owner.methods.first { it.parameterCount == 1 && it.returnType == ImageVector::class.java }
+        // By name, not by scanning `owner.methods`: its order is the JVM's to choose, so which side of a
+        // filter it reached first varied with what had been loaded before.
+        val getter = owner.getMethod("get$name", Icons.Outlined::class.java)
         getter.invoke(null, Icons.Outlined) as ImageVector
     }.getOrNull()
 

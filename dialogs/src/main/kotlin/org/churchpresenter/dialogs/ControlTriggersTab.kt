@@ -42,11 +42,10 @@ import org.churchpresenter.strings.generated.resources.control_trigger_add
 import org.churchpresenter.strings.generated.resources.control_trigger_save
 import org.churchpresenter.strings.generated.resources.control_triggers_empty
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /** The saved triggers: each runs its actions when its note, control change, command or address arrives. */
 @Composable
@@ -77,8 +76,8 @@ internal fun ControlTriggersTab(
             TriggerEditor(draft, rows, learning) { editing = it }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            GhostButton(
-                shape = AppShape(6.dp),
+            StandardButton(
+                text = stringResource(Res.string.control_trigger_add),
                 onClick = {
                     editing = ControlMapping(
                         id = nextControlId("trigger", mappings.map { it.id }),
@@ -86,24 +85,29 @@ internal fun ControlTriggersTab(
                     )
                 },
                 modifier = Modifier.testTag(CONTROL_TRIGGER_ADD_TAG),
-            ) { Text(stringResource(Res.string.control_trigger_add)) }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
             editing?.let { draft ->
                 val saved = mappings.any { it.id == draft.id }
                 if (saved) {
-                    GhostButton(shape = AppShape(6.dp), onClick = {
-                        onChange(mappings.filterNot { it.id == draft.id })
-                        editing = null
-                    }) { Text(stringResource(Res.string.delete_saved_string)) }
+                    StandardButton(
+                        text = stringResource(Res.string.delete_saved_string),
+                        onClick = {
+                            onChange(mappings.filterNot { it.id == draft.id })
+                            editing = null
+                        },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
-                RaisedButton(
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.control_trigger_save),
                     onClick = {
                         learning.onCancel()
                         onChange(if (saved) mappings.map { if (it.id == draft.id) draft else it } else mappings + draft)
                         editing = null
                     },
                     modifier = Modifier.testTag(CONTROL_TRIGGER_SAVE_TAG),
-                ) { Text(stringResource(Res.string.control_trigger_save)) }
+                )
             }
         }
     }
@@ -206,11 +210,12 @@ private fun LearnButton(learning: TriggerLearning, onLearned: (Trigger) -> Unit)
     if (learning.isLearning) {
         Text(stringResource(Res.string.control_learning), style = MaterialTheme.typography.bodySmall)
     }
-    GhostButton(
-        shape = AppShape(6.dp),
+    StandardButton(
+        text = stringResource(Res.string.control_learn),
         onClick = { if (learning.isLearning) learning.onCancel() else learning.onLearn(onLearned) },
         modifier = Modifier.testTag(CONTROL_LEARN_TAG),
-    ) { Text(stringResource(Res.string.control_learn)) }
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
 }
 
 internal const val CONTROL_TRIGGER_ADD_TAG = "control_trigger_add"

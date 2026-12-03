@@ -4,7 +4,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.canvas.DeckLinkManager
-import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.testTag
 import org.churchpresenter.strings.generated.resources.preview_layout_done
 import org.churchpresenter.strings.generated.resources.preview_layout_edit
@@ -65,6 +64,8 @@ import org.churchpresenter.liveoutput.shownModeFor
 import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.media.viewmodel.formatMediaTime
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
 /**
  * A scaled-down preview of whatever is currently live on the presenter windows.
@@ -131,9 +132,12 @@ fun LivePreviewPanel(
                         style = MaterialTheme.typography.titleSmall,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = onDoneEditing, modifier = Modifier.testTag(PREVIEW_LAYOUT_DONE_TAG)) {
-                        Text(stringResource(Res.string.preview_layout_done))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.preview_layout_done),
+                        onClick = onDoneEditing,
+                        modifier = Modifier.testTag(PREVIEW_LAYOUT_DONE_TAG),
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
             }
             val edits = if (editingLayout) {

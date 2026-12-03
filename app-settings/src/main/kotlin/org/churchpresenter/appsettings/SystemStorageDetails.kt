@@ -1,15 +1,15 @@
 package org.churchpresenter.appsettings
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
@@ -19,20 +19,15 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.ButtonDefaults
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -69,6 +64,7 @@ import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /**
  * The Bibles in the chosen folder, or null while the scan is still running.
@@ -161,20 +157,11 @@ private fun StorageDetail(
 @Composable
 internal fun BrowseButton(onClick: () -> Unit, onPlaced: (Dp) -> Unit) {
     val density = LocalDensity.current
-    RaisedButton(
+    StandardButton(
+        text = stringResource(Res.string.browse_directory),
         onClick = onClick,
-        modifier = Modifier
-            .height(CONTROL_HEIGHT)
-            .onPlaced { onPlaced(with(density) { it.positionInParent().x.toDp() }) },
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-        ),
-        shape = AppShape(8.dp),
-        contentPadding = PaddingValues(horizontal = 14.dp),
-    ) {
-        Text(text = stringResource(Res.string.browse_directory), style = MaterialTheme.typography.labelMedium)
-    }
+        modifier = Modifier.onPlaced { onPlaced(with(density) { it.positionInParent().x.toDp() }) },
+    )
 }
 
 /** The way out of an empty folder — fetch a Bible, drop in the sample songs. */
@@ -187,23 +174,13 @@ private fun DetailAction(
     onClick: () -> Unit,
 ) {
     // A raised accent button: in a strip of detected-file chips it is the one thing to press.
-    RaisedButton(
+    StandardButton(
+        text = text,
         onClick = onClick,
+        modifier = modifier,
+        icon = painterResource(icon),
         enabled = enabled,
-        shape = AppShape(9.dp),
-        contentPadding = PaddingValues(horizontal = 13.dp),
-        modifier = modifier.height(DETAIL_ACTION_HEIGHT),
-    ) {
-        Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(13.dp))
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.padding(start = 7.dp),
-        )
-    }
+    )
 }
 
 /** What was found, or that nothing was — the label every detail strip opens with. */
@@ -395,9 +372,10 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
         if (converting) {
             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
         } else {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.convert),
                 onClick = {
-                    if (!prompts.confirmOverwrite(directory, fileName)) return@RaisedButton
+                    if (!prompts.confirmOverwrite(directory, fileName)) return@StandardButton
                     converting = true
                     scope.launch {
                         val result = withContext(Dispatchers.IO) {
@@ -410,20 +388,7 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
                         afterDispatch { prompts.report(result) }
                     }
                 },
-                modifier = Modifier.height(22.dp),
-                shape = AppShape(6.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            ) {
-                Text(
-                    text = stringResource(Res.string.convert),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+            )
         }
     }
 }

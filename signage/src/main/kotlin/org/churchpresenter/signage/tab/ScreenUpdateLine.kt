@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -29,6 +28,9 @@ import org.churchpresenter.strings.generated.resources.signage_updating
 import org.churchpresenter.strings.generated.resources.signage_updating_system
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /**
  * How an update of this screen is going, or why the last one failed or was rolled back; nothing when
@@ -76,20 +78,25 @@ internal fun UpdateButton(row: ScreenRowState, onUpdate: () -> Unit) {
     if (progress != null && problemOf(progress) == null) return
     val offer = row.offer
     when {
-        offer != null -> KeyButton(onClick = onUpdate) {
-            Text(stringResource(Res.string.signage_update_to, offer.release.version), maxLines = 1, softWrap = false)
-        }
+        offer != null -> StandardButton(
+            text = stringResource(Res.string.signage_update_to, offer.release.version),
+            onClick = onUpdate,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         row.link?.features?.contains(Features.SYSTEM_UPDATE) == true -> {
             val waiting = row.link.status?.systemUpdates
             if (waiting == 0) return
-            KeyButton(onClick = onUpdate) {
-                val label = if (waiting == null) {
+            StandardButton(
+                text = if (waiting == null) {
                     stringResource(Res.string.signage_update_system)
                 } else {
                     stringResource(Res.string.signage_update_system_count, waiting)
-                }
-                Text(label, maxLines = 1, softWrap = false)
-            }
+                },
+                onClick = onUpdate,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }

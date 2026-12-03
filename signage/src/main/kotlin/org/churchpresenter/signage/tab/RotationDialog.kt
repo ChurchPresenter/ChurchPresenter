@@ -1,7 +1,6 @@
 package org.churchpresenter.signage.tab
 
 import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_rotation_add_step
 import org.churchpresenter.strings.generated.resources.signage_rotation_folder_round
@@ -74,6 +72,7 @@ import org.churchpresenter.strings.generated.resources.signage_rotation_subtitle
 import org.churchpresenter.theme.isDarkScheme
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 /**
  * Makes or edits a rotation: a name, and steps picked from the other entries of the list, each for
@@ -155,15 +154,16 @@ internal fun RotationDialog(
             }
         },
         confirmButton = {
-            RaisedButton(
+            StandardButton(
+                text = stringResource(Res.string.save),
                 onClick = {
                     onSave(name, steps.toList())
                     onDismiss()
                 },
                 enabled = name.isNotBlank() && steps.isNotEmpty(),
-            ) { Text(stringResource(Res.string.save)) }
+            )
         },
-        dismissButton = { RingedGhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { CancelButton(onDismiss) },
     )
 }
 

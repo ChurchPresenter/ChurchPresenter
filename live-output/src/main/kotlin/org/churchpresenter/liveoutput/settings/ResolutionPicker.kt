@@ -3,7 +3,6 @@ package org.churchpresenter.liveoutput.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,7 +14,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -37,9 +34,11 @@ import org.churchpresenter.strings.generated.resources.output_resolution_width
 import org.churchpresenter.sharedui.utils.OUTPUT_RESOLUTIONS
 import org.churchpresenter.sharedui.utils.formatAspectRatio
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** The widest and narrowest an output may be set to. Wide enough for 8K, narrow enough to stay sane. */
 private val RESOLUTION_RANGE = 16..8192
@@ -81,20 +80,14 @@ fun ResolutionPicker(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        KeyButton(
-            shape = AppShape(6.dp),
+        StandardButton(
+            text = formatResolution(width, height),
             onClick = { expanded = true },
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
             // Inset in its cell so it does not butt against the raised key beside it.
             modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
-        ) {
-            Text(
-                text = formatResolution(width, height),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             OUTPUT_RESOLUTIONS.forEach { size ->
                 DropdownMenuItem(
@@ -167,12 +160,18 @@ private fun CustomResolutionDialog(
             }
         },
         confirmButton = {
-            GhostButton(onClick = { onConfirm(draftWidth, draftHeight) }) {
-                Text(stringResource(Res.string.ok))
-            }
+            StandardButton(
+                text = stringResource(Res.string.ok),
+                onClick = { onConfirm(draftWidth, draftHeight) },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            GhostButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
     )
 }

@@ -15,10 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,6 +46,7 @@ import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.strings.generated.resources.stt_connect_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup_hint
+import org.churchpresenter.hosanna.composables.button.StandardButton
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -127,17 +125,11 @@ internal fun STTSettingsDialogContent(
                 STTTabViewFields(sttSettings.tab, onSettingsChange)
                 BibleEngineFields(engine, onSettingsChange)
                 Spacer(Modifier.height(4.dp))
-                RaisedButton(
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                    shape = AppShape(6.dp),
+                StandardButton(
+                    text = stringResource(Res.string.close),
                     onClick = onDismiss,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary
-                    )
-                ) {
-                    Text(stringResource(Res.string.close))
-                }
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
             }
         }
     }
