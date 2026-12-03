@@ -1,5 +1,7 @@
 package org.churchpresenter.crossword.ui
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -19,8 +21,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.components.SunkenOutlinedTextField
@@ -125,10 +125,13 @@ private fun LevelHeader(state: AdminState) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tip("Go to previous level") {
-            KeyIconButton(
+            IconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = Strings.navPrev,
                 onClick = { state.loadLevel(state.levels[index - 1]) },
-                enabled = index > 0
-            ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = Strings.navPrev) }
+                hierarchy = ButtonHierarchy.Tertiary,
+                enabled = index > 0,
+            )
         }
 
         Text(
@@ -139,10 +142,13 @@ private fun LevelHeader(state: AdminState) {
         )
 
         Tip("Go to next level") {
-            KeyIconButton(
+            IconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = Strings.navNext,
                 onClick = { state.loadLevel(state.levels[index + 1]) },
-                enabled = index < state.levels.size - 1
-            ) { Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = Strings.navNext) }
+                hierarchy = ButtonHierarchy.Tertiary,
+                enabled = index < state.levels.size - 1,
+            )
         }
 
         Spacer(Modifier.width(16.dp))
