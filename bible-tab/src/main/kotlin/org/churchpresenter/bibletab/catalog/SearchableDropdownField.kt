@@ -45,7 +45,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.dropdown_show_list
@@ -60,7 +59,7 @@ import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.hoverOutline
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
-import org.churchpresenter.theme.components.AppDropdownMenu
+import org.churchpresenter.hosanna.composables.field.Menu
 
 /**
  * A dropdown whose value is also a search box: typing narrows the menu to the options that contain
@@ -205,16 +204,15 @@ fun SearchableDropdownField(
             )
         }
 
-        AppDropdownMenu(
+        // Not focusable: otherwise the popup steals focus and the field stops accepting keystrokes.
+        Menu(
             expanded = expanded,
-            onDismissRequest = {
+            onDismiss = {
                 expanded = false
                 query = if (clearOnFocus) "" else value
             },
-            containerColor = MaterialTheme.colorScheme.surface,
-            // Without this the popup steals focus and the field stops accepting keystrokes.
-            properties = PopupProperties(focusable = false),
-            modifier = Modifier.width(menuWidth)
+            width = menuWidth,
+            focusable = false,
         ) {
             SearchableMenuItems(filteredOptions, query, menuWidth, menuHeight, itemContent) { option ->
                 query = if (clearOnFocus) "" else option
