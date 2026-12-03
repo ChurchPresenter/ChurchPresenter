@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.StateAlpha
@@ -86,6 +87,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param readOnly shows the text but stops editing.
  * @param keyboardOptions passed to the text input.
  * @param keyboardActions passed to the text input.
+ * @param visualTransformation changes how the text is drawn, such as hiding a password.
  */
 @Composable
 fun TextField(
@@ -107,6 +109,7 @@ fun TextField(
     readOnly: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val focused by interactionSource.collectIsFocusedAsState()
@@ -150,6 +153,7 @@ fun TextField(
             interactionSource = interactionSource,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
             decorationBox = { inner ->
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(FieldDefaults.IconGap),
