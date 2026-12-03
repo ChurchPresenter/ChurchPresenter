@@ -10,6 +10,7 @@ internal object CheckboxDefaults {
     val Edge: Dp = 1.5.dp
     val Halo: Dp = 32.dp
     val Check: Dp = 12.dp
+    val RadioDot: Dp = 8.dp
     val Dash: Dp = 10.dp
     val Gap: Dp = 10.dp
     val CompactGap: Dp = 8.dp

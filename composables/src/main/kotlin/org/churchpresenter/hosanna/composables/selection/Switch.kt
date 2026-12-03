@@ -141,6 +141,54 @@ fun Switch(
     }
 }
 
+/**
+ * Just the switch, for a row of the caller's own that holds the label and takes the press: pass
+ * [onCheckedChange] as null and hand over that row's [interactionSource] so the switch lights with it.
+ *
+ * @param checked whether it is on.
+ * @param onCheckedChange called with the new state when the switch itself is pressed; null when the row
+ * around it owns the press.
+ * @param modifier applied to the switch.
+ * @param interactionSource drives the hover, pressed and focus looks; pass the row's own.
+ * @param compact uses the small switch.
+ * @param showCheck shows a check inside the knob while on.
+ * @param enabled whether it can be toggled.
+ */
+@Composable
+fun SwitchControl(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    compact: Boolean = false,
+    showCheck: Boolean = false,
+    enabled: Boolean = true,
+) {
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val pressed by interactionSource.collectIsPressedAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+    val state = buttonState(enabled, false, hovered, pressed, focused)
+    val colors = AppTheme.colors.switchColors(checked, state, false)
+    Box(
+        modifier = modifier.then(
+            if (onCheckedChange != null) {
+                Modifier.toggleable(checked, interactionSource, null, enabled, Role.Switch, onCheckedChange)
+            } else {
+                Modifier
+            },
+        ),
+    ) {
+        SwitchTrack(
+            checked = checked,
+            pressed = state == ButtonState.Pressed,
+            isLoading = false,
+            showCheck = showCheck,
+            metrics = SwitchDefaults.metrics(compact),
+            colors = colors,
+        )
+    }
+}
+
 @Composable
 private fun RowScope.SwitchText(
     label: String,
