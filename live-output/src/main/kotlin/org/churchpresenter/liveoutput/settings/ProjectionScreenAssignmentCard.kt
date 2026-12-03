@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -29,7 +30,6 @@ import org.churchpresenter.strings.generated.resources.dev_window_label
 import org.churchpresenter.strings.generated.resources.screen_assignment
 import org.churchpresenter.strings.generated.resources.screen_col_label
 import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.core.models.scene.Scene
@@ -200,19 +200,11 @@ private fun ScreenNameCell(
     width: Dp,
     onRename: (String) -> Unit,
 ) {
-    SettingsTextField(
+    TextField(
         value = name,
         onValueChange = onRename,
-        placeholder = {
-            Text(
-                text = default,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = SCREEN_NAME_PLACEHOLDER_ALPHA),
-                maxLines = 1,
-            )
-        },
+        placeholder = default,
         modifier = Modifier.width(width).padding(end = 8.dp),
-        fillWidth = true,
         // Done rather than the default: a name is finished when Enter is pressed, and it keeps this
         // box out of the "numeric stepper" family. The steppers on this tab are addressed by
         // ordinal among the fields carrying ImeAction.Default, so a name box answering to that
@@ -222,7 +214,6 @@ private fun ScreenNameCell(
 }
 
 /** Dim enough to read as "not typed yet", solid enough to read at all. */
-private const val SCREEN_NAME_PLACEHOLDER_ALPHA = 0.6f
 
 /**
  * The Resolution cell of one row while outputs are simulated. Dev fallback only — see the header
