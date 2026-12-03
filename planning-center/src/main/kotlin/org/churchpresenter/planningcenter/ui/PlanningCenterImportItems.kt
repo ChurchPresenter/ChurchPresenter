@@ -1,5 +1,6 @@
 package org.churchpresenter.planningcenter.ui
 
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -35,7 +36,6 @@ import androidx.compose.material.icons.filled.PlayCircle
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -151,7 +151,7 @@ Row(
         ),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = viewModel.allSelected,
             onCheckedChange = null,
             enabled = canSelect,
@@ -201,7 +201,7 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         when (pco.itemType) {
             PcoItemType.SONG -> SongItemCells(entry, viewModel, isFetchingArrangement, onAddSong)
             PcoItemType.HEADER -> {
-                RaisedCheckbox(
+                CheckboxControl(
                     checked = entry.selected,
                     onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
                 )
@@ -227,7 +227,7 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 // Non-null (no-op) onCheckedChange keeps the same
                 // minimumInteractiveComponentSize footprint as the
                 // interactive rows so the checkbox stays aligned.
-                RaisedCheckbox(checked = false, enabled = false, onCheckedChange = {})
+                CheckboxControl(checked = false, enabled = false, onCheckedChange = {})
                 PlanItemTypeIcon(
                     Icons.Filled.PlayCircle,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
@@ -258,7 +258,7 @@ private fun RowScope.SongItemCells(
     onAddSong: (PlanningCenterClient.PlanItem) -> Unit,
 ) {
     val pco = entry.pco
-    RaisedCheckbox(
+    CheckboxControl(
         checked = entry.selected && entry.matchedSongId != null,
         enabled = entry.matchedSongId != null,
         onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
@@ -294,7 +294,7 @@ private fun RowScope.GenericItemCells(
     // Otherwise fall back to a plain checkbox (import the
     // title as an announcement). hasScripture is hoisted above.
     if (!hasScripture) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = entry.selected,
             onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
         )
@@ -359,8 +359,6 @@ if (scriptures.isNotEmpty()) {
             onCheckedChange = { viewModel.toggleScriptureSelected(pco.id, index) },
             label = verse.displayReference,
             modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
-            style = MaterialTheme.typography.bodySmall,
-            spacing = 8.dp,
         )
     }
 }
@@ -379,7 +377,7 @@ attachments.forEach { att ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = supported && att.id in selectedIds,
             enabled = supported,
             onCheckedChange = { viewModel.toggleAttachmentSelected(pco.id, att.id) }
