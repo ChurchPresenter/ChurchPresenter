@@ -263,9 +263,6 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
                 ))
             },
         label = stringResource(Res.string.canvas_transparent_bg),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     if (!isTransparentBg) {
         ColorPickerField(
@@ -390,9 +387,6 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
         checked = source.isGradient,
         onCheckedChange = { onUpdate(source.copy(isGradient = it)) },
         label = stringResource(Res.string.canvas_gradient),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     PropertySlider(opacityLabel(Res.string.canvas_color_1), source.sourceOpacity, 0f, 1f) { v ->
         onUpdate(source.copy(sourceOpacity = v))
@@ -483,9 +477,6 @@ internal fun VideoProperties(
         checked = source.loop,
         onCheckedChange = { onUpdate(source.copy(loop = it)) },
         label = stringResource(Res.string.canvas_video_loop),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
 
     PropertySlider(stringResource(Res.string.canvas_video_volume), source.volume, 0f, 1f) { v ->
@@ -544,9 +535,6 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
         checked = source.forceTransparent,
         onCheckedChange = { onUpdate(source.copy(forceTransparent = it)) },
         label = stringResource(Res.string.canvas_transparent_bg),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     PropertyTextField(stringResource(Res.string.canvas_custom_css), source.customCss) { v ->
         onUpdate(source.copy(customCss = v))

@@ -128,9 +128,6 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
             checked = source.showStroke,
             onCheckedChange = { onUpdate(source.copy(showStroke = it)) },
             label = stringResource(Res.string.canvas_shape_show_stroke),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            spacing = 4.dp,
         )
     }
 
@@ -172,9 +169,6 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
             checked = source.isGradient,
             onCheckedChange = { onUpdate(source.copy(isGradient = it)) },
             label = stringResource(Res.string.canvas_gradient),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            spacing = 4.dp,
         )
         if (source.isGradient) {
             ColorPickerField(
@@ -239,17 +233,11 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
             checked = source.showHours,
             onCheckedChange = { onUpdate(source.copy(showHours = it)) },
             label = stringResource(Res.string.canvas_clock_show_hours),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            spacing = 4.dp,
         )
         LabeledCheckbox(
             checked = source.showSeconds,
             onCheckedChange = { onUpdate(source.copy(showSeconds = it)) },
             label = stringResource(Res.string.canvas_clock_show_seconds),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            spacing = 4.dp,
         )
     }
     TextStyleButtons(
@@ -542,9 +530,6 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
             checked = source.wifiHidden,
             onCheckedChange = { onUpdate(source.copy(wifiHidden = it)) },
             label = stringResource(Res.string.canvas_qr_wifi_hidden),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            spacing = 4.dp,
         )
     } else {
         PropertyTextField(stringResource(Res.string.canvas_qr_content), source.content) { v ->
@@ -560,9 +545,6 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
         checked = source.transparentBackground,
         onCheckedChange = { onUpdate(source.copy(transparentBackground = it)) },
         label = stringResource(Res.string.canvas_transparent_bg),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     if (!source.transparentBackground) {
         ColorPickerField(

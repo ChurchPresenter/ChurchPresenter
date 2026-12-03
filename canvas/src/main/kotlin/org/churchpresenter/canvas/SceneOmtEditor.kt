@@ -142,9 +142,6 @@ internal fun OmtProperties(
         checked = source.preview,
         onCheckedChange = { onUpdate(source.copy(preview = it)) },
         label = stringResource(Res.string.canvas_omt_preview),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     Text(
         text = stringResource(Res.string.canvas_omt_preview_help),

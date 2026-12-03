@@ -160,9 +160,6 @@ internal fun NdiProperties(
         checked = source.lowBandwidth,
         onCheckedChange = { onUpdate(source.copy(lowBandwidth = it)) },
         label = stringResource(Res.string.canvas_ndi_low_bandwidth),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     Text(
         text = stringResource(Res.string.canvas_ndi_low_bandwidth_help),
