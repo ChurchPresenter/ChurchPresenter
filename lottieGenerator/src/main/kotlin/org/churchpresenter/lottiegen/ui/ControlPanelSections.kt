@@ -1,4 +1,5 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import androidx.compose.foundation.clickable
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.GuidedControl
@@ -195,9 +196,9 @@ internal fun StyleLayoutSection(viewModel: LottieGenState) {
                 )
                 AppExposedDropdownMenu(alignExpanded, { alignExpanded = false }) {
                     alignmentLabels.forEach { (id, label) ->
-                        DropdownMenuItem(
-                            text = { Text(label) },
-                            onClick = { viewModel.updateConfig { it.copy(align = id) }; alignExpanded = false }
+                        MenuItem(
+                            label = label,
+                            onClick = { viewModel.updateConfig { it.copy(align = id) }; alignExpanded = false },
                         )
                     }
                 }

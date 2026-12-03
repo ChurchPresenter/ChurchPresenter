@@ -1,4 +1,5 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import java.text.MessageFormat
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.GuidedControl
@@ -149,23 +150,23 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
                 AppExposedDropdownMenu(fontExpanded, { fontExpanded = false }) {
                     ScrollingMenuItems(LottieFont.entries.size + systemFontNames.size) {
                         LottieFont.entries.forEach { font ->
-                            DropdownMenuItem(
-                                text = { Text(font.familyName) },
+                            MenuItem(
+                                label = font.familyName,
                                 onClick = {
                                     viewModel.updateConfig { it.copy(fontFamily = font.familyName) }
                                     fontExpanded = false
-                                }
+                                },
                             )
                         }
                         if (systemFontNames.isNotEmpty()) {
                             HorizontalDivider()
                             systemFontNames.forEach { name ->
-                                DropdownMenuItem(
-                                    text = { Text(name) },
+                                MenuItem(
+                                    label = name,
                                     onClick = {
                                         viewModel.updateConfig { it.copy(fontFamily = name) }
                                         fontExpanded = false
-                                    }
+                                    },
                                 )
                             }
                         }
