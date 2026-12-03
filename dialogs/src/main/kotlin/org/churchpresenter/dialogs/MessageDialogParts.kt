@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,7 +43,6 @@ import org.churchpresenter.strings.generated.resources.message_preview_empty
 import org.churchpresenter.strings.generated.resources.message_seconds_short
 import org.churchpresenter.theme.components.SegmentTrack
 import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 
 /** The blanks a message is most often written with, one click each to add to the text. */
@@ -104,11 +104,11 @@ internal fun StaysUpFor(duration: String, onChange: (String) -> Unit) {
             DurationSegment(stringResource(Res.string.message_duration_custom), custom) { customPicked = true }
         }
         if (custom) {
-            SettingsTextField(
+            TextField(
                 value = duration,
                 onValueChange = { typed -> onChange(typed.filter(Char::isDigit).take(DURATION_DIGITS)) },
                 label = stringResource(Res.string.message_duration),
-                placeholder = { Text(stringResource(Res.string.message_duration_hint)) },
+                placeholder = stringResource(Res.string.message_duration_hint),
                 modifier = Modifier.fillMaxWidth().testTag(MESSAGE_DURATION_TAG),
             )
         }

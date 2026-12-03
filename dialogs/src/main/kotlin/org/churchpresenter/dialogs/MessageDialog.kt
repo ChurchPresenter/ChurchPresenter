@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -52,7 +53,6 @@ import org.churchpresenter.strings.generated.resources.message_text
 import org.churchpresenter.strings.generated.resources.message_text_hint
 import org.churchpresenter.strings.generated.resources.message_title
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -145,24 +145,22 @@ internal fun MessageDialogContent(
                         }
                     }
                 }
-                SettingsTextField(
+                TextField(
                     value = text,
                     onValueChange = { text = it },
                     label = stringResource(Res.string.message_text),
-                    fillWidth = true,
-                    singleLine = false,
-                    placeholder = { Text(stringResource(Res.string.message_text_hint)) },
+                    multiline = true,
+                    placeholder = stringResource(Res.string.message_text_hint),
                     modifier = Modifier.fillMaxWidth().testTag(MESSAGE_TEXT_TAG),
                 )
                 InsertBlank { blank ->
                     text = if (text.isEmpty() || text.last().isWhitespace()) text + blank else "$text $blank"
                 }
                 tokens.forEach { token ->
-                    SettingsTextField(
+                    TextField(
                         value = values[token].orEmpty(),
                         onValueChange = { values = values + (token to it) },
                         label = token,
-                        fillWidth = true,
                         modifier = Modifier.fillMaxWidth().testTag(messageTokenTag(token)),
                     )
                 }

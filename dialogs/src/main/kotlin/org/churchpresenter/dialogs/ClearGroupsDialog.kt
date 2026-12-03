@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -48,7 +49,6 @@ import org.churchpresenter.strings.generated.resources.clear_layer_slide
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.delete_saved_string
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -163,11 +163,10 @@ private fun ClearGroupRow(group: ClearGroup, editing: Boolean, onClear: () -> Un
 @Composable
 private fun ClearGroupEditor(draft: ClearGroup, offered: List<Layer>, onChange: (ClearGroup) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SettingsTextField(
+        TextField(
             value = draft.name,
             onValueChange = { onChange(draft.copy(name = it)) },
             label = stringResource(Res.string.clear_groups_name),
-            fillWidth = true,
             modifier = Modifier.fillMaxWidth().testTag(CLEAR_GROUP_NAME_TAG),
         )
         Text(stringResource(Res.string.clear_groups_layers), style = MaterialTheme.typography.labelLarge)

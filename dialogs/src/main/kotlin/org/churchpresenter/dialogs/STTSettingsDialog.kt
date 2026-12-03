@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -36,7 +37,6 @@ import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
 import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleEngineSettings
 import org.jetbrains.compose.resources.stringResource
@@ -225,7 +225,7 @@ private fun ColumnScope.BibleEngineFields(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            StyledTextField(
+            TextField(
                 value = engine.host,
                 onValueChange = {
                     onSettingsChange { s ->
@@ -233,10 +233,9 @@ private fun ColumnScope.BibleEngineFields(
                     }
                 },
                 label = stringResource(Res.string.bible_engine_host),
-                singleLine = true,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
-            StyledTextField(
+            TextField(
                 value = engine.port.toString(),
                 onValueChange = { v ->
                     v.toIntOrNull()?.let { p ->
@@ -246,8 +245,7 @@ private fun ColumnScope.BibleEngineFields(
                     }
                 },
                 label = stringResource(Res.string.server_port),
-                singleLine = true,
-                modifier = Modifier.width(120.dp)
+                modifier = Modifier.width(120.dp),
             )
         }
     }

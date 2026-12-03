@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,7 +34,6 @@ import org.churchpresenter.strings.generated.resources.control_output_save
 import org.churchpresenter.strings.generated.resources.control_output_when
 import org.churchpresenter.strings.generated.resources.control_outputs_empty
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -118,14 +118,14 @@ private fun OutputEditor(draft: ControlOutput, onChange: (ControlOutput) -> Unit
 @Composable
 private fun OutputFields(message: OutMessage, onChange: (OutMessage) -> Unit) {
     if (message.kind == TriggerKinds.OSC) {
-        SettingsTextField(
+        TextField(
             value = message.address,
             onValueChange = { onChange(message.copy(address = it)) },
             label = stringResource(Res.string.control_field_address),
             modifier = Modifier.width(ADDRESS_FIELD_WIDTH)
                 .testTag(controlFieldTag(stringResource(Res.string.control_field_address))),
         )
-        SettingsTextField(
+        TextField(
             value = message.argument,
             onValueChange = { onChange(message.copy(argument = it)) },
             label = stringResource(Res.string.control_field_argument),
