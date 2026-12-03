@@ -9,7 +9,6 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DragIndicator
@@ -74,7 +72,6 @@ import org.churchpresenter.strings.generated.resources.song_order_repeat
 import org.churchpresenter.strings.generated.resources.song_order_slides
 import org.churchpresenter.strings.generated.resources.song_order_unused
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -261,14 +258,12 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
 private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
     var open by remember { mutableStateOf(false) }
     Box {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.song_order_presets),
             onClick = { open = true },
             modifier = Modifier.fillMaxWidth().height(28.dp).testTag(ORDER_PRESETS_TAG),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-        ) {
-            Text(stringResource(Res.string.song_order_presets), fontSize = 12.sp, modifier = Modifier.weight(1f))
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+        )
         val checkInk = MaterialTheme.colorScheme.primary
         Menu(
             expanded = open,
