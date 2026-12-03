@@ -1,7 +1,6 @@
 package org.churchpresenter.dialogs
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -69,7 +67,6 @@ import org.churchpresenter.strings.generated.resources.customize_theme_warning
 import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.SettingsSection
 import org.churchpresenter.sharedui.composables.cpColorToHex
@@ -96,14 +93,22 @@ import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.sharedui.composables.cpTryParseHex
+import org.churchpresenter.strings.generated.resources.dialog_choose_color
+import org.churchpresenter.strings.generated.resources.none
+import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.theme
+import org.churchpresenter.strings.generated.resources.color_field_recent
+import org.churchpresenter.strings.generated.resources.color_field_invalid
 
 private val PREVIEW_COLUMN_WIDTH = 320.dp
 private val SECTION_GAP = 8.dp
 private val SECTION_PADDING = 10.dp
 private val ROW_GAP = 6.dp
 private val BASE_TRACK_WIDTH = 150.dp
-private const val COLOR_GRID_COLUMNS = 4
-private const val DISABLED_ALPHA = 0.45f
+private const val COLOR_GRID_COLUMNS = 3
 
 /** The labels of [UI_FONT_SCALES], in the same order. */
 private val FONT_SCALE_LABELS: List<StringResource> = listOf(
@@ -288,11 +293,8 @@ private fun ColorsSection(draft: ThemeCustomizationChoice, onChange: (ThemeCusto
                 modifier = Modifier.fillMaxWidth(),
                 description = stringResource(Res.string.customize_theme_use_custom_colors_hint),
             )
-            Column(
-                modifier = if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA),
-                verticalArrangement = Arrangement.spacedBy(ROW_GAP),
-            ) {
-                AccentAndBaseRow(draft = draft, enabled = enabled, onChange = onChange)
+            Column(verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
+                BaseRow(draft = draft, enabled = enabled, onChange = onChange)
                 MoreColorsGrid(draft = draft, enabled = enabled, onChange = onChange)
             }
         }
@@ -300,19 +302,16 @@ private fun ColorsSection(draft: ThemeCustomizationChoice, onChange: (ThemeCusto
 }
 
 @Composable
-private fun AccentAndBaseRow(
+private fun BaseRow(
     draft: ThemeCustomizationChoice,
     enabled: Boolean,
     onChange: (ThemeCustomizationChoice) -> Unit,
 ) {
-    // Accent and base on one line: they are the two halves of one choice.
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FieldLabel(stringResource(Res.string.customize_theme_accent))
-        ColorPickerField(
-            color = draft.accentHex,
-            onColorChange = { if (enabled) onChange(draft.copy(accentHex = it)) },
-        )
-        Spacer(Modifier.weight(1f))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+    ) {
         FieldLabel(stringResource(Res.string.customize_theme_base))
         val options = listOf(
             false to Res.string.setup_theme_section_light,
@@ -338,7 +337,7 @@ private class OptionalColor(
 )
 
 /**
- * The six optional colours, four to a row. Each shows the colour it will actually paint with — the
+ * The accent and the optional colors, three to a row. Each shows the colour it will actually paint with — the
  * derived one while it is on Auto — so the grid reads as the palette, not as a form of blanks.
  */
 @Composable
@@ -371,15 +370,28 @@ private fun MoreColorsGrid(
         OptionalColor(Res.string.customize_theme_error, colors.error, scheme.error) { c, v -> c.copy(error = v) },
     )
     Column(verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
-        entries.chunked(COLOR_GRID_COLUMNS).forEach { row ->
+        // The accent leads the grid: every color left on Auto is worked out from it.
+        val cells: List<@Composable (Modifier) -> Unit> = listOf<@Composable (Modifier) -> Unit>({ modifier ->
+            ThemeColorField(
+                hex = draft.accentHex,
+                label = stringResource(Res.string.customize_theme_accent),
+                onChange = { onChange(draft.copy(accentHex = it)) },
+                enabled = enabled,
+                modifier = modifier,
+            )
+        }) + entries.map { entry ->
+            { modifier: Modifier ->
+                OptionalColorCell(
+                    entry = entry,
+                    enabled = enabled,
+                    modifier = modifier,
+                    onChange = { hex -> onChange(draft.copy(colors = entry.set(colors, hex))) },
+                )
+            }
+        }
+        cells.chunked(COLOR_GRID_COLUMNS).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { entry ->
-                    OptionalColorCell(
-                        entry = entry,
-                        modifier = Modifier.weight(1f),
-                        onChange = { hex -> if (enabled) onChange(draft.copy(colors = entry.set(colors, hex))) },
-                    )
-                }
+                row.forEach { cell -> cell(Modifier.weight(1f)) }
                 repeat(COLOR_GRID_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -392,28 +404,52 @@ private fun MoreColorsGrid(
 }
 
 @Composable
-private fun OptionalColorCell(entry: OptionalColor, modifier: Modifier, onChange: (String) -> Unit) {
+private fun OptionalColorCell(entry: OptionalColor, enabled: Boolean, modifier: Modifier, onChange: (String) -> Unit) {
     val isAuto = entry.hex.isBlank()
     Column(modifier = modifier) {
-        ColorPickerField(
-            color = entry.hex.ifBlank { cpColorToHex(entry.automatic) },
-            onColorChange = onChange,
+        ThemeColorField(
+            hex = entry.hex.ifBlank { cpColorToHex(entry.automatic) },
             label = stringResource(entry.label),
+            onChange = onChange,
+            enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
         )
-        // Always one line tall, so a row of cells stays aligned whichever of them are set.
-        Text(
+        // On Auto the button is disabled rather than gone, so a row of cells stays aligned.
+        StandardButton(
             text = stringResource(
                 if (isAuto) Res.string.customize_theme_auto else Res.string.customize_theme_reset_color,
             ),
-            style = MaterialTheme.typography.labelSmall,
-            color = if (isAuto) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
-            maxLines = 1,
-            modifier = Modifier
-                .padding(start = 4.dp, top = 2.dp)
-                .then(if (isAuto) Modifier else Modifier.clickable { onChange("") }),
+            onClick = { onChange("") },
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+            enabled = enabled && !isAuto,
         )
     }
+}
+
+@Composable
+private fun ThemeColorField(
+    hex: String,
+    label: String,
+    onChange: (String) -> Unit,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    ColorField(
+        color = cpTryParseHex(hex),
+        onColorChange = { picked -> picked?.let { onChange(cpColorToHex(it).uppercase()) } },
+        label = label,
+        labels = ColorFieldLabels(
+            pick = stringResource(Res.string.dialog_choose_color),
+            none = stringResource(Res.string.none),
+            opacity = stringResource(Res.string.canvas_opacity),
+            theme = stringResource(Res.string.theme),
+            recent = stringResource(Res.string.color_field_recent),
+            invalid = stringResource(Res.string.color_field_invalid),
+        ),
+        modifier = modifier,
+        enabled = enabled,
+    )
 }
 
 /** The two sizes the Text section sets, and the interface sizes the screen allows. */

@@ -2,11 +2,12 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.profiles.openColorField
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -14,7 +15,6 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
@@ -37,10 +37,6 @@ import kotlin.test.assertTrue
  * `CustomizeThemeDialog` opens a `DialogWindow`, which cannot be composed headless, so these drive
  * `CustomizeThemeContent` — the window's whole body. The window call, its size and the density it
  * reads are what remain uncovered; its size is held by `DialogViewportTest`.
- *
- * The colour picker's own OK sits after this window's OK in the tree, being the most recently opened
- * popup, so [confirmColorPickerWith] takes the last "OK" — the same collision `AddLabelContentTest`
- * records.
  */
 class CustomizeThemeContentTest {
 
@@ -86,17 +82,14 @@ class CustomizeThemeContentTest {
         waitForIdle()
     }
 
-    private fun ComposeUiTest.openColorField(showingHex: String) {
-        onAllNodes(hasClickAction() and hasText(showingHex)).onFirst().performClick()
+    private fun ComposeUiTest.typeColor(showingHex: String, hex: String) {
+        onAllNodes(hasSetTextAction() and hasText(showingHex, ignoreCase = true)).onFirst()
+            .performScrollTo().performTextReplacement(hex)
         waitForIdle()
     }
 
-    private fun ComposeUiTest.confirmColorPickerWith(hex: String) {
-        onAllNodes(hasSetTextAction() and hasText("#", substring = true)).onLast().performTextReplacement(hex)
-        waitForIdle()
-        onAllNodes(hasText("OK") and hasClickAction()).onLast().performClick()
-        waitForIdle()
-    }
+    private fun ComposeUiTest.colorField(showingHex: String) =
+        onAllNodes(hasText(showingHex, ignoreCase = true)).onFirst()
 
     // ── The buttons ─────────────────────────────────────────────────────────────
 
@@ -150,9 +143,8 @@ class CustomizeThemeContentTest {
     fun `turning custom colours off is handed back, and leaves the colours as they were`() = content { result ->
         onAllNodes(isToggleable()).onFirst().performClick()
         waitForIdle()
-        // With the switch off the colour controls are inert: a pick does not reach the draft.
-        openColorField("#3F7FBF")
-        confirmColorPickerWith("#AA3355")
+        // With the switch off the colour controls are disabled.
+        colorField("#3F7FBF").assertIsNotEnabled()
         click("Apply")
 
         assertEquals(listOf(initial.copy(useCustomColors = false)), result.applied)
@@ -160,8 +152,7 @@ class CustomizeThemeContentTest {
 
     @Test
     fun `a picked accent is handed back`() = content { result ->
-        openColorField("#3F7FBF")
-        confirmColorPickerWith("#AA3355")
+        typeColor("#3F7FBF", "#AA3355")
         click("Apply")
 
         assertEquals("#AA3355", result.applied.single().accentHex)
@@ -177,8 +168,7 @@ class CustomizeThemeContentTest {
 
     @Test
     fun `a colour picked in the grid is handed back on its own role`() = content { result ->
-        openColorField(cpColorToHex(customColorScheme(initial.toCustomization()).error))
-        confirmColorPickerWith("#D02040")
+        typeColor(cpColorToHex(customColorScheme(initial.toCustomization()).error), "#D02040")
         click("Apply")
 
         assertEquals(CustomThemeColors(error = "#D02040"), result.applied.single().colors)

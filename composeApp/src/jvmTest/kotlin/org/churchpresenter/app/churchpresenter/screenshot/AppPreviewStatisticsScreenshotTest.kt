@@ -104,7 +104,12 @@ class AppPreviewStatisticsScreenshotTest {
      * on the right is the dialog's own layout at any window size.
      */
     private fun ccli(name: String, drive: ComposeUiTest.() -> Unit = {}) =
-        dialog(name, 1200.dp, 700.dp, drive) { mode ->
+        dialog(name, 1200.dp, 700.dp, {
+            waitUntil(timeoutMillis = 10_000) {
+                onAllNodes(hasText("Bible (6)")).fetchSemanticsNodes().isNotEmpty()
+            }
+            drive()
+        }) { mode ->
             CCLIReportContent(
                 theme = mode,
                 statisticsManager = StatisticsManager(),
