@@ -1,14 +1,16 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -51,7 +53,6 @@ import org.churchpresenter.settings.activeLayout
 import org.churchpresenter.settings.newPreviewLayout
 import org.churchpresenter.settings.offersProfileSets
 import org.churchpresenter.settings.updateLayout
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.TooltipIconButton
@@ -120,30 +121,23 @@ fun PreviewGroupsPopover(
             NewLayout(proj, onChange)
             val active = proj.activeLayout()
             if (active != null) {
-                KeyButton(
+                StandardButton(
+                    text = stringResource(Res.string.preview_layout_edit),
                     onClick = {
                         onEditLayout()
                         onDismiss()
                     },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(6.dp)
-                        .height(ROW_HEIGHT)
-                        .testTag(TAG_EDIT_LAYOUT),
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                ) {
-                    LayoutPicture(
-                        area = active.root,
-                        cell = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Spacer(Modifier.width(7.dp))
-                    Text(
-                        stringResource(Res.string.preview_layout_edit),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+                    modifier = Modifier.fillMaxWidth().padding(6.dp).testTag(TAG_EDIT_LAYOUT),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    leading = {
+                        LayoutPicture(
+                            area = active.root,
+                            cell = AppTheme.colors.onSecondaryContainer,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    },
+                )
                 SwitchRow(
                     label = stringResource(Res.string.preview_layout_fills_panel),
                     checked = proj.previewLayoutFillsPanel,
