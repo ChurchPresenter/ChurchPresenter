@@ -18,7 +18,6 @@ import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Close
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,7 +53,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -69,10 +67,10 @@ import org.churchpresenter.strings.generated.resources.signage_rotation_round
 import org.churchpresenter.strings.generated.resources.signage_rotation_seconds_short
 import org.churchpresenter.strings.generated.resources.signage_rotation_steps
 import org.churchpresenter.strings.generated.resources.signage_rotation_subtitle
-import org.churchpresenter.theme.isDarkScheme
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Makes or edits a rotation: a name, and steps picked from the other entries of the list, each for
@@ -123,8 +121,8 @@ internal fun RotationDialog(
                         roundText(steps, byId)?.let {
                             Text(
                                 it,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = AppTheme.typography.caption,
+                                color = AppTheme.colors.onSurfaceVariant,
                                 modifier = Modifier.padding(bottom = 6.dp),
                             )
                         }
@@ -179,20 +177,20 @@ private fun StepRow(
     isFirst: Boolean,
     isLast: Boolean,
 ) {
-    val shape = RoundedCornerShape(11.dp)
+    val shape = AppTheme.shapes.l
     Row(
         modifier = Modifier.fillMaxWidth()
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = ROW_WASH), shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(AppTheme.colors.onSurface.copy(alpha = ROW_WASH), shape)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
             number.toString(),
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.outline,
+            color = AppTheme.colors.outline,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(18.dp),
         )
@@ -208,8 +206,8 @@ private fun StepRow(
         when (entry?.kind) {
             SourceKind.FOLDER -> Text(
                 stringResource(Res.string.signage_rotation_folder_round),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.width(SECONDS_WIDTH),
             )
             null -> Spacer(Modifier.width(SECONDS_WIDTH))
@@ -250,8 +248,8 @@ private fun StepRow(
 /** The dashed button under the steps that adds one. */
 @Composable
 private fun AddStepButton(enabled: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(11.dp)
-    val colour = MaterialTheme.colorScheme.primary
+    val shape = AppTheme.shapes.l
+    val colour = AppTheme.colors.primary
     Row(
         modifier = Modifier.fillMaxWidth().height(40.dp)
             .keyboardFocusRing(shape)
@@ -271,7 +269,7 @@ private fun AddStepButton(enabled: Boolean, onClick: () -> Unit) {
         Spacer(Modifier.width(6.dp))
         Text(
             stringResource(Res.string.signage_rotation_add_step),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.SemiBold,
             color = colour,
         )
@@ -285,9 +283,9 @@ private fun AddStepButton(enabled: Boolean, onClick: () -> Unit) {
 @Composable
 private fun RoundBar(steps: List<RotationStep>, byId: Map<String, PlaylistSummary>) {
     if (steps.isEmpty()) return
-    val dark = isDarkScheme(MaterialTheme.colorScheme)
+    val dark = AppTheme.colors.isDark
     Row(
-        modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)).padding(bottom = 0.dp),
+        modifier = Modifier.fillMaxWidth().height(10.dp).clip(AppTheme.shapes.xs).padding(bottom = 0.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         steps.forEach { step ->

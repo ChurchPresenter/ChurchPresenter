@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.signage.core.CecState
@@ -17,6 +16,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import org.churchpresenter.theme.AppTheme
 
 /*
  * What a screen's settings dialog is opened on and saves to, and the device details it shows: moved
@@ -63,11 +63,11 @@ internal fun DeviceDetails(row: ScreenRowState) {
     Text(
         address?.let { stringResource(Res.string.signage_device_address, it) }
             ?: stringResource(Res.string.signage_device_offline),
-        style = MaterialTheme.typography.bodyMedium,
+        style = AppTheme.typography.body,
     )
     // Short lines, each about one thing, rather than one that wraps.
     detailLines(row).forEach { line ->
-        Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(line, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
     }
     HealthGrid(row.link?.status)
 }

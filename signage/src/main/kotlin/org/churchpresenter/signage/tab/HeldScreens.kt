@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -27,6 +26,7 @@ import org.churchpresenter.strings.generated.resources.signage_pair_here
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The removed screens this computer is not taking back for a few minutes, and the way to take one back. */
 class HeldScreens internal constructor(private val queue: PairingQueue) {
@@ -63,13 +63,13 @@ internal fun HeldScreenCard(held: HeldScreen, onPairHere: () -> Unit) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 stringResource(Res.string.signage_held_screen, held.name.ifBlank { held.playerId }),
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.Bold,
             )
             Text(
                 stringResource(Res.string.signage_held_screen_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         StandardButton(

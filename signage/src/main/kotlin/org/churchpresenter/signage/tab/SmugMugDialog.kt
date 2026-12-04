@@ -6,13 +6,11 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
 import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.ui.text.font.FontWeight
-import org.churchpresenter.theme.semantic
 import org.churchpresenter.strings.generated.resources.signage_smugmug_subtitle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -77,6 +74,7 @@ import java.io.IOException
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** Looks a site up for the dialog, with what it found (or why not) in [result]. */
 private class SiteLookup(private val lookUp: suspend (site: String, key: String) -> SmugMugSite) {
@@ -321,13 +319,13 @@ private fun LookupLine(lookup: Lookup, unlisted: Boolean, excluded: Set<String>)
         }
     }
     val colour = when (lookup) {
-        is Lookup.Failed -> MaterialTheme.colorScheme.error
-        is Lookup.Found -> MaterialTheme.semantic.success
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
+        is Lookup.Failed -> AppTheme.colors.error
+        is Lookup.Found -> AppTheme.colors.success
+        else -> AppTheme.colors.onSurfaceVariant
     }
     Row(
         modifier = Modifier.fillMaxWidth()
-            .background(colour.copy(alpha = RESULT_WASH), RoundedCornerShape(9.dp))
+            .background(colour.copy(alpha = RESULT_WASH), AppTheme.shapes.m)
             .padding(horizontal = 11.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -344,7 +342,7 @@ private fun LookupLine(lookup: Lookup, unlisted: Boolean, excluded: Set<String>)
         }
         Text(
             text,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             fontWeight = FontWeight.SemiBold,
             color = colour,
             modifier = Modifier.testTag(SMUGMUG_LOOKUP_TAG),
@@ -369,7 +367,7 @@ private fun Galleries(
         )
         Column(
             Modifier.fillMaxWidth()
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.l)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
                 .heightIn(max = GALLERIES_HEIGHT).verticalScroll(rememberScrollState()),
         ) {

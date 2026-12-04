@@ -15,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CloudOff
 import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -30,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -65,11 +63,11 @@ import org.churchpresenter.strings.generated.resources.signage_no_screens_hint
 import org.churchpresenter.strings.generated.resources.signage_screens
 import org.churchpresenter.strings.generated.resources.signage_server_off
 import org.churchpresenter.strings.generated.resources.signage_turn_on_server
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Signage tab: the lobby screens this ChurchPresenter owns, the ones asking to
@@ -119,7 +117,7 @@ fun SignageTab(
     val folderActions = folderActions(controller, desktop, smugMugApiKey, onSmugMugApiKey)
     val messageTargets = targets(screens, links, controller)
     // No Surface sits under the tab, so text that names no colour would otherwise be drawn black.
-    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+    CompositionLocalProvider(LocalContentColor provides AppTheme.colors.onSurface) {
         Column(modifier = modifier.fillMaxSize()) {
             SignageHeader(
                 summary = stringResource(
@@ -132,7 +130,7 @@ fun SignageTab(
                 onMessage = { writingMessage = true },
                 addMenu = { AddPlaylistMenu(folder, folderActions) },
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Column(
                 modifier = Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -205,13 +203,13 @@ private fun SignageHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.tab_signage),
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold,
             )
             Text(
                 summary,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -388,10 +386,10 @@ private fun ScreensColumn(
 
 @Composable
 private fun NoScreens() {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.l
     Column(
         modifier = Modifier.fillMaxWidth()
-            .dashedBorder(MaterialTheme.colorScheme.outlineVariant, shape)
+            .dashedBorder(AppTheme.colors.outlineVariant, shape)
             .padding(horizontal = 28.dp, vertical = 36.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -399,14 +397,14 @@ private fun NoScreens() {
         KindTile(TileKind.SCREEN, size = 56.dp)
         Text(
             stringResource(Res.string.signage_no_screens),
-            style = MaterialTheme.typography.titleMedium,
+            style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 6.dp),
         )
         Text(
             stringResource(Res.string.signage_no_screens_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 420.dp),
         )
@@ -427,11 +425,11 @@ private fun Modifier.dashedBorder(color: Color, shape: Shape): Modifier = drawBe
 private fun ServerOffBanner(onTurnOnServer: () -> Unit) {
     TintedBanner(
         icon = Icons.Filled.CloudOff,
-        color = MaterialTheme.semantic.warning,
+        color = AppTheme.colors.warning,
         title = {
             Text(
                 stringResource(Res.string.signage_server_off_title),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.Bold,
             )
         },

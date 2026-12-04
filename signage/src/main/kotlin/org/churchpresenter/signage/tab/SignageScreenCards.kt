@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -81,11 +80,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.signage.core.UpdateState
@@ -94,21 +91,21 @@ import org.churchpresenter.strings.generated.resources.signage_status_offline
 import org.churchpresenter.strings.generated.resources.signage_status_updating
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** A player waiting on the TV with its code, to approve or decline. */
 @Composable
 internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onDecline: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Row(
         modifier = Modifier.fillMaxWidth()
             .bibleListCard()
             .background(accent.copy(alpha = PENDING_WASH))
-            .border(1.5.dp, accent.copy(alpha = PENDING_EDGE), RoundedCornerShape(14.dp))
+            .border(1.5.dp, accent.copy(alpha = PENDING_EDGE), AppTheme.shapes.l)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -119,7 +116,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
                 Spacer(Modifier.width(8.dp))
                 Text(
                     stringResource(Res.string.signage_new_screen),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = AppTheme.typography.subtitle,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -129,13 +126,13 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
                     "${player.screenWidth}×${player.screenHeight}",
                     player.address,
                 ).joinToString(SEPARATOR),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Text(
                 stringResource(Res.string.signage_new_screen_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         PairingCode(player.code)
@@ -159,7 +156,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
 @Composable
 private fun PairingCode(code: String) {
     val name = stringResource(Res.string.signage_code, code)
-    val shape = RoundedCornerShape(9.dp)
+    val shape = AppTheme.shapes.m
     val palette = elevationPalette()
     Row(
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -172,8 +169,8 @@ private fun PairingCode(code: String) {
             ) {
                 Text(
                     digit.toString(),
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 24.sp,
+                    fontFamily = AppTheme.typography.code.fontFamily,
+                    fontSize = AppTheme.typography.headline.fontSize,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -295,7 +292,7 @@ private fun RowScope.ScreenDetails(
             ) {
                 Text(
                     screen.name,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = AppTheme.typography.title,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -309,19 +306,19 @@ private fun RowScope.ScreenDetails(
         val away = awayState(row, now)
         Text(
             connectionLine(row, away, now),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (away == AwayState.WAITING) {
             Text(
                 stringResource(Res.string.signage_waiting_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         StrainChips(row.link?.status)
         row.link?.status?.errors?.forEach { error ->
-            Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            Text(error, style = AppTheme.typography.caption, color = AppTheme.colors.error)
         }
         UpdateLine(row)
         WebTestLine(row)
@@ -339,14 +336,14 @@ private fun RowScope.ScreenDetails(
                     Icon(
                         Icons.Filled.Schedule,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.size(14.dp),
                     )
                     Spacer(Modifier.width(5.dp))
                     Text(
                         stringResource(Res.string.signage_schedule_summary, blocks.sumOf { it.days.size }),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
@@ -402,9 +399,9 @@ private fun ScreenPill(row: ScreenRowState) {
     val link = row.link
     val updating = link?.update?.state?.let { it != UpdateState.FAILED && it != UpdateState.ROLLED_BACK } == true
     when {
-        link == null -> StatusPill(stringResource(Res.string.signage_status_offline), MaterialTheme.colorScheme.outline)
-        updating -> StatusPill(stringResource(Res.string.signage_status_updating), MaterialTheme.semantic.warning)
-        else -> StatusPill(stringResource(Res.string.signage_online), MaterialTheme.semantic.success)
+        link == null -> StatusPill(stringResource(Res.string.signage_status_offline), AppTheme.colors.outline)
+        updating -> StatusPill(stringResource(Res.string.signage_status_updating), AppTheme.colors.warning)
+        else -> StatusPill(stringResource(Res.string.signage_online), AppTheme.colors.success)
     }
 }
 
@@ -435,15 +432,15 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
             ) {
                 Text(
                     plays.uppercase(),
-                    fontSize = 10.5.sp,
+                    fontSize = AppTheme.typography.overline.fontSize,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.6.sp,
-                    color = MaterialTheme.colorScheme.outline,
+                    color = AppTheme.colors.outline,
                 )
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }
                 Text(
                     current?.name ?: nothing,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
