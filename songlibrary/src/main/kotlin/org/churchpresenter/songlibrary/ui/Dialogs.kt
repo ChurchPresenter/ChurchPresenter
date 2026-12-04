@@ -18,7 +18,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -75,6 +74,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.songlibrary.generated.resources.close
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The panel every dialog in this window is: an icon, a title and a line under it, a body, and a
@@ -90,7 +90,7 @@ fun LibraryDialog(
     footer: @Composable RowScopeFooter.() -> Unit,
     body: @Composable () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             Modifier.width(width)
@@ -214,7 +214,7 @@ fun BatchEditDialog(
     onDismiss: () -> Unit,
     onApply: (Map<SongField, String>) -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val ticked = remember { mutableStateMapOf<SongField, Boolean>() }
     val values = remember { mutableStateMapOf<SongField, String>() }
     val fields = listOf(
@@ -291,7 +291,7 @@ fun BatchEditDialog(
  */
 @Composable
 fun DeleteConfirmDialog(songs: List<SongItem>, onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     LibraryDialog(
         icon = Icons.Default.Delete,
         title = if (songs.size == 1) stringResource(Res.string.delete_confirm_one, songs.single().title)

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongField
+import org.churchpresenter.theme.AppTheme
 
 // The grid's lines in three parts, so a song's title and its buttons are on screen together however
 // far the columns between them are scrolled.
@@ -40,7 +40,7 @@ internal fun TableLine(
     scrolling: @Composable () -> Unit,
     actions: @Composable () -> Unit,
 ) {
-    val edge = MaterialTheme.colorScheme.scrim.copy(alpha = EDGE_SHADOW_ALPHA)
+    val edge = AppTheme.colors.scrim.copy(alpha = EDGE_SHADOW_ALPHA)
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Row(verticalAlignment = Alignment.CenterVertically) { frozen() }
         Row(
@@ -96,7 +96,7 @@ internal fun ColumnDivider(height: Dp = LibraryMetrics.rowHeight) {
     Box(
         Modifier.width(1.dp)
             .height(height)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = HAIRLINE_ALPHA))
+            .background(AppTheme.colors.onSurface.copy(alpha = HAIRLINE_ALPHA))
     )
 }
 

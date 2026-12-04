@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -22,6 +21,7 @@ import java.io.File
 import org.churchpresenter.songlibrary.SongLibraryState
 import org.churchpresenter.songlibrary.SongLibraryUsage
 import org.churchpresenter.songlibrary.generated.resources.delete
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Song Library Manager: every song in the library folder in one grid, editable in place.
@@ -76,7 +76,7 @@ fun SongLibraryApp(
     var pendingDelete by remember { mutableStateOf<List<SongItem>>(emptyList()) }
 
     CompositionLocalProvider(LocalAnimateProblems provides animateProblems) {
-        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(Modifier.fillMaxSize().background(AppTheme.colors.background)) {
             LibraryHeader(state, io = io, onNewBook = { newBookOpen = true })
             if (state.selected.isNotEmpty()) {
                 BulkBar(
