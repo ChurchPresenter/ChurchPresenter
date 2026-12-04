@@ -97,6 +97,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param trailing an optional control after the text, such as a copy or show button.
  * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
  * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor.
+ * @param name the field's name for screen readers, for a field with no visible [label].
  */
 @Composable
 fun TextField(
@@ -122,6 +123,7 @@ fun TextField(
     trailing: (@Composable () -> Unit)? = null,
     textStyle: TextStyle? = null,
     fillHeight: Boolean = false,
+    name: String? = null,
 ) {
     TextFieldFrame(
         text = value,
@@ -130,7 +132,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle, fillHeight,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -179,6 +181,7 @@ fun TextField(
     trailing: (@Composable () -> Unit)? = null,
     textStyle: TextStyle? = null,
     fillHeight: Boolean = false,
+    name: String? = null,
 ) {
     TextFieldFrame(
         text = value.text,
@@ -187,7 +190,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle, fillHeight,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -226,6 +229,7 @@ internal class FieldLook(
     val trailing: (@Composable () -> Unit)? = null,
     val textStyle: TextStyle? = null,
     val fillHeight: Boolean = false,
+    val name: String? = null,
 )
 
 @Composable
@@ -258,6 +262,7 @@ internal fun TextFieldFrame(
         Box(area.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
             val fieldModifier = Modifier
                 .fillMaxWidth()
+                .then(look.name?.let { name -> Modifier.semantics { contentDescription = name } } ?: Modifier)
                 .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)
                 .background(container, shape)
                 .then(

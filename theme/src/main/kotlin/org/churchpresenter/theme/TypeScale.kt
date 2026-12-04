@@ -22,6 +22,8 @@ data class TypeScale(
     val overline: TextStyle,
     /** Text where every letter takes the same width: a code or text editor. */
     val code: TextStyle,
+    /** Long passages read or typed word for word, such as scripture. */
+    val reading: TextStyle,
 )
 
 private fun style(size: TextUnit, line: TextUnit, weight: FontWeight, tracking: TextUnit = 0.em) = TextStyle(
@@ -43,6 +45,7 @@ private val BaseTypography = TypeScale(
     captionStrong = style(12.sp, 16.sp, FontWeight.SemiBold),
     overline = style(10.5.sp, 14.sp, FontWeight.Bold, 0.06.em),
     code = style(13.sp, 20.sp, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
+    reading = style(17.sp, 26.sp, FontWeight.Normal),
 )
 
 /** The components' type scale, in [family] -- the font the app's theme uses. */
@@ -59,6 +62,7 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         captionStrong = captionStrong.copy(fontFamily = family),
         overline = overline.copy(fontFamily = family),
         code = code,
+        reading = reading.copy(fontFamily = family),
     )
 }
 
