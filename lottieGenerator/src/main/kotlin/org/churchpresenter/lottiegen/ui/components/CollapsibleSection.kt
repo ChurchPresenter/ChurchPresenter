@@ -39,8 +39,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.ui.Tokens
+import org.churchpresenter.theme.AppTheme
 
 /** The amber marker that opens every section header. */
 @Composable
@@ -59,7 +59,7 @@ private fun SectionTitle(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
         modifier = modifier,
-        fontSize = 12.sp,
+        fontSize = AppTheme.typography.caption.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = Tokens.SectionTitleTracking,
         color = Tokens.TitleText,
@@ -164,7 +164,7 @@ fun CollapsibleSection(
             if (hint.isNotEmpty()) {
                 Text(
                     text = hint,
-                    fontSize = 10.5.sp,
+                    fontSize = AppTheme.typography.overline.fontSize,
                     color = Tokens.HintText,
                     maxLines = 1
                 )

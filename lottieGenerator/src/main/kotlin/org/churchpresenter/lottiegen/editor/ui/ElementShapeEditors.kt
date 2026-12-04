@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.theme.AppTheme
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -63,8 +63,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             Strings.editorVertices,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSurfaceVariant
         )
         element.verticesEm.forEachIndexed { index, vertex ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -154,8 +154,8 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
                     element.dataUri.length * BASE64_NUM / BASE64_DEN / BYTES_PER_KB
                 )
             },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
         StandardButton(
             text = Strings.editorImageImport,
@@ -197,8 +197,8 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             Strings.editorVertices,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSurfaceVariant
         )
         element.verticesEm.forEachIndexed { index, vertex ->
             fun edit(transform: (CurveVertex) -> CurveVertex) {

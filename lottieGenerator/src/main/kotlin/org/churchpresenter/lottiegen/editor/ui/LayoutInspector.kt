@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +29,7 @@ import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.theme.AppTheme
 
 /** Editor for the spec's content-block layout: slot list + block-level options. */
 @Composable
@@ -55,8 +55,8 @@ fun LayoutInspector(state: EditorState) {
 
             Text(
                 Strings.editorSlots,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant
             )
             layout.slots.forEachIndexed { index, slot ->
                 SlotEditor(

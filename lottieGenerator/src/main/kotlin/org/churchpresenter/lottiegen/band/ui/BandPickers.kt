@@ -49,9 +49,9 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.flow.first
 import org.churchpresenter.lottiegen.ui.Tokens
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 /*
  * The choosers of the band generator: the captioned field a menu drops from, the menu itself,
@@ -80,7 +80,7 @@ internal fun CaptionedButton(
             .sunken(
                 CARD_SHAPE,
                 elevationPalette(),
-                rim = if (open) MaterialTheme.colorScheme.primary else Color.Unspecified,
+                rim = if (open) AppTheme.colors.primary else Color.Unspecified,
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp),
@@ -90,11 +90,13 @@ internal fun CaptionedButton(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
-                caption.uppercase(), fontSize = 8.5.sp, lineHeight = 10.sp, fontWeight = FontWeight.ExtraBold,
+                caption.uppercase(), fontSize = AppTheme.typography.micro.fontSize, lineHeight = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
                 letterSpacing = (8.5f * CAPTION_TRACKING).sp, color = Tokens.HintText, maxLines = 1,
             )
             Text(
-                value, fontSize = 12.5.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold,
+                value, fontSize = AppTheme.typography.caption.fontSize, lineHeight = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
                 color = Tokens.PrimaryText, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -210,7 +212,7 @@ internal fun MenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             label,
-            fontSize = 12.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = if (selected) Tokens.Accent else Tokens.OutlineText,
             maxLines = 1,

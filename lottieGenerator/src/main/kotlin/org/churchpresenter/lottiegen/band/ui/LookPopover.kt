@@ -32,7 +32,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.Dispatchers
@@ -48,6 +47,7 @@ import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.raisedKey
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 private const val MAX_ALPHA = 100f
 private const val MAX_BLUR_PX = 60f
@@ -92,7 +92,8 @@ internal fun LookPopover(
                 .padding(13.dp),
             verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
-            Text(roleLabel(role), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Tokens.TitleText)
+            Text(roleLabel(role), fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.Bold,
+                color = Tokens.TitleText)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 HexField(
                     Strings.bandLookWash, look.washColor,
@@ -112,7 +113,7 @@ internal fun LookPopover(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(
-                    image?.name ?: Strings.bandImageNone, fontSize = 10.5.sp,
+                    image?.name ?: Strings.bandImageNone, fontSize = AppTheme.typography.overline.fontSize,
                     color = if (image != null) Tokens.OutlineText else Tokens.HintText,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
@@ -144,7 +145,8 @@ internal fun LookPopover(
                         .padding(horizontal = 24.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(Strings.ok, fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = okFill.ink)
+                    Text(Strings.ok, fontSize = AppTheme.typography.body.fontSize, fontWeight = FontWeight.Bold,
+                        color = okFill.ink)
                 }
             }
         }
@@ -224,7 +226,8 @@ private fun PictureButton(onClick: () -> Unit) {
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(Strings.bandImageChoose, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = fill.ink)
+        Text(Strings.bandImageChoose, fontSize = AppTheme.typography.captionSmall.fontSize,
+            fontWeight = FontWeight.SemiBold, color = fill.ink)
     }
 }
 

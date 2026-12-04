@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -28,6 +27,7 @@ import org.churchpresenter.lottiegen.spec.AnimProperty
 import org.churchpresenter.lottiegen.spec.ElementSpec
 import org.churchpresenter.lottiegen.ui.Strings
 import kotlin.math.abs
+import org.churchpresenter.theme.AppTheme
 
 private val RowHeight = 22.dp
 private val NameColumnWidth = 110.dp
@@ -80,13 +80,13 @@ fun TimelinePanel(
         ) {
             Text(
                 Strings.editorTimeline,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.subtitle,
+                color = AppTheme.colors.onSurfaceVariant
             )
             Text(
                 Strings.editorTimelineNote,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
 
@@ -98,10 +98,10 @@ fun TimelinePanel(
                     Box(modifier = Modifier.height(RowHeight)) {
                         Text(
                             element.name,
-                            style = MaterialTheme.typography.labelSmall,
+                            style = AppTheme.typography.captionSmall,
                             color = if (element.id == state.selectedElementId)
-                                MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                                AppTheme.colors.primary
+                            else AppTheme.colors.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -118,8 +118,8 @@ fun TimelinePanel(
                     for (label in listOf("0%", "25%", "50%", "75%", "100%")) {
                         Text(
                             label,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.onSurfaceVariant
                         )
                     }
                 }

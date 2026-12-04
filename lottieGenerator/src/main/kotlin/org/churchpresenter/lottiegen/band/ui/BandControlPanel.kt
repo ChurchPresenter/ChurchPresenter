@@ -27,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
@@ -37,6 +36,7 @@ import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import org.churchpresenter.theme.components.SegmentTrackItem
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 /** The five panes the band generator's controls are split across. */
 private enum class BandPane {
@@ -111,7 +111,8 @@ private fun PaneTabs(current: BandPane, onPick: (BandPane) -> Unit) {
                 modifier = Modifier.weight(1f).height(29.dp),
             ) {
                 Text(
-                    p.label, fontSize = 11.5.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                    p.label, fontSize = AppTheme.typography.captionSmall.fontSize,
+                        fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
                     color = LocalContentColor.current,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 4.dp),

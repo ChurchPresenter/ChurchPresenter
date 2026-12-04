@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -70,8 +70,8 @@ fun ElementInspector(state: EditorState) {
     if (element == null) {
         Text(
             Strings.editorNoSelection,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(vertical = 8.dp)
         )
         LayoutInspector(state)
@@ -110,8 +110,8 @@ private fun GeneralSection(element: ElementSpec, update: ((ElementSpec) -> Eleme
             )
             Text(
                 Strings.editorVisibleWhen,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant
             )
             for (rule in VisibilityRule.entries.filter { it != VisibilityRule.ALWAYS }) {
                 CheckboxRow(
@@ -321,8 +321,8 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                 ) {
                     Text(
                         EditorLabels.align(align),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        style = AppTheme.typography.captionStrong,
+                        color = AppTheme.colors.primary
                     )
                     StandardButton(
                         text = Strings.editorRemoveOverride,

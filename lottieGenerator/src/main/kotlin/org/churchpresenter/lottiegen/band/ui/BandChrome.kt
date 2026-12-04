@@ -37,6 +37,7 @@ import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
 import org.churchpresenter.lottiegen.ui.components.raisedKey
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 /*
  * The band generator's own chrome: the small pieces every section is built from, drawn to the
@@ -58,7 +59,7 @@ internal fun Caption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        fontSize = 9.5.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (9.5f * CAPTION_TRACKING).sp,
         color = Tokens.HintText,
@@ -88,14 +89,16 @@ internal fun ThinSlider(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                label, fontSize = 11.sp, color = Tokens.LabelText, maxLines = 1,
+                label, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.LabelText, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
             )
             Text(
-                format(value), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = Tokens.PrimaryText,
+                format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                    color = Tokens.PrimaryText,
                 maxLines = 1,
             )
-            if (unit.isNotEmpty()) Text(unit, fontSize = 9.sp, color = Tokens.HintText, maxLines = 1)
+            if (unit.isNotEmpty()) Text(unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
+                maxLines = 1)
         }
         LottieSlider(
             value = value,
@@ -127,7 +130,7 @@ internal fun InlineSlider(
     ) {
         if (swatch != null) Box(Modifier.size(13.dp).clip(AppShape(4.dp)).background(swatch))
         Text(
-            label, fontSize = 11.5.sp, color = Tokens.LabelText, maxLines = 1,
+            label, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.LabelText, maxLines = 1,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.width(labelWidth),
         )
         LottieSlider(
@@ -140,10 +143,12 @@ internal fun InlineSlider(
             fillBrush = swatch?.let { SolidColor(it) },
         )
         Text(
-            format(value), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = Tokens.PrimaryText,
+            format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                color = Tokens.PrimaryText,
             textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(28.dp),
         )
-        if (unit.isNotEmpty()) Text(unit, fontSize = 9.sp, color = Tokens.HintText, maxLines = 1)
+        if (unit.isNotEmpty()) Text(unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
+            maxLines = 1)
     }
 }
 
@@ -220,6 +225,7 @@ internal fun AccentAction(label: String, onClick: () -> Unit, modifier: Modifier
             .raisedKey(MENU_SHAPE, fill, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = fill.ink, maxLines = 1)
+        Text(label, fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.ExtraBold,
+            color = fill.ink, maxLines = 1)
     }
 }
