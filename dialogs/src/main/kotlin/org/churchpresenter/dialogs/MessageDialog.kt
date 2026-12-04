@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.RowScope
@@ -19,10 +20,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -112,7 +112,7 @@ internal fun MessageDialogContent(
     val tokens = messageTokens(text)
     val shown = fillMessage(text, values).trim()
 
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
         Column {
             LiveToolDialogHeader(
                 tool = LiveTool.MESSAGE,
@@ -131,14 +131,14 @@ internal fun MessageDialogContent(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         templates.forEach { template ->
                             FilterChip(
+                                label = template.name,
                                 selected = picked?.id == template.id,
-                                onClick = {
+                                onSelectedChange = {
                                     picked = template
                                     text = template.text
                                     duration = template.durationSeconds?.toString().orEmpty()
                                     values = emptyMap()
                                 },
-                                label = { Text(template.name) },
                                 modifier = Modifier.testTag(messageTemplateTag(template.id)),
                             )
                         }

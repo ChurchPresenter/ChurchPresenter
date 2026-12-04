@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.server.RemoteEvent
@@ -31,17 +32,11 @@ import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -179,7 +174,6 @@ fun resolveRemoteEventPresentation(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 /**
  * Persistent dialog shown when a remote API event arrives.
  * Shows the front-of-queue item and a badge with how many more are waiting.
@@ -252,7 +246,6 @@ fun RemoteEventDialog(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RemoteEventDialogContent(
     event: RemoteEvent,
@@ -272,7 +265,7 @@ fun RemoteEventDialogContent(
     onBlockPermanently: () -> Unit,
     onDeny: () -> Unit,
 ) {
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
@@ -379,7 +372,6 @@ private enum class ActionIconStyle {
     PrimaryFilled
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ActionIconButton(
     tooltip: String,
@@ -387,11 +379,7 @@ private fun ActionIconButton(
     icon: ImageVector,
     style: ActionIconStyle
 ) {
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(tooltip) } },
-        state = rememberTooltipState()
-    ) {
+    Tooltip(text = tooltip) {
         when (style) {
             ActionIconStyle.ErrorOutlined -> IconButton(
                 icon = icon,

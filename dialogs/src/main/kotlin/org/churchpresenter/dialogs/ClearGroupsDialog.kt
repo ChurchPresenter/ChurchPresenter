@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,11 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -95,7 +95,7 @@ internal fun ClearGroupsDialogContent(
 ) {
     var editing by remember { mutableStateOf<ClearGroup?>(null) }
     val labels = CLEARABLE_LAYERS.associate { it.name to stringResource(it.clearLabel) }
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
         Column(modifier = Modifier.padding(24.dp)) {
             Text(stringResource(Res.string.clear_groups_title), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.padding(top = 12.dp))
@@ -150,9 +150,9 @@ private fun ClearGroupRow(group: ClearGroup, editing: Boolean, onClear: () -> Un
         Spacer(Modifier.width(12.dp))
         val layers = group.knownLayers().map { stringResource(it.clearLabel) }
         FilterChip(
+            label = group.name + "  ·  " + layers.joinToString(" + "),
             selected = editing,
-            onClick = onEdit,
-            label = { Text(group.name + "  ·  " + layers.joinToString(" + ")) },
+            onSelectedChange = { onEdit() },
             modifier = Modifier.testTag(clearGroupEditTag(group.id)),
         )
     }
@@ -174,12 +174,12 @@ private fun ClearGroupEditor(draft: ClearGroup, offered: List<Layer>, onChange: 
             offered.forEach { layer ->
                 val selected = layer.name in draft.layers
                 FilterChip(
+                    label = stringResource(layer.clearLabel),
                     selected = selected,
-                    onClick = {
+                    onSelectedChange = {
                         val names = if (selected) draft.layers - layer.name else draft.layers + layer.name
                         onChange(draft.copy(layers = CLEARABLE_LAYERS.map { it.name }.filter { it in names }))
                     },
-                    label = { Text(stringResource(layer.clearLabel)) },
                     modifier = Modifier.testTag(clearGroupLayerTag(layer)),
                 )
             }

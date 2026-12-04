@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.Arrangement
@@ -8,10 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,12 +62,12 @@ internal fun ControlTriggersTab(
         }
         mappings.forEach { mapping ->
             FilterChip(
+                label = mapping.name + triggerSuffix(mapping),
                 selected = editing?.id == mapping.id,
-                onClick = {
+                onSelectedChange = {
                     learning.onCancel()
                     editing = mapping
                 },
-                label = { Text(mapping.name + triggerSuffix(mapping)) },
                 modifier = Modifier.testTag(controlTriggerTag(mapping.id)),
             )
         }

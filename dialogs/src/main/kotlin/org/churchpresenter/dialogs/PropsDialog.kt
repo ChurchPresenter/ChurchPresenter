@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.border
@@ -26,10 +27,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -118,7 +118,7 @@ internal fun PropsDialogContent(
     onDismiss: () -> Unit,
 ) {
     var editing by remember { mutableStateOf<PropDefinition?>(null) }
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
         Column {
             LiveToolDialogHeader(
                 tool = LiveTool.PROPS,
@@ -246,9 +246,9 @@ private fun PropEditor(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PropKind.entries.forEach { kind ->
                 FilterChip(
+                    label = stringResource(kind.label),
                     selected = draft.kind == kind,
-                    onClick = { onChange(draft.copy(kind = kind)) },
-                    label = { Text(stringResource(kind.label)) },
+                    onSelectedChange = { onChange(draft.copy(kind = kind)) },
                     modifier = Modifier.testTag(propKindTag(kind)),
                 )
             }
@@ -256,9 +256,9 @@ private fun PropEditor(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PropCorner.entries.forEach { corner ->
                 FilterChip(
+                    label = stringResource(corner.label),
                     selected = draft.corner == corner,
-                    onClick = { onChange(draft.copy(corner = corner)) },
-                    label = { Text(stringResource(corner.label)) },
+                    onSelectedChange = { onChange(draft.copy(corner = corner)) },
                     modifier = Modifier.testTag(propCornerTag(corner)),
                 )
             }

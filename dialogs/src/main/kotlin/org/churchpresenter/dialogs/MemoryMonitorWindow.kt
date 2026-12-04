@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -181,7 +181,7 @@ internal fun MemoryMonitorDialogContent(
 ) {
     val usedFraction = if (heapMax > 0) (heapUsed.toFloat() / heapMax.toFloat()).coerceIn(0f, 1f) else 0f
 
-    Surface(modifier = Modifier.fillMaxSize()) {
+    Panel(modifier = Modifier.fillMaxSize()) {
         // Scrolls as a floor, not as the plan: at 440dp this window opened with the bottom 26dp of
         // its own content cut off as soon as text grew — 414dp of readings in a 440dp window is 6%
         // of slack, and OS font scaling past ~1.06x spent it. The height below is set so nothing

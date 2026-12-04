@@ -1,14 +1,14 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,9 +50,9 @@ internal fun ControlOutputsTab(outputs: List<ControlOutput>, onChange: (List<Con
         outputs.forEach { output ->
             val event = events.firstOrNull { it.first == output.on }?.second ?: output.on
             FilterChip(
+                label = "$event  ·  ${outputLabel(output)}",
                 selected = editing?.id == output.id,
-                onClick = { editing = output },
-                label = { Text("$event  ·  ${outputLabel(output)}") },
+                onSelectedChange = { editing = output },
                 modifier = Modifier.testTag(controlOutputTag(output.id)),
             )
         }
