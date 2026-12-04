@@ -34,7 +34,7 @@ internal fun OutputFields(action: Action, choices: ActionChoices, onChange: (Act
             action.window,
             WINDOWS.map { (window, label) -> window to stringResource(label) },
         ) { onChange(action.copy(window = it)) }
-        is Action.ShowWebPage -> TextField(stringResource(Res.string.action_field_web_page), action.url, FULL) {
+        is Action.ShowWebPage -> TextRow(stringResource(Res.string.action_field_web_page), action.url, FULL) {
             onChange(action.copy(url = it))
         }
         is Action.ShowScene -> NamePicker(Res.string.action_field_scene_name, action.name, choices.scenes) {
@@ -54,7 +54,7 @@ internal fun OutputFields(action: Action, choices: ActionChoices, onChange: (Act
             ) { onChange(action.copy(seconds = it)) }
         }
         is Action.SwitchOutputProfile -> {
-            TextField(stringResource(Res.string.action_field_screen), action.screen, FULL) {
+            TextRow(stringResource(Res.string.action_field_screen), action.screen, FULL) {
                 onChange(action.copy(screen = it))
             }
             NamePicker(Res.string.action_field_profile, action.profile, choices.profiles) {
@@ -67,7 +67,7 @@ internal fun OutputFields(action: Action, choices: ActionChoices, onChange: (Act
                 action.kind,
                 OUTPUT_KINDS.map { it to outputKindLabel(it) },
             ) { onChange(action.copy(kind = it)) }
-            TextField(stringResource(Res.string.action_field_output_name), action.name, FULL) {
+            TextRow(stringResource(Res.string.action_field_output_name), action.name, FULL) {
                 onChange(action.copy(name = it))
             }
             StepSwitch(action.on) { onChange(action.copy(on = it)) }

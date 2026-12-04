@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.TextField as AppTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
@@ -123,7 +123,7 @@ internal fun PathField(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        AppTextField(
+        TextField(
             value = value,
             onValueChange = {},
             label = text,

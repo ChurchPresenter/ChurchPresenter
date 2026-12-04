@@ -24,7 +24,7 @@ internal fun FlowFields(action: Action, choices: ActionChoices, rows: List<Sched
         is Action.RunMacroInBackground -> NamePicker(Res.string.action_field_macro, action.name, choices.macros) {
             onChange(action.copy(name = it))
         }
-        is Action.OperatorNote -> TextField(stringResource(Res.string.action_field_note), action.text, FULL) {
+        is Action.OperatorNote -> TextRow(stringResource(Res.string.action_field_note), action.text, FULL) {
             onChange(action.copy(text = it))
         }
         is Action.IfLive -> {
@@ -40,7 +40,7 @@ internal fun FlowFields(action: Action, choices: ActionChoices, rows: List<Sched
                 ),
             ) { onChange(action.copy(live = it.toBoolean())) }
         }
-        is Action.GoToSection -> TextField(stringResource(Res.string.action_field_section), action.label, FULL) {
+        is Action.GoToSection -> TextRow(stringResource(Res.string.action_field_section), action.label, FULL) {
             onChange(action.copy(label = it))
         }
         is Action.Blackout -> StepSwitch(action.on) { onChange(action.copy(on = it)) }

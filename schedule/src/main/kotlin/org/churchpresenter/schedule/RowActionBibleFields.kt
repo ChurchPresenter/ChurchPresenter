@@ -52,7 +52,7 @@ private fun BiblePicker(label: String, value: String, bibles: List<BibleChoice>,
 @Composable
 internal fun PassageFields(action: Action.ShowPassage, books: List<PassageBook>, onChange: (Action) -> Unit) {
     if (books.isEmpty()) {
-        TextField(stringResource(Res.string.action_field_passage), action.reference, FULL) {
+        TextRow(stringResource(Res.string.action_field_passage), action.reference, FULL) {
             onChange(action.copy(reference = it))
         }
         return

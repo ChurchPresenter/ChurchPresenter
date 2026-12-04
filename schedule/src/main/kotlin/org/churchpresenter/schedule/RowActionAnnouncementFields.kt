@@ -70,7 +70,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun AnnouncementFields(action: Action, onChange: (Action) -> Unit) {
     when (action) {
         is Action.ShowAnnouncement ->
-            TextField(stringResource(Res.string.action_field_text_announcement), action.text, FULL) {
+            TextRow(stringResource(Res.string.action_field_text_announcement), action.text, FULL) {
                 onChange(action.copy(text = it))
             }
         is Action.AnnouncementTextColor ->
@@ -119,7 +119,7 @@ private fun FontFields(action: Action.AnnouncementFont, onChange: (Action) -> Un
         fillWidth = true,
         modifier = Modifier.fillMaxWidth().testTag(rowActionFieldTag(label)),
     ) { onChange(action.copy(font = it.ifBlank { null })) }
-    TextField(stringResource(Res.string.action_field_font_size), action.size?.toString().orEmpty(), FULL) {
+    TextRow(stringResource(Res.string.action_field_font_size), action.size?.toString().orEmpty(), FULL) {
         onChange(action.copy(size = it.filter(Char::isDigit).toIntOrNull()?.takeIf { size -> size > 0 }))
     }
     val names = mapOf(
