@@ -8,6 +8,7 @@ import org.churchpresenter.liveoutput.propsOnAir
 import org.churchpresenter.liveoutput.showMessage
 import org.churchpresenter.liveshow.Cue
 import androidx.compose.runtime.SideEffect
+import org.churchpresenter.settings.withWallCommand
 import org.churchpresenter.liveoutput.clearGroup
 import org.churchpresenter.liveoutput.clearLayer
 import org.churchpresenter.liveoutput.layerForName
@@ -189,6 +190,10 @@ internal fun MainWindowScope.ServerCommandWiring() {
                 switch.on?.let { presenterManager.setPropOn(switch.id, it) } ?: presenterManager.toggleProp(switch.id)
                 if (switch.id in presenterManager.propsOnAir) presenterManager.setShowPresenterWindow(true)
             }
+        }
+        LaunchedEffect(Unit) {
+            // Video wall: refused outside dev mode by the route; applied here to every profile's merge.
+            companionServer.onWall.collect { appSettings = appSettings.withWallCommand(it) }
         }
         LaunchedEffect(Unit) {
             companionServer.onMessage.collect { message ->

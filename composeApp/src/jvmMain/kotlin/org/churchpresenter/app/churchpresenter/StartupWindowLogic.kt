@@ -12,7 +12,9 @@ import java.awt.Rectangle
  */
 internal fun mergedWindowBounds(merge: ResolvedMerge, attached: List<DisplayRect>): DisplayRect? {
     val desktop = merge.desktop ?: return null
-    val members = merge.tiles.values.map { DisplayRect(desktop.x + it.x, desktop.y + it.y, it.width, it.height) }
+    val keys = merge.desktopMembers.ifEmpty { merge.tiles.keys.toList() }
+    val members = keys.mapNotNull { merge.dests[it] }
+        .map { DisplayRect(desktop.x + it.x, desktop.y + it.y, it.width, it.height) }
     return desktop.takeIf { attached.containsAll(members) }
 }
 
@@ -28,7 +30,7 @@ internal fun screenWindowRect(
     single: () -> DisplayRect?,
 ): DisplayRect? = when {
     merge == null -> single()
-    merge.host != output -> null
+    (merge.windowHost ?: merge.host) != output -> null
     else -> mergedWindowBounds(merge, attached)
 }
 

@@ -74,7 +74,7 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
         ) {
             item(key = "title") { ChapterTitle(state, rows) }
             item(key = "note") { if (!state.noteHidden) CareNote { state.noteHidden = true } }
-            items(rows, key = { it.verse }) { row -> ChapterRowView(state, row, now) }
+            items(rows, key = { it.key }) { row -> ChapterRowView(state, row, now) }
             item(key = "hint") {
                 Text(
                     stringResource(Res.string.bible_editor_double_click_hint),
@@ -92,6 +92,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
     val colors = editorColors()
     val book = state.bookName
     val gaps = rows.count { it is ChapterRow.Gap }
+    val verseRows = rows.count { it !is ChapterRow.Damaged }
     val present = rows.count { it is ChapterRow.Verse && !it.removed }
     val here = rows.count { it is ChapterRow.Verse && it.change != null }
     Column(Modifier.padding(start = 50.dp, bottom = 16.dp)) {
@@ -103,7 +104,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
             )
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
-                    stringResource(Res.string.bible_editor_verses_present, present, rows.size),
+                    stringResource(Res.string.bible_editor_verses_present, present, verseRows),
                 Modifier.padding(bottom = 6.dp), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
             )
         }
@@ -177,9 +178,10 @@ private fun CareNote(onHide: () -> Unit) {
 
 @Composable
 private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) {
-    val typing = state.editing == row.verse || state.addingAt == row.verse
+    val typing = row !is ChapterRow.Damaged && (state.editing == row.verse || state.addingAt == row.verse)
     when {
         typing -> VerseEditorCard(state, row)
+        row is ChapterRow.Damaged -> DamagedRowCard(state, row)
         row is ChapterRow.Gap -> GapRow(row.verse, row.joinedTo) { state.clearEditing(); state.addingAt = row.verse }
         row is ChapterRow.Verse -> VerseLine(state, row, now)
     }

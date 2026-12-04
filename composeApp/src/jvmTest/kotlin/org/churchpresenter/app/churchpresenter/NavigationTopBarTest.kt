@@ -152,11 +152,11 @@ class NavigationTopBarTest {
         waitForIdle()
 
         val menuBar = menuBarSlot.captured
-        assertEquals(7, menuBar.menuCount)
-        val view = menuBar.getMenu(4)
+        assertEquals(5, menuBar.menuCount)
+        val view = menuBar.getMenu(2)
         assertTrue((view.getItem(2) as JRadioButtonMenuItem).isSelected)
-        val connect = menuBar.getMenu(3)
-        assertFalse(connect.getItem(1).isEnabled)
+        val tools = menuBar.getMenu(1)
+        assertFalse(tools.getItem(TOOLS_DISCONNECT).isEnabled)
     }
 
     @Test
@@ -206,7 +206,7 @@ class NavigationTopBarTest {
         }
         waitForIdle()
 
-        val developer = menuBarSlot.captured.getMenu(7)
+        val developer = menuBarSlot.captured.getMenu(5)
         val display = developer.getItem(0) as JMenu
         for (itemIndex in 0 until display.itemCount) display.getItem(itemIndex).doClick(0)
         developer.getItem(1).doClick(0)
@@ -222,6 +222,10 @@ class NavigationTopBarTest {
         var save = 0
         var saveAs = 0
         var close = 0
+        var add = 0
+        var remove = 0
+        var clear = 0
+        var settings = 0
         var exit = 0
         navigationTopBar(
             onNewSchedule = { newSchedule++ },
@@ -229,101 +233,106 @@ class NavigationTopBarTest {
             onSaveSchedule = { save++ },
             onSaveScheduleAs = { saveAs++ },
             onCloseSchedule = { close++ },
+            onAddToSchedule = { add++ },
+            onRemoveFromSchedule = { remove++ },
+            onClearSchedule = { clear++ },
+            onSettings = { settings++ },
             onExit = { exit++ },
         ) {
             val file = getMenu(0)
             assertEquals("File", file.text)
-            assertEquals(6, file.itemCount)
+            // Separators: schedule files, then adding to the schedule, then Settings, then Exit.
+            assertEquals(13, file.itemCount)
             assertEquals("New Schedule", file.getItem(0).text)
             assertEquals("Open Schedule", file.getItem(1).text)
             assertEquals("Save Schedule", file.getItem(2).text)
             assertEquals("Save Schedule As...", file.getItem(3).text)
             assertEquals("Close Schedule", file.getItem(4).text)
-            assertEquals("Exit", file.getItem(5).text)
-            for (i in 0 until file.itemCount) file.getItem(i).doClick(0)
+            assertEquals("Add to Schedule", file.getItem(6).text)
+            assertEquals("Remove from Schedule", file.getItem(7).text)
+            assertEquals("Clear Schedule", file.getItem(8).text)
+            assertEquals("Settings", file.getItem(10).text)
+            assertEquals("Exit", file.getItem(12).text)
+            for (i in 0 until file.itemCount) file.getItem(i)?.doClick(0)
         }
         assertEquals(1, newSchedule)
         assertEquals(1, open)
         assertEquals(1, save)
         assertEquals(1, saveAs)
         assertEquals(1, close)
+        assertEquals(1, add)
+        assertEquals(1, remove)
+        assertEquals(1, clear)
+        assertEquals(1, settings)
         assertEquals(1, exit)
     }
 
     @Test
-    fun `schedule menu shows all items and wires callbacks`() {
-        var add = 0
-        var remove = 0
-        var clear = 0
-        navigationTopBar(
-            onAddToSchedule = { add++ },
-            onRemoveFromSchedule = { remove++ },
-            onClearSchedule = { clear++ },
-        ) {
-            val schedule = getMenu(1)
-            assertEquals("Schedule", schedule.text)
-            assertEquals(3, schedule.itemCount)
-            assertEquals("Add to Schedule", schedule.getItem(0).text)
-            assertEquals("Remove from Schedule", schedule.getItem(1).text)
-            assertEquals("Clear Schedule", schedule.getItem(2).text)
-            for (i in 0 until schedule.itemCount) schedule.getItem(i).doClick(0)
-        }
-        assertEquals(1, add)
-        assertEquals(1, remove)
-        assertEquals(1, clear)
-    }
-
-    @Test
-    fun `edit menu shows all items and wires callbacks`() {
-        var settings = 0
+    fun `tools menu shows all items and wires callbacks`() {
+        var converter = 0
+        var songLibrary = 0
+        var calendar = 0
+        var bibleEditor = 0
         var statistics = 0
+        var connect = 0
         navigationTopBar(
-            onSettings = { settings++ },
+            onConverter = { converter++ },
+            onSongLibrary = { songLibrary++ },
+            onCalendar = { calendar++ },
+            onOpenBibleEditor = { bibleEditor++ },
             onStatistics = { statistics++ },
+            onConnectToInstance = { connect++ },
         ) {
-            val edit = getMenu(2)
-            assertEquals("Edit", edit.text)
-            assertEquals(2, edit.itemCount)
-            assertEquals("Settings", edit.getItem(0).text)
-            assertEquals("CCLI Reports", edit.getItem(1).text)
-            for (i in 0 until edit.itemCount) edit.getItem(i).doClick(0)
+            val tools = getMenu(1)
+            assertEquals("Tools", tools.text)
+            assertEquals(9, tools.itemCount)
+            assertEquals("Song and Bible Converter", tools.getItem(0).text)
+            assertEquals("Song Library Manager", tools.getItem(1).text)
+            assertEquals("Calendar Manager", tools.getItem(2).text)
+            assertEquals("Bible Editor", tools.getItem(3).text)
+            assertEquals("CCLI Reports", tools.getItem(5).text)
+            assertEquals("Connect to Instance…", tools.getItem(7).text)
+            assertEquals("Disconnect", tools.getItem(TOOLS_DISCONNECT).text)
+            assertNotNull(tools.getItem(0).accelerator, "the converter has a shortcut")
+            assertNotNull(tools.getItem(1).accelerator, "the song library has a shortcut")
+            assertNotNull(tools.getItem(2).accelerator, "the calendar has a shortcut")
+            assertEquals(KeyEvent.VK_K, tools.getItem(0).accelerator.keyCode)
+            assertEquals(KeyEvent.VK_L, tools.getItem(1).accelerator.keyCode)
+            assertEquals(KeyEvent.VK_D, tools.getItem(2).accelerator.keyCode)
+            for (i in 0 until tools.itemCount) tools.getItem(i)?.doClick(0)
         }
-        assertEquals(1, settings)
+        assertEquals(1, converter)
+        assertEquals(1, songLibrary)
+        assertEquals(1, calendar)
+        assertEquals(1, bibleEditor)
         assertEquals(1, statistics)
+        assertEquals(1, connect)
     }
 
     @Test
-    fun `connect menu disables disconnect when not connected`() {
-        var connect = 0
+    fun `tools menu disables disconnect when not connected`() {
         var disconnect = 0
         navigationTopBar(
-            onConnectToInstance = { connect++ },
             onDisconnectInstance = { disconnect++ },
             isInstanceLinkConnected = false,
         ) {
-            val connectMenu = getMenu(3)
-            assertEquals("Connect", connectMenu.text)
-            assertEquals(2, connectMenu.itemCount)
-            assertEquals("Connect to Instance…", connectMenu.getItem(0).text)
-            assertEquals("Disconnect", connectMenu.getItem(1).text)
-            assertTrue(connectMenu.getItem(0).isEnabled)
-            assertFalse(connectMenu.getItem(1).isEnabled)
-            connectMenu.getItem(0).doClick(0)
+            val tools = getMenu(1)
+            assertTrue(tools.getItem(TOOLS_DISCONNECT - 1).isEnabled)
+            assertFalse(tools.getItem(TOOLS_DISCONNECT).isEnabled)
         }
-        assertEquals(1, connect)
         assertEquals(0, disconnect)
     }
 
     @Test
-    fun `connect menu enables disconnect when connected`() {
+    fun `tools menu enables disconnect when connected`() {
         var disconnect = 0
         navigationTopBar(
             onDisconnectInstance = { disconnect++ },
             isInstanceLinkConnected = true,
         ) {
-            val connectMenu = getMenu(3)
-            assertTrue(connectMenu.getItem(1).isEnabled)
-            connectMenu.getItem(1).doClick(0)
+            val tools = getMenu(1)
+            assertTrue(tools.getItem(TOOLS_DISCONNECT).isEnabled)
+            tools.getItem(TOOLS_DISCONNECT).doClick(0)
         }
         assertEquals(1, disconnect)
     }
@@ -337,7 +346,7 @@ class NavigationTopBarTest {
         val presets = ThemeMode.entries.filter { it != ThemeMode.CUSTOM }
         for ((selectedIndex, selectedTheme) in presets.withIndex()) {
             navigationTopBar(currentTheme = selectedTheme) {
-                val view = getMenu(4)
+                val view = getMenu(2)
                 assertEquals("View", view.text)
                 assertEquals(presets.size + 2 + ZOOM_ITEMS, view.itemCount)
                 for (i in presets.indices) {
@@ -347,7 +356,7 @@ class NavigationTopBarTest {
             }
         }
         navigationTopBar(currentTheme = ThemeMode.CUSTOM) {
-            val view = getMenu(4)
+            val view = getMenu(2)
             assertEquals(presets.size + 3 + ZOOM_ITEMS, view.itemCount)
             presets.indices.forEach { i -> assertFalse((view.getItem(i) as JRadioButtonMenuItem).isSelected) }
             assertTrue((view.getItem(presets.size + 1) as JRadioButtonMenuItem).isSelected, "Custom is ticked")
@@ -362,7 +371,7 @@ class NavigationTopBarTest {
             onZoomOut = { fired += "out" },
             onActualSize = { fired += "actual" },
         ) {
-            val view = getMenu(4)
+            val view = getMenu(2)
             val zoom = (view.itemCount - ZOOM_ITEMS + 1 until view.itemCount).map { view.getItem(it) }
             assertEquals(listOf("Zoom In", "Zoom Out", "Actual Size"), zoom.map { it.text })
             zoom.forEach { it.doClick(0) }
@@ -380,7 +389,7 @@ class NavigationTopBarTest {
         val presets = ThemeMode.entries.filter { it != ThemeMode.CUSTOM }
         val invoked = mutableListOf<ThemeMode>()
         navigationTopBar(theme = { invoked.add(it) }) {
-            val view = getMenu(4)
+            val view = getMenu(2)
             val labels = mutableListOf<String>()
             for (index in presets.indices) {
                 val item = view.getItem(index)
@@ -435,7 +444,7 @@ class NavigationTopBarTest {
         )
         val invoked = mutableListOf<Language>()
         navigationTopBar(onLanguageChange = { invoked.add(it) }) {
-            val language = getMenu(5)
+            val language = getMenu(3)
             assertEquals("Language", language.text)
             assertEquals(expected.size, language.itemCount)
             for ((index, expectedEntry) in expected.withIndex()) {
@@ -457,9 +466,6 @@ class NavigationTopBarTest {
         var keyboardShortcuts = 0
         var howToBlog = 0
         var tutorialVideos = 0
-        var converter = 0
-        var songLibrary = 0
-        var calendar = 0
         var about = 0
         var help = 0
         var contactUs = 0
@@ -470,35 +476,23 @@ class NavigationTopBarTest {
             onKeyboardShortcuts = { keyboardShortcuts++ },
             onHowToBlog = { howToBlog++ },
             onTutorialVideos = { tutorialVideos++ },
-            onConverter = { converter++ },
-            onSongLibrary = { songLibrary++ },
-            onCalendar = { calendar++ },
             onAbout = { about++ },
             onHelp = { help++ },
             onContactUs = { contactUs++ },
             onCheckForUpdates = { checkForUpdates++ },
         ) {
-            val helpMenu = getMenu(6)
+            val helpMenu = getMenu(4)
             assertEquals("Help", helpMenu.text)
-            assertEquals(12, helpMenu.itemCount)
+            assertEquals(9, helpMenu.itemCount)
             assertEquals("Getting Started…", helpMenu.getItem(0).text)
             assertEquals("Show Helper", helpMenu.getItem(1).text)
             assertEquals("Keyboard Shortcuts", helpMenu.getItem(2).text)
             assertEquals("How To Blog", helpMenu.getItem(3).text)
             assertEquals("Tutorial Videos", helpMenu.getItem(4).text)
-            assertEquals("Song and Bible Converter", helpMenu.getItem(5).text)
-            assertEquals("Song Library Manager", helpMenu.getItem(6).text)
-            assertEquals("Calendar Manager", helpMenu.getItem(7).text)
-            assertEquals("About", helpMenu.getItem(8).text)
-            assertEquals("Help", helpMenu.getItem(9).text)
-            assertEquals("Contact", helpMenu.getItem(10).text)
-            assertEquals("Check for Updates…", helpMenu.getItem(11).text)
-            assertNotNull(helpMenu.getItem(5).accelerator, "the converter has a shortcut")
-            assertNotNull(helpMenu.getItem(6).accelerator, "the song library has a shortcut")
-            assertNotNull(helpMenu.getItem(7).accelerator, "the calendar has a shortcut")
-            assertEquals(KeyEvent.VK_K, helpMenu.getItem(5).accelerator.keyCode)
-            assertEquals(KeyEvent.VK_L, helpMenu.getItem(6).accelerator.keyCode)
-            assertEquals(KeyEvent.VK_D, helpMenu.getItem(7).accelerator.keyCode)
+            assertEquals("About", helpMenu.getItem(5).text)
+            assertEquals("Help", helpMenu.getItem(6).text)
+            assertEquals("Contact", helpMenu.getItem(7).text)
+            assertEquals("Check for Updates…", helpMenu.getItem(8).text)
             for (i in 0 until helpMenu.itemCount) helpMenu.getItem(i).doClick(0)
         }
         assertEquals(1, gettingStarted)
@@ -506,9 +500,6 @@ class NavigationTopBarTest {
         assertEquals(1, keyboardShortcuts)
         assertEquals(1, howToBlog)
         assertEquals(1, tutorialVideos)
-        assertEquals(1, converter)
-        assertEquals(1, songLibrary)
-        assertEquals(1, calendar)
         assertEquals(1, about)
         assertEquals(1, help)
         assertEquals(1, contactUs)
@@ -525,7 +516,7 @@ class NavigationTopBarTest {
             onHowToBlog = { howToBlog++ },
             onHelp = { help++ },
         ) {
-            val helpMenu = getMenu(6)
+            val helpMenu = getMenu(4)
             val items = (0 until helpMenu.itemCount).map { helpMenu.getItem(it) }
             val blogIndex = items.indexOfFirst { it.text == "How To Blog" }
             val tutorials = items[blogIndex + 1]
@@ -540,7 +531,7 @@ class NavigationTopBarTest {
     @Test
     fun `developer menu is absent by default`() {
         navigationTopBar {
-            assertEquals(7, menuCount)
+            assertEquals(5, menuCount)
             for (i in 0 until menuCount) assertFalse(getMenu(i).text == "Developer")
         }
     }
@@ -559,10 +550,10 @@ class NavigationTopBarTest {
             isSimulatingMissingOutputs = false,
             onSetSimulatingMissingOutputs = { simulateCalls.add(it) },
         ) {
-            assertEquals(8, menuCount)
-            val developer = getMenu(7)
+            assertEquals(6, menuCount)
+            val developer = getMenu(5)
             assertEquals("Developer", developer.text)
-            assertEquals(7, developer.itemCount)
+            assertEquals(6, developer.itemCount)
 
             val display = developer.getItem(0) as JMenu
             assertEquals("Display", display.text)
@@ -597,7 +588,7 @@ class NavigationTopBarTest {
             onOpenStyleEditor = { styleEditor++ },
             onOpenMemoryMonitor = { memoryMonitor++ },
         ) {
-            val developer = getMenu(7)
+            val developer = getMenu(5)
             assertEquals("Animation Style Editor…", developer.getItem(1).text)
             assertEquals("Memory Monitor…", developer.getItem(2).text)
             developer.getItem(1).doClick(0)
@@ -614,7 +605,7 @@ class NavigationTopBarTest {
             showDeveloperMenu = true,
             onOpenStoryPrompt = { storyPrompt++ },
         ) {
-            val developer = getMenu(7)
+            val developer = getMenu(5)
             assertEquals("Share Your Story Dialog", developer.getItem(3).text)
             developer.getItem(3).doClick(0)
         }
@@ -628,7 +619,7 @@ class NavigationTopBarTest {
             showDeveloperMenu = true,
             onOpenWickIntro = { wickIntro++ },
         ) {
-            val developer = getMenu(7)
+            val developer = getMenu(5)
             assertEquals("Wick Intro Dialog", developer.getItem(4).text)
             developer.getItem(4).doClick(0)
         }
@@ -642,40 +633,28 @@ class NavigationTopBarTest {
             showDeveloperMenu = true,
             onOpenLogRetention = { logRetention++ },
         ) {
-            val developer = getMenu(7)
-            assertEquals("Log Retention…", developer.getItem(6).text)
-            developer.getItem(6).doClick(0)
-        }
-        assertEquals(1, logRetention)
-    }
-
-    @Test
-    fun `developer menu bible editor item invokes its callback`() {
-        var bibleEditor = 0
-        navigationTopBar(
-            showDeveloperMenu = true,
-            onOpenBibleEditor = { bibleEditor++ },
-        ) {
-            val developer = getMenu(7)
-            assertEquals("Bible Editor", developer.getItem(5).text)
+            val developer = getMenu(5)
+            assertEquals("Log Retention…", developer.getItem(5).text)
             developer.getItem(5).doClick(0)
         }
-        assertEquals(1, bibleEditor)
+        assertEquals(1, logRetention)
     }
 
     @Test
     fun `top level menu mnemonics match their first letter`() {
         navigationTopBar {
             assertEquals('F'.code, getMenu(0).mnemonic)
-            assertEquals('S'.code, getMenu(1).mnemonic)
-            assertEquals('E'.code, getMenu(2).mnemonic)
-            assertEquals('C'.code, getMenu(3).mnemonic)
-            assertEquals('V'.code, getMenu(4).mnemonic)
-            assertEquals('L'.code, getMenu(5).mnemonic)
-            assertEquals('H'.code, getMenu(6).mnemonic)
+            assertEquals('T'.code, getMenu(1).mnemonic)
+            assertEquals('V'.code, getMenu(2).mnemonic)
+            assertEquals('L'.code, getMenu(3).mnemonic)
+            assertEquals('H'.code, getMenu(4).mnemonic)
         }
     }
 }
+
+/** Where Disconnect sits in the Tools menu: after the converter, song library, calendar, Bible editor,
+ * a separator, CCLI Reports, a separator and Connect to Instance. */
+private const val TOOLS_DISCONNECT = 8
 
 /** The View menu's separator, Zoom In, Zoom Out and Actual Size, after Customize Theme. */
 private const val ZOOM_ITEMS = 4

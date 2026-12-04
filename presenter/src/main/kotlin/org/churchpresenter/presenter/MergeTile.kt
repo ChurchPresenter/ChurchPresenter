@@ -39,6 +39,10 @@ val LocalInMergedTile = staticCompositionLocalOf { false }
 /** [content] as [output]'s tile of [merge] -- see [mergeTile]; drawn as it is when there is none. */
 @Composable
 fun MergedTile(merge: ResolvedMerge?, output: String, content: @Composable BoxScope.() -> Unit) {
+    if (merge != null && merge.corrected && merge.tiles.containsKey(output)) {
+        WallSurface(merge, output, wholeDesktop = false, content)
+        return
+    }
     val inTile = merge?.tiles?.containsKey(output) == true
     CompositionLocalProvider(LocalInMergedTile provides inTile) {
         Box(Modifier.fillMaxSize().mergeTile(merge, output), content = content)
@@ -70,4 +74,18 @@ fun ScreenAssignment.sizedAs(merge: ResolvedMerge): ScreenAssignment = copy(
 fun mergeHostIndex(merges: Map<String, ResolvedMerge>, kind: String, index: Int): Int {
     val host = merges[Constants.previewOutputKey(kind, index)]?.host ?: return index
     return host.substringAfter(':').toIntOrNull() ?: index
+}
+
+/**
+ * [content] in the one window a merge of real displays opens across them all. A plain merge shows the
+ * picture as it is; a corrected one runs it through [WallSurface], which cuts it into each display's
+ * share. Only the window's host draws a corrected wall.
+ */
+@Composable
+fun MergedWindow(merge: ResolvedMerge?, output: String, content: @Composable BoxScope.() -> Unit) {
+    if (merge != null && merge.corrected && merge.windowHost == output) {
+        WallSurface(merge, output, wholeDesktop = true, content)
+    } else {
+        Box(Modifier.fillMaxSize(), content = content)
+    }
 }

@@ -26,7 +26,8 @@ settings store, so the editor and the Bible tab find the same file by it.
 
 ## Rules
 
-- Dev mode only, like the editor: the Bible tab reads the history only while dev mode is on.
+- The Bible tab always reads the history and lays it over each translation as it loads; the editor
+  (Tools menu) writes it.
 - No Compose here; the editor's state over this model lives in `:bible-editor`.
 
 ## Commands

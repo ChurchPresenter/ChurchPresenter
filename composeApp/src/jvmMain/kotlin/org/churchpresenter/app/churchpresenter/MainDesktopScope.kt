@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.bibletab.VerseSequenceLog
@@ -57,6 +58,7 @@ internal class MainDesktopScope(
     val onShowSettings: () -> Unit,
     val onShowBackgroundSettings: () -> Unit,
     val onShowBibleSettings: () -> Unit,
+    val onFixDamagedVerses: (File) -> Unit,
     val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     val theme: ThemeMode,
     val qaManager: QAManager?,

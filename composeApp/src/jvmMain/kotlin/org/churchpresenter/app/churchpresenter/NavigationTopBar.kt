@@ -49,7 +49,6 @@ import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.menu_keyboard_shortcuts
 import org.churchpresenter.strings.generated.resources.menu_clear_schedule
 import org.churchpresenter.strings.generated.resources.menu_close_schedule
-import org.churchpresenter.strings.generated.resources.menu_connect
 import org.churchpresenter.strings.generated.resources.menu_connect_to_instance
 import org.churchpresenter.strings.generated.resources.menu_developer
 import org.churchpresenter.strings.generated.resources.menu_developer_always_on_top
@@ -62,7 +61,6 @@ import org.churchpresenter.strings.generated.resources.menu_developer_story_prom
 import org.churchpresenter.strings.generated.resources.menu_developer_bible_editor
 import org.churchpresenter.strings.generated.resources.menu_developer_wick_intro
 import org.churchpresenter.strings.generated.resources.menu_disconnect
-import org.churchpresenter.strings.generated.resources.menu_edit
 import org.churchpresenter.strings.generated.resources.menu_exit
 import org.churchpresenter.strings.generated.resources.menu_file
 import org.churchpresenter.strings.generated.resources.menu_help
@@ -84,9 +82,9 @@ import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
 import org.churchpresenter.strings.generated.resources.menu_remove_from_schedule
 import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
 import org.churchpresenter.strings.generated.resources.menu_save_schedule_as
-import org.churchpresenter.strings.generated.resources.schedule
 import org.churchpresenter.strings.generated.resources.menu_settings
 import org.churchpresenter.strings.generated.resources.menu_statistics
+import org.churchpresenter.strings.generated.resources.menu_tools
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
@@ -152,11 +150,8 @@ fun FrameWindowScope.NavigationTopBar(
     val fileLabel = stringResource(Res.string.menu_file)
     val fileMnemonic = fileLabel.firstOrNull() ?: 'F'
 
-    val scheduleLabel = stringResource(Res.string.schedule)
-    val scheduleMnemonic = scheduleLabel.firstOrNull() ?: 'S'
-
-    val editLabel = stringResource(Res.string.menu_edit)
-    val editMnemonic = editLabel.firstOrNull() ?: 'E'
+    val toolsLabel = stringResource(Res.string.menu_tools)
+    val toolsMnemonic = toolsLabel.firstOrNull() ?: 'T'
 
     val helpLabel = stringResource(Res.string.menu_help)
     val helpMnemonic = helpLabel.firstOrNull() ?: 'H'
@@ -170,25 +165,27 @@ fun FrameWindowScope.NavigationTopBar(
 
     MenuBar {
         FileMenu(fileLabel, fileMnemonic, ::accelerator, onNewSchedule, onOpenSchedule, onSaveSchedule,
-            onSaveScheduleAs, onCloseSchedule, onExit)
-        ScheduleMenu(scheduleLabel, scheduleMnemonic, ::accelerator, onAddToSchedule, onRemoveFromSchedule,
-            onClearSchedule)
-        EditMenu(editLabel, editMnemonic, ::accelerator, onSettings, onStatistics)
-        ConnectMenu(onConnectToInstance, onDisconnectInstance, isInstanceLinkConnected)
+            onSaveScheduleAs, onCloseSchedule, onAddToSchedule, onRemoveFromSchedule, onClearSchedule, onSettings,
+            onExit)
+        ToolsMenu(
+            toolsLabel, toolsMnemonic, ::accelerator,
+            ToolsActions(
+                onConverter, onSongLibrary, onCalendar, onOpenBibleEditor, onStatistics,
+                InstanceActions(onConnectToInstance, onDisconnectInstance, isInstanceLinkConnected),
+            ),
+        )
         ViewMenu(theme, currentTheme, hasCustomTheme, onCustomizeTheme,
             ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator)
         LanguageMenu(onLanguageChange)
         HelpMenu(helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
-            onHowToBlog, onTutorialVideos,
-            onConverter, onSongLibrary, onCalendar, onAbout, onHelp, onContactUs, onCheckForUpdates)
+            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates)
         if (showDeveloperMenu) {
             DeveloperMenu(
                 DeveloperDisplayToggles(
                     isPresenterWindowVisible, onSetPresenterWindowVisible, isDevWindowAlwaysOnTop,
                     onSetDevWindowAlwaysOnTop, isSimulatingMissingOutputs, onSetSimulatingMissingOutputs,
                 ),
-                onOpenStyleEditor, onOpenMemoryMonitor, onOpenStoryPrompt, onOpenWickIntro, onOpenBibleEditor,
-                onOpenLogRetention,
+                onOpenStyleEditor, onOpenMemoryMonitor, onOpenStoryPrompt, onOpenWickIntro, onOpenLogRetention,
             )
         }
     }
@@ -211,6 +208,10 @@ private fun MenuBarScope.FileMenu(
     onSaveSchedule: () -> Unit,
     onSaveScheduleAs: () -> Unit,
     onCloseSchedule: () -> Unit,
+    onAddToSchedule: () -> Unit,
+    onRemoveFromSchedule: () -> Unit,
+    onClearSchedule: () -> Unit,
+    onSettings: () -> Unit,
     onExit: () -> Unit,
 ) {
     Menu(label, mnemonic = mnemonic) {
@@ -239,24 +240,7 @@ private fun MenuBarScope.FileMenu(
             onClick = onCloseSchedule,
             shortcut = accel(ShortcutAction.CLOSE_SCHEDULE)
         )
-        Item(
-            stringResource(Res.string.menu_exit),
-            onClick = onExit,
-            shortcut = accel(ShortcutAction.EXIT)
-        )
-    }
-}
-
-@Composable
-private fun MenuBarScope.ScheduleMenu(
-    label: String,
-    mnemonic: Char,
-    accel: (ShortcutAction) -> KeyShortcut?,
-    onAddToSchedule: () -> Unit,
-    onRemoveFromSchedule: () -> Unit,
-    onClearSchedule: () -> Unit,
-) {
-    Menu(label, mnemonic = mnemonic) {
+        Separator()
         Item(
             stringResource(Res.string.add_to_schedule),
             onClick = onAddToSchedule,
@@ -268,45 +252,68 @@ private fun MenuBarScope.ScheduleMenu(
             shortcut = accel(ShortcutAction.REMOVE_FROM_SCHEDULE)
         )
         Item(stringResource(Res.string.menu_clear_schedule), onClick = onClearSchedule)
-    }
-}
-
-@Composable
-private fun MenuBarScope.EditMenu(
-    label: String,
-    mnemonic: Char,
-    accel: (ShortcutAction) -> KeyShortcut?,
-    onSettings: () -> Unit,
-    onStatistics: () -> Unit,
-) {
-    Menu(label, mnemonic = mnemonic) {
+        Separator()
         Item(
             stringResource(Res.string.menu_settings),
             onClick = onSettings,
             shortcut = accel(ShortcutAction.OPEN_SETTINGS)
         )
+        Separator()
         Item(
-            stringResource(Res.string.menu_statistics),
-            onClick = onStatistics
+            stringResource(Res.string.menu_exit),
+            onClick = onExit,
+            shortcut = accel(ShortcutAction.EXIT)
         )
     }
 }
 
+/** What the Tools menu fires, grouped so the menu takes one parameter for them. */
+private class ToolsActions(
+    val converter: () -> Unit,
+    val songLibrary: () -> Unit,
+    val calendar: () -> Unit,
+    val bibleEditor: () -> Unit,
+    val statistics: () -> Unit,
+    val instance: InstanceActions,
+)
+
+/** The Tools menu's Instance Link items: connect, disconnect, and whether there is a connection to drop. */
+private class InstanceActions(val connect: () -> Unit, val disconnect: () -> Unit, val isConnected: Boolean)
+
+/** The windows and tools that are not part of a service: converters, libraries, editors, reports, Instance Link. */
 @Composable
-private fun MenuBarScope.ConnectMenu(
-    onConnectToInstance: () -> Unit,
-    onDisconnectInstance: () -> Unit,
-    isInstanceLinkConnected: Boolean,
+private fun MenuBarScope.ToolsMenu(
+    label: String,
+    mnemonic: Char,
+    accel: (ShortcutAction) -> KeyShortcut?,
+    actions: ToolsActions,
 ) {
-    Menu(stringResource(Res.string.menu_connect), mnemonic = 'C') {
+    Menu(label, mnemonic = mnemonic) {
         Item(
-            stringResource(Res.string.menu_connect_to_instance),
-            onClick = onConnectToInstance
+            stringResource(Res.string.open_converter),
+            onClick = actions.converter,
+            shortcut = accel(ShortcutAction.OPEN_CONVERTER),
         )
         Item(
+            stringResource(Res.string.open_song_library),
+            onClick = actions.songLibrary,
+            shortcut = accel(ShortcutAction.OPEN_SONG_LIBRARY),
+        )
+        Item(
+            stringResource(Res.string.open_calendar_manager),
+            onClick = actions.calendar,
+            shortcut = accel(ShortcutAction.OPEN_CALENDAR_MANAGER),
+        )
+        // The key keeps its old name: the translations of it already exist under it.
+        Item(stringResource(Res.string.menu_developer_bible_editor), onClick = actions.bibleEditor)
+        Separator()
+        Item(stringResource(Res.string.menu_statistics), onClick = actions.statistics)
+        Separator()
+        Item(stringResource(Res.string.menu_connect_to_instance), onClick = actions.instance.connect)
+        Item(
             stringResource(Res.string.menu_disconnect),
-            onClick = onDisconnectInstance,
-            enabled = isInstanceLinkConnected
+            onClick = actions.instance.disconnect,
+            enabled = actions.instance.isConnected,
         )
     }
 }
@@ -429,9 +436,6 @@ private fun MenuBarScope.HelpMenu(
     onKeyboardShortcuts: () -> Unit,
     onHowToBlog: () -> Unit,
     onTutorialVideos: () -> Unit,
-    onConverter: () -> Unit,
-    onSongLibrary: () -> Unit,
-    onCalendar: () -> Unit,
     onAbout: () -> Unit,
     onHelp: () -> Unit,
     onContactUs: () -> Unit,
@@ -447,21 +451,6 @@ private fun MenuBarScope.HelpMenu(
         )
         Item(stringResource(Res.string.menu_how_to_blog), onClick = onHowToBlog)
         Item(stringResource(Res.string.menu_tutorial_videos), onClick = onTutorialVideos)
-        Item(
-            stringResource(Res.string.open_converter),
-            onClick = onConverter,
-            shortcut = accel(ShortcutAction.OPEN_CONVERTER),
-        )
-        Item(
-            stringResource(Res.string.open_song_library),
-            onClick = onSongLibrary,
-            shortcut = accel(ShortcutAction.OPEN_SONG_LIBRARY),
-        )
-        Item(
-            stringResource(Res.string.open_calendar_manager),
-            onClick = onCalendar,
-            shortcut = accel(ShortcutAction.OPEN_CALENDAR_MANAGER),
-        )
         Item(stringResource(Res.string.menu_about), onClick = onAbout)
         Item(stringResource(Res.string.menu_help), onClick = onHelp)
         Item(stringResource(Res.string.menu_contact_us), onClick = onContactUs)
@@ -486,7 +475,6 @@ private fun MenuBarScope.DeveloperMenu(
     onOpenMemoryMonitor: () -> Unit,
     onOpenStoryPrompt: () -> Unit,
     onOpenWickIntro: () -> Unit,
-    onOpenBibleEditor: () -> Unit,
     onOpenLogRetention: () -> Unit,
 ) {
     Menu(stringResource(Res.string.menu_developer), mnemonic = 'D') {
@@ -511,7 +499,6 @@ private fun MenuBarScope.DeveloperMenu(
         Item(stringResource(Res.string.menu_developer_memory_monitor), onClick = onOpenMemoryMonitor)
         Item(stringResource(Res.string.menu_developer_story_prompt), onClick = onOpenStoryPrompt)
         Item(stringResource(Res.string.menu_developer_wick_intro), onClick = onOpenWickIntro)
-        Item(stringResource(Res.string.menu_developer_bible_editor), onClick = onOpenBibleEditor)
         Item(stringResource(Res.string.menu_developer_log_retention), onClick = onOpenLogRetention)
     }
 }

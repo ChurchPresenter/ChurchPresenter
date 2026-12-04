@@ -96,6 +96,7 @@ internal fun ColumnScope.BibleTabContent(
                     }
                 },
                 modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
             )
         }
 

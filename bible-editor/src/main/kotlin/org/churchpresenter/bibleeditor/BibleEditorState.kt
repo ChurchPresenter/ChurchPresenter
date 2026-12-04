@@ -13,6 +13,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.Bible
+import org.churchpresenter.bible.DamagedRow
+import org.churchpresenter.bible.readDamagedRows
 import java.io.File
 
 /** One `.spb` file the editor can open. [key] is its path inside the Bible folder. */
@@ -57,6 +59,10 @@ class BibleEditorState(
     var missing by mutableStateOf<Map<String, List<MissingVerse>>>(emptyMap())
         private set
 
+    /** Each Bible's rows with a damaged id, with their words, by Bible; read when the Bible is opened. */
+    var damaged by mutableStateOf<Map<String, List<DamagedRow>>>(emptyMap())
+        private set
+
     /** The [Numbering] each checked Bible matched. */
     var numbering by mutableStateOf<Map<String, Numbering>>(emptyMap())
         private set
@@ -66,6 +72,13 @@ class BibleEditorState(
     var draft by mutableStateOf("")
     var flash by mutableStateOf<Int?>(null)
         private set
+
+    /**
+     * The issue the header's Previous and Next last jumped to, so the next step goes on from it and
+     * not from the chapter.
+     */
+    var issueCursor by mutableStateOf<EditorIssue?>(null)
+        internal set
     private var flashJob: Job? = null
 
     var historyOpen by mutableStateOf(true)
@@ -102,6 +115,7 @@ class BibleEditorState(
     fun selectBible(target: ShelfBible) {
         if (target == selected && bible != null) return
         selected = target
+        issueCursor = null
         clearEditing()
         historyVerse = null
         scope.launch {
@@ -117,8 +131,10 @@ class BibleEditorState(
     private suspend fun scanMissing(target: ShelfBible, loaded: Bible) {
         if (target.key in missing) return
         val found = withContext(io) { checkMissingVerses(loaded) }
+        val rows = withContext(io) { target.file.useLines(Charsets.UTF_8) { readDamagedRows(it) } }
         numbering = numbering + (target.key to found.numbering)
         missing = missing + (target.key to found.missing)
+        damaged = damaged + (target.key to rows)
     }
 
     fun selectBook(index: Int) {

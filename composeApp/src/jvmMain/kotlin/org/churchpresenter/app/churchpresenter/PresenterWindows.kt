@@ -18,6 +18,7 @@ import org.churchpresenter.liveoutput.showsOutputBackground
 import org.churchpresenter.settings.ResolvedMerge
 import io.github.alexzhirkevich.compottie.LottieComposition
 import org.churchpresenter.presenter.MergedTile
+import org.churchpresenter.presenter.MergedWindow
 import org.churchpresenter.canvas.liveMerges
 import org.churchpresenter.presenter.mergeHostIndex
 import androidx.compose.animation.Crossfade
@@ -600,7 +601,10 @@ private fun ScreenOutputs(
     window(spec) {
         CompositionLocalProvider(LocalOutputCursorHidden provides hideCursor) {
             Box(modifier = Modifier.fillMaxSize().hiddenOutputCursor(hideCursor)) {
-                presenterOutputContent(slot.assignment, slot.effectiveMode, slot.index + 1)
+                // A merge of real displays is one window across them; a corrected wall is cut here.
+                MergedWindow(slot.merge, slot.outputKey) {
+                    presenterOutputContent(slot.assignment, slot.effectiveMode, slot.index + 1)
+                }
             }
         }
     }

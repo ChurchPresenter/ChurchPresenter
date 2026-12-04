@@ -5,7 +5,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 ## What it is
 
 The **Song Library Manager**: every song in the library folder in one editable grid, opened from the
-Help menu beside the converter. A real Gradle module of this build — `include(":songlibrary")`,
+Tools menu beside the converter. A real Gradle module of this build — `include(":songlibrary")`,
 `implementation(projects.songlibrary)`.
 
 It **owns no model**. The song, the `.song` format and the library that loads a folder of them are

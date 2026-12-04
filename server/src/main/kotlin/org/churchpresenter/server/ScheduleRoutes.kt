@@ -127,6 +127,7 @@ internal fun Route.scheduleRoutes(
 
                 liveControlRoutes(server, scope)
                 messageRoutes(server, json, scope)
+                wallRoutes(server, json, scope)
                 propRoutes(server, json, scope)
                 clearGroupRoutes(server, json)
                 macroRoutes(server, json, scope)

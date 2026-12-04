@@ -43,6 +43,7 @@ internal class BibleTabScope(
     val appSettings: AppSettings,
     val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     val onOpenBibleSettings: () -> Unit,
+    val onFixDamagedVerses: ((path: String) -> Unit)? = null,
     val onAddToSchedule: ((
         bookName: String,
         chapter: Int,

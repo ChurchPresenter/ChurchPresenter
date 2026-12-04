@@ -28,8 +28,8 @@ import java.awt.GraphicsEnvironment
  */
 @Composable
 internal fun MainDesktopScope.LeadingEffects() {
-    // The Bible editor saved, or dev mode turned its corrections on or off: load the Bibles again.
-    val verseEditsKey = live.devMode to live.bibleEditsRevision
+    // The Bible editor saved: load the Bibles again with its corrections.
+    val verseEditsKey = live.bibleEditsRevision
     val loadedVerseEditsKey = remember { mutableStateOf(verseEditsKey) }
     LaunchedEffect(verseEditsKey) {
         if (verseEditsKey != loadedVerseEditsKey.value) {

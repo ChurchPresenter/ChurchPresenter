@@ -42,9 +42,11 @@ internal fun withEditor(
     openMatthew17: Boolean = true,
     io: CoroutineDispatcher = Dispatchers.Unconfined,
     awaitOpen: Boolean = true,
+    /** What the RST holds; [EditorFixture.rstDamaged] gives it rows with damaged ids. */
+    rst: String = EditorFixture.rst(),
     body: ComposeUiTest.(fixture: EditorFixture, calls: EditorCalls) -> Unit,
 ) {
-    val fixture = EditorFixture()
+    val fixture = EditorFixture(rst)
     val calls = EditorCalls()
     try {
         if (history.isNotEmpty()) fixture.saveHistory(history)
@@ -81,8 +83,8 @@ internal fun ComposeUiTest.awaitText(text: String, substring: Boolean = false) {
     }
 }
 
-internal fun ComposeUiTest.isShowing(text: String, substring: Boolean = false): Boolean =
-    onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+internal fun ComposeUiTest.isShowing(text: String, substring: Boolean = false, ignoreCase: Boolean = false): Boolean =
+    onAllNodesWithText(text, substring = substring, ignoreCase = ignoreCase).fetchSemanticsNodes().isNotEmpty()
 
 internal fun ComposeUiTest.isShowingDescription(description: String): Boolean =
     onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty()
