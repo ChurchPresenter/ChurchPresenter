@@ -1,5 +1,7 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -28,7 +30,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,11 +58,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.sharedui.utils.Utils
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.LocalContentColor
 import org.churchpresenter.sharedui.composables.DragHandle
 
 internal val ANNOUNCEMENT_STEP_KEY_HEIGHT = 20.dp
@@ -215,7 +211,7 @@ internal fun SectionLabel(text: String) {
     }
 }
 
-/** The four timer types in one sunken track, two to a row. */
+/** The four timer types, two to a row. */
 @Composable
 internal fun TimerModeTrack(
     modes: List<Pair<String, String>>,
@@ -223,35 +219,17 @@ internal fun TimerModeTrack(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .sunken(AppShape(10.dp), elevationPalette())
-            .padding(3.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
-    ) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         modes.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                row.forEach { (mode, label) ->
-                    SegmentTrackItem(
-                        selected = mode == selected,
-                        onClick = { onSelect(mode) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(30.dp)
-                            .guideTarget(GuideTargets.timerMode(mode)),
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (mode == selected) FontWeight.Bold else FontWeight.SemiBold,
-                            color = LocalContentColor.current,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
+            SegmentedButton(
+                options = row.map { (mode, label) ->
+                    SegmentedOption(label, modifier = Modifier.guideTarget(GuideTargets.timerMode(mode)))
+                },
+                selectedIndex = row.indexOfFirst { it.first == selected },
+                onSelectionChange = { onSelect(row[it].first) },
+                modifier = Modifier.fillMaxWidth(),
+                fillWidth = true,
+            )
         }
     }
 }
