@@ -12,6 +12,7 @@ import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import java.nio.file.ClosedWatchServiceException
 import java.nio.file.FileSystems
+import java.nio.file.InvalidPathException
 import java.nio.file.Path
 import java.nio.file.WatchEvent
 import java.nio.file.WatchKey
@@ -129,7 +130,13 @@ class SongFolderWatcher(
         if (event.kind() == StandardWatchEventKinds.OVERFLOW) return false
         val fileName = event.context()?.toString() ?: return false
         val isSongFile = fileName.substringAfterLast('.', "").lowercase() == Constants.EXTENSION_SONG
-        val file = (key.watchable() as? Path)?.resolve(fileName)?.toFile()
+        // Windows reports some names that are not valid paths, like the `.::TMPNAME:…` a folder
+        // briefly carries while it is renamed; the final name arrives as an event of its own.
+        val file = try {
+            (key.watchable() as? Path)?.resolve(fileName)?.toFile()
+        } catch (_: InvalidPathException) {
+            null
+        }
         if (file?.isDirectory != true) return isSongFile
         if (event.kind() == StandardWatchEventKinds.ENTRY_CREATE) {
             runCatching {
