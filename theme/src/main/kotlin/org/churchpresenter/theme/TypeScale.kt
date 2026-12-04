@@ -19,6 +19,8 @@ data class TypeScale(
     val label: TextStyle,
     val caption: TextStyle,
     val captionStrong: TextStyle,
+    /** The smallest running text: a badge, a count, a note under a control. */
+    val captionSmall: TextStyle,
     val overline: TextStyle,
     /** Text where every letter takes the same width: a code or text editor. */
     val code: TextStyle,
@@ -43,6 +45,7 @@ private val BaseTypography = TypeScale(
     label = style(13.sp, 18.sp, FontWeight.SemiBold),
     caption = style(12.sp, 16.sp, FontWeight.Normal),
     captionStrong = style(12.sp, 16.sp, FontWeight.SemiBold),
+    captionSmall = style(11.sp, 16.sp, FontWeight.Medium),
     overline = style(10.5.sp, 14.sp, FontWeight.Bold, 0.06.em),
     code = style(13.sp, 20.sp, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
     reading = style(17.sp, 26.sp, FontWeight.Normal),
@@ -60,6 +63,7 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         label = label.copy(fontFamily = family),
         caption = caption.copy(fontFamily = family),
         captionStrong = captionStrong.copy(fontFamily = family),
+        captionSmall = captionSmall.copy(fontFamily = family),
         overline = overline.copy(fontFamily = family),
         code = code,
         reading = reading.copy(fontFamily = family),

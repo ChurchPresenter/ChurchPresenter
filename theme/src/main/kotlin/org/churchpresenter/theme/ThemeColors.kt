@@ -56,6 +56,24 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val onLive get() = semantic.onLive
     val star get() = semantic.favorite
     val onSurfaceFaint get() = semantic.onSurfaceFaint
+    val warning get() = semantic.warning
+    val warningContainer get() = semantic.warningContainer
+    val onWarningContainer get() = semantic.onWarningContainer
+    val info get() = semantic.info
+    val marker get() = semantic.marker
+    val dropIndicator get() = semantic.dropIndicator
+    val hebrew get() = semantic.hebrew
+    val greek get() = semantic.greek
+
+    val override get() = semantic.override
+    val overrideContainer get() = semantic.overrideContainer
+    val onOverrideContainer get() = semantic.onOverrideContainer
+    val inherited get() = semantic.inherited
+    val targetContainer get() = semantic.targetContainer
+    val onTargetContainer get() = semantic.onTargetContainer
+    val adjustHandle get() = semantic.adjustHandle
+    val onAdjustHandle get() = semantic.onAdjustHandle
+    val adjustAccent get() = semantic.adjustAccent
 
     val song get() = semantic.contentSongs
     val bible get() = semantic.contentBible
@@ -64,6 +82,8 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val media get() = semantic.contentMedia
     val lowerThird get() = semantic.contentLowerThird
     val announcement get() = semantic.contentAnnouncement
+    val calendar get() = semantic.contentCalendar
+    val schedule get() = semantic.contentSchedule
 
     val verse get() = semantic.chordVerse
     val chorus get() = semantic.chordChorus
