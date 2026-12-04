@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.field.MenuItem
@@ -20,15 +21,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -202,12 +197,7 @@ private fun BrowserSourceHeaderRow(
                 onCheckedChange = { checked -> update(output.copy(browserSourceEnabled = checked)) },
                 label = stringResource(Res.string.browser_source_enabled),
             )
-        @OptIn(ExperimentalMaterial3Api::class)
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { PlainTooltip { Text(stringResource(Res.string.browser_source_name_tooltip)) } },
-            state = rememberTooltipState()
-        ) {
+        Tooltip(text = stringResource(Res.string.browser_source_name_tooltip)) {
             TextField(
                 value = output.browserSourceName,
                 onValueChange = { name ->
@@ -302,7 +292,6 @@ private fun BrowserSourceOptions(
     val contentLabelHeight = OPTION_LABEL_HEIGHT
     Row(verticalAlignment = Alignment.Top) {
         Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            @OptIn(ExperimentalMaterial3Api::class)
             Column(
                 modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -394,7 +383,6 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
 private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit) {
     val langDropdownWidth = OPTION_CELL_WIDTH
     val contentLabelHeight = OPTION_LABEL_HEIGHT
-    @OptIn(ExperimentalMaterial3Api::class)
     Column(
         modifier = Modifier.width(langDropdownWidth),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -412,15 +400,7 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                TooltipAnchorPosition.Above
-            ),
-            tooltip = {
-                PlainTooltip { Text(stringResource(Res.string.browser_source_uses_server_api_key)) }
-            },
-            state = rememberTooltipState()
-        ) {
+        Tooltip(text = stringResource(Res.string.browser_source_uses_server_api_key)) {
             CheckboxControl(
                 checked = output.browserSourceApiKeyRequired,
                 onCheckedChange = { checked ->

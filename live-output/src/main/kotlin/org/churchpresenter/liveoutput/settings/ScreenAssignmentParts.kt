@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -12,14 +13,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -106,15 +101,8 @@ internal fun OutputTargetDropdown(
     onPick: (DisplayOption) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    @OptIn(ExperimentalMaterial3Api::class)
     if (conflict) {
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = {
-                PlainTooltip { Text(stringResource(Res.string.projection_decklink_io_conflict_tooltip)) }
-            },
-            state = rememberTooltipState()
-        ) {
+        Tooltip(text = stringResource(Res.string.projection_decklink_io_conflict_tooltip)) {
             StandardButton(
                 text = current.shortLabel,
                 onClick = { expanded = true },

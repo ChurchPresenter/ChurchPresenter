@@ -11,10 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -133,7 +132,6 @@ private fun CustomResolutionDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = AppShape(12.dp),
         title = { Text(stringResource(Res.string.output_resolution_custom_title)) },
         text = {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
