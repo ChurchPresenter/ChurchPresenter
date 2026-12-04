@@ -8,6 +8,13 @@ import androidx.compose.ui.graphics.Color
 private val OutputScreen = Color(0xFF0B0C0E)
 private val OnOutputScreen = Color(0xFFFFFFFF)
 
+/** A printed puzzle: it looks like paper in every theme. */
+private val Paper = Color(0xFFFFFFFF)
+private val OnPaper = Color(0xFF1A1A1A)
+private val PaperLine = Color(0xFF9E9E9E)
+private val PaperMarker = Color(0xFF1565C0)
+private val PaperMarkerContainer = Color(0xFFBBDEFB)
+
 /**
  * The colors components draw with, read from the app's active theme: its Material roles from
  * [scheme] and the roles Material has no name for from [semantic]. The names are the theme's own,
@@ -91,6 +98,16 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val intro get() = semantic.chordIntro
     val voice get() = semantic.chordVoice
     val otherSection get() = semantic.chordOther
+
+    /** Whether this is one of the dark themes. */
+    val isDark get() = isDarkScheme(scheme)
+
+    /** A sheet of paper and what is printed on it, the same in every theme. */
+    val paper get() = Paper
+    val onPaper get() = OnPaper
+    val paperLine get() = PaperLine
+    val paperMarker get() = PaperMarker
+    val paperMarkerContainer get() = PaperMarkerContainer
 
     /** The output's own black and white, the same in every theme. */
     val screen get() = OutputScreen
