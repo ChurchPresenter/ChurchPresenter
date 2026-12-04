@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -32,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -54,10 +52,7 @@ import org.churchpresenter.strings.generated.resources.qa_show_less
 import org.churchpresenter.strings.generated.resources.qa_show_more
 import org.churchpresenter.strings.generated.resources.tooltip_edit
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.semantic
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -68,9 +63,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 private const val DISPLAYED_ROW_ALPHA = 0.35f
-private const val HINT_ALPHA = 0.5f
 private const val QUESTION_MAX_LINES = 3
-private const val EDIT_MAX_LINES = 5
 private val SENDER_COLUMN_WIDTH = 72.dp
 
 /** What a question's buttons do; each acts on the one question the row shows. */
