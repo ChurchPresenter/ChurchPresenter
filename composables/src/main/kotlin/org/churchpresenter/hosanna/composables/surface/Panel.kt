@@ -1,16 +1,21 @@
 package org.churchpresenter.hosanna.composables.surface
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.LocalAbsoluteTonalElevation
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -76,6 +81,45 @@ fun Panel(
                 .clip(shape)
                 .semantics { isTraversalGroup = true }
                 .pointerInput(Unit) {},
+            propagateMinConstraints = true,
+        ) {
+            content()
+        }
+    }
+}
+
+/**
+ * A [Panel] that is itself the thing pressed, such as a card that opens what it names.
+ *
+ * @param onClick called when the panel is pressed.
+ * @param modifier applied to the panel.
+ * @param interactionSource drives the hover, pressed and focus looks; pass one to watch or freeze them.
+ * @param shape the panel's outline, which also clips its content.
+ * @param color the fill.
+ * @param contentColor the color of text and icons on the panel.
+ * @param border an optional line around the panel.
+ * @param content what sits on the panel.
+ */
+@Composable
+fun Panel(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    shape: Shape = RectangleShape,
+    color: Color = AppTheme.colors.surface,
+    contentColor: Color = contentColorFor(color),
+    border: BorderStroke? = null,
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(LocalContentColor provides contentColor) {
+        Box(
+            modifier = modifier
+                .minimumInteractiveComponentSize()
+                .then(if (border != null) Modifier.border(border, shape) else Modifier)
+                .background(color, shape)
+                .clip(shape)
+                .clickable(interactionSource, LocalIndication.current, onClick = onClick)
+                .semantics { isTraversalGroup = true },
             propagateMinConstraints = true,
         ) {
             content()
