@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.theme.ElevationLevel
@@ -242,6 +243,7 @@ internal fun MenuRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     leadingIcon: Painter? = null,
+    supportingLines: Int = 1,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
@@ -257,12 +259,21 @@ internal fun MenuRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(if (item.supporting != null) MenuDefaults.TwoLineRowHeight else MenuDefaults.RowHeight)
+            .then(
+                when {
+                    item.supporting == null -> Modifier.height(MenuDefaults.RowHeight)
+                    supportingLines == 1 -> Modifier.height(MenuDefaults.TwoLineRowHeight)
+                    else -> Modifier.heightIn(min = MenuDefaults.TwoLineRowHeight)
+                },
+            )
             .background(colors.menuRowContainer(selected, item.enabled && (hovered || active)), shape)
             .then(if (active && item.enabled) Modifier.keyboardRing(colors.primary, shape) else Modifier)
             .clickable(source, null, item.enabled, role = Role.DropdownList, onClick = onClick)
             .semantics { this.selected = selected }
-            .padding(horizontal = MenuDefaults.RowPadding),
+            .padding(
+                horizontal = MenuDefaults.RowPadding,
+                vertical = if (supportingLines > 1) MenuDefaults.Padding else 0.dp,
+            ),
         horizontalArrangement = Arrangement.spacedBy(MenuDefaults.Gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -275,7 +286,12 @@ internal fun MenuRow(
                 overflow = TextOverflow.Ellipsis,
             )
             item.supporting?.let {
-                BasicText(it, style = typography.caption.copy(color = colors.onSurfaceFaint), maxLines = 1)
+                BasicText(
+                    it,
+                    style = typography.caption.copy(color = colors.onSurfaceFaint),
+                    maxLines = supportingLines,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         item.count?.let { CountBadge(it, selected) }

@@ -80,6 +80,7 @@ fun Menu(
  * @param leadingIcon an optional icon before the label.
  * @param selected marks the line as the current choice, with a check.
  * @param enabled whether the line can be picked.
+ * @param supportingLines how many lines [supporting] may wrap onto; the line grows to fit them.
  */
 @Composable
 fun MenuItem(
@@ -90,6 +91,7 @@ fun MenuItem(
     leadingIcon: Painter? = null,
     selected: Boolean = false,
     enabled: Boolean = true,
+    supportingLines: Int = 1,
 ) {
     MenuRow(
         item = MenuEntry.Item(key = label, label = label, supporting = supporting, enabled = enabled),
@@ -99,5 +101,6 @@ fun MenuItem(
         onClick = onClick,
         modifier = modifier,
         leadingIcon = leadingIcon,
+        supportingLines = supportingLines,
     )
 }
