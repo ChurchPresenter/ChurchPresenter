@@ -1,8 +1,8 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -191,26 +189,12 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
         val position = proj.previewLayouts.indexOfFirst { it.id == active.id }
         val shownName = active.name.ifBlank { stringResource(Res.string.preview_layout_default_name, position + 1) }
         val focus = remember { FocusRequester() }
-        val nameStyle = MaterialTheme.typography.bodyMedium.copy(
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        BasicTextField(
+        TextField(
             value = active.name,
             onValueChange = { typed -> onChange(proj.updateLayout(active.id) { it.copy(name = typed) }) },
-            singleLine = true,
-            textStyle = nameStyle,
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            decorationBox = { field ->
-                Box {
-                    if (active.name.isBlank()) {
-                        Text(shownName, style = nameStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    field()
-                }
-            },
             modifier = Modifier.weight(1f).focusRequester(focus),
+            placeholder = shownName,
+            compact = true,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_edit),

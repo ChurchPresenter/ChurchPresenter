@@ -2,6 +2,9 @@
 
 package org.churchpresenter.liveoutput.preview
 
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,10 +79,10 @@ class ProfileSetsPopoverTest {
         waitForIdle()
         val added = now().profileSets.last()
         assertEquals(mapOf("screen:0" to "fs", "screen:1" to "vert"), added.profiles)
-        onNodeWithTag(profileSetNameTag(added.id)).assertIsFocused().performTextReplacement("Conference")
+        nameField(added.id).assertIsFocused().performTextReplacement("Conference")
         waitForIdle()
         assertEquals("Conference", now().profileSets.last().name)
-        onNodeWithTag(profileSetNameTag(added.id)).performImeAction()
+        nameField(added.id).performImeAction()
         waitForIdle()
         onNodeWithTag(profileSetNameTag(added.id)).assertDoesNotExist()
         onNodeWithText("Conference").assertExists()
@@ -89,7 +92,7 @@ class ProfileSetsPopoverTest {
     fun `the pencil renames a set in place`() = menu(base()) { now ->
         onAllNodesWithContentDescription("Rename set")[0].performClick()
         waitForIdle()
-        onNodeWithTag(profileSetNameTag("set1")).performTextReplacement("Sunday AM")
+        nameField("set1").performTextReplacement("Sunday AM")
         waitForIdle()
         assertEquals("Sunday AM", now().profileSets.first().name)
         assertEquals(listOf("fs", "vert"), now().used(), "renaming does not apply it")
@@ -110,4 +113,8 @@ class ProfileSetsPopoverTest {
         waitForIdle()
         assertTrue(now().profileSets.isNotEmpty())
     }
+
+    /** The editable text of the set's name field. */
+    private fun ComposeUiTest.nameField(id: String) =
+        onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag(profileSetNameTag(id))), useUnmergedTree = true)
 }

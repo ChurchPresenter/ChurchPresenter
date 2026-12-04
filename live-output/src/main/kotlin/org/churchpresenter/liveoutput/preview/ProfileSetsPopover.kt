@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -175,21 +174,14 @@ private fun SetRow(
             if (renaming) {
                 val focus = remember { FocusRequester() }
                 LaunchedEffect(Unit) { focus.requestFocus() }
-                BasicTextField(
+                TextField(
                     value = set.name,
                     onValueChange = onName,
-                    singleLine = true,
-                    textStyle = nameStyle,
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag(profileSetNameTag(set.id)),
+                    placeholder = shownName,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onRenameDone() }),
-                    decorationBox = { field ->
-                        Box {
-                            if (set.name.isBlank()) Text(shownName, style = nameStyle, maxLines = 1)
-                            field()
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag(profileSetNameTag(set.id)),
+                    compact = true,
                 )
             } else {
                 Text(shownName, style = nameStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
