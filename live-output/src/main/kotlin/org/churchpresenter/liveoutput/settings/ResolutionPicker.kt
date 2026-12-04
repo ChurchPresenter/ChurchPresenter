@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuDivider
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.layout.Arrangement
@@ -12,8 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +39,8 @@ import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+
+private val MENU_MAX_HEIGHT = 560.dp
 
 /** The widest and narrowest an output may be set to. Wide enough for 8K, narrow enough to stay sane. */
 private val RESOLUTION_RANGE = 16..8192
@@ -89,25 +90,17 @@ fun ResolutionPicker(
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        Menu(
-            expanded = expanded,
-            onDismiss = { expanded = false },
-        ) {
+        Menu(expanded = expanded, onDismiss = { expanded = false }, maxHeight = MENU_MAX_HEIGHT) {
             OUTPUT_RESOLUTIONS.forEach { size ->
-                DropdownMenuItem(
-                    text = {
-                        // The shape beside the numbers: 2560x1080 says nothing about being an
-                        // ultrawide until it says 21:9 next to it.
-                        Text(
-                            text = "${formatResolution(size.width, size.height)}" +
-                                "  ${formatAspectRatio(size.width, size.height)}",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    },
+                MenuItem(
+                    // The shape beside the numbers: 2560x1080 says nothing about being an
+                    // ultrawide until it says 21:9 next to it.
+                    label = "${formatResolution(size.width, size.height)}" +
+                        "  ${formatAspectRatio(size.width, size.height)}",
                     onClick = { expanded = false; onChange(size.width, size.height) },
                 )
             }
-            HorizontalDivider()
+            MenuDivider()
             MenuItem(
                 label = stringResource(Res.string.output_resolution_custom),
                 onClick = { expanded = false; customOpen = true },

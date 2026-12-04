@@ -1,7 +1,7 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -70,6 +68,7 @@ internal fun previewLayoutTag(id: String) = "preview_layout_$id"
 internal fun previewTemplateTag(index: Int) = "preview_template_$index"
 
 private val POPOVER_WIDTH = 300.dp
+private val POPOVER_MAX_HEIGHT = 640.dp
 
 /**
  * The editor for how the preview panel is arranged, opened from the gear beside the clear button:
@@ -89,13 +88,8 @@ fun PreviewGroupsPopover(
     onChange: (ProjectionSettings) -> Unit,
     onEditLayout: () -> Unit = {},
 ) {
-    DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(modifier = Modifier.width(POPOVER_WIDTH).padding(horizontal = 6.dp)) {
+    Menu(expanded = expanded, onDismiss = onDismiss, maxHeight = POPOVER_MAX_HEIGHT) {
+        Column(modifier = Modifier.width(POPOVER_WIDTH)) {
             SectionLabel(stringResource(Res.string.preview_section_display))
             SwitchRow(
                 label = stringResource(Res.string.preview_settings_show_labels),

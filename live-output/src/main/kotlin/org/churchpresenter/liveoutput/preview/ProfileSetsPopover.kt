@@ -1,19 +1,17 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -65,6 +63,7 @@ internal fun profileSetNameTag(id: String) = "profile_set_name_$id"
 internal const val TAG_SAVE_PROFILE_SET = "profile_set_save"
 
 private val POPOVER_WIDTH = 300.dp
+private val POPOVER_MAX_HEIGHT = 640.dp
 
 /**
  * The saved profile sets, opened from their button in the preview header -- shown while the layout
@@ -77,13 +76,8 @@ fun ProfileSetsPopover(
     proj: ProjectionSettings,
     onChange: (ProjectionSettings) -> Unit,
 ) {
-    DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(modifier = Modifier.width(POPOVER_WIDTH).padding(horizontal = 6.dp)) {
+    Menu(expanded = expanded, onDismiss = onDismiss, maxHeight = POPOVER_MAX_HEIGHT) {
+        Column(modifier = Modifier.width(POPOVER_WIDTH)) {
             ProfileSetsSection(proj, onChange)
         }
     }
