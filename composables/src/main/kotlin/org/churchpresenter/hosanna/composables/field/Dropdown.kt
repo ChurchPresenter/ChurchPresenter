@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
@@ -90,6 +91,9 @@ internal fun labelOf(entries: List<MenuEntry>, selected: String?): String? =
  * @param enabled whether the field can be used.
  * @param readOnly shows the pick but does not open the menu.
  * @param inline draws no fill at rest, so the field sits on whatever is under it, as in a table row.
+ * @param itemLeading a picture for an item, such as a thumbnail, drawn on its menu line.
+ * @param fieldLeading a picture drawn in the field before the pick, such as a small thumbnail of it.
+ * @param menuWidth the menu's width where it must be wider than its field.
  */
 @Composable
 fun Dropdown(
@@ -105,6 +109,9 @@ fun Dropdown(
     enabled: Boolean = true,
     readOnly: Boolean = false,
     inline: Boolean = false,
+    itemLeading: (@Composable (key: String) -> Unit)? = null,
+    menuWidth: Dp? = null,
+    fieldLeading: (@Composable () -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var dismissedAt by remember { mutableLongStateOf(0L) }
@@ -157,6 +164,7 @@ fun Dropdown(
                 horizontalArrangement = Arrangement.spacedBy(FieldDefaults.IconGap),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                fieldLeading?.invoke()
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
                     if (label != null) {
                         BasicText(
@@ -196,8 +204,9 @@ fun Dropdown(
                         expanded = false
                         dismissedAt = System.currentTimeMillis()
                     },
-                    width = fieldWidth,
+                    width = menuWidth ?: fieldWidth,
                     search = search,
+                    itemLeading = itemLeading,
                 )
             }
         }

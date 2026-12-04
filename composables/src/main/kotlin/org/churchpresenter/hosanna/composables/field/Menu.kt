@@ -80,6 +80,7 @@ internal fun DropdownMenu(
     onDismiss: () -> Unit,
     width: Dp,
     search: MenuSearch?,
+    itemLeading: (@Composable (key: String) -> Unit)? = null,
 ) {
     var query by remember { mutableStateOf("") }
     val searchable = search != null && itemCount(entries) > MenuDefaults.SEARCH_AFTER
@@ -130,8 +131,7 @@ internal fun DropdownMenu(
     ) {
         AnimatedVisibility(
             visibleState = visible,
-            enter = fadeIn(tween(MenuDefaults.OPEN_MILLIS)) +
-                slideInVertically(tween(MenuDefaults.OPEN_MILLIS)) { -slide },
+            enter = menuEnter(slide),
         ) {
             MenuSurface(menuWidth) {
                 if (searchable) {
@@ -163,6 +163,7 @@ internal fun DropdownMenu(
                                         active = index
                                     },
                                     onClick = { onPick(entry.key) },
+                                    leading = leadingFor(itemLeading, entry.key),
                                 )
                             }
                         }
@@ -179,6 +180,13 @@ internal fun DropdownMenu(
         }
     }
 }
+
+private fun menuEnter(slide: Int) = fadeIn(tween(MenuDefaults.OPEN_MILLIS)) +
+    slideInVertically(tween(MenuDefaults.OPEN_MILLIS)) { -slide }
+
+/** [draw] bound to one item, or nothing where a menu draws no pictures. */
+private fun leadingFor(draw: (@Composable (key: String) -> Unit)?, key: String): (@Composable () -> Unit)? =
+    draw?.let { { it(key) } }
 
 @Composable
 private fun menuScrollbarStyle(): ScrollbarStyle {
@@ -263,7 +271,8 @@ internal fun MenuRow(
             .fillMaxWidth()
             .then(
                 when {
-                    item.supporting == null -> Modifier.height(MenuDefaults.RowHeight)
+                    item.supporting == null && leading == null -> Modifier.height(MenuDefaults.RowHeight)
+                    item.supporting == null -> Modifier.heightIn(min = MenuDefaults.RowHeight)
                     supportingLines == 1 -> Modifier.height(MenuDefaults.TwoLineRowHeight)
                     else -> Modifier.heightIn(min = MenuDefaults.TwoLineRowHeight)
                 },
