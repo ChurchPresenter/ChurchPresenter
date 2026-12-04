@@ -27,10 +27,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -66,7 +66,7 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_add
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.songchords.SecondVoice
 
@@ -407,7 +407,7 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
 internal fun TooltipWrapper(tooltip: String, content: @Composable () -> Unit) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
+            Panel(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 shape = AppShape(6.dp),
                 shadowElevation = 4.dp,

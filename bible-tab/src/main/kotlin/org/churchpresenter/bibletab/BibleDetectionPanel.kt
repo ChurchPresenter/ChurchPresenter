@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -39,11 +40,11 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -452,15 +453,7 @@ private fun DetectionBadges(ref: DetectedReference) {
                     MaterialTheme.colorScheme.tertiary
                 )
             }
-            TooltipArea(tooltip = {
-                Surface(shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Text(
-                        text = stringResource(descRes),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(8.dp)
-                    )
-                }
-            }) {
+            Tooltip(text = stringResource(descRes)) {
                 Icon(
                     imageVector = icon,
                     contentDescription = stringResource(descRes),
@@ -484,15 +477,7 @@ private fun DetectionBadges(ref: DetectedReference) {
             ),
         ).forEach { (track, icon, descRes) ->
             if (track in ref.tracks) {
-                TooltipArea(tooltip = {
-                    Surface(shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surfaceVariant) {
-                        Text(
-                            text = stringResource(descRes),
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(8.dp)
-                        )
-                    }
-                }) {
+                Tooltip(text = stringResource(descRes)) {
                     Icon(
                         imageVector = icon,
                         contentDescription = stringResource(descRes),
@@ -566,7 +551,7 @@ private fun EngineChip(
 
 @Composable
 private fun EngineTooltip(text: String) {
-    Surface(shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surfaceVariant) {
+    Panel(shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surfaceVariant) {
         Text(text = text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(8.dp))
     }
 }

@@ -22,8 +22,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -230,7 +230,7 @@ private fun WebTabScope.WebBookmarksBar() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         bookmarks.forEach { bookmark ->
-            Surface(
+            Panel(
                 shape = AppShape(4.dp),
                 color = if (liveUrl == bookmark.url) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surface,
@@ -267,7 +267,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Surface(
+        Panel(
             shape = AppShape(4.dp),
             color = MaterialTheme.colorScheme.error
         ) {
@@ -286,7 +286,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
             modifier = Modifier.weight(1f)
         )
         // Toggle between screenshot mirror and interactive preview
-        Surface(
+        Panel(
             shape = AppShape(4.dp),
             color = if (useInteractivePreview) MaterialTheme.colorScheme.tertiaryContainer
                     else MaterialTheme.colorScheme.surfaceVariant,

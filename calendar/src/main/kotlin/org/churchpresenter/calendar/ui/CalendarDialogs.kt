@@ -1,6 +1,6 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope

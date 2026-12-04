@@ -40,8 +40,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -261,7 +261,7 @@ internal fun tealGradient(width: Float, height: Float) = Brush.radialGradient(
 /** What Wick has waiting, shown over the closed lamp; clicking it opens the panel. */
 @Composable
 internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDismiss: () -> Unit) {
-    Surface(
+    Panel(
         onClick = onOpen,
         shape = TeaserShape,
         color = MaterialTheme.colorScheme.tertiaryContainer,
@@ -305,7 +305,7 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
 /** Just after the intro: where Wick went, and a way to see the intro again. */
 @Composable
 internal fun IntroPointer(onOpen: () -> Unit, onReplay: () -> Unit) {
-    Surface(
+    Panel(
         onClick = onOpen,
         shape = TeaserShape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,

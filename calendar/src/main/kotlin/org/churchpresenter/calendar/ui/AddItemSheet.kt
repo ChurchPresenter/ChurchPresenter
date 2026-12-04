@@ -16,7 +16,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +51,7 @@ import org.churchpresenter.calendar.generated.resources.calendar_saved_as_you_ch
 import org.churchpresenter.calendar.generated.resources.calendar_ministry_no_timing
 import org.churchpresenter.calendar.generated.resources.calendar_section_no_timing
 import org.churchpresenter.calendar.generated.resources.calendar_editing_row
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.songs.SongItem
 import org.jetbrains.compose.resources.stringResource

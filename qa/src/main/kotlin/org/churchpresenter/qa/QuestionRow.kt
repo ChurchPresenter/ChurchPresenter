@@ -21,8 +21,8 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
@@ -169,7 +169,7 @@ private fun VoteBadges(question: Question) {
     if (question.upvotes <= 0 && question.downvotes <= 0) return
     Row(modifier = Modifier.padding(end = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         if (question.upvotes > 0) {
-            Surface(shape = AppShape(4.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+            Panel(shape = AppShape(4.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
                 Text(
                     text = "▲ ${question.upvotes}",
                     style = MaterialTheme.typography.labelSmall,
@@ -179,7 +179,7 @@ private fun VoteBadges(question: Question) {
             }
         }
         if (question.downvotes > 0) {
-            Surface(shape = AppShape(4.dp), color = MaterialTheme.colorScheme.errorContainer) {
+            Panel(shape = AppShape(4.dp), color = MaterialTheme.colorScheme.errorContainer) {
                 Text(
                     text = "▼ ${question.downvotes}",
                     style = MaterialTheme.typography.labelSmall,
@@ -258,7 +258,7 @@ private fun SubmitterTooltip(question: Question) {
         Box {}
         return
     }
-    Surface(
+    Panel(
         color = MaterialTheme.colorScheme.inverseSurface,
         shape = MaterialTheme.shapes.extraSmall,
         tonalElevation = 4.dp

@@ -1,7 +1,7 @@
 package org.churchpresenter.signage.tab
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.signage.core.CecState
 import org.churchpresenter.strings.generated.resources.Res

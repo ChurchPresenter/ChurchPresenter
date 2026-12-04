@@ -1,15 +1,15 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.PlayerMessage
@@ -42,7 +42,7 @@ internal fun WebTestLine(row: ScreenRowState) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
             Text(stringResource(Res.string.signage_web_test_running), style = MaterialTheme.typography.bodySmall)
         }
         result != null -> WebTestResultText(result)

@@ -1,7 +1,7 @@
 package org.churchpresenter.dialogs
 
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import androidx.compose.material3.minimumInteractiveComponentSize
+import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import org.churchpresenter.theme.components.toggleRow
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.Image
@@ -18,10 +18,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -151,7 +151,7 @@ internal fun PresentationRemoteDialogContent(
         SystemClipboard.copy(text)
     },
 ) {
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
@@ -194,7 +194,7 @@ internal fun PresentationRemoteDialogContent(
                         checked = remoteEnabled,
                         onCheckedChange = null,
                         interactionSource = remoteInteraction,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
+                        modifier = Modifier.minimumTouchTarget(),
                     )
                 }
 

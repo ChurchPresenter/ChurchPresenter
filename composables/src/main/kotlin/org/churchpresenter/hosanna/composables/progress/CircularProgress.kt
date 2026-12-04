@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.churchpresenter.hosanna.composables.defaults.ProgressDefaults
 import org.churchpresenter.hosanna.composables.foundation.FULL_TURN
 import org.churchpresenter.hosanna.composables.foundation.Spinner
@@ -36,17 +37,23 @@ private const val TOP = -90f
  *
  * @param modifier applied to the outermost layout.
  * @param size the ring's size.
+ * @param onAccent draws it in the ink of an accent fill, for a spinner on a primary button.
  */
 @Composable
-fun ProgressSpinner(modifier: Modifier = Modifier, size: ProgressSpinnerSize = ProgressSpinnerSize.Inline) {
+fun ProgressSpinner(
+    modifier: Modifier = Modifier,
+    size: ProgressSpinnerSize = ProgressSpinnerSize.Inline,
+    onAccent: Boolean = false,
+) {
     val colors = AppTheme.colors.progressColors(ProgressStatus.Running)
+    val ink = AppTheme.colors.onPrimary
     Box(modifier) {
         Spinner(
-            color = colors.fill,
+            color = if (onAccent) ink else colors.fill,
             diameter = ProgressDefaults.spinner(size),
             stroke = ProgressDefaults.RingStroke,
             millis = ProgressDefaults.SPIN_MILLIS,
-            track = colors.track,
+            track = if (onAccent) ink.copy(alpha = StateAlpha.HOVER) else colors.track,
         )
     }
 }

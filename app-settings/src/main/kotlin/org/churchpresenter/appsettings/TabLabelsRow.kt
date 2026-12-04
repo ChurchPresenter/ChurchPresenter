@@ -15,8 +15,8 @@ import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.filled.SpaceBar
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,7 +130,7 @@ private fun CycleButton(
 ) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
+            Panel(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 shape = MaterialTheme.shapes.extraSmall,
                 tonalElevation = 4.dp

@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -294,7 +294,7 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
 private fun HoverLabel(text: String, content: @Composable () -> Unit) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
+            Panel(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 shape = AppShape(6.dp),
                 shadowElevation = 4.dp,

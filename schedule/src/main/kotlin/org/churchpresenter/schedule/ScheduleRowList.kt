@@ -23,10 +23,10 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -392,7 +392,7 @@ private fun BoxScope.ScheduleFileDropOverlay(showCallout: Boolean) {
     ) {
         // A solid callout rather than text straight onto the scrim: translucent text on a
         // translucent wash is unreadable.
-        if (showCallout) Surface(
+        if (showCallout) Panel(
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             shape = CARD_SHAPE,
@@ -445,7 +445,7 @@ private fun ScheduleDropMark(lineY: Float) {
 
 @Composable
 private fun BoxScope.ScheduleSkippedFiles(skippedFiles: List<String>) {
-    Surface(
+    Panel(
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .padding(SKIPPED_FILES_MARGIN)

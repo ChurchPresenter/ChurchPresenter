@@ -17,10 +17,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -57,7 +57,7 @@ internal fun IconBadge(
     content: Color = MaterialTheme.colorScheme.onPrimaryContainer,
     size: Dp = 40.dp
 ) {
-    Surface(
+    Panel(
         modifier = modifier.size(size),
         shape = MaterialTheme.shapes.small,
         color = container,
@@ -88,7 +88,7 @@ internal fun Header(installedCount: Int) {
             )
         }
         Spacer(Modifier.width(12.dp))
-        Surface(
+        Panel(
             shape = MaterialTheme.shapes.small,
             color = MaterialTheme.colorScheme.inverseSurface,
             contentColor = MaterialTheme.colorScheme.inverseOnSurface

@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,11 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -120,7 +120,7 @@ internal fun ControlDialogContent(
 ) {
     var tab by remember { mutableStateOf(ControlTab.PORTS) }
     var draft by remember(settings) { mutableStateOf(settings) }
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
         Column(modifier = Modifier.padding(24.dp)) {
             Text(stringResource(Res.string.control_title), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.padding(top = 4.dp))
@@ -133,12 +133,12 @@ internal fun ControlDialogContent(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ControlTab.entries.forEach { entry ->
                     FilterChip(
+                        label = stringResource(entry.label),
                         selected = tab == entry,
-                        onClick = {
+                        onSelectedChange = {
                             actions.onCancelLearn()
                             tab = entry
                         },
-                        label = { Text(stringResource(entry.label)) },
                         modifier = Modifier.testTag(controlTabTag(entry.name)),
                     )
                 }

@@ -28,10 +28,10 @@ private const val TAB_SCROLL_STEP = 200
 
 /**
  * The overflow arrows for a scrollable tab strip, for the strip to place either side of its
- * [PrimaryScrollableTabRow][androidx.compose.material3.PrimaryScrollableTabRow].
+ * [ScrollableTabStrip][org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip].
  *
  * Both the main window's strip ([org.churchpresenter.app.churchpresenter.tabs.TabSection]) and the
- * settings dialog's hold more tabs than they can show, and a scrollable tab row gives no hint that
+ * settings dialog's hold more tabs than they can show, and a scrollable strip gives no hint that
  * there are more past its edge. These are that hint — and being the same two composables in both
  * places, the two strips cannot drift apart in step size, sizing or when an arrow appears.
  *

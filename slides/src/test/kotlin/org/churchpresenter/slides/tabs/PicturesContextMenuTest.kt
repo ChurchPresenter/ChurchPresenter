@@ -162,4 +162,32 @@ class PicturesContextMenuTest {
                 .fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected)
             assertEquals(true, selected)
         }
+
+    @Test
+    fun `a host with no output and no background targets offers only what it can do`() {
+        val folder = File(dir, "Bare").apply {
+            mkdirs()
+            repeat(2) { solidImage(this, "pic$it.png", Color(it * 60, 0, 0)) }
+        }
+        val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = folder.absolutePath))
+        val vm = PicturesViewModel(settings).apply { selectFolder(folder) }
+        try {
+            runComposeUiTest {
+                setContent {
+                    ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
+                        PicturesTab(modifier = Modifier, appSettings = settings, viewModel = vm)
+                    }
+                }
+                waitUntil("the thumbnails drawn", 5_000) { drawnThumbnails().size >= 2 }
+
+                rightClickThumbnail("pic0.png")
+
+                assertEquals(0, onAllNodesWithText("Go Live").fetchSemanticsNodes().size)
+                assertEquals(0, onAllNodesWithText("Add to Schedule").fetchSemanticsNodes().size)
+                assertTrue(!menuOpen())
+            }
+        } finally {
+            runCatching { vm.dispose() }
+        }
+    }
 }

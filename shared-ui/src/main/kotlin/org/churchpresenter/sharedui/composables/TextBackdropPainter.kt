@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.LocalTextStyle
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue

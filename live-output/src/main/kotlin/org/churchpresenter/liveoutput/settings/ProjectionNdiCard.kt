@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
@@ -16,15 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -373,12 +368,7 @@ private fun NdiOutputRow(
                     onCheckedChange = { update(output.copy(ndiEnabled = it)) },
                     label = stringResource(Res.string.ndi_enabled),
                 )
-                @OptIn(ExperimentalMaterial3Api::class)
-                TooltipBox(
-                    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                    tooltip = { PlainTooltip { Text(stringResource(Res.string.ndi_name_tooltip)) } },
-                    state = rememberTooltipState(),
-                ) {
+                Tooltip(text = stringResource(Res.string.ndi_name_tooltip)) {
                     TextField(
                         value = draftName,
                         onValueChange = { draftName = it },
@@ -547,12 +537,7 @@ private fun NdiModePicker(
             )
         }
         var expanded by remember { mutableStateOf(false) }
-        @OptIn(ExperimentalMaterial3Api::class)
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { PlainTooltip { Text(helps.getValue(current)) } },
-            state = rememberTooltipState(),
-        ) {
+        Tooltip(text = helps.getValue(current)) {
             StandardButton(
                 text = modes.first { it.first == current }.second,
                 onClick = { expanded = true },
@@ -617,12 +602,7 @@ internal fun LabeledDropdownCell(
         if (help == null) {
             button()
         } else {
-            @OptIn(ExperimentalMaterial3Api::class)
-            TooltipBox(
-                positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                tooltip = { PlainTooltip { Text(help) } },
-                state = rememberTooltipState(),
-            ) { button() }
+            Tooltip(text = help) { button() }
         }
         Menu(
             expanded = expanded,

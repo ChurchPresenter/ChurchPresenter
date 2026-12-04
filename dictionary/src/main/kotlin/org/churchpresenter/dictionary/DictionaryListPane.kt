@@ -1,5 +1,7 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -18,10 +20,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -32,10 +32,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -166,7 +165,7 @@ private fun BibleSelector(viewModel: DictionaryViewModel) {
             label = stringResource(Res.string.dictionary_bible_select),
         )
         if (viewModel.isDictBibleLoading) {
-            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
         }
     }
 }
@@ -224,7 +223,7 @@ private fun ListStatus(viewModel: DictionaryViewModel, count: Int) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                CircularProgressIndicator(modifier = Modifier.width(16.dp).height(16.dp), strokeWidth = 2.dp)
+                ProgressSpinner(size = ProgressSpinnerSize.Small)
                 Text(
                     text = stringResource(Res.string.dictionary_loading),
                     style = MaterialTheme.typography.bodySmall,
@@ -310,7 +309,7 @@ private fun DictionaryEntryRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Number badge
-        Surface(
+        Panel(
             shape = AppShape(4.dp),
             color = numberColor.copy(alpha = 0.12f),
             modifier = Modifier.widthIn(min = 44.dp),

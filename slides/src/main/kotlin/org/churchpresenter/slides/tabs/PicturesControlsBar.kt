@@ -5,6 +5,7 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.CircularToggleButton
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -17,10 +18,7 @@ import org.churchpresenter.sharedui.utils.sharedScaleMode
 import org.churchpresenter.sharedui.utils.ScaleButtonContent
 import org.churchpresenter.sharedui.utils.scaleButtonLabel
 import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.alpha
@@ -40,8 +38,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,7 +46,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -131,26 +127,7 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        TooltipArea(
-            tooltip = {
-                Surface(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.extraSmall,
-                    tonalElevation = 4.dp,
-                ) {
-                    Text(
-                        stringResource(Res.string.previous_image),
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = stringResource(Res.string.previous_image)) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_skip_previous),
                 contentDescription = stringResource(Res.string.previous_image),
@@ -160,26 +137,7 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
             )
         }
         PicturesPlayKey(viewModel)
-        TooltipArea(
-            tooltip = {
-                Surface(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.extraSmall,
-                    tonalElevation = 4.dp,
-                ) {
-                    Text(
-                        stringResource(Res.string.next_image),
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = stringResource(Res.string.next_image)) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_skip_next),
                 contentDescription = stringResource(Res.string.next_image),
@@ -194,26 +152,7 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
 /** The biggest key, Play/Pause. */
 @Composable
 private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
         IconButton(
             icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
@@ -257,29 +196,10 @@ private fun PicturesTabScope.PicturesImageCounter(viewModel: PicturesViewModel) 
 private fun PicturesTabScope.PicturesLoopButton(
     viewModel: PicturesViewModel,
 ) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)) {
         CircularToggleButton(
             icon = painterResource(IconRes.drawable.ic_refresh),
-            // Same text the tooltip shows: TooltipArea is a hover popup and contributes no
+            // Same text the tooltip shows: Tooltip is a hover popup and contributes no
             // semantics, so without this the button has no name at all.
             contentDescription = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
             checked = viewModel.isLooping,
@@ -305,26 +225,7 @@ private fun PicturesTabScope.PicturesScaleButton() {
     }
     val scaleMode = shared ?: OutputScaleMode.FIT
     val scaleLabel = scaleButtonLabel(shared, scaleMode, ScaleButtonContent.PICTURES)
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp
-            ) {
-                Text(
-                    scaleLabel,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = scaleLabel) {
         IconButton(
             icon = scaleMode.icon,
             contentDescription = scaleLabel,

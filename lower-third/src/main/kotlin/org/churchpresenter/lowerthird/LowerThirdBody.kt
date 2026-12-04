@@ -1,5 +1,8 @@
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -30,12 +33,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.button.StandardButton
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -275,7 +276,7 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                 )
-                LinearProgressIndicator(progress = { upload.progress }, modifier = Modifier.fillMaxWidth())
+                LinearProgress(progress = upload.progress, modifier = Modifier.fillMaxWidth())
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
@@ -313,7 +314,7 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                         enableTextGrouping = groupsText,
                     ), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
                 } else if (selectedFile != null && isCompositionLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(36.dp))
+                    ProgressSpinner(size = ProgressSpinnerSize.Regular)
                 } else if (selectedFile != null) {
                     Icon(
                         Icons.Filled.Warning,

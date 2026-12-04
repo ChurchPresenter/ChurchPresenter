@@ -1,5 +1,6 @@
 package org.churchpresenter.crossword.ui
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -21,17 +22,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -61,16 +56,9 @@ private const val STATUS_MESSAGE_MS = 3_000L
 private val PLACED_CLUE_COLOR = Color(0xFF4CAF50)
 private val UNPLACED_CLUE_COLOR = Color(0xFFFFA500)
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun Tip(text: String, content: @Composable () -> Unit) {
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(text) } },
-        state = rememberTooltipState()
-    ) {
-        content()
-    }
+    Tooltip(text = text, content = content)
 }
 
 @Composable
@@ -96,7 +84,7 @@ fun AdminApp() {
     }
 
     CrossTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
+        Panel(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
                 LevelHeader(state)
                 HorizontalDivider()

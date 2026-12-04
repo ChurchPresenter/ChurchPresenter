@@ -19,8 +19,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -268,7 +268,7 @@ private fun FontPickerPanel(
         (room * PANEL_HEIGHT_FRACTION).coerceAtLeast(240.dp)
     }
 
-    Surface(
+    Panel(
         modifier = Modifier
             .width(FONT_PANEL_WIDTH)
             .heightIn(max = maxHeight)

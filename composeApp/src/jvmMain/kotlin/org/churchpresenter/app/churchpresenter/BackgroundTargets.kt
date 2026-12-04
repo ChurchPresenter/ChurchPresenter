@@ -2,8 +2,8 @@ package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Immutable
 import org.churchpresenter.strings.generated.resources.background_default
 import org.churchpresenter.strings.generated.resources.bible

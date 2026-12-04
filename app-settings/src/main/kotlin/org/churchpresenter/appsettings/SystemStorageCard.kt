@@ -1,10 +1,9 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,11 +17,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +35,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -549,32 +546,14 @@ private fun StorageStatusDot(status: DirStatus) {
         )
         return
     }
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    when (status) {
-                        DirStatus.NOT_SET, DirStatus.CHECKING -> "…"
-                        DirStatus.WRITABLE -> stringResource(Res.string.tooltip_directory_writable)
-                        DirStatus.READ_ONLY -> stringResource(Res.string.tooltip_directory_not_writable)
-                        DirStatus.NOT_FOUND -> stringResource(Res.string.tooltip_directory_not_found)
-                        DirStatus.INVALID -> stringResource(Res.string.tooltip_directory_not_writable)
-                    },
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        ),
-    ) {
+    val tooltip = when (status) {
+        DirStatus.NOT_SET, DirStatus.CHECKING -> "…"
+        DirStatus.WRITABLE -> stringResource(Res.string.tooltip_directory_writable)
+        DirStatus.READ_ONLY -> stringResource(Res.string.tooltip_directory_not_writable)
+        DirStatus.NOT_FOUND -> stringResource(Res.string.tooltip_directory_not_found)
+        DirStatus.INVALID -> stringResource(Res.string.tooltip_directory_not_writable)
+    }
+    Tooltip(text = tooltip) {
         Box(
             modifier = Modifier
                 .testTag(STORAGE_STATUS_DOT_TAG)

@@ -1,7 +1,7 @@
 package org.churchpresenter.dialogs
 
 import org.churchpresenter.hosanna.composables.field.MenuItem
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
