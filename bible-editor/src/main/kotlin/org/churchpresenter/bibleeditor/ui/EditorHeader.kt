@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -27,7 +26,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.openMissing
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -43,6 +41,7 @@ import org.churchpresenter.strings.generated.resources.bible_editor_validate
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 /** The top bar: the title, the Bible, book and chapter pickers, Validate and History. */
 @Composable
@@ -53,7 +52,8 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(stringResource(Res.string.bible_editor_title), color = colors.ink, fontSize = 15.sp,
+        Text(stringResource(Res.string.bible_editor_title), color = colors.ink,
+            fontSize = AppTheme.typography.title.fontSize,
             fontWeight = FontWeight.Bold)
         Spacer(Modifier.weight(1f))
         BiblePicker(state)
@@ -81,11 +81,12 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
 private fun CountBadge(count: Int) {
     val colors = editorColors()
     Box(
-        Modifier.heightIn(min = 18.dp).widthIn(min = 19.dp).clip(RoundedCornerShape(9.dp)).background(colors.warn)
+        Modifier.heightIn(min = 18.dp).widthIn(min = 19.dp).clip(AppTheme.shapes.m).background(colors.warn)
             .padding(horizontal = 5.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(count.toString(), color = colors.shell, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+        Text(count.toString(), color = colors.shell, fontSize = AppTheme.typography.captionSmall.fontSize,
+            fontWeight = FontWeight.ExtraBold)
     }
 }
 

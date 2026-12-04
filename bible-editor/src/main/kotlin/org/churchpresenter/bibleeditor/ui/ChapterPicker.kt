@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -46,7 +45,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterStatus
 import org.churchpresenter.bibleeditor.bookHasMissing
@@ -81,10 +79,11 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.theme.DefaultAppShapes
 
 private const val MAX_CHAPTER_DIGITS = 3
 private const val GRID_COLUMNS = 7
-private val CellShape = RoundedCornerShape(8.dp)
+private val CellShape = DefaultAppShapes.m
 private val CellHeight = 34.dp
 private val CellGap = 4.dp
 private val GridMaxHeight = 236.dp
@@ -120,7 +119,7 @@ internal fun ChapterStepper(state: BibleEditorState) {
 @Composable
 private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () -> Unit) {
     val colors = editorColors()
-    val shape = RoundedCornerShape(7.dp)
+    val shape = AppTheme.shapes.s
     val flag = stringResource(Res.string.bible_editor_some_chapters_missing)
     Row(
         Modifier.keyboardFocusRing(shape).height(28.dp).clip(shape)
@@ -130,10 +129,13 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        Text(stringResource(Res.string.bible_editor_chapter), fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+        Text(stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
+            fontWeight = FontWeight.SemiBold,
             color = colors.dim)
-        Text(state.chapter.toString(), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.ink)
-        Text(stringResource(Res.string.bible_editor_chapter_of, state.chapterCount), fontSize = 12.sp,
+        Text(state.chapter.toString(), fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
+            color = colors.ink)
+        Text(stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
+            fontSize = AppTheme.typography.caption.fontSize,
             color = colors.faint)
         if (state.bookHasMissing) Box(Modifier.semantics { contentDescription = flag }) { Dot(colors.warn) }
         Icon(painterResource(IconRes.drawable.ic_arrow_down), null, Modifier.size(10.dp), tint = colors.faint)
@@ -150,12 +152,15 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(state.bookName, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.ink, maxLines = 1)
+            Text(state.bookName, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
+                color = colors.ink, maxLines = 1)
             Text(
                 "· " + stringResource(Res.string.bible_editor_chapter_count, state.chapterCount), Modifier.weight(1f),
-                fontSize = 13.sp, color = colors.faint, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                fontSize = AppTheme.typography.label.fontSize, color = colors.faint, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
             )
-            Text(stringResource(Res.string.bible_editor_go_to), fontSize = 12.sp, color = colors.dim)
+            Text(stringResource(Res.string.bible_editor_go_to), fontSize = AppTheme.typography.caption.fontSize,
+                color = colors.dim)
             GoToField(state, onDone)
         }
         if (state.bookHasMissing) Legend()
@@ -178,7 +183,7 @@ private fun Legend() {
         ).forEach { (dot, label) ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Dot(dot)
-                Text(label, fontSize = 11.5.sp, color = colors.dim)
+                Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.dim)
             }
         }
     }
@@ -246,7 +251,7 @@ private fun ChapterCell(state: BibleEditorState, chapter: Int, onPick: () -> Uni
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                chapter.toString(), color = ink, fontSize = 13.sp,
+                chapter.toString(), color = ink, fontSize = AppTheme.typography.label.fontSize,
                 fontWeight = if (current || status != ChapterStatus.COMPLETE) FontWeight.Bold else FontWeight.Medium,
             )
             Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { Dot(dot) }
@@ -280,7 +285,8 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
                     "${state.bookNameOf(next.book)} ${next.chapter}:${next.verse}",
                 )
             },
-            Modifier.weight(1f), fontSize = 12.sp, color = colors.dim, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim, maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
         )
         EditorButton(
             stringResource(Res.string.bible_editor_next_missing),
@@ -288,7 +294,7 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
                 state.goToNextMissing()
                 onDone()
             },
-            enabled = next != null, height = 28.dp, fontSize = 12.sp,
+            enabled = next != null, height = 28.dp, fontSize = AppTheme.typography.caption.fontSize,
             trailing = {
                 Icon(painterResource(IconRes.drawable.ic_arrow_right), null, Modifier.size(11.dp), tint = colors.ink)
             },
