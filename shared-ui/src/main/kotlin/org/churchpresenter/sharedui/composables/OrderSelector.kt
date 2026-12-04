@@ -1,14 +1,13 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -65,11 +63,8 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.dropdownField
-import org.churchpresenter.theme.keyboardFocusRing
 
 private val ORDER_MENU_MAX_HEIGHT = 560.dp
-private const val EXPANDED_ROTATION = 180f
 
 private val TRANSLATION_ORDER_ROW_HEIGHT = 46.dp
 
@@ -135,31 +130,16 @@ fun OrderSelector(
     val extraCount = entries.size - 1
 
     Box(modifier = modifier) {
-        Row(
-            modifier = Modifier
-                // First, ahead of the field: dropdownField clips, which would cut the ring off.
-                .keyboardFocusRing(AppShape(10.dp))
-                .fillMaxWidth()
-                .height(34.dp)
-                .dropdownField(AppShape(10.dp), open = expanded)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null
-                ) { expanded = true }
-                .padding(horizontal = 10.dp, vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        DropdownTrigger(
+            expanded = expanded,
+            onClick = { expanded = true },
+            modifier = Modifier.fillMaxWidth(),
+            label = label,
         ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                Text(
-                    text = label.uppercase(),
-                    fontSize = 8.5.sp,
-                    lineHeight = 9.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                    maxLines = 1,
-                )
-                Spacer(Modifier.height(1.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text(
                     text = primaryName,
                     style = MaterialTheme.typography.bodySmall.copy(
@@ -170,27 +150,19 @@ fun OrderSelector(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
-            }
-            if (extraCount > 0) {
-                Box(
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.surface, AppShape(5.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                ) {
+                if (extraCount > 0) {
                     Text(
                         text = stringResource(Res.string.bible_translation_order_more, extraCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.surface, AppShape(5.dp))
+                            .padding(horizontal = 6.dp),
                     )
                 }
             }
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_arrow_down),
-                contentDescription = null,
-                modifier = Modifier.size(12.dp).rotate(if (expanded) EXPANDED_ROTATION else 0f),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
 
         Menu(
