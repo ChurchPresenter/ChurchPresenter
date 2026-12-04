@@ -1,5 +1,7 @@
 package org.churchpresenter.planningcenter.ui
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -8,7 +10,7 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.strings.generated.resources.planning_center_import_button
 import org.churchpresenter.strings.generated.resources.cancel
 import androidx.compose.ui.semantics.Role
-import androidx.compose.material3.minimumInteractiveComponentSize
+import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import org.churchpresenter.planningcenter.PcoItemType
 import org.churchpresenter.theme.components.toggleRow
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -36,10 +38,9 @@ import androidx.compose.material.icons.filled.PlayCircle
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -156,7 +157,7 @@ Row(
             onCheckedChange = null,
             enabled = canSelect,
             interactionSource = selectAllInteraction,
-            modifier = Modifier.minimumInteractiveComponentSize(),
+            modifier = Modifier.minimumTouchTarget(),
         )
         Text(
             if (viewModel.allSelected) {
@@ -268,10 +269,7 @@ private fun RowScope.SongItemCells(
     if (entry.matchedSongId != null) {
         MatchedTag()
     } else if (isFetchingArrangement == pco.id) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(16.dp),
-            strokeWidth = 2.dp
-        )
+        ProgressSpinner(size = ProgressSpinnerSize.Small)
     } else {
         StandardButton(
             text = stringResource(Res.string.planning_center_import_add_song),
@@ -315,10 +313,7 @@ private fun RowScope.GenericItemCells(
     val attachmentsLoaded = viewModel.attachmentsByItemId.containsKey(pco.id)
     val fileCount = viewModel.attachmentsByItemId[pco.id]?.size ?: 0
     if (!attachmentsLoaded) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(16.dp),
-            strokeWidth = 2.dp
-        )
+        ProgressSpinner(size = ProgressSpinnerSize.Small)
     } else if (fileCount > 0) {
         // Plain badge — the whole row is the click target
         // for expand/collapse (see isExpandable above).
