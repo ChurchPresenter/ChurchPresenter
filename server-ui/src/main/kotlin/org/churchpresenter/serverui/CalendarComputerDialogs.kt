@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
@@ -452,35 +453,19 @@ private fun CodeField(
     val label = stringResource(Res.string.calendar_join_code)
     Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .sunken(shape, palette, rim = if (parsed == null || parsed is JoinParse.Ok) Color.Unspecified else error)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box {
-            if (text.isEmpty()) {
-                Text(
-                    "${CalendarJoin.CODE_PREFIX}…",
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = PLACEHOLDER_ALPHA),
-                )
-            }
-            BasicTextField(
-                value = text,
-                onValueChange = onTextChange,
-                textStyle = MaterialTheme.typography.bodySmall.copy(
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurface,
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                maxLines = CODE_LINES,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 54.dp)
-                    .tabMovesFocus()
-                    .semantics { contentDescription = label },
-            )
-        }
+        TextField(
+            value = text,
+            onValueChange = onTextChange,
+            modifier = Modifier.fillMaxWidth().tabMovesFocus(),
+            placeholder = "${CalendarJoin.CODE_PREFIX}…",
+            multiline = true,
+            textStyle = AppTheme.typography.code,
+            invalid = parsed != null && parsed !is JoinParse.Ok,
+            name = label,
+        )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 hint,

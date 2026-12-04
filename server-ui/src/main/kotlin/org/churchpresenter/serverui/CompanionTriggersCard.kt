@@ -1,5 +1,7 @@
 package org.churchpresenter.serverui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
@@ -171,34 +173,15 @@ private fun FilterField(value: String, onValueChange: (String) -> Unit, modifier
     val shape = AppShape(8.dp)
     val placeholder = stringResource(Res.string.companion_lt_filter)
     val textStyle = MaterialTheme.typography.bodySmall
-    Row(
-        modifier = modifier
-            .height(32.dp)
-            .sunken(shape, elevationPalette())
-            .padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Icon(
-            Icons.Outlined.Search,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(14.dp),
-        )
-        Box(modifier = Modifier.weight(1f)) {
-            if (value.isEmpty()) {
-                Text(placeholder, style = textStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onSurface),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder },
-            )
-        }
-    }
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        leadingIcon = rememberVectorPainter(Icons.Outlined.Search),
+        placeholder = placeholder,
+        name = placeholder,
+        compact = true,
+    )
 }
 
 @Composable
