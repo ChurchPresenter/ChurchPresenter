@@ -96,6 +96,9 @@ internal fun CustomColorSwatch(selected: Boolean, label: String, onClick: () -> 
 internal val SWATCH = 22.dp
 
 private const val SMALL_KEY_RADIUS = 7
+
+// The hues of a color wheel, shown as colors.
+@Suppress("ThemeTokensOnly")
 private val WHEEL = listOf(
     Color(0xFFEF5350), Color(0xFFE2A53B), Color(0xFFC9B445), Color(0xFF3FA679),
     Color(0xFF47B3C9), Color(0xFF5B8DEF), Color(0xFFA77BF3), Color(0xFFD96A8A), Color(0xFFEF5350),

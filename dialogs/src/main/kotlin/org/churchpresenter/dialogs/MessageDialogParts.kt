@@ -156,5 +156,11 @@ private const val SECONDS_PER_MINUTE = 60
 private val DURATION_PRESETS = listOf(5, 10, 30, SECONDS_PER_MINUTE)
 private const val PREVIEW_ASPECT = 16f / 6f
 private const val PREVIEW_NOTE_ALPHA = 0.6f
+
+// A made-up picture to preview a message over.
+@Suppress("ThemeTokensOnly")
 private val PREVIEW_BACKDROP = listOf(Color(0xFF2A1E3A), Color(0xFF1A2236), Color(0xFF33261A))
+
+// The band that picture is shown with.
+@Suppress("ThemeTokensOnly")
 private val PREVIEW_BAND = Color(0xB80A0C10)

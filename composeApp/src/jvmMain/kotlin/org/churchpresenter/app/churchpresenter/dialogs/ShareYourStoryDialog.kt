@@ -96,6 +96,8 @@ private data class StoryPanelPalette(
     val standBottom: Color,
 )
 
+// An illustration of a screen, with its own colors.
+@Suppress("ThemeTokensOnly")
 private val DarkStoryPanel = StoryPanelPalette(
     top = Color(0xFF101820),
     bottom = Color(0xFF0B0D10),
@@ -108,6 +110,8 @@ private val DarkStoryPanel = StoryPanelPalette(
     standBottom = Color(0xFF151920),
 )
 
+// An illustration of a screen, with its own colors.
+@Suppress("ThemeTokensOnly")
 private val LightStoryPanel = StoryPanelPalette(
     top = Color(0xFFF4F7FA),
     bottom = Color(0xFFE2E7ED),

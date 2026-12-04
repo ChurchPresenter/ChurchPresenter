@@ -13,6 +13,7 @@ import org.churchpresenter.calendar.generated.resources.calendar_kind_sunday
 import org.churchpresenter.calendar.generated.resources.calendar_kind_sunday_short
 import org.churchpresenter.calendar.model.ServiceKind
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.FallbackColors
 
 private const val HEX_RADIX = 16
 private const val OPAQUE = 0xFF000000L
@@ -40,7 +41,7 @@ fun kindLabel(kind: ServiceKind): String = stringResource(
  *  hand-editable and a bad value must not stop the window opening. */
 internal fun parseHex(hex: String): Color {
     val digits = hex.removePrefix("#")
-    val value = digits.toLongOrNull(HEX_RADIX) ?: return Color.Gray
+    val value = digits.toLongOrNull(HEX_RADIX) ?: return FallbackColors.swatch
     return Color(value or OPAQUE)
 }
 

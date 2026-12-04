@@ -243,10 +243,10 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
             modifier = Modifier.size(width = PREVIEW_WIDTH, height = PREVIEW_HEIGHT)
                 .border(3.dp, AppTheme.colors.screen, shape)
                 .clip(shape)
-                .background(Brush.linearGradient(listOf(TV_TOP, TV_BOTTOM))),
+                .background(Brush.linearGradient(listOf(TvArt.TV_TOP, TvArt.TV_BOTTOM))),
         ) {
             if (fullScreen) {
-                Box(Modifier.fillMaxSize().background(TV_FULL), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxSize().background(TvArt.TV_FULL), contentAlignment = Alignment.Center) {
                     Text(
                         text,
                         color = AppTheme.colors.shine,
@@ -267,7 +267,8 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().background(TV_BAND).padding(horizontal = 8.dp, vertical = 5.dp),
+                    modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(horizontal = 8.dp,
+                        vertical = 5.dp),
                 )
             }
         }
@@ -349,7 +350,11 @@ private val PREVIEW_WIDTH = 196.dp
 private val PREVIEW_HEIGHT = 110.dp
 
 // A picture of a TV: its bezel and a dim picture, the same in either theme.
-private val TV_TOP = Color(0xFF3A6AA0)
-private val TV_BOTTOM = Color(0xFF141D33)
-private val TV_FULL = Color(0xFF0E1013)
-private val TV_BAND = Color(0xFF2F6FD0)
+// A drawing of the player on its TV: the same in every theme.
+@Suppress("ThemeTokensOnly")
+private object TvArt {
+    val TV_TOP = Color(0xFF3A6AA0)
+    val TV_BOTTOM = Color(0xFF141D33)
+    val TV_FULL = Color(0xFF0E1013)
+    val TV_BAND = Color(0xFF2F6FD0)
+}

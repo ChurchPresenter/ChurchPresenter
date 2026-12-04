@@ -543,7 +543,13 @@ private val STAGE_MAX_WIDTH = 620.dp
  * The sample line's size at full output width, from `SongSettings.lyricsFontSize` and
  * `lyricsLowerThirdFontSize` — the sizes a song is actually drawn at, scaled down with the stage.
  */
+
+// Sample text sized as an output draws it, not as the app does.
+@Suppress("ThemeTokensOnly")
 private val SAMPLE_FULL_SCREEN_SIZE = 70.sp
+
+// Sample text sized as an output draws it, not as the app does.
+@Suppress("ThemeTokensOnly")
 private val SAMPLE_LOWER_THIRD_SIZE = 28.sp
 
 /** [TvScreenBox] rounds its screen by this much; a fill drawn in it has to be cut to the same. */

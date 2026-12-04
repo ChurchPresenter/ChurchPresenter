@@ -32,6 +32,7 @@ import org.churchpresenter.strings.generated.resources.helper_hide_where
 import org.churchpresenter.strings.generated.resources.helper_live_warning
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.FallbackColors
 
 /** What the helper is about to do, and the operator's yes or no. */
 @Composable
@@ -99,7 +100,7 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
 /** The colour a background change would use, so it is seen as well as named. */
 @Composable
 private fun ColorSwatch(hex: String) {
-    val color = hex.removePrefix("#").toLongOrNull(HEX_RADIX)?.let { Color(it or OPAQUE) } ?: Color.Black
+    val color = hex.removePrefix("#").toLongOrNull(HEX_RADIX)?.let { Color(it or OPAQUE) } ?: FallbackColors.ink
     val shape = AppTheme.shapes.s
     Box(Modifier.size(28.dp).background(color, shape).border(1.dp, AppTheme.colors.outline, shape))
 }
