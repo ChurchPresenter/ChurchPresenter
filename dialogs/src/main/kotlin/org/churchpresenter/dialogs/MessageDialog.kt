@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -204,13 +204,14 @@ private fun OnAirRow(message: Cue.Message, onClear: () -> Unit) {
             color = MaterialTheme.colorScheme.error,
             modifier = Modifier.weight(1f),
         )
-        IconButton(onClick = onClear, modifier = Modifier.testTag(MESSAGE_CLEAR_TAG)) {
-            Icon(
-                painterResource(IconRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.message_clear),
-                tint = MaterialTheme.colorScheme.error,
-            )
-        }
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.message_clear),
+            onClick = onClear,
+            modifier = Modifier.testTag(MESSAGE_CLEAR_TAG),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 
