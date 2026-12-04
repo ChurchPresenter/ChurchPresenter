@@ -17,7 +17,6 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.foundation.layout.RowScope
@@ -69,6 +68,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.time.LocalDate
 import java.time.ZoneId
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.theme.AppTheme
 
 /** The tab indices, so the filter row can tell which library it is narrowing. */
 private const val SONGS_TAB = 0
@@ -167,7 +167,7 @@ fun CCLIReportContent(
     }
 
     AppWindowRoot(theme = theme) {
-        Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
             Column(modifier = Modifier.fillMaxSize()) {
                 // ── Date range header ────────────────────────────────────
                 ReportRangeHeader(
@@ -292,8 +292,8 @@ private fun ColumnScope.NoEventsMessage() {
     Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
         Text(
             stringResource(Res.string.ccli_no_events),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(32.dp)
         )
@@ -313,11 +313,11 @@ private fun ReportFooter(
     if (statusMessage != null) {
         Text(
             text = statusMessage,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = if (statusIsSuccess) {
-                MaterialTheme.colorScheme.primary
+                AppTheme.colors.primary
             } else {
-                MaterialTheme.colorScheme.error
+                AppTheme.colors.error
             },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
         )
@@ -326,7 +326,7 @@ private fun ReportFooter(
     // ── Bottom buttons ───────────────────────────────────────
     HorizontalDivider()
     Row(
-        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(12.dp),
+        modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -352,7 +352,7 @@ private fun ConfirmClearDialog(message: String, onConfirm: () -> Unit, onDismiss
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.confirm_delete)) },
-        text = { Text(message, style = MaterialTheme.typography.bodyMedium) },
+        text = { Text(message, style = AppTheme.typography.body) },
         confirmButton = {
             StandardButton(
                 text = stringResource(Res.string.delete_saved_string),
