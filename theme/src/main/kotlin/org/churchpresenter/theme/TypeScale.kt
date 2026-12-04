@@ -11,6 +11,8 @@ import androidx.compose.ui.unit.sp
 @Immutable
 data class TypeScale(
     /** A figure read from across the room, such as a running timer. */
+    /** One word shown by itself at poster size, such as a dictionary headword. */
+    val specimen: TextStyle,
     val readout: TextStyle,
     val display: TextStyle,
     val headline: TextStyle,
@@ -23,6 +25,8 @@ data class TypeScale(
     val captionStrong: TextStyle,
     /** The smallest running text: a badge, a count, a note under a control. */
     val captionSmall: TextStyle,
+    /** Chart axes and marks inside a row, where [captionSmall] does not fit. */
+    val micro: TextStyle,
     val overline: TextStyle,
     /** The clue number in the corner of a puzzle square. */
     val gridNumber: TextStyle,
@@ -40,6 +44,7 @@ private fun style(size: TextUnit, line: TextUnit, weight: FontWeight, tracking: 
 )
 
 private val BaseTypography = TypeScale(
+    specimen = style(52.sp, 60.sp, FontWeight.Light),
     readout = style(45.sp, 52.sp, FontWeight.Normal),
     display = style(32.sp, 40.sp, FontWeight.Light, (-0.01).em),
     headline = style(20.sp, 28.sp, FontWeight.SemiBold, (-0.01).em),
@@ -51,6 +56,7 @@ private val BaseTypography = TypeScale(
     caption = style(12.sp, 16.sp, FontWeight.Normal),
     captionStrong = style(12.sp, 16.sp, FontWeight.SemiBold),
     captionSmall = style(11.sp, 16.sp, FontWeight.Medium),
+    micro = style(9.sp, 16.sp, FontWeight.Medium),
     overline = style(10.5.sp, 14.sp, FontWeight.Bold, 0.06.em),
     gridNumber = style(7.sp, 7.sp, FontWeight.Normal),
     code = style(13.sp, 20.sp, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
@@ -60,6 +66,7 @@ private val BaseTypography = TypeScale(
 /** The components' type scale, in [family] -- the font the app's theme uses. */
 fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
     TypeScale(
+        specimen = specimen.copy(fontFamily = family),
         readout = readout.copy(fontFamily = family),
         display = display.copy(fontFamily = family),
         headline = headline.copy(fontFamily = family),
@@ -71,6 +78,7 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         caption = caption.copy(fontFamily = family),
         captionStrong = captionStrong.copy(fontFamily = family),
         captionSmall = captionSmall.copy(fontFamily = family),
+        micro = micro.copy(fontFamily = family),
         overline = overline.copy(fontFamily = family),
         gridNumber = gridNumber.copy(fontFamily = family),
         code = code,

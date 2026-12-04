@@ -102,6 +102,9 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     /** Whether this is one of the dark themes. */
     val isDark get() = isDarkScheme(scheme)
 
+    /** White in every theme: lifts a fill toward light, and reads on a strong one. */
+    val shine get() = Color.White
+
     /** A sheet of paper and what is printed on it, the same in every theme. */
     val paper get() = Paper
     val onPaper get() = OnPaper
