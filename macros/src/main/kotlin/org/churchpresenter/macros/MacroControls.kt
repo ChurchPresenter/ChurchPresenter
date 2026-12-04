@@ -22,9 +22,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -44,6 +42,7 @@ import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A compact raised key at the design's own height -- the theme's buttons keep a 40dp minimum, which
@@ -81,13 +80,13 @@ internal fun SmallKey(
 /** The custom-color swatch: a color wheel that opens the color picker. */
 @Composable
 internal fun CustomColorSwatch(selected: Boolean, label: String, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(6.dp)
+    val shape = AppTheme.shapes.s
     Box(
         Modifier.size(SWATCH)
             .keyboardFocusRing(shape)
             .clip(shape)
             .background(Brush.sweepGradient(WHEEL))
-            .border(2.dp, if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent, shape)
+            .border(2.dp, if (selected) AppTheme.colors.onSurface else Color.Transparent, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
     )

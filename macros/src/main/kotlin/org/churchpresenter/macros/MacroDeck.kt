@@ -20,18 +20,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.actionDetail
 import org.churchpresenter.schedule.kind
@@ -56,6 +53,7 @@ import org.churchpresenter.strings.generated.resources.macros_run
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** A macro run going on: which macro, the step it is on (from 0) and how many it has. */
 data class MacroRunStatus(val macroId: String, val step: Int, val steps: Int) {
@@ -110,13 +108,13 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
             .fillMaxWidth()
             .height(STRIP_HEIGHT)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(AppTheme.colors.surfaceContainer)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(start = 12.dp, end = 10.dp),
     ) {
         // The main screen's column sets no content color, so the strip sets the theme's own: text
         // left to inherit would otherwise be drawn in black on a dark theme.
-        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        CompositionLocalProvider(LocalContentColor provides AppTheme.colors.onSurface) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -129,7 +127,7 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
                 SmallKey(onClick = actions.onStop, height = 28.dp, fill = elevationPalette().danger) {
                     Text(
                         stringResource(Res.string.macros_deck_stop),
-                        fontSize = 11.sp,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -145,8 +143,8 @@ private fun StripKeys(state: MacroDeckState, actions: MacroDeckActions, modifier
     if (shown.isEmpty()) {
         Text(
             stringResource(Res.string.macros_deck_empty),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = modifier,
         )
         return
@@ -182,17 +180,18 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         ) {
             Text(
                 stringResource(Res.string.macros_deck_ask, asking.name),
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
             )
             SmallKey(onClick = actions.onConfirm, height = 28.dp, fill = elevationPalette().accent) {
-                Text(stringResource(Res.string.macros_run), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.macros_run), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    fontWeight = FontWeight.Bold)
             }
             SmallKey(onClick = actions.onCancelAsk, height = 28.dp) {
-                Text(stringResource(Res.string.cancel), fontSize = 11.sp)
+                Text(stringResource(Res.string.cancel), fontSize = AppTheme.typography.captionSmall.fontSize)
             }
         }
         return
@@ -202,14 +201,15 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 waiting.ifBlank { stringResource(Res.string.macros_deck_waiting) },
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
             )
             SmallKey(onClick = actions.onContinue, height = 28.dp, fill = elevationPalette().accent) {
-                Text(stringResource(Res.string.macros_deck_continue), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.macros_deck_continue),
+                    fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold)
             }
         }
         return
@@ -218,16 +218,17 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     val runningMacro = running?.let { r -> state.macros.firstOrNull { it.id == r.macroId } }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(Modifier.size(7.dp).clip(CircleShape).background(if (running != null) RUNNING_GREEN else IDLE_GREY))
+            Box(Modifier.size(7.dp).clip(CircleShape)
+                .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint))
             Text(
                 if (runningMacro != null) {
                     stringResource(Res.string.macros_deck_running, runningMacro.name)
                 } else {
                     stringResource(Res.string.macros_deck_idle)
                 },
-                fontSize = 11.5.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
-                color = if (running != null) RUNNING_GREEN else LocalContentColor.current,
+                color = if (running != null) AppTheme.colors.success else LocalContentColor.current,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -241,8 +242,8 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
                 state.runs.lastRun != null -> stringResource(Res.string.macros_deck_last, state.runs.lastRun)
                 else -> stringResource(Res.string.macros_deck_hint)
             },
-            fontSize = 10.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.overline.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -263,8 +264,6 @@ private fun BuilderKey(onClick: () -> Unit) {
 private val STRIP_HEIGHT = 64.dp
 private val STRIP_RADIUS = 10.dp
 private val STATUS_MAX_WIDTH = 260.dp
-private val RUNNING_GREEN = Color(0xFF3FD08A)
-private val IDLE_GREY = Color(0xFF6B6B6B)
 
 /** What [action] does, as one line: `Show lower third: Guest Speaker`. */
 @Composable

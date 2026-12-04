@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +34,7 @@ import org.churchpresenter.strings.generated.resources.macro_builder_custom_back
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Which of the macro's two colors the custom color picker is open for. */
 private enum class ColorTarget { ICON, BACKGROUND }
@@ -60,7 +59,7 @@ internal fun ColorChooser(
             Spacer(Modifier.size(SWATCH))
             MACRO_SWATCHES.forEach { hex ->
                 Swatch(
-                    parseMacroColor(hex) ?: Color.Gray,
+                    parseMacroColor(hex) ?: AppTheme.colors.outline,
                     selected = hex.equals(colorHex, ignoreCase = true),
                     label = stringResource(Res.string.macro_builder_color_named, hex),
                 ) { onPickColor(hex) }
@@ -78,7 +77,7 @@ internal fun ColorChooser(
             ) { onPickBackground("") }
             MACRO_SWATCHES.forEach { hex ->
                 Swatch(
-                    parseMacroColor(hex) ?: Color.Gray,
+                    parseMacroColor(hex) ?: AppTheme.colors.outline,
                     selected = hex.equals(macro.background, ignoreCase = true),
                     label = stringResource(Res.string.macro_builder_background_named, hex),
                 ) { onPickBackground(hex) }
@@ -105,13 +104,13 @@ internal fun ColorChooser(
 
 @Composable
 private fun Swatch(color: Color, selected: Boolean, label: String, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(6.dp)
+    val shape = AppTheme.shapes.s
     Box(
         Modifier.size(SWATCH)
             .keyboardFocusRing(shape)
             .clip(shape)
             .background(color)
-            .border(2.dp, if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent, shape)
+            .border(2.dp, if (selected) AppTheme.colors.onSurface else Color.Transparent, shape)
             .clickable(role = Role.RadioButton, onClick = onClick)
             .semantics { contentDescription = label },
     )

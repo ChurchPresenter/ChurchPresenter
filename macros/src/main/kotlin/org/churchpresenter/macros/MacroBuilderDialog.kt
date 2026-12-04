@@ -24,7 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
@@ -38,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -67,6 +65,7 @@ import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Macro Builder (`docs/SHOW_CONTROL.md`, Macros): every macro in a list, the one picked with its
@@ -116,18 +115,18 @@ internal fun MacroBuilderContent(
     fileChooser: FileChooser = FileChooser.platformInstance,
     onDismiss: () -> Unit,
 ) {
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
         Column {
             BuilderHeader(model, fileChooser)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Row(modifier = Modifier.weight(1f)) {
                 MacroBuilderList(model, context.shortcuts, Modifier.width(LIST_WIDTH).fillMaxHeight())
-                VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                VerticalDivider(color = AppTheme.colors.outlineVariant)
                 MacroBuilderForm(model, context, Modifier.weight(1f).fillMaxHeight())
-                VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                VerticalDivider(color = AppTheme.colors.outlineVariant)
                 MacroBuilderAside(model, context.rows, Modifier.width(ASIDE_WIDTH).fillMaxHeight())
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             BuilderFooter(model, onSave, onDismiss)
         }
     }
@@ -143,25 +142,25 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth().height(HEADER_HEIGHT)
-            .background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp),
+            .background(AppTheme.colors.background).padding(horizontal = 16.dp),
     ) {
         Icon(
             Icons.Outlined.Bolt,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = AppTheme.colors.primary,
             modifier = Modifier.size(18.dp),
         )
-        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(title, fontSize = AppTheme.typography.title.fontSize, fontWeight = FontWeight.Bold)
         Text(
             stringResource(Res.string.macro_builder_subtitle),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (importFailed) {
             Text(
                 stringResource(Res.string.macro_builder_import_failed),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.error,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.error,
             )
         }
         Spacer(Modifier.weight(1f))
@@ -210,7 +209,7 @@ private fun BuilderFooter(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().height(FOOTER_HEIGHT)
-            .background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp),
+            .background(AppTheme.colors.background).padding(horizontal = 16.dp),
     ) {
         // Not built yet: Test run on Preview -- runs on the preview only, the screens untouched.
         Box(Modifier.weight(1f))
