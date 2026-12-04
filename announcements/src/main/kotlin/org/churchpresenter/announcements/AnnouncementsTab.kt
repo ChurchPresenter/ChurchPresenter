@@ -1,5 +1,7 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -29,8 +31,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.components.KeyButton
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.sharedui.utils.PreviewOutput
@@ -284,25 +284,12 @@ internal fun TimerColumn(
                 modifier = Modifier.size(12.dp),
             )
         }
-        BasicTextField(
+        TextField(
             value = value,
             onValueChange = onValueChange,
-            textStyle = MaterialTheme.typography.titleLarge.copy(
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                fontWeight = FontWeight.SemiBold,
-                fontFeatureSettings = "tnum",
-            ),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            singleLine = true,
-            modifier = Modifier
-                .testTag(timerFieldTag(label))
-                .size(ANNOUNCEMENT_WELL_WIDTH, ANNOUNCEMENT_WELL_HEIGHT)
-                .sunken(AppShape(10.dp), elevationPalette())
-                .padding(horizontal = 2.dp),
-            decorationBox = { inner ->
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) { inner() }
-            }
+            modifier = Modifier.width(ANNOUNCEMENT_WELL_WIDTH).testTag(timerFieldTag(label)),
+            textStyle = AppTheme.typography.title.copy(textAlign = TextAlign.Center, fontFeatureSettings = "tnum"),
+            compact = true,
         )
         KeyButton(
             onClick = onDecrement,
