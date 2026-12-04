@@ -1,5 +1,7 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.runtime.remember
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,7 +29,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -45,7 +45,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -78,10 +77,6 @@ import org.churchpresenter.bible.BibleLoadError
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.BibleVerseRowShape
 import org.churchpresenter.sharedui.composables.bibleListCard
@@ -246,68 +241,37 @@ internal fun BibleSearchField(
     /** How the tab moves the keyboard in here with the query selected. */
     focus: SearchFieldFocus = remember { SearchFieldFocus() },
 ) {
-    Row(
+    var fieldValue by rememberSearchFieldValue(value, focus)
+    TextField(
+        value = fieldValue,
+        onValueChange = {
+            fieldValue = it
+            if (it.text != value) onValueChange(it.text)
+        },
         modifier = modifier
-            .height(42.dp)
-            .keyboardFocusRing(AppShape(8.dp), includeChildren = true)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_search),
-            contentDescription = null,
-            modifier = Modifier.padding(start = 11.dp).size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-        )
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 8.dp)) {
-            var fieldValue by rememberSearchFieldValue(value, focus)
-            BasicTextField(
-                value = fieldValue,
-                onValueChange = {
-                    fieldValue = it
-                    if (it.text != value) onValueChange(it.text)
-                },
-                modifier = Modifier.fillMaxWidth()
-                    .focusRequester(focus.requester)
-                    .onFocusChanged { onFocusChanged(it.isFocused) }
-                    .onPreviewKeyEvent { e ->
-                        if (e.type == KeyEventType.KeyDown && e.key == Key.Enter) {
-                            onSubmit(); true
-                        } else false
-                    },
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                singleLine = true,
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                decorationBox = { innerTextField ->
-                    if (value.isEmpty()) {
-                        Text(
-                            text = placeholder,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    innerTextField()
-                }
-            )
-        }
-        if (value.isNotEmpty()) {
-            IconButton(
-                icon = painterResource(IconRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.search_clear),
-                onClick = onClear,
-                modifier = Modifier.testTag("bible_searchClear"),
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        }
-        Box(modifier = Modifier.padding(end = 6.dp)) {
+            .focusRequester(focus.requester)
+            .onFocusChanged { onFocusChanged(it.hasFocus) }
+            .onPreviewKeyEvent { e ->
+                if (e.type == KeyEventType.KeyDown && e.key == Key.Enter) {
+                    onSubmit(); true
+                } else false
+            },
+        leadingIcon = painterResource(IconRes.drawable.ic_search),
+        placeholder = placeholder,
+        trailing = {
+            if (value.isNotEmpty()) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.search_clear),
+                    onClick = onClear,
+                    modifier = Modifier.testTag("bible_searchClear"),
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            }
             modeChip()
-        }
-    }
+        },
+    )
 }
 
 /** Whether row [index] lies wholly inside the list's viewport -- one cut off at an edge does not. */
