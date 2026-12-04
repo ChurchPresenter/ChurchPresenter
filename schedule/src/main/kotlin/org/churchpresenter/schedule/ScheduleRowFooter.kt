@@ -14,23 +14,16 @@ import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -47,9 +40,6 @@ import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 
 /**
  * What sits under a row's title: the chip listing its cue actions, then its note -- closed as a
