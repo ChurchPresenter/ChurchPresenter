@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.theme.components.ControlTooltip
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.TypeSizes
 
 /** A stored `#RRGGBB` at a stored 0-100 opacity, as the renderers read the same pair. */
 internal fun String.backdropColor(opacity: Int): Color =
@@ -50,7 +50,7 @@ internal fun TextBackdropChip(
     emptyInk: Color,
     modifier: Modifier = Modifier,
     label: String? = "A",
-    fontSize: TextUnit = AppTheme.typography.micro.fontSize,
+    fontSize: TextUnit = TypeSizes.micro,
 ) {
     val mode = backdrop.mode
     val fill = if (mode.drawsFill) {

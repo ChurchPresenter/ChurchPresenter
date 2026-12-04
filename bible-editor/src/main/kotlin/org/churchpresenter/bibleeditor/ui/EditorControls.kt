@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.TypeSizes
 
 /** The window's colors, every one a role of the app's theme. */
 @Immutable
@@ -106,7 +107,7 @@ internal fun EditorButton(
     tone: ButtonTone = ButtonTone.KEY,
     enabled: Boolean = true,
     height: Dp = 34.dp,
-    fontSize: TextUnit = AppTheme.typography.label.fontSize,
+    fontSize: TextUnit = TypeSizes.label,
     contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp),
     colors: EditorColors = editorColors(),
     leading: (@Composable RowScope.() -> Unit)? = null,
@@ -200,7 +201,7 @@ internal fun SegmentTrack(
     selected: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    fontSize: TextUnit = AppTheme.typography.caption.fontSize,
+    fontSize: TextUnit = TypeSizes.caption,
 ) {
     val colors = editorColors()
     Row(
@@ -235,7 +236,7 @@ internal fun SegmentTrack(
 /** The small all-caps heading above a group. */
 @Composable
 internal fun Caption(text: String, modifier: Modifier = Modifier,
-    fontSize: TextUnit = AppTheme.typography.overline.fontSize) {
+    fontSize: TextUnit = TypeSizes.overline) {
     Text(
         text.uppercase(), modifier = modifier, color = editorColors().faint, fontSize = fontSize,
         fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp,

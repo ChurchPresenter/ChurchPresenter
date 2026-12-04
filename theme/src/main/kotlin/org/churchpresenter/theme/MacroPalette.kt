@@ -3,7 +3,7 @@ package org.churchpresenter.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * The color of each group of macro steps: [..Ink] for its text, [..Badge] for the badge behind a step,
+ * The color of each group of macro steps: `…Ink` for its text, `…Badge` for the badge behind a step,
  * which is dark in every theme.
  */
 object MacroPalette {
