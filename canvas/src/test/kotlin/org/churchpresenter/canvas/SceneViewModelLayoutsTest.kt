@@ -122,4 +122,30 @@ class SceneViewModelLayoutsTest {
         single.resetInAlternate(picture.id)
         assertEquals(one, single.currentScene)
     }
+
+    @Test
+    fun `with no scene there is no layout to edit or reset`() {
+        val vm = SceneViewModel()
+
+        vm.editLayout(true)
+        vm.resetInAlternate(picture.id)
+
+        assertFalse(vm.editingAlternate.value)
+        assertNull(vm.layoutsFor(picture.id))
+    }
+
+    @Test
+    fun `an unknown layer, or a scene with one layout, has nothing in a second one`() {
+        val dual = SceneViewModel().apply { dual() }
+        assertNull(dual.layoutsFor("nobody"))
+        assertNull(assertNotNull(dual.currentScene).alternateTransformOf("nobody"))
+
+        val single = SceneViewModel().apply {
+            addScene("One")
+            addSource(picture)
+        }
+        assertFalse(assertNotNull(single.currentScene).movedInAlternate(picture.id))
+        single.editLayout(true)
+        assertFalse(single.editingAlternate.value)
+    }
 }

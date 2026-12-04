@@ -2,6 +2,7 @@
 
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -62,5 +63,31 @@ class PicturesShiftDragTest {
         onRoot().performKeyInput { keyUp(Key.ShiftLeft) }
         waitForIdle()
         assertEquals(before, vm.images.map { it.name })
+    }
+
+    @Test
+    fun `a shift-drag released off every picture leaves the order alone`() = picturesTab { vm, _ ->
+        awaitThumbnails("one.png", "two.png", "three.jpg")
+        val before = vm.images.map { it.name }
+        val from = onNodeWithContentDescription("one.png").fetchSemanticsNode().boundsInRoot.center
+        onRoot().performKeyInput { keyDown(Key.ShiftLeft) }
+        onRoot().performMouseInput {
+            moveTo(from)
+            press()
+            moveTo(Offset(from.x, height - 1f))
+            scroll(1f)
+            release()
+        }
+        onRoot().performKeyInput { keyUp(Key.ShiftLeft) }
+        waitForIdle()
+        assertEquals(before, vm.images.map { it.name })
+    }
+
+    @Test
+    fun `a double-click with no output selects the picture`() = picturesTab { vm, _ ->
+        awaitThumbnails("one.png", "two.png", "three.jpg")
+        onNodeWithContentDescription("two.png").performMouseInput { doubleClick() }
+        waitForIdle()
+        assertEquals("two.png", vm.images[vm.selectedImageIndex].name)
     }
 }

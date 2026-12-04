@@ -116,6 +116,20 @@ class PicturesViewModelRemoteTest {
     }
 
     @Test
+    fun `choosing a local folder after a mirrored one shows its own path`() {
+        val vm = vm()
+        vm.loadPictureFromRemote(folderId = "folder-b", folderPath = "/Volumes/primary-only/Monday", imageCount = 1) {
+            pngBytes()
+        }
+        awaitUntil("the mirrored image") { vm.images.size == 1 }
+        val local = cacheDir("local-pictures").apply { mkdirs() }
+
+        vm.selectFolder(local)
+
+        assertEquals(local.absolutePath, vm.selectedFolderDisplayPath)
+    }
+
+    @Test
     fun `a downloaded image whose cache slot is already taken is listed and marked unreadable`() {
         val vm = vm()
         val slot = File(cacheDir("folder-blocked"), "image_0000.jpg")

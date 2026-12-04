@@ -89,4 +89,11 @@ class PresentationViewModelSettingsTest {
     fun `no deck exposes nothing`() {
         assertNull(viewModel().exposableDeck(null))
     }
+
+    @Test
+    fun `with no app settings a keynote deck is still exposed`() {
+        val keynote = deck(DeckFormat.KEYNOTE)
+
+        assertSame(keynote, PresentationViewModel().exposableDeck(keynote))
+    }
 }
