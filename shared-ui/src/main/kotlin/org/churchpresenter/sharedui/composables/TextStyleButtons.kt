@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,7 +49,7 @@ import org.churchpresenter.strings.generated.resources.tooltip_outline_options
 import org.churchpresenter.strings.generated.resources.tooltip_shadow
 import org.churchpresenter.strings.generated.resources.tooltip_strikethrough
 import org.churchpresenter.strings.generated.resources.tooltip_underline
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.theme.components.TextStyleToggleButton

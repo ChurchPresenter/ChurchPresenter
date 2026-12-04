@@ -16,8 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -110,7 +110,7 @@ private fun RecentChipTooltip(name: String, content: @Composable () -> Unit) {
     }
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
+            Panel(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 shape = MaterialTheme.shapes.extraSmall,
                 tonalElevation = 4.dp,

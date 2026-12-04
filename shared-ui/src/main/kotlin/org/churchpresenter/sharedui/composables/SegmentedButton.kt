@@ -1,9 +1,10 @@
 package org.churchpresenter.sharedui.composables
 
+import androidx.compose.runtime.CompositionLocalProvider
+import org.churchpresenter.hosanna.composables.text.LocalTextStyle
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,11 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -36,7 +35,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -154,26 +152,7 @@ private fun <T> SegmentedButtonGrid(
                     }
 
                     if (item.tooltip != null) {
-                        TooltipArea(
-                            tooltip = {
-                                Surface(
-                                    color = MaterialTheme.colorScheme.inverseSurface,
-                                    shape = MaterialTheme.shapes.extraSmall,
-                                    tonalElevation = 4.dp
-                                ) {
-                                    Text(
-                                        text = item.tooltip,
-                                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                    )
-                                }
-                            },
-                            tooltipPlacement = TooltipPlacement.ComponentRect(
-                                anchor = Alignment.BottomCenter,
-                                offset = DpOffset(0.dp, 4.dp)
-                            )
-                        ) {
+                        Tooltip(text = item.tooltip) {
                             button()
                         }
                     } else {
@@ -234,7 +213,9 @@ private fun <T> Segment(
             .padding(style.contentPadding),
         contentAlignment = Alignment.Center
     ) {
-        ProvideTextStyle(MaterialTheme.typography.labelLarge) {
+        CompositionLocalProvider(
+            LocalTextStyle provides LocalTextStyle.current.merge(MaterialTheme.typography.labelLarge),
+        ) {
             if (item.icon != null) {
                 Icon(
                     imageVector = item.icon,
