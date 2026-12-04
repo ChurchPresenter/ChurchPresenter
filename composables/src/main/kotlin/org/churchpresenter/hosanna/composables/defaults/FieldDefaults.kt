@@ -45,6 +45,7 @@ internal object FieldDefaults {
 
 internal object MenuDefaults {
     val EdgeMargin: Dp = 48.dp
+    val ComboWidth: Dp = 280.dp
     val Padding: Dp = 6.dp
     val RowPadding: Dp = 10.dp
     val RowHeight: Dp = 36.dp
