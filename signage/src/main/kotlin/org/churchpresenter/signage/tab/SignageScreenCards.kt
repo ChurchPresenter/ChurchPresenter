@@ -83,7 +83,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -468,9 +467,9 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
             onDismiss = { open = false },
         ) {
             playlists.forEach { playlist ->
-                DropdownMenuItem(
-                    text = { Text(playlist.name) },
-                    leadingIcon = { KindTile(tileKindOf(playlist.kind), size = 24.dp) },
+                MenuItem(
+                    label = playlist.name,
+                    leading = { KindTile(tileKindOf(playlist.kind), size = 24.dp) },
                     onClick = {
                         open = false
                         onPlay(playlist.id)

@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.layout.Arrangement
@@ -55,7 +56,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -322,9 +322,9 @@ private fun ShowsPicker(
                 onDismiss = { open = false },
             ) {
                 names.forEach { name ->
-                    DropdownMenuItem(
-                        text = { Text(name) },
-                        leadingIcon = { Swatch(colourOf(name)) },
+                    MenuItem(
+                        label = name,
+                        leading = { Swatch(colourOf(name)) },
                         onClick = {
                             open = false
                             onShows(name)
