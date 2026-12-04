@@ -4,7 +4,7 @@
 |------|---------------|
 | [CODING_STANDARDS.md](CODING_STANDARDS.md) | The style rules: imports, string resources, Material 3, type names |
 | [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md) | Workflow, verification commands, audit status, contributing |
-| [AGENT.md](AGENT.md) | Architecture, modules, commands, screenshot and test rules (read by coding agents, useful to anyone) |
+| [AGENT.md](AGENT.md) | The rules and commands coding agents follow (the test, screenshot and build detail is in `.claude/rules/`) |
 | [FEATURES.md](FEATURES.md) | Every feature and where its source lives |
 | `<module>/AGENT.md` | Each module's own layout, commands and rules |
 | [BUILD_INSTALLERS.md](BUILD_INSTALLERS.md), [QUICK_START_INSTALLERS.md](QUICK_START_INSTALLERS.md) | Building the installers |
