@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.BorderStroke
@@ -16,8 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -35,9 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -50,7 +48,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_remove
@@ -63,9 +60,7 @@ import org.churchpresenter.strings.generated.resources.value_dialog_keys_hint
 import org.churchpresenter.strings.generated.resources.value_dialog_out_of_range
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.isDarkScheme
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -74,11 +69,8 @@ private val ValueDialogShape = AppShape(18.dp)
 private val ValueFieldShape = AppShape(12.dp)
 private val ValueChipShape = AppShape(9.dp)
 private const val VALUE_MAX_DIGITS = 5
-private val VALUE_DIGIT_WIDTH = 17.dp
-private val VALUE_FIELD_SLACK = 8.dp
 private const val VALUE_CHIP_ALPHA_DARK = 0.22f
 private const val VALUE_CHIP_ALPHA_LIGHT = 0.13f
-private const val VALUE_FOCUS_RING_ALPHA = 0.25f
 private const val VALUE_KEYS_HINT_ALPHA = 0.7f
 
 /** What a [ValueDialog] edits: its range, the step − and + take, the quick picks and the unit. */
@@ -227,56 +219,20 @@ private fun ValueStepper(
 ) {
     val scheme = MaterialTheme.colorScheme
     val focusRequester = remember { FocusRequester() }
-    var focused by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
-    val edge = when {
-        !valid -> scheme.error
-        focused -> scheme.primary
-        else -> scheme.outlineVariant
-    }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ValueStepKey(painterResource(IconRes.drawable.ic_remove), stringResource(Res.string.value_dialog_decrease)) {
             onStep(-1)
         }
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(52.dp)
-                .then(
-                    if (focused && valid) {
-                        Modifier.border(3.dp, scheme.primary.copy(alpha = VALUE_FOCUS_RING_ALPHA), ValueFieldShape)
-                    } else {
-                        Modifier
-                    }
-                )
-                .sunken(ValueFieldShape, elevationPalette())
-                .border(1.5.dp, edge, ValueFieldShape)
-                .padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BasicTextField(
-                value = field,
-                onValueChange = onFieldChange,
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                cursorBrush = SolidColor(scheme.primary),
-                textStyle = MaterialTheme.typography.headlineSmall.copy(
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = scheme.onSurface,
-                    textAlign = TextAlign.End,
-                    fontFeatureSettings = "tnum",
-                ),
-                modifier = Modifier
-                    .widthIn(min = 28.dp)
-                    .width(VALUE_DIGIT_WIDTH * field.text.length.coerceAtLeast(1) + VALUE_FIELD_SLACK)
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { focused = it.isFocused },
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(unit, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = scheme.onSurfaceVariant)
-        }
+        TextField(
+            value = field,
+            onValueChange = onFieldChange,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            textStyle = AppTheme.typography.headline.copy(textAlign = TextAlign.End, fontFeatureSettings = "tnum"),
+            suffix = unit,
+            invalid = !valid,
+            modifier = Modifier.weight(1f).focusRequester(focusRequester),
+        )
         ValueStepKey(painterResource(IconRes.drawable.ic_add), stringResource(Res.string.value_dialog_increase)) {
             onStep(1)
         }

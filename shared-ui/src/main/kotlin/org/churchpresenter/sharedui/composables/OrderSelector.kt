@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -47,14 +48,10 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.BasicTextField
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_translation_order_hint
@@ -394,7 +391,7 @@ private fun OrderRow(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 if (rename != null) {
-                    OrderNameField(entry, nameStyle, rename, Modifier.weight(1f))
+                    OrderNameField(entry, rename, Modifier.weight(1f))
                 } else {
                     Text(
                         text = entry.shownName,
@@ -468,7 +465,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
  * is written once per rename rather than once per keystroke.
  */
 @Composable
-private fun OrderNameField(entry: OrderEntry, style: TextStyle, rename: OrderRename, modifier: Modifier) {
+private fun OrderNameField(entry: OrderEntry, rename: OrderRename, modifier: Modifier) {
     var text by remember(entry.key, entry.name) { mutableStateOf(entry.name) }
     // Read at commit time, not captured: the panel closing disposes the field long after it was
     // first composed, and it must write what was typed against the entry as it is now.
@@ -488,27 +485,13 @@ private fun OrderNameField(entry: OrderEntry, style: TextStyle, rename: OrderRen
     }
     val latestCommit = rememberUpdatedState(commit)
     DisposableEffect(entry.key) { onDispose { latestCommit.value() } }
-    BasicTextField(
+    TextField(
         value = text,
         onValueChange = { text = it },
-        singleLine = true,
-        textStyle = style,
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         keyboardActions = KeyboardActions(onDone = { commit() }),
-        modifier = modifier
-            .semantics { contentDescription = rename.label }
-            .onFocusChanged { if (!it.isFocused) commit() },
-        decorationBox = { field ->
-            Box {
-                if (text.isEmpty()) {
-                    Text(
-                        text = entry.placeholder,
-                        style = style.copy(color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)),
-                        maxLines = 1,
-                    )
-                }
-                field()
-            }
-        },
+        modifier = modifier.onFocusChanged { if (!it.hasFocus) commit() },
+        placeholder = entry.placeholder,
+        name = rename.label,
+        compact = true,
     )
 }

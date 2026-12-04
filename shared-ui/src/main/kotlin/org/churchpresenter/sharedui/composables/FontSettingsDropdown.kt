@@ -344,7 +344,6 @@ private fun FontPickerPanel(
                 FontSearchRow(
                     query = query,
                     onQueryChange = { query = it },
-                    onClear = { query = "" },
                     focusRequester = searchFocus,
                 )
             }
