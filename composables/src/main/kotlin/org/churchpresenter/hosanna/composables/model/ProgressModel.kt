@@ -8,10 +8,10 @@ import kotlin.math.roundToInt
 enum class ProgressStatus { Running, Finished, Failed, Paused }
 
 /**
- * The size of a [org.churchpresenter.hosanna.composables.progress.ProgressSpinner]: [Inline] (20dp) or
+ * The size of a [org.churchpresenter.hosanna.composables.progress.ProgressSpinner]: [Small] (16dp), [Inline] (20dp) or
  * [Regular] (32dp).
  */
-enum class ProgressSpinnerSize { Inline, Regular }
+enum class ProgressSpinnerSize { Small, Inline, Regular }
 
 private const val PERCENT = 100
 
