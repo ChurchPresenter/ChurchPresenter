@@ -8,6 +8,11 @@ import androidx.compose.ui.graphics.Color
 private val OutputScreen = Color(0xFF0B0C0E)
 private val OnOutputScreen = Color(0xFFFFFFFF)
 
+private val DiffAddedFill = Color(0xFF1B3A2A)
+private val DiffAddedInk = Color(0xFF7EE2A8)
+private val DiffRemovedFill = Color(0xFF3A1B1B)
+private val DiffRemovedInk = Color(0xFFE27E7E)
+
 private val TallyPreview = Color(0xFF00C853)
 
 /** A printed puzzle: it looks like paper in every theme. */
@@ -24,6 +29,9 @@ private val PaperMarkerContainer = Color(0xFFBBDEFB)
  */
 @Immutable
 class ThemeColors(private val scheme: ColorScheme, private val semantic: SemanticColors) {
+    /** The Material scheme itself, for a tool that derives a palette of its own from it. */
+    val materialScheme get() = scheme
+
     val primary get() = scheme.primary
     val onPrimary get() = scheme.onPrimary
     val primaryContainer get() = scheme.primaryContainer
@@ -111,6 +119,12 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
 
     /** White in every theme: lifts a fill toward light, and reads on a strong one. */
     val shine get() = Color.White
+
+    /** Lines of a comparison: put in and taken out, with the ink on each. */
+    val diffAddedFill get() = DiffAddedFill
+    val diffAddedInk get() = DiffAddedInk
+    val diffRemovedFill get() = DiffRemovedFill
+    val diffRemovedInk get() = DiffRemovedInk
 
     /** The tally lights of a vision mixer, the same in every theme: on air, and cued next. */
     val tallyProgram get() = Color.Red
