@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.sharedui.utils.PreviewOutput
@@ -206,8 +205,8 @@ internal fun SectionLabel(text: String) {
     if (text.isNotEmpty()) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -274,9 +273,9 @@ internal fun TimerColumn(
         )
         Text(
             label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f)
         )
     }
 }
