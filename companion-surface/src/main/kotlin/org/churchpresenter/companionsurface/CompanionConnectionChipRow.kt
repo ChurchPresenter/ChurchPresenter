@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.theme.AppTheme
 
 /** Picks among multiple connections targeting the same placement — one grid shown at a time. */
 @Composable
@@ -34,12 +34,12 @@ fun CompanionConnectionChipRow(
             Row(
                 modifier = Modifier
                     .background(
-                        if (isSelected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
+                        if (isSelected) AppTheme.colors.surfaceVariant else Color.Transparent,
                         AppShape(6.dp)
                     )
                     .border(
                         1.dp,
-                        if (isSelected) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outlineVariant,
+                        if (isSelected) AppTheme.colors.outline else AppTheme.colors.outlineVariant,
                         AppShape(6.dp)
                     )
                     .clickable { onSelect(connection.id) }
@@ -47,8 +47,8 @@ fun CompanionConnectionChipRow(
             ) {
                 Text(
                     connection.name,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                    color = AppTheme.colors.onSurface,
                     maxLines = 1
                 )
             }

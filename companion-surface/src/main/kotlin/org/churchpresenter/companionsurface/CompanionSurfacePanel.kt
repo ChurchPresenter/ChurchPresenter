@@ -23,13 +23,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -42,8 +40,8 @@ import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Renders one Companion Satellite connection's live button grid at a given [placement] — status
@@ -80,15 +78,15 @@ fun CompanionSurfacePanel(
                 val (statusText, statusColor) = when (state.status) {
                     CompanionConnectionStatus.CONNECTING ->
                         stringResource(Res.string.companion_satellite_status_connecting) to
-                            MaterialTheme.semantic.warning
+                            AppTheme.colors.warning
                     CompanionConnectionStatus.ERROR ->
                         stringResource(Res.string.atem_status_error, state.errorMessage) to
-                            MaterialTheme.colorScheme.error
+                            AppTheme.colors.error
                     else ->
                         stringResource(Res.string.companion_satellite_status_disconnected) to
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            AppTheme.colors.onSurface.copy(alpha = 0.6f)
                 }
-                Text(statusText, style = MaterialTheme.typography.bodyMedium, color = statusColor)
+                Text(statusText, style = AppTheme.typography.body, color = statusColor)
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -101,8 +99,8 @@ fun CompanionSurfacePanel(
             ) {
                 Text(
                     stringResource(Res.string.companion_satellite_no_host),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    style = AppTheme.typography.reading,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     textAlign = TextAlign.Center
                 )
             }
@@ -177,7 +175,7 @@ private fun CompanionButtonCell(
     onClick: () -> Unit
 ) {
     val backgroundColor = button.color?.let { Utils.parseHexColor(it) }
-        ?: MaterialTheme.colorScheme.surfaceVariant
+        ?: AppTheme.colors.surfaceVariant
     Box(
         modifier = Modifier
             .aspectRatio(1f)
@@ -195,10 +193,10 @@ private fun CompanionButtonCell(
             )
         } else if (button.text.isNotBlank()) {
             val textColor = button.textColor?.let { Utils.parseHexColor(it) }
-                ?: MaterialTheme.colorScheme.onSurfaceVariant
+                ?: AppTheme.colors.onSurfaceVariant
             Text(
                 button.text,
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = textColor,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(4.dp)
@@ -208,7 +206,7 @@ private fun CompanionButtonCell(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = dimAlpha))
+                    .background(AppTheme.colors.scrim.copy(alpha = dimAlpha))
             )
         }
     }
