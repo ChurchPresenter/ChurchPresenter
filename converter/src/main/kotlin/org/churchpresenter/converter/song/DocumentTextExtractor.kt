@@ -53,7 +53,12 @@ object DocumentTextExtractor {
     private fun extractPdf(file: File): String {
         PDDocument.load(file).use { document ->
             val stripper = PDFTextStripper()
-            return stripper.getText(document).trim()
+            val pages = (1..document.numberOfPages).map { page ->
+                stripper.startPage = page
+                stripper.endPage = page
+                stripper.getText(document)
+            }
+            return PageFurniture.strip(pages).trim()
         }
     }
 

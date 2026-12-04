@@ -67,7 +67,13 @@ object MarkdownToSongConverter {
     )
 
     private val authorRegex = Regex(
-        """(?i)^\s*(?:author|by|автор|слова|words|text|lyrics by)[:\s]+(.+)""",
+        """(?i)^\s*(?:(?:author|автор|слова|words|text|lyrics)(?:\s+by)?|by)[:\s]+(.+)""",
+        RegexOption.IGNORE_CASE
+    )
+
+    /** A credit line naming the composer after the author: `Words by A, tune by B`. */
+    private val composerAfterAuthor = Regex(
+        """[,;]\s*(?:music|tune|melody|composer)(?:\s+by)?[:\s]+(.+)""",
         RegexOption.IGNORE_CASE
     )
     private val copyrightRegex = Regex(
@@ -75,7 +81,7 @@ object MarkdownToSongConverter {
         RegexOption.IGNORE_CASE
     )
     private val composerRegex = Regex(
-        """(?i)^\s*(?:composer|music|музыка|мелодия|music by)[:\s]+(.+)""",
+        """(?i)^\s*(?:composer|music|музыка|мелодия)(?:\s+by)?[:\s]+(.+)""",
         RegexOption.IGNORE_CASE
     )
 
@@ -256,7 +262,13 @@ object MarkdownToSongConverter {
 
         // Extract metadata
         for ((i, line) in lines.withIndex()) {
-            authorRegex.find(line)?.let { author = it.groupValues[1].trim(); metaLineIndices.add(i) }
+            authorRegex.find(line)?.let { match ->
+                val credit = match.groupValues[1]
+                val tune = composerAfterAuthor.find(credit)
+                author = (tune?.let { credit.substring(0, it.range.first) } ?: credit).trim()
+                tune?.let { composer = it.groupValues[1].trim() }
+                metaLineIndices.add(i)
+            }
             copyrightRegex.find(line)?.let { copyright = it.groupValues[1].trim(); metaLineIndices.add(i) }
             composerRegex.find(line)?.let { composer = it.groupValues[1].trim(); metaLineIndices.add(i) }
         }
