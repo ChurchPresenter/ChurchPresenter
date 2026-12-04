@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -8,8 +9,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.border
 import org.churchpresenter.sharedui.composables.initialPassClickable
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +25,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -218,17 +216,11 @@ private fun CanvasTabScope.SceneRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isRenaming) {
-            BasicTextField(
+            TextField(
                 value = renameText,
                 onValueChange = { renameText = it },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                modifier = Modifier
-                    .weight(1f)
-                    .border(1.dp, MaterialTheme.colorScheme.primary, AppShape(4.dp))
-                    .padding(horizontal = 6.dp, vertical = 4.dp)
+                modifier = Modifier.weight(1f),
+                compact = true,
             )
             IconButton(
                 icon = Icons.Filled.Check,
