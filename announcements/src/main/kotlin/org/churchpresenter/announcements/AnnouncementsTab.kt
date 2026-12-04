@@ -1,5 +1,6 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
@@ -228,6 +229,7 @@ internal fun TimerModeTrack(
                 selectedIndex = row.indexOfFirst { it.first == selected },
                 onSelectionChange = { onSelect(row[it].first) },
                 modifier = Modifier.fillMaxWidth(),
+                size = SegmentedButtonSize.Small,
                 fillWidth = true,
             )
         }
