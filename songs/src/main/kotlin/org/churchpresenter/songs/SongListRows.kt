@@ -6,6 +6,8 @@
 
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -43,10 +45,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -121,7 +122,7 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
         if (isLoading && filteredSongs.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(modifier = Modifier.size(32.dp))
+                    ProgressSpinner(size = ProgressSpinnerSize.Regular)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         stringResource(Res.string.songs_indexing),
@@ -331,7 +332,7 @@ private fun SongCellTooltip(text: String, content: @Composable () -> Unit) {
     TooltipArea(
         tooltip = {
             if (text.isNotEmpty()) {
-                Surface(
+                Panel(
                     color = MaterialTheme.colorScheme.inverseSurface,
                     shape = MaterialTheme.shapes.extraSmall,
                     tonalElevation = 4.dp
