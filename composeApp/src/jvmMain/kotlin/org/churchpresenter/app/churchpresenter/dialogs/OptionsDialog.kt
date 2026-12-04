@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.dialogs.DialogFrame
@@ -17,8 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.PrimaryScrollableTabRow
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.Dns
@@ -87,8 +87,6 @@ import org.churchpresenter.liveoutput.settings.ProjectionSettingsTab
 import org.churchpresenter.liveoutput.settings.detectScreensFromAwt
 import org.churchpresenter.serverui.ServerSettingsTab
 import org.churchpresenter.app.churchpresenter.composables.LabeledTab
-import org.churchpresenter.app.churchpresenter.composables.LabeledTabIndicator
-import org.churchpresenter.app.churchpresenter.composables.labeledTabMinWidth
 import org.churchpresenter.app.churchpresenter.composables.TabStripBackArrow
 import org.churchpresenter.app.churchpresenter.composables.TabStripForwardArrow
 import org.churchpresenter.sharedui.utils.AppWindowRoot
@@ -233,7 +231,7 @@ internal fun OptionsDialogContent(
         val place = WickPlace.Settings(optionsPageAt(safeTabIndex, hasObs = obsManager != null))
         CompositionLocalProvider(LocalWickPlace provides place) {
             GuideSpotlightHost(Modifier.fillMaxSize()) {
-                Surface(
+                Panel(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
@@ -316,16 +314,7 @@ private fun SettingsTabStrip(
         verticalAlignment = Alignment.CenterVertically
     ) {
         TabStripBackArrow(scrollState)
-        PrimaryScrollableTabRow(
-            selectedTabIndex = selectedIndex,
-            modifier = Modifier.weight(1f),
-            scrollState = scrollState,
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            edgePadding = 0.dp,
-            minTabWidth = labeledTabMinWidth(labelStyle, labelMargin),
-            indicator = { LabeledTabIndicator(selectedIndex) },
-        ) {
+        ScrollableTabStrip(scrollState, Modifier.weight(1f), divider = true) {
             // No Song, Stage Monitor or Dictionary tab: the first two are per-profile now and are
             // edited on the Profiles tab, and the dictionary's look is one setting per install,
             // reached from the gear on the Dictionary tab itself.

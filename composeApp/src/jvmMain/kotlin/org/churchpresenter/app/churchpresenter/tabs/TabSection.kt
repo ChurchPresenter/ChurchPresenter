@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter.tabs
 
+import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -19,17 +20,13 @@ import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.composables.LabeledTab
-import org.churchpresenter.app.churchpresenter.composables.LabeledTabIndicator
-import org.churchpresenter.app.churchpresenter.composables.labeledTabMinWidth
 import org.churchpresenter.app.churchpresenter.composables.TabStripBackArrow
 import org.churchpresenter.app.churchpresenter.composables.TabStripForwardArrow
 import org.churchpresenter.settings.TabLabelMargin
@@ -57,17 +54,7 @@ fun TabSection(
     ) {
         TabStripBackArrow(scrollState)
 
-        PrimaryScrollableTabRow(
-            selectedTabIndex = selectedTabIndex,
-            modifier = Modifier.weight(1f),
-            scrollState = scrollState,
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            edgePadding = 0.dp,
-            minTabWidth = labeledTabMinWidth(labelStyle, labelMargin),
-            indicator = { LabeledTabIndicator(selectedTabIndex) },
-            divider = {},
-        ) {
+        ScrollableTabStrip(scrollState, Modifier.weight(1f)) {
             visibleTabs.forEachIndexed { index, tab ->
                 val selected = selectedTabIndex == index
                 LabeledTab(
