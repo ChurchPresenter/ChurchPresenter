@@ -295,7 +295,7 @@ private fun NumberArrow(icon: DrawableResource, contentDescription: String, enab
     Box(
         modifier = Modifier
             .size(NumberFieldDefaults.ArrowWidth, NumberFieldDefaults.ArrowHeight)
-            .then(if (focused) Modifier.focusRing(ring, AppRadius.XS) else Modifier)
+            .then(if (focused && !pressed) Modifier.focusRing(ring, AppRadius.XS) else Modifier)
             .background(fill, AppTheme.shapes.xs)
             .clickable(source, null, enabled, role = Role.Button) { hold.click { onStep() } }
             .semantics { this.contentDescription = contentDescription },
