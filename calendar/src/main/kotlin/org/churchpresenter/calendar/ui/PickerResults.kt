@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ExpandLess
 import org.churchpresenter.calendar.generated.resources.calendar_edit_song
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -44,7 +43,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_no_results
 import org.churchpresenter.calendar.generated.resources.calendar_duration_hint
@@ -85,6 +83,7 @@ import org.churchpresenter.icons.generated.resources.ic_edit
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.chip.Tag
 import org.churchpresenter.hosanna.composables.list.ListRow
+import org.churchpresenter.theme.AppTheme
 
 private val RESULT_ICON = 24.dp
 private const val DEFAULT_SECTION_COLOR = "#5B9DF5"
@@ -122,7 +121,7 @@ internal fun SongResults(
                         title = reference.display,
                         subtitle = "",
                         badge = stringResource(Res.string.calendar_pick_reference),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = AppTheme.colors.primary,
                         onClick = { onAdd(listOf(reference.toScheduleItem())) },
                     )
                 }
@@ -252,7 +251,7 @@ internal fun MinistryResults(
                 title = trimmed,
                 subtitle = detail.trim().ifEmpty { stringResource(Res.string.calendar_ministry_new) },
                 badge = stringResource(Res.string.calendar_ministry_add),
-                color = MaterialTheme.colorScheme.outline,
+                color = AppTheme.colors.outline,
                 onClick = { onAdd(listOf(ministryItem(trimmed, detail.trim()))) },
             )
         }
@@ -311,21 +310,21 @@ internal fun PresetResults(
 
 @Composable
 internal fun EmptyBody(title: String, hint: String) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(
         Modifier.fillMaxWidth().padding(vertical = 26.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+            style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
             color = scheme.onSurfaceVariant,
         )
         if (hint.isNotBlank()) {
             Spacer(Modifier.height(3.dp))
             Text(
                 text = hint,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                 color = scheme.onSurfaceVariant.copy(alpha = 0.7f),
             )
         }
@@ -348,7 +347,7 @@ internal fun ResultRow(
     expanded: Boolean = false,
     onToggle: (() -> Unit)? = null,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val tint = color ?: scheme.onSurfaceVariant
     val addTip = stringResource(Res.string.calendar_pick_add_tip)
     ListRow(

@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Warning
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,7 +30,6 @@ import androidx.compose.foundation.PointerMatcher
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_all_manual
 import org.churchpresenter.calendar.generated.resources.calendar_arm_tip
@@ -70,6 +68,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.semantics.semantics
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The pane's header, as the design has it: the service's span (`10:00 – 11:09 AM · 69 min`), then
@@ -89,7 +88,7 @@ internal fun RunOfShowHeader(
     /** How many rows will not go on screen on the day -- see `preflight`. Zero draws nothing. */
     problemCount: Int = 0,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -100,7 +99,7 @@ internal fun RunOfShowHeader(
     ) {
         Text(
             text = runMeta(service),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
             color = scheme.onSurfaceVariant,
             maxLines = 1,
             modifier = Modifier.weight(1f),
@@ -256,7 +255,7 @@ private fun AttentionChip(count: Int) {
                 } else {
                     stringResource(Res.string.calendar_needs_attention, count)
                 },
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
                 fontWeight = FontWeight.Bold,
                 color = danger.ink,
                 maxLines = 1,

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -17,7 +16,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_auto_load_off
@@ -30,6 +28,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 // What the window says about the app around it: when it next syncs, and whether it loads services.
 
@@ -55,8 +54,8 @@ internal fun SyncCountdown(nextSyncAt: () -> Long?) {
         } else {
             stringResource(Res.string.calendar_syncing)
         },
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
     )
 }
@@ -69,7 +68,7 @@ internal fun SyncCountdown(nextSyncAt: () -> Long?) {
  */
 @Composable
 internal fun AutoLoadOffBanner(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -81,7 +80,7 @@ internal fun AutoLoadOffBanner(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
         Icon(Icons.Filled.Info, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(16.dp))
         Text(
             text = stringResource(Res.string.calendar_auto_load_off),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = scheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )

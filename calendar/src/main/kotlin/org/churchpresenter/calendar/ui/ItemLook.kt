@@ -14,13 +14,12 @@ import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 /**
  * How a run-of-show row is drawn: the icon on the left and the color behind it.
@@ -38,19 +37,18 @@ data class ItemLook(val icon: ImageVector, val color: Color)
 @Composable
 @ReadOnlyComposable
 fun lookFor(item: ScheduleItem): ItemLook {
-    val semantic = MaterialTheme.semantic
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     return when (item) {
-        is ScheduleItem.SongItem -> ItemLook(Icons.Filled.MusicNote, semantic.contentSongs)
-        is ScheduleItem.BibleVerseItem -> ItemLook(Icons.AutoMirrored.Filled.MenuBook, semantic.contentBible)
-        is ScheduleItem.PictureItem -> ItemLook(Icons.Filled.Image, semantic.contentPictures)
-        is ScheduleItem.PresentationItem -> ItemLook(Icons.Filled.Slideshow, semantic.contentPresentation)
-        is ScheduleItem.MediaItem -> ItemLook(Icons.Filled.PlayCircle, semantic.contentMedia)
-        is ScheduleItem.LowerThirdItem -> ItemLook(Icons.Filled.VerticalAlignBottom, semantic.contentLowerThird)
-        is ScheduleItem.AnnouncementItem -> ItemLook(Icons.Filled.Campaign, semantic.info)
-        is ScheduleItem.WebsiteItem -> ItemLook(Icons.Filled.Language, semantic.info)
-        is ScheduleItem.SceneItem -> ItemLook(Icons.Filled.Layers, semantic.info)
-        is ScheduleItem.DictionaryItem -> ItemLook(Icons.Filled.Translate, semantic.greek)
+        is ScheduleItem.SongItem -> ItemLook(Icons.Filled.MusicNote, scheme.song)
+        is ScheduleItem.BibleVerseItem -> ItemLook(Icons.AutoMirrored.Filled.MenuBook, scheme.bible)
+        is ScheduleItem.PictureItem -> ItemLook(Icons.Filled.Image, scheme.pictures)
+        is ScheduleItem.PresentationItem -> ItemLook(Icons.Filled.Slideshow, scheme.presentation)
+        is ScheduleItem.MediaItem -> ItemLook(Icons.Filled.PlayCircle, scheme.media)
+        is ScheduleItem.LowerThirdItem -> ItemLook(Icons.Filled.VerticalAlignBottom, scheme.lowerThird)
+        is ScheduleItem.AnnouncementItem -> ItemLook(Icons.Filled.Campaign, scheme.info)
+        is ScheduleItem.WebsiteItem -> ItemLook(Icons.Filled.Language, scheme.info)
+        is ScheduleItem.SceneItem -> ItemLook(Icons.Filled.Layers, scheme.info)
+        is ScheduleItem.DictionaryItem -> ItemLook(Icons.Filled.Translate, scheme.greek)
         // Off screen: a person at the front, in the outline role the section heading uses -- it
         // is on the plan but never on the outputs, so no content color fits it.
         is ScheduleItem.MinistryItem -> ItemLook(Icons.Filled.Person, scheme.outline)

@@ -20,7 +20,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Repeat
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_add_service
 import org.churchpresenter.calendar.generated.resources.calendar_day_no_services
@@ -59,6 +57,7 @@ import org.churchpresenter.icons.generated.resources.ic_edit
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import org.churchpresenter.theme.AppTheme
 
 /** The selected day's heading — `Sunday, 20 September 2026`, in the machine's own locale. */
 private val DAY_HEADING: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
@@ -80,7 +79,7 @@ fun DayPane(
     onEditService: (PlannedService) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -94,14 +93,14 @@ fun DayPane(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = date.format(DAY_HEADING.withLocale(Locale.getDefault())),
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.5.sp),
+                    style = AppTheme.typography.subtitle.copy(fontSize = AppTheme.typography.body.fontSize),
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = dayServicesLabel(services.size),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -164,7 +163,7 @@ private fun ServiceChip(
     onClick: () -> Unit,
     onEdit: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val kind = ServiceKind.from(service.kind)
     val palette = elevationPalette()
     // A raised key, lit in the selected fill while it is the service being shown.
@@ -199,7 +198,7 @@ private fun ServiceChip(
                 Box {
                     Text(
                         text = service.name,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                        style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                         fontWeight = FontWeight.Bold,
                         color = Color.Transparent,
                         maxLines = 1,
@@ -207,7 +206,7 @@ private fun ServiceChip(
                     )
                     Text(
                         text = service.name,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                        style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = ink,
                         maxLines = 1,
@@ -221,7 +220,7 @@ private fun ServiceChip(
                     Text(
                         text = clockText(service.startTime, LocalUse24HourClock.current) +
                             " \u00b7 " + itemCountLabel(service.contentItems().size),
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.5.sp),
+                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
                         color = meta,
                         maxLines = 1,
                     )
@@ -236,7 +235,7 @@ private fun ServiceChip(
                         )
                         Text(
                             text = repeatLabel(ServiceRepeat.from(service.repeat)),
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.5.sp),
+                            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
                             color = meta,
                             maxLines = 1,
                         )
