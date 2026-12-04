@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
@@ -25,12 +27,11 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -207,7 +208,7 @@ internal fun LocalLibraryDialogContent(
     val gridState = rememberLazyGridState()
     val coroutineScope = rememberCoroutineScope()
 
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
             Text(
                 text = stringResource(titleRes),
@@ -343,7 +344,7 @@ private fun LibraryThumbnail(
                 )
             }
             else -> {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center).size(20.dp))
+                ProgressSpinner(modifier = Modifier.align(Alignment.Center), size = ProgressSpinnerSize.Inline)
             }
         }
     }

@@ -3,10 +3,10 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -55,7 +55,7 @@ internal fun damagedCounts(storageDirectory: String, fileNames: List<String>): M
 internal fun DamagedVersesMark(count: Int) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
+            Panel(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 shape = MaterialTheme.shapes.extraSmall,
                 tonalElevation = 4.dp,

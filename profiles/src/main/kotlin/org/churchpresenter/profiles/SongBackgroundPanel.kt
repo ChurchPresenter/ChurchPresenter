@@ -21,15 +21,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -193,7 +193,7 @@ internal fun SongBackgroundPanel(
         else onLowerThirdBackgroundChange(next)
     }
 
-    Surface(
+    Panel(
         modifier = modifier
             .testTag(SONG_BACKGROUND_PANEL_TAG)
             .width(SONG_BACKGROUND_PANEL_WIDTH)
