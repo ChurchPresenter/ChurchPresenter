@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -79,6 +80,7 @@ fun ComboBox(
 ) {
     var expanded by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
+    var dismissedAt by remember { mutableLongStateOf(0L) }
     var query by remember(value) { mutableStateOf("") }
     val requester = remember { FocusRequester() }
     val shown = remember(options, query) { matching(options, query) }
@@ -120,9 +122,11 @@ fun ComboBox(
                         }
                     },
                     onToggle = {
+                        // A press on the arrow of an open list has already dismissed it by the time it
+                        // arrives here, and must not open it again.
                         if (expanded) {
                             close()
-                        } else {
+                        } else if (System.currentTimeMillis() - dismissedAt > REOPEN_GUARD_MILLIS) {
                             requester.requestFocus()
                             expanded = true
                         }
@@ -131,7 +135,11 @@ fun ComboBox(
             },
         )
         if (expanded) {
-            ComboMenu(shown, value, labels.noMatches(query), menuWidth, menuHeight, ::close, ::pick)
+            val dismiss = {
+                dismissedAt = System.currentTimeMillis()
+                close()
+            }
+            ComboMenu(shown, value, labels.noMatches(query), menuWidth, menuHeight, dismiss, ::pick)
         }
     }
 }
