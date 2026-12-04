@@ -2,6 +2,9 @@
 
 package org.churchpresenter.helper.ui
 
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -87,7 +90,7 @@ class WickPanelTest {
     }
 
     private fun ComposeUiTest.type(text: String) {
-        onNodeWithTag("helper.input").performTextInput(text)
+        composer().performTextInput(text)
         onNodeWithTag("helper.send").performClick()
         waitForIdle()
     }
@@ -357,8 +360,8 @@ class WickPanelTest {
         assertFalse(state.isOpen)
         state.isOpen = true
         waitForIdle()
-        onNodeWithTag("helper.input").performClick()
-        onNodeWithTag("helper.input").performKeyInput { pressKey(Key.Escape) }
+        composer().performClick()
+        composer().performKeyInput { pressKey(Key.Escape) }
         waitForIdle()
         assertFalse(state.isOpen)
     }
@@ -368,12 +371,12 @@ class WickPanelTest {
         val state = HelperState().apply { isOpen = true }
         wick(state)
         onNodeWithTag("helper.send").performClick()
-        onNodeWithTag("helper.input").performKeyInput { pressKey(Key.Enter) }
+        composer().performKeyInput { pressKey(Key.Enter) }
         waitForIdle()
         assertTrue(state.thread.entries.isEmpty())
-        onNodeWithTag("helper.input").performClick()
-        onNodeWithTag("helper.input").performTextInput("hello")
-        onNodeWithTag("helper.input").performKeyInput { pressKey(Key.Enter) }
+        composer().performClick()
+        composer().performTextInput("hello")
+        composer().performKeyInput { pressKey(Key.Enter) }
         waitForIdle()
         assertEquals(HelperReply.Greeting, state.reply)
     }
@@ -436,7 +439,7 @@ class WickPanelTest {
         wick(state)
         type("hello")
         type("thanks")
-        val input = onNodeWithTag("helper.input")
+        val input = composer()
         input.performClick()
         input.performTextInput("half")
         input.performKeyInput { pressKey(Key.DirectionUp) }
@@ -510,4 +513,7 @@ class WickPanelTest {
         const val DAY_MS = 24L * 60L * 60L * 1000L
         const val TIP_IDLE_MS = 61_000L
     }
+
+    /** The message box: the editable text inside the composer's field. */
+    private fun ComposeUiTest.composer() = onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("helper.input")))
 }

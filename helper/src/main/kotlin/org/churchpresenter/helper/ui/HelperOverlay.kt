@@ -1,5 +1,9 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.ui.unit.DpSize
@@ -19,7 +23,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,7 +35,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -40,7 +42,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -54,8 +55,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
@@ -66,11 +65,9 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -107,10 +104,7 @@ import org.churchpresenter.strings.generated.resources.helper_name
 import org.churchpresenter.strings.generated.resources.helper_send
 import org.churchpresenter.strings.generated.resources.helper_send_chat
 import org.churchpresenter.strings.generated.resources.helper_status
-import org.churchpresenter.theme.components.RaisedButton
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.semantic
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 
 /** How long nothing has to be live before the lamp offers a tip. */
@@ -446,7 +440,6 @@ private fun HelperState.onComposerKey(event: KeyEvent, send: () -> Unit): Boolea
 /** The message box: a rounded field, and a send button that lights up once there is something to send. */
 @Composable
 private fun Composer(state: HelperState, ask: Ask) {
-    val colors = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     // Told to the app, so a tab taking the keyboard back after the window was away leaves it here.
@@ -465,79 +458,32 @@ private fun Composer(state: HelperState, ask: Ask) {
     var field by remember { mutableStateOf(TextFieldValue()) }
     if (field.text != state.input) field = TextFieldValue(state.input, TextRange(state.input.length))
 
-    val fieldShape = RoundedCornerShape(22.dp)
-    Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .then(
-                    if (focused) {
-                        Modifier.border(3.dp, colors.primary.copy(alpha = FOCUS_RING_ALPHA), fieldShape)
-                    } else {
-                        Modifier
-                    },
-                )
-                .sunken(fieldShape, elevationPalette(), rim = if (focused) colors.primary else Color.Unspecified)
-                .padding(start = 15.dp, end = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                if (state.input.isEmpty()) {
-                    // One line in every language: a long translation ends in "…" rather than wrapping.
-                    Text(
-                        stringResource(Res.string.helper_input_placeholder),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                BasicTextField(
-                    value = field,
-                    onValueChange = {
-                        field = it
-                        state.input = it.text
-                    },
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = colors.onSurface),
-                    cursorBrush = SolidColor(colors.primary),
-                    interactionSource = interaction,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("helper.input")
-                        .onPreviewKeyEvent { event -> state.onComposerKey(event, send) },
-                )
-            }
-            val sendLabel = stringResource(Res.string.helper_send)
-            val sendModifier = Modifier.size(34.dp).semantics { contentDescription = sendLabel }.testTag("helper.send")
-            if (hasText) {
-                RaisedButton(
-                    onClick = { send() },
-                    shape = CircleShape,
-                    contentPadding = PaddingValues(0.dp),
-                    modifier = sendModifier,
-                ) {
-                    SendArrow(colors.onPrimary)
-                }
-            } else {
-                // Nothing to send: a flat, quiet circle, the arrow in the muted ink rather than the
-                // button's white, which all but vanished on it.
-                Box(
-                    sendModifier.background(lifted(CARD_LIFT), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    SendArrow(colors.onSurfaceVariant)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SendArrow(tint: Color) {
-    Icon(Icons.Filled.ArrowUpward, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
+    val sendLabel = stringResource(Res.string.helper_send)
+    TextField(
+        value = field,
+        onValueChange = {
+            field = it
+            state.input = it.text
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)
+            .testTag("helper.input")
+            .onPreviewKeyEvent { event -> state.onComposerKey(event, send) },
+        interactionSource = interaction,
+        placeholder = stringResource(Res.string.helper_input_placeholder),
+        trailing = {
+            IconButton(
+                icon = Icons.Filled.ArrowUpward,
+                contentDescription = sendLabel,
+                onClick = { send() },
+                modifier = Modifier.testTag("helper.send"),
+                size = IconButtonSize.Compact,
+                hierarchy = if (hasText) ButtonHierarchy.Primary else ButtonHierarchy.Tertiary,
+                enabled = hasText,
+            )
+        },
+    )
 }
 
 private val EDGE = 16.dp

@@ -2,6 +2,9 @@
 
 package org.churchpresenter.helper.ui
 
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -64,7 +67,7 @@ class ShareChatCardTest {
     }
 
     private fun ComposeUiTest.type(text: String) {
-        onNodeWithTag("helper.input").performTextInput(text)
+        onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("helper.input"))).performTextInput(text)
         onNodeWithTag("helper.send").performClick()
         waitForIdle()
     }
