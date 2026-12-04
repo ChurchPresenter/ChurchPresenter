@@ -1,5 +1,7 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -33,6 +35,7 @@ import org.churchpresenter.hosanna.composables.model.MenuPositionProvider
  * @param alignEnd lines the menu's right edge up with the anchor's, for an anchor at the end of a row.
  * @param width a fixed width; the menu sizes itself to its widest line when null.
  * @param maxHeight how tall the menu may grow before it scrolls.
+ * @param offset moves the menu from where it would open, for one opened at a point such as a right-click.
  * @param focusable whether the menu takes the keyboard; turn it off where a text field above it keeps typing.
  * @param content the menu's lines: [MenuItem], [MenuHeader] and [MenuDivider].
  */
@@ -45,14 +48,19 @@ fun Menu(
     width: Dp? = null,
     maxHeight: Dp = MenuDefaults.PopupMaxHeight,
     focusable: Boolean = true,
+    offset: DpOffset = DpOffset.Zero,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (!expanded) return
     val gap = with(LocalDensity.current) { MenuDefaults.Gap.roundToPx() }
     val slide = with(LocalDensity.current) { MenuDefaults.OpenSlide.roundToPx() }
+    val shift = with(LocalDensity.current) { IntOffset(offset.x.roundToPx(), offset.y.roundToPx()) }
+    val margin = with(LocalDensity.current) { MenuDefaults.EdgeMargin.roundToPx() }
     val visible = remember { MutableTransitionState(false).apply { targetState = true } }
     Popup(
-        popupPositionProvider = remember(gap, alignEnd) { MenuPositionProvider(gap, alignEnd) },
+        popupPositionProvider = remember(gap, alignEnd, shift, margin) {
+            MenuPositionProvider(gap, alignEnd, shift, margin)
+        },
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = focusable),
     ) {
