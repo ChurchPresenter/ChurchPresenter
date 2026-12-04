@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.runtime.Composable
@@ -68,6 +67,7 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.RaisedFill
 import androidx.compose.ui.graphics.lerp
+import org.churchpresenter.theme.AppTheme
 private const val PALETTE_SIZE = 4
 private const val GRADIENT_MIDPOINT = 0.35f
 
@@ -89,7 +89,7 @@ internal fun ScheduleDensity.rowMinHeight(): Dp = when (this) {
 
 @Composable
 internal fun scheduleChipColors(paletteIndex: Int): Pair<Color, Color> {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     return when (paletteIndex % PALETTE_SIZE) {
         0 -> scheme.primaryContainer to scheme.onPrimaryContainer
         1 -> scheme.secondaryContainer to scheme.onSecondaryContainer
@@ -266,11 +266,11 @@ internal fun ScheduleItemRow(
                 .raised(
                     CARD_SHAPE,
                     RaisedFill(
-                        top = lerp(cardBg, Color.White, CARD_TOP_LIFT),
+                        top = lerp(cardBg, AppTheme.colors.shine, CARD_TOP_LIFT),
                         bottom = cardBg,
-                        ink = MaterialTheme.colorScheme.onSurface,
+                        ink = AppTheme.colors.onSurface,
                         highlight = Color.Transparent,
-                        glow = Color.Black,
+                        glow = AppTheme.colors.scrim,
                     ),
                     elevationPalette(),
                     hovered = hovered,

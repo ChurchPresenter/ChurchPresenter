@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -72,9 +71,9 @@ import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
 import org.churchpresenter.sharedui.composables.ToggleMenuSectionLabel
 import org.churchpresenter.strings.generated.resources.schedule_option_buttons
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val OPTIONS_MENU_WIDTH = 300.dp
 
@@ -152,7 +151,7 @@ internal fun ScheduleOptionsButton(
                 ContextMenuItem(
                     label = stringResource(Res.string.schedule_reset_progress),
                     icon = rememberVectorPainter(Icons.Default.RestartAlt),
-                    accent = MaterialTheme.colorScheme.primary,
+                    accent = AppTheme.colors.primary,
                     onClick = {
                         expanded = false
                         onResetProgress()
@@ -204,7 +203,7 @@ private fun ScheduleIconSizeSection(
             onValueChange = onToolbarIconSizeChange,
             buttonWidth = ICON_SIZE_SEGMENT_WIDTH,
             buttonHeight = 34.dp,
-            fontSize = MaterialTheme.typography.bodySmall.fontSize,
+            fontSize = AppTheme.typography.caption.fontSize,
         )
         switches()
     }
@@ -228,8 +227,8 @@ private fun ScheduleOptionSwitch(
         Text(
             text = label,
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface,
         )
         SwitchControl(checked = checked, onCheckedChange = null)
     }
@@ -238,14 +237,14 @@ private fun ScheduleOptionSwitch(
 /** Each group of buttons takes one hue, so the menu sorts itself the way the toolbar does. */
 @Composable
 private fun scheduleToolbarButtonAccent(button: ScheduleToolbarButton): Color = when (button) {
-    ScheduleToolbarButton.ITEM_COUNT, ScheduleToolbarButton.ZOOM -> MaterialTheme.colorScheme.primary
+    ScheduleToolbarButton.ITEM_COUNT, ScheduleToolbarButton.ZOOM -> AppTheme.colors.primary
     ScheduleToolbarButton.NEW, ScheduleToolbarButton.OPEN, ScheduleToolbarButton.SAVE ->
-        MaterialTheme.semantic.success
-    ScheduleToolbarButton.CLEAR -> MaterialTheme.colorScheme.error
-    ScheduleToolbarButton.UNDO, ScheduleToolbarButton.REDO -> MaterialTheme.semantic.info
-    ScheduleToolbarButton.ADD_LABEL -> MaterialTheme.colorScheme.tertiary
-    ScheduleToolbarButton.PLANNING_CENTER -> MaterialTheme.semantic.contentPresentation
-    ScheduleToolbarButton.CALENDAR -> MaterialTheme.semantic.contentCalendar
+        AppTheme.colors.success
+    ScheduleToolbarButton.CLEAR -> AppTheme.colors.error
+    ScheduleToolbarButton.UNDO, ScheduleToolbarButton.REDO -> AppTheme.colors.info
+    ScheduleToolbarButton.ADD_LABEL -> AppTheme.colors.tertiary
+    ScheduleToolbarButton.PLANNING_CENTER -> AppTheme.colors.presentation
+    ScheduleToolbarButton.CALENDAR -> AppTheme.colors.calendar
 }
 
 @Composable
