@@ -6,15 +6,12 @@ import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Computer
@@ -35,11 +32,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -90,10 +84,8 @@ import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.semantic
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
@@ -440,7 +432,6 @@ private fun CodeField(
     onPaste: () -> Unit,
     onOpenFile: () -> Unit,
 ) {
-    val palette = elevationPalette()
     val shape = AppShape(10.dp)
     val error = MaterialTheme.colorScheme.error
     val (hint, hintColor) = when (parsed) {
@@ -491,4 +482,3 @@ private fun mailEncode(text: String): String =
 
 private const val CODE_LINES = 4
 private const val SELECTED_ALPHA = 0.10f
-private const val PLACEHOLDER_ALPHA = 0.6f

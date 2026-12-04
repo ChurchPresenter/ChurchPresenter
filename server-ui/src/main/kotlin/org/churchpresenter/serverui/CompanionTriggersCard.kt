@@ -3,18 +3,13 @@ package org.churchpresenter.serverui
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.hoverable
@@ -28,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -170,9 +164,7 @@ private fun TriggerList(names: List<String>, urls: TriggerUrls, atemConfigured: 
 /** A slim search box: the glass, then what is typed. */
 @Composable
 private fun FilterField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    val shape = AppShape(8.dp)
     val placeholder = stringResource(Res.string.companion_lt_filter)
-    val textStyle = MaterialTheme.typography.bodySmall
     TextField(
         value = value,
         onValueChange = onValueChange,
