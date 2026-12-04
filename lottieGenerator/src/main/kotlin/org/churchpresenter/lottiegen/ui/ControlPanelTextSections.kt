@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.ui
-import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import java.text.MessageFormat
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.GuidedControl
@@ -10,15 +12,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -34,20 +30,19 @@ import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.ColorPickerRow
 import org.churchpresenter.lottiegen.ui.components.DeleteIconButton
 import org.churchpresenter.lottiegen.ui.components.HiddenFieldWarning
-import org.churchpresenter.lottiegen.ui.components.LottieDropdown
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
-import org.churchpresenter.lottiegen.ui.components.ScrollingMenuItems
-import org.churchpresenter.theme.components.AppExposedDropdownMenu
+
+private const val BOLD_WEIGHT = 700
+private const val NORMAL_WEIGHT = 400
 
 /** A field's own "Hide X" checkbox is checked, so it won't render. */
 private fun fieldHiddenTooltip(hideCheckboxLabel: String): String =
     MessageFormat.format(Strings.byKey("field_hidden_tooltip"), hideCheckboxLabel)
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoControlTag) {
     val cfg = viewModel.config
@@ -83,7 +78,6 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TextStyleSection(viewModel: LottieGenState, fontPicker: BandFontPicker? = null) {
     val cfg = viewModel.config
@@ -97,33 +91,20 @@ internal fun TextStyleSection(viewModel: LottieGenState, fontPicker: BandFontPic
 }
 
 /** Whole lines or letter by letter: written into the file, so the app draws it the same way. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TextShapingRow(viewModel: LottieGenState) {
-    val selected = TextShaping.fromKey(viewModel.config.textShaping)
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded, { expanded = it }, Modifier.fillMaxWidth()) {
-        LottieDropdown(
-            label = Strings.textShaping,
-            value = Strings.bandEnumLabel("shaping", selected.key),
-            expanded = expanded,
-            modifier = Modifier.fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
-        AppExposedDropdownMenu(expanded, { expanded = false }) {
-            TextShaping.entries.forEach { mode ->
-                DropdownMenuItem(
-                    { Text(Strings.bandEnumLabel("shaping", mode.key)) },
-                    { viewModel.updateConfig { it.copy(textShaping = mode.key) }; expanded = false },
-                )
-            }
-        }
-    }
+    OptionDropdown(
+        label = Strings.textShaping,
+        options = TextShaping.entries.toList(),
+        selected = TextShaping.fromKey(viewModel.config.textShaping),
+        display = { Strings.bandEnumLabel("shaping", it.key) },
+        onSelect = { mode -> viewModel.updateConfig { it.copy(textShaping = mode.key) } },
+        modifier = Modifier.fillMaxWidth(),
+    )
     Text(Strings.textShapingHint, fontSize = 10.sp, lineHeight = 14.sp, color = Tokens.UnitText)
 }
 
 /** The family, the base size, and the two line sizes. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicker?) {
     val cfg = viewModel.config
@@ -138,41 +119,16 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
         } else {
             val bundledFontNames = remember { LottieFont.entries.map { it.familyName }.toSet() }
             val systemFontNames = rememberSystemFonts().filterNot { it in bundledFontNames }
-            var fontExpanded by remember { mutableStateOf(false) }
-            ExposedDropdownMenuBox(fontExpanded, { fontExpanded = it }, Modifier.weight(1f)) {
-                LottieDropdown(
-                    label = Strings.font,
-                    value = cfg.fontFamily,
-                    expanded = fontExpanded,
-                    modifier = Modifier.fillMaxWidth()
-                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                )
-                AppExposedDropdownMenu(fontExpanded, { fontExpanded = false }) {
-                    ScrollingMenuItems(LottieFont.entries.size + systemFontNames.size) {
-                        LottieFont.entries.forEach { font ->
-                            MenuItem(
-                                label = font.familyName,
-                                onClick = {
-                                    viewModel.updateConfig { it.copy(fontFamily = font.familyName) }
-                                    fontExpanded = false
-                                },
-                            )
-                        }
-                        if (systemFontNames.isNotEmpty()) {
-                            HorizontalDivider()
-                            systemFontNames.forEach { name ->
-                                MenuItem(
-                                    label = name,
-                                    onClick = {
-                                        viewModel.updateConfig { it.copy(fontFamily = name) }
-                                        fontExpanded = false
-                                    },
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            val bundled = LottieFont.entries.map { MenuEntry.Item(it.familyName, it.familyName) }
+            val system = systemFontNames.map { MenuEntry.Item(it, it) }
+            Dropdown(
+                entries = if (system.isEmpty()) bundled else bundled + MenuEntry.Divider + system,
+                selectedKey = cfg.fontFamily,
+                onSelect = { name -> viewModel.updateConfig { it.copy(fontFamily = name) } },
+                modifier = Modifier.weight(1f),
+                label = Strings.font,
+                placeholder = cfg.fontFamily,
+            )
         }
         LottieIntField(
             label = Strings.baseSize,
@@ -207,153 +163,77 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
 }
 
 /** Bold or regular, per line. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun WeightRow(viewModel: LottieGenState) {
     val cfg = viewModel.config
     FieldRow {
-        var nwExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(nwExpanded, { nwExpanded = it }, Modifier.weight(1f)) {
-            LottieDropdown(
-                label = Strings.nameWeight,
-                value = if (cfg.nameWeight >= 700) Strings.bold else Strings.normal,
-                expanded = nwExpanded,
-                modifier = Modifier.fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(nwExpanded, { nwExpanded = false }) {
-                DropdownMenuItem(
-                    { Text(Strings.bold) },
-                    { viewModel.updateConfig { it.copy(nameWeight = 700) }; nwExpanded = false },
-                )
-                DropdownMenuItem(
-                    { Text(Strings.normal) },
-                    { viewModel.updateConfig { it.copy(nameWeight = 400) }; nwExpanded = false },
-                )
-            }
-        }
-        var iwExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(iwExpanded, { iwExpanded = it }, Modifier.weight(1f)) {
-            LottieDropdown(
-                label = Strings.infoWeight,
-                value = if (cfg.infoWeight >= 700) Strings.bold else Strings.normal,
-                expanded = iwExpanded,
-                modifier = Modifier.fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(iwExpanded, { iwExpanded = false }) {
-                DropdownMenuItem(
-                    { Text(Strings.normal) },
-                    { viewModel.updateConfig { it.copy(infoWeight = 400) }; iwExpanded = false },
-                )
-                DropdownMenuItem(
-                    { Text(Strings.bold) },
-                    { viewModel.updateConfig { it.copy(infoWeight = 700) }; iwExpanded = false },
-                )
-            }
-        }
+        OptionDropdown(
+            label = Strings.nameWeight,
+            options = listOf(BOLD_WEIGHT, NORMAL_WEIGHT),
+            selected = if (cfg.nameWeight >= BOLD_WEIGHT) BOLD_WEIGHT else NORMAL_WEIGHT,
+            display = { if (it >= BOLD_WEIGHT) Strings.bold else Strings.normal },
+            onSelect = { weight -> viewModel.updateConfig { it.copy(nameWeight = weight) } },
+            modifier = Modifier.weight(1f),
+        )
+        OptionDropdown(
+            label = Strings.infoWeight,
+            options = listOf(NORMAL_WEIGHT, BOLD_WEIGHT),
+            selected = if (cfg.infoWeight >= BOLD_WEIGHT) BOLD_WEIGHT else NORMAL_WEIGHT,
+            display = { if (it >= BOLD_WEIGHT) Strings.bold else Strings.normal },
+            onSelect = { weight -> viewModel.updateConfig { it.copy(infoWeight = weight) } },
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
 /** Uppercase or as typed, per line. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CaseRow(viewModel: LottieGenState) {
     val cfg = viewModel.config
     FieldRow {
-        var ntExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(ntExpanded, { ntExpanded = it }, Modifier.weight(1f)) {
-            LottieDropdown(
-                label = Strings.nameTransform,
-                value = if (cfg.nameTransform == "uppercase") Strings.uppercase else Strings.none,
-                expanded = ntExpanded,
-                modifier = Modifier.fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(ntExpanded, { ntExpanded = false }) {
-                DropdownMenuItem(
-                    { Text(Strings.uppercase) },
-                    { viewModel.updateConfig { it.copy(nameTransform = "uppercase") }; ntExpanded = false },
-                )
-                DropdownMenuItem(
-                    { Text(Strings.none) },
-                    { viewModel.updateConfig { it.copy(nameTransform = "none") }; ntExpanded = false },
-                )
-            }
-        }
-        var itExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(itExpanded, { itExpanded = it }, Modifier.weight(1f)) {
-            LottieDropdown(
-                label = Strings.infoTransform,
-                value = if (cfg.infoTransform == "uppercase") Strings.uppercase else Strings.none,
-                expanded = itExpanded,
-                modifier = Modifier.fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(itExpanded, { itExpanded = false }) {
-                DropdownMenuItem(
-                    { Text(Strings.none) },
-                    { viewModel.updateConfig { it.copy(infoTransform = "none") }; itExpanded = false },
-                )
-                DropdownMenuItem(
-                    { Text(Strings.uppercase) },
-                    { viewModel.updateConfig { it.copy(infoTransform = "uppercase") }; itExpanded = false },
-                )
-            }
-        }
+        OptionDropdown(
+            label = Strings.nameTransform,
+            options = listOf("uppercase", "none"),
+            selected = if (cfg.nameTransform == "uppercase") "uppercase" else "none",
+            display = { if (it == "uppercase") Strings.uppercase else Strings.none },
+            onSelect = { case -> viewModel.updateConfig { it.copy(nameTransform = case) } },
+            modifier = Modifier.weight(1f),
+        )
+        OptionDropdown(
+            label = Strings.infoTransform,
+            options = listOf("none", "uppercase"),
+            selected = if (cfg.infoTransform == "uppercase") "uppercase" else "none",
+            display = { if (it == "uppercase") Strings.uppercase else Strings.none },
+            onSelect = { case -> viewModel.updateConfig { it.copy(infoTransform = case) } },
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
 /** The detail line's weight and case, sharing one row since there is no third line to pair it with. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DetailWeightAndCaseRow(viewModel: LottieGenState) {
     val cfg = viewModel.config
     FieldRow {
-        var dwExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(dwExpanded, { dwExpanded = it }, Modifier.weight(1f)) {
-            LottieDropdown(
-                label = Strings.detailWeight,
-                value = if (cfg.detailWeight >= 700) Strings.bold else Strings.normal,
-                expanded = dwExpanded,
-                modifier = Modifier.fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(dwExpanded, { dwExpanded = false }) {
-                DropdownMenuItem(
-                    { Text(Strings.normal) },
-                    { viewModel.updateConfig { it.copy(detailWeight = 400) }; dwExpanded = false },
-                )
-                DropdownMenuItem(
-                    { Text(Strings.bold) },
-                    { viewModel.updateConfig { it.copy(detailWeight = 700) }; dwExpanded = false },
-                )
-            }
-        }
-        var dtExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(dtExpanded, { dtExpanded = it }, Modifier.weight(1f)) {
-            LottieDropdown(
-                label = Strings.detailTransform,
-                value = if (cfg.detailTransform == "uppercase") Strings.uppercase else Strings.none,
-                expanded = dtExpanded,
-                modifier = Modifier.fillMaxWidth()
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(dtExpanded, { dtExpanded = false }) {
-                DropdownMenuItem(
-                    { Text(Strings.none) },
-                    { viewModel.updateConfig { it.copy(detailTransform = "none") }; dtExpanded = false },
-                )
-                DropdownMenuItem(
-                    { Text(Strings.uppercase) },
-                    { viewModel.updateConfig { it.copy(detailTransform = "uppercase") }; dtExpanded = false },
-                )
-            }
-        }
+        OptionDropdown(
+            label = Strings.detailWeight,
+            options = listOf(NORMAL_WEIGHT, BOLD_WEIGHT),
+            selected = if (cfg.detailWeight >= BOLD_WEIGHT) BOLD_WEIGHT else NORMAL_WEIGHT,
+            display = { if (it >= BOLD_WEIGHT) Strings.bold else Strings.normal },
+            onSelect = { weight -> viewModel.updateConfig { it.copy(detailWeight = weight) } },
+            modifier = Modifier.weight(1f),
+        )
+        OptionDropdown(
+            label = Strings.detailTransform,
+            options = listOf("none", "uppercase"),
+            selected = if (cfg.detailTransform == "uppercase") "uppercase" else "none",
+            display = { if (it == "uppercase") Strings.uppercase else Strings.none },
+            onSelect = { case -> viewModel.updateConfig { it.copy(detailTransform = case) } },
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ColorsSection(viewModel: LottieGenState) {
     val cfg = viewModel.config

@@ -179,7 +179,8 @@ class ControlPanelTest {
         click(Strings.applyStyleToAll)
         click(Strings.saveAllLowerThirds)
         click(Strings.saveLowerThird)
-        assertTrue(onAllNodesWithTag(LOWER_THIRD_STYLE_THUMBNAIL_TAG).fetchSemanticsNodes().isNotEmpty())
+        val thumbnails = onAllNodesWithTag(LOWER_THIRD_STYLE_THUMBNAIL_TAG, useUnmergedTree = true)
+        assertTrue(thumbnails.fetchSemanticsNodes().isNotEmpty())
         assertEquals(
             listOf(
                 "saveTheme", "loadTheme 0", "deleteTheme 0", "loadPreset 0", "applyAll", "batchDownload null",
