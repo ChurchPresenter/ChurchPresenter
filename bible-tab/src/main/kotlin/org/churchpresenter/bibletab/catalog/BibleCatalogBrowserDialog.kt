@@ -1,5 +1,7 @@
 package org.churchpresenter.bibletab.catalog
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,13 +25,12 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -140,7 +141,7 @@ fun BibleCatalogBrowserDialogContent(
         onBibleInstalled(fileName)
     }
 
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
             Header(installedCount = viewModels.first().installedFiles.size)
             Spacer(Modifier.height(16.dp))
@@ -207,7 +208,7 @@ private fun CatalogModuleArea(
                     modifier = Modifier.align(Alignment.Center),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    CircularProgressIndicator()
+                    ProgressSpinner(size = ProgressSpinnerSize.Regular)
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_loading),

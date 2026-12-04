@@ -17,10 +17,10 @@ import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Copyright
-import androidx.compose.material3.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -157,7 +157,7 @@ private fun LicenceModuleCard(module: BibleModule) {
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.width(8.dp))
-            Surface(
+            Panel(
                 shape = MaterialTheme.shapes.extraSmall,
                 color = badgeContainer,
                 contentColor = badgeContent

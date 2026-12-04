@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab.catalog
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,12 +20,11 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -134,7 +134,7 @@ internal fun ModuleRow(
 /** The small inverted "installed" chip beside a Bible's name. */
 @Composable
 private fun InstalledBadge() {
-    Surface(
+    Panel(
         shape = MaterialTheme.shapes.extraSmall,
         color = MaterialTheme.colorScheme.inverseSurface,
         contentColor = MaterialTheme.colorScheme.inverseOnSurface
@@ -175,10 +175,7 @@ private fun ModuleRowAction(
                 maxLines = 1
             )
             Spacer(Modifier.height(4.dp))
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxWidth()
-            )
+            LinearProgress(progress = progress, modifier = Modifier.fillMaxWidth())
         }
         isInstalled -> StandardButton(
             text = stringResource(Res.string.bible_catalog_redownload),
@@ -211,7 +208,7 @@ internal fun ModuleAvatar(module: BibleModule) {
             Testament.FULL -> Res.string.bible_catalog_testament_full
         }
     )
-    Surface(
+    Panel(
         modifier = Modifier.size(44.dp),
         shape = MaterialTheme.shapes.small,
         color = container,
