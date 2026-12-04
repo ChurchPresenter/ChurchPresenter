@@ -1,10 +1,8 @@
 package org.churchpresenter.hosanna.composables.field
 
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.runtime.Immutable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -23,7 +21,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -98,7 +95,8 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
  * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor.
  * @param name the field's name for screen readers, for a field with no visible [label].
- * @param compact the shorter field with narrower sides, for a value edited inside a dense row.
+ * @param compact the shorter field with narrower sides, for a value edited inside a dense row; a multiline
+ * one starts a line tall and grows.
  */
 @Composable
 fun TextField(
@@ -214,28 +212,6 @@ fun TextField(
     }
 }
 
-/** What a [TextField] shows around its text, the same for both overloads. */
-@Immutable
-internal class FieldLook(
-    val label: String? = null,
-    val placeholder: String? = null,
-    val multiline: Boolean = false,
-    val leadingIcon: Painter? = null,
-    val suffix: String? = null,
-    val clearContentDescription: String? = null,
-    val helper: String? = null,
-    val error: String? = null,
-    val invalid: Boolean = false,
-    val maxLength: Int? = null,
-    val enabled: Boolean = true,
-    val readOnly: Boolean = false,
-    val trailing: (@Composable () -> Unit)? = null,
-    val textStyle: TextStyle? = null,
-    val fillHeight: Boolean = false,
-    val name: String? = null,
-    val compact: Boolean = false,
-)
-
 @Composable
 internal fun TextFieldFrame(
     text: String,
@@ -276,17 +252,7 @@ internal fun TextFieldFrame(
                         Modifier.border(FieldDefaults.Border, border, shape)
                     },
                 )
-                .then(
-                    when {
-                        look.fillHeight -> Modifier.fillMaxHeight()
-                        look.compact && !multiline -> Modifier.height(FieldDefaults.InlineHeight)
-                        else -> fieldHeight(multiline, look.label != null)
-                    },
-                )
-                .padding(
-                    horizontal = if (look.compact) FieldDefaults.InlinePadding else FieldDefaults.HorizontalPadding,
-                    vertical = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
-                )
+                .then(fieldSizing(look))
             editor(
                 fieldModifier,
                 (look.textStyle ?: typography.body).copy(color = colors.value),
@@ -313,6 +279,7 @@ internal fun TextFieldFrame(
                                     look.placeholder,
                                     style = typography.body.copy(color = colors.icon),
                                     maxLines = if (multiline) Int.MAX_VALUE else 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
                             }
                             inner()
@@ -339,12 +306,6 @@ internal fun TextFieldFrame(
         }
         Supporting(text, look.helper, look.error, look.maxLength, look.enabled)
     }
-}
-
-private fun fieldHeight(multiline: Boolean, labeled: Boolean): Modifier = when {
-    multiline -> Modifier.heightIn(min = FieldDefaults.MultilineMinHeight, max = FieldDefaults.MultilineMaxHeight)
-    labeled -> Modifier.height(FieldDefaults.LabeledHeight)
-    else -> Modifier.height(FieldDefaults.CompactHeight)
 }
 
 @Composable

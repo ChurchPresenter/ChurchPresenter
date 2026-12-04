@@ -16,6 +16,7 @@ internal object FieldDefaults {
     val CompactHeight: Dp = 36.dp
     val InlineHeight: Dp = 28.dp
     val InlinePadding: Dp = 8.dp
+    val InlineVerticalPadding: Dp = 5.dp
     val MultilineMinHeight: Dp = 72.dp
     val MultilineMaxHeight: Dp = 200.dp
     val HorizontalPadding: Dp = 12.dp
