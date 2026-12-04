@@ -6,7 +6,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onParent
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -103,10 +102,10 @@ class ControlFieldsTest {
                 LiveActionButton(label = "Go Live", enabled = enabled, onClick = { presses++ })
             }
         }
-        onNodeWithText("Go Live").onParent().assertIsNotEnabled()
+        onNodeWithText("Go Live").assertIsNotEnabled()
         mode = ThemeMode.DARK
         waitForIdle()
-        onNodeWithText("Go Live").onParent().assertIsNotEnabled()
+        onNodeWithText("Go Live").assertIsNotEnabled()
         enabled = true
         waitForIdle()
         onNodeWithText("Go Live").performClick()

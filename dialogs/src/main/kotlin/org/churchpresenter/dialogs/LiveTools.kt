@@ -1,20 +1,13 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -156,57 +149,25 @@ fun Modifier.liveToolPanel(): Modifier {
         .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
 }
 
-/**
- * The red button that puts something on air -- Go Live, Take -- with its dot. Off, it lies flat in
- * gray with muted ink instead of fading the red, so it reads as not ready rather than as broken.
- */
+/** The red button that puts something on air -- Go Live, Take -- with its dot. */
 @Composable
 fun LiveActionButton(
     label: String,
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(10.dp),
 ) {
-    if (enabled) {
-        RaisedButton(
-            onClick = onClick,
-            shape = shape,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError,
-            ),
-            contentPadding = PaddingValues(horizontal = 18.dp),
-            modifier = modifier,
-        ) { LiveActionLabel(label, MaterialTheme.colorScheme.onError) }
-    } else {
-        val off = if (elevationPalette().isDark) OFF_DARK else OFF_LIGHT
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-            modifier = modifier
-                .defaultMinSize(minHeight = 36.dp)
-                .clip(shape)
-                .background(off.chip)
-                .semantics {
-                    role = Role.Button
-                    disabled()
-                }
-                .padding(horizontal = 18.dp),
-        ) { LiveActionLabel(label, off.icon) }
-    }
+    val colors = AppTheme.colors
+    val ink = if (enabled) colors.onError else colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
+    StandardButton(
+        text = label,
+        onClick = onClick,
+        modifier = modifier,
+        intent = ButtonIntent.Critical,
+        enabled = enabled,
+        leading = { Box(Modifier.size(7.dp).clip(CircleShape).background(ink)) },
+    )
 }
-
-@Composable
-private fun RowScope.LiveActionLabel(label: String, ink: Color) {
-    Box(Modifier.size(7.dp).clip(CircleShape).background(ink))
-    Spacer(Modifier.width(7.dp))
-    Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = ink)
-}
-
-/** The off key's fill and ink, from the design. */
-private val OFF_DARK = LiveToolTint(Color(0xFF2C2E34), Color(0xFF5E636C))
-private val OFF_LIGHT = LiveToolTint(Color(0xFFE3E6EA), Color(0xFF9AA0A8))
 
 /** Rounded share of a chip's size its corners take, as in the design (26dp → 8dp). */
 private const val CHIP_ROUNDING = 0.31f

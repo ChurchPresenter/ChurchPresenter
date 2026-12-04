@@ -97,7 +97,6 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.dialogs.LiveActionButton
 import org.churchpresenter.dialogs.LiveTool
-import org.churchpresenter.theme.AppShape
 
 /**
  * A Companion surface drawn in one of the main screen's sidebars: the connection it shows and where.
@@ -587,7 +586,6 @@ internal fun RowScope.PreviewTakeButton(presenterManager: PresenterManager) {
         label = stringResource(Res.string.preview_take),
         enabled = bus.anythingCued,
         onClick = bus::take,
-        shape = AppShape(12.dp),
         modifier = Modifier.height(40.dp).testTag(PREVIEW_TAKE_TAG).guideTarget(GuideTargets.TAKE),
     )
 }
