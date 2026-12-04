@@ -81,6 +81,8 @@ fun Menu(
  * @param selected marks the line as the current choice, with a check.
  * @param enabled whether the line can be picked.
  * @param supportingLines how many lines [supporting] may wrap onto; the line grows to fit them.
+ * @param leading an optional piece before the label that an icon cannot draw, such as a lettered chip.
+ * @param trailing an optional piece after the label, such as a count or a control of its own.
  */
 @Composable
 fun MenuItem(
@@ -92,6 +94,8 @@ fun MenuItem(
     selected: Boolean = false,
     enabled: Boolean = true,
     supportingLines: Int = 1,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     MenuRow(
         item = MenuEntry.Item(key = label, label = label, supporting = supporting, enabled = enabled),
@@ -102,5 +106,7 @@ fun MenuItem(
         modifier = modifier,
         leadingIcon = leadingIcon,
         supportingLines = supportingLines,
+        leading = leading,
+        trailing = trailing,
     )
 }

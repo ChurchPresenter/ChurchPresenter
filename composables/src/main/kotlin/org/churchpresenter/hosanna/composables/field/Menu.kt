@@ -244,6 +244,8 @@ internal fun MenuRow(
     modifier: Modifier = Modifier,
     leadingIcon: Painter? = null,
     supportingLines: Int = 1,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
@@ -278,6 +280,7 @@ internal fun MenuRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leadingIcon?.let { FieldGlyph(it, ink, MenuDefaults.Check) }
+        leading?.invoke()
         Column(Modifier.weight(1f)) {
             BasicText(
                 item.label,
@@ -295,6 +298,7 @@ internal fun MenuRow(
             }
         }
         item.count?.let { CountBadge(it, selected) }
+        trailing?.invoke()
         if (selected) FieldGlyph(painterResource(Res.drawable.ic_check), colors.primary, MenuDefaults.Check)
     }
 }
