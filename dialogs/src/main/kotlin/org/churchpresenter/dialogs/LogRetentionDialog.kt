@@ -11,7 +11,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,6 +47,7 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_WIDTH = 360.dp
 private const val DAYS_IN_A_YEAR = 365
@@ -93,8 +93,8 @@ fun LogRetentionDialogContent(days: Int, onSelect: (Int) -> Unit, onDismiss: () 
             Spacer(Modifier.height(10.dp))
             Text(
                 text = stringResource(Res.string.log_retention_note),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -115,7 +115,7 @@ private fun RetentionRow(choice: Int, selected: Boolean, onClick: () -> Unit) {
                 Icon(
                     painterResource(IconRes.drawable.ic_check),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = AppTheme.colors.primary,
                     modifier = Modifier.size(14.dp),
                 )
             }

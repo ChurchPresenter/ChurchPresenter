@@ -5,11 +5,11 @@ import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 /** A small spinner and what the tunnel is busy doing: downloading, or starting. */
 @Composable
@@ -19,6 +19,6 @@ internal fun TunnelBusyRow(text: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         ProgressSpinner(size = ProgressSpinnerSize.Small)
-        Text(text, style = MaterialTheme.typography.bodySmall)
+        Text(text, style = AppTheme.typography.caption)
     }
 }

@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -62,6 +61,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun PresentationRemoteDialog(
@@ -153,7 +153,7 @@ internal fun PresentationRemoteDialogContent(
 ) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = AppTheme.colors.background
         ) {
             Column(
                 modifier = Modifier
@@ -164,8 +164,8 @@ internal fun PresentationRemoteDialogContent(
             ) {
                 Text(
                     text = stringResource(Res.string.presentation_remote_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
 
                 Spacer(Modifier.height(12.dp))
@@ -187,7 +187,7 @@ internal fun PresentationRemoteDialogContent(
                 ) {
                     Text(
                         stringResource(Res.string.presentation_remote_enable),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = AppTheme.typography.body,
                         modifier = Modifier.weight(1f)
                     )
                     SwitchControl(
@@ -201,25 +201,25 @@ internal fun PresentationRemoteDialogContent(
                 val qrBaseUrl = presentationDisplayUrl.ifEmpty { serverUrl }
                 if (qrBaseUrl.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    HorizontalDivider(color = AppTheme.colors.outlineVariant)
                     Spacer(Modifier.height(12.dp))
 
                     PresentationRemoteQr(qrBaseUrl, apiKeyEnabled, apiKey, copyText)
 
                     Spacer(Modifier.height(16.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    HorizontalDivider(color = AppTheme.colors.outlineVariant)
                     Spacer(Modifier.height(12.dp))
 
                     Text(
                         stringResource(Res.string.qa_public_access),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = AppTheme.typography.captionStrong,
                         fontWeight = FontWeight.SemiBold
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         stringResource(Res.string.presentation_remote_tunnel_temporary_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                     Spacer(Modifier.height(8.dp))
                     TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
@@ -231,8 +231,8 @@ internal fun PresentationRemoteDialogContent(
                     Spacer(Modifier.height(12.dp))
                     Text(
                         stringResource(Res.string.presentation_server_not_running),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -263,8 +263,8 @@ private fun PresentationRemoteQr(
     val qrBitmap = remember(qrUrl) { generateQRCodeBitmap(qrUrl, 180) }
     Text(
         stringResource(Res.string.presentation_remote_uses_api_key),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant,
         textAlign = TextAlign.Center
     )
     Spacer(Modifier.height(8.dp))
@@ -274,16 +274,16 @@ private fun PresentationRemoteQr(
     }
     Text(
         stringResource(Res.string.qa_qr_code_shows),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant,
         textAlign = TextAlign.Center
     )
     Spacer(Modifier.height(4.dp))
     SelectionContainer {
         Text(
             qrUrl,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.primary,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.primary,
             textAlign = TextAlign.Center
         )
     }
@@ -311,8 +311,8 @@ private fun PresentationTunnelControls(
         is TunnelStatus.Idle -> {
             Text(
                 stringResource(Res.string.presentation_public_access_description),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant
             )
             StandardButton(
                 text = stringResource(Res.string.qa_enable_public_access),
@@ -333,8 +333,8 @@ private fun PresentationTunnelControls(
         is TunnelStatus.Error -> {
             Text(
                 tunnelStatus.message,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error
             )
             StandardButton(
                 text = stringResource(Res.string.qa_retry),

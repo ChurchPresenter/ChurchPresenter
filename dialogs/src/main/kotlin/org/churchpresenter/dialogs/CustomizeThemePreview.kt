@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -29,7 +28,6 @@ import org.churchpresenter.strings.generated.resources.customize_theme_preview_s
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_song_selected
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_success
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_warning
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -43,6 +41,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
+import org.churchpresenter.theme.AppTheme
 
 private val PREVIEW_GAP = 6.dp
 
@@ -53,7 +52,7 @@ private val PREVIEW_GAP = 6.dp
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ThemePreviewCard() {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Box(modifier = Modifier.fillMaxSize().background(scheme.background).padding(8.dp)) {
         Column(
             modifier = Modifier
@@ -64,12 +63,12 @@ internal fun ThemePreviewCard() {
         ) {
             Text(
                 stringResource(Res.string.customize_theme_preview_heading),
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 color = scheme.onSurface,
             )
             Text(
                 stringResource(Res.string.customize_theme_preview_body),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = scheme.onSurfaceVariant,
             )
             // Drawn by hand, not as a ListRow: these rows follow the margin being chosen, as the app's lists do.
@@ -105,7 +104,7 @@ internal fun ThemePreviewCard() {
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
             ) {
-                val status = MaterialTheme.semantic
+                val status = AppTheme.colors
                 StatusPill(stringResource(Res.string.customize_theme_preview_success), status.success, status.onSuccess)
                 StatusPill(stringResource(Res.string.customize_theme_preview_warning), status.warning, status.onWarning)
                 StatusPill(stringResource(Res.string.customize_theme_preview_error), scheme.error, scheme.onError)
@@ -117,7 +116,7 @@ internal fun ThemePreviewCard() {
 /** A list row as the schedule and song lists draw one: the selected row filled, with its stripe. */
 @Composable
 private fun PreviewRow(text: String, selected: Boolean) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -131,12 +130,12 @@ private fun PreviewRow(text: String, selected: Boolean) {
             Modifier
                 .width(3.dp)
                 .height(rowSpan(28.dp))
-                .background(if (selected) MaterialTheme.semantic.marker else Color.Transparent),
+                .background(if (selected) AppTheme.colors.marker else Color.Transparent),
         )
         Text(
             text,
             modifier = Modifier.padding(horizontal = rowPad(8.dp)),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
             maxLines = 1,
         )
@@ -148,7 +147,7 @@ private fun StatusPill(text: String, fill: Color, content: Color) {
     Text(
         text,
         modifier = Modifier.background(fill, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         color = content,
         maxLines = 1,
     )

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,7 +20,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.strings.generated.resources.Res
@@ -41,6 +39,7 @@ import org.churchpresenter.calendar.ui.FieldLabel
 import org.churchpresenter.calendar.ui.SheetScaffold
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_WIDTH = 400.dp
 
@@ -124,8 +123,8 @@ fun SavePresetDialogContent(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = stringResource(Res.string.preset_replaces, replaces),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
-                    color = MaterialTheme.colorScheme.tertiary,
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    color = AppTheme.colors.tertiary,
                 )
             }
         }

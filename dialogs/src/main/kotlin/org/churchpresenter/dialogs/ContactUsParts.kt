@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,6 +31,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_copy
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
+import org.churchpresenter.theme.AppTheme
 
 /**
  * What the send attempt has to say, if anything.
@@ -44,10 +44,10 @@ internal fun ContactUsStatus(status: SendStatus, sentText: String) {
     when (status) {
         is SendStatus.Sending -> StatusLine(
             stringResource(Res.string.contact_sending),
-            MaterialTheme.colorScheme.onSurfaceVariant
+            AppTheme.colors.onSurfaceVariant
         )
-        is SendStatus.Sent -> StatusLine(sentText, MaterialTheme.colorScheme.primary)
-        is SendStatus.Error -> StatusLine(status.message, MaterialTheme.colorScheme.error)
+        is SendStatus.Sent -> StatusLine(sentText, AppTheme.colors.primary)
+        is SendStatus.Error -> StatusLine(status.message, AppTheme.colors.error)
         SendStatus.Idle -> {}
     }
 }
@@ -105,7 +105,7 @@ private fun StatusLine(text: String, color: Color) {
     Text(
         text = text,
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-        style = MaterialTheme.typography.bodySmall,
+        style = AppTheme.typography.caption,
         color = color
     )
 }

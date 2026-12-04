@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -50,6 +48,7 @@ import java.lang.management.MemoryMXBean
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import androidx.compose.foundation.layout.fillMaxSize
+import org.churchpresenter.theme.AppTheme
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val REFRESH_INTERVAL_MS = 1000L
@@ -191,7 +190,7 @@ internal fun MemoryMonitorDialogContent(
         Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.memory_monitor_heap),
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(6.dp))
@@ -210,7 +209,7 @@ internal fun MemoryMonitorDialogContent(
             Spacer(Modifier.height(14.dp))
             Text(
                 text = stringResource(Res.string.memory_monitor_non_heap),
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(6.dp))
@@ -228,8 +227,8 @@ internal fun MemoryMonitorDialogContent(
             ) {
                 Text(
                     text = stringResource(Res.string.memory_monitor_native_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.height(8.dp))
@@ -248,18 +247,18 @@ private fun StatRow(label: String, value: String) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Text(label, style = AppTheme.typography.body)
         Text(
             value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontFamily = FontFamily.Monospace
+            style = AppTheme.typography.body,
+            fontFamily = AppTheme.typography.code.fontFamily
         )
     }
 }
 
 @Composable
 private fun HeapSparkline(history: List<Long>) {
-    val lineColor = MaterialTheme.colorScheme.primary
+    val lineColor = AppTheme.colors.primary
     Canvas(modifier = Modifier.fillMaxWidth().height(60.dp)) {
         if (history.size < 2) return@Canvas
         val maxValue = (history.maxOrNull() ?: 1L).coerceAtLeast(1L).toFloat()

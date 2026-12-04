@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,11 +26,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.message_duration
 import org.churchpresenter.strings.generated.resources.message_duration_custom
@@ -42,6 +38,7 @@ import org.churchpresenter.strings.generated.resources.message_one_minute
 import org.churchpresenter.strings.generated.resources.message_preview_empty
 import org.churchpresenter.strings.generated.resources.message_seconds_short
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The blanks a message is most often written with, one click each to add to the text. */
 @Composable
@@ -49,20 +46,20 @@ internal fun InsertBlank(onInsert: (String) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             stringResource(Res.string.message_insert_blank),
-            fontSize = 11.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(end = 2.dp),
         )
         COMMON_BLANKS.forEach { blank ->
             Text(
                 blank,
-                fontSize = 11.5.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
-                color = MaterialTheme.colorScheme.primary,
+                fontFamily = AppTheme.typography.code.fontFamily,
+                color = AppTheme.colors.primary,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = BLANK_FILL_ALPHA))
+                    .clip(AppTheme.shapes.s)
+                    .background(AppTheme.colors.primary.copy(alpha = BLANK_FILL_ALPHA))
                     .clickable(role = Role.Button) { onInsert(blank) }
                     .padding(horizontal = 8.dp, vertical = 3.dp)
                     .testTag(messageBlankTag(blank)),
@@ -127,26 +124,26 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(PREVIEW_ASPECT)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.m)
             .background(Brush.linearGradient(PREVIEW_BACKDROP)),
     ) {
         Text(
             seconds?.let { "$it s" } ?: stringResource(Res.string.message_duration_hint),
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.Bold,
-            color = Color.White.copy(alpha = PREVIEW_NOTE_ALPHA),
+            color = AppTheme.colors.shine.copy(alpha = PREVIEW_NOTE_ALPHA),
             modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp),
         )
         Text(
             shown.ifEmpty { stringResource(Res.string.message_preview_empty) },
-            fontSize = 14.sp,
+            fontSize = AppTheme.typography.subtitle.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White,
+            color = AppTheme.colors.shine,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
-                .clip(RoundedCornerShape(9.dp))
+                .clip(AppTheme.shapes.m)
                 .background(PREVIEW_BAND)
                 .padding(horizontal = 14.dp, vertical = 7.dp),
         )
