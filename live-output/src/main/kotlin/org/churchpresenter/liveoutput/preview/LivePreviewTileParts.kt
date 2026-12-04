@@ -36,7 +36,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.fill_badge
 import org.churchpresenter.strings.generated.resources.live_preview_nothing
@@ -64,6 +63,7 @@ import org.churchpresenter.liveoutput.unlockedModeFor
 import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.theme.AppTheme
 
 /** A stage monitor output's preview: its confidence layout, scaled into the tile. */
 @Composable
@@ -170,8 +170,8 @@ internal fun PreviewWebsiteMirror(presenterManager: PresenterManager, profile: O
             Text(
                 text = if (presenterManager.websiteUrl.value.isBlank()) stringResource(Res.string.live_preview_nothing)
                        else presenterManager.websiteUrl.value,
-                color = Color.White.copy(alpha = 0.5f),
-                fontSize = 11.sp,
+                color = AppTheme.colors.shine.copy(alpha = 0.5f),
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 maxLines = 2
             )
         }
@@ -242,8 +242,8 @@ internal fun BoxScope.PreviewBadges(
     if (rawAssignment.hasKeyOutput) {
         Text(
             text = stringResource(Res.string.fill_badge),
-            color = Color.White,
-            fontSize = 9.sp,
+            color = AppTheme.colors.shine,
+            fontSize = AppTheme.typography.micro.fontSize,
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp + bottomInset)
@@ -264,8 +264,8 @@ internal fun BoxScope.PreviewBadges(
         if (badge != null) {
             Text(
                 text = stringResource(badge),
-                color = Color.White,
-                fontSize = 9.sp,
+                color = AppTheme.colors.shine,
+                fontSize = AppTheme.typography.micro.fontSize,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = 4.dp, bottom = bottomInset + if (rawAssignment.hasKeyOutput) 24.dp else 4.dp)
@@ -291,14 +291,14 @@ internal fun BoxScope.PreviewBadges(
     if (label != null) {
         Text(
             text = label,
-            color = Color.White.copy(alpha = 0.6f),
-            fontSize = 9.sp,
+            color = AppTheme.colors.shine.copy(alpha = 0.6f),
+            fontSize = AppTheme.typography.micro.fontSize,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(4.dp)
-                .background(Color.Black.copy(alpha = 0.5f), AppShape(3.dp))
+                .background(AppTheme.colors.projector.copy(alpha = 0.5f), AppShape(3.dp))
                 .padding(horizontal = 5.dp, vertical = 2.dp)
         )
     }
@@ -309,7 +309,7 @@ internal fun BoxScope.PreviewBadges(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 6.dp)
-                .background(Color.Black.copy(alpha = 0.6f), AppShape(4.dp))
+                .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppShape(4.dp))
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
             AnimatedEqualizer()

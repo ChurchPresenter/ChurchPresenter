@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -97,6 +96,7 @@ import kotlin.io.path.absolutePathString
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -138,8 +138,8 @@ internal fun OmtOutputsCard(
     SettingsSection(title = stringResource(Res.string.omt_outputs)) {
         Text(
             text = stringResource(Res.string.omt_outputs_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -248,8 +248,8 @@ private fun OmtLibraryRow(
         }
         Text(
             text = stringResource(Res.string.omt_library_path_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -264,27 +264,27 @@ private fun OmtLibraryMessage(status: OmtRuntimeStatus) {
             } else {
                 stringResource(Res.string.omt_library_custom, status.path)
             },
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
         )
         is OmtRuntimeStatus.LoadFailed -> Text(
             text = stringResource(Res.string.omt_library_load_failed, status.path),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
         OmtRuntimeStatus.DiscoveryServiceMissing -> Text(
             text = stringResource(Res.string.omt_discovery_service_missing),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
         OmtRuntimeStatus.NotInstalled -> {
             Text(
                 text = stringResource(Res.string.omt_library_missing_title),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
             )
             Text(
                 text = stringResource(Res.string.omt_library_missing_help),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -307,8 +307,8 @@ private fun OmtDiscoveryServerRow(
     ) {
         Text(
             text = stringResource(Res.string.omt_discovery_server),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.primary,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.primary,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextField(
@@ -329,8 +329,8 @@ private fun OmtDiscoveryServerRow(
         }
         Text(
             text = stringResource(Res.string.omt_discovery_server_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -408,8 +408,8 @@ private fun OmtOutputRow(
                     } else {
                         stringResource(Res.string.ndi_no_receivers)
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
             StandardButton(
@@ -439,8 +439,8 @@ private fun OmtOutputRow(
         if (address.isNotBlank()) {
             Text(
                 text = stringResource(Res.string.omt_address, address),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
 
@@ -490,8 +490,8 @@ private fun OmtOutputRow(
                     ) {
                         Text(
                             text = stringResource(Res.string.output_profile_picker_tooltip),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.primary,
                         )
                     }
                     OutputProfilePicker(

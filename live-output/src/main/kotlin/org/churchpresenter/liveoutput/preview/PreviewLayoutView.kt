@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,6 +58,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.awt.Cursor
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 private val DIVIDER = 6.dp
 private val AREA_GAP = 4.dp
@@ -184,13 +184,13 @@ private fun LeafView(
         when {
             entry != null -> entry.content(Modifier.width(width), true)
             edits != null -> Box(
-                Modifier.width(width).aspectRatio(aspect).border(1.dp, MaterialTheme.colorScheme.outline),
+                Modifier.width(width).aspectRatio(aspect).border(1.dp, AppTheme.colors.outline),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     stringResource(Res.string.preview_layout_empty_area),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -214,7 +214,7 @@ private fun AreaControls(
     Column(
         modifier
             .padding(4.dp)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = CONTROLS_ALPHA), MaterialTheme.shapes.small)
+            .background(AppTheme.colors.surface.copy(alpha = CONTROLS_ALPHA), AppTheme.shapes.m)
             .padding(4.dp)
             .testTag(previewAreaTag(path)),
     ) {
@@ -320,7 +320,7 @@ private fun Divider(
     Box(
         Modifier
             .then(if (vertical) Modifier.width(DIVIDER).height(across) else Modifier.height(DIVIDER).width(across))
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = DIVIDER_ALPHA))
+            .background(AppTheme.colors.primary.copy(alpha = DIVIDER_ALPHA))
             .pointerHoverIcon(PointerIcon(Cursor(if (vertical) Cursor.E_RESIZE_CURSOR else Cursor.N_RESIZE_CURSOR)))
             .pointerInput(path, index) {
                 detectDragGestures(

@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.hosanna.composables.text.Text
@@ -98,6 +97,7 @@ import kotlin.io.path.absolutePathString
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private const val HALF_WIDTH = 0.5f
 
@@ -293,7 +293,7 @@ fun ProjectionSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(14.dp)
     ) {
     Column(
@@ -418,8 +418,8 @@ private fun WindowPositionCard(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
                             text = stringResource(Res.string.screen),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.onSurfaceVariant
                         )
                     }
                 }
@@ -455,8 +455,8 @@ private fun WindowPositionCard(
         // Help text
         Text(
             text = stringResource(Res.string.projection_position_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -523,8 +523,8 @@ private fun AudioDeviceRow(
         ) {
             Text(
                 text = stringResource(Res.string.audio_output_device),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface
             )
 
             Box {
@@ -578,7 +578,7 @@ private fun AudioDeviceRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f),
+                    AppTheme.colors.errorContainer.copy(alpha = 0.3f),
                     AppShape(4.dp)
                 )
                 .padding(12.dp),
@@ -588,8 +588,8 @@ private fun AudioDeviceRow(
             Column {
                 Text(
                     text = stringResource(Res.string.media_vlc_required),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurface
                 )
                 Text(
                     text = if (isVlcLoadFailed) {
@@ -597,8 +597,8 @@ private fun AudioDeviceRow(
                     } else {
                         stringResource(Res.string.media_vlc_install)
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
         }
@@ -625,8 +625,8 @@ private fun VlcPathRow(
     Spacer(modifier = Modifier.height(4.dp))
     Text(
         text = stringResource(Res.string.vlc_custom_path),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
