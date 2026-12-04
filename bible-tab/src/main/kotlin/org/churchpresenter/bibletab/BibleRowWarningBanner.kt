@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +31,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Tells the operator a translation is missing verses because of damaged ids in its file.
@@ -50,8 +50,8 @@ internal fun BibleRowWarningBanner(
     var showVerses by remember { mutableStateOf(false) }
     Panel(
         modifier = modifier,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        color = AppTheme.colors.tertiaryContainer,
+        contentColor = AppTheme.colors.onTertiaryContainer,
         shape = AppShape(8.dp),
     ) {
         Row(
@@ -66,7 +66,7 @@ internal fun BibleRowWarningBanner(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(Res.string.bible_row_warning_title),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.Bold,
                 )
                 warnings.forEach { warning -> WarningDetail(warning, showVerses) }
@@ -100,14 +100,14 @@ private fun WarningDetail(warning: BibleRowWarning, showVerses: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = stringResource(Res.string.bible_row_warning_detail, warning.fileName, warning.report.total),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
         )
         if (showVerses) {
             val more = warning.moreCount
             val tail = if (more > 0) ", " + stringResource(Res.string.bible_row_warning_more, more) else ""
             Text(
                 text = warning.verses.joinToString(", ") + tail,
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
             )
         }
     }

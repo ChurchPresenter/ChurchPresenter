@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,10 +46,10 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.theme.AppTheme
 
 private const val SELECTION_BAR_WIDTH = 4f
 
@@ -78,12 +77,12 @@ internal fun BibleHistoryPanel(
                     painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = AppTheme.colors.onSurfaceVariant
                 )
                 Text(
                     text = stringResource(Res.string.bible_history),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    style = AppTheme.typography.captionStrong,
+                    color = AppTheme.colors.onSurface,
                     modifier = Modifier.padding(start = 4.dp)
                 )
                 Spacer(modifier = Modifier.weight(1f))
@@ -99,7 +98,7 @@ internal fun BibleHistoryPanel(
             AnimatedVisibility(visible = expanded) {
                 val historyListState = rememberLazyListState()
                 LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
-                val markerColor = MaterialTheme.semantic.marker
+                val markerColor = AppTheme.colors.marker
                 Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
                     LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
                         itemsIndexed(entries) { idx, entry ->
@@ -108,19 +107,19 @@ internal fun BibleHistoryPanel(
                                     withStyle(
                                         SpanStyle(
                                             fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = AppTheme.colors.primary
                                         )
                                     ) { append(entry.displayText) }
                                     append("  ${entry.verseText}")
                                 },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                style = AppTheme.typography.caption,
+                                color = AppTheme.colors.onSurface,
                                 maxLines = 1,
                                 modifier = Modifier.fillMaxWidth()
                                     .background(
-                                        if (idx == selectedIndex) MaterialTheme.colorScheme.surfaceVariant
-                                        else if (idx % 2 == 0) MaterialTheme.colorScheme.surface
-                                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                        if (idx == selectedIndex) AppTheme.colors.surfaceVariant
+                                        else if (idx % 2 == 0) AppTheme.colors.surface
+                                        else AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
                                     )
                                     .drawBehind {
                                         if (idx == selectedIndex) {

@@ -18,7 +18,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Copyright
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_license_accept
 import org.churchpresenter.strings.generated.resources.bible_catalog_license_badge_redistributable
@@ -54,6 +52,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_download
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun LicenceConfirmation(
@@ -72,13 +71,13 @@ internal fun LicenceConfirmation(
             Column {
                 Text(
                     stringResource(Res.string.bible_catalog_license_title),
-                    style = MaterialTheme.typography.titleLarge
+                    style = AppTheme.typography.headline
                 )
                 Text(
                     text = stringResource(Res.string.bible_catalog_license_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     fontWeight = FontWeight.Normal,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
         },
@@ -91,16 +90,16 @@ internal fun LicenceConfirmation(
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_book_names_english),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
                 if (isReinstall) {
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_overwrite_confirm, module.displayName),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.error
                     )
                 }
             }
@@ -128,14 +127,14 @@ internal fun LicenceConfirmation(
 private fun LicenceModuleCard(module: BibleModule) {
     val isRedistributable = module.sourceId == BibleSourceId.EBIBLE
     val badgeContainer = if (isRedistributable) {
-        MaterialTheme.colorScheme.inverseSurface
+        AppTheme.colors.inverseSurface
     } else {
-        MaterialTheme.colorScheme.errorContainer
+        AppTheme.colors.errorContainer
     }
     val badgeContent = if (isRedistributable) {
-        MaterialTheme.colorScheme.inverseOnSurface
+        AppTheme.colors.inverseOnSurface
     } else {
-        MaterialTheme.colorScheme.onErrorContainer
+        AppTheme.colors.onErrorContainer
     }
     val badgeLabel = stringResource(
         if (isRedistributable) Res.string.bible_catalog_license_badge_redistributable
@@ -144,13 +143,13 @@ private fun LicenceModuleCard(module: BibleModule) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.m)
             .padding(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = module.displayName,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f, fill = false),
                 maxLines = 1,
@@ -158,14 +157,14 @@ private fun LicenceModuleCard(module: BibleModule) {
             )
             Spacer(Modifier.width(8.dp))
             Panel(
-                shape = MaterialTheme.shapes.extraSmall,
+                shape = AppTheme.shapes.xs,
                 color = badgeContainer,
                 contentColor = badgeContent
             ) {
                 Text(
                     text = badgeLabel.uppercase(),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 9.sp,
+                    style = AppTheme.typography.captionSmall.copy(
+                        fontSize = AppTheme.typography.micro.fontSize,
                         fontWeight = FontWeight.Bold
                     ),
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -199,25 +198,25 @@ private fun LicenceTerms(module: BibleModule) {
         modifier = Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+            .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.m)
             .padding(12.dp)
     ) {
         Box(
             modifier = Modifier
                 .width(3.dp)
                 .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.primary, AppShape(2.dp))
+                .background(AppTheme.colors.primary, AppShape(2.dp))
         )
         Spacer(Modifier.width(10.dp))
         Column {
             Text(
                 text = stringResource(sourceLicenceStringRes(module.sourceId)),
-                style = MaterialTheme.typography.bodySmall
+                style = AppTheme.typography.caption
             )
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(Res.string.bible_catalog_license_body),
-                style = MaterialTheme.typography.bodySmall
+                style = AppTheme.typography.caption
             )
         }
     }
@@ -228,14 +227,14 @@ internal fun MetadataRow(label: String, value: String) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.width(90.dp)
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f)
         )
     }

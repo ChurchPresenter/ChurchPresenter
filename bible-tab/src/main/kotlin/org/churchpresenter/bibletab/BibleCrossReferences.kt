@@ -29,7 +29,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -81,6 +80,7 @@ import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.theme.AppTheme
 
 private val CROSS_REF_POPOVER_WIDTH = 380.dp
 
@@ -175,23 +175,23 @@ private fun CrossReferenceCard(
                 if (showLearnedDot) {
                     Box(
                         modifier = Modifier.size(4.dp)
-                            .background(MaterialTheme.colorScheme.secondary, CircleShape)
+                            .background(AppTheme.colors.secondary, CircleShape)
                     )
                 }
                 Text(
                     text = row.label,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.Bold,
-                    color = if (row.available) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (row.available) AppTheme.colors.primary
+                    else AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (row.count > 0) {
                     Text(
                         text = stringResource(Res.string.bible_cross_references_source_count, row.count),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                     )
                 }
@@ -199,8 +199,8 @@ private fun CrossReferenceCard(
             if (row.preview.isNotEmpty()) {
                 Text(
                     text = row.preview,
-                    style = MaterialTheme.typography.bodySmall.copy(lineHeight = 12.sp * 1.55f),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption.copy(lineHeight = 12.sp * 1.55f),
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -211,7 +211,7 @@ private fun CrossReferenceCard(
                     painter = painterResource(IconRes.drawable.ic_playlist_add),
                     tooltipText = addStr,
                     contentDescription = "$addStr ${row.label}",
-                    tint = MaterialTheme.colorScheme.secondary,
+                    tint = AppTheme.colors.secondary,
                     onClick = onAddToSchedule,
                 )
             }
@@ -285,8 +285,8 @@ internal fun CrossReferencePanel(
                     if (idx == firstLearned) {
                         Text(
                             text = stringResource(Res.string.bible_cross_references_often_next),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.onSurfaceVariant,
                             modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 2.dp),
                         )
                     }
@@ -325,13 +325,13 @@ private fun CrossReferenceHeader(
             painter = painterResource(IconRes.drawable.ic_link),
             contentDescription = null,
             modifier = Modifier.size(13.dp),
-            tint = MaterialTheme.colorScheme.primary,
+            tint = AppTheme.colors.primary,
         )
         Text(
             text = title,
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -340,14 +340,14 @@ private fun CrossReferenceHeader(
             CrossRefActionButton(
                 painter = painterResource(IconRes.drawable.ic_link),
                 tooltipText = dockTooltip,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = AppTheme.colors.onSurfaceVariant,
                 onClick = onDock,
             )
         }
         CrossRefActionButton(
             painter = painterResource(IconRes.drawable.ic_close),
             tooltipText = closeTooltip,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = AppTheme.colors.onSurfaceVariant,
             onClick = onClose,
         )
     }
@@ -364,12 +364,12 @@ private fun CrossReferenceEmptyState(modifier: Modifier = Modifier) {
             painter = painterResource(IconRes.drawable.ic_link),
             contentDescription = null,
             modifier = Modifier.size(22.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
+            tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.35f),
         )
         Text(
             text = stringResource(Res.string.bible_cross_references_none),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
     }
@@ -392,10 +392,10 @@ internal fun CrossReferencePopover(
     ) {
         Panel(
             shape = AppShape(12.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = AppTheme.colors.surface,
             tonalElevation = 6.dp,
             shadowElevation = 16.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
         ) {
             Column(modifier = Modifier.width(CROSS_REF_POPOVER_WIDTH)) {
                 CrossReferenceHeader(
@@ -405,7 +405,7 @@ internal fun CrossReferencePopover(
                     onDock = onDock,
                     dockTooltip = stringResource(Res.string.bible_cross_references_keep_open),
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 if (rows.isEmpty()) {
                     CrossReferenceEmptyState(modifier = Modifier.fillMaxWidth().height(110.dp))
                 } else {
@@ -427,11 +427,11 @@ internal fun CrossReferencePopover(
                         }
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 Text(
                     text = stringResource(Res.string.bible_cross_references_dismiss_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                 )
             }
@@ -465,19 +465,19 @@ internal fun CrossRefChip(
     tooltipText: String,
     onClick: () -> Unit,
 ) {
-    val accent = if (active) MaterialTheme.colorScheme.primary
-    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+    val accent = if (active) AppTheme.colors.primary
+    else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
     Tooltip(text = tooltipText) {
         Row(
             modifier = Modifier
                 .height(19.dp)
                 .background(
-                    if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                    if (active) AppTheme.colors.primaryContainer else Color.Transparent,
                     AppShape(10.dp),
                 )
                 .border(
                     1.dp,
-                    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                    if (active) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                     AppShape(10.dp),
                 )
                 .initialPassClickable(onClick)
@@ -493,7 +493,7 @@ internal fun CrossRefChip(
             )
             Text(
                 text = count.toString(),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
                 color = accent,
                 maxLines = 1,
             )
