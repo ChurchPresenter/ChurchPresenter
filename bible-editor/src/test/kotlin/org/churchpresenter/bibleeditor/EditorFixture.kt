@@ -86,6 +86,27 @@ class EditorFixture(rstContent: String = rst()) {
         /** The RST without Mark 1:45, so Mark 1 ends a verse short: a gap after the chapter's last verse. */
         fun rstShortMark(): String = rst().lines().filterNot { it.startsWith("B041C001V045") }.joinToString("\n")
 
+        /** What the damaged row for Matthew 17:11 says: the verse the RST lacks. */
+        const val DAMAGED_11 =
+            "And Jesus answered and said unto them, Elias truly shall first come, and restore all things."
+
+        /** What the damaged duplicate of Matthew 17:12 says: not the words the good row has. */
+        const val DAMAGED_12 = "And while they abode there in Galilee, Jesus said unto them."
+
+        /**
+         * The RST plus two rows with a stray zero on their ids, as real files have: one for verse 11, which
+         * the Bible lacks, and one for verse 12, which it already has under a good id.
+         */
+        fun rstDamaged(): String {
+            val base = rst()
+            val place = Regex("^B\\d{3}C\\d{3}V\\d{3} \\d+ 17 12 ")
+            val twelve = base.lines().first { place.containsMatchIn(it) }
+            val id = twelve.substringBefore(' ')
+            val display = twelve.substringAfter(' ').substringBefore(" 12 ")
+            return base.trimEnd() + "\n" + id.dropLast(3) + "0110 $display 11 $DAMAGED_11\n" +
+                id + "0 $display 12 $DAMAGED_12\n"
+        }
+
         fun rst(): String = SpbFixture.buildContent(
             "Russian Synodal", books() + SpbFixture.Book(ROMANS, "Romans", 16),
             firstChapters() + chapter(MATTHEW, 17, MATTHEW_17_VERSES, KJV_17).mapNotNull { v ->

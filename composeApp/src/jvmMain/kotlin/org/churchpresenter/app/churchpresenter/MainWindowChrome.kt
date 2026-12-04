@@ -128,7 +128,10 @@ internal fun MainWindowScope.AppMenuBar() {
             onOpenStoryPrompt = { showStoryPrompt = true },
             // Shows it whether or not it has been seen, like Replay intro.
             onOpenWickIntro = { helperState.replayIntro = true },
-            onOpenBibleEditor = { showBibleEditorWindow = true },
+            onOpenBibleEditor = {
+                bibleEditorFirst = null
+                showBibleEditorWindow = true
+            },
             onOpenLogRetention = { showLogRetentionDialog = true },
         )
     }
@@ -162,6 +165,10 @@ internal fun MainWindowScope.MainDesktopHost() {
                 onShowSettings = { openOptionsDialog(0) },
                 onShowBackgroundSettings = { openOptionsDialog(OPTIONS_TAB_BACKGROUND) },
                 onShowBibleSettings = { openOptionsDialog(optionsTabIndexOf(SettingsPage.BIBLE)) },
+                onFixDamagedVerses = { file ->
+                    bibleEditorFirst = file
+                    showBibleEditorWindow = true
+                },
                 onSettingsChange = { updateFn ->
                     appSettings = updateFn(appSettings)
                     settingsManager.saveSettings(appSettings)

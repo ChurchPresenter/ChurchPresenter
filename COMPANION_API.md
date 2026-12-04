@@ -87,7 +87,7 @@ curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
 
 ## Route Index
 
-Every HTTP and WebSocket route the server registers (94). Paths are written exactly as the server
+Every HTTP and WebSocket route the server registers (95). Paths are written exactly as the server
 registers them; `{name}` is a path parameter.
 
 ### Info, songs and schedule
@@ -109,11 +109,12 @@ registers them; `{name}` is a path parameter.
 | `POST /api/clear` | API key | `layer=messages` and `layer=props` only | Clearing everything, a clear group or any other layer is not dev mode |
 | `POST /api/take` | API key | dev | |
 | `POST /api/message` | API key | dev | |
+| `POST /api/wall` | API key | dev | Test card, arrangement cut, tile blank for a video wall |
 | `GET /api/props` | API key | dev | |
 | `POST /api/props/{id}/{action}` | API key | dev | `{action}` is `on`, `off` or `toggle` |
 | `GET /api/clear-groups` | API key | — | |
-| `GET /api/macros` | API key | dev | |
-| `POST /api/macro/{name}` | API key | dev | |
+| `GET /api/macros` | API key | — | |
+| `POST /api/macro/{name}` | API key | — | |
 
 ### Bible and dictionary
 
@@ -1025,6 +1026,30 @@ answered `400` with `{"ok": false, "reason": "..."}`.
 
 ---
 
+### `POST /api/wall`
+
+**Dev mode only** for now: outside dev mode this answers `403 {"ok":false,"reason":"dev mode only"}`.
+
+Drives a video wall set up in Profiles → Outputs. Every field is optional and applies to each profile
+that has a merged picture. A test card is never saved: it is gone the next time the app starts.
+
+| Field | Type | |
+|---|---|---|
+| `testPattern` | string | `OFF`, `GRID`, `COLOUR_BARS`, `TILE_NUMBERS`, `GRADIENT`, `PIXEL_RULER`, `MOVING_BAR`, `WHITE`, `GREY` or `BLACK`. |
+| `arrangement` | string | A saved arrangement's name (any case): the wall cuts to it. |
+| `tile` | int | A tile, counting from 1, to blank or restore with `blank`. |
+| `blank` | bool | `true` draws the tile black; `false` brings it back. |
+
+```bash
+curl -k -X POST https://192.168.1.10:8765/api/wall \
+  -H "Content-Type: application/json" \
+  -d '{"testPattern": "GRID"}'
+```
+
+A body that is not JSON is answered `400`.
+
+---
+
 ### `GET /api/props` and `POST /api/props/{id}/on|off|toggle`
 
 **Dev mode only** for now: outside dev mode this answers `403 {"ok":false,"reason":"dev mode only"}`.
@@ -1053,8 +1078,6 @@ and leaving `on` out toggles it.
 ---
 
 ### `GET /api/macros` and `POST /api/macro/{name}`
-
-**Dev mode only** for now: outside dev mode this answers `403 {"ok":false,"reason":"dev mode only"}`.
 
 Macros are the named action lists set up in the app's Macros panel -- a message, a lower third, an
 OBS scene, a wait, another macro. No approval required.
@@ -1756,7 +1779,7 @@ Send a command with `ws.send(JSON.stringify({ type, payload }))`.
 | `take` | — | Take, as `POST /api/take` — **dev mode only** | No |
 | `message` | as `POST /api/message` | Puts a message up — **dev mode only** | No |
 | `prop` | `{"id": "...", "on": true}` (`on` absent toggles) | Switches a prop — **dev mode only** | No |
-| `macro` | `{"name": "..."}` | Runs a macro — **dev mode only** | No |
+| `macro` | `{"name": "..."}` | Runs a macro | No |
 | `add_to_schedule` | `{item: {...}, index?: n}` | Add a single item to the schedule, at `index` when given | ✅ Yes |
 | `add_batch_to_schedule` | `{items: [...]}` | Add multiple items to the schedule | ✅ Yes |
 | `remove_from_schedule` | `{"id": "<schedule item id>"}` | Remove an item from the schedule | ✅ Yes |

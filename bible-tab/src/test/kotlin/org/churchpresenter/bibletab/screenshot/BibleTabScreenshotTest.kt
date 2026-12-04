@@ -91,6 +91,8 @@ class BibleTabScreenshotTest {
         /** Modules to write alongside the primary — see `bibleTab`'s parameter of the same name. */
         extraModules: List<String> = emptyList(),
         content: String = bibleFixture,
+        /** Gives the damaged-verses banner its Fix now button, as the app does. */
+        offerFix: Boolean = false,
         /** Non-null gives the tab something live to read, which is what the split mark needs. */
         presenter: (() -> FakeBibleOutput)? = null,
         drive: ComposeUiTest.(BibleViewModel) -> Unit = {},
@@ -98,7 +100,7 @@ class BibleTabScreenshotTest {
         bibleTab(
             settings = settings, width = width, stt = stt, themeMode = mode,
             crossReferences = crossReferences, extraModules = extraModules,
-            content = content, presenter = presenter?.invoke(),
+            content = content, presenter = presenter?.invoke(), offerFix = offerFix,
         ) { vm, _ ->
             drive(vm)
             captureTo(file, rootIndex)
@@ -389,11 +391,11 @@ class BibleTabScreenshotTest {
 
     /** The warning above the tab: it names the file and how many verses are missing. */
     @Test
-    fun `damaged verses warning`() = shoot("damaged_verses_warning", content = damagedContent)
+    fun `damaged verses warning`() = shoot("damaged_verses_warning", content = damagedContent, offerFix = true)
 
     /** Show verses opened: the affected verses are listed under the file's line. */
     @Test
-    fun `damaged verses listed`() = shoot("damaged_verses_listed", content = damagedContent) {
+    fun `damaged verses listed`() = shoot("damaged_verses_listed", content = damagedContent, offerFix = true) {
         onNodeWithText("Show verses").performClick()
         waitForIdle()
     }

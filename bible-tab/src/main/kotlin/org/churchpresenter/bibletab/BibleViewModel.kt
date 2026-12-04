@@ -41,7 +41,7 @@ class BibleViewModel(
     internal val remoteSyncLog: (event: String, fields: Map<String, Any?>) -> Unit = { _, _ -> },
     /**
      * The folder the Bible editor keeps its corrections in, laid over each translation as it loads;
-     * null leaves the files as they are. Read on every load, so dev mode going off takes them away.
+     * null leaves the files as they are. Read on every load.
      */
     internal val verseEditsFolder: () -> File? = { null },
 ) {

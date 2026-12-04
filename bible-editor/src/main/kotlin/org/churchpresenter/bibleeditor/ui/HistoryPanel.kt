@@ -43,6 +43,7 @@ import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_already_reverted
 import org.churchpresenter.strings.generated.resources.bible_editor_close_history
+import org.churchpresenter.strings.generated.resources.bible_editor_damaged_line
 import org.churchpresenter.strings.generated.resources.bible_editor_go_to_verse
 import org.churchpresenter.strings.generated.resources.bible_editor_history
 import org.churchpresenter.strings.generated.resources.bible_editor_history_empty_body
@@ -161,11 +162,18 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Pill(label, bg, ink)
+            // A damaged row's changes live at a negative verse number: its line in the file, negated.
+            val damagedRow = entry.verse < 0
+            val place = if (damagedRow) {
+                "$book ${entry.chapter} · ${stringResource(Res.string.bible_editor_damaged_line, -entry.verse)}"
+            } else {
+                "$book ${entry.chapter}:${entry.verse}"
+            }
             Text(
-                "$book ${entry.chapter}:${entry.verse}$bibleTag",
+                "$place$bibleTag",
                 Modifier.clip(AppTheme.shapes.xs).clickable(
                     role = Role.Button, onClickLabel = stringResource(Res.string.bible_editor_go_to_verse),
-                ) { state.goTo(entry.bible, entry.book, entry.chapter, entry.verse) },
+                ) { state.goTo(entry.bible, entry.book, entry.chapter, entry.verse.takeIf { it > 0 }) },
                 fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold, color = colors.ink,
             )
             Spacer(Modifier.weight(1f))

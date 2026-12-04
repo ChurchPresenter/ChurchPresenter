@@ -72,7 +72,7 @@ class CompanionServerMacroTest {
 
     @BeforeTest
     fun reset() {
-        // These are dev mode only features (AGENT.md); off, they refuse -- see the dev mode test.
+        // Messages, props and take are dev mode only features (AGENT.md); off, they refuse -- see the dev mode test.
         server.devMode = true
         client = HttpClient(CIO) { install(WebSockets) }
         server.updateApiKey(enabled = false, key = "")
@@ -151,16 +151,14 @@ class CompanionServerMacroTest {
     }
 
     @Test
-    fun `outside dev mode the unfinished features refuse, and clearing everything still works`() {
+    fun `outside dev mode the unfinished features refuse, and clearing everything and macros still work`() {
         server.devMode = false
         val gated = listOf(
-            "POST ${Constants.ENDPOINT_MACRO}/macro1",
             "POST ${Constants.ENDPOINT_TAKE}",
             "POST ${Constants.ENDPOINT_CLEAR}?layer=messages",
             "POST ${Constants.ENDPOINT_CLEAR}?layer=props",
             "POST ${Constants.ENDPOINT_MESSAGE}",
             "POST ${Constants.ENDPOINT_PROPS}/logo/on",
-            "GET ${Constants.ENDPOINT_MACROS}",
             "GET ${Constants.ENDPOINT_PROPS}",
         )
         gated.forEach { request ->
@@ -176,9 +174,11 @@ class CompanionServerMacroTest {
         assertEquals(HttpStatusCode.NotFound, noSuchGroup.status, "no such group")
         assertEquals(HttpStatusCode.OK, runBlocking { client.get(url(Constants.ENDPOINT_CLEAR_GROUPS)) }.status)
 
+        // Macros are production: listed and run with dev mode off.
+        assertEquals(HttpStatusCode.OK, runBlocking { client.get(url(Constants.ENDPOINT_MACROS)) }.status)
+        assertEquals(HttpStatusCode.OK, post("${Constants.ENDPOINT_MACRO}/macro1").status)
         val ack = acksFor(setOf("m"), command("""{"name":"Walk in"}""", "m")).single()
-        assertFalse(ack.ok)
-        assertEquals("dev_mode_only", ack.reason)
+        assertTrue(ack.ok)
     }
 
     private fun command(payload: String, commandId: String): String = json.encodeToString(

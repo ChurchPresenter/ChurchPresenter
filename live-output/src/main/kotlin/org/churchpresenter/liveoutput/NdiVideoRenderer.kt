@@ -45,6 +45,8 @@ class NdiVideoRenderer(
      */
     private val onReceiverSeen: () -> Unit = { UsageEvents.recordOncePerRun(UsageEvent.NDI_OUTPUT) },
 ) {
+    private val frameDelay = WallFrameDelay({ WallFrameDelay.delayOf(context) })
+
     private val pump = ComposeScenePump(
         width = width,
         height = height,
@@ -153,7 +155,7 @@ class NdiVideoRenderer(
      */
     fun start(scope: CoroutineScope) {
         if (!sender.open()) return
-        pump.start(scope) { argb, w, h, _ -> sender.send(argb, w, h) }
+        pump.start(scope) { argb, w, h, _ -> frameDelay.submit(argb, w, h, sender::send) }
     }
 
     /**

@@ -1,6 +1,7 @@
 package org.churchpresenter.settings
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import org.churchpresenter.settings.utils.Constants
 
 /**
@@ -18,11 +19,35 @@ import org.churchpresenter.settings.utils.Constants
  * it is not stored. A real display's position is its place on the desktop and these are ignored.
  */
 @Serializable
-data class MergeTile(val output: String, val x: Int = 0, val y: Int = 0)
+data class MergeTile(
+    val output: String,
+    val x: Int = 0,
+    val y: Int = 0,
+    /** Turn, overlap, warp, mask and colour; see `WallCorrection.kt`. Does nothing by default. */
+    val correction: TileCorrection = TileCorrection(),
+)
 
-/** A profile's merged picture: which of its outputs take part, and where each sits. */
+/** A saved arrangement of a wall -- which tiles, where, corrected how -- to cut to as a whole. */
 @Serializable
-data class OutputMerge(val tiles: List<MergeTile> = emptyList())
+data class MergeArrangement(val name: String, val tiles: List<MergeTile> = emptyList())
+
+/**
+ * A profile's merged picture: which of its outputs take part, and where each sits.
+ *
+ * [relaxed] frees the layout from the strict rules a plain merge keeps -- a tiling of one rectangle
+ * of one kind of output -- so a wall may have gaps, an L shape, or real displays beside NDI feeds.
+ * [testPattern] replaces the picture with a calibration card; [arrangements] are the other layouts
+ * the operator can cut to, and [activeArrangement] the one whose tiles are in [tiles] now, if any.
+ */
+@Serializable
+data class OutputMerge(
+    val tiles: List<MergeTile> = emptyList(),
+    val relaxed: Boolean = false,
+    /** Never saved: a test card left on from last session would show in the middle of a service. */
+    @Transient val testPattern: TestPattern = TestPattern.OFF,
+    val arrangements: List<MergeArrangement> = emptyList(),
+    val activeArrangement: String? = null,
+)
 
 /** What an output is, as far as merging goes. Only outputs of one kind may be merged together. */
 enum class MergeKind { REAL_DISPLAY, DEV_WINDOW, DECKLINK, NDI, OMT, BROWSER_SOURCE }
@@ -58,9 +83,34 @@ data class ResolvedMerge(
     val tiles: Map<String, DisplayRect>,
     /** Where the picture sits on the desktop -- real displays only, whose window covers it. */
     val desktop: DisplayRect? = null,
+    /** Where each tile draws, in its output's own pixels -- on the desktop window for a real display. */
+    val dests: Map<String, DisplayRect> = tiles,
+    /** What each tile draws with, by output key; see [TileDraw]. Empty when the merge is plain. */
+    val draws: Map<String, TileDraw> = emptyMap(),
+    val testPattern: TestPattern = TestPattern.OFF,
+    /** The real display whose window covers the wall's displays; null when it has none. */
+    val windowHost: String? = null,
 ) {
     val host: String get() = tiles.keys.first()
+
+    /** Whether any tile needs the corrected path: a correction, or a test card on the wall. */
+    val corrected: Boolean get() = testPattern != TestPattern.OFF || draws.values.any { !it.correction.isIdentity }
+
+    /** The tiles a real-display window covers: the ones whose output is a real display. */
+    val desktopMembers: List<String>
+        get() = if (desktop == null) emptyList() else draws.filterValues { it.real }.keys.toList()
 }
+
+/**
+ * One tile as it is drawn: its [correction], whether its output is a real [real] display, and the
+ * overlaps with the tile after it ([trailingX] on its right, [trailingY] below) the layout worked out.
+ */
+data class TileDraw(
+    val correction: TileCorrection,
+    val real: Boolean,
+    val trailingX: EdgeBlend = EdgeBlend(),
+    val trailingY: EdgeBlend = EdgeBlend(),
+)
 
 /** Which list an output key names, and its index in it -- `ndi:1` -> ("ndi", 1). */
 fun parseOutputKey(key: String): Pair<String, Int>? {
@@ -120,21 +170,45 @@ fun ProjectionSettings.resolveMerge(
     profile: OutputProfile,
     deckLinkSize: (Int) -> Pair<Int, Int>? = { null },
 ): Pair<ResolvedMerge?, MergeProblem?> {
-    val merge = profile.merge ?: return null to null
+    val saved = profile.merge ?: return null to null
+    // Behind dev mode: a saved correction, free layout or test card does nothing while it is off.
+    val merge = if (WallFeature.enabled) saved else saved.copy(
+        tiles = saved.tiles.map { it.copy(correction = TileCorrection()) },
+        relaxed = false,
+        testPattern = TestPattern.OFF,
+    )
     val tiles = merge.tiles.distinctBy { it.output }
     val members = tiles.map { tile ->
         mergeMember(tile.output, deckLinkSize)?.takeIf { assignmentFor(tile.output)?.activeProfileId == profile.id }
     }
     val placed = if (members.any { it == null }) null else placedRects(tiles, members.filterNotNull())
-    val problem = mergeProblem(tiles.size, members, placed)
+    val problem = mergeProblem(tiles.size, members, placed, merge.relaxed)
     if (problem != null || placed == null) return null to problem
-    val union = unionOf(placed)
-    val relative = tiles.zip(placed).associate { (tile, r) ->
-        tile.output to DisplayRect(r.x - union.x, r.y - union.y, r.width, r.height)
+    val found = members.filterNotNull()
+    val layout = layoutPicture(
+        tiles.indices.map { LayoutTile(tiles[it].output, found[it].kind, placed[it], tiles[it].correction) },
+    )
+    val kind = found.first().kind
+    val real = tiles.indices.filter { found[it].kind == MergeKind.REAL_DISPLAY }
+    val desktop = if (real.isEmpty()) null else unionOf(real.map { placed[it] })
+    val dests = tiles.indices.associate { i ->
+        val own = found[i]
+        tiles[i].output to if (own.kind == MergeKind.REAL_DISPLAY && desktop != null) {
+            placed[i].shifted(-desktop.x, -desktop.y)
+        } else {
+            DisplayRect(0, 0, own.width, own.height)
+        }
     }
-    val kind = members.firstNotNullOf { it }.kind
-    val desktop = union.takeIf { kind == MergeKind.REAL_DISPLAY }
-    return ResolvedMerge(profile.id, kind, union.width, union.height, relative, desktop) to null
+    val draws = tiles.indices.associate { i ->
+        val (right, below) = layout.trailing[tiles[i].output] ?: (EdgeBlend() to EdgeBlend())
+        tiles[i].output to TileDraw(tiles[i].correction, found[i].kind == MergeKind.REAL_DISPLAY, right, below)
+    }
+    val windowHost = real.firstOrNull()?.let { tiles[it].output }
+    return ResolvedMerge(
+        profile.id, kind, layout.width, layout.height, layout.sources,
+        desktop = desktop.takeIf { real.isNotEmpty() },
+        dests = dests, draws = draws, testPattern = merge.testPattern, windowHost = windowHost,
+    ) to null
 }
 
 /**
@@ -151,12 +225,21 @@ private fun ProjectionSettings.placedRects(tiles: List<MergeTile>, members: List
         }
     }
 
-/** Why [members] -- null where an output is gone or follows another profile -- cannot be drawn. */
-private fun mergeProblem(tileCount: Int, members: List<MergeMember?>, placed: List<DisplayRect>?): MergeProblem? {
+/**
+ * Why [members] -- null where an output is gone or follows another profile -- cannot be drawn. A
+ * [relaxed] merge keeps only the two reasons that leave nothing to draw.
+ */
+private fun mergeProblem(
+    tileCount: Int,
+    members: List<MergeMember?>,
+    placed: List<DisplayRect>?,
+    relaxed: Boolean,
+): MergeProblem? {
     val kinds = members.filterNotNull().map { it.kind }.distinct()
     return when {
         tileCount < 2 -> MergeProblem.TOO_FEW
         placed == null -> MergeProblem.NOT_FOLLOWING
+        relaxed -> null
         kinds.size > 1 -> MergeProblem.MIXED_KINDS
         kinds.single() == MergeKind.REAL_DISPLAY && spanProblem(placed) != null -> MergeProblem.NOT_A_RECTANGLE
         else -> null

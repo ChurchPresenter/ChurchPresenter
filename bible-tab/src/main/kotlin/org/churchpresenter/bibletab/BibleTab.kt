@@ -78,6 +78,11 @@ fun BibleTab(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = {},
     /** Opens the Bible settings page, from the button shown while no primary Bible is chosen. */
     onOpenBibleSettings: () -> Unit = {},
+    /**
+     * Opens the verse fixer on the Bible whose file is at the path given, from the damaged-verses
+     * banner's Fix now; null leaves that button out.
+     */
+    onFixDamagedVerses: ((path: String) -> Unit)? = null,
     onAddToSchedule: ((
         bookName: String,
         chapter: Int,
@@ -141,7 +146,8 @@ fun BibleTab(
     // on each recomposition.
     val onVerseWentLiveState = rememberUpdatedState(onVerseWentLive)
     val tab = remember(
-        states, appSettings, onSettingsChange, onOpenBibleSettings, onAddToSchedule, onVerseSelected,
+        states, appSettings, onSettingsChange, onOpenBibleSettings, onFixDamagedVerses, onAddToSchedule,
+        onVerseSelected,
         onInstanceLinkSendVerse,
         onInstanceLinkSendBibleHold, onPresenting, bibleOutput, verseStatistics, verseSequenceLog, sttManager,
         engineStatus, focusRequester, crossRefs, live, ui, widths, displayedVersesState, currentIsPresentingState,
@@ -152,6 +158,7 @@ fun BibleTab(
             appSettings = appSettings,
             onSettingsChange = onSettingsChange,
             onOpenBibleSettings = onOpenBibleSettings,
+            onFixDamagedVerses = onFixDamagedVerses,
             onAddToSchedule = onAddToSchedule,
             onVerseSelected = onVerseSelected,
             onInstanceLinkSendVerse = onInstanceLinkSendVerse,

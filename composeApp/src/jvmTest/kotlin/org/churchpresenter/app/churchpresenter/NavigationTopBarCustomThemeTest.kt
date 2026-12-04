@@ -35,7 +35,7 @@ class NavigationTopBarCustomThemeTest {
             waitForIdle()
 
             val presets = ThemeMode.entries.count { it != ThemeMode.CUSTOM }
-            val custom = menuBar.captured.getMenu(4).getItem(presets + 1) as JRadioButtonMenuItem
+            val custom = menuBar.captured.getMenu(2).getItem(presets + 1) as JRadioButtonMenuItem
             assertFalse(custom.isSelected)
             custom.doClick(0)
         }

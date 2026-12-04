@@ -489,6 +489,7 @@ private fun ApplicationScope.ChurchPresenterApp(
         val tunnelStatus by companionServer.tunnelManager.status.collectAsState()
         val tunnelUrl by companionServer.tunnelManager.tunnelUrl.collectAsState()
         CompanionServerWiring(tunnelStatus)
+        WallFeatureEffect()
         VirtualOutputs(effectiveAppSettings)
         StartupEffect()
         SignageEffect()

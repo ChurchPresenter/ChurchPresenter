@@ -49,6 +49,7 @@ import org.churchpresenter.settings.MergeTile
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.WallFeature
 import org.churchpresenter.settings.mergeMember
 import org.churchpresenter.settings.resolveMerge
 import org.churchpresenter.settings.sideBySide
@@ -92,6 +93,8 @@ internal fun mergeCandidates(
     deckLinkSize: (Int) -> Pair<Int, Int>? = { null },
 ): List<MergeMember> {
     val mine = tiles.filter { it.profileId == profile.id }.mapNotNull { proj.mergeMember(it.key, deckLinkSize) }
+    // A free layout takes outputs of every kind; see OutputMerge.relaxed.
+    if (WallFeature.enabled && profile.merge?.relaxed == true) return mine
     val merged = profile.merge?.tiles?.firstOrNull()?.let { t -> mine.firstOrNull { it.output == t.output }?.kind }
     val kind = merged ?: mine.groupBy { it.kind }.maxByOrNull { it.value.size }?.key ?: return emptyList()
     return mine.filter { it.kind == kind }
@@ -144,7 +147,7 @@ internal fun ProfileMergeCard(
         }
         val (resolved, problem) = proj.resolveMerge(profile, deckLinkSize)
         val kind = candidates.firstOrNull()?.kind
-        val placeable = kind != null && kind != MergeKind.REAL_DISPLAY
+        val placeable = candidates.any { it.kind != MergeKind.REAL_DISPLAY }
         val sizes = candidates.associate { it.output to (it.width to it.height) }
         val latestMerge by rememberUpdatedState(merge)
         SettingsWideRow {
@@ -178,7 +181,7 @@ internal fun ProfileMergeCard(
                     )
                 },
             ) {
-                if (tile != null && placeable) {
+                if (tile != null && member.kind != MergeKind.REAL_DISPLAY) {
                     RowNumberField(
                         value = tile.x,
                         onValueChange = { onMergeChange(merge.moved(member.output, it, tile.y)) },
@@ -213,6 +216,28 @@ internal fun ProfileMergeCard(
             }
         }
     }
+    if (merge != null && WallFeature.enabled) MergeWall(merge, candidates, labels, onMergeChange)
+}
+
+/** The video wall editor under the merge card, for the members [candidates] that are in [merge]. */
+@Composable
+private fun MergeWall(
+    merge: OutputMerge,
+    candidates: List<MergeMember>,
+    labels: Map<String, String>,
+    onMergeChange: (OutputMerge?) -> Unit,
+) {
+    val infos = merge.tiles.mapNotNull { t ->
+        candidates.firstOrNull { it.output == t.output }
+            ?.let { WallTileInfo(t.output, labels[t.output] ?: t.output, it.width, it.height) }
+    }
+    WallCard(
+        merge = merge,
+        tiles = infos,
+        kind = candidates.firstOrNull()?.kind,
+        onDetect = { onMergeChange(merge.copy(tiles = startedMerge(candidates).tiles)) },
+        onChange = onMergeChange,
+    )
 }
 
 /** The merged picture's size, or why it cannot be drawn, in the error colour. */

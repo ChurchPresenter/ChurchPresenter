@@ -157,10 +157,12 @@ internal fun EditorIconButton(
     tint: Color = editorColors().dim,
     size: Dp = 30.dp,
     iconSize: Dp = 14.dp,
+    enabled: Boolean = true,
 ) {
     val colors = editorColors()
     val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
+    val hoveredNow by interaction.collectIsHoveredAsState()
+    val hovered = hoveredNow && enabled
     val shape = AppTheme.shapes.m
     Box(
         modifier = modifier
@@ -168,12 +170,16 @@ internal fun EditorIconButton(
             .size(size)
             .clip(shape)
             .background(if (hovered) colors.hover else Color.Transparent)
-            .hoverable(interaction)
-            .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
+            .hoverable(interaction, enabled)
+            .clickable(
+                enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null,
+                onClick = onClick,
+            )
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painter, contentDescription = null, tint = if (hovered) colors.ink else tint,
+        val ink = if (hovered) colors.ink else tint
+        Icon(painter, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
             modifier = Modifier.size(iconSize))
     }
 }
