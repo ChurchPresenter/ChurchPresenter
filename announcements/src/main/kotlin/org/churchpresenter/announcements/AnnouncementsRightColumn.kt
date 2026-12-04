@@ -160,7 +160,7 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
                 .aspectRatio(previewOutput.size.aspectRatio, matchHeightConstraintsFirst = true)
                 .testTag(ANNOUNCEMENTS_PREVIEW_TAG)
                 .clip(AppShape(4.dp))
-                .background(AppTheme.colors.screen)
+                .background(AppTheme.colors.projector)
                 .border(
                     BorderStroke(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f)),
                     AppShape(4.dp)

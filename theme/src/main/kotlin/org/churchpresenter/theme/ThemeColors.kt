@@ -102,6 +102,9 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     /** Whether this is one of the dark themes. */
     val isDark get() = isDarkScheme(scheme)
 
+    /** True black, as a projector with nothing on it: behind a preview of an output. */
+    val projector get() = Color.Black
+
     /** White in every theme: lifts a fill toward light, and reads on a strong one. */
     val shine get() = Color.White
 

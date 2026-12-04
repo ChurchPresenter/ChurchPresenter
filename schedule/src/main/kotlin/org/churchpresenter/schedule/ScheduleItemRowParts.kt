@@ -133,7 +133,7 @@ private fun ScheduleRowThumbnail(
             .testTag(SCHEDULE_ROW_THUMBNAIL_TAG)
             .size(width, width / THUMBNAIL_ASPECT)
             .clip(AppShape(5.dp))
-            .background(AppTheme.colors.screen)
+            .background(AppTheme.colors.projector)
             .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppShape(5.dp))
     ) {
         Image(

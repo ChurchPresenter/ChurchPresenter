@@ -300,7 +300,7 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 modifier = Modifier
                     .aspectRatio(previewOutput.size.aspectRatio)
                     .testTag(LOWER_THIRD_PREVIEW_TAG)
-                    .background(AppTheme.colors.screen, AppShape(8.dp))
+                    .background(AppTheme.colors.projector, AppShape(8.dp))
                     .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
                 contentAlignment = Alignment.Center
             ) {

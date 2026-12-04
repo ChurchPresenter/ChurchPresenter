@@ -356,7 +356,7 @@ private fun MediaTabScope.MediaOutputPreview(
         Box(
             modifier = Modifier
                 .aspectRatio(previewOutput.size.aspectRatio)
-                .background(AppTheme.colors.screen, AppShape(8.dp))
+                .background(AppTheme.colors.projector, AppShape(8.dp))
                 .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
             contentAlignment = Alignment.Center
         ) {
