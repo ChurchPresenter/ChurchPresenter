@@ -1,5 +1,7 @@
 package org.churchpresenter.web.tabs
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -8,25 +10,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -68,9 +65,6 @@ import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.sharedui.composables.searchBarCard
 
 /** The top card: the toolbar, the bookmarks, and while live, the live bar and typing to the page. */
@@ -155,61 +149,28 @@ private fun WebTabScope.WebToolbar() {
 
 @Composable
 private fun WebTabScope.WebUrlBar(modifier: Modifier) {
-    Row(
-        modifier = modifier
-            .height(42.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_web),
-            contentDescription = null,
-            modifier = Modifier.padding(start = 11.dp).size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 8.dp)
-        ) {
-            BasicTextField(
-                value = urlInput,
-                onValueChange = { urlInput = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onKeyEvent { event ->
-                        val submit = event.type == KeyEventType.KeyUp && event.key == Key.Enter
-                        if (submit) submitUrl()
-                        submit
-                    },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                decorationBox = { innerTextField ->
-                    if (urlInput.isEmpty()) {
-                        Text(
-                            text = stringResource(Res.string.web_url_hint),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1
-                        )
-                    }
-                    innerTextField()
-                }
-            )
-        }
-        if (urlInput.isNotEmpty() && urlInput != "https://") {
-            IconButton(
-                icon = painterResource(IconRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.web_clear_url),
-                onClick = { urlInput = "" },
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        }
-    }
+    TextField(
+        value = urlInput,
+        onValueChange = { urlInput = it },
+        modifier = modifier.onKeyEvent { event ->
+            val submit = event.type == KeyEventType.KeyUp && event.key == Key.Enter
+            if (submit) submitUrl()
+            submit
+        },
+        leadingIcon = painterResource(IconRes.drawable.ic_web),
+        placeholder = stringResource(Res.string.web_url_hint),
+        trailing = {
+            if (urlInput.isNotEmpty() && urlInput != "https://") {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.web_clear_url),
+                    onClick = { urlInput = "" },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            }
+        },
+    )
 }
 
 /** Bookmark, Add to Schedule and Go Live. */
@@ -348,52 +309,27 @@ private fun WebTabScope.WebTypeToPage() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(42.dp)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .hoverTint(AppShape(8.dp)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                BasicTextField(
-                    value = typeBuffer,
-                    onValueChange = { typeToPage(it) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .onKeyEvent { event ->
-                            val submit = event.type == KeyEventType.KeyDown && event.key == Key.Enter
-                            if (submit) submitTypeToPage()
-                            submit
-                        },
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface
-                    ),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    decorationBox = { innerTextField ->
-                        if (typeBuffer.isEmpty()) {
-                            Text(
-                                text = stringResource(Res.string.web_type_to_page_placeholder),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                maxLines = 1
-                            )
-                        }
-                        innerTextField()
-                    }
-                )
-            }
-            if (typeBuffer.isNotEmpty()) {
-                IconButton(
-                    icon = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.web_clear_typed_text),
-                    onClick = { typeBuffer = "" },
-                    hierarchy = ButtonHierarchy.Tertiary,
-                )
-            }
-        }
+        TextField(
+            value = typeBuffer,
+            onValueChange = { typeToPage(it) },
+            modifier = Modifier.weight(1f).onKeyEvent { event ->
+                val submit = event.type == KeyEventType.KeyDown && event.key == Key.Enter
+                if (submit) submitTypeToPage()
+                submit
+            },
+            placeholder = stringResource(Res.string.web_type_to_page_placeholder),
+            trailing = {
+                if (typeBuffer.isNotEmpty()) {
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.web_clear_typed_text),
+                        onClick = { typeBuffer = "" },
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
+                }
+            },
+        )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_cast),
             text = stringResource(Res.string.web_focus_first_input),
