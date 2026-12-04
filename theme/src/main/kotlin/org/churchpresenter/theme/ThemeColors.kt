@@ -8,6 +8,9 @@ import androidx.compose.ui.graphics.Color
 private val OutputScreen = Color(0xFF0B0C0E)
 private val OnOutputScreen = Color(0xFFFFFFFF)
 
+private val CheckerLight = Color(0xFF8C8C8C)
+private val CheckerDark = Color(0xFF6B6B6B)
+
 private val DiffAddedFill = Color(0xFF1B3A2A)
 private val DiffAddedInk = Color(0xFF7EE2A8)
 private val DiffRemovedFill = Color(0xFF3A1B1B)
@@ -92,6 +95,7 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val adjustHandle get() = semantic.adjustHandle
     val onAdjustHandle get() = semantic.onAdjustHandle
     val adjustAccent get() = semantic.adjustAccent
+    val onAdjustAccent get() = semantic.onAdjustAccent
 
     val song get() = semantic.contentSongs
     val bible get() = semantic.contentBible
@@ -119,6 +123,10 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
 
     /** White in every theme: lifts a fill toward light, and reads on a strong one. */
     val shine get() = Color.White
+
+    /** The squares behind a preview of a transparent background, the same in every theme. */
+    val checkerLight get() = CheckerLight
+    val checkerDark get() = CheckerDark
 
     /** Lines of a comparison: put in and taken out, with the ink on each. */
     val diffAddedFill get() = DiffAddedFill
