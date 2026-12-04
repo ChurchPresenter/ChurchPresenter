@@ -1,8 +1,11 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.strings.generated.resources.helper_teaser_dismiss
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.layout.Row
@@ -278,14 +281,15 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
                     fontWeight = FontWeight.Bold,
                 )
                 NoticeCaption(caption, Modifier.padding(start = 8.dp).weight(1f))
-                IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp).testTag("helper.teaserDismiss")) {
-                    Icon(
-                        Icons.Filled.Close,
-                        contentDescription = stringResource(Res.string.helper_teaser_dismiss),
-                        modifier = Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                IconButton(
+                    icon = Icons.Filled.Close,
+                    contentDescription = stringResource(Res.string.helper_teaser_dismiss),
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag("helper.teaserDismiss"),
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
             Text(
                 text.resolve(),
