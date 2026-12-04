@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -65,6 +64,7 @@ import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.ScanningRow
+import org.churchpresenter.theme.AppTheme
 
 /** [ActionIconButton]'s own default size, which the reorder buttons take and their gaps stand in for. */
 private val REORDER_BUTTON_SIZE = 34.dp
@@ -104,7 +104,7 @@ fun BibleSettingsTab(
 
     val scrollState = rememberScrollState()
     Box(
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp),
+        modifier = Modifier.fillMaxSize().background(AppTheme.colors.surfaceVariant).padding(14.dp),
     ) {
         Box(modifier = Modifier.widthIn(max = 420.dp).fillMaxSize()) {
             Column(
@@ -124,8 +124,8 @@ fun BibleSettingsTab(
                 )
                 Text(
                     text = stringResource(Res.string.book_names_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
                 MiscellaneousSection(settings, onSettingsChange)
@@ -157,8 +157,8 @@ private fun TranslationsSection(
         headerTrailing = {
             Text(
                 text = translations.size.toString(),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = 10.dp),
             )
         },

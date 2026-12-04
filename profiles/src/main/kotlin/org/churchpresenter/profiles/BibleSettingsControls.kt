@@ -3,12 +3,12 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A control under its own small caption, which is how every cell of the typography grid is built.
@@ -32,8 +32,8 @@ internal fun ControlColumn(
         if (!labelInsideControl) {
             Text(
                 text = label.removeSuffix(":"),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

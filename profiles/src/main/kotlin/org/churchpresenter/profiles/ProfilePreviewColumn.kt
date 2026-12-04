@@ -20,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,7 +30,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_live_none
 import org.churchpresenter.strings.generated.resources.profile_live_on
@@ -42,6 +40,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The preview column's width: a 400dp picture and its padding. */
 private val PREVIEW_COLUMN_WIDTH = 440.dp
@@ -116,7 +115,7 @@ internal fun ProfilePreviewColumn(
                                 .fillMaxWidth()
                                 .aspectRatio(output.aspectRatio)
                                 .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp)),
+                                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
                         )
                     } else {
                         CustomizeStagePanel(
@@ -134,7 +133,8 @@ internal fun ProfilePreviewColumn(
                 }
             }
             if (pane != null) {
-                Text(text = previewNote(pane, draft, profile), fontSize = 11.sp, color = palette.faintText)
+                Text(text = previewNote(pane, draft, profile), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    color = palette.faintText)
             }
             underPreview()
             contextCard()
@@ -169,7 +169,7 @@ private fun LiveOnCard(usedBy: List<String>, onOpenOutputs: () -> Unit) {
             Icon(
                 Icons.Filled.Tv,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),
             )
             Text(
@@ -178,9 +178,9 @@ private fun LiveOnCard(usedBy: List<String>, onOpenOutputs: () -> Unit) {
                 } else {
                     stringResource(Res.string.profile_live_on, usedBy.joinToString(", "))
                 },
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = if (usedBy.isEmpty()) FontWeight.Normal else FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
             LinkText(stringResource(Res.string.profile_outputs_group), onOpenOutputs)

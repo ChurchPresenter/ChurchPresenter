@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,6 +20,7 @@ import org.churchpresenter.strings.generated.resources.element_offset_x
 import org.churchpresenter.strings.generated.resources.element_offset_y
 import org.churchpresenter.settings.ElementOffset
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The rows the category strips are built from: margins, motion, the content region, and the caption
@@ -90,11 +90,11 @@ internal fun StripRow(label: String, content: @Composable () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
-            fontSize = STRIP_CAPTION_SIZE,
+            fontSize = AppTheme.typography.overline.fontSize,
             letterSpacing = STRIP_CAPTION_TRACKING,
-            color = MaterialTheme.colorScheme.tertiary,
+            color = AppTheme.colors.tertiary,
             modifier = Modifier.width(STRIP_CAPTION_WIDTH),
         )
         FlowRow(
@@ -128,5 +128,4 @@ private val MARGIN_FIELD_WIDTH = 76.dp
  * the column has 402 inside its padding, so anything up to 82 here still keeps them on one line.
  */
 private val STRIP_CAPTION_WIDTH = 72.dp
-private val STRIP_CAPTION_SIZE = 10.sp
 private val STRIP_CAPTION_TRACKING = 0.9.sp

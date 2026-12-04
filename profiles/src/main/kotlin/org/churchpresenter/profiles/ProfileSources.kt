@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The pieces the Profiles tab's Sources row is built from: the closed field both sources draw, and
@@ -116,23 +116,23 @@ internal fun SourceField(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Column(modifier = Modifier.weight(1f).alpha(if (dimmed) OFF_ALPHA else 1f)) {
                 Text(
                     text = value,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (sub.isNotEmpty()) {
                     Text(
                         text = sub,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                     )
                 }

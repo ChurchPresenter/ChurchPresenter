@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import org.churchpresenter.presenter.textOnly
 import org.churchpresenter.presenter.wholeOutputRegion
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -36,6 +35,7 @@ import org.churchpresenter.presenter.LocalTransparentBlanking
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The song number the sample slide carries, chosen to be three digits like a real songbook. */
 private const val SAMPLE_SONG_NUMBER = 427
@@ -101,7 +101,7 @@ internal fun SongPreviewPanel(
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
             .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp)),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
     ) {
         background()
         ScaledPresenterBox(output) {

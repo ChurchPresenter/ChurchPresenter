@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,7 +27,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_merge_caption
 import org.churchpresenter.strings.generated.resources.profile_merge_mac_note
@@ -60,6 +58,7 @@ import kotlin.math.roundToInt
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private val MAP_HEIGHT = 120.dp
 
@@ -159,7 +158,8 @@ internal fun ProfileMergeCard(
                 else -> null
             }
             if (note != null) {
-                Text(stringResource(note), fontSize = 11.sp, color = profilesPalette().faintText)
+                Text(stringResource(note), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    color = profilesPalette().faintText)
             }
         }
         candidates.forEach { member ->
@@ -226,9 +226,9 @@ private fun MergeStatus(size: Pair<Int, Int>?, problem: MergeProblem?) {
             MergeProblem.NOT_FOLLOWING -> stringResource(Res.string.profile_merge_not_following)
             MergeProblem.NOT_A_RECTANGLE -> stringResource(Res.string.profile_merge_not_rectangle)
         },
-        fontSize = 12.sp,
+        fontSize = AppTheme.typography.caption.fontSize,
         fontWeight = if (problem == null) FontWeight.SemiBold else FontWeight.Normal,
-        color = if (problem == null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+        color = if (problem == null) AppTheme.colors.onSurface else AppTheme.colors.error,
     )
 }
 
@@ -284,10 +284,10 @@ private fun MergeMap(
     val minY = rects.minOf { it.first.y }
     val spanW = rects.maxOf { it.first.x + it.second.first } - minX
     val spanH = rects.maxOf { it.first.y + it.second.second } - minY
-    val fill = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-    val line = MaterialTheme.colorScheme.primary
+    val fill = AppTheme.colors.primary.copy(alpha = 0.25f)
+    val line = AppTheme.colors.primary
     val latest by rememberUpdatedState(merge)
-    val textColor = MaterialTheme.colorScheme.onSurface
+    val textColor = AppTheme.colors.onSurface
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -337,7 +337,7 @@ private fun MergeMap(
         // Labels in order under the map; the map itself stays a plain drawing.
         Text(
             text = rects.joinToString("  ·  ") { (t, _) -> labels[t.output] ?: t.output },
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             color = textColor,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),

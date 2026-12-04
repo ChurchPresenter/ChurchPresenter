@@ -26,7 +26,6 @@ import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
@@ -65,6 +64,7 @@ import org.churchpresenter.strings.generated.resources.song_background_preset_ci
 import org.churchpresenter.strings.generated.resources.song_background_preset_legible
 import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.song_background_preset_soft
+import org.churchpresenter.theme.AppTheme
 
 internal const val SONG_BACKGROUND_PANEL_TAG = "song_background_panel"
 
@@ -201,8 +201,8 @@ internal fun SongBackgroundPanel(
             // A click inside the panel must not reach the dismiss handler outside it.
             .pointerInput(Unit) { detectTapGestures { } },
         shape = AppShape(13.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        color = AppTheme.colors.surfaceContainer,
+        border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
         shadowElevation = 16.dp,
     ) {
         Column(Modifier.fillMaxWidth()) {
@@ -220,10 +220,10 @@ internal fun SongBackgroundPanel(
                 onDismiss = onDismiss,
             )
             if (scopes.size > 1) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 ScopeRow(scopes = scopes, scopeIndex = scopeIndex, onScopeChange = onScopeChange)
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Row(Modifier.weight(1f).fillMaxWidth()) {
                 SongBackgroundLibrary(
                     swatchAspect = stageAspect,
@@ -232,7 +232,7 @@ internal fun SongBackgroundPanel(
                     modifier = Modifier.weight(1f).fillMaxHeight()
                         .alpha(if (current.isCustom || !inheritable) 1f else INHERIT_ALPHA),
                 )
-                VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                VerticalDivider(color = AppTheme.colors.outlineVariant)
                 SongBackgroundLookColumn(
                     background = current,
                     sampleLine = sampleLine,
@@ -243,7 +243,7 @@ internal fun SongBackgroundPanel(
                 )
             }
             if (footer != null) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 footer()
             }
         }
@@ -260,18 +260,18 @@ internal fun SongBackgroundPanel(
 private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Text(
             text = stringResource(Res.string.song_background_applies_to).uppercase(),
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.05.sp,
             maxLines = 1,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Dropdown(
             entries = scopes.mapIndexed { index, name -> index.toString() to name }.map {
@@ -295,18 +295,18 @@ private fun PanelHeader(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(AppTheme.colors.surfaceContainerHigh)
             .padding(start = 12.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Text(
             text = stringResource(Res.string.background).uppercase(),
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.05.sp,
             maxLines = 1,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (allowInherit) {
             SegmentedRow {
@@ -333,7 +333,7 @@ private fun PanelHeader(
                 painter = painterResource(IconRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.close),
                 modifier = Modifier.size(11.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = AppTheme.colors.onSurfaceVariant,
             )
         }
     }

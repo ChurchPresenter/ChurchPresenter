@@ -16,7 +16,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_create_linked_sub
 import org.churchpresenter.strings.generated.resources.profile_group_linking
@@ -40,6 +39,7 @@ import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProfileSection
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val MASTER_PICKER_WIDTH = 220.dp
 
@@ -69,7 +69,7 @@ internal fun LinkingGroup(link: ProfileLink, candidates: List<OutputProfile>, ac
             link.followers.isNotEmpty() -> SettingsWideRow {
                 Text(
                     stringResource(Res.string.profile_linking_master, joinFollowers(link)),
-                    fontSize = 13.sp,
+                    fontSize = AppTheme.typography.label.fontSize,
                 )
             }
             candidates.isEmpty() -> SettingsWideRow { LinkingNote(stringResource(Res.string.profile_link_no_master)) }
@@ -125,7 +125,7 @@ private fun SectionMasterRows(
     actions: ProfileLinkActions,
 ) {
     SettingsWideRow {
-        Text(stringResource(Res.string.profile_link_sections), fontSize = 13.sp)
+        Text(stringResource(Res.string.profile_link_sections), fontSize = AppTheme.typography.label.fontSize)
         LinkingNote(stringResource(Res.string.profile_link_sections_sub, main.displayName()))
     }
     val options = listOf(main.id to stringResource(Res.string.profile_section_main, main.displayName())) +
@@ -160,7 +160,7 @@ internal fun CreateLinkedAction(onCreate: () -> Unit) {
 
 @Composable
 private fun LinkingNote(text: String) {
-    Text(text, fontSize = 12.sp, color = profilesPalette().faintText)
+    Text(text, fontSize = AppTheme.typography.caption.fontSize, color = profilesPalette().faintText)
 }
 
 /** Test handle for the master picker. */

@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -13,6 +12,7 @@ import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.SongSettings
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Whether Auto fits each slide on its own on [lowerThird]'s output, rather than the whole song. */
 internal fun SongSettings.autoFitEachSlide(lowerThird: Boolean): Boolean =
@@ -47,7 +47,7 @@ internal fun AutoFitScopeControl(eachSlide: Boolean, onEachSlideChange: (Boolean
             onValueChange = onEachSlideChange,
             buttonWidth = SCOPE_BUTTON_WIDTH,
             buttonHeight = 30.dp,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             modifier = Modifier.testTag(AUTO_FIT_SCOPE_TAG),
         )
     }

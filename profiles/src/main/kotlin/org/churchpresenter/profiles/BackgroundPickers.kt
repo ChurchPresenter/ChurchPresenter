@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
 import org.churchpresenter.canvas.CenteredGlyphLine
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,6 +58,7 @@ import java.io.File
 import java.io.IOException
 import javax.imageio.ImageIO
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 // ── The quick tray's shelf ───────────────────────────────────────────────────────────────────
 
@@ -202,17 +202,17 @@ private fun AtemUploadIconButton(
                     .align(Alignment.BottomEnd)
                     .padding(bottom = 4.dp, end = 4.dp)
                     .size(12.dp)
-                    .background(MaterialTheme.colorScheme.primary, CircleShape),
+                    .background(AppTheme.colors.primary, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = badge,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 9.sp,
+                    style = AppTheme.typography.captionSmall.copy(
+                        fontSize = AppTheme.typography.micro.fontSize,
                         lineHeight = 9.sp,
                         lineHeightStyle = CenteredGlyphLine,
                     ),
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = AppTheme.colors.onPrimary,
                     textAlign = TextAlign.Center,
                 )
             }

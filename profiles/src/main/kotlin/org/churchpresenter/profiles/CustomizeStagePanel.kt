@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -27,6 +26,7 @@ import org.churchpresenter.settings.StageMonitorLayout
 import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The 16:9 stage beside the Customize dialog's controls — what this output will actually draw.
@@ -250,7 +250,7 @@ private fun StageFrame(output: PreviewOutputSize, content: @Composable () -> Uni
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
             .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp)),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
         content = { content() },
     )
 }
@@ -264,7 +264,7 @@ private fun StageLayoutStage(layout: StageMonitorLayout, output: PreviewOutputSi
             .fillMaxWidth()
             .aspectRatio(output.aspectRatio)
             .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp))
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp))
             .padding(6.dp),
     ) {
         LayoutMiniature(layout, Modifier.fillMaxSize())

@@ -1,12 +1,11 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import org.churchpresenter.theme.isDarkScheme
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The layers the Profiles tab is built from, read off the theme's own roles so all thirteen themes
@@ -34,9 +33,9 @@ internal data class ProfilesPalette(
 @Composable
 @ReadOnlyComposable
 internal fun profilesPalette(): ProfilesPalette {
-    val scheme = MaterialTheme.colorScheme
-    val dark = isDarkScheme(scheme)
-    val card = lerp(scheme.surfaceContainer, Color.White, if (dark) CARD_LIFT_DARK else 1f)
+    val scheme = AppTheme.colors
+    val dark = scheme.isDark
+    val card = lerp(scheme.surfaceContainer, AppTheme.colors.shine, if (dark) CARD_LIFT_DARK else 1f)
     return ProfilesPalette(
         rail = scheme.background,
         sections = scheme.surface,

@@ -2,7 +2,6 @@ package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_above_band_caption
 import org.churchpresenter.strings.generated.resources.bible_letter_spacing
@@ -100,6 +98,7 @@ import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import org.churchpresenter.theme.AppTheme
 
 /** The rows every text page has. */
 private val TEXT_ROWS = listOf(
@@ -217,8 +216,8 @@ internal fun StandaloneContextCard(onOpenGeneral: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(Res.string.profile_context_standalone),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
             )
             LinkText(stringResource(Res.string.profile_nav_general), onOpenGeneral)

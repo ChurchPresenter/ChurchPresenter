@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,6 +59,7 @@ import org.churchpresenter.settings.StageMonitorZone
 import org.churchpresenter.settings.toStyleZone
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.getValue
+import org.churchpresenter.theme.AppTheme
 
 private const val BEZEL_ALPHA = 0.38f
 private const val CELL_ALPHA = 0.40f
@@ -101,7 +101,7 @@ internal fun LayoutMiniature(
     variant: StageMonitorLayout,
     modifier: Modifier = Modifier,
     /** The zones' color: white, or the accent on the chosen layout's card. */
-    zoneColor: Color = Color.White.copy(alpha = CELL_ALPHA),
+    zoneColor: Color = AppTheme.colors.shine.copy(alpha = CELL_ALPHA),
 ) {
     Column(
         modifier = modifier.padding(3.dp),
@@ -169,4 +169,4 @@ internal fun metronomePositionLabel(position: MetronomePosition): String = when 
 /** A bezel that stays visible against the settings surface in both themes. */
 @Composable
 internal fun stageMonitorBezelColor(): Color =
-    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = BEZEL_ALPHA)
+    AppTheme.colors.onSurfaceVariant.copy(alpha = BEZEL_ALPHA)

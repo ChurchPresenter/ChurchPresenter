@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Videocam
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +40,7 @@ import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import kotlin.math.ceil
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Draws a [BackgroundConfig] as far as a still tile can — the color, the gradient or the picture,
@@ -115,7 +115,7 @@ internal fun BackgroundConfigFill(
         }
         // The dim wash the presenter lays over every drawn background, never over a transparent one.
         if (config.dim > 0 && config.backgroundType != Constants.BACKGROUND_TRANSPARENT) {
-            Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = config.dim / PERCENT)))
+            Box(Modifier.matchParentSize().background(AppTheme.colors.projector.copy(alpha = config.dim / PERCENT)))
         }
     }
 }
@@ -152,7 +152,7 @@ private fun StillFill(
         when {
             shot != null -> Image(shot, null, contentScale = ContentScale.Crop, modifier = modifier.fillMaxSize())
             glyph -> GlyphFill(modifier, icon)
-            else -> Box(modifier.fillMaxSize().background(Color.Black))
+            else -> Box(modifier.fillMaxSize().background(AppTheme.colors.projector))
         }
     }
 }
@@ -160,12 +160,12 @@ private fun StillFill(
 /** Black with [icon] in the middle: a background the tile deliberately does not draw. */
 @Composable
 private fun GlyphFill(modifier: Modifier, icon: ImageVector) {
-    Box(modifier.fillMaxSize().background(Color.Black), Alignment.Center) {
+    Box(modifier.fillMaxSize().background(AppTheme.colors.projector), Alignment.Center) {
         Icon(
             imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(GLYPH_SIZE),
-            tint = Color.White.copy(alpha = VIDEO_GLYPH_ALPHA),
+            tint = AppTheme.colors.shine.copy(alpha = VIDEO_GLYPH_ALPHA),
         )
     }
 }
@@ -183,8 +183,8 @@ internal fun CheckerboardFill(
     /** The two squares' colours; the theme's surfaces when not given. */
     colors: Pair<Color, Color>? = null,
 ) {
-    val light = colors?.first ?: MaterialTheme.colorScheme.surfaceContainer
-    val dark = colors?.second ?: MaterialTheme.colorScheme.surfaceContainerHigh
+    val light = colors?.first ?: AppTheme.colors.surfaceContainer
+    val dark = colors?.second ?: AppTheme.colors.surfaceContainerHigh
     val density = LocalDensity.current
     val step = with(density) { square.toPx() }
     Canvas(modifier) {

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -29,6 +28,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun FileImagePicker(
@@ -66,12 +66,12 @@ fun FileImagePicker(
                 }
             }
             .background(
-                color = MaterialTheme.colorScheme.surface,
+                color = AppTheme.colors.surface,
                 shape = AppShape(4.dp)
             )
             .border(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.outline,
+                color = AppTheme.colors.outline,
                 shape = AppShape(4.dp)
             )
             .padding(horizontal = 12.dp),
@@ -84,11 +84,11 @@ fun FileImagePicker(
             } else {
                 imagePath.substringAfterLast('/').substringAfterLast('\\')
             },
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = if (imagePath.isEmpty())
-                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                AppTheme.colors.onSurface.copy(alpha = 0.6f)
             else
-                MaterialTheme.colorScheme.onSurface,
+                AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
@@ -96,7 +96,7 @@ fun FileImagePicker(
         Icon(
             painter = painterResource(IconRes.drawable.ic_folder),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary
+            tint = AppTheme.colors.primary
         )
     }
 }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -24,6 +23,7 @@ import org.churchpresenter.strings.generated.resources.bible_row_warning_tooltip
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 /** The warning mark's size; the row reserves this much room for it while any Bible in the stack shows one. */
 internal val DamagedMarkSize: Dp = 18.dp
@@ -56,14 +56,14 @@ internal fun DamagedVersesMark(count: Int) {
     ConditionalTooltipArea(
         tooltip = {
             Panel(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp,
             ) {
                 Text(
                     text = stringResource(Res.string.bible_row_warning_tooltip, count),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
@@ -72,7 +72,7 @@ internal fun DamagedVersesMark(count: Int) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_warning),
             contentDescription = stringResource(Res.string.bible_row_warning_tooltip, count),
-            tint = MaterialTheme.colorScheme.tertiary,
+            tint = AppTheme.colors.tertiary,
             modifier = Modifier.size(DamagedMarkSize),
         )
     }

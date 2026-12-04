@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,9 +20,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import java.awt.Cursor
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 private const val UNPICKED_ALPHA = 0.55f
 
@@ -46,7 +45,7 @@ internal fun Map<PresentedBlock, Rect>.frameOf(block: PresentedBlock, origin: Of
  */
 @Composable
 internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, scale: Float) {
-    val semantic = MaterialTheme.semantic
+    val semantic = AppTheme.colors
     // A lone block has nothing to be picked from -- unless the reference is, when the verse is, or
     // it can be moved, when it is the handle that moves it.
     val referencePicked = targets.reference?.picked == true
@@ -115,7 +114,7 @@ internal fun BlockGrips(
 private fun ReferenceHandle(reference: ReferenceTarget, frame: AdjustFrame, bounds: AdjustFrame, scale: Float) {
     var from by remember { mutableStateOf(reference.shift.value) }
     var room by remember { mutableStateOf(DragRoom.NONE) }
-    val accent = MaterialTheme.semantic.adjustAccent
+    val accent = AppTheme.colors.adjustAccent
     Box(
         Modifier
             .offset(frame.left, frame.top)

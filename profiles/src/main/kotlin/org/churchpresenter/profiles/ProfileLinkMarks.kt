@@ -15,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Link
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,7 +23,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_inherited_tooltip
 import org.churchpresenter.strings.generated.resources.canvas_layer_placement_in
@@ -35,8 +33,8 @@ import org.churchpresenter.strings.generated.resources.profile_value_on
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.ControlTooltip
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val INHERITED_ALPHA = 0.75f
 private val MASTER_VALUE_MAX = 140.dp
@@ -53,7 +51,7 @@ internal fun OverrideDot() {
     Box(
         Modifier
             .size(7.dp)
-            .background(MaterialTheme.semantic.override, CircleShape)
+            .background(AppTheme.colors.override, CircleShape)
             .testTag(OVERRIDE_DOT_TAG),
     )
 }
@@ -63,7 +61,7 @@ internal fun OverrideDot() {
 internal fun MasterValueText(masterName: String, value: String) {
     Text(
         text = stringResource(Res.string.canvas_layer_placement_in, masterName, value),
-        fontSize = 11.sp,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
         color = profilesPalette().faintText,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -87,9 +85,10 @@ internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
             Icons.AutoMirrored.Filled.Undo,
             contentDescription = null,
             modifier = Modifier.size(13.dp),
-            tint = MaterialTheme.semantic.override,
+            tint = AppTheme.colors.override,
         )
-        Text(stringResource(Res.string.profile_revert), fontSize = 11.sp, color = MaterialTheme.semantic.override)
+        Text(stringResource(Res.string.profile_revert), fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.override)
     }
 }
 
@@ -108,7 +107,7 @@ internal fun InheritedFrame(link: ProfileLink, paths: List<String>, control: @Co
     ) {
         Row(
             modifier = Modifier
-                .dashedBorder(MaterialTheme.semantic.inherited.copy(alpha = INHERITED_ALPHA), 8.dp)
+                .dashedBorder(AppTheme.colors.inherited.copy(alpha = INHERITED_ALPHA), 8.dp)
                 .padding(start = 6.dp, end = 3.dp, top = 3.dp, bottom = 3.dp)
                 .testTag(INHERITED_FRAME_TAG),
             verticalAlignment = Alignment.CenterVertically,
@@ -118,7 +117,7 @@ internal fun InheritedFrame(link: ProfileLink, paths: List<String>, control: @Co
                 Icons.Filled.Link,
                 contentDescription = null,
                 modifier = Modifier.size(12.dp),
-                tint = MaterialTheme.semantic.inherited,
+                tint = AppTheme.colors.inherited,
             )
             control()
         }

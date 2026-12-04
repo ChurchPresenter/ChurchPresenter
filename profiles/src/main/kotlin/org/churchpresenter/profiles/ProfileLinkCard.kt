@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LinkOff
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,7 +22,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.content_bible_translations_all
 import org.churchpresenter.strings.generated.resources.profile_default_value
@@ -49,6 +47,7 @@ import org.churchpresenter.settings.withDefaultAt
 import org.churchpresenter.settings.withValueAt
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** How many of a linked profile's changes the card lists before "Show N more". */
 private const val SHOWN_CHANGES = 6
@@ -85,7 +84,7 @@ internal fun LinkContextCard(
                     ) {
                         Text(
                             followerLabel(follower, link.profile.id),
-                            fontSize = 12.sp,
+                            fontSize = AppTheme.typography.caption.fontSize,
                             modifier = Modifier.weight(1f),
                         )
                         val changes = follower.changesFrom(link.profile.id)
@@ -126,8 +125,8 @@ private fun DefaultsCard(
         if (changes.isEmpty()) {
             Text(
                 stringResource(Res.string.profile_no_changes, defaults),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         val shown = if (expanded) changes else changes.take(SHOWN_CHANGES)
@@ -213,8 +212,8 @@ private fun DifferencesCard(
         if (changes.isEmpty()) {
             Text(
                 stringResource(Res.string.profile_no_changes, master.displayName()),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         val shown = if (expanded) changes else changes.take(SHOWN_CHANGES)
@@ -241,7 +240,8 @@ private fun DifferencesCard(
 @Composable
 private fun CardTitle(text: String, count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
+        Text(text, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f, fill = false))
         if (count > 0) ChangesChip(count, short = true)
     }
 }
@@ -271,7 +271,7 @@ private fun ChangeRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = label,
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -316,8 +316,8 @@ private fun InlineValue(
             )
             else -> Text(
                 value?.let { names.value(it, on, off) }.orEmpty(),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

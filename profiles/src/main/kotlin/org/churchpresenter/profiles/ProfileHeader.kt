@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.LinkOff
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,8 +44,8 @@ import org.churchpresenter.strings.generated.resources.profile_shown_on
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val BADGE_FILL_ALPHA = 0.16f
 
@@ -87,9 +86,9 @@ internal fun ProfilePageHeader(
                 ) {
                     Text(
                         text = stringResource(Res.string.profile_page_title, profile.displayName(), page.label()),
-                        fontSize = 20.sp,
+                        fontSize = AppTheme.typography.headline.fontSize,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false).testTag(PROFILE_PAGE_TITLE_TAG),
@@ -111,11 +110,11 @@ internal fun ProfilePageHeader(
                 ) {
                     linkState()
                 }
-                Text("|", fontSize = 12.sp, color = palette.faintText)
+                Text("|", fontSize = AppTheme.typography.caption.fontSize, color = palette.faintText)
                 Text(
                     stringResource(Res.string.profile_shown_on),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = AppTheme.typography.caption.fontSize,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 usedBy.forEach { OutputChip(it) }
                 AssignOutputChip(onAssignOutput)
@@ -157,10 +156,10 @@ internal fun HeaderLinkLine(icon: ImageVector, text: String) {
     Icon(
         icon,
         contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        tint = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.size(15.dp),
     )
-    Text(text, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+    Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant, maxLines = 1)
 }
 
 /** One output following the profile: a pill with a green dot. */
@@ -170,17 +169,17 @@ internal fun OutputChip(label: String) {
         modifier = Modifier
             .height(22.dp)
             .clip(AppShape(PILL_PERCENT))
-            .background(MaterialTheme.colorScheme.primaryContainer)
+            .background(AppTheme.colors.primaryContainer)
             .padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        Box(Modifier.size(6.dp).background(MaterialTheme.semantic.success, CircleShape))
+        Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
         Text(
             label,
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
         )
     }
@@ -192,7 +191,7 @@ private fun AssignOutputChip(onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .height(22.dp)
-            .dashedBorder(MaterialTheme.colorScheme.outline, 11.dp)
+            .dashedBorder(AppTheme.colors.outline, 11.dp)
             .clip(AppShape(PILL_PERCENT))
             .clickable(onClick = onClick)
             .testTag(ASSIGN_OUTPUT_TAG)
@@ -203,8 +202,8 @@ private fun AssignOutputChip(onClick: () -> Unit) {
         Icon(Icons.Filled.Add, contentDescription = null, tint = palette.faintText, modifier = Modifier.size(12.dp))
         Text(
             stringResource(Res.string.profile_assign_output),
-            fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -220,9 +219,9 @@ internal fun usageText(usedBy: List<String>): String =
 /** The colour a display mode is marked with, in the list and on its badge. */
 @Composable
 internal fun profileModeColor(displayMode: String): Color = when (shownDisplayMode(displayMode)) {
-    Constants.DISPLAY_MODE_STAGE_MONITOR -> MaterialTheme.semantic.success
-    Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL -> MaterialTheme.semantic.warning
-    else -> MaterialTheme.colorScheme.primary
+    Constants.DISPLAY_MODE_STAGE_MONITOR -> AppTheme.colors.success
+    Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL -> AppTheme.colors.warning
+    else -> AppTheme.colors.primary
 }
 
 /** FULL / LOWER 3RD / STAGE, tinted with the mode's own colour. */
@@ -236,7 +235,7 @@ internal fun ProfileModeBadge(displayMode: String) {
     }
     Text(
         text = label.uppercase(),
-        fontSize = 9.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 0.6.sp,
         color = color,
