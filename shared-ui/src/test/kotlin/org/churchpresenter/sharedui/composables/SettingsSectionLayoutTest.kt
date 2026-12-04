@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.strings.generated.resources.Res
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -123,5 +125,12 @@ class SettingsSectionLayoutTest {
         }
         val label = onNodeWithText("Loop", useUnmergedTree = true).fetchSemanticsNode()
         assertEquals((200 * density.density).toInt(), label.size.width)
+    }
+
+    @Test
+    fun `a setting row takes its label from a string resource`() = runComposeUiTest {
+        setContent { MaterialTheme { SettingRow(Res.string.clear) { Text("75%") } } }
+        onNodeWithText("Clear").assertExists()
+        onNodeWithText("75%").assertExists()
     }
 }

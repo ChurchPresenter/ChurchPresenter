@@ -60,6 +60,22 @@ class VerseEditingTest {
     }
 
     @Test
+    fun `Command Enter saves too, and Enter alone or an unchanged draft saves nothing`() = withEditor { _, _ ->
+        press("Edit verse 4")
+        draftField().performKeyInput { withKeyDown(Key.MetaLeft) { pressKey(Key.Enter) } }
+        waitForIdle()
+        draftField().assertExists()
+        draftField().performTextReplacement("Then answered Peter.")
+        draftField().performKeyInput { pressKey(Key.Enter) }
+        waitForIdle()
+        draftField().assertExists()
+        draftField().performTextReplacement("Then answered Peter.")
+        draftField().performKeyInput { withKeyDown(Key.MetaLeft) { pressKey(Key.Enter) } }
+        waitForIdle()
+        assertTrue(isShowing("Then answered Peter."))
+    }
+
+    @Test
     fun `a missing verse is typed into its gap`() = withEditor { _, _ ->
         click("Type verse 11")
         assertTrue(isShowing("Type verse 11 (missing in this Bible)"))
