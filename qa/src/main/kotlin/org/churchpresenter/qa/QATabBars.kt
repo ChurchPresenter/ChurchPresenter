@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -303,46 +305,23 @@ internal fun QATabScope.AddQuestionField() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(42.dp)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .hoverTint(AppShape(8.dp)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                BasicTextField(
-                    value = addQuestionText,
-                    onValueChange = { addQuestionText = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface
-                    ),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    decorationBox = { innerTextField ->
-                        if (addQuestionText.isEmpty()) {
-                            Text(
-                                stringResource(Res.string.qa_add_question_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                maxLines = 1
-                            )
-                        }
-                        innerTextField()
-                    }
-                )
-            }
-            if (addQuestionText.isNotEmpty()) {
-                IconButton(
-                    icon = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.qa_clear_question_text),
-                    onClick = { addQuestionText = "" },
-                    hierarchy = ButtonHierarchy.Tertiary,
-                )
-            }
-        }
+        TextField(
+            value = addQuestionText,
+            onValueChange = { addQuestionText = it },
+            modifier = Modifier.weight(1f),
+            placeholder = stringResource(Res.string.qa_add_question_hint),
+            trailing = {
+                if (addQuestionText.isNotEmpty()) {
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.qa_clear_question_text),
+                        onClick = { addQuestionText = "" },
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
+                }
+            },
+        )
         StandardButton(
             text = stringResource(Res.string.qa_add),
             onClick = {

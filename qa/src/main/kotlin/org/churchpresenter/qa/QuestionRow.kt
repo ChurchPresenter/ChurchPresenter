@@ -1,5 +1,6 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -322,31 +323,12 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
 /** The question's text, being edited in place. */
 @Composable
 private fun EditField(state: QuestionRowState) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 50.dp, top = 4.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp))
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        BasicTextField(
-            value = state.editText,
-            onValueChange = { state.editText = it },
-            modifier = Modifier.fillMaxWidth().tabMovesFocus(),
-            textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            maxLines = EDIT_MAX_LINES,
-            decorationBox = { innerTextField ->
-                if (state.editText.isEmpty()) {
-                    Text(
-                        stringResource(Res.string.qa_edit_question_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = HINT_ALPHA)
-                    )
-                }
-                innerTextField()
-            }
-        )
-    }
+    TextField(
+        value = state.editText,
+        onValueChange = { state.editText = it },
+        modifier = Modifier.fillMaxWidth().padding(start = 50.dp, top = 4.dp).tabMovesFocus(),
+        placeholder = stringResource(Res.string.qa_edit_question_hint),
+        multiline = true,
+        compact = true,
+    )
 }
