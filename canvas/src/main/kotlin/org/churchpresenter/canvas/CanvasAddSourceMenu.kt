@@ -1,29 +1,20 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.MenuDivider
+import org.churchpresenter.hosanna.composables.field.MenuHeader
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,15 +25,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.icons.generated.resources.ic_add
@@ -63,7 +47,6 @@ import org.churchpresenter.strings.generated.resources.canvas_add_source
 import org.churchpresenter.strings.generated.resources.canvas_layer_group_content
 import org.churchpresenter.strings.generated.resources.canvas_layer_group_live
 import org.churchpresenter.strings.generated.resources.canvas_layer_group_sources
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -109,80 +92,28 @@ internal fun CanvasTabScope.AddSourceButton(sceneViewModel: SceneViewModel) {
             )
         }
 
-        DropdownMenu(
+        Menu(
             expanded = showAddMenu,
-            onDismissRequest = { showAddMenu = false },
-            shape = AppShape(10.dp),
-            containerColor = scheme.surfaceContainerHigh,
-            tonalElevation = 0.dp,
-            shadowElevation = 12.dp,
-            border = BorderStroke(1.dp, scheme.outlineVariant),
+            onDismiss = { showAddMenu = false },
+            width = ADD_MENU_WIDTH,
+            maxHeight = ADD_MENU_MAX_HEIGHT,
         ) {
-            Column(Modifier.width(236.dp).padding(horizontal = 4.dp)) {
-                val groups = sourceNames.newSourceGroups()
-                groups.forEachIndexed { index, group ->
-                    LayerGroupTitle(stringResource(group.title))
-                    group.items.forEach { item ->
-                        LayerMenuItem(item.label, painterResource(item.icon)) {
+            val groups = sourceNames.newSourceGroups()
+            groups.forEachIndexed { index, group ->
+                MenuHeader(stringResource(group.title))
+                group.items.forEach { item ->
+                    MenuItem(
+                        label = item.label,
+                        leadingIcon = painterResource(item.icon),
+                        onClick = {
                             showAddMenu = false
                             sceneViewModel.addSource(item.make(UUID.randomUUID().toString()))
-                        }
-                    }
-                    if (index < groups.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                            color = scheme.outlineVariant,
-                        )
-                    }
+                        },
+                    )
                 }
+                if (index < groups.lastIndex) MenuDivider()
             }
         }
-    }
-}
-
-@Composable
-private fun LayerGroupTitle(title: String) {
-    Text(
-        title.uppercase(),
-        modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 4.dp),
-        fontSize = 10.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.1.em,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-@Composable
-private fun LayerMenuItem(label: String, icon: Painter, onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(30.dp)
-            .clip(AppShape(6.dp))
-            .background(if (hovered) scheme.onSurface.copy(alpha = HOVER_ALPHA) else Color.Transparent)
-            .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier.size(22.dp).clip(AppShape(5.dp)).background(scheme.surfaceContainerHighest),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp), tint = scheme.primary)
-        }
-        Text(
-            label,
-            modifier = Modifier.weight(1f),
-            fontSize = 13.sp,
-            color = scheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
     }
 }
 
@@ -266,7 +197,8 @@ internal fun CanvasSourceNames.newSourceGroups(): List<NewSourceGroup> = listOf(
 internal fun CanvasSourceNames.newSourceItems(): List<Pair<String, (id: String) -> SceneSource>> =
     newSourceGroups().flatMap { group -> group.items.map { it.label to it.make } }
 
-private const val HOVER_ALPHA = 0.07f
+private val ADD_MENU_WIDTH = 244.dp
+private val ADD_MENU_MAX_HEIGHT = 560.dp
 private const val HALF = 0.5f
 private const val QUARTER = 0.25f
 private const val TEXT_TOP = 0.4f
