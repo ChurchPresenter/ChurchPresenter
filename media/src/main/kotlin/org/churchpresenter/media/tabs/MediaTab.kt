@@ -5,6 +5,7 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import java.io.File
@@ -28,11 +29,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -311,7 +310,7 @@ private fun MediaTabScope.MediaPreviewCard(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
             )
         } else if (viewModel.isLoaded && viewModel.isPlaying) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            LinearProgress(progress = null, modifier = Modifier.fillMaxWidth(), thin = true)
         }
 
         // ── Content area ──────────────────────────────────────────────
@@ -413,23 +412,6 @@ private fun MediaTabScope.MediaOutputPreview(
                 }
             }
         }
-    }
-}
-
-/** The dark tooltip bubble the media transport controls hover. */
-@Composable
-internal fun TransportTooltip(text: String) {
-    Surface(
-        color = MaterialTheme.colorScheme.inverseSurface,
-        shape = MaterialTheme.shapes.extraSmall,
-        tonalElevation = 4.dp
-    ) {
-        Text(
-            text,
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.bodySmall
-        )
     }
 }
 

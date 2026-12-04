@@ -1,11 +1,14 @@
 package org.churchpresenter.media.dialogs
 
+import org.churchpresenter.hosanna.composables.navigation.TabRow
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.IconButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,14 +35,11 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -199,7 +199,7 @@ internal fun StockMediaBrowserDialogContent(
     /** How the signup address is copied, for the same reason [openUrl] is a parameter. */
     copyText: (String) -> Unit = { SystemClipboard.copy(it) }
 ) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
                 Text(
                     text = stringResource(titleRes),
@@ -209,18 +209,14 @@ internal fun StockMediaBrowserDialogContent(
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider()
 
-                PrimaryTabRow(selectedTabIndex = selectedTab) {
-                    Tab(
-                        selected = selectedTab == 0,
-                        onClick = { onSelectedTabChange(0) },
-                        text = { Text(stringResource(Res.string.stock_photo_source_pexels)) }
-                    )
-                    Tab(
-                        selected = selectedTab == 1,
-                        onClick = { onSelectedTabChange(1) },
-                        text = { Text(stringResource(Res.string.stock_photo_source_pixabay)) }
-                    )
-                }
+                TabRow(
+                    labels = listOf(
+                        stringResource(Res.string.stock_photo_source_pexels),
+                        stringResource(Res.string.stock_photo_source_pixabay),
+                    ),
+                    selectedIndex = selectedTab,
+                    onSelect = onSelectedTabChange,
+                )
                 Spacer(Modifier.height(12.dp))
 
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -325,7 +321,7 @@ private fun StockSourcePane(
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 when {
                     viewModel.isLoading && viewModel.items.isEmpty() -> {
-                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                        ProgressSpinner(modifier = Modifier.align(Alignment.Center), size = ProgressSpinnerSize.Regular)
                     }
                     viewModel.items.isEmpty() && viewModel.query.isNotBlank() && !viewModel.isLoading -> {
                         Text(
@@ -357,7 +353,7 @@ private fun StockSourcePane(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         if (viewModel.isLoading) {
-                                            CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                                            ProgressSpinner(size = ProgressSpinnerSize.Inline)
                                         } else {
                                             StandardButton(
                                                 text = stringResource(Res.string.stock_photo_load_more),
@@ -441,7 +437,7 @@ private fun StockMediaThumbnail(
                 modifier = Modifier.fillMaxSize()
             )
         } else {
-            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center).size(20.dp))
+            ProgressSpinner(modifier = Modifier.align(Alignment.Center), size = ProgressSpinnerSize.Inline)
         }
 
         if (item.isVideo) {
@@ -505,22 +501,7 @@ private fun ApiKeyField(
             }
         )
         Spacer(Modifier.width(8.dp))
-        TooltipArea(
-            tooltip = {
-                Surface(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.extraSmall,
-                    tonalElevation = 4.dp
-                ) {
-                    Text(
-                        text = hintStr,
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-        ) {
+        Tooltip(text = hintStr) {
             StandardButton(
                 text = getKeyStr,
                 onClick = { openUrl(signupUrl) },
