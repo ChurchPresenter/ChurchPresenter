@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.clickable
@@ -11,13 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +40,7 @@ import org.churchpresenter.strings.generated.resources.output_profile_remove_tra
 import org.jetbrains.compose.resources.stringResource
 
 private val MENU_WIDTH = 380.dp
+private val MENU_MAX_HEIGHT = 560.dp
 private val ROW_ICON = 16.dp
 
 /**
@@ -116,12 +116,11 @@ internal fun OrderedSourcePicker(
             onClick = { open = true },
             modifier = Modifier.testTag(tags.trigger),
         )
-        DropdownMenu(
+        Menu(
             expanded = open,
-            onDismissRequest = { open = false },
-            modifier = Modifier.width(MENU_WIDTH),
-            shape = AppShape(12.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            onDismiss = { open = false },
+            width = MENU_WIDTH,
+            maxHeight = MENU_MAX_HEIGHT,
         ) {
             OrderedSourceMenu(items, shown, strings, tags, onWrite, showRowCode)
         }
