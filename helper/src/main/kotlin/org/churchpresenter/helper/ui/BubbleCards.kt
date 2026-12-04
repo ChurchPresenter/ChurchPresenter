@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,6 +31,7 @@ import org.churchpresenter.strings.generated.resources.helper_hide_menu_path
 import org.churchpresenter.strings.generated.resources.helper_hide_where
 import org.churchpresenter.strings.generated.resources.helper_live_warning
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** What the helper is about to do, and the operator's yes or no. */
 @Composable
@@ -42,13 +41,13 @@ internal fun ConfirmCard(text: HelperText, action: HelperAction, onConfirm: () -
             ColorSwatch(action.hex)
             Spacer(Modifier.width(10.dp))
         }
-        BubbleText(text.resolve(), MaterialTheme.colorScheme.onSurface)
+        BubbleText(text.resolve(), AppTheme.colors.onSurface)
     }
     if (action.affectsLive) {
         Text(
             stringResource(Res.string.helper_live_warning),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
     }
     Actions(Res.string.helper_cancel to onCancel, primary = Res.string.helper_do_it to onConfirm)
@@ -58,8 +57,8 @@ internal fun ConfirmCard(text: HelperText, action: HelperAction, onConfirm: () -
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(14.dp)
+    val colors = AppTheme.colors
+    val shape = AppTheme.shapes.l
     Column(
         Modifier
             .fillMaxWidth()
@@ -69,7 +68,7 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
             .testTag("helper.confirmHide"),
         verticalArrangement = Arrangement.spacedBy(11.dp),
     ) {
-        Text(stringResource(Res.string.helper_confirm_hide), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(Res.string.helper_confirm_hide), style = AppTheme.typography.subtitle)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -77,15 +76,15 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.helper_hide_where),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = colors.onSurfaceVariant,
             )
             Text(
                 stringResource(Res.string.helper_hide_menu_path),
-                style = MaterialTheme.typography.labelMedium,
+                style = AppTheme.typography.captionStrong,
                 color = colors.onSurface,
                 modifier = Modifier
-                    .background(colors.onSurface.copy(alpha = KEY_ALPHA), RoundedCornerShape(5.dp))
+                    .background(colors.onSurface.copy(alpha = KEY_ALPHA), AppTheme.shapes.xs)
                     .padding(horizontal = 6.dp, vertical = 1.dp),
             )
         }
@@ -101,8 +100,8 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
 @Composable
 private fun ColorSwatch(hex: String) {
     val color = hex.removePrefix("#").toLongOrNull(HEX_RADIX)?.let { Color(it or OPAQUE) } ?: Color.Black
-    val shape = RoundedCornerShape(6.dp)
-    Box(Modifier.size(28.dp).background(color, shape).border(1.dp, MaterialTheme.colorScheme.outline, shape))
+    val shape = AppTheme.shapes.s
+    Box(Modifier.size(28.dp).background(color, shape).border(1.dp, AppTheme.colors.outline, shape))
 }
 
 private const val KEY_ALPHA = 0.08f

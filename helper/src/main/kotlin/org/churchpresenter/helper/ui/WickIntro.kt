@@ -27,13 +27,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.VisibilityOff
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -93,9 +91,12 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.SpeechFromStartShape
 
 private const val STEPS = 3
-private val CardShape = RoundedCornerShape(20.dp)
+private val CardShape = DefaultAppShapes.xl
 private val HeroTop = Color(0xFF2FB294)
 private val HeroMid = Color(0xFF0F6F5C)
 private val HeroEdge = Color(0xFF0A4A3E)
@@ -149,8 +150,8 @@ fun WickIntro(onDone: () -> Unit, animate: Boolean = true, modifier: Modifier = 
     ) {
         Panel(
             shape = CardShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = LINE_ALPHA)),
+            color = AppTheme.colors.surfaceContainerHigh,
+            border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
             modifier = Modifier.padding(20.dp).width(500.dp).floating(CardShape),
         ) {
             Column {
@@ -218,13 +219,13 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
         }
         Text(
             stringResource(Res.string.helper_intro_skip),
-            fontSize = 12.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = FontWeight.SemiBold,
             color = Color.White.copy(alpha = SKIP_INK),
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(12.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(AppTheme.shapes.m)
                 .background(Color.White.copy(alpha = SKIP_FILL))
                 .clickable(onClick = onSkip)
                 .padding(horizontal = 10.dp, vertical = 5.dp)
@@ -271,9 +272,9 @@ private fun IntroText(title: StringResource, body: StringResource) {
     IntroTitle(title)
     Text(
         withBold(stringResource(body)),
-        fontSize = 14.sp,
+        fontSize = AppTheme.typography.subtitle.fontSize,
         lineHeight = 21.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp),
     )
 }
@@ -289,9 +290,9 @@ internal fun withBold(text: String): AnnotatedString = buildAnnotatedString {
 private fun IntroTitle(title: StringResource) {
     Text(
         stringResource(title),
-        fontSize = 21.sp,
+        fontSize = AppTheme.typography.headline.fontSize,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = AppTheme.colors.onSurface,
     )
 }
 
@@ -300,7 +301,7 @@ private fun IntroTitle(title: StringResource) {
 @Composable
 private fun IntroAsk(animate: Boolean) {
     var asked by remember { mutableStateOf<IntroQuestion?>(null) }
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     IntroText(Res.string.helper_intro_title_2, Res.string.helper_intro_body_2)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -325,13 +326,13 @@ private fun IntroAsk(animate: Boolean) {
             Box(Modifier.size(22.dp).clip(CircleShape)) { LampMascot(size = 22.dp, animate = animate) }
             Text(
                 stringResource(question.reply),
-                fontSize = 13.sp,
+                fontSize = AppTheme.typography.label.fontSize,
                 lineHeight = 19.sp,
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(
                         lifted(BUBBLE_LIFT),
-                        RoundedCornerShape(topStart = 4.dp, topEnd = 12.dp, bottomEnd = 12.dp, bottomStart = 12.dp),
+                        SpeechFromStartShape,
                     )
                     .padding(horizontal = 11.dp, vertical = 8.dp),
             )
@@ -352,17 +353,17 @@ private fun IntroQuiet() {
 
 @Composable
 private fun IntroPoint(icon: ImageVector, text: StringResource) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(11.dp), verticalAlignment = Alignment.Top) {
         Box(
-            Modifier.size(26.dp).background(colors.primary.copy(alpha = CHIP_TINT), RoundedCornerShape(8.dp)),
+            Modifier.size(26.dp).background(colors.primary.copy(alpha = CHIP_TINT), AppTheme.shapes.m),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(14.dp))
         }
         Text(
             stringResource(text),
-            fontSize = 13.5.sp,
+            fontSize = AppTheme.typography.body.fontSize,
             lineHeight = 19.sp,
             color = colors.onSurface,
             modifier = Modifier.padding(top = 3.dp),
@@ -373,7 +374,7 @@ private fun IntroPoint(icon: ImageVector, text: StringResource) {
 /** The step dots, which jump to a step; Back from the second step on; Next, then Let's go. */
 @Composable
 private fun IntroFooter(step: Int, onStep: (Int) -> Unit, onNext: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Row(
         Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 14.dp, bottom = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -385,7 +386,7 @@ private fun IntroFooter(step: Int, onStep: (Int) -> Unit, onNext: () -> Unit) {
                 Box(
                     Modifier
                         .size(width = width, height = 7.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(AppTheme.shapes.xs)
                         .background(if (i == step) colors.primary else colors.onSurface.copy(alpha = DOT_IDLE))
                         .clickable { onStep(i) },
                 )

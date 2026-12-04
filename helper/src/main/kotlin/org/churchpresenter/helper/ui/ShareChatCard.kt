@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,7 +19,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.helper.HelperState
@@ -49,6 +46,7 @@ import org.churchpresenter.strings.generated.resources.helper_send_chat_sending
 import org.churchpresenter.strings.generated.resources.helper_send_chat_sent
 import org.churchpresenter.strings.generated.resources.helper_send_chat_title
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * "Send this chat": the conversation exactly as it will be sent, already masked, an optional note on
@@ -69,8 +67,8 @@ internal fun ShareChatCard(state: HelperState, inputs: HelperInputs, send: ChatS
     var sending by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<ChatSendResult?>(null) }
     val scope = rememberCoroutineScope()
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(14.dp)
+    val colors = AppTheme.colors
+    val shape = AppTheme.shapes.l
     Column(
         Modifier
             .fillMaxWidth()
@@ -84,26 +82,26 @@ internal fun ShareChatCard(state: HelperState, inputs: HelperInputs, send: ChatS
             // Answered: the question above it would read as still waiting.
             Text(
                 stringResource(Res.string.helper_send_chat_sent),
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 modifier = Modifier.testTag("helper.shareChat.result"),
             )
             Actions(primary = Res.string.helper_ok to { state.sharingChat = false })
             return@Column
         }
-        Text(stringResource(Res.string.helper_send_chat_title), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(Res.string.helper_send_chat_title), style = AppTheme.typography.subtitle)
         Text(
             stringResource(Res.string.helper_send_chat_preview),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = colors.onSurfaceVariant,
         )
         Text(
             transcript,
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+            style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
             color = colors.onSurface,
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(max = PREVIEW_HEIGHT)
-                .background(colors.surface, RoundedCornerShape(8.dp))
+                .background(colors.surface, AppTheme.shapes.m)
                 .verticalScroll(rememberScrollState())
                 .padding(8.dp)
                 .testTag("helper.shareChat.preview"),
@@ -123,12 +121,12 @@ internal fun ShareChatCard(state: HelperState, inputs: HelperInputs, send: ChatS
         when {
             sending -> Text(
                 stringResource(Res.string.helper_send_chat_sending),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = colors.onSurfaceVariant,
             )
             problem != null -> Text(
                 stringResource(problem),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = colors.error,
                 modifier = Modifier.testTag("helper.shareChat.result"),
             )
