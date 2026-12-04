@@ -1,5 +1,8 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -17,11 +20,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.runtime.Composable
@@ -122,10 +124,7 @@ internal fun InScriptureSection(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                strokeWidth = 2.dp,
-            )
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
             Text(
                 text = stringResource(Res.string.dictionary_in_scripture_loading),
                 style = MaterialTheme.typography.bodySmall,
@@ -200,26 +199,7 @@ private fun InterlinearVerseRow(
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (onVerseClick != null) {
-            TooltipArea(
-                tooltip = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.inverseSurface,
-                        shape = MaterialTheme.shapes.extraSmall,
-                        tonalElevation = 4.dp
-                    ) {
-                        Text(
-                            goToVerseStr,
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                    }
-                },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomEnd,
-                    offset = DpOffset(0.dp, 4.dp)
-                ),
-            ) {
+            Tooltip(text = goToVerseStr) {
                 Text(
                     text = refLabel,
                     style = MaterialTheme.typography.labelSmall,
@@ -285,7 +265,7 @@ private fun InterlinearWordChip(
     if (entry != null) {
         TooltipArea(
             tooltip = {
-                Surface(
+                Panel(
                     color = MaterialTheme.colorScheme.inverseSurface,
                     shape = MaterialTheme.shapes.small,
                     tonalElevation = 4.dp,
