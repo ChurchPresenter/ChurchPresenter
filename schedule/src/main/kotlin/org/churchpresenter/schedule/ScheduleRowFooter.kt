@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.size
@@ -153,44 +154,17 @@ private fun ScheduleRowNoteEditor(
     onCommit: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    val noteInteractionSource = remember { MutableInteractionSource() }
-    val noteFieldFocused by noteInteractionSource.collectIsFocusedAsState()
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
-            .sunken(
-                AppShape(7.dp),
-                elevationPalette(),
-                rim = if (noteFieldFocused) MaterialTheme.colorScheme.primary else Color.Unspecified
-            )
-            .hoverTint(AppShape(7.dp)),
+        modifier = Modifier.fillMaxWidth().padding(start = 38.dp, end = 8.dp, bottom = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        BasicTextField(
+        TextField(
             value = noteText,
             onValueChange = onNoteTextChange,
-            modifier = Modifier.tabMovesFocus()
-                .weight(1f)
-                .padding(horizontal = 10.dp, vertical = 8.dp),
-            textStyle = MaterialTheme.typography.bodySmall.copy(
-                color = MaterialTheme.colorScheme.onSurface
-            ),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            maxLines = 3,
-            interactionSource = noteInteractionSource,
-            decorationBox = { innerTextField ->
-                Box {
-                    if (noteText.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.schedule_note_placeholder),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                        )
-                    }
-                    innerTextField()
-                }
-            }
+            modifier = Modifier.tabMovesFocus().weight(1f),
+            placeholder = stringResource(Res.string.schedule_note_placeholder),
+            multiline = true,
+            compact = true,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_check),
