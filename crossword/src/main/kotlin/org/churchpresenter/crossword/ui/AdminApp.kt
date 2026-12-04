@@ -23,7 +23,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
@@ -33,14 +32,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import java.awt.FileDialog
 import java.awt.Frame
 import java.io.File
@@ -53,8 +50,6 @@ import kotlinx.coroutines.withContext
 private const val STATUS_MESSAGE_MS = 3_000L
 
 /** Clue-list marker: green when the engine placed the clue on the grid, amber when it could not. */
-private val PLACED_CLUE_COLOR = Color(0xFF4CAF50)
-private val UNPLACED_CLUE_COLOR = Color(0xFFFFA500)
 
 @Composable
 private fun Tip(text: String, content: @Composable () -> Unit) {
@@ -123,7 +118,7 @@ private fun LevelHeader(state: AdminState) {
         Text(
             text = if (state.levels.isEmpty()) "No levels"
             else "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})",
-            style = MaterialTheme.typography.titleMedium,
+            style = AppTheme.typography.title,
             modifier = Modifier.padding(horizontal = 8.dp)
         )
 
@@ -170,16 +165,16 @@ private fun UnexportedWarnings(state: AdminState) {
         Spacer(Modifier.width(16.dp))
         Text(
             text = "⚠ Level ${templates.joinToString(", ")}: clues not yet entered",
-            color = MaterialTheme.colorScheme.tertiary,
-            style = MaterialTheme.typography.labelMedium
+            color = AppTheme.colors.tertiary,
+            style = AppTheme.typography.captionStrong
         )
     }
     if (unexported.isNotEmpty()) {
         Spacer(Modifier.width(16.dp))
         Text(
             text = "⚠ Level ${unexported.joinToString(", ")} not exported",
-            color = MaterialTheme.colorScheme.error,
-            style = MaterialTheme.typography.labelMedium
+            color = AppTheme.colors.error,
+            style = AppTheme.typography.captionStrong
         )
     }
 }
@@ -221,8 +216,8 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
                 if (placed != null) {
                     Text(
                         text = if (placed) "●" else "⚠",
-                        fontSize = 9.sp,
-                        color = if (placed) PLACED_CLUE_COLOR else UNPLACED_CLUE_COLOR,
+                        fontSize = AppTheme.typography.micro.fontSize,
+                        color = if (placed) AppTheme.colors.success else AppTheme.colors.warning,
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
@@ -318,9 +313,9 @@ private fun ActionBar(state: AdminState) {
         state.status?.let { message ->
             Text(
                 text = message,
-                color = if (state.statusIsError) MaterialTheme.colorScheme.error
-                else MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.bodySmall
+                color = if (state.statusIsError) AppTheme.colors.error
+                else AppTheme.colors.primary,
+                style = AppTheme.typography.caption
             )
         }
     }
