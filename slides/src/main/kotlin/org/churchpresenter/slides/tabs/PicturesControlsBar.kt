@@ -5,6 +5,7 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -37,11 +38,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
-import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,7 +49,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -92,7 +88,6 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
-import androidx.compose.material3.IconButtonColors
 
 /** Transport, the counter, loop, scale, and the interval, transition and animation settings. */
 @Composable
@@ -107,19 +102,11 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        val neutralKeyColors = IconButtonDefaults.iconButtonColors(
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        )
-        val accentKeyColors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-        )
         PicturesTransport(viewModel,)
 
         PicturesImageCounter(viewModel)
 
-        PicturesLoopButton(viewModel, accentKeyColors, neutralKeyColors)
+        PicturesLoopButton(viewModel)
 
         PicturesScaleButton()
 
@@ -269,8 +256,6 @@ private fun PicturesTabScope.PicturesImageCounter(viewModel: PicturesViewModel) 
 @Composable
 private fun PicturesTabScope.PicturesLoopButton(
     viewModel: PicturesViewModel,
-    accentKeyColors: IconButtonColors,
-    neutralKeyColors: IconButtonColors,
 ) {
     TooltipArea(
         tooltip = {
@@ -292,23 +277,19 @@ private fun PicturesTabScope.PicturesLoopButton(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
-            onClick = {
+        CircularToggleButton(
+            icon = painterResource(IconRes.drawable.ic_refresh),
+            // Same text the tooltip shows: TooltipArea is a hover popup and contributes no
+            // semantics, so without this the button has no name at all.
+            contentDescription = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
+            checked = viewModel.isLooping,
+            onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
                     pictureSettings = s.pictureSettings.copy(isLooping = viewModel.isLooping),
                 ) }
             },
-            modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
-            shape = CircleShape,
-            colors = if (viewModel.isLooping) accentKeyColors else neutralKeyColors
-        ) {
-            // Same text the tooltip shows: TooltipArea is a hover popup and contributes no
-            // semantics, so without this the button has no name at all.
-            Icon(painterResource(IconRes.drawable.ic_refresh), contentDescription = stringResource(
-                if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off,
-            ), modifier = Modifier.size(16.dp))
-        }
+        )
     }
 }
 
