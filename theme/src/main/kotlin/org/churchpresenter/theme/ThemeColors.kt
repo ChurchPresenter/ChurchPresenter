@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.Color
 private val OutputScreen = Color(0xFF0B0C0E)
 private val OnOutputScreen = Color(0xFFFFFFFF)
 
+private val TallyPreview = Color(0xFF00C853)
+
 /** A printed puzzle: it looks like paper in every theme. */
 private val Paper = Color(0xFFFFFFFF)
 private val OnPaper = Color(0xFF1A1A1A)
@@ -64,6 +66,7 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val star get() = semantic.favorite
     val onSurfaceFaint get() = semantic.onSurfaceFaint
     val warning get() = semantic.warning
+    val onWarning get() = semantic.onWarning
     val warningContainer get() = semantic.warningContainer
     val onWarningContainer get() = semantic.onWarningContainer
     val info get() = semantic.info
@@ -108,6 +111,10 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
 
     /** White in every theme: lifts a fill toward light, and reads on a strong one. */
     val shine get() = Color.White
+
+    /** The tally lights of a vision mixer, the same in every theme: on air, and cued next. */
+    val tallyProgram get() = Color.Red
+    val tallyPreview get() = TallyPreview
 
     /** A sheet of paper and what is printed on it, the same in every theme. */
     val paper get() = Paper
