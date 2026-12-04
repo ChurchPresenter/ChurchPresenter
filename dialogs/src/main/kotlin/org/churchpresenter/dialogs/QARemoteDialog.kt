@@ -1,5 +1,7 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -421,48 +423,25 @@ Column(modifier = modifier) {
         color = MaterialTheme.colorScheme.onSurface
     )
     Spacer(Modifier.height(4.dp))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(42.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            BasicTextField(
-                value = qaSettings.qrCodeMessage,
-                onValueChange = {
-                    onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
+    TextField(
+        value = qaSettings.qrCodeMessage,
+        onValueChange = {
+            onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
+        },
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = stringResource(Res.string.qa_qr_message_default),
+        trailing = {
+            IconButton(
+                icon = Icons.Default.Refresh,
+                contentDescription = stringResource(Res.string.qa_qr_message_reset),
+                onClick = {
+                    onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
                 },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                decorationBox = { innerTextField ->
-                    if (qaSettings.qrCodeMessage.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.qa_qr_message_default),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1
-                        )
-                    }
-                    innerTextField()
-                }
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
-        IconButton(
-            icon = Icons.Default.Refresh,
-            contentDescription = stringResource(Res.string.qa_qr_message_reset),
-            onClick = {
-                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
-            },
-            hierarchy = ButtonHierarchy.Tertiary,
-        )
-    }
+        },
+    )
     Spacer(Modifier.height(8.dp))
 }
 }
@@ -552,37 +531,26 @@ private fun QaAdminPasswordField(
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(Modifier.height(4.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(42.dp)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .hoverTint(AppShape(8.dp)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                BasicTextField(
-                    value = qaSettings.adminPassword,
-                    onValueChange = { pw ->
-                        onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(adminPassword = pw)) }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
-                )
-            }
-            IconButton(
-                icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                contentDescription = stringResource(
+        TextField(
+            value = qaSettings.adminPassword,
+            onValueChange = { pw ->
+                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(adminPassword = pw)) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
+            trailing = {
+                IconButton(
+                    icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    contentDescription = stringResource(
                         if (shown) Res.string.qa_hide_password else Res.string.qa_show_password
                     ),
-                onClick = { shown = !shown },
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        }
+                    onClick = { shown = !shown },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            },
+        )
         Spacer(Modifier.height(4.dp))
         Text(
             stringResource(Res.string.qa_admin_password_hint),

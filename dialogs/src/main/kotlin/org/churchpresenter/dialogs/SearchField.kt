@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.Box
@@ -53,51 +54,11 @@ fun SearchField(
     placeholder: String,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier
-            .height(42.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_search),
-            contentDescription = null,
-            modifier = Modifier.padding(start = 11.dp).size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-        )
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 8.dp)) {
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier.fillMaxWidth(),
-                decorationBox = { innerTextField ->
-                    if (value.isEmpty()) {
-                        Text(
-                            text = placeholder,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    innerTextField()
-                }
-            )
-        }
-        // Only drawn when there is something to clear, so the empty field stays quiet.
-        if (value.isNotEmpty()) {
-            IconButton(
-                icon = painterResource(IconRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.search_clear),
-                onClick = { onValueChange("") },
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        }
-    }
+    HosannaSearchField(
+        query = value,
+        onQueryChange = onValueChange,
+        placeholder = placeholder,
+        clearContentDescription = stringResource(Res.string.search_clear),
+        modifier = modifier,
+    )
 }
