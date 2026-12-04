@@ -1,5 +1,9 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -168,13 +171,15 @@ private fun LookRow(
         control()
         Box(Modifier.size(28.dp)) {
             if (custom) {
-                IconButton(onClick = onReset, modifier = Modifier.size(28.dp).testTag(SONG_LOOK_RESET_TAG + key)) {
-                    Icon(
-                        painter = painterResource(IconRes.drawable.ic_close),
-                        contentDescription = stringResource(Res.string.song_look_use_profile),
-                        modifier = Modifier.size(14.dp),
-                    )
-                }
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.song_look_use_profile),
+                    onClick = onReset,
+                    modifier = Modifier.testTag(SONG_LOOK_RESET_TAG + key),
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
     }
@@ -189,16 +194,14 @@ private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(
+            icon = painterResource(IconRes.drawable.ic_remove),
+            contentDescription = stringResource(Res.string.song_look_size_down),
             onClick = { onChange((percent - SIZE_STEP).coerceIn(range)) },
             enabled = percent > range.first,
-            modifier = Modifier.size(28.dp),
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_remove),
-                contentDescription = stringResource(Res.string.song_look_size_down),
-                modifier = Modifier.size(14.dp),
-            )
-        }
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
         Text(
             text = "$percent%",
             fontSize = 13.sp,
@@ -206,15 +209,13 @@ private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
             modifier = Modifier.padding(horizontal = 8.dp),
         )
         IconButton(
+            icon = painterResource(IconRes.drawable.ic_add),
+            contentDescription = stringResource(Res.string.song_look_size_up),
             onClick = { onChange((percent + SIZE_STEP).coerceIn(range)) },
             enabled = percent < range.last,
-            modifier = Modifier.size(28.dp),
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_add),
-                contentDescription = stringResource(Res.string.song_look_size_up),
-                modifier = Modifier.size(14.dp),
-            )
-        }
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+        )
     }
 }
