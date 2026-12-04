@@ -1,5 +1,7 @@
 package org.churchpresenter.crossword.ui
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -22,11 +24,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -41,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -162,15 +161,13 @@ private fun LevelHeader(state: AdminState) {
 
         Spacer(Modifier.width(16.dp))
 
-        SunkenOutlinedTextField(
+        TextField(
             value = state.jumpText,
             onValueChange = { entered -> state.jumpText = entered.filter { it.isDigit() } },
-            label = { Text(Strings.jumpTo) },
+            label = Strings.jumpTo,
             modifier = Modifier.width(100.dp),
-            singleLine = true,
-            textStyle = MaterialTheme.typography.bodyMedium,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
-            keyboardActions = KeyboardActions(onGo = { state.jumpToLevel() })
+            keyboardActions = KeyboardActions(onGo = { state.jumpToLevel() }),
         )
 
         UnexportedWarnings(state)
@@ -202,14 +199,15 @@ private fun UnexportedWarnings(state: AdminState) {
 @Composable
 private fun EditorPane(state: AdminState, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
-        val editorStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp)
-        SunkenOutlinedTextField(
+        val editorStyle = AppTheme.typography.code
+        TextField(
             value = state.rawText,
             onValueChange = { state.edit(it) },
             modifier = Modifier.fillMaxSize().padding(12.dp).padding(start = 18.dp),
+            placeholder = Strings.editorPlaceholder,
+            multiline = true,
+            fillHeight = true,
             textStyle = editorStyle,
-            colors = TextFieldDefaults.colors(),
-            placeholder = { Text(Strings.editorPlaceholder, fontFamily = FontFamily.Monospace) }
         )
         ClueGutter(state, editorStyle)
     }
@@ -228,8 +226,8 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
     val lineHeightDp = remember(textMeasurer, density) {
         with(density) { textMeasurer.measure("A\nB", editorStyle).getLineTop(1).toDp() }
     }
-    // 12dp outer padding + 16dp M3 content inset + 1dp border stroke
-    Column(modifier = Modifier.align(Alignment.TopStart).padding(top = 29.dp, start = 14.dp)) {
+    // 12dp outer padding + the field's 10dp inset above its first line
+    Column(modifier = Modifier.align(Alignment.TopStart).padding(top = 22.dp, start = 14.dp)) {
         state.lineStatuses.forEach { placed ->
             Box(modifier = Modifier.height(lineHeightDp).width(16.dp)) {
                 if (placed != null) {
