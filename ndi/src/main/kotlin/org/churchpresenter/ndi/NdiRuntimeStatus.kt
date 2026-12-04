@@ -1,5 +1,7 @@
 package org.churchpresenter.ndi
 
+import org.churchpresenter.diagnostics.CrashReporter
+
 /**
  * What the app found when it went looking for an NDI Runtime.
  *
@@ -61,6 +63,9 @@ class NdiRuntimeHost(
         if (!lib.initialize()) return NdiRuntimeStatus.LoadFailed(path).also { status = it }
         library = lib
         status = NdiRuntimeStatus.Ready(lib.version(), path)
+        // A native fault inside the runtime (send_video's "Invalid memory access") says nothing of
+        // which runtime it was; this does.
+        CrashReporter.setTag("ndi.runtime", lib.version())
         return status
     }
 
