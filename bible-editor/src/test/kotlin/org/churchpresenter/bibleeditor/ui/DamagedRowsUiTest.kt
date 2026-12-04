@@ -95,4 +95,23 @@ class DamagedRowsUiTest {
         press("Previous issue")
         assertFalse(isShowing("Damaged row", substring = true))
     }
+
+    @Test
+    fun `working through every row in turn redraws the rest of the chapter around it`() = open {
+        // Each step changes what is lit or taken out while the other rows stay as they are.
+        press("Next issue")
+        press("Next issue")
+        press("Previous issue")
+        click("History")
+        click("History")
+        press("Later verse")
+        press("Earlier verse")
+        click("Use as verse 11")
+        press("Next issue")
+        click("Bring back")
+        click("Remove row")
+        press("Next issue")
+        click("Bring back")
+        assertTrue(isShowing("Damaged row · id", substring = true))
+    }
 }

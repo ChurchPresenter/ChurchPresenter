@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DontMemoize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +26,7 @@ import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.bibleeditor.bringBackDamaged
 import org.churchpresenter.bibleeditor.removeDamaged
+import org.churchpresenter.bibleeditor.verseTextAt
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
@@ -67,15 +69,15 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                 Modifier.weight(1f), fontSize = type.caption.fontSize, color = colors.faint,
             )
             EditorButton(
-                stringResource(Res.string.bible_editor_damaged_bring_back), { state.bringBackDamaged(row.row) },
+                stringResource(Res.string.bible_editor_damaged_bring_back),
+                @DontMemoize { state.bringBackDamaged(row.row) },
                 tone = ButtonTone.QUIET, height = 28.dp, fontSize = type.caption.fontSize,
             )
         }
         return
     }
     var target by remember(row.row.lineNumber) { mutableIntStateOf(row.verse) }
-    val present = state.bible?.getChapterVerses(row.row.book, row.row.chapter)
-        ?.firstOrNull { it.verseNumber == target }?.verseText
+    val present = state.verseTextAt(row.row.book, row.row.chapter, target)
     Row(Modifier.padding(vertical = 4.dp)) {
         VerseNumber(row.verse, colors.warn, top = 14)
         Column(
@@ -104,62 +106,53 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                         color = colors.dim)
                 }
             }
-            DamagedActions(
-                target = target,
-                replaces = present != null,
-                onTarget = { target = it.coerceAtLeast(FIRST_VERSE) },
-                onUse = { state.useDamagedAsVerse(row.row, target) },
-                onRemove = { state.removeDamaged(row.row) },
-            )
+            Row(Modifier.heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(Res.string.bible_editor_damaged_number), fontSize = type.caption.fontSize,
+                    color = colors.dim,
+                )
+                Spacer(Modifier.padding(start = 8.dp))
+                Row(
+                    Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    EditorIconButton(
+                        painterResource(IconRes.drawable.ic_arrow_left),
+                        stringResource(Res.string.bible_editor_damaged_earlier),
+                        onClick = @DontMemoize { target = (target - 1).coerceAtLeast(FIRST_VERSE) },
+                        size = 28.dp, iconSize = 12.dp,
+                    )
+                    Text(
+                        target.toString(), Modifier.padding(horizontal = 6.dp), fontSize = type.label.fontSize,
+                        fontWeight = FontWeight.Bold, color = colors.ink,
+                    )
+                    EditorIconButton(
+                        painterResource(IconRes.drawable.ic_arrow_right),
+                        stringResource(Res.string.bible_editor_damaged_later),
+                        onClick = @DontMemoize { target += 1 }, size = 28.dp, iconSize = 12.dp,
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                EditorButton(
+                    stringResource(Res.string.bible_editor_damaged_remove),
+                    @DontMemoize { state.removeDamaged(row.row) },
+                    tone = ButtonTone.QUIET, height = 30.dp,
+                )
+                Spacer(Modifier.padding(start = 8.dp))
+                EditorButton(
+                    stringResource(
+                        if (present != null) {
+                            Res.string.bible_editor_damaged_replace
+                        } else {
+                            Res.string.bible_editor_damaged_use
+                        },
+                        target,
+                    ),
+                    @DontMemoize { state.useDamagedAsVerse(row.row, target) },
+                    tone = ButtonTone.PRIMARY, height = 30.dp,
+                )
+            }
         }
-    }
-}
-
-@Composable
-private fun DamagedActions(
-    target: Int,
-    replaces: Boolean,
-    onTarget: (Int) -> Unit,
-    onUse: () -> Unit,
-    onRemove: () -> Unit,
-) {
-    val colors = editorColors()
-    val type = AppTheme.typography
-    Row(Modifier.heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            stringResource(Res.string.bible_editor_damaged_number), fontSize = type.caption.fontSize,
-            color = colors.dim,
-        )
-        Spacer(Modifier.padding(start = 8.dp))
-        Row(
-            Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            EditorIconButton(
-                painterResource(IconRes.drawable.ic_arrow_left),
-                stringResource(Res.string.bible_editor_damaged_earlier),
-                onClick = { onTarget(target - 1) }, size = 28.dp, iconSize = 12.dp,
-            )
-            Text(
-                target.toString(), Modifier.padding(horizontal = 6.dp), fontSize = type.label.fontSize,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink)
-            EditorIconButton(
-                painterResource(IconRes.drawable.ic_arrow_right),
-                stringResource(Res.string.bible_editor_damaged_later),
-                onClick = { onTarget(target + 1) }, size = 28.dp, iconSize = 12.dp,
-            )
-        }
-        Spacer(Modifier.weight(1f))
-        EditorButton(stringResource(Res.string.bible_editor_damaged_remove), onRemove, tone = ButtonTone.QUIET,
-            height = 30.dp)
-        Spacer(Modifier.padding(start = 8.dp))
-        EditorButton(
-            stringResource(
-                if (replaces) Res.string.bible_editor_damaged_replace else Res.string.bible_editor_damaged_use, target,
-            ),
-            onUse, tone = ButtonTone.PRIMARY, height = 30.dp,
-        )
     }
 }

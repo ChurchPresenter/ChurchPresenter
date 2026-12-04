@@ -24,6 +24,10 @@ fun BibleEditorState.isDismissed(row: DamagedRow): Boolean {
 val BibleEditorState.openDamaged: List<DamagedRow>
     get() = selected?.let { damaged[it.key] }.orEmpty().filterNot { isDismissed(it) }
 
+/** What the file has for [verse] of [book] [chapter] in the open Bible; null when it has none, or no Bible is open. */
+fun BibleEditorState.verseTextAt(book: Int, chapter: Int, verse: Int): String? =
+    bible?.getChapterVerses(book, chapter)?.firstOrNull { it.verseNumber == verse }?.verseText
+
 /** Takes a damaged row out of the list for good; the file is not touched, and History can bring it back. */
 fun BibleEditorState.removeDamaged(row: DamagedRow) {
     val address = damagedAddress(row) ?: return
@@ -43,7 +47,7 @@ fun BibleEditorState.bringBackDamaged(row: DamagedRow) {
 fun BibleEditorState.useDamagedAsVerse(row: DamagedRow, verse: Int) {
     val key = selected?.key ?: return
     val address = VerseAddress(key, row.book, row.chapter, verse)
-    val present = bible?.getChapterVerses(row.book, row.chapter)?.firstOrNull { it.verseNumber == verse }?.verseText
+    val present = verseTextAt(row.book, row.chapter, verse)
     val after = when {
         present == null -> VerseChange(text = row.text, added = true)
         row.text == present -> null

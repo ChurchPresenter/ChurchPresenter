@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.History
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DontMemoize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -100,12 +101,12 @@ private fun IssueButtons(state: BibleEditorState) {
     ) {
         EditorIconButton(
             painterResource(IconRes.drawable.ic_arrow_up), stringResource(Res.string.bible_editor_previous_issue),
-            onClick = { state.goToIssue(IssueStep.PREVIOUS) }, size = 28.dp, iconSize = 12.dp,
+            onClick = @DontMemoize { state.goToIssue(IssueStep.PREVIOUS) }, size = 28.dp, iconSize = 12.dp,
             enabled = any,
         )
         EditorIconButton(
             painterResource(IconRes.drawable.ic_arrow_down), stringResource(Res.string.bible_editor_next_issue),
-            onClick = { state.goToIssue(IssueStep.NEXT) }, size = 28.dp, iconSize = 12.dp,
+            onClick = @DontMemoize { state.goToIssue(IssueStep.NEXT) }, size = 28.dp, iconSize = 12.dp,
             enabled = any,
         )
     }

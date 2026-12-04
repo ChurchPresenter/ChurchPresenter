@@ -49,6 +49,14 @@ class DamagedRowsTest {
     }
 
     @Test
+    fun `the open Bible's words for a verse are looked up, and a verse it lacks has none`() {
+        val state = state()
+        assertTrue(state.verseTextAt(MATTHEW, 17, 12)!!.startsWith("And while they abode in Galilee"))
+        assertNull(state.verseTextAt(MATTHEW, 17, 11))
+        assertNull(state.verseTextAt(MATTHEW, 99, 1))
+    }
+
+    @Test
     fun `a Bible with no damaged rows has none to show`() {
         val state = state()
         state.selectBible(state.shelf.first { it.key == "kjv.spb" })
@@ -217,6 +225,7 @@ class DamagedRowsTest {
         val row = state().eleven()
 
         assertEquals(emptyList(), unopened.damagedInChapter())
+        assertNull(unopened.verseTextAt(MATTHEW, 17, 12))
         assertNull(unopened.damagedAddress(row))
         assertFalse(unopened.isDismissed(row))
         assertEquals(emptyList(), unopened.openDamaged)
