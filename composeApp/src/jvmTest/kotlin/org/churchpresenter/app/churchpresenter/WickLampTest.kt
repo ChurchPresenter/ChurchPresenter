@@ -5,6 +5,9 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -80,7 +83,7 @@ class WickLampTest {
         onNodeWithTag("helper.lamp").performClick()
         settle()
         assertTrue(root.helperState.isOpen)
-        onNodeWithTag("helper.input").performTextInput("hello")
+        onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("helper.input"))).performTextInput("hello")
         onNodeWithTag("helper.hide").performClick()
         settle()
         onNodeWithTag("helper.primary").performClick()
