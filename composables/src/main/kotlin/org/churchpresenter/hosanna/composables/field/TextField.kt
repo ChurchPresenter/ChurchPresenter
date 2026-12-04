@@ -1,5 +1,6 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.graphics.Brush
@@ -95,6 +96,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param visualTransformation changes how the text is drawn, such as hiding a password.
  * @param trailing an optional control after the text, such as a copy or show button.
  * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
+ * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor.
  */
 @Composable
 fun TextField(
@@ -119,6 +121,7 @@ fun TextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailing: (@Composable () -> Unit)? = null,
     textStyle: TextStyle? = null,
+    fillHeight: Boolean = false,
 ) {
     TextFieldFrame(
         text = value,
@@ -127,7 +130,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -175,6 +178,7 @@ fun TextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailing: (@Composable () -> Unit)? = null,
     textStyle: TextStyle? = null,
+    fillHeight: Boolean = false,
 ) {
     TextFieldFrame(
         text = value.text,
@@ -183,7 +187,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -221,6 +225,7 @@ internal class FieldLook(
     val readOnly: Boolean = false,
     val trailing: (@Composable () -> Unit)? = null,
     val textStyle: TextStyle? = null,
+    val fillHeight: Boolean = false,
 )
 
 @Composable
@@ -249,7 +254,8 @@ internal fun TextFieldFrame(
         look.clearContentDescription != null, text, look.enabled && !look.readOnly, hovered || focused,
     )
     Column(modifier) {
-        Box(Modifier.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
+        val area = if (look.fillHeight) Modifier.weight(1f) else Modifier
+        Box(area.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
             val fieldModifier = Modifier
                 .fillMaxWidth()
                 .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)
@@ -261,7 +267,7 @@ internal fun TextFieldFrame(
                         Modifier.border(FieldDefaults.Border, border, shape)
                     },
                 )
-                .then(fieldHeight(multiline, look.label != null))
+                .then(if (look.fillHeight) Modifier.fillMaxHeight() else fieldHeight(multiline, look.label != null))
                 .padding(
                     horizontal = FieldDefaults.HorizontalPadding,
                     vertical = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
