@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -80,6 +79,7 @@ import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /* The Canvas tab's left panel: the scenes, and the selected scene's sources. */
 
@@ -96,8 +96,8 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         // Scene selector section
         Text(
             stringResource(Res.string.canvas_scenes),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.subtitle,
+            color = AppTheme.colors.onSurface
         )
         Spacer(Modifier.height(4.dp))
         CanvasSceneList(sceneViewModel, Modifier.weight(CANVAS_SCENE_LIST_WEIGHT).fillMaxWidth())
@@ -116,8 +116,8 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         // Source list section
         Text(
             stringResource(Res.string.canvas_sources),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.subtitle,
+            color = AppTheme.colors.onSurface
         )
         Spacer(Modifier.height(4.dp))
 
@@ -232,8 +232,8 @@ private fun CanvasTabScope.SceneRow(
         } else {
             Text(
                 scene.name,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (isSelected) sceneColors.ink else MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.caption,
+                color = if (isSelected) sceneColors.ink else AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f)
                     .initialPassCombinedClickable(
                         onClick = { sceneViewModel.selectScene(scene.id) },
@@ -248,7 +248,7 @@ private fun CanvasTabScope.SceneRow(
                     Icons.Filled.Warning,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.error,
+                    tint = AppTheme.colors.error,
                 )
             }
             SceneRowActions(sceneViewModel, scene, canvasOutputs)
@@ -376,8 +376,8 @@ private fun CanvasTabScope.SourceRow(
 
         Text(
             source.name,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f).alpha(if (source.visible) 1f else CANVAS_HIDDEN_SOURCE_ALPHA)
                 .initialPassClickable { sceneViewModel.selectSource(source.id) }
         )
@@ -395,7 +395,7 @@ private fun CanvasTabScope.SourceRow(
                     Icons.Filled.Warning,
                     contentDescription = placementText,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.error
+                    tint = AppTheme.colors.error
                 )
             }
         }

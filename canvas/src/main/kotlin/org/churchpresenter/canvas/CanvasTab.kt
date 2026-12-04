@@ -15,7 +15,6 @@ import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,6 +50,7 @@ import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 internal const val CANVAS_SCENE_LIST_WEIGHT = 0.4f
 internal const val CANVAS_SOURCE_LIST_WEIGHT = 0.6f
@@ -253,7 +253,7 @@ internal fun SingleLayoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> U
     AlertDialog(
         onDismissRequest = onDismiss,
         text = {
-            Text(stringResource(Res.string.canvas_dual_layout_off_confirm), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.canvas_dual_layout_off_confirm), style = AppTheme.typography.body)
         },
         confirmButton = {
             StandardButton(

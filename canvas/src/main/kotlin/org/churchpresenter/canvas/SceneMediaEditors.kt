@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -98,6 +97,7 @@ import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 private const val MAX_TEXT_CURVE = 200f
@@ -139,8 +139,8 @@ internal fun ImageProperties(
 
     Text(
         stringResource(Res.string.canvas_source_image),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -196,8 +196,8 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
 
     Text(
         stringResource(Res.string.canvas_source_text),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
 
     TextContentEditor(source, onUpdate)
@@ -290,8 +290,8 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
     )
     Text(
         text = stringResource(Res.string.canvas_expand_text_field),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.primary,
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.primary,
         modifier = Modifier.clickable { showTextDialog = true }.padding(vertical = 2.dp)
     )
     if (showTextDialog) {
@@ -304,7 +304,7 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
             ProvideUiScale {
                 Panel(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    color = AppTheme.colors.background
                 ) {
                     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
                         TextField(
@@ -341,8 +341,8 @@ private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSou
         Column {
             Text(
                 stringResource(Res.string.canvas_align_horizontal),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant
             )
             HorizontalAlignmentButtons(
                 selectedAlignment = source.horizontalAlignment,
@@ -355,8 +355,8 @@ private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSou
         Column {
             Text(
                 stringResource(Res.string.canvas_align_vertical),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant
             )
             VerticalAlignmentButtons(
                 selectedAlignment = source.verticalAlignment,
@@ -373,8 +373,8 @@ private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSou
 internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_color),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     ColorPickerField(
         color = source.color,
@@ -433,8 +433,8 @@ internal fun VideoProperties(
 
     Text(
         stringResource(Res.string.canvas_source_video),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -486,8 +486,8 @@ internal fun VideoProperties(
 internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_browser),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     PropertyTextField(stringResource(Res.string.website_url_label), source.url) { v ->
         onUpdate(source.copy(url = v))
@@ -499,8 +499,8 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
         if (currentUrl.isNotBlank() && currentUrl != source.url) {
             Text(
                 text = currentUrl,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                 maxLines = 1,
                 modifier = Modifier.fillMaxWidth()
             )
