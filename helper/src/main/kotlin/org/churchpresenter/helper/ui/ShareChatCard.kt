@@ -163,7 +163,8 @@ private fun ShareChatFields(
         onValueChange = onNote,
         enabled = enabled,
         multiline = true,
-        label = stringResource(Res.string.helper_send_chat_note),
+        placeholder = stringResource(Res.string.helper_send_chat_note),
+        name = stringResource(Res.string.helper_send_chat_note),
         modifier = Modifier.fillMaxWidth(),
         inputModifier = Modifier.testTag("helper.shareChat.note"),
     )
@@ -171,7 +172,8 @@ private fun ShareChatFields(
         value = email,
         onValueChange = onEmail,
         enabled = enabled,
-        label = stringResource(Res.string.helper_send_chat_email),
+        placeholder = stringResource(Res.string.helper_send_chat_email),
+        name = stringResource(Res.string.helper_send_chat_email),
         modifier = Modifier.fillMaxWidth(),
         inputModifier = Modifier.testTag("helper.shareChat.email"),
     )
