@@ -12,8 +12,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -40,6 +39,7 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * One place a picture or clip can be set as the background: the outputs on profile [profileId],
@@ -69,7 +69,7 @@ fun ColumnScope.SetAsBackgroundItems(
     ContextMenuItem(
         label = stringResource(Res.string.set_as_background),
         icon = painterResource(IconRes.drawable.ic_layer_image),
-        accent = MaterialTheme.colorScheme.tertiary,
+        accent = AppTheme.colors.tertiary,
         onClick = { open = !open },
     )
     if (!open) return
@@ -91,9 +91,9 @@ private fun BackgroundTargetRow(
     ) {
         Text(
             target.label,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             fontWeight = if (target.profileId == null) FontWeight.SemiBold else FontWeight.Normal,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             BackgroundContent.entries.forEach { content ->
@@ -115,9 +115,9 @@ private fun ContentChip(label: String, current: Boolean, modifier: Modifier, onC
         modifier = modifier
             .keyboardFocusRing(shape)
             // The background this already is: outlined, so the choice made last time can be seen.
-            .then(if (current) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
+            .then(if (current) Modifier.border(2.dp, AppTheme.colors.primary, shape) else Modifier)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(AppTheme.colors.secondaryContainer)
             .semantics { selected = current }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 4.dp),
@@ -125,9 +125,9 @@ private fun ContentChip(label: String, current: Boolean, modifier: Modifier, onC
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = AppTheme.colors.onSecondaryContainer,
             maxLines = 1,
         )
     }

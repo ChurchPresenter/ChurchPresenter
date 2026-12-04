@@ -14,15 +14,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.SongTextOverrides
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_close
@@ -49,6 +47,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 /** Test handles for the song look card's controls. */
 internal const val SONG_LOOK_SIZE_TAG = "song_look_size"
@@ -76,19 +75,19 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
+            .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             text = stringResource(Res.string.song_look_title),
             fontWeight = FontWeight.SemiBold,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
         )
         Text(
             text = stringResource(Res.string.song_look_sub),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         LookRow(
             Res.string.song_look_font,
@@ -163,7 +162,7 @@ private fun LookRow(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(label),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             fontWeight = if (custom) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.width(LABEL_WIDTH),
         )
@@ -203,7 +202,7 @@ private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
         )
         Text(
             text = "$percent%",
-            fontSize = 13.sp,
+            fontSize = AppTheme.typography.label.fontSize,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(horizontal = 8.dp),
         )

@@ -15,9 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +44,7 @@ import java.awt.Cursor
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
 import org.churchpresenter.lottiegen.ui.paletteFrom
+import org.churchpresenter.theme.AppTheme
 
 /** How far the spec/timeline splitter may be dragged, in dp. */
 private const val MIN_LEFT_PANE_DP = 300f
@@ -66,13 +66,13 @@ fun StyleEditorApp(standalone: Boolean = false) {
     if (standalone) {
         LottieGenTheme { content() }
     } else {
-        ProvideLottieGenPalette(paletteFrom(MaterialTheme.colorScheme)) { content() }
+        ProvideLottieGenPalette(paletteFrom(AppTheme.colors.materialScheme)) { content() }
     }
 }
 
 @Composable
 private fun EditorContent(state: EditorState) {
-    Surface(modifier = Modifier.fillMaxSize()) {
+    Panel(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             EditorToolbar(state)
 
@@ -86,7 +86,7 @@ private fun EditorContent(state: EditorState) {
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(4.dp)
-                        .background(MaterialTheme.colorScheme.outlineVariant)
+                        .background(AppTheme.colors.outlineVariant)
                         .pointerHoverIcon(PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR)))
                         .pointerInput(Unit) {
                             detectDragGestures { _, dragAmount ->
@@ -102,8 +102,8 @@ private fun EditorContent(state: EditorState) {
             if (state.statusText.isNotEmpty()) {
                 Text(
                     state.statusText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.error,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
                 )
             }
@@ -120,7 +120,7 @@ private fun EditorToolbar(state: EditorState) {
     ) {
         Text(
             text = state.projectName + if (state.dirty) " *" else "",
-            style = MaterialTheme.typography.titleMedium
+            style = AppTheme.typography.title
         )
         ProjectToolbarActions(state)
         Row(verticalAlignment = Alignment.CenterVertically) {

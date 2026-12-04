@@ -17,9 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -47,6 +46,7 @@ import org.churchpresenter.strings.generated.resources.stt_connect_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup_hint
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -110,9 +110,9 @@ internal fun STTSettingsDialogContent(
     val sttSettings = appSettings.sttSettings
     val engine = appSettings.bibleEngineSettings
 
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = AppTheme.colors.background
         ) {
             Column(
                 modifier = Modifier
@@ -160,8 +160,8 @@ private fun ColumnScope.SttStartupFields(
             )
             Text(
                 stringResource(Res.string.stt_go_live_on_startup_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 48.dp),
             )
         }

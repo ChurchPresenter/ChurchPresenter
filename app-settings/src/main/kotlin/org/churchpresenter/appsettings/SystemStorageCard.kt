@@ -1,10 +1,9 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,11 +17,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -33,11 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -84,7 +79,6 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.calendarFolderShown
 import org.churchpresenter.settings.SIGNAGE_DIR
 import org.churchpresenter.settings.signageFolderShown
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -93,6 +87,7 @@ import org.churchpresenter.profiles.SettingsCardBadge
 import org.churchpresenter.profiles.SettingsCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** What a chosen folder turned out to be, once the check on it has run. */
 internal enum class DirStatus { NOT_SET, CHECKING, WRITABLE, READ_ONLY, NOT_FOUND, INVALID }
@@ -232,38 +227,38 @@ private fun storageFolders(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ): List<StorageFolder> = listOf(
     StorageFolder(
-        stringResource(Res.string.bible), IconRes.drawable.ic_storage_bible, MaterialTheme.semantic.contentBible,
+        stringResource(Res.string.bible), IconRes.drawable.ic_storage_bible, AppTheme.colors.bible,
         settings.bibleSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
-        stringResource(Res.string.songs), IconRes.drawable.ic_storage_songs, MaterialTheme.semantic.contentSongs,
+        stringResource(Res.string.songs), IconRes.drawable.ic_storage_songs, AppTheme.colors.song,
         settings.songSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
         stringResource(Res.string.pictures),
         IconRes.drawable.ic_storage_pictures,
-        MaterialTheme.semantic.contentPictures,
+        AppTheme.colors.pictures,
         settings.pictureSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
         stringResource(Res.string.display_lower_third), IconRes.drawable.ic_storage_lower_third,
-        MaterialTheme.semantic.contentLowerThird, settings.streamingSettings.lowerThirdFolder,
+        AppTheme.colors.lowerThird, settings.streamingSettings.lowerThirdFolder,
     ) { dir -> onSettingsChange { s -> s.copy(streamingSettings = s.streamingSettings.copy(lowerThirdFolder = dir)) } },
     StorageFolder(
         stringResource(Res.string.presentation), IconRes.drawable.ic_storage_presentation,
-        MaterialTheme.semantic.contentPresentation, settings.presentationStorageDirectory,
+        AppTheme.colors.presentation, settings.presentationStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(presentationStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.media), IconRes.drawable.ic_storage_media, MaterialTheme.semantic.contentMedia,
+        stringResource(Res.string.media), IconRes.drawable.ic_storage_media, AppTheme.colors.media,
         settings.mediaStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(mediaStorageDirectory = dir) } },
     StorageFolder(
         stringResource(Res.string.schedule_storage), IconRes.drawable.ic_storage_schedule,
-        MaterialTheme.semantic.contentSchedule, settings.scheduleStorageDirectory,
+        AppTheme.colors.schedule, settings.scheduleStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(scheduleStorageDirectory = dir) } },
     StorageFolder(
         stringResource(Res.string.calendar_storage), IconRes.drawable.ic_storage_calendar,
-        MaterialTheme.semantic.contentCalendar,
+        AppTheme.colors.calendar,
         // The chosen folder, or the machine's app data folder — which the picture prints, so a test
         // can pin the fallback through [LocalDefaultCalendarFolder]. Null, which is what the app
         // always passes, resolves it exactly as before.
@@ -278,7 +273,7 @@ private fun storageFolders(
     ) { dir -> onSettingsChange { s -> s.copy(calendarStorageDirectory = dir) } },
     StorageFolder(
         stringResource(Res.string.signage_storage), IconRes.drawable.ic_storage_signage,
-        MaterialTheme.semantic.contentMedia,
+        AppTheme.colors.media,
         // As the calendar's: the app data folder's own `signage` folder, pinned under test.
         LocalDefaultCalendarFolder.current.let { pinned ->
             remember(settings.signageStorageDirectory, pinned) {
@@ -323,14 +318,14 @@ internal fun SystemStorageCard(
         headerTrailing = {
             SettingsCardBadge(
                 text = stringResource(Res.string.system_storage_linked_count, linked),
-                container = MaterialTheme.semantic.successContainer,
-                content = MaterialTheme.semantic.onSuccessContainer,
+                container = AppTheme.colors.successContainer,
+                content = AppTheme.colors.onSuccessContainer,
             )
             if (problems > 0) {
                 SettingsCardBadge(
                     text = stringResource(Res.string.system_storage_needs_attention_count, problems),
-                    container = MaterialTheme.semantic.warningContainer,
-                    content = MaterialTheme.semantic.onWarningContainer,
+                    container = AppTheme.colors.warningContainer,
+                    content = AppTheme.colors.onWarningContainer,
                 )
             }
         },
@@ -340,19 +335,19 @@ internal fun SystemStorageCard(
                 BIBLE_ROW -> bibleFiles.value?.takeIf { it.isNotEmpty() }?.let {
                     StorageStatusLine(
                         stringResource(Res.string.system_storage_status_file_count, it.size),
-                        MaterialTheme.semantic.success,
+                        AppTheme.colors.success,
                     )
                 }
                 SONGS_ROW -> songScan.unsupported.takeIf { it.isNotEmpty() }?.let {
                     StorageStatusLine(
                         stringResource(Res.string.system_storage_status_needs_converting, it.size),
-                        MaterialTheme.semantic.warning,
+                        AppTheme.colors.warning,
                     )
                 }
                 CALENDAR_ROW, SIGNAGE_ROW -> if (folder.isDefault) {
                     StorageStatusLine(
                         stringResource(Res.string.calendar_storage_status_default),
-                        MaterialTheme.semantic.success,
+                        AppTheme.colors.success,
                     )
                 } else {
                     null
@@ -373,7 +368,7 @@ internal fun SystemStorageCard(
                 SONGS_ROW -> SongsStorageDetail(folder.path, songScan, browseStart)
             }
             if (index < folders.lastIndex) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = ROW_LINE_ALPHA))
+                HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = ROW_LINE_ALPHA))
             }
         }
     }
@@ -402,20 +397,20 @@ internal val CONTROL_HEIGHT = 34.dp
 private fun statusLineFor(status: DirStatus, healthy: StorageStatusLine?): StorageStatusLine = when (status) {
     DirStatus.NOT_SET -> StorageStatusLine(
         stringResource(Res.string.shortcut_unbound),
-        MaterialTheme.colorScheme.onSurfaceVariant,
+        AppTheme.colors.onSurfaceVariant,
     )
-    DirStatus.CHECKING -> StorageStatusLine("…", MaterialTheme.colorScheme.onSurfaceVariant)
+    DirStatus.CHECKING -> StorageStatusLine("…", AppTheme.colors.onSurfaceVariant)
     DirStatus.NOT_FOUND, DirStatus.INVALID -> StorageStatusLine(
         stringResource(Res.string.system_storage_status_not_found),
-        MaterialTheme.colorScheme.error,
+        AppTheme.colors.error,
     )
     DirStatus.READ_ONLY -> StorageStatusLine(
         stringResource(Res.string.system_storage_status_read_only),
-        MaterialTheme.semantic.warning,
+        AppTheme.colors.warning,
     )
     DirStatus.WRITABLE -> healthy ?: StorageStatusLine(
         stringResource(Res.string.system_storage_status_linked),
-        MaterialTheme.semantic.success,
+        AppTheme.colors.success,
     )
 }
 
@@ -456,15 +451,15 @@ private fun StorageRow(
             Column {
                 Text(
                     text = folder.name,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = statusLine.text,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     color = statusLine.color,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -507,12 +502,12 @@ private fun StorageRow(
 @Composable
 private fun StoragePathField(path: String, status: DirStatus, modifier: Modifier = Modifier) {
     val borderColor =
-        if (status.needsAttention) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outlineVariant
+        if (status.needsAttention) AppTheme.colors.error else AppTheme.colors.outlineVariant
     Row(
         modifier = modifier
             .height(CONTROL_HEIGHT)
             .clip(AppShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .background(AppTheme.colors.surfaceContainerLowest)
             .border(1.dp, borderColor, AppShape(8.dp))
             .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -521,12 +516,12 @@ private fun StoragePathField(path: String, status: DirStatus, modifier: Modifier
         StorageStatusDot(status)
         Text(
             text = path.ifEmpty { stringResource(Res.string.no_directory_selected) },
-            style = MaterialTheme.typography.bodySmall,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.caption,
+            fontFamily = AppTheme.typography.code.fontFamily,
             color = if (path.isEmpty()) {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                AppTheme.colors.onSurfaceVariant
             } else {
-                MaterialTheme.colorScheme.onSurface
+                AppTheme.colors.onSurface
             },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -545,46 +540,28 @@ private fun StorageStatusDot(status: DirStatus) {
         Box(
             modifier = Modifier
                 .size(7.dp)
-                .background(MaterialTheme.colorScheme.outline, CircleShape)
+                .background(AppTheme.colors.outline, CircleShape)
         )
         return
     }
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    when (status) {
-                        DirStatus.NOT_SET, DirStatus.CHECKING -> "…"
-                        DirStatus.WRITABLE -> stringResource(Res.string.tooltip_directory_writable)
-                        DirStatus.READ_ONLY -> stringResource(Res.string.tooltip_directory_not_writable)
-                        DirStatus.NOT_FOUND -> stringResource(Res.string.tooltip_directory_not_found)
-                        DirStatus.INVALID -> stringResource(Res.string.tooltip_directory_not_writable)
-                    },
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        ),
-    ) {
+    val tooltip = when (status) {
+        DirStatus.NOT_SET, DirStatus.CHECKING -> "…"
+        DirStatus.WRITABLE -> stringResource(Res.string.tooltip_directory_writable)
+        DirStatus.READ_ONLY -> stringResource(Res.string.tooltip_directory_not_writable)
+        DirStatus.NOT_FOUND -> stringResource(Res.string.tooltip_directory_not_found)
+        DirStatus.INVALID -> stringResource(Res.string.tooltip_directory_not_writable)
+    }
+    Tooltip(text = tooltip) {
         Box(
             modifier = Modifier
                 .testTag(STORAGE_STATUS_DOT_TAG)
                 .size(7.dp)
                 .background(
                     when (status) {
-                        DirStatus.NOT_SET, DirStatus.CHECKING -> MaterialTheme.colorScheme.onSurfaceVariant
-                        DirStatus.WRITABLE -> MaterialTheme.semantic.success
-                        DirStatus.READ_ONLY -> MaterialTheme.semantic.warning
-                        DirStatus.NOT_FOUND, DirStatus.INVALID -> MaterialTheme.colorScheme.error
+                        DirStatus.NOT_SET, DirStatus.CHECKING -> AppTheme.colors.onSurfaceVariant
+                        DirStatus.WRITABLE -> AppTheme.colors.success
+                        DirStatus.READ_ONLY -> AppTheme.colors.warning
+                        DirStatus.NOT_FOUND, DirStatus.INVALID -> AppTheme.colors.error
                     },
                     shape = CircleShape,
                 )

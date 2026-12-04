@@ -8,8 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,7 +16,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_duration_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_at_end
@@ -57,6 +55,7 @@ import java.time.LocalTime
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.theme.AppTheme
 
 /** The start chips, in minutes before the service; `0` is on time. */
 private val START_OFFSETS = listOf(60, 45, 30, 20, 15, 10, 5, 0)
@@ -171,8 +170,8 @@ private fun StartRows(
                 )
                 Text(
                     text = stringResource(Res.string.calendar_timing_before),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(top = 7.dp),
                 )
             }
@@ -314,8 +313,8 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
     Row(verticalAlignment = Alignment.Top) {
         Text(
             text = label.uppercase(),
-            style = overlineStyle().copy(fontSize = 9.5.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+            style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
             modifier = Modifier.width(LABEL_COLUMN).padding(top = 7.dp),
         )
         FlowRow(
@@ -334,8 +333,8 @@ private fun OrField(value: String, placeholder: String, onValueChange: (String) 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Text(
             text = stringResource(Res.string.calendar_timing_or),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            color = AppTheme.colors.onSurfaceVariant,
         )
         TextField(
             value = value,

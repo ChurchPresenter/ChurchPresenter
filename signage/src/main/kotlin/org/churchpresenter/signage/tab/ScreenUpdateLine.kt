@@ -1,12 +1,12 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +31,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * How an update of this screen is going, or why the last one failed or was rolled back; nothing when
@@ -44,13 +45,13 @@ internal fun UpdateLine(row: ScreenRowState) {
     if (progress != null && problem != null) {
         Text(
             stringResource(problem, progress.version, progress.message.orEmpty()),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
     }
     if (progress != null && problem == null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
             Spacer(Modifier.width(8.dp))
             val text = if (progress.message == SYSTEM_STEP) {
                 stringResource(Res.string.signage_updating_system)
@@ -61,7 +62,7 @@ internal fun UpdateLine(row: ScreenRowState) {
                 )
                 stringResource(Res.string.signage_updating, progress.version, step.joinToString(" "))
             }
-            Text(text, style = MaterialTheme.typography.bodySmall)
+            Text(text, style = AppTheme.typography.caption)
         }
     }
 }

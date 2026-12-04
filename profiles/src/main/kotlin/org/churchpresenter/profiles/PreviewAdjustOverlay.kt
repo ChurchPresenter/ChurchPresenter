@@ -11,8 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +29,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_adjust_band
 import org.churchpresenter.strings.generated.resources.profile_adjust_size
@@ -43,8 +41,8 @@ import org.churchpresenter.sharedui.presenter.textBoxArea
 import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val MARGIN_BAR_LONG = 32.dp
 private val MARGIN_BAR_SHORT = 10.dp
@@ -114,7 +112,7 @@ internal fun PreviewAdjustOverlay(model: AdjustModel, stageWidth: Dp, output: Ou
             Modifier
                 .offset(frame.left, frame.top)
                 .size(frame.width, frame.height)
-                .dashedBorder(MaterialTheme.semantic.adjustHandle, 2.dp),
+                .dashedBorder(AppTheme.colors.adjustHandle, 2.dp),
         )
         // Under every handle: a block is large, and the bars at its edges must still be caught.
         if (targets != null) BlockOutlines(targets, blockFrames, scale)
@@ -238,7 +236,7 @@ private fun MarginBar(
         Modifier
             .offset(x, y)
             .size(w, h)
-            .background(MaterialTheme.semantic.adjustHandle, AppShape(3.dp))
+            .background(AppTheme.colors.adjustHandle, AppShape(3.dp))
             .adjustDrag(scale, onStart, onDrag)
             .testTag(adjustMarginTag(edge.name.lowercase())),
     )
@@ -253,10 +251,10 @@ private fun MarginBar(
 /** A small label beside a handle: blue for the blue handles, orange for the orange ones. */
 @Composable
 private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
-    val semantic = MaterialTheme.semantic
+    val semantic = AppTheme.colors
     Text(
         text = text,
-        fontSize = 9.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.SemiBold,
         color = if (accent) semantic.onAdjustAccent else semantic.onAdjustHandle,
         modifier = Modifier
@@ -278,8 +276,8 @@ private fun WidthDots(adjustable: Adjustable<ContentRegion>, frame: AdjustFrame,
             Modifier
                 .offset(x - WIDTH_DOT / 2, y)
                 .size(WIDTH_DOT)
-                .background(MaterialTheme.colorScheme.surface, CircleShape)
-                .border(2.dp, MaterialTheme.semantic.adjustHandle, CircleShape)
+                .background(AppTheme.colors.surface, CircleShape)
+                .border(2.dp, AppTheme.colors.adjustHandle, CircleShape)
                 // Measured in preview dp: the width is a share of the frame, not a length on screen.
                 .adjustDrag(
                     scale = 1f,
@@ -309,7 +307,7 @@ private fun SizeCorner(model: AdjustModel, inner: AdjustFrame, scale: Float) {
         Modifier
             .offset(inner.right - SIZE_CORNER, inner.bottom - SIZE_CORNER)
             .size(SIZE_CORNER)
-            .background(MaterialTheme.semantic.adjustAccent)
+            .background(AppTheme.colors.adjustAccent)
             .adjustDrag(scale, onStart = { from = model.textSize.value }, onDrag = { total ->
                 val change = (total.x + total.y) / 2 * SIZE_PER_OUTPUT_PX
                 model.textSize.onChange((from + change).roundToInt().coerceIn(TEXT_SIZE_RANGE))
@@ -335,7 +333,7 @@ private fun BandBar(band: Adjustable<Int>, top: Dp, width: Dp, height: Dp) {
             .offset(0.dp, top - BAND_BAR / 2)
             .fillMaxWidth()
             .height(BAND_BAR)
-            .background(MaterialTheme.semantic.adjustAccent)
+            .background(AppTheme.colors.adjustAccent)
             .adjustDrag(1f, onStart = { from = percent }, onDrag = { total ->
                 val change = -total.y / height.value * FULL_PERCENT
                 band.onChange((from + change).roundToInt().coerceIn(BAND_RANGE))

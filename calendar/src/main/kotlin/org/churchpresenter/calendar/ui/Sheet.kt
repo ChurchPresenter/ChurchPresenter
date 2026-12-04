@@ -15,11 +15,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.calendar.generated.resources.calendar_close
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +37,7 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The window's dialog shell, and the small parts its dialogs are assembled from.
@@ -67,8 +67,8 @@ fun SheetScaffold(
     showClose: Boolean = true,
     body: @Composable ColumnScope.() -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(
+    val scheme = AppTheme.colors
+    Panel(
         shape = SheetMetrics.radius,
         color = scheme.surface,
         tonalElevation = 3.dp,
@@ -95,7 +95,7 @@ fun SheetScaffold(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.5.sp),
+                        style = AppTheme.typography.subtitle.copy(fontSize = AppTheme.typography.body.fontSize),
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -103,7 +103,7 @@ fun SheetScaffold(
                     if (subtitle != null) {
                         Text(
                             text = subtitle,
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+                            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                             color = scheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -154,7 +154,7 @@ fun SettingCard(
     verticalPadding: Dp = 9.dp,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
@@ -174,7 +174,7 @@ fun RowScope.CardText(title: String, subtitle: String?) {
     Column(Modifier.weight(1f)) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+            style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -182,8 +182,8 @@ fun RowScope.CardText(title: String, subtitle: String?) {
         if (!subtitle.isNullOrBlank()) {
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                color = AppTheme.colors.onSurfaceVariant,
                 // An explanation is allowed a second line; the title stays on one.
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -197,12 +197,12 @@ fun RowScope.CardText(title: String, subtitle: String?) {
 fun SheetOverline(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(
-            fontSize = 9.5.sp,
+        style = AppTheme.typography.captionSmall.copy(
+            fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 0.85.sp,
         ),
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,
     )
 }

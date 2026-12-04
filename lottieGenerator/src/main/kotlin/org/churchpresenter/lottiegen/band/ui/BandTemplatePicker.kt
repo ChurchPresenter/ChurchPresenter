@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,12 +31,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
 import org.churchpresenter.lottiegen.band.BandStyle
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
+import org.churchpresenter.theme.AppTheme
 
 private val THUMB_WIDTH = 104.dp
 private val THUMB_MIN_HEIGHT = 20.dp
@@ -109,12 +109,14 @@ private fun TemplateRow(
     ) {
         StyleThumbnail(viewModel, style, thumbHeight)
         Text(
-            Strings.bandEnumLabel("style", style.name), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+            Strings.bandEnumLabel("style", style.name), fontSize = AppTheme.typography.caption.fontSize,
+                fontWeight = FontWeight.SemiBold,
             color = if (selected) Tokens.Accent else Tokens.PrimaryText, maxLines = 1,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
         Text(
-            Strings.bandTemplateColors(count), fontSize = 9.5.sp, fontWeight = FontWeight.Bold,
+            Strings.bandTemplateColors(count), fontSize = AppTheme.typography.micro.fontSize,
+                fontWeight = FontWeight.Bold,
             color = Tokens.LabelText,
         )
         SelectedMark(selected)
@@ -124,7 +126,8 @@ private fun TemplateRow(
 @Composable
 private fun CountBadge(text: String) {
     Text(
-        text, fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = Tokens.Accent, maxLines = 1,
+        text, fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold, color = Tokens.Accent,
+            maxLines = 1,
         modifier = Modifier
             .clip(AppShape(5.dp))
             .background(Tokens.LogoChipBg)

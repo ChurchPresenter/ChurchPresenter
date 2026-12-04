@@ -13,8 +13,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Link
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,8 +48,8 @@ import org.churchpresenter.settings.followsInSection
 import org.churchpresenter.settings.sectionsFollowing
 import org.churchpresenter.settings.overrideCount
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** A corner of half the height: the chip is a pill. */
 private const val CHIP_PILL_PERCENT = 50
@@ -93,16 +92,16 @@ internal fun ChangesChip(count: Int, modifier: Modifier = Modifier, short: Boole
         modifier = modifier
             .height(18.dp)
             .clip(AppShape(CHIP_PILL_PERCENT))
-            .background(MaterialTheme.semantic.overrideContainer)
+            .background(AppTheme.colors.overrideContainer)
             .padding(horizontal = 7.dp)
             .testTag(CHANGES_CHIP_TAG),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = if (short) count.toString() else stringResource(Res.string.profile_changes_chip, count),
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.semantic.onOverrideContainer,
+            color = AppTheme.colors.onOverrideContainer,
             maxLines = 1,
         )
     }
@@ -212,9 +211,9 @@ private fun RowScope.BannerText(lead: String, rest: String) {
             append(" ")
             append(rest)
         },
-        fontSize = 12.sp,
+        fontSize = AppTheme.typography.caption.fontSize,
         lineHeight = 17.sp,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = AppTheme.colors.onSurface,
         modifier = Modifier.weight(1f),
     )
 }
@@ -232,8 +231,8 @@ private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     ) {
         Text(
             stringResource(Res.string.profile_only_changes),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurface,
         )
         SwitchControl(checked = checked, onCheckedChange = null)
     }

@@ -19,9 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,7 +57,6 @@ import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.strings.generated.resources.value_dialog_keys_hint
 import org.churchpresenter.strings.generated.resources.value_dialog_out_of_range
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.isDarkScheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -115,8 +113,8 @@ fun ValueDialog(
                 .width(380.dp)
                 .shadow(24.dp, ValueDialogShape)
                 .clip(ValueDialogShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, ValueDialogShape)
+                .background(AppTheme.colors.surfaceContainerHigh)
+                .border(1.dp, AppTheme.colors.outlineVariant, ValueDialogShape)
                 .onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (event.key) {
@@ -155,8 +153,8 @@ fun ValueDialog(
                 Text(
                     stringResource(Res.string.value_dialog_out_of_range, spec.min, spec.max, spec.unit),
                     modifier = Modifier.padding(top = 9.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.captionStrong,
+                    color = AppTheme.colors.error,
                 )
             }
             Spacer(Modifier.height(20.dp))
@@ -164,8 +162,8 @@ fun ValueDialog(
                 Text(
                     stringResource(Res.string.value_dialog_keys_hint),
                     modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = VALUE_KEYS_HINT_ALPHA),
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = VALUE_KEYS_HINT_ALPHA),
                 )
                 StandardButton(
                     text = stringResource(Res.string.cancel),
@@ -185,7 +183,7 @@ fun ValueDialog(
 
 @Composable
 private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent: Color) {
-    val chipAlpha = if (isDarkScheme(MaterialTheme.colorScheme)) VALUE_CHIP_ALPHA_DARK else VALUE_CHIP_ALPHA_LIGHT
+    val chipAlpha = if (AppTheme.colors.isDark) VALUE_CHIP_ALPHA_DARK else VALUE_CHIP_ALPHA_LIGHT
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
         Box(
             modifier = Modifier.size(34.dp).clip(AppShape(10.dp)).background(accent.copy(alpha = chipAlpha)),
@@ -196,11 +194,11 @@ private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
-            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         }
     }
 }
@@ -214,7 +212,7 @@ private fun ValueStepper(
     valid: Boolean,
     onStep: (Int) -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -250,8 +248,8 @@ private fun ValueStepKey(icon: Painter, description: String, onClick: () -> Unit
 
 @Composable
 private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    val chipAlpha = if (isDarkScheme(scheme)) VALUE_CHIP_ALPHA_DARK else VALUE_CHIP_ALPHA_LIGHT
+    val scheme = AppTheme.colors
+    val chipAlpha = if (scheme.isDark) VALUE_CHIP_ALPHA_DARK else VALUE_CHIP_ALPHA_LIGHT
     Box(
         modifier = modifier
             .height(30.dp)
@@ -263,7 +261,7 @@ private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Uni
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
+            style = AppTheme.typography.captionStrong.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = if (selected) scheme.primary else scheme.onSurfaceVariant,
             maxLines = 1,

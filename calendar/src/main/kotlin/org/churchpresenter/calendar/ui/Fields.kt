@@ -1,7 +1,6 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +17,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The caption above a field.
@@ -30,12 +30,12 @@ import androidx.compose.ui.unit.sp
 fun FieldLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(
-            fontSize = 9.5.sp,
+        style = AppTheme.typography.captionSmall.copy(
+            fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 0.85.sp,
         ),
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,
     )
 }

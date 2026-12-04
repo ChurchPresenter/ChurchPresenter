@@ -13,9 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,9 +29,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.AppTheme
 
 /**
  * One macro as a 48dp square key on the Macros strip: its color as a light, its icon (or its
@@ -69,7 +68,7 @@ private fun StripKeyFace(
     onClick: () -> Unit,
     clickLabel: String,
 ) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = AppTheme.shapes.m
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val pressed by interaction.collectIsPressedAsState()
@@ -79,8 +78,8 @@ private fun StripKeyFace(
     // The theme's own raised key -- tinted with the macro's color while it runs, pressed in.
     val base = background ?: palette.key.bottom
     val fill = when {
-        running -> palette.tinted(lerp(base, color, RUNNING_TINT), Color.White)
-        background != null -> palette.tinted(background, Color.White)
+        running -> palette.tinted(lerp(base, color, RUNNING_TINT), AppTheme.colors.shine)
+        background != null -> palette.tinted(background, AppTheme.colors.shine)
         else -> palette.key
     }
     Box(
@@ -107,22 +106,22 @@ private fun StripKeyFace(
             Icon(
                 vector,
                 contentDescription = null,
-                tint = if (running) Color.White else color,
+                tint = if (running) AppTheme.colors.shine else color,
                 modifier = Modifier.padding(bottom = 3.dp).size(20.dp),
             )
         } else {
             Text(
                 initials(name),
-                fontSize = 14.sp,
+                fontSize = AppTheme.typography.subtitle.fontSize,
                 fontWeight = FontWeight.Bold,
-                color = if (running) Color.White else color,
+                color = if (running) AppTheme.colors.shine else color,
                 modifier = Modifier.padding(bottom = 3.dp),
             )
         }
         Box(
             Modifier.align(Alignment.BottomCenter).padding(horizontal = 6.dp, vertical = 4.dp)
-                .fillMaxWidth().height(2.dp).clip(RoundedCornerShape(1.dp))
-                .background(Color.Black.copy(alpha = TRACK_ALPHA)),
+                .fillMaxWidth().height(2.dp).clip(AppTheme.shapes.xs)
+                .background(AppTheme.colors.projector.copy(alpha = TRACK_ALPHA)),
         ) {
             Box(Modifier.fillMaxWidth(progress ?: 0f).height(2.dp).background(color))
         }

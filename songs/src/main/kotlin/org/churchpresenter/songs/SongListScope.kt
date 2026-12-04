@@ -5,7 +5,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -21,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
 import androidx.compose.ui.unit.Density
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Everything the song list's pieces read, for one composition: the pane's parameters and the column
@@ -103,7 +103,7 @@ internal class SongListScope(
             modifier = Modifier
                 .width(6.dp)
                 .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                .background(AppTheme.colors.outlineVariant.copy(alpha = 0.6f))
                 .pointerHoverIcon(PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR)))
                 .pointerInput(colId) {
                     detectHorizontalDragGestures(onDragEnd = { currentOnDragEnd() }) { _, amount ->

@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -25,6 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.UnitPoint
+import org.churchpresenter.theme.AppTheme
 
 /** The pad's drawing, for a test to drag its handles. */
 internal const val WALL_PAD_TAG = "wall-pad"
@@ -56,8 +56,8 @@ internal fun WallPad(
     // The gesture below outlives a recomposition, so it reads the newest callbacks, not the first ones.
     val move by rememberUpdatedState(onMove)
     val add by rememberUpdatedState(onAdd)
-    val line = MaterialTheme.colorScheme.primary
-    val faint = MaterialTheme.colorScheme.outline
+    val line = AppTheme.colors.primary
+    val faint = AppTheme.colors.outline
     Canvas(
         modifier
             .widthIn(max = PAD_WIDTH)

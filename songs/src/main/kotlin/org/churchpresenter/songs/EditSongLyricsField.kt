@@ -22,8 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -40,7 +39,6 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -54,7 +52,7 @@ import org.churchpresenter.sharedui.composables.SongSectionKind
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.songchords.ChordSheetImporter
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 private val LyricsFieldShape = AppShape(10.dp)
 
@@ -79,10 +77,10 @@ internal class LyricsScrollSpec : BringIntoViewSpec {
 internal fun rememberLyricsHighlight(): VisualTransformation {
     val verse = SectionInk.of(SongSectionKind.VERSE)
     val chorus = SectionInk.of(SongSectionKind.CHORUS)
-    val chord = MaterialTheme.colorScheme.primary
-    val divider = MaterialTheme.colorScheme.onSurfaceVariant
-    val voice = MaterialTheme.colorScheme.tertiary
-    val thirdVoice = MaterialTheme.semantic.success
+    val chord = AppTheme.colors.primary
+    val divider = AppTheme.colors.onSurfaceVariant
+    val voice = AppTheme.colors.tertiary
+    val thirdVoice = AppTheme.colors.success
     return remember(verse, chorus, chord, divider, voice, thirdVoice) {
         LyricsHighlighter(
             LyricsInks(
@@ -176,8 +174,8 @@ internal fun LyricsTextField(
                 }
             }
             .onFocusChanged { focused = it.hasFocus }
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, LyricsFieldShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, LyricsFieldShape)
+            .background(AppTheme.colors.surfaceContainerHigh, LyricsFieldShape)
+            .border(1.dp, AppTheme.colors.outlineVariant, LyricsFieldShape)
     ) {
         CompositionLocalProvider(LocalBringIntoViewSpec provides scrollSpec) {
             BasicTextField(
@@ -187,20 +185,20 @@ internal fun LyricsTextField(
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 18.dp),
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 13.sp,
+                textStyle = AppTheme.typography.body.copy(
+                    fontFamily = AppTheme.typography.code.fontFamily,
+                    fontSize = AppTheme.typography.label.fontSize,
                     lineHeight = 22.sp,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = AppTheme.colors.onSurface
                 ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                cursorBrush = SolidColor(AppTheme.colors.primary),
                 visualTransformation = visualTransformation,
                 interactionSource = interactionSource,
                 decorationBox = { innerTextField ->
                     Box {
                         if (placeholder != null && value.text.isEmpty()) {
                             CompositionLocalProvider(
-                                LocalContentColor provides MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                LocalContentColor provides AppTheme.colors.onSurface.copy(alpha = 0.38f)
                             ) {
                                 placeholder()
                             }

@@ -23,18 +23,14 @@ import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.library.DuplicateGroup
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -43,14 +39,15 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 /** The groups the scan found, each expandable to its songs. */
 @Composable
 internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
-    Surface(
+    Panel(
         modifier = modifier.fillMaxHeight(),
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        shape = AppTheme.shapes.m,
+        color = AppTheme.colors.surfaceContainerHigh
     ) {
         if (scanState != ScanState.DONE) {
             EmptyStatePanel(Icons.Default.ContentCopy, Strings.dupesEmptyState)
@@ -63,8 +60,8 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
                 ) {
                     Text(
                         Strings.showingGroups(filteredGroups.size, duplicateGroups.size),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
                     )
                     // Select duplicates in same folder
@@ -133,9 +130,10 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
 
 @Composable
 private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: DuplicateGroup) {
-    Card(
+    Panel(
+        shape = AppTheme.shapes.l,
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        color = AppTheme.colors.surfaceContainer,
         onClick = {
             expandedGroups = if (groupIdx in expandedGroups)
                 expandedGroups - groupIdx else expandedGroups + groupIdx
@@ -153,14 +151,14 @@ private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: Dupl
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     Strings.groupHeader(groupIdx + 1, group.songs.first().title),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = AppTheme.typography.body
                 )
                 val avgSim = if (group.similarities.size > 1)
                     group.similarities.drop(1).average() else 1.0
                 Text(
                     Strings.groupDetail(group.songs.size, group.reason, (avgSim * 100).toInt()),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
             IconButton(
@@ -180,18 +178,17 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
     val isMarked = canonPath in markedForDelete
     val isKept = keepFolder != null &&
             canonPath.startsWith(keepFolder!!.canonicalPath)
-    Card(
+    Panel(
+        shape = AppTheme.shapes.l,
         modifier = Modifier.fillMaxWidth().padding(start = 28.dp).clickable {
             markedForDelete = if (isMarked) markedForDelete - canonPath
                 else markedForDelete + canonPath
         },
-        colors = CardDefaults.cardColors(
-            containerColor = when {
-                isMarked -> MaterialTheme.colorScheme.errorContainer
-                isKept -> MaterialTheme.colorScheme.primaryContainer
-                else -> MaterialTheme.colorScheme.surface
+        color = when {
+                isMarked -> AppTheme.colors.errorContainer
+                isKept -> AppTheme.colors.primaryContainer
+                else -> AppTheme.colors.surface
             }
-        )
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -205,21 +202,21 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
                 )
                 if (isKept && !isMarked) {
                     Spacer(Modifier.width(6.dp))
-                    Text(Strings.labelKeep, style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary)
+                    Text(Strings.labelKeep, style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.primary)
                 }
                 if (isMarked) {
                     Spacer(Modifier.width(6.dp))
-                    Text(Strings.labelDelete, style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.error)
+                    Text(Strings.labelDelete, style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.error)
                 }
             }
             val simPercent = if (group.similarities.size > songIdx)
                 "${(group.similarities[songIdx] * 100).toInt()}%" else ""
             Text(
                 Strings.titlePrefix(song.title) + if (simPercent.isNotEmpty()) " \u2022 $simPercent" else "",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 26.dp, top = 2.dp)
             )
             // Show sections and missing verses
@@ -228,23 +225,23 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
                 val missing = allSections - song.sections.toSet()
                 Text(
                     Strings.sectionsPrefix(song.sections.joinToString(", ")),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(start = 26.dp, top = 2.dp)
                 )
                 if (missing.isNotEmpty()) {
                     Text(
                         Strings.missingPrefix(missing.joinToString(", ")),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.error,
                         modifier = Modifier.padding(start = 26.dp, top = 1.dp)
                     )
                 }
             }
             Text(
                 song.file.absolutePath,
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 26.dp, top = 2.dp)
             )
         }

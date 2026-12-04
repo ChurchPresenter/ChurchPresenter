@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +37,7 @@ import org.churchpresenter.sharedui.guide.GuideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_name
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val POP_DELAY_MS = 550
 private const val POP_MS = 500
@@ -88,7 +87,7 @@ internal fun BoxScope.SpotlightCallout(target: GuideTarget, bounds: Rect, hint: 
         ),
         label = "nudge",
     )
-    val edge = MaterialTheme.colorScheme.background
+    val edge = AppTheme.colors.background
     // At the window's top edge — the tab row — there is no room over the control, so Wick sits under it.
     val under = bounds.top < with(LocalDensity.current) { AVATAR_OUT.toPx() }
     val toward = if (under) -1f else 1f
@@ -149,26 +148,26 @@ internal fun BoxScope.SpotlightCallout(target: GuideTarget, bounds: Rect, hint: 
 
 @Composable
 private fun HintBubble(hint: String, modifier: Modifier) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.l
     Column(
         modifier
             .widthIn(max = BUBBLE_MAX)
             .shadow(12.dp, shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(AppTheme.colors.surfaceContainerHigh, shape)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 10.dp),
     ) {
         Text(
             stringResource(Res.string.helper_name).uppercase(),
             color = spotlightGold(),
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 0.1.em,
         )
         Text(
             hint,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 13.sp,
+            color = AppTheme.colors.onSurface,
+            fontSize = AppTheme.typography.label.fontSize,
             lineHeight = 18.sp,
             modifier = Modifier.padding(top = 3.dp),
         )

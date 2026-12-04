@@ -23,8 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.lowerthird.render.isLottieFile
@@ -66,12 +64,12 @@ import org.churchpresenter.strings.generated.resources.companion_lt_triggers
 import org.churchpresenter.strings.generated.resources.companion_lt_triggers_desc
 import org.churchpresenter.strings.generated.resources.tooltip_clear_display
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun CompanionTriggersCard(
@@ -106,16 +104,16 @@ internal fun CompanionTriggersCard(
 
     ServerSettingsCard(
         icon = Icons.Outlined.Subtitles,
-        tint = MaterialTheme.semantic.contentSongs,
+        tint = AppTheme.colors.song,
         title = stringResource(Res.string.companion_lt_triggers),
         description = stringResource(Res.string.companion_lt_triggers_desc),
         titleExtra = {
             if (serving && lowerThirds.isNotEmpty()) {
                 Text(
                     lowerThirds.size.toString(),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         },
@@ -146,7 +144,7 @@ private fun TriggerList(names: List<String>, urls: TriggerUrls, atemConfigured: 
     var filter by remember { mutableStateOf("") }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         FilterField(filter, { filter = it }, Modifier.weight(1f))
-        Pill(stringResource(Res.string.companion_atem_upload_pill), MaterialTheme.semantic.warning)
+        Pill(stringResource(Res.string.companion_atem_upload_pill), AppTheme.colors.warning)
     }
     val shown = names.filter { it.contains(filter.trim(), ignoreCase = true) }
     if (shown.isEmpty()) {
@@ -188,7 +186,7 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
             .height(40.dp)
             .hoverable(interaction)
             .background(
-                if (hovered) MaterialTheme.colorScheme.onSurface.copy(alpha = HOVER_ALPHA) else Color.Transparent,
+                if (hovered) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA) else Color.Transparent,
                 AppShape(9.dp),
             )
             .padding(start = 8.dp, end = 6.dp),
@@ -203,7 +201,7 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -258,11 +256,11 @@ private fun GoLiveSplit(onLive: () -> Unit, plusKey: String, keyName: String, on
 private fun VariantTag(variant: String) {
     Text(
         variant,
-        fontSize = 11.sp,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest, AppShape(5.dp))
+            .background(AppTheme.colors.surfaceContainerHighest, AppShape(5.dp))
             .padding(horizontal = 6.dp, vertical = 1.dp),
     )
 }
@@ -281,7 +279,7 @@ private fun AtemKeyRow(serverUrl: String, keyTypeParam: String, apiKey: String, 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.companion_atem_key_section),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
             )
             DimText(stringResource(Res.string.companion_atem_key_desc))

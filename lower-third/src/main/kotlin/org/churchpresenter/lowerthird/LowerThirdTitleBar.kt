@@ -20,8 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -57,6 +56,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.aspect_ratio_mismatch
 import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.theme.AppTheme
 
 /** The one bar over the preview: the preset name, then ATEM, then Play, Add to Schedule and Go Live. */
 @Composable
@@ -96,13 +96,13 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = selectedFile?.nameWithoutExtension ?: stringResource(Res.string.lottie_select_preset),
-                style = MaterialTheme.typography.bodyMedium.copy(
+                style = AppTheme.typography.body.copy(
                     fontWeight = if (selectedFile != null) FontWeight.Medium else FontWeight.Normal,
                 ),
                 color = if (selectedFile != null) {
-                    MaterialTheme.colorScheme.onSurface
+                    AppTheme.colors.onSurface
                 } else {
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                    AppTheme.colors.onSurface.copy(alpha = 0.4f)
                 },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -110,8 +110,8 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
             if (arMismatch != null) {
                 Text(
                     text = arMismatch,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.error
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.error
                 )
         }
         }

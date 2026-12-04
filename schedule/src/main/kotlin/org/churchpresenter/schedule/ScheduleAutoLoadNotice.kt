@@ -7,10 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -47,6 +46,7 @@ import java.time.LocalDateTime
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * `Loading Sunday Morning in 1 h 20 min` and a **Load now** button: the calendar's next planned
@@ -155,7 +155,7 @@ internal fun LoadServiceNowConfirm(
 /** An icon, a line or two of text, and one small button on the right. */
 @Composable
 private fun NoticeRow(icon: Painter, text: String, action: String, onAction: () -> Unit, modifier: Modifier) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -164,7 +164,7 @@ private fun NoticeRow(icon: Painter, text: String, action: String, onAction: () 
         Icon(painter = icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
         Text(
             text = text,
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             color = scheme.onSurfaceVariant,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

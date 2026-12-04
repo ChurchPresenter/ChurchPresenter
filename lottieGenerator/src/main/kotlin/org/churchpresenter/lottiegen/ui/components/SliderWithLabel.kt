@@ -6,14 +6,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.ui.Tokens
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A labelled slider row: name on the left, the current value (emphasised) and its unit on the
@@ -39,18 +39,18 @@ fun SliderWithLabel(
             Text(
                 label,
                 modifier = Modifier.weight(1f),
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 color = Tokens.LabelText,
                 maxLines = 1
             )
             Text(
                 format(value),
-                fontSize = 12.5.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.SemiBold,
                 color = Tokens.PrimaryText
             )
             if (unit.isNotEmpty()) {
-                Text(unit, fontSize = 10.5.sp, color = Tokens.UnitText)
+                Text(unit, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.UnitText)
             }
         }
         Spacer(Modifier.height(7.dp))

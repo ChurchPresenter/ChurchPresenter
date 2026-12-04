@@ -1,7 +1,6 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import org.churchpresenter.theme.semantic
 import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -16,9 +15,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -28,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -69,6 +66,7 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val CHORD_PREVIEW_SCALE = 0.75f
 
@@ -88,8 +86,8 @@ internal fun EditSongEditorColumn(
         // Where the old name card was: names are install-wide, so they are renamed from the Songs tab.
         Text(
             text = stringResource(Res.string.song_language_names_where),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp),
         )
 
@@ -193,10 +191,10 @@ private fun SectionMarkerChips(state: EditSongState) {
     ) {
         Text(
             text = stringResource(Res.string.song_insert_section).uppercase(),
-            fontSize = 9.5.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.0.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterVertically).padding(end = 2.dp),
         )
         Constants.SONG_SECTION_MARKERS.forEach { marker ->
@@ -272,12 +270,12 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
         ) {
             Text(
                 text = stringResource(Res.string.song_chords),
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 maxLines = 1,
                 softWrap = false,
                 fontWeight = FontWeight.SemiBold,
-                color = if (on) MaterialTheme.colorScheme.onSurface
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (on) AppTheme.colors.onSurface
+                        else AppTheme.colors.onSurfaceVariant,
             )
             SwitchControl(
                 checked = on,
@@ -294,15 +292,15 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
 private fun HoverLabel(text: String, content: @Composable () -> Unit) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
+            Panel(
+                color = AppTheme.colors.inverseSurface,
                 shape = AppShape(6.dp),
                 shadowElevation = 4.dp,
             ) {
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.inverseOnSurface,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
@@ -317,7 +315,7 @@ private fun InsertChip(label: String, onClick: () -> Unit) {
     val palette = elevationPalette()
     Text(
         text = label,
-        fontSize = 11.sp,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
         color = palette.key.ink,
         modifier = Modifier
             .raisedHover(AppShape(6.dp), palette.key, palette, lift = 2.dp)
@@ -337,21 +335,21 @@ private fun SyntaxLegend(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(Res.string.song_syntax),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterVertically),
         )
         LegendChip("[Verse 1]", SectionInk.of(SongSectionKind.VERSE))
         LegendChip("{Chorus}", SectionInk.of(SongSectionKind.CHORUS))
-        LegendChip("[G]lyric", MaterialTheme.colorScheme.primary)
-        LegendChip("2>line", MaterialTheme.colorScheme.tertiary)
-        LegendChip("2>(words)", MaterialTheme.colorScheme.tertiary)
-        LegendChip("3>line", MaterialTheme.semantic.success)
-        LegendChip("#hex>line", MaterialTheme.colorScheme.secondary)
+        LegendChip("[G]lyric", AppTheme.colors.primary)
+        LegendChip("2>line", AppTheme.colors.tertiary)
+        LegendChip("2>(words)", AppTheme.colors.tertiary)
+        LegendChip("3>line", AppTheme.colors.success)
+        LegendChip("#hex>line", AppTheme.colors.secondary)
         Text(
             text = stringResource(Res.string.song_syntax_chord_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -360,8 +358,8 @@ private fun SyntaxLegend(modifier: Modifier = Modifier) {
 private fun LegendChip(text: String, ink: Color) {
     Text(
         text = text,
-        fontFamily = FontFamily.Monospace,
-        fontSize = 10.5.sp,
+        fontFamily = AppTheme.typography.code.fontFamily,
+        fontSize = AppTheme.typography.overline.fontSize,
         color = ink,
         modifier = Modifier
             .background(ink.copy(alpha = 0.14f), AppShape(5.dp))

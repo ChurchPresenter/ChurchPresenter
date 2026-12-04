@@ -3,16 +3,16 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.settings.ColourAdjust
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TileCorrection
@@ -102,7 +102,7 @@ private fun LutRow(path: String, onChange: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val filter = stringResource(Res.string.wall_lut_filter)
     SettingsRow(label = stringResource(Res.string.wall_lut), sub = stringResource(Res.string.wall_lut_sub)) {
-        if (path.isNotEmpty()) Text(File(path).name, fontSize = 11.sp)
+        if (path.isNotEmpty()) Text(File(path).name, fontSize = AppTheme.typography.captionSmall.fontSize)
         StandardButton(
             text = stringResource(Res.string.wall_lut_choose),
             onClick = {

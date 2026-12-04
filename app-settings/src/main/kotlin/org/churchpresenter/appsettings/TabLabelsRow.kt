@@ -14,9 +14,8 @@ import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.filled.SpaceBar
 import androidx.compose.material.icons.filled.TextFields
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +42,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 private fun tabLabelStyleName(style: TabLabelStyle): String = when (style) {
@@ -85,13 +85,13 @@ internal fun TabLabelsRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.tab_label_style),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface
             )
             Text(
                 text = stringResource(Res.string.tab_label_style_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp)
             )
         }
@@ -130,15 +130,15 @@ private fun CycleButton(
 ) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+            Panel(
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp
             ) {
                 Text(
                     text = tooltip,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }

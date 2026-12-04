@@ -22,10 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DragIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -43,11 +42,9 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import org.churchpresenter.sharedui.composables.SectionInk
 import org.churchpresenter.sharedui.composables.SectionLabelRow
@@ -78,6 +75,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 private val PRESET_MENU_WIDTH = 300.dp
 private val SECTION_MENU_WIDTH = 320.dp
@@ -110,7 +108,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
 
     Column(
         modifier = modifier.width(ORDER_COLUMN_WIDTH).fillMaxHeight()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow),
+            .background(AppTheme.colors.surfaceContainerLow),
     ) {
         Column(
             modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 12.dp, bottom = 8.dp),
@@ -120,8 +118,8 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
                 ZoneLabel(stringResource(Res.string.song_order), Modifier.weight(1f))
                 Text(
                     text = stringResource(if (custom) Res.string.song_order_custom else Res.string.song_order_default),
-                    fontSize = 10.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = AppTheme.typography.overline.fontSize,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
             PresetsButton(state, sections)
@@ -135,7 +133,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
             modifier = Modifier.weight(1f).fillMaxWidth(),
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Column(
             modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -144,8 +142,8 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
             AddSectionButton(sections, effective) { key -> setOrder(effective + key) }
             Text(
                 text = stringResource(Res.string.song_order_slides, effective.count { sections.of(it) != null }),
-                fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -210,7 +208,7 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         section.label.isBlank() -> stringResource(Res.string.song_background_untitled_section)
         else -> section.label
     }
-    val ink = if (section == null) MaterialTheme.colorScheme.error else SectionInk.of(section.kind)
+    val ink = if (section == null) AppTheme.colors.error else SectionInk.of(section.kind)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -230,15 +228,15 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         )
         Text(
             text = section?.abbreviation.orEmpty().ifEmpty { "·" },
-            fontFamily = FontFamily.Monospace,
-            fontSize = 12.sp,
+            fontFamily = AppTheme.typography.code.fontFamily,
+            fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = FontWeight.Bold,
             color = ink,
             modifier = Modifier.width(24.dp),
         )
         Text(
             text = name,
-            fontSize = 12.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             color = ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -322,8 +320,8 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     leading = {
                         Text(
                             text = section.abbreviation.ifEmpty { "·" },
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 11.sp,
+                            fontFamily = AppTheme.typography.code.fontFamily,
+                            fontSize = AppTheme.typography.captionSmall.fontSize,
                             fontWeight = FontWeight.Bold,
                             color = ink,
                             modifier = Modifier.background(ink.copy(alpha = 0.16f), AppShape(4.dp))
@@ -333,12 +331,12 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            fontSize = 10.sp,
+                            fontSize = AppTheme.typography.overline.fontSize,
                             fontWeight = FontWeight.SemiBold,
                             color = if (count > 0) {
-                                MaterialTheme.colorScheme.onSurfaceVariant
+                                AppTheme.colors.onSurfaceVariant
                             } else {
-                                MaterialTheme.colorScheme.primary
+                                AppTheme.colors.primary
                             },
                         )
                     },
@@ -380,15 +378,15 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                 ) {
                     Text(
                         text = "${index + 1}",
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 10.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = AppTheme.typography.code.fontFamily,
+                        fontSize = AppTheme.typography.overline.fontSize,
+                        color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.width(18.dp),
                     )
                     if (section == null) {
                         ZoneLabel(
                             stringResource(Res.string.song_order_not_in_lyrics),
-                            color = MaterialTheme.colorScheme.error,
+                            color = AppTheme.colors.error,
                         )
                     } else {
                         Box(Modifier.weight(1f)) {
@@ -397,8 +395,8 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                         if (repeat) {
                             Text(
                                 text = stringResource(Res.string.song_order_repeat),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = AppTheme.typography.captionSmall.fontSize,
+                                color = AppTheme.colors.onSurfaceVariant,
                             )
                         }
                     }
@@ -417,7 +415,7 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                 section?.lines?.forEach { line ->
                     Text(
                         text = line,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = AppTheme.typography.body,
                         modifier = Modifier.padding(start = 26.dp),
                     )
                 }

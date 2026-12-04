@@ -5,8 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +31,7 @@ import org.churchpresenter.songlibrary.generated.resources.no_song_book
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A cell that is text until it is clicked, and a field while it is being typed in.
@@ -42,7 +42,7 @@ import org.churchpresenter.hosanna.composables.model.MenuEntry
  */
 @Composable
 fun EditableCell(value: String, strong: Boolean = false, onCommit: (String) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     var editing by remember(value) { mutableStateOf(false) }
     var draft by remember(value) { mutableStateOf(value) }
     var everFocused by remember(value) { mutableStateOf(false) }

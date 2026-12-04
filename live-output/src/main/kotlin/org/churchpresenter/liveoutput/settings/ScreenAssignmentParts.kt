@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -12,14 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,6 +45,7 @@ import org.churchpresenter.settings.isScreenUnused
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Where a key can go: nowhere, any display but the primary, or a DeckLink port. A monitor marked
@@ -106,15 +101,8 @@ internal fun OutputTargetDropdown(
     onPick: (DisplayOption) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    @OptIn(ExperimentalMaterial3Api::class)
     if (conflict) {
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = {
-                PlainTooltip { Text(stringResource(Res.string.projection_decklink_io_conflict_tooltip)) }
-            },
-            state = rememberTooltipState()
-        ) {
+        Tooltip(text = stringResource(Res.string.projection_decklink_io_conflict_tooltip)) {
             StandardButton(
                 text = current.shortLabel,
                 onClick = { expanded = true },
@@ -164,13 +152,13 @@ internal fun ScreenAssignmentInfoRow(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = stringResource(Res.string.detected_screens, detectedScreens),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface
             )
             Text(
                 text = stringResource(Res.string.presenter_windows_count, presenterWindowCount),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.primary
             )
         }
         // Dev-only: simulate several independent output windows on a single-monitor machine.
@@ -216,8 +204,8 @@ internal fun ScreenAssignmentColumnHeaders(
         ) {
             Text(
                 text = stringResource(Res.string.projection_target_display),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -228,8 +216,8 @@ internal fun ScreenAssignmentColumnHeaders(
         ) {
             Text(
                 text = stringResource(Res.string.key_output),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -240,8 +228,8 @@ internal fun ScreenAssignmentColumnHeaders(
         ) {
             Text(
                 text = stringResource(Res.string.output_profile_picker_tooltip),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -256,8 +244,8 @@ internal fun ScreenAssignmentColumnHeaders(
             ) {
                 Text(
                     text = stringResource(Res.string.ndi_resolution),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.primary,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )

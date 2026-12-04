@@ -12,9 +12,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.icons.generated.resources.ic_edit
@@ -56,6 +54,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** Test handles for the profile sets menu. */
 internal fun profileSetTag(id: String) = "profile_set_$id"
@@ -96,8 +95,8 @@ private fun ProfileSetsSection(proj: ProjectionSettings, onChange: (ProjectionSe
     if (proj.profileSets.isEmpty()) {
         Text(
             stringResource(Res.string.profile_sets_none),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
         )
     }
@@ -148,10 +147,10 @@ private fun SetRow(
     onDelete: () -> Unit,
 ) {
     val shownName = set.name.ifBlank { stringResource(Res.string.profile_sets_default_name, position + 1) }
-    val nameStyle = MaterialTheme.typography.bodyMedium.copy(
-        fontSize = 13.5.sp,
+    val nameStyle = AppTheme.typography.body.copy(
+        fontSize = AppTheme.typography.body.fontSize,
         fontWeight = FontWeight.Medium,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = AppTheme.colors.onSurface,
     )
     MenuRow(onClick = onApply, modifier = Modifier.testTag(profileSetTag(set.id))) {
         Box(Modifier.size(14.dp)) {
@@ -159,7 +158,7 @@ private fun SetRow(
                 Icon(
                     Icons.Default.Check,
                     contentDescription = stringResource(Res.string.profile_sets_current),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = AppTheme.colors.primary,
                     modifier = Modifier.size(14.dp),
                 )
             }
@@ -183,8 +182,8 @@ private fun SetRow(
         }
         Text(
             stringResource(Res.string.profile_sets_outputs, set.profiles.size),
-            fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )
         TooltipIconButton(
@@ -193,7 +192,7 @@ private fun SetRow(
             onClick = onRename,
             iconSize = 13.dp,
             buttonSize = 26.dp,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconTint = AppTheme.colors.onSurfaceVariant,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_delete),
@@ -201,7 +200,7 @@ private fun SetRow(
             onClick = onDelete,
             iconSize = 13.dp,
             buttonSize = 26.dp,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconTint = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

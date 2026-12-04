@@ -15,8 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.hosanna.composables.list.ListRow
 import androidx.compose.ui.draw.alpha
+import org.churchpresenter.theme.AppTheme
 
 /** Wide enough for "Presentation Tab" at the rail's text size without ellipsis. */
 private val RAIL_WIDTH = 178.dp
@@ -60,7 +60,7 @@ internal fun ShortcutCategoryRail(
     enabled: Boolean,
     onSelect: (ShortcutScope?) -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val scroll = rememberScrollState()
     Box(
         modifier = Modifier
@@ -101,7 +101,7 @@ private fun ShortcutCategoryItem(
     muted: Boolean,
     onClick: () -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     ListRow(
         headline = category.title,
         onClick = onClick,
@@ -119,7 +119,7 @@ private fun ShortcutCategoryItem(
             }
             Text(
                 text = category.count.toString(),
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 color = colors.onSurfaceVariant,
             )
         },

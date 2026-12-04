@@ -3,3 +3,7 @@ live-safe:
   BlockingCallOnEventThread:
     active: true
     allowlist: ''
+theme-tokens:
+  active: true
+  ThemeTokensOnly:
+    active: true

@@ -1,10 +1,11 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,11 +19,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.CircularProgressIndicator
 import org.churchpresenter.canvas.CenteredGlyphLine
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
@@ -61,6 +58,7 @@ import java.io.File
 import java.io.IOException
 import javax.imageio.ImageIO
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 // ── The quick tray's shelf ───────────────────────────────────────────────────────────────────
 
@@ -146,26 +144,7 @@ private fun TooltipIconButton(
     tooltip: String,
     onClick: () -> Unit
 ) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp
-            ) {
-                Text(
-                    text = tooltip,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
-        )
-    ) {
+    Tooltip(text = tooltip) {
         IconButton(
             icon = icon,
             contentDescription = tooltip,
@@ -192,7 +171,7 @@ private fun AtemUploadIconButton(
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     if (busy) {
-        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+        ProgressSpinner(size = ProgressSpinnerSize.Small)
     } else {
         Box {
             TooltipIconButton(Icons.Default.CloudUpload, error ?: tooltip) {
@@ -223,17 +202,17 @@ private fun AtemUploadIconButton(
                     .align(Alignment.BottomEnd)
                     .padding(bottom = 4.dp, end = 4.dp)
                     .size(12.dp)
-                    .background(MaterialTheme.colorScheme.primary, CircleShape),
+                    .background(AppTheme.colors.primary, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = badge,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 9.sp,
+                    style = AppTheme.typography.captionSmall.copy(
+                        fontSize = AppTheme.typography.micro.fontSize,
                         lineHeight = 9.sp,
                         lineHeightStyle = CenteredGlyphLine,
                     ),
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = AppTheme.colors.onPrimary,
                     textAlign = TextAlign.Center,
                 )
             }

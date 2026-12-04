@@ -16,9 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,9 +34,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.theme.components.toggleRow
-import androidx.compose.material3.minimumInteractiveComponentSize
+import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun SettingsSection(
@@ -61,13 +61,13 @@ fun SettingsSection(
         modifier = modifier
             .fillMaxWidth()
             .clip(AppShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(AppTheme.colors.surfaceContainer)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(32.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .background(AppTheme.colors.surfaceContainerHigh)
                 .then(
                     if (collapsible) Modifier.clickable { onExpandedChange(!expanded) } else Modifier
                 ),
@@ -77,7 +77,7 @@ fun SettingsSection(
                 modifier = Modifier
                     .width(3.dp)
                     .fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(AppTheme.colors.primary)
             )
             if (collapsible) {
                 Icon(
@@ -86,14 +86,14 @@ fun SettingsSection(
                     ),
                     contentDescription = null,
                     modifier = Modifier.padding(start = 6.dp).size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = AppTheme.colors.onSurfaceVariant,
                 )
             }
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 modifier = Modifier.padding(start = 9.dp)
             )
             if (headerTrailing != null) {
@@ -170,8 +170,8 @@ private fun SettingRowBody(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             modifier = Modifier.width(width).padding(top = labelTopPadding)
         )
@@ -233,8 +233,8 @@ private fun SettingSwitchRowBody(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 modifier = Modifier.width(width)
             )
@@ -242,7 +242,7 @@ private fun SettingSwitchRowBody(
                 checked = checked,
                 onCheckedChange = null,
                 interactionSource = interaction,
-                modifier = Modifier.minimumInteractiveComponentSize(),
+                modifier = Modifier.minimumTouchTarget(),
             )
         }
     }

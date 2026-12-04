@@ -11,8 +11,7 @@ import androidx.compose.foundation.layout.padding
 import org.churchpresenter.presenter.textOnly
 import org.churchpresenter.presenter.wholeOutputRegion
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -38,6 +37,7 @@ import org.churchpresenter.presenter.LocalTransparentBlanking
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val EMPTY_NOTE_ALPHA = 0.45f
 
@@ -148,14 +148,14 @@ internal fun BiblePreviewPanel(
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
             .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp)),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
     ) {
         background()
         if (selectedVerses.isEmpty()) {
             Text(
                 text = stringResource(Res.string.bible_preview_no_translations),
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(alpha = EMPTY_NOTE_ALPHA),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.shine.copy(alpha = EMPTY_NOTE_ALPHA),
                 modifier = Modifier.align(Alignment.Center),
             )
         } else {

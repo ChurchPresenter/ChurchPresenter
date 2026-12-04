@@ -27,9 +27,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,6 +55,7 @@ import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.recent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
+import org.churchpresenter.theme.AppTheme
 
 private const val HUE_DEGREES = 360f
 private const val HUE_SECTOR_DEGREES = 60f
@@ -105,9 +105,9 @@ fun ColorPickerDialog(
     val currentColor = cpHsvToColor(hue, saturation, brightness)
 
     Dialog(onDismissRequest = onDismiss) {
-        Surface(
+        Panel(
             shape = AppShape(16.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             // No fixed heightIn cap: this Dialog is a Compose overlay layer bounded by whatever
             // window hosts it (AddLabelDialog's own fixed 500x400 native window, or the much
@@ -126,8 +126,8 @@ fun ColorPickerDialog(
             ) {
                 Text(
                     text = stringResource(Res.string.dialog_choose_color),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    style = AppTheme.typography.title,
+                    color = AppTheme.colors.onSurface,
                 )
 
                 Column(
@@ -239,7 +239,7 @@ private fun HexRow(currentColor: Color, hexText: String, hexError: Boolean, onHe
                 .background(currentColor)
                 .border(
                     1.dp,
-                    MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                    AppTheme.colors.outline.copy(alpha = 0.5f),
                     AppShape(8.dp),
                 ),
         )
@@ -258,8 +258,8 @@ private fun RecentColorSwatches(onPick: (Color) -> Unit) {
     if (RecentColors.colors.isNotEmpty()) {
         Text(
             stringResource(Res.string.recent),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         @OptIn(ExperimentalLayoutApi::class)
         FlowRow(
@@ -272,7 +272,7 @@ private fun RecentColorSwatches(onPick: (Color) -> Unit) {
                     modifier = Modifier
                         .size(24.dp)
                         .background(recentColor, AppShape(4.dp))
-                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), AppShape(4.dp))
+                        .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppShape(4.dp))
                         .testTag("recentColor_$recentHex")
                         .clickable { onPick(recentColor) }
                 )

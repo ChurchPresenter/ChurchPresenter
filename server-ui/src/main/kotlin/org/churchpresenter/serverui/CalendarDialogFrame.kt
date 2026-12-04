@@ -3,11 +3,10 @@ package org.churchpresenter.serverui
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.calendar_computer_code_expiry
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,10 +23,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -51,6 +49,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun StepDots(step: Int) {
@@ -58,7 +57,7 @@ internal fun StepDots(step: Int) {
         listOf(1, 2).forEach { dot ->
             Box(
                 Modifier.size(width = 18.dp, height = 5.dp).background(
-                    if (dot <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                    if (dot <= step) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                     AppShape(3.dp),
                 ),
             )
@@ -88,7 +87,7 @@ internal fun DialogHeader(
     ) {
         IconChip(icon, tint, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(title, style = AppTheme.typography.title, fontWeight = FontWeight.Bold)
             DimText(subtitle)
         }
         trailing()
@@ -108,7 +107,7 @@ internal fun DialogBody(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 internal fun DialogFooter(content: @Composable RowScope.() -> Unit) {
     Spacer(Modifier.height(18.dp))
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    HorizontalDivider(color = AppTheme.colors.outlineVariant)
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
@@ -138,13 +137,13 @@ internal fun CalendarDialog(
         Column(content = content)
         return
     }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < DARK_LUMINANCE
+    val isDark = AppTheme.colors.background.luminance() < DARK_LUMINANCE
     val mainWindowState = LocalMainWindowState.current
     val state = rememberCenteredDialogState(mainWindowState, width, INITIAL_HEIGHT)
     DialogWindow(onCloseRequest = onDismiss, state = state, title = title, resizable = false) {
         val density = LocalDensity.current
         AppWindowRoot(theme = if (isDark) ThemeMode.DARK else ThemeMode.LIGHT) {
-            Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainer) {
+            Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surfaceContainer) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -178,7 +177,7 @@ internal fun DialogPrimaryButton(text: String, enabled: Boolean = true, onClick:
 
 @Composable
 internal fun ExpiryChip() {
-    val warning = MaterialTheme.semantic.warning
+    val warning = AppTheme.colors.warning
     Row(
         modifier = Modifier
             .background(warning.copy(alpha = CHIP_WASH_ALPHA), CircleShape)
@@ -189,7 +188,7 @@ internal fun ExpiryChip() {
         Icon(Icons.Outlined.Schedule, contentDescription = null, tint = warning, modifier = Modifier.size(11.dp))
         Text(
             stringResource(Res.string.calendar_computer_code_expiry),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
             color = warning,
         )

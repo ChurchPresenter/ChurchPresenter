@@ -7,9 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +36,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +50,7 @@ import java.nio.file.Path
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Edits a picture or video added on its own: its name, and which file it plays. A file chosen here
@@ -155,8 +154,8 @@ internal fun FolderDialog(
             )
             Text(
                 stringResource(Res.string.signage_folder_subfolders),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -167,11 +166,11 @@ internal fun FolderDialog(
 private fun SourceCard(caption: String, kind: TileKind, path: String, action: @Composable () -> Unit) {
     Column {
         FieldCaption(caption)
-        val shape = RoundedCornerShape(12.dp)
+        val shape = AppTheme.shapes.l
         Row(
             modifier = Modifier.fillMaxWidth()
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = CARD_WASH), shape)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+                .background(AppTheme.colors.onSurface.copy(alpha = CARD_WASH), shape)
+                .border(1.dp, AppTheme.colors.outlineVariant, shape)
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -179,7 +178,7 @@ private fun SourceCard(caption: String, kind: TileKind, path: String, action: @C
             KindTile(kind, size = 38.dp)
             Text(
                 path,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,

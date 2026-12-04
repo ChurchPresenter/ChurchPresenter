@@ -12,9 +12,8 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.AppTheme
 
 private val ICON_KEY_RADIUS = 8.dp
 private val ICON_KEY_INSET = 2.dp
@@ -60,15 +60,15 @@ fun TooltipIconButton(
 ) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+            Panel(
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp
             ) {
                 Text(
                     text = text,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }

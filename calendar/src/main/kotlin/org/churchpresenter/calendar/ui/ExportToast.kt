@@ -16,9 +16,8 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cue_toast_close
 import org.churchpresenter.calendar.generated.resources.calendar_export_failed_title
@@ -39,6 +37,7 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * `PDF SAVED` and the file's name, or `COULDN'T SAVE THE PDF` and why -- in the corner, the way a
@@ -50,7 +49,7 @@ import org.jetbrains.compose.resources.painterResource
  */
 @Composable
 fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val failed = outcome is ExportOutcome.Failed
     val tone = if (failed) scheme.error else scheme.tertiary
     Row(
@@ -83,7 +82,7 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                     text = stringResource(
                         if (failed) Res.string.calendar_export_failed_title else Res.string.calendar_export_saved_title,
                     ).uppercase(),
-                    style = overlineStyle().copy(fontSize = 9.sp),
+                    style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
                     color = tone,
                     maxLines = 1,
                 )
@@ -92,7 +91,7 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                         is ExportOutcome.Saved -> outcome.file.name
                         is ExportOutcome.Failed -> outcome.reason
                     },
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.5.sp),
+                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -100,7 +99,7 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                 if (outcome is ExportOutcome.Saved) {
                     Text(
                         text = outcome.file.parent.orEmpty(),
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                         color = scheme.onSurfaceVariant,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

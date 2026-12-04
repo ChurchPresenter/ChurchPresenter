@@ -8,6 +8,23 @@ import androidx.compose.ui.graphics.Color
 private val OutputScreen = Color(0xFF0B0C0E)
 private val OnOutputScreen = Color(0xFFFFFFFF)
 
+private val CheckerLight = Color(0xFF8C8C8C)
+private val CheckerDark = Color(0xFF6B6B6B)
+
+private val DiffAddedFill = Color(0xFF1B3A2A)
+private val DiffAddedInk = Color(0xFF7EE2A8)
+private val DiffRemovedFill = Color(0xFF3A1B1B)
+private val DiffRemovedInk = Color(0xFFE27E7E)
+
+private val TallyPreview = Color(0xFF00C853)
+
+/** A printed puzzle: it looks like paper in every theme. */
+private val Paper = Color(0xFFFFFFFF)
+private val OnPaper = Color(0xFF1A1A1A)
+private val PaperLine = Color(0xFF9E9E9E)
+private val PaperMarker = Color(0xFF1565C0)
+private val PaperMarkerContainer = Color(0xFFBBDEFB)
+
 /**
  * The colors components draw with, read from the app's active theme: its Material roles from
  * [scheme] and the roles Material has no name for from [semantic]. The names are the theme's own,
@@ -15,6 +32,9 @@ private val OnOutputScreen = Color(0xFFFFFFFF)
  */
 @Immutable
 class ThemeColors(private val scheme: ColorScheme, private val semantic: SemanticColors) {
+    /** The Material scheme itself, for a tool that derives a palette of its own from it. */
+    val materialScheme get() = scheme
+
     val primary get() = scheme.primary
     val onPrimary get() = scheme.onPrimary
     val primaryContainer get() = scheme.primaryContainer
@@ -56,6 +76,26 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val onLive get() = semantic.onLive
     val star get() = semantic.favorite
     val onSurfaceFaint get() = semantic.onSurfaceFaint
+    val warning get() = semantic.warning
+    val onWarning get() = semantic.onWarning
+    val warningContainer get() = semantic.warningContainer
+    val onWarningContainer get() = semantic.onWarningContainer
+    val info get() = semantic.info
+    val marker get() = semantic.marker
+    val dropIndicator get() = semantic.dropIndicator
+    val hebrew get() = semantic.hebrew
+    val greek get() = semantic.greek
+
+    val override get() = semantic.override
+    val overrideContainer get() = semantic.overrideContainer
+    val onOverrideContainer get() = semantic.onOverrideContainer
+    val inherited get() = semantic.inherited
+    val targetContainer get() = semantic.targetContainer
+    val onTargetContainer get() = semantic.onTargetContainer
+    val adjustHandle get() = semantic.adjustHandle
+    val onAdjustHandle get() = semantic.onAdjustHandle
+    val adjustAccent get() = semantic.adjustAccent
+    val onAdjustAccent get() = semantic.onAdjustAccent
 
     val song get() = semantic.contentSongs
     val bible get() = semantic.contentBible
@@ -64,13 +104,46 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val media get() = semantic.contentMedia
     val lowerThird get() = semantic.contentLowerThird
     val announcement get() = semantic.contentAnnouncement
+    val calendar get() = semantic.contentCalendar
+    val schedule get() = semantic.contentSchedule
 
     val verse get() = semantic.chordVerse
     val chorus get() = semantic.chordChorus
     val bridge get() = semantic.chordBridge
     val intro get() = semantic.chordIntro
+    val tag get() = semantic.chordTag
     val voice get() = semantic.chordVoice
     val otherSection get() = semantic.chordOther
+
+    /** Whether this is one of the dark themes. */
+    val isDark get() = isDarkScheme(scheme)
+
+    /** True black, as a projector with nothing on it: behind a preview of an output. */
+    val projector get() = Color.Black
+
+    /** White in every theme: lifts a fill toward light, and reads on a strong one. */
+    val shine get() = Color.White
+
+    /** The squares behind a preview of a transparent background, the same in every theme. */
+    val checkerLight get() = CheckerLight
+    val checkerDark get() = CheckerDark
+
+    /** Lines of a comparison: put in and taken out, with the ink on each. */
+    val diffAddedFill get() = DiffAddedFill
+    val diffAddedInk get() = DiffAddedInk
+    val diffRemovedFill get() = DiffRemovedFill
+    val diffRemovedInk get() = DiffRemovedInk
+
+    /** The tally lights of a vision mixer, the same in every theme: on air, and cued next. */
+    val tallyProgram get() = Color.Red
+    val tallyPreview get() = TallyPreview
+
+    /** A sheet of paper and what is printed on it, the same in every theme. */
+    val paper get() = Paper
+    val onPaper get() = OnPaper
+    val paperLine get() = PaperLine
+    val paperMarker get() = PaperMarker
+    val paperMarkerContainer get() = PaperMarkerContainer
 
     /** The output's own black and white, the same in every theme. */
     val screen get() = OutputScreen

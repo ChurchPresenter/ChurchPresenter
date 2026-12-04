@@ -8,8 +8,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -19,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_pick_all_bible_books
@@ -38,6 +36,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.list.ListRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import org.churchpresenter.theme.AppTheme
 
 /** The trail back out of a book and a chapter, as the design draws it. */
 @Composable
@@ -62,8 +61,8 @@ internal fun BibleCrumbs(
                 chapter == null -> stringResource(Res.string.calendar_pick_choose_chapter)
                 else -> stringResource(Res.string.calendar_pick_verse_hint)
             },
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.End,
@@ -113,7 +112,7 @@ internal fun BibleResults(
                     title = reference.display,
                     subtitle = "",
                     badge = stringResource(Res.string.calendar_pick_reference),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                     onClick = { onAdd(listOf(reference.toScheduleItem())) },
                 )
             }
@@ -143,7 +142,7 @@ internal fun BibleResults(
                             title = reference.display,
                             subtitle = "",
                             badge = stringResource(Res.string.calendar_pick_reference),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = AppTheme.colors.primary,
                             onClick = { onAdd(listOf(reference.toScheduleItem())) },
                         )
                     }

@@ -1,8 +1,7 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -22,10 +21,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -41,7 +39,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -64,12 +61,12 @@ import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -210,37 +207,18 @@ private fun DictionaryDetailActionRow(
             enabled = canGoBack,
             tooltipText = backStr,
             painter = painterResource(IconRes.drawable.ic_undo),
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = AppTheme.colors.surfaceVariant,
+            contentColor = AppTheme.colors.onSurfaceVariant
         )
         ActionIconButton(
             onClick = onGoForward,
             enabled = canGoForward,
             tooltipText = forwardStr,
             painter = painterResource(IconRes.drawable.ic_redo),
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = AppTheme.colors.surfaceVariant,
+            contentColor = AppTheme.colors.onSurfaceVariant
         )
-        TooltipArea(
-            tooltip = {
-                Surface(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.extraSmall,
-                    tonalElevation = 4.dp
-                ) {
-                    Text(
-                        switchLangStr,
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp)
-            ),
-        ) {
+        Tooltip(text = switchLangStr) {
             Box(
                 modifier = Modifier
                     .height(32.dp)
@@ -256,8 +234,8 @@ private fun DictionaryDetailActionRow(
             ) {
                 Text(
                     text = if (dictLanguage == "en") "EN" else "RU",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.captionStrong,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -287,7 +265,7 @@ private fun StrongsEntrySummary(
     entry: StrongsEntry,
     onStrongsClick: ((String) -> Unit)?,
 ) {
-    val numberColor = if (entry.isHebrew) MaterialTheme.semantic.hebrew else MaterialTheme.semantic.greek
+    val numberColor = if (entry.isHebrew) AppTheme.colors.hebrew else AppTheme.colors.greek
     val languageLabel = if (entry.isHebrew)
         stringResource(Res.string.dictionary_filter_hebrew).uppercase()
     else
@@ -300,17 +278,17 @@ private fun StrongsEntrySummary(
     ) {
         Text(
             text = entry.number,
-            style = MaterialTheme.typography.headlineSmall,
+            style = AppTheme.typography.headline,
             fontWeight = FontWeight.Bold,
             color = numberColor,
         )
-        Surface(
+        Panel(
             shape = AppShape(4.dp),
             color = numberColor.copy(alpha = 0.12f),
         ) {
             Text(
                 text = languageLabel,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -323,10 +301,8 @@ private fun StrongsEntrySummary(
     // Original word — large display
     Text(
         text = entry.word,
-        fontSize = 52.sp,
-        fontWeight = FontWeight.Light,
-        color = MaterialTheme.colorScheme.onSurface,
-        lineHeight = 60.sp,
+        style = AppTheme.typography.specimen,
+        color = AppTheme.colors.onSurface,
     )
 
     // Transliteration + pronunciation
@@ -364,15 +340,15 @@ private fun DetailRow(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = "$label:",
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontStyle = FontStyle.Italic,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
     }
 }
@@ -422,26 +398,26 @@ private fun DetailSection(
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge,
+            style = AppTheme.typography.label,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (onStrongsClick != null) {
             val cb = onStrongsClick
-            val hebrew = MaterialTheme.semantic.hebrew
-            val greek = MaterialTheme.semantic.greek
+            val hebrew = AppTheme.colors.hebrew
+            val greek = AppTheme.colors.greek
             val annotated = remember(body, hebrew, greek) { buildStrongsAnnotatedString(body, hebrew, greek, cb) }
             Text(
                 text = annotated,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface,
                 lineHeight = 22.sp,
             )
         } else {
             Text(
                 text = body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface,
                 lineHeight = 22.sp,
             )
         }

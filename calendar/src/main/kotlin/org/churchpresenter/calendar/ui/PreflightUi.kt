@@ -4,8 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -31,6 +30,7 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /** What a [PreflightProblem] says to the planner -- the hint on the row's warning mark. */
 @Composable
@@ -82,7 +82,7 @@ internal fun ProblemMark(problem: PreflightProblem, onFix: (() -> Unit)? = null)
             Icon(
                 Icons.Filled.Warning,
                 contentDescription = hint,
-                tint = MaterialTheme.colorScheme.error,
+                tint = AppTheme.colors.error,
                 modifier = Modifier.size(16.dp).padding(2.dp),
             )
         }

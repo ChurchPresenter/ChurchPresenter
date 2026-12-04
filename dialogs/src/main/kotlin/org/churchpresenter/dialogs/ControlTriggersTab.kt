@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.Arrangement
@@ -8,10 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +45,7 @@ import org.churchpresenter.strings.generated.resources.delete_saved_string
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The saved triggers: each runs its actions when its note, control change, command or address arrives. */
 @Composable
@@ -58,16 +58,16 @@ internal fun ControlTriggersTab(
     var editing by remember { mutableStateOf<ControlMapping?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (mappings.isEmpty() && editing == null) {
-            Text(stringResource(Res.string.control_triggers_empty), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.control_triggers_empty), style = AppTheme.typography.body)
         }
         mappings.forEach { mapping ->
             FilterChip(
+                label = mapping.name + triggerSuffix(mapping),
                 selected = editing?.id == mapping.id,
-                onClick = {
+                onSelectedChange = {
                     learning.onCancel()
                     editing = mapping
                 },
-                label = { Text(mapping.name + triggerSuffix(mapping)) },
                 modifier = Modifier.testTag(controlTriggerTag(mapping.id)),
             )
         }
@@ -207,7 +207,7 @@ private fun TriggerFields(trigger: Trigger, onChange: (Trigger) -> Unit) {
 @Composable
 private fun LearnButton(learning: TriggerLearning, onLearned: (Trigger) -> Unit) {
     if (learning.isLearning) {
-        Text(stringResource(Res.string.control_learning), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(Res.string.control_learning), style = AppTheme.typography.caption)
     }
     StandardButton(
         text = stringResource(Res.string.control_learn),

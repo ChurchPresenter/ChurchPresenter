@@ -10,9 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +36,7 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 /** Test tag of the open song's notes card. */
 const val SONG_NOTES_TAG = "songNotes"
@@ -62,7 +62,7 @@ private val TagShape = AppShape(5.dp)
 @Composable
 internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
     var expanded by rememberSaveable(notes) { mutableStateOf(false) }
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Row(
         modifier = Modifier.fillMaxWidth()
             .padding(start = 8.dp, end = 12.dp, bottom = 4.dp)
@@ -77,7 +77,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
     ) {
         Text(
             text = stringResource(Res.string.song_notes_tag).uppercase(),
-            fontSize = 9.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 0.8.sp,
             color = accent,
@@ -87,8 +87,8 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
         )
         Text(
             text = notes,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             maxLines = if (expanded) Int.MAX_VALUE else 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -114,7 +114,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
 /** A section's cue, beside its label in the lyrics panel. */
 @Composable
 internal fun SectionCueChip(key: String, cue: String, modifier: Modifier = Modifier) {
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Row(
         modifier = modifier.widthIn(max = 220.dp)
             .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)
@@ -131,7 +131,7 @@ internal fun SectionCueChip(key: String, cue: String, modifier: Modifier = Modif
         )
         Text(
             text = cue,
-            fontSize = 11.5.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.SemiBold,
             color = accent,
             maxLines = 1,

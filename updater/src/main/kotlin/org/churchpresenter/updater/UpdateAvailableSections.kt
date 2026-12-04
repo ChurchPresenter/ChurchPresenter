@@ -16,9 +16,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,7 +41,6 @@ import org.churchpresenter.strings.generated.resources.update_dialog_size_mb
 import org.churchpresenter.strings.generated.resources.update_dialog_up_to_date_title
 import org.churchpresenter.strings.generated.resources.update_dialog_whats_new
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
 import java.time.ZoneOffset
@@ -51,6 +49,7 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.theme.AppTheme
 
 private val HeroTileShape = AppShape(18.dp)
 private val PillShape = AppShape(999.dp)
@@ -74,19 +73,19 @@ internal fun HeroTile(icon: ImageVector, accent: Color) {
             .background(Brush.verticalGradient(listOf(accent, deep))),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
+        Icon(icon, contentDescription = null, tint = AppTheme.colors.onScreen, modifier = Modifier.size(32.dp))
     }
 }
 
 /** The tile, the headline, the jump from the running version to the new one, and when and how big. */
 @Composable
 internal fun UpdateHero(info: UpdateInfo) {
-    HeroRow(icon = Icons.Default.Download, accent = MaterialTheme.colorScheme.primary) {
+    HeroRow(icon = Icons.Default.Download, accent = AppTheme.colors.primary) {
         Text(
             stringResource(Res.string.update_dialog_ready_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = AppTheme.typography.headline,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
         Row(
             modifier = Modifier.padding(top = 8.dp),
@@ -96,21 +95,21 @@ internal fun UpdateHero(info: UpdateInfo) {
             if (info.currentVersion.isNotEmpty()) {
                 Text(
                     info.currentVersion,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.outline,
+                    tint = AppTheme.colors.outline,
                 )
             }
             Text(
                 info.latestVersion,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             ChannelBadge(info.isPrerelease)
         }
@@ -118,8 +117,8 @@ internal fun UpdateHero(info: UpdateInfo) {
             Text(
                 facts,
                 modifier = Modifier.padding(top = 6.dp),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.outline,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.outline,
             )
         }
     }
@@ -128,18 +127,18 @@ internal fun UpdateHero(info: UpdateInfo) {
 /** The tick tile and the words saying this is already the newest version. */
 @Composable
 internal fun UpToDateHero() {
-    HeroRow(icon = Icons.Default.Check, accent = MaterialTheme.semantic.success) {
+    HeroRow(icon = Icons.Default.Check, accent = AppTheme.colors.success) {
         Text(
             stringResource(Res.string.update_dialog_up_to_date_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = AppTheme.typography.headline,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
         Text(
             stringResource(Res.string.update_already_latest),
             modifier = Modifier.padding(top = 6.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -174,7 +173,7 @@ internal fun megabytes(bytes: Long): Int = ((bytes + BYTES_PER_MB / 2) / BYTES_P
 /** Whether the offered version is a stable release or a prerelease, as a small pill beside it. */
 @Composable
 internal fun ChannelBadge(isPrerelease: Boolean) {
-    val tint = if (isPrerelease) MaterialTheme.semantic.warning else MaterialTheme.semantic.success
+    val tint = if (isPrerelease) AppTheme.colors.warning else AppTheme.colors.success
     Text(
         text = stringResource(
             if (isPrerelease) Res.string.update_dialog_channel_prerelease else Res.string.update_dialog_channel_stable,
@@ -183,7 +182,7 @@ internal fun ChannelBadge(isPrerelease: Boolean) {
             .clip(PillShape)
             .background(tint.copy(alpha = BADGE_ALPHA))
             .padding(horizontal = 8.dp, vertical = 2.dp),
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.ExtraBold,
         color = tint,
     )
@@ -209,10 +208,10 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             Text(
                 stringResource(Res.string.update_dialog_whats_new).uppercase(),
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.11.em,
-                color = MaterialTheme.colorScheme.outline,
+                color = AppTheme.colors.outline,
             )
             Row(
                 modifier = Modifier.clip(AppShape(6.dp)).clickable { onOpenUrl(info.releaseUrl) }
@@ -222,15 +221,15 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             ) {
                 Text(
                     stringResource(Res.string.update_dialog_full_notes),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                 )
                 Icon(
                     Icons.AutoMirrored.Filled.OpenInNew,
                     contentDescription = null,
                     modifier = Modifier.size(12.dp),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = AppTheme.colors.primary,
                 )
             }
         }

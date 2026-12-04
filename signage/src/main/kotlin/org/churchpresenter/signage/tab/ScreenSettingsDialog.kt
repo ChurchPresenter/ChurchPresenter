@@ -11,10 +11,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,11 +63,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.Role
@@ -82,6 +80,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A screen's own settings: its name and how it is mounted, which turns everything it shows. Under
@@ -147,9 +146,9 @@ internal fun ScreenSettingsDialog(
                         }
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 TouchSection(initial, touch)
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 DeviceSection(initial, onTv, deviceInfo) { question ->
                     onDismiss()
                     onAsk(question)
@@ -208,8 +207,8 @@ private fun TouchSection(initial: ScreenSettingsInput, touch: TouchChoices) {
     val pages = initial.touchPlaylists
     Column(
         modifier = Modifier.fillMaxWidth()
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = PANEL_WASH), RoundedCornerShape(12.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+            .background(AppTheme.colors.onSurface.copy(alpha = PANEL_WASH), AppTheme.shapes.l)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.l)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -256,8 +255,8 @@ private fun MountTile(
     onClick: () -> Unit,
     modifier: Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(12.dp)
+    val scheme = AppTheme.colors
+    val shape = AppTheme.shapes.l
     val ink = if (selected) scheme.primary else scheme.onSurfaceVariant
     val portrait = orientation == Orientation.PORTRAIT || orientation == Orientation.PORTRAIT_FLIPPED
     val flipped = orientation == Orientation.LANDSCAPE_FLIPPED || orientation == Orientation.PORTRAIT_FLIPPED
@@ -277,7 +276,7 @@ private fun MountTile(
         Box(Modifier.height(40.dp), contentAlignment = Alignment.Center) {
             Box(
                 modifier = Modifier.size(if (portrait) 22.dp else 38.dp, if (portrait) 38.dp else 22.dp)
-                    .border(2.dp, ink, RoundedCornerShape(3.dp)),
+                    .border(2.dp, ink, AppTheme.shapes.xs),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -290,7 +289,7 @@ private fun MountTile(
         }
         Text(
             label,
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold,
             color = ink,
             textAlign = TextAlign.Center,
@@ -354,17 +353,17 @@ private fun DeviceSection(
         }
     }
     info()
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.l
     Column(
         modifier = Modifier.fillMaxWidth()
-            .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = DANGER_EDGE), shape)
+            .border(1.dp, AppTheme.colors.error.copy(alpha = DANGER_EDGE), shape)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.signage_power_title),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.width(6.dp))
@@ -399,15 +398,15 @@ private fun DeviceSection(
 
 @Composable
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = modifier)
+    Text(text, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold, modifier = modifier)
 }
 
 @Composable
 private fun Hint(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
 }

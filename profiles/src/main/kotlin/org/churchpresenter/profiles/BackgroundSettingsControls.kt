@@ -24,9 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_required
 import org.churchpresenter.strings.generated.resources.background_color_caption
@@ -77,6 +75,7 @@ import org.churchpresenter.theme.sunken
 import org.churchpresenter.settings.operatorBibleSettings
 import org.churchpresenter.settings.operatorSongSettings
 import org.churchpresenter.sharedui.composables.HintTooltip
+import org.churchpresenter.theme.AppTheme
 
 /** The one editor, for whichever surface the rail has open. */
 @Composable
@@ -90,7 +89,7 @@ internal fun BackgroundControlsColumn(
 ) {
     val config = settings.backgroundSettings.configFor(scope)
     val scrollState = rememberScrollState()
-    Box(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
+    Box(modifier = modifier.background(AppTheme.colors.surfaceContainer)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -109,14 +108,14 @@ internal fun BackgroundControlsColumn(
                 bibleLowerThirdsDir = bibleLowerThirdsDir,
             )
             if (config.backgroundType in ADJUSTABLE_TYPES) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 BackgroundLookSliders(config = config, onConfigChange = onConfigChange)
             }
             // Every lower-third surface, whatever its band is set to. The wash falls through on
             // its own field rather than on the band's type, so a surface drawing a picture of its
             // own still has a say in what sits above it.
             if (scope.lowerThird) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 AboveBandSection(
                     scope = scope,
                     settings = settings,
@@ -312,8 +311,8 @@ internal fun BackgroundColorPicker(caption: String, color: String, onColorChange
                         .background(parseHexColor(hex))
                         .border(
                             2.dp,
-                            if (selected) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.outlineVariant,
+                            if (selected) AppTheme.colors.primary
+                            else AppTheme.colors.outlineVariant,
                             AppShape(6.dp)
                         )
                         .clickable { onColorChange(hex) }
@@ -425,9 +424,9 @@ internal fun CaptionedSlider(
             PanelCaption(caption, Modifier.weight(1f))
             Text(
                 text = readout,
-                fontSize = 11.5.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = AppTheme.colors.primary
             )
         }
         SlimSlider(

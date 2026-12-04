@@ -16,8 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -52,6 +51,7 @@ import org.churchpresenter.strings.generated.resources.bible_editor_checking
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.layout.fillMaxHeight
+import org.churchpresenter.theme.AppTheme
 
 /** Rows before the first verse in the list: the title and the care note. */
 private const val LEADING_ITEMS = 2
@@ -78,7 +78,8 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
             item(key = "hint") {
                 Text(
                     stringResource(Res.string.bible_editor_double_click_hint),
-                    Modifier.padding(start = 50.dp, top = 22.dp), fontSize = 12.sp, color = editorColors().faint,
+                    Modifier.padding(start = 50.dp, top = 22.dp), fontSize = AppTheme.typography.caption.fontSize,
+                        color = editorColors().faint,
                 )
             }
         }
@@ -97,13 +98,14 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
     Column(Modifier.padding(start = 50.dp, bottom = 16.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
-                "$book ${state.chapter}", color = colors.ink, fontFamily = ScriptureFamily, fontSize = 34.sp,
+                "$book ${state.chapter}", color = colors.ink, fontFamily = ScriptureFamily,
+                    fontSize = AppTheme.typography.display.fontSize,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
                     stringResource(Res.string.bible_editor_verses_present, present, verseRows),
-                Modifier.padding(bottom = 6.dp), fontSize = 12.5.sp, color = colors.dim,
+                Modifier.padding(bottom = 6.dp), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
             )
         }
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -136,19 +138,19 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
 @Composable
 private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean) {
     Row(
-        Modifier.height(24.dp).clip(RoundedCornerShape(7.dp)).background(background).padding(horizontal = 9.dp),
+        Modifier.height(24.dp).clip(AppTheme.shapes.s).background(background).padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (dot) Dot(ink)
-        Text(text, color = ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(text, color = ink, fontSize = AppTheme.typography.caption.fontSize, fontWeight = FontWeight.Bold)
     }
 }
 
 @Composable
 private fun CareNote(onHide: () -> Unit) {
     val colors = editorColors()
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.l
     Row(
         Modifier.padding(start = 50.dp, bottom = 18.dp).fillMaxWidth().clip(shape).background(colors.warnBg)
             .border(1.dp, colors.warnLine, shape).padding(start = 14.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
@@ -164,7 +166,8 @@ private fun CareNote(onHide: () -> Unit) {
                 append("\n\n")
                 append(stringResource(Res.string.bible_editor_numbering_caution))
             },
-            Modifier.weight(1f), fontSize = 12.5.sp, lineHeight = 19.sp, color = colors.dim,
+            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, lineHeight = 19.sp,
+                color = colors.dim,
         )
         EditorIconButton(
             painterResource(IconRes.drawable.ic_close), stringResource(Res.string.bible_editor_hide_note), onHide,
@@ -188,6 +191,7 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
 @Composable
 internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
     Box(Modifier.width(44.dp).padding(top = top.dp, end = 12.dp), contentAlignment = Alignment.TopEnd) {
-        Text(number.toString(), color = color, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(number.toString(), color = color, fontSize = AppTheme.typography.caption.fontSize,
+            fontWeight = FontWeight.Bold)
     }
 }

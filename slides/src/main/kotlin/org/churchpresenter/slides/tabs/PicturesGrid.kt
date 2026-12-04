@@ -35,8 +35,7 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.lazy.grid.items
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,8 +50,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.loading
@@ -78,11 +75,11 @@ import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.fileDragData
 import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.hoverLift
+import org.churchpresenter.theme.AppTheme
 
 /** The thumbnail grid, its drag-to-reorder ghost, and the scroll to the selected picture. */
 @Composable
@@ -147,9 +144,9 @@ private fun PicturesTabScope.PictureThumbnail(
         val isDropTarget = isDragActive && dropTargetIndex == index && !isDraggingThis
 
         val borderColor = when {
-            isDropTarget -> MaterialTheme.colorScheme.tertiary
-            isSelected -> MaterialTheme.colorScheme.secondary
-            else -> MaterialTheme.colorScheme.outlineVariant
+            isDropTarget -> AppTheme.colors.tertiary
+            isSelected -> AppTheme.colors.secondary
+            else -> AppTheme.colors.outlineVariant
         }
 
         val menuOpen = remember { mutableStateOf(false) }
@@ -228,7 +225,7 @@ private fun PicturesTabScope.PictureContextMenu(
                 badge = (index + 1).toString(),
                 title = imageFile.nameWithoutExtension,
                 subtitle = imageFile.parentFile?.name.orEmpty(),
-                accent = MaterialTheme.semantic.contentPictures,
+                accent = AppTheme.colors.pictures,
             )
         },
     ) {
@@ -236,7 +233,7 @@ private fun PicturesTabScope.PictureContextMenu(
             ContextMenuItem(
                 label = stringResource(Res.string.go_live),
                 icon = painterResource(IconRes.drawable.ic_go_live),
-                accent = MaterialTheme.colorScheme.primary,
+                accent = AppTheme.colors.primary,
                 shortcut = contextMenuShortcut(ShortcutAction.GO_LIVE),
                 emphasized = true,
                 onClick = {
@@ -250,7 +247,7 @@ private fun PicturesTabScope.PictureContextMenu(
             ContextMenuItem(
                 label = stringResource(Res.string.add_to_schedule),
                 icon = painterResource(IconRes.drawable.ic_playlist_add),
-                accent = MaterialTheme.semantic.success,
+                accent = AppTheme.colors.success,
                 onClick = {
                     menuOpen.value = false
                     add(imageFile, viewModel.images.size)
@@ -356,7 +353,7 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
         modifier = Modifier
             .fillMaxWidth()
             .height(148.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(AppTheme.colors.surfaceVariant),
         contentAlignment = Alignment.Center
     ) {
         val thumbnail = viewModel.thumbnails[imageFile]
@@ -373,13 +370,13 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
             // one for ever. Say so instead.
             imageFile in viewModel.thumbnailFailures -> Text(
                 text = stringResource(Res.string.picture_thumbnail_unreadable),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error
             )
             else -> Text(
                 text = stringResource(Res.string.loading),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
         if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
@@ -397,20 +394,20 @@ private fun PicturesTabScope.PictureNameplate(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             modifier = Modifier.weight(1f),
             text = imageFile.nameWithoutExtension,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = TextUnit(PICTURES_SMALL_LABEL_FONT_SP, TextUnitType.Sp),
+            style = AppTheme.typography.captionSmall.copy(
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = if (isSelected) FontWeight.SemiBold
                              else FontWeight.Medium
             ),
-            color = if (isSelected) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f),
+            color = if (isSelected) AppTheme.colors.onSurface
+                    else AppTheme.colors.onSurface.copy(alpha = 0.62f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -440,8 +437,8 @@ private fun PicturesTabScope.PictureDragPreview(viewModel: PicturesViewModel, dr
                                 scaleY = PICTURES_DRAGGED_ITEM_SCALE
                                 shadowElevation = PICTURES_DRAGGED_ITEM_ELEVATION
                             }
-                            .background(MaterialTheme.colorScheme.surface, AppShape(8.dp))
-                            .border(2.dp, MaterialTheme.colorScheme.primary, AppShape(8.dp))
+                            .background(AppTheme.colors.surface, AppShape(8.dp))
+                            .border(2.dp, AppTheme.colors.primary, AppShape(8.dp))
                     ) {
                         Image(
                             bitmap = bitmap,

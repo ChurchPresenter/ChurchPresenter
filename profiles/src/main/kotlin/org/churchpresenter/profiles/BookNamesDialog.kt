@@ -16,9 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,7 +37,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.bibletab.BibleBookNames
@@ -70,12 +68,12 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_SHAPE = AppShape(12.dp)
 private const val BANNER_FILL_ALPHA = 0.08f
@@ -129,8 +127,8 @@ internal fun BookNamesContent(
             .fillMaxHeight()
             .shadow(24.dp, DIALOG_SHAPE)
             .clip(DIALOG_SHAPE)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, DIALOG_SHAPE)
+            .background(AppTheme.colors.surfaceContainerHigh)
+            .border(1.dp, AppTheme.colors.outlineVariant, DIALOG_SHAPE)
             .onPreviewKeyEvent { event ->
                 val escape = event.type == KeyEventType.KeyDown && event.key == Key.Escape
                 if (escape) onDismiss()
@@ -168,14 +166,14 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.book_names),
-                fontSize = 16.sp,
+                fontSize = AppTheme.typography.title.fontSize,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 title,
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -192,7 +190,7 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
 
 @Composable
 private fun SourceBanner(module: ModuleBookNames) {
-    val tone = if (module.read == BookNamesRead.ALL) MaterialTheme.semantic.success else MaterialTheme.semantic.warning
+    val tone = if (module.read == BookNamesRead.ALL) AppTheme.colors.success else AppTheme.colors.warning
     val title = when (module.read) {
         BookNamesRead.ALL -> Res.string.book_names_file_title
         BookNamesRead.SOME -> Res.string.book_names_some_title
@@ -219,14 +217,14 @@ private fun SourceBanner(module: ModuleBookNames) {
         Column {
             Text(
                 stringResource(title),
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text,
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -273,7 +271,7 @@ private fun FilterBar(
                 Icon(
                     painterResource(IconRes.drawable.ic_search),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),
                 )
             },
@@ -307,12 +305,12 @@ private fun DialogFooter(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            .border(1.dp, AppTheme.colors.outlineVariant)
             .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(summary, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(summary, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)
         if (overrideCount > 0) {
             StandardButton(
                 text = stringResource(Res.string.book_names_clear),

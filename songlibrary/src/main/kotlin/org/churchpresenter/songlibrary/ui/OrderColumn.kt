@@ -8,19 +8,16 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.core.models.songs.sectionOrderLabel
 import org.churchpresenter.songchords.SongSectionWordGroup
@@ -29,9 +26,9 @@ import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.column_order
 import org.churchpresenter.songlibrary.generated.resources.order_as_written
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.theme.AppTheme
 
 // The Order column: the order each song is sung in, as a row of section chips. Read only -- the
 // order is set in the song editor, where the sections it names can be seen.
@@ -39,7 +36,7 @@ import org.churchpresenter.hosanna.composables.feedback.Tooltip
 /** The Order column's heading; not sortable, so it is a label rather than a [HeadCell]. */
 @Composable
 internal fun OrderHeadCell() {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Box(
         Modifier.width(ORDER_WIDTH).fillMaxHeight().padding(horizontal = 9.dp),
         contentAlignment = Alignment.CenterStart,
@@ -69,7 +66,7 @@ internal fun OrderCell(order: List<String>) {
 
 @Composable
 private fun OrderChips(order: List<String>) {
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val muted = AppTheme.colors.onSurfaceVariant
     Row(
         Modifier.width(ORDER_WIDTH).height(LibraryMetrics.rowHeight).padding(horizontal = 8.dp).clipToBounds(),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
@@ -89,8 +86,8 @@ private fun OrderChips(order: List<String>) {
             val ink = sectionInk(sectionOrderLabel(key))
             Text(
                 sectionOrderAbbreviation(key),
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
+                fontFamily = AppTheme.typography.code.fontFamily,
+                fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = ink,
                 maxLines = 1,
@@ -100,19 +97,20 @@ private fun OrderChips(order: List<String>) {
             )
         }
         if (order.size > ORDER_CHIPS_SHOWN) {
-            Text("+${order.size - ORDER_CHIPS_SHOWN}", fontSize = 11.sp, color = muted, maxLines = 1, softWrap = false)
+            Text("+${order.size - ORDER_CHIPS_SHOWN}", fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = muted, maxLines = 1, softWrap = false)
         }
     }
 }
 
 /** The legend ink the editor and the Songs tab give a section of this name. */
 @Composable
-private fun sectionInk(label: String): Color = with(MaterialTheme.semantic) {
+private fun sectionInk(label: String): Color = with(AppTheme.colors) {
     when (SongSectionWords.groupOf(label)) {
-        SongSectionWordGroup.CHORUS -> chordChorus
-        SongSectionWordGroup.BRIDGE -> chordBridge
-        SongSectionWordGroup.TAG -> chordTag
-        else -> chordVerse
+        SongSectionWordGroup.CHORUS -> chorus
+        SongSectionWordGroup.BRIDGE -> bridge
+        SongSectionWordGroup.TAG -> tag
+        else -> verse
     }
 }
 

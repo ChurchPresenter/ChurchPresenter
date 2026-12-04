@@ -19,8 +19,7 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +40,7 @@ import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The list a text search produced, with the matched words picked out of each verse, under a count
@@ -72,8 +72,8 @@ internal fun ColumnScope.BibleSearchResults(
                     } else {
                         stringResource(Res.string.bible_found_results_book, results.size, scopeBook)
                     },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                 )
             }
             Box(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
@@ -108,10 +108,10 @@ internal fun ColumnScope.BibleSearchResults(
                                     start = rowPad(12.dp), top = rowPad(8.dp),
                                     end = rowPad(10.dp), bottom = rowPad(8.dp),
                                 ),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                lineHeight = MaterialTheme.typography.bodyMedium.fontSize * 1.55f,
+                            style = AppTheme.typography.body.copy(
+                                lineHeight = AppTheme.typography.body.fontSize * 1.55f,
                             ),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = AppTheme.colors.onSurface
                         )
                     }
                 }

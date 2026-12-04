@@ -1,9 +1,8 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.center
 import org.churchpresenter.strings.generated.resources.left
@@ -35,6 +34,7 @@ import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val DISPLAY_FONT_SIZES = 8..200
 private const val DISPLAY_SIZE_STEP = 2
@@ -210,6 +210,7 @@ internal fun DisplayAlignmentRow(alignment: String, onAlignment: (String) -> Uni
 @Composable
 internal fun PageNote(text: String) {
     SettingsGroup("", key = "note") {
-        SettingsWideRow { Text(text, fontSize = 12.sp, color = profilesPalette().faintText) }
+        SettingsWideRow { Text(text, fontSize = AppTheme.typography.caption.fontSize,
+            color = profilesPalette().faintText) }
     }
 }

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -32,7 +31,7 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
 import java.awt.Cursor
-import org.churchpresenter.theme.isDarkScheme
+import org.churchpresenter.theme.AppTheme
 
 internal val BibleListCardShape = AppShape(14.dp)
 val BibleListRowShape = AppShape(9.dp)
@@ -53,24 +52,24 @@ data class BibleRowColors(val background: Color, val ink: Color)
 @Composable
 @ReadOnlyComposable
 private fun selectedTint(hovered: Boolean): Color {
-    val scheme = MaterialTheme.colorScheme
-    val base = if (isDarkScheme(scheme)) SELECTED_ALPHA_DARK else SELECTED_ALPHA_LIGHT
+    val scheme = AppTheme.colors
+    val base = if (scheme.isDark) SELECTED_ALPHA_DARK else SELECTED_ALPHA_LIGHT
     return scheme.primary.copy(alpha = base + if (hovered) SELECTED_HOVER_EXTRA else 0f)
 }
 
 @Composable
 @ReadOnlyComposable
 internal fun bibleSelectedInk(): Color =
-    lerp(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onSurface, SELECTED_INK_TOWARD_TEXT)
+    lerp(AppTheme.colors.primary, AppTheme.colors.onSurface, SELECTED_INK_TOWARD_TEXT)
 
 @Composable
 @ReadOnlyComposable
-fun bibleLiveTint(): Color = MaterialTheme.colorScheme.error.copy(alpha = LIVE_TINT_ALPHA)
+fun bibleLiveTint(): Color = AppTheme.colors.error.copy(alpha = LIVE_TINT_ALPHA)
 
 @Composable
 @ReadOnlyComposable
 fun bibleRowColors(selected: Boolean, hovered: Boolean): BibleRowColors {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     return when {
         selected -> BibleRowColors(selectedTint(hovered), bibleSelectedInk())
         hovered -> BibleRowColors(scheme.onSurface.copy(alpha = ROW_HOVER_ALPHA), scheme.onSurface)
@@ -82,8 +81,8 @@ fun bibleRowColors(selected: Boolean, hovered: Boolean): BibleRowColors {
 @Composable
 @ReadOnlyComposable
 fun bibleListCardFill(): Color {
-    val scheme = MaterialTheme.colorScheme
-    return if (isDarkScheme(scheme)) scheme.surfaceContainer else scheme.surface
+    val scheme = AppTheme.colors
+    return if (scheme.isDark) scheme.surfaceContainer else scheme.surface
 }
 
 private const val INSET_SHADE_DARK = 0.18f
@@ -95,14 +94,14 @@ private const val INSET_SHADE_LIGHT = 0.04f
 fun bibleInsetFill(): Color =
     lerp(
         bibleListCardFill(),
-        Color.Black,
-        if (isDarkScheme(MaterialTheme.colorScheme)) INSET_SHADE_DARK else INSET_SHADE_LIGHT,
+        AppTheme.colors.projector,
+        if (AppTheme.colors.isDark) INSET_SHADE_DARK else INSET_SHADE_LIGHT,
     )
 
 /** The rounded panel a list sits in. */
 fun Modifier.bibleListCard(): Modifier = composed {
-    val scheme = MaterialTheme.colorScheme
-    val dark = isDarkScheme(scheme)
+    val scheme = AppTheme.colors
+    val dark = scheme.isDark
     val fill = bibleListCardFill()
     val edge = scheme.onSurface.copy(alpha = if (dark) CARD_EDGE_ALPHA_DARK else CARD_EDGE_ALPHA_LIGHT)
     this
@@ -135,7 +134,7 @@ fun DragHandle(
 ) {
     val (interaction, hovered) = rememberRowHover()
     var dragging by remember { mutableStateOf(false) }
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val horizontal = orientation == Orientation.Horizontal
     Box(
         modifier = modifier

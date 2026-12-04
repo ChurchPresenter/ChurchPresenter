@@ -19,9 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +55,7 @@ import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.jetbrains.compose.resources.stringResource
 import java.net.URLEncoder
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 /** Where a macro is run from, as the builder's Run from shows it -- what each needs is a hint. */
 private enum class RunFrom { BUTTON, SCHEDULE, COMPANION }
@@ -70,13 +69,13 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
         // Nothing picked -- the last macro was deleted: the pane keeps its share of the window.
         Box(
             contentAlignment = Alignment.Center,
-            modifier = modifier.background(MaterialTheme.colorScheme.surface).padding(40.dp),
+            modifier = modifier.background(AppTheme.colors.surface).padding(40.dp),
         ) {
             Text(
                 stringResource(Res.string.macro_builder_empty),
-                fontSize = 13.sp,
+                fontSize = AppTheme.typography.label.fontSize,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         return
@@ -84,7 +83,7 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
     val index = model.drafts.indexOfFirst { it.id == macro.id }
     Column(
         verticalArrangement = Arrangement.spacedBy(14.dp),
-        modifier = modifier.background(MaterialTheme.colorScheme.surface).padding(horizontal = 20.dp, vertical = 16.dp),
+        modifier = modifier.background(AppTheme.colors.surface).padding(horizontal = 20.dp, vertical = 16.dp),
     ) {
         LookCard(model, macro, index, context)
         RunFromRow(macro, context.serverUrl)
@@ -96,13 +95,13 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
 /** The name, the icon, the color and the key, together on one card as the design has them. */
 @Composable
 private fun LookCard(model: MacroBuilderModel, macro: Macro, index: Int, context: MacroBuilderContext) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = AppTheme.shapes.m
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier.fillMaxWidth().clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(AppTheme.colors.surfaceContainer)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         TextField(
@@ -158,8 +157,8 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
             val waits = macro.actions.filterIsInstance<Action.Wait>().sumOf { it.seconds }
             Text(
                 stringResource(Res.string.macro_builder_summary, macro.actions.size, waits.roundToInt()),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         val encodedName = URLEncoder.encode(macro.name.ifBlank { macro.id }, Charsets.UTF_8).replace("+", "%20")
@@ -175,8 +174,8 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 hint,
-                fontSize = 11.5.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
             )
             if (from == RunFrom.COMPANION && serverUrl.isNotBlank()) {
@@ -228,10 +227,10 @@ private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Un
 internal fun MacroFieldLabel(text: String) {
     Text(
         text.uppercase(),
-        fontSize = 11.sp,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 0.8.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 }
 

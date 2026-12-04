@@ -8,9 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,8 +17,8 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tunnel_unprotected_warning
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Whether the server answers a tunnel's visitors with no key: protection off, or on with no key set.
@@ -36,7 +35,7 @@ internal fun tunnelUnprotected(apiKeyEnabled: Boolean, apiKey: String): Boolean 
 @Composable
 internal fun TunnelUnprotectedWarning(apiKeyEnabled: Boolean, apiKey: String) {
     if (!tunnelUnprotected(apiKeyEnabled, apiKey)) return
-    val colors = MaterialTheme.semantic
+    val colors = AppTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -54,7 +53,7 @@ internal fun TunnelUnprotectedWarning(apiKeyEnabled: Boolean, apiKey: String) {
         )
         Text(
             stringResource(Res.string.tunnel_unprotected_warning),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = colors.onWarningContainer,
         )
     }

@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.border
@@ -7,13 +8,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.props_purpose
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,10 +25,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,6 +70,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Switches props on and off air, and keeps them (`docs/SHOW_CONTROL.md`, Props): a logo bug, a
@@ -118,7 +116,7 @@ internal fun PropsDialogContent(
     onDismiss: () -> Unit,
 ) {
     var editing by remember { mutableStateOf<PropDefinition?>(null) }
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
         Column {
             LiveToolDialogHeader(
                 tool = LiveTool.PROPS,
@@ -137,8 +135,8 @@ internal fun PropsDialogContent(
                 if (props.isEmpty() && editing == null) {
                     Text(
                         stringResource(Res.string.props_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.fillMaxWidth().liveToolPanel().padding(14.dp),
                     )
                 }
@@ -186,7 +184,7 @@ private fun PropRow(
     onSwitch: (Boolean) -> Unit,
     onEdit: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = AppTheme.shapes.m
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -194,7 +192,7 @@ private fun PropRow(
             .fillMaxWidth()
             .height(PROP_ROW_HEIGHT)
             .liveToolPanel()
-            .then(if (editing) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
+            .then(if (editing) Modifier.border(1.5.dp, AppTheme.colors.primary, shape) else Modifier)
             .padding(start = 10.dp, end = 6.dp),
     ) {
         LiveToolChip(LiveTool.PROPS, rememberVectorPainter(Icons.Outlined.Layers), onAir = on)
@@ -208,9 +206,9 @@ private fun PropRow(
         ) {
             Text(
                 prop.name,
-                fontSize = 13.5.sp,
+                fontSize = AppTheme.typography.body.fontSize,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -218,8 +216,8 @@ private fun PropRow(
             Spacer(Modifier.width(10.dp))
             Text(
                 stringResource(prop.kind.label) + " · " + stringResource(prop.corner.label),
-                fontSize = 11.5.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
             )
         }
@@ -246,9 +244,9 @@ private fun PropEditor(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PropKind.entries.forEach { kind ->
                 FilterChip(
+                    label = stringResource(kind.label),
                     selected = draft.kind == kind,
-                    onClick = { onChange(draft.copy(kind = kind)) },
-                    label = { Text(stringResource(kind.label)) },
+                    onSelectedChange = { onChange(draft.copy(kind = kind)) },
                     modifier = Modifier.testTag(propKindTag(kind)),
                 )
             }
@@ -256,9 +254,9 @@ private fun PropEditor(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PropCorner.entries.forEach { corner ->
                 FilterChip(
+                    label = stringResource(corner.label),
                     selected = draft.corner == corner,
-                    onClick = { onChange(draft.copy(corner = corner)) },
-                    label = { Text(stringResource(corner.label)) },
+                    onSelectedChange = { onChange(draft.copy(corner = corner)) },
                     modifier = Modifier.testTag(propCornerTag(corner)),
                 )
             }

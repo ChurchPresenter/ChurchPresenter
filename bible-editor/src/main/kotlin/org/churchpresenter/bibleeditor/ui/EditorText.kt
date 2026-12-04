@@ -1,7 +1,7 @@
 package org.churchpresenter.bibleeditor.ui
 
 import org.churchpresenter.bibleedits.EditKind
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -32,6 +32,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import org.churchpresenter.theme.AppTheme
 
 private const val MINUTE_MS = 60_000L
 private const val HOUR_MS = 3_600_000L
@@ -113,5 +114,6 @@ internal fun DiffText(spans: List<DiffSpan>, modifier: Modifier = Modifier) {
             withStyle(style) { append(span.text) }
         }
     }
-    Text(text, modifier, color = colors.dim, fontFamily = ScriptureFamily, fontSize = 13.5.sp, lineHeight = 21.sp)
+    Text(text, modifier, color = colors.dim, fontFamily = ScriptureFamily,
+        fontSize = AppTheme.typography.body.fontSize, lineHeight = 21.sp)
 }

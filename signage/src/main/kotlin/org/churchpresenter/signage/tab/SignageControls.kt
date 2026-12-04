@@ -1,14 +1,12 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -22,17 +20,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,9 +39,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A signage dialog's title: [kind]'s tile (or [icon] on [tint]), the title, and a line under it on
@@ -65,14 +59,14 @@ internal fun SignageDialogTitle(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(
-            modifier = Modifier.size(38.dp).background(tint.tile, RoundedCornerShape(11.dp)),
+            modifier = Modifier.size(38.dp).background(tint.tile, AppTheme.shapes.l),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = tint.icon, modifier = Modifier.size(19.dp))
         }
         Column(Modifier.weight(1f, fill = false)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.headline, fontWeight = FontWeight.Bold)
                 if (info != null) {
                     Spacer(Modifier.size(6.dp))
                     InfoHint(info)
@@ -81,8 +75,8 @@ internal fun SignageDialogTitle(
             if (hint != null) {
                 Text(
                     hint,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
@@ -96,9 +90,9 @@ internal fun FieldCaption(text: String, modifier: Modifier = Modifier, info: Str
     Row(modifier = modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (info != null) {
             Spacer(Modifier.size(4.dp))
@@ -129,7 +123,7 @@ internal fun InfoSwitch(
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
         if (info != null) {
             Spacer(Modifier.size(6.dp))
             InfoHint(info)
@@ -143,35 +137,14 @@ internal fun InfoSwitch(
  * A small ⓘ that shows [text] as a tooltip on hover, so a long explanation is there when wanted and
  * out of the way when not. It is a Tab stop, and a screen reader reads [text] as its name.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun InfoHint(text: String, modifier: Modifier = Modifier) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = RoundedCornerShape(8.dp),
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    text,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.widthIn(max = INFO_MAX_WIDTH).padding(horizontal = 10.dp, vertical = 7.dp),
-                )
-            }
-        },
-        delayMillis = INFO_DELAY_MS,
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        ),
-    ) {
+    Tooltip(text = text) {
         val shape = CircleShape
         Icon(
             Icons.Outlined.Info,
             contentDescription = text,
-            tint = MaterialTheme.colorScheme.outline,
+            tint = AppTheme.colors.outline,
             modifier = modifier.size(20.dp).keyboardFocusRing(shape).clip(shape).focusable().padding(2.dp),
         )
     }
@@ -190,8 +163,8 @@ internal fun ChoiceTile(
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(12.dp)
+    val scheme = AppTheme.colors
+    val shape = AppTheme.shapes.l
     val edge = if (selected) scheme.primary else scheme.outlineVariant
     Row(
         modifier = modifier
@@ -216,11 +189,11 @@ internal fun ChoiceTile(
             }
         }
         Column {
-            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
             if (description != null) {
                 Text(
                     description,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = scheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 1.dp),
                 )
@@ -258,7 +231,7 @@ internal fun PickerField(
                 leading?.invoke()
                 Text(
                     value,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -287,6 +260,4 @@ internal fun PickerField(
 internal class PickerOption(val label: String, val leading: (@Composable () -> Unit)? = null)
 
 private const val CHOICE_WASH = 0.10f
-private const val INFO_DELAY_MS = 300
-private val INFO_MAX_WIDTH = 320.dp
 private const val PANEL_ALPHA = 0.03f

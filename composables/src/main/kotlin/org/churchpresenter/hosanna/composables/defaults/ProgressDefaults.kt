@@ -19,6 +19,7 @@ internal object ProgressDefaults {
     const val SEGMENT: Float = 0.4f
 
     fun spinner(size: ProgressSpinnerSize): Dp = when (size) {
+        ProgressSpinnerSize.Small -> 16.dp
         ProgressSpinnerSize.Inline -> 20.dp
         ProgressSpinnerSize.Regular -> 32.dp
     }

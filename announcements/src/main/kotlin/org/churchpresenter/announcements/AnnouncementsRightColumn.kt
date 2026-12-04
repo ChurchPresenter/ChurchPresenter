@@ -1,5 +1,6 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.composables.SlimSlider
@@ -9,9 +10,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
-import androidx.compose.material3.Surface
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -23,12 +21,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -48,8 +44,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import org.churchpresenter.theme.AppShape
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -61,7 +56,6 @@ import androidx.compose.ui.Alignment.Companion.TopStart
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
@@ -166,9 +160,9 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
                 .aspectRatio(previewOutput.size.aspectRatio, matchHeightConstraintsFirst = true)
                 .testTag(ANNOUNCEMENTS_PREVIEW_TAG)
                 .clip(AppShape(4.dp))
-                .background(Color.Black)
+                .background(AppTheme.colors.projector)
                 .border(
-                    BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                    BorderStroke(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f)),
                     AppShape(4.dp)
                 )
                 .onSizeChanged { size ->
@@ -374,7 +368,7 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
                             viewModel.backgroundColor = "#000000"
                             viewModel.saveToSettings(onSettingsChange)
                         }
-                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), AppShape(8.dp))
+                        .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f), AppShape(8.dp))
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -382,12 +376,12 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
                     Box(
                         modifier = Modifier
                             .size(19.dp)
-                            .border(1.dp, MaterialTheme.colorScheme.outline, AppShape(2.dp))
+                            .border(1.dp, AppTheme.colors.outline, AppShape(2.dp))
                     )
                     Text(
                         text = stringResource(Res.string.transparent_default),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurface
                     )
                 }
             } else {
@@ -549,25 +543,7 @@ private fun HintedNumberField(
     tag: String,
     onValueChange: (Int) -> Unit,
 ) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    hint,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = hint) {
         NumberSettingsTextField(
             modifier = Modifier.widthIn(min = 60.dp).width(IntrinsicSize.Max).testTag(tag),
             label = label,

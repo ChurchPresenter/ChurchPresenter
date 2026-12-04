@@ -5,16 +5,14 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.ui.draw.alpha
 import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.composables.SavePresetButton
@@ -29,9 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,9 +37,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -70,6 +63,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /** The top card: the folder bar, the recent folders, the playback controls and the key hints. */
 @Composable
@@ -104,8 +98,8 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
         )
         Text(
             text = viewModel.selectedFolderDisplayPath ?: stringResource(Res.string.no_folder_selected),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -160,29 +154,10 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
         ) {
             Text(
                 text = stringResource(Res.string.recent),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
             )
-            TooltipArea(
-                tooltip = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.inverseSurface,
-                        shape = MaterialTheme.shapes.extraSmall,
-                        tonalElevation = 4.dp,
-                    ) {
-                        Text(
-                            stringResource(Res.string.clear_recents),
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomCenter,
-                    offset = DpOffset(0.dp, 4.dp),
-                )
-            ) {
+            Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.clear),
@@ -242,25 +217,25 @@ private fun PicturesTabScope.PicturesHintRow() {
         if (navLabel.isNotEmpty() || rowLabel.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.pictures_arrow_key_hint, navLabel, rowLabel),
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = TextUnit(PICTURES_SMALL_LABEL_FONT_SP, TextUnitType.Sp)
+                style = AppTheme.typography.caption.copy(
+                    fontSize = AppTheme.typography.captionSmall.fontSize
                 ),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = "·",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurface.copy(alpha = 0.25f)
             )
         }
         Text(
             text = stringResource(Res.string.pictures_reorder_hint),
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = TextUnit(PICTURES_SMALL_LABEL_FONT_SP, TextUnitType.Sp)
+            style = AppTheme.typography.caption.copy(
+                fontSize = AppTheme.typography.captionSmall.fontSize
             ),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

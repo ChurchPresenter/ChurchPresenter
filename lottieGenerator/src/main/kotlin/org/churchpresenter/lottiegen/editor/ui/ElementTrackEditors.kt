@@ -7,8 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +26,7 @@ import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.theme.AppTheme
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 private const val TRACK_END_PCT = 100.0
@@ -167,8 +167,8 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 ) {
                     Text(
                         EditorLabels.align(align),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        style = AppTheme.typography.captionStrong,
+                        color = AppTheme.colors.primary
                     )
                     StandardButton(
                         text = Strings.editorRemoveOverride,
@@ -203,8 +203,8 @@ internal fun KeyframeTable(
         if (label != null) {
             Text(
                 label,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
         keyframes.forEachIndexed { index, keyframe ->

@@ -4,8 +4,7 @@ import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -16,7 +15,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_option
@@ -59,6 +57,7 @@ import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 private const val MIN_CAPTURE_INTERVAL_MS = 33f
 private const val MAX_CAPTURE_INTERVAL_MS = 1000f
@@ -91,8 +90,8 @@ internal fun NdiProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_ndi),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
 
     // Collected rather than read once: an operator who installs the runtime and presses "check
@@ -101,8 +100,8 @@ internal fun NdiProperties(
     if (!runtimeStatus.isReady) {
         Text(
             text = stringResource(Res.string.canvas_ndi_runtime_missing),
-            color = MaterialTheme.colorScheme.error,
-            fontSize = 12.sp,
+            color = AppTheme.colors.error,
+            fontSize = AppTheme.typography.caption.fontSize,
             modifier = Modifier.padding(vertical = 4.dp)
         )
         return
@@ -142,8 +141,8 @@ internal fun NdiProperties(
         Text(
             text = if (looked) stringResource(Res.string.canvas_ndi_none_found)
                    else stringResource(Res.string.canvas_ndi_searching),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 12.sp,
+            color = AppTheme.colors.onSurfaceVariant,
+            fontSize = AppTheme.typography.caption.fontSize,
             modifier = Modifier.padding(vertical = 4.dp)
         )
     } else {
@@ -163,8 +162,8 @@ internal fun NdiProperties(
     )
     Text(
         text = stringResource(Res.string.canvas_ndi_low_bandwidth_help),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontSize = 11.sp,
+        color = AppTheme.colors.onSurfaceVariant,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
     )
 }
 
@@ -211,8 +210,8 @@ internal fun CameraProperties(
 ) {
     Text(
         stringResource(Res.string.background_camera_option),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
 
     val deckLinkDeviceFormat = stringResource(Res.string.canvas_decklink_device)
@@ -263,8 +262,8 @@ internal fun CameraProperties(
         if (!source.isDeckLink && isScreenCaptureDevice(source.deviceName)) {
             Text(
                 text = stringResource(Res.string.canvas_camera_is_screen_capture),
-                color = MaterialTheme.colorScheme.error,
-                fontSize = 12.sp,
+                color = AppTheme.colors.error,
+                fontSize = AppTheme.typography.caption.fontSize,
                 modifier = Modifier.padding(vertical = 4.dp)
             )
         }
@@ -307,8 +306,8 @@ private fun DeckLinkInputSettings(
     if (deckLink.isOutputActive(source.deckLinkIndex)) {
         Text(
             text = stringResource(Res.string.canvas_decklink_io_warning),
-            color = MaterialTheme.colorScheme.error,
-            fontSize = 12.sp,
+            color = AppTheme.colors.error,
+            fontSize = AppTheme.typography.caption.fontSize,
             modifier = Modifier.padding(vertical = 4.dp)
         )
     }
@@ -410,8 +409,8 @@ private fun CameraToolHints(
     cameraHintStringRes(osName, devices, ffmpegAvailable, enumerator).forEach { hint ->
         Text(
             stringResource(hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -425,8 +424,8 @@ internal fun ScreenCaptureProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_screen_capture),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     val regionLabel = stringResource(Res.string.canvas_capture_mode_region)
     val windowLabel = stringResource(Res.string.canvas_capture_mode_window)

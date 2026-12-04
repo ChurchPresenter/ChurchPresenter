@@ -13,9 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -35,6 +34,7 @@ import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The "Screen assignment" card of the Projection settings tab: which physical display or DeckLink
@@ -87,7 +87,7 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
         devWindowedFallback, screenLabelWidth, displayDropdownWidth, resolutionCellWidth,
     )
 
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 1.dp)
+    HorizontalDivider(color = AppTheme.colors.outlineVariant, thickness = 1.dp)
 
     // One row per screen
     for (i in 0 until numScreens) {
@@ -167,7 +167,7 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
 
         if (i < numScreens - 1) {
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f),
                 thickness = 1.dp,
             )
         }
@@ -237,8 +237,8 @@ private fun SimulatedResolutionCell(
         knownMonitor -> Box(modifier = Modifier.width(cellWidth), contentAlignment = Alignment.Center) {
             Text(
                 text = "${assignment.targetBoundsW}×${assignment.targetBoundsH}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         else -> ResolutionPicker(

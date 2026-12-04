@@ -1,9 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -16,9 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -29,7 +25,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -51,6 +46,7 @@ import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 private val TRACK_INSET = 2.dp
 private const val ICON_FRACTION = 0.7f
@@ -167,8 +163,8 @@ private fun IconChoiceTrack(
                 val hovered by interaction.collectIsHoveredAsState()
                 val tint = when {
                     isSelected -> palette.selected.ink
-                    hovered -> MaterialTheme.colorScheme.onSurface
-                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    hovered -> AppTheme.colors.onSurface
+                    else -> AppTheme.colors.onSurfaceVariant
                 }
                 Box(
                     modifier = Modifier
@@ -211,26 +207,7 @@ private fun IconChoiceTrack(
             if (tooltip == null) {
                 segment()
             } else {
-                TooltipArea(
-                    tooltip = {
-                        Surface(
-                            color = MaterialTheme.colorScheme.inverseSurface,
-                            shape = MaterialTheme.shapes.extraSmall,
-                            tonalElevation = 4.dp,
-                        ) {
-                            Text(
-                                tooltip,
-                                color = MaterialTheme.colorScheme.inverseOnSurface,
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            )
-                        }
-                    },
-                    tooltipPlacement = TooltipPlacement.ComponentRect(
-                        anchor = Alignment.BottomCenter,
-                        offset = DpOffset(0.dp, 4.dp),
-                    ),
-                ) {
+                Tooltip(text = tooltip) {
                     segment()
                 }
             }

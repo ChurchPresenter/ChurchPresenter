@@ -3,7 +3,6 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,11 +10,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.settings.MergeKind
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TestPattern
@@ -46,8 +46,6 @@ import org.churchpresenter.strings.generated.resources.wall_test_white
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val NOTE_SIZE = 11
-
 /**
  * Profiles → Outputs, under the merged picture: what a video wall or projector array needs --
  * test cards, how each tile is turned, overlapped, bent and colour matched, and the layouts the
@@ -63,7 +61,11 @@ internal fun WallCard(
 ) {
     SettingsGroup(caption = stringResource(Res.string.wall_caption), key = "wall") {
         SettingsWideRow {
-            Text(stringResource(Res.string.wall_dev_note), fontSize = NOTE_SIZE.sp, color = profilesPalette().faintText)
+            Text(
+                stringResource(Res.string.wall_dev_note),
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = profilesPalette().faintText,
+            )
         }
         SettingsSwitchRow(
             label = stringResource(Res.string.wall_free_layout),

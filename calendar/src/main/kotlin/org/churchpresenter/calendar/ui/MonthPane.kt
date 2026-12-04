@@ -22,8 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,7 +32,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_month_next
 import org.churchpresenter.calendar.generated.resources.calendar_month_previous
@@ -53,6 +51,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.theme.AppTheme
 
 private const val WEEK_LENGTH = 7
 private const val MAX_DOTS = 3
@@ -85,7 +84,7 @@ fun MonthPane(
     onNextMonth: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(modifier.background(scheme.surface)) {
         MonthHeader(month = month, onPrevious = onPreviousMonth, onNext = onNextMonth)
 
@@ -152,7 +151,7 @@ private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> 
         )
         Text(
             text = monthHeading(month),
-            style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+            style = AppTheme.typography.subtitle.copy(fontSize = AppTheme.typography.label.fontSize),
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -195,7 +194,7 @@ private fun DayCell(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val selectedFill = elevationPalette().selected
     val background = when {
         services.isNotEmpty() -> scheme.surfaceVariant.copy(alpha = CELL_TINT_ALPHA)
@@ -230,7 +229,7 @@ private fun DayCell(
         ) {
             Text(
                 text = date.dayOfMonth.toString(),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
                 fontWeight = if (isSelected || isToday) FontWeight.Bold else FontWeight.Medium,
                 color = textColor,
             )
@@ -272,7 +271,7 @@ private fun KindLegend(
     servicesOn: (LocalDate) -> List<PlannedService>,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val counts = monthGrid(month)
         .filter { YearMonth.from(it) == month }
         .flatMap(servicesOn)
@@ -295,7 +294,7 @@ private fun KindLegend(
                 Box(Modifier.size(CalendarMetrics.legendDot).clip(CircleShape).background(kindColor(kind)))
                 Text(
                     text = kindLabel(kind),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -303,7 +302,7 @@ private fun KindLegend(
                 )
                 Text(
                     text = (counts[kind] ?: 0).toString(),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                     color = scheme.onSurfaceVariant.copy(alpha = 0.7f),
                 )
             }

@@ -10,7 +10,6 @@ import org.churchpresenter.sharedui.utils.PreviewOutput
 import androidx.compose.ui.window.WindowPlacement
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -55,7 +54,7 @@ internal const val LOWER_THIRD_ASPECT_EPSILON = 0.01f
 internal const val LOWER_THIRD_MAX_FIT_SCALE = 1.01f
 internal val LOWER_THIRD_LIST_ROW_HEIGHT = 32.dp
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LowerThirdTab(
     modifier: Modifier = Modifier,

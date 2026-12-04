@@ -9,9 +9,8 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -37,11 +36,12 @@ import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.theme.AppTheme
 
 /** The QR a phone scans to enroll -- or, when the relay could not be asked, what went wrong. */
 @Composable
 fun CalendarEnrollQrDialog(invite: CalendarInvite, onDismiss: () -> Unit) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < DARK_LUMINANCE
+    val isDark = AppTheme.colors.background.luminance() < DARK_LUMINANCE
     val mainWindowState = LocalMainWindowState.current
     DialogWindow(
         onCloseRequest = onDismiss,
@@ -67,7 +67,7 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
         delay(QR_LIFETIME_MS)
         onDismiss()
     }
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -83,7 +83,7 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
             }
             Text(
                 text = stringResource(Res.string.calendar_enroll_qr_body),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Medium,
             )
@@ -100,7 +100,7 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
 /** No QR: the relay could not be asked for a device. Says why, in the sync card's own words. */
 @Composable
 internal fun CalendarInviteFailedContent(status: CalendarSyncStatus, onDismiss: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -108,15 +108,15 @@ internal fun CalendarInviteFailedContent(status: CalendarSyncStatus, onDismiss: 
         ) {
             Text(
                 text = stringResource(Res.string.calendar_enroll_invite_failed),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Medium,
             )
             Text(
                 text = calendarSyncStatusText(status),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.error,
+                color = AppTheme.colors.error,
             )
             StandardButton(
                 text = stringResource(Res.string.close),

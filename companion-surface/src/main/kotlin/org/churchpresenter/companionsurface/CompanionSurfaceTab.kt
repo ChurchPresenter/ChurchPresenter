@@ -6,8 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,6 +22,7 @@ import org.churchpresenter.strings.generated.resources.companion_satellite_no_ho
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun CompanionSurfaceTab(
@@ -51,8 +51,8 @@ fun CompanionSurfaceTab(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     stringResource(Res.string.companion_satellite_no_host),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    style = AppTheme.typography.reading,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     textAlign = TextAlign.Center
                 )
             }

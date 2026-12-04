@@ -15,10 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -39,7 +37,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.TypeSizes
 
 /** The window's colors, every one a role of the app's theme. */
 @Immutable
@@ -75,8 +75,7 @@ internal data class EditorColors(
 
 @Composable
 internal fun editorColors(): EditorColors {
-    val scheme = MaterialTheme.colorScheme
-    val semantic = MaterialTheme.semantic
+    val scheme = AppTheme.colors
     return EditorColors(
         ink = scheme.onSurface,
         dim = scheme.onSurfaceVariant,
@@ -88,15 +87,15 @@ internal fun editorColors(): EditorColors {
         well = scheme.surfaceContainerLowest,
         accent = scheme.primary,
         onAccent = scheme.onPrimary,
-        good = semantic.success,
-        warn = semantic.warning,
+        good = scheme.success,
+        warn = scheme.warning,
         bad = scheme.error,
     )
 }
 
 internal enum class ButtonTone { KEY, PRIMARY, QUIET }
 
-internal val ButtonShape = RoundedCornerShape(9.dp)
+internal val ButtonShape = DefaultAppShapes.m
 private const val DISABLED_ALPHA = 0.45f
 
 /** A text button in one of the window's three tones; [leading] is drawn before the label. */
@@ -108,7 +107,7 @@ internal fun EditorButton(
     tone: ButtonTone = ButtonTone.KEY,
     enabled: Boolean = true,
     height: Dp = 34.dp,
-    fontSize: TextUnit = 13.sp,
+    fontSize: TextUnit = TypeSizes.label,
     contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp),
     colors: EditorColors = editorColors(),
     leading: (@Composable RowScope.() -> Unit)? = null,
@@ -164,7 +163,7 @@ internal fun EditorIconButton(
     val interaction = remember { MutableInteractionSource() }
     val hoveredNow by interaction.collectIsHoveredAsState()
     val hovered = hoveredNow && enabled
-    val shape = RoundedCornerShape(8.dp)
+    val shape = AppTheme.shapes.m
     Box(
         modifier = modifier
             .keyboardFocusRing(shape)
@@ -191,12 +190,13 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
     Box(
         modifier
             .height(19.dp)
-            .clip(RoundedCornerShape(5.dp))
+            .clip(AppTheme.shapes.xs)
             .background(background)
             .padding(horizontal = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text.uppercase(), color = ink, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp)
+        Text(text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,
+            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp)
     }
 }
 
@@ -207,7 +207,7 @@ internal fun SegmentTrack(
     selected: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    fontSize: TextUnit = 12.sp,
+    fontSize: TextUnit = TypeSizes.caption,
 ) {
     val colors = editorColors()
     Row(
@@ -219,7 +219,7 @@ internal fun SegmentTrack(
     ) {
         labels.forEachIndexed { index, label ->
             val on = index == selected
-            val shape = RoundedCornerShape(7.dp)
+            val shape = AppTheme.shapes.s
             Box(
                 Modifier
                     .weight(1f)
@@ -241,7 +241,8 @@ internal fun SegmentTrack(
 
 /** The small all-caps heading above a group. */
 @Composable
-internal fun Caption(text: String, modifier: Modifier = Modifier, fontSize: TextUnit = 10.5.sp) {
+internal fun Caption(text: String, modifier: Modifier = Modifier,
+    fontSize: TextUnit = TypeSizes.overline) {
     Text(
         text.uppercase(), modifier = modifier, color = editorColors().faint, fontSize = fontSize,
         fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp,

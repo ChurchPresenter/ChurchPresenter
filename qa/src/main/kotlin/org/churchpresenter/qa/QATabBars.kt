@@ -21,8 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HowToVote
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_close
@@ -74,6 +72,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.icons.generated.resources.ic_stop
 import org.churchpresenter.icons.generated.resources.ic_play
 import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.theme.AppTheme
 
 /** Session, counts, the display and voting toggles and Clear All, above the questions. */
 @Composable
@@ -96,12 +95,12 @@ internal fun QATabScope.TopBar() {
         val pendingCount = questions.count { it.status == QuestionStatus.PENDING }
         val doneCount = questions.count { it.status == QuestionStatus.DONE }
         val deniedCount = questions.count { it.status == QuestionStatus.DENIED }
-        StatBadge(stringResource(Res.string.qa_incoming), pendingCount, MaterialTheme.colorScheme.tertiary)
+        StatBadge(stringResource(Res.string.qa_incoming), pendingCount, AppTheme.colors.tertiary)
         Spacer(Modifier.width(8.dp))
         StatBadge(
             stringResource(Res.string.qa_finished),
             doneCount + deniedCount,
-            MaterialTheme.colorScheme.secondary
+            AppTheme.colors.secondary
         )
 
         Spacer(Modifier.width(16.dp))
@@ -120,8 +119,8 @@ private fun RowScope.SessionButtons(tab: QATabScope) = with(tab) {
     if (!isServerRunning) {
         Text(
             stringResource(Res.string.qa_server_not_running),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false)
@@ -157,8 +156,8 @@ private fun QATabScope.DisplayButtons() {
         tooltipText = stringResource(Res.string.tooltip_qa_remote),
         modifier = Modifier.guideTarget(GuideTargets.QA_REMOTE),
         icon = Icons.Default.SettingsRemote,
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+        containerColor = AppTheme.colors.secondaryContainer,
+        contentColor = AppTheme.colors.onSecondaryContainer
     )
 
     Spacer(Modifier.width(8.dp))
@@ -169,14 +168,14 @@ private fun QATabScope.DisplayButtons() {
         tooltipText = stringResource(if (showQROnDisplay) Res.string.qa_hide_qr else Res.string.qa_show_qr),
         icon = Icons.Default.Tv,
         containerColor = if (showQROnDisplay) {
-            MaterialTheme.colorScheme.primary
+            AppTheme.colors.primary
         } else {
-            MaterialTheme.colorScheme.secondaryContainer
+            AppTheme.colors.secondaryContainer
         },
         contentColor = if (showQROnDisplay) {
-            MaterialTheme.colorScheme.onPrimary
+            AppTheme.colors.onPrimary
         } else {
-            MaterialTheme.colorScheme.onSecondaryContainer
+            AppTheme.colors.onSecondaryContainer
         }
     )
 
@@ -193,14 +192,14 @@ private fun QATabScope.DisplayButtons() {
         ),
         icon = Icons.Default.HowToVote,
         containerColor = if (qaSettings.votingEnabled) {
-            MaterialTheme.colorScheme.primary
+            AppTheme.colors.primary
         } else {
-            MaterialTheme.colorScheme.secondaryContainer
+            AppTheme.colors.secondaryContainer
         },
         contentColor = if (qaSettings.votingEnabled) {
-            MaterialTheme.colorScheme.onPrimary
+            AppTheme.colors.onPrimary
         } else {
-            MaterialTheme.colorScheme.onSecondaryContainer
+            AppTheme.colors.onSecondaryContainer
         }
     )
 }
@@ -331,14 +330,14 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.12f))
+            .background(AppTheme.colors.inverseSurface.copy(alpha = 0.12f))
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             stringResource(Res.string.qa_displaying, displayedQuestion.text.take(DISPLAY_PREVIEW_CHARS)),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -360,11 +359,11 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
 @Composable
 private fun StatBadge(label: String, count: Int, color: Color) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = count.toString(), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = color)
+        Text(text = count.toString(), fontWeight = FontWeight.Bold, style = AppTheme.typography.headline, color = color)
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }

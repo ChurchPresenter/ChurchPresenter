@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab.catalog
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,12 +20,10 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_download
 import org.churchpresenter.strings.generated.resources.bible_catalog_installed
@@ -55,6 +53,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_download
 import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 private const val BADGE_CHARS = 3
 
@@ -73,7 +72,7 @@ internal fun ModuleRow(
     val hovered by interactionSource.collectIsHoveredAsState()
     val rowBackground by animateColorAsState(
         targetValue = if (hovered) {
-            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+            AppTheme.colors.onSurface.copy(alpha = 0.06f)
         } else {
             Color.Transparent
         },
@@ -94,9 +93,9 @@ internal fun ModuleRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = module.displayName,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = AppTheme.typography.reading,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -108,16 +107,16 @@ internal fun ModuleRow(
             }
             Text(
                 text = moduleSubtitle(module, showDate),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             if (module.copyright.isNotBlank()) {
                 Text(
                     text = module.copyright,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -128,16 +127,16 @@ internal fun ModuleRow(
             ModuleRowAction(isInstalling, isInstalled, phase, progress, anyInstallRunning, onInstall)
         }
     }
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+    HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.4f))
 }
 
 /** The small inverted "installed" chip beside a Bible's name. */
 @Composable
 private fun InstalledBadge() {
-    Surface(
-        shape = MaterialTheme.shapes.extraSmall,
-        color = MaterialTheme.colorScheme.inverseSurface,
-        contentColor = MaterialTheme.colorScheme.inverseOnSurface
+    Panel(
+        shape = AppTheme.shapes.xs,
+        color = AppTheme.colors.inverseSurface,
+        contentColor = AppTheme.colors.inverseOnSurface
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -147,8 +146,8 @@ private fun InstalledBadge() {
             Spacer(Modifier.width(3.dp))
             Text(
                 text = stringResource(Res.string.bible_catalog_installed),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 9.sp,
+                style = AppTheme.typography.captionSmall.copy(
+                    fontSize = AppTheme.typography.micro.fontSize,
                     fontWeight = FontWeight.Bold
                 )
             )
@@ -170,15 +169,12 @@ private fun ModuleRowAction(
         isInstalling -> Column(horizontalAlignment = Alignment.End) {
             Text(
                 text = stringResource(phaseStringRes(phase)),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 maxLines = 1
             )
             Spacer(Modifier.height(4.dp))
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxWidth()
-            )
+            LinearProgress(progress = progress, modifier = Modifier.fillMaxWidth())
         }
         isInstalled -> StandardButton(
             text = stringResource(Res.string.bible_catalog_redownload),
@@ -200,9 +196,9 @@ private fun ModuleRowAction(
 @Composable
 internal fun ModuleAvatar(module: BibleModule) {
     val (container, content) = when (module.testament) {
-        Testament.NEW -> MaterialTheme.colorScheme.secondary to MaterialTheme.colorScheme.onSecondary
-        Testament.OLD -> MaterialTheme.colorScheme.tertiary to MaterialTheme.colorScheme.onTertiary
-        Testament.FULL -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
+        Testament.NEW -> AppTheme.colors.secondary to AppTheme.colors.onSecondary
+        Testament.OLD -> AppTheme.colors.tertiary to AppTheme.colors.onTertiary
+        Testament.FULL -> AppTheme.colors.primary to AppTheme.colors.onPrimary
     }
     val testamentLabel = stringResource(
         when (module.testament) {
@@ -211,9 +207,9 @@ internal fun ModuleAvatar(module: BibleModule) {
             Testament.FULL -> Res.string.bible_catalog_testament_full
         }
     )
-    Surface(
+    Panel(
         modifier = Modifier.size(44.dp),
-        shape = MaterialTheme.shapes.small,
+        shape = AppTheme.shapes.m,
         color = container,
         contentColor = content
     ) {
@@ -224,13 +220,15 @@ internal fun ModuleAvatar(module: BibleModule) {
         ) {
             Text(
                 text = module.identifier.take(BADGE_CHARS).uppercase(),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.overline.fontSize,
+                    fontWeight = FontWeight.Bold),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = testamentLabel,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize,
+                    fontWeight = FontWeight.Bold),
                 maxLines = 1
             )
         }

@@ -1,6 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
@@ -31,6 +30,7 @@ import javax.swing.plaf.basic.BasicPopupMenuSeparatorUI
 import javax.swing.plaf.basic.BasicPopupMenuUI
 import javax.swing.plaf.basic.BasicRadioButtonMenuItemUI
 import java.awt.Color as AwtColor
+import org.churchpresenter.theme.AppTheme
 
 /** What the menu bar is painted with: the theme's colours as AWT colours, and the menus' font. */
 internal data class MenuBarStyle(
@@ -80,7 +80,7 @@ internal fun ThemedMenuBar(menuBar: () -> JMenuBar?, macOs: Boolean = isMacOs) {
 /** The theme in effect, as the menu bar's colours, and the menus' font at the interface size. */
 @Composable
 internal fun themedMenuBarStyle(): MenuBarStyle {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     return MenuBarStyle(
         background = colors.surface.awt(),
         foreground = colors.onSurface.awt(),

@@ -35,3 +35,13 @@ val DefaultAppShapes = AppShapes(
     xl = RoundedCornerShape(AppRadius.XL),
     full = CircleShape,
 )
+
+/** A speech bubble said from the start side: its tail corner is the top start one. */
+val SpeechFromStartShape: Shape = RoundedCornerShape(
+    topStart = AppRadius.XS, topEnd = AppRadius.L, bottomEnd = AppRadius.L, bottomStart = AppRadius.L,
+)
+
+/** A speech bubble said from the end side: its tail corner is the bottom end one. */
+val SpeechFromEndShape: Shape = RoundedCornerShape(
+    topStart = AppRadius.L, topEnd = AppRadius.L, bottomEnd = AppRadius.XS, bottomStart = AppRadius.L,
+)

@@ -9,9 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +30,6 @@ import org.churchpresenter.strings.generated.resources.update_dialog_open_page
 import org.churchpresenter.strings.generated.resources.update_dialog_ready_to_install
 import org.churchpresenter.strings.generated.resources.update_dialog_skip
 import org.churchpresenter.strings.generated.resources.update_dialog_view_on_github
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -44,6 +42,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.theme.AppTheme
 
 private const val PERCENT = 100
 
@@ -103,8 +102,8 @@ internal fun UpdateFooter(
                         error?.message.orEmpty()
                     },
                     modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.error,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -169,13 +168,13 @@ private fun ReadyToInstall(modifier: Modifier) {
             Icons.Default.CheckCircle,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.semantic.success,
+            tint = AppTheme.colors.success,
         )
         Text(
             stringResource(Res.string.update_dialog_ready_to_install),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.semantic.success,
+            color = AppTheme.colors.success,
         )
     }
 }

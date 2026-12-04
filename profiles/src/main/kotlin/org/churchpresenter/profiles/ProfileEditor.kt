@@ -11,10 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -24,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -44,6 +42,7 @@ import org.churchpresenter.settings.withValueAt
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Everything to the right of the profile list: the section list, the page of settings, and the
@@ -119,7 +118,7 @@ internal fun ProfileEditor(
                 pageMatches = { p -> searchIndex[p].orEmpty().contains(query.trim(), ignoreCase = true) },
                 badge = { p -> LinkNavBadge(link, p) },
             )
-            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            VerticalDivider(color = AppTheme.colors.outlineVariant)
             ProfileSettingsColumn(
                 header = { EditorHeader(link, shownPage, usedBy, detail, folds, onSettingsChange, onPageChange) },
                 detail = if (shownPage.hasDetailSwitch) detail else SettingsDetail.ADVANCED,
@@ -153,7 +152,7 @@ internal fun ProfileEditor(
                     )
                 }
             }
-            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            VerticalDivider(color = AppTheme.colors.outlineVariant)
             CompositionLocalProvider(LocalOutputStyleScope provides scope) {
                 EditorPreview(
                     pane = previewPane,
@@ -385,8 +384,8 @@ private fun GeneralPageWithLinks(
 private fun NotShownNote(page: ProfilePage) {
     Text(
         text = stringResource(Res.string.profile_page_not_shown, page.label()),
-        fontSize = 12.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = AppTheme.typography.caption.fontSize,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(top = 12.dp),
     )
 }

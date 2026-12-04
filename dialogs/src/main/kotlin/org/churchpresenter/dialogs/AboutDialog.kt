@@ -14,11 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -72,6 +70,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.icons.generated.resources.ic_copy
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
+import org.churchpresenter.theme.AppTheme
 
 private const val GRADIENT_DARKEN = 0.45f
 
@@ -161,9 +160,9 @@ fun AboutDialogContent(
 ) {
     val scope = rememberCoroutineScope()
     AppWindowRoot(theme = theme) {
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = AppTheme.colors.background
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -175,20 +174,20 @@ fun AboutDialogContent(
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = stringResource(Res.string.app_name),
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = AppTheme.typography.display,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = versionDisplay,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(Res.string.about_copyright, "2026"),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 // Required by NDI's licence terms wherever the app offers NDI, alongside the same
@@ -196,8 +195,8 @@ fun AboutDialogContent(
                 // runtime being installed: the app offers the feature either way.
                 Text(
                     text = stringResource(Res.string.ndi_trademark),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 // One link per row rather than two side by side. Side by side, the copy buttons
@@ -255,8 +254,8 @@ private fun AppIconTile() {
             .background(
                 Brush.linearGradient(
                     listOf(
-                        lerp(MaterialTheme.colorScheme.primary, Color.Black, GRADIENT_DARKEN),
-                        MaterialTheme.colorScheme.primary
+                        lerp(AppTheme.colors.primary, AppTheme.colors.projector, GRADIENT_DARKEN),
+                        AppTheme.colors.primary
                     )
                 )
             ),

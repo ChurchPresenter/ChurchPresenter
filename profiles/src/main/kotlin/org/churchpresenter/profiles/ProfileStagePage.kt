@@ -5,8 +5,7 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,7 +14,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_layout
 import org.churchpresenter.strings.generated.resources.profile_group_what_goes_where
@@ -45,6 +43,7 @@ import org.churchpresenter.settings.withZoneWidth
 import org.churchpresenter.settings.zoneHeightPercent
 import org.churchpresenter.settings.zoneWidthPercent
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Where the stage monitor's settings live on a profile. */
 internal const val STAGE_PATH = "stageMonitorSettings"
@@ -178,7 +177,7 @@ private fun StageLayoutGroup(
         SettingsWideRow(searchTerms = stringResource(Res.string.profile_layout)) {
             Text(
                 stringResource(Res.string.stage_monitor_size_hint),
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = profilesPalette().faintText,
             )
             ZoneGrid(
@@ -273,8 +272,8 @@ private fun WhatGoesWhereGroup(
             SettingsWideRow {
                 Text(
                     stringResource(Res.string.stage_monitor_layout_stranded, names),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.error,
+                    fontSize = AppTheme.typography.caption.fontSize,
+                    color = AppTheme.colors.error,
                 )
             }
         }

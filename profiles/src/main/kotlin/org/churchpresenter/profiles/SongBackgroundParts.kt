@@ -26,9 +26,8 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
@@ -46,16 +45,17 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /** The design's section caption: 9px, bold, wide-tracked, upper case. */
 @Composable
 internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = 9.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 0.9.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier,
     )
@@ -81,18 +81,18 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
             .height(24.dp)
             .alpha(if (enabled) 1f else DISABLED_SEGMENT_ALPHA)
             .clip(AppShape(6.dp))
-            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
+            .background(if (selected) AppTheme.colors.primary else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 11.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
-            fontSize = 11.5.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) MaterialTheme.colorScheme.onPrimary
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (selected) AppTheme.colors.onPrimary
+                    else AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -108,12 +108,12 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
             .height(24.dp)
             .clip(AppShape(7.dp))
             .background(
-                if (selected) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerLowest
+                if (selected) AppTheme.colors.secondaryContainer
+                else AppTheme.colors.surfaceContainerLowest
             )
             .border(
                 1.dp,
-                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppShape(7.dp),
             )
             .clickable(onClick = onClick)
@@ -122,11 +122,11 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
     ) {
         Text(
             text = label,
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (selected) AppTheme.colors.onSecondaryContainer
+                    else AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -139,12 +139,12 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
             .height(23.dp)
             .clip(AppShape(6.dp))
             .background(
-                if (selected) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerLowest
+                if (selected) AppTheme.colors.secondaryContainer
+                else AppTheme.colors.surfaceContainerLowest
             )
             .border(
                 1.dp,
-                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppShape(6.dp),
             )
             .clickable(onClick = onClick),
@@ -152,11 +152,11 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
     ) {
         Text(
             text = label,
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (selected) AppTheme.colors.onSecondaryContainer
+                    else AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -185,7 +185,7 @@ internal fun SwatchTile(
                 .clip(AppShape(8.dp))
                 .border(
                     2.dp,
-                    if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                    if (selected) AppTheme.colors.primary else Color.Transparent,
                     AppShape(8.dp),
                 )
                 .clickable(onClick = onClick),
@@ -200,26 +200,26 @@ internal fun SwatchTile(
             if (selected) {
                 Box(
                     modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)
-                        .size(15.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+                        .size(15.dp).clip(CircleShape).background(AppTheme.colors.primary),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_check),
                         contentDescription = null,
                         modifier = Modifier.size(9.dp),
-                        tint = MaterialTheme.colorScheme.onPrimary,
+                        tint = AppTheme.colors.onPrimary,
                     )
                 }
             }
         }
         Text(
             text = label,
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            color = if (selected) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (selected) AppTheme.colors.onSurface
+                    else AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -234,14 +234,15 @@ internal enum class SwatchBadge { NONE, PLAY, PLUS }
 @Composable
 private fun GlyphBadge(glyph: ImageVector) {
     Box(
-        modifier = Modifier.size(19.dp).clip(CircleShape).background(Color.Black.copy(alpha = BADGE_ALPHA)),
+        modifier = Modifier.size(19.dp).clip(CircleShape)
+            .background(AppTheme.colors.projector.copy(alpha = BADGE_ALPHA)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = glyph,
             contentDescription = null,
             modifier = Modifier.size(12.dp),
-            tint = Color.White,
+            tint = AppTheme.colors.shine,
         )
     }
 }
@@ -263,9 +264,9 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,
-                fontSize = 10.5.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.primary,
             )
         }
         Box(
@@ -279,18 +280,18 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
         ) {
             Box(
                 Modifier.fillMaxWidth().height(4.dp).clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .background(AppTheme.colors.surfaceContainerHighest)
             )
             val fraction = if (max == 0) 0f else value.toFloat() / max
             Box(
                 Modifier.fillMaxWidth(fraction).height(4.dp).clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(AppTheme.colors.primary)
             )
             Box(
                 Modifier.fillMaxWidth(fraction).fillMaxHeight(),
                 contentAlignment = Alignment.CenterEnd,
             ) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onPrimary))
+                Box(Modifier.size(10.dp).clip(CircleShape).background(AppTheme.colors.onPrimary))
             }
         }
     }

@@ -17,9 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -86,9 +85,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.DefaultAppShapes
 
-private val GapShape = RoundedCornerShape(12.dp)
-private val CardShape = RoundedCornerShape(14.dp)
+private val GapShape = DefaultAppShapes.l
+private val CardShape = DefaultAppShapes.l
 
 /** The place a missing verse goes, with the button that types it in. */
 @Composable
@@ -104,17 +104,20 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(Res.string.bible_editor_gap, verse), fontSize = 13.sp, color = colors.warn)
+                Text(stringResource(Res.string.bible_editor_gap, verse), fontSize = AppTheme.typography.label.fontSize,
+                    color = colors.warn)
                 // Past the chapter's last verse it is more often joined to that verse than lost.
                 if (joinedTo != null) {
                     Text(
                         stringResource(Res.string.bible_editor_gap_end_caution, joinedTo),
-                        Modifier.padding(top = 2.dp), fontSize = 11.5.sp, lineHeight = 16.sp, color = colors.dim,
+                        Modifier.padding(top = 2.dp), fontSize = AppTheme.typography.captionSmall.fontSize,
+                            lineHeight = 16.sp, color = colors.dim,
                     )
                 }
             }
             EditorButton(
-                stringResource(Res.string.bible_editor_type_verse, verse), onAdd, height = 30.dp, fontSize = 12.5.sp,
+                stringResource(Res.string.bible_editor_type_verse, verse), onAdd, height = 30.dp,
+                    fontSize = AppTheme.typography.caption.fontSize,
                 leading = { Icon(painterResource(IconRes.drawable.ic_edit), null, Modifier.size(11.dp),
                     tint = colors.ink) },
             )
@@ -145,18 +148,19 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
                         if (isNew) Res.string.bible_editor_type_missing_title else Res.string.bible_editor_edit_title,
                         row.verse,
                     ),
-                    fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = colors.ink,
+                    fontSize = AppTheme.typography.caption.fontSize, fontWeight = FontWeight.Bold, color = colors.ink,
                 )
                 Spacer(Modifier.weight(1f))
-                Text(stringResource(Res.string.bible_editor_keys_hint), fontSize = 11.5.sp, color = colors.faint)
+                Text(stringResource(Res.string.bible_editor_keys_hint),
+                    fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.faint)
             }
             DraftField(state, focus, onSave = { if (canSave) state.saveDraft(row) })
             if (!isNew && canSave) {
-                Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(9.dp))
+                Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(AppTheme.shapes.m)
                     .background(colors.well)
                     .padding(horizontal = 10.dp, vertical = 8.dp)) {
                     Caption(stringResource(Res.string.bible_editor_your_change), Modifier.padding(bottom = 3.dp),
-                        fontSize = 9.5.sp)
+                        fontSize = AppTheme.typography.micro.fontSize)
                     DiffText(wordDiff(verse.original.orEmpty(), typed))
                 }
             }
@@ -164,7 +168,7 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
                 Text(
                     if (isNew) stringResource(Res.string.bible_editor_new_hint, row.verse)
                     else stringResource(Res.string.bible_editor_edit_hint),
-                    Modifier.weight(1f), fontSize = 11.5.sp, color = colors.faint,
+                    Modifier.weight(1f), fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.faint,
                 )
                 EditorButton(stringResource(Res.string.bible_editor_cancel), state::clearEditing,
                     tone = ButtonTone.QUIET, height = 30.dp)
@@ -236,7 +240,7 @@ internal fun VerseLine(state: BibleEditorState, row: ChapterRow.Verse, now: Long
         Column(Modifier.weight(1f)) {
             Text(
                 row.text, color = if (row.removed) colors.faint else colors.ink, fontFamily = ScriptureFamily,
-                fontSize = 17.sp, lineHeight = 27.sp,
+                fontSize = AppTheme.typography.reading.fontSize, lineHeight = 27.sp,
                 style = TextStyle(
                     textDecoration = if (row.removed) TextDecoration.LineThrough else TextDecoration.None,
                 ),
@@ -260,13 +264,14 @@ private fun VerseTag(row: ChapterRow.Verse, now: Long, onClick: () -> Unit) {
     }
     val tip = stringResource(Res.string.bible_editor_see_history)
     Row(
-        Modifier.padding(top = 6.dp).clip(RoundedCornerShape(5.dp))
+        Modifier.padding(top = 6.dp).clip(AppTheme.shapes.xs)
             .clickable(role = Role.Button, onClickLabel = tip, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Pill(label, bg, ink)
-        row.last?.let { Text(stamp(it.time, now), fontSize = 11.5.sp, color = colors.faint) }
+        row.last?.let { Text(stamp(it.time, now), fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = colors.faint) }
     }
 }
 
@@ -274,7 +279,8 @@ private fun VerseTag(row: ChapterRow.Verse, now: Long, onClick: () -> Unit) {
 private fun VerseActions(row: ChapterRow.Verse, onEdit: () -> Unit, onHistory: () -> Unit, onRemove: () -> Unit) {
     val colors = editorColors()
     if (row.removed) {
-        EditorButton(stringResource(Res.string.bible_editor_restore), onRemove, height = 28.dp, fontSize = 12.sp)
+        EditorButton(stringResource(Res.string.bible_editor_restore), onRemove, height = 28.dp,
+            fontSize = AppTheme.typography.caption.fontSize)
         return
     }
     EditorIconButton(painterResource(IconRes.drawable.ic_edit), stringResource(Res.string.bible_editor_edit_title,

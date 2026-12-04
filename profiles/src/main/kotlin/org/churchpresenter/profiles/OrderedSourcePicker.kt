@@ -17,10 +17,9 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +37,7 @@ import org.churchpresenter.strings.generated.resources.output_profile_move_down
 import org.churchpresenter.strings.generated.resources.output_profile_move_up
 import org.churchpresenter.strings.generated.resources.output_profile_remove_translation
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val MENU_WIDTH = 380.dp
 private val MENU_MAX_HEIGHT = 560.dp
@@ -160,7 +160,7 @@ private fun OrderedSourceMenu(
     val addable = items.indices.filter { it !in shown }
     if (addable.isNotEmpty()) {
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.outlineVariant,
+            color = AppTheme.colors.outlineVariant,
             modifier = Modifier.padding(vertical = 4.dp),
         )
         Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
@@ -199,8 +199,8 @@ private fun OrderRow(
     ) {
         Text(
             text = "${slot + 1}",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.widthIn(min = 14.dp),
         )
         TranslationName(info, showCode = showCode, modifier = Modifier.weight(1f))
@@ -239,7 +239,7 @@ private fun AddTranslationRow(
         Icon(
             Icons.Filled.Add,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = AppTheme.colors.primary,
             modifier = Modifier.size(ROW_ICON),
         )
         TranslationName(info, showCode = showCode, modifier = Modifier.weight(1f))
@@ -263,16 +263,16 @@ private fun TranslationName(
         if (showCode && info.code.isNotBlank()) {
             Text(
                 text = info.code,
-                style = MaterialTheme.typography.labelLarge,
+                style = AppTheme.typography.label,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
             )
         }
         Text(
             text = info.title,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -299,8 +299,8 @@ private fun RowKey(
 private fun MenuNote(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
     )
 }

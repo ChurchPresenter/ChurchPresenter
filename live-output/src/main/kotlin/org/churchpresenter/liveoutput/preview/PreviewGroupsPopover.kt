@@ -14,9 +14,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +29,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_delete
@@ -114,7 +112,7 @@ fun PreviewGroupsPopover(
             }
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
+                color = AppTheme.colors.outlineVariant,
             )
             LayoutHeader(proj, onChange)
             OtherLayouts(proj, onChange)
@@ -190,7 +188,7 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
             onClick = { focus.requestFocus() },
             iconSize = 13.dp,
             buttonSize = 26.dp,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconTint = AppTheme.colors.onSurfaceVariant,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_delete),
@@ -201,14 +199,14 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
             },
             iconSize = 13.dp,
             buttonSize = 26.dp,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconTint = AppTheme.colors.onSurfaceVariant,
         )
     }
     if (active == null) {
         Text(
             stringResource(Res.string.preview_layout_none),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
         )
     }
@@ -227,14 +225,14 @@ private fun OtherLayouts(proj: ProjectionSettings, onChange: (ProjectionSettings
         ) {
             LayoutPicture(
                 area = layout.root,
-                cell = MaterialTheme.colorScheme.onSurfaceVariant,
+                cell = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.size(14.dp),
             )
             Text(
                 shownName,
-                fontSize = 13.5.sp,
+                fontSize = AppTheme.typography.body.fontSize,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -247,7 +245,7 @@ private fun OtherLayouts(proj: ProjectionSettings, onChange: (ProjectionSettings
                 },
                 iconSize = 13.dp,
                 buttonSize = 26.dp,
-                iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+                iconTint = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -282,8 +280,8 @@ private fun NewLayout(proj: ProjectionSettings, onChange: (ProjectionSettings) -
     val newLabel = stringResource(Res.string.preview_layout_new)
     Text(
         templates.getOrNull(hovered)?.let { "$newLabel: ${it.label}" } ?: newLabel,
-        fontSize = 11.5.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 5.dp, bottom = 2.dp),
     )

@@ -1,5 +1,6 @@
 package org.churchpresenter.statistics
 
+import org.churchpresenter.hosanna.composables.navigation.TabRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,16 +12,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,6 +68,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.time.LocalDate
 import java.time.ZoneId
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.theme.AppTheme
 
 /** The tab indices, so the filter row can tell which library it is narrowing. */
 private const val SONGS_TAB = 0
@@ -168,7 +167,7 @@ fun CCLIReportContent(
     }
 
     AppWindowRoot(theme = theme) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
             Column(modifier = Modifier.fillMaxSize()) {
                 // ── Date range header ────────────────────────────────────
                 ReportRangeHeader(
@@ -251,14 +250,15 @@ private fun ColumnScope.ReportTabs(
     onClearSong: (SongSummary) -> Unit,
     onClearVerse: (VerseSummary) -> Unit,
 ) {
-    PrimaryTabRow(selectedTabIndex = selectedTab) {
-        Tab(selected = selectedTab == SONGS_TAB, onClick = { onSelectTab(SONGS_TAB) },
-            text = { Text(stringResource(Res.string.obs_mode_songs) + " (${songs.size})") })
-        Tab(selected = selectedTab == BIBLE_TAB, onClick = { onSelectTab(BIBLE_TAB) },
-            text = { Text(stringResource(Res.string.obs_mode_bible) + " (${verses.size})") })
-        Tab(selected = selectedTab == ACTIVITY_TAB, onClick = { onSelectTab(ACTIVITY_TAB) },
-            text = { Text(stringResource(Res.string.ccli_tab_activity)) })
-    }
+    TabRow(
+        labels = listOf(
+            stringResource(Res.string.obs_mode_songs) + " (${songs.size})",
+            stringResource(Res.string.obs_mode_bible) + " (${verses.size})",
+            stringResource(Res.string.ccli_tab_activity),
+        ),
+        selectedIndex = selectedTab,
+        onSelect = onSelectTab,
+    )
 
     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
         when (selectedTab) {
@@ -292,8 +292,8 @@ private fun ColumnScope.NoEventsMessage() {
     Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
         Text(
             stringResource(Res.string.ccli_no_events),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(32.dp)
         )
@@ -313,11 +313,11 @@ private fun ReportFooter(
     if (statusMessage != null) {
         Text(
             text = statusMessage,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = if (statusIsSuccess) {
-                MaterialTheme.colorScheme.primary
+                AppTheme.colors.primary
             } else {
-                MaterialTheme.colorScheme.error
+                AppTheme.colors.error
             },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
         )
@@ -326,7 +326,7 @@ private fun ReportFooter(
     // ── Bottom buttons ───────────────────────────────────────
     HorizontalDivider()
     Row(
-        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(12.dp),
+        modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -352,7 +352,7 @@ private fun ConfirmClearDialog(message: String, onConfirm: () -> Unit, onDismiss
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.confirm_delete)) },
-        text = { Text(message, style = MaterialTheme.typography.bodyMedium) },
+        text = { Text(message, style = AppTheme.typography.body) },
         confirmButton = {
             StandardButton(
                 text = stringResource(Res.string.delete_saved_string),

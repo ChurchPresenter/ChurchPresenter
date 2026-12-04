@@ -22,8 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.settings.STTTabView
 import androidx.compose.runtime.LaunchedEffect
@@ -52,10 +51,10 @@ import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.churchpresenter.strings.generated.resources.tooltip_stt_settings
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.GoLiveButton
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.theme.AppTheme
 
 private const val IN_PROGRESS_ALPHA = 0.6f
 
@@ -93,9 +92,9 @@ internal fun ConnectionBar(
         Box(
             modifier = Modifier.size(12.dp).clip(CircleShape).background(
                 when {
-                    connected -> MaterialTheme.semantic.success
-                    connecting || reconnecting -> MaterialTheme.semantic.warning
-                    else -> MaterialTheme.colorScheme.error
+                    connected -> AppTheme.colors.success
+                    connecting || reconnecting -> AppTheme.colors.warning
+                    else -> AppTheme.colors.error
                 }
             )
         )
@@ -105,8 +104,8 @@ internal fun ConnectionBar(
                 onClick = { sttManager.disconnect() },
                 tooltipText = stringResource(Res.string.stt_disconnect),
                 icon = Icons.Default.Stop,
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError
+                containerColor = AppTheme.colors.error,
+                contentColor = AppTheme.colors.onError
             )
         } else {
             ActionIconButton(
@@ -114,8 +113,8 @@ internal fun ConnectionBar(
                 enabled = !connecting && urlInput.isNotBlank(),
                 tooltipText = stringResource(Res.string.stt_connect),
                 icon = Icons.Default.PlayArrow,
-                containerColor = MaterialTheme.semantic.success,
-                contentColor = MaterialTheme.semantic.onSuccess
+                containerColor = AppTheme.colors.success,
+                contentColor = AppTheme.colors.onSuccess
             )
         }
 
@@ -123,8 +122,8 @@ internal fun ConnectionBar(
             onClick = onOpenSettings,
             tooltipText = stringResource(Res.string.tooltip_stt_settings),
             icon = Icons.Default.Tune,
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            containerColor = AppTheme.colors.secondaryContainer,
+            contentColor = AppTheme.colors.onSecondaryContainer
         )
 
         GoLiveButton(
@@ -152,8 +151,8 @@ internal fun ConnectionStatus(sttManager: STTManager) {
     }
     Text(
         text = connStatus,
-        style = MaterialTheme.typography.labelSmall,
-        color = if (connectError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionSmall,
+        color = if (connectError) AppTheme.colors.error else AppTheme.colors.onSurfaceVariant
     )
 }
 
@@ -170,9 +169,9 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
 
     Text(
         stringResource(Res.string.stt_live_preview),
-        style = MaterialTheme.typography.titleSmall,
+        style = AppTheme.typography.subtitle,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onSurface
+        color = AppTheme.colors.onSurface
     )
 
     val maxSeg = view.maxSegments
@@ -192,11 +191,11 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
                 words = sttManager.highlightedWords,
                 enabled = view.wordHighlighting && sttManager.wordHighlightingEnabled.value,
             )
-            val style = MaterialTheme.typography.bodyMedium.copy(fontSize = view.fontSize.sp)
+            val style = AppTheme.typography.body.copy(fontSize = view.fontSize.sp)
             val transcription: @Composable (Modifier) -> Unit = { modifier ->
                 TranscriptColumn(
                     title = stringResource(Res.string.obs_mode_stt),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                     segments = displaySegments,
                     inProgress = inProgressText.takeIf { view.showInProgress }.orEmpty(),
                     highlighting = highlighting,
@@ -207,7 +206,7 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
             val translation: @Composable (Modifier) -> Unit = { modifier ->
                 TranscriptColumn(
                     title = stringResource(Res.string.stt_translation_label),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                     segments = displayTranslation,
                     inProgress = inProgressTranslation.takeIf { view.showTranslationInProgress }.orEmpty(),
                     highlighting = highlighting,
@@ -252,7 +251,7 @@ private fun TranscriptColumn(
         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(4.dp)) {
             Text(
                 title,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.Bold,
                 color = color,
             )

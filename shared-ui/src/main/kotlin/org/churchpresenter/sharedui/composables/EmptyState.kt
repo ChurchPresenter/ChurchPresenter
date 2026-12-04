@@ -5,7 +5,6 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_download
-import org.churchpresenter.theme.semantic
 import androidx.compose.foundation.background
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.layout.Arrangement
@@ -18,9 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -40,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -51,6 +48,7 @@ import org.jetbrains.compose.resources.painterResource
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 private val TILE_SIZE = 56.dp
 private val TILE_RADIUS = 16.dp
@@ -82,7 +80,7 @@ fun EmptyStatePanel(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
+    val primary = AppTheme.colors.primary
     Box(
         modifier = modifier
             .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
@@ -119,7 +117,7 @@ fun EmptyStateContent(
     footer: (@Composable () -> Unit)? = null,
     action: (@Composable () -> Unit)? = null,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Column(
         modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH).padding(if (compact) 16.dp else 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -129,7 +127,7 @@ fun EmptyStateContent(
                 .background(
                     when {
                         error -> colors.errorContainer
-                        success -> MaterialTheme.semantic.successContainer
+                        success -> AppTheme.colors.successContainer
                         neutral -> colors.surfaceVariant
                         else -> colors.primaryContainer
                     },
@@ -143,7 +141,7 @@ fun EmptyStateContent(
                 modifier = Modifier.size(if (compact) COMPACT_TILE_ICON_SIZE else TILE_ICON_SIZE),
                 tint = when {
                     error -> colors.onErrorContainer
-                    success -> MaterialTheme.semantic.onSuccessContainer
+                    success -> AppTheme.colors.onSuccessContainer
                     neutral -> colors.onSurfaceVariant
                     else -> colors.onPrimaryContainer
                 },
@@ -152,8 +150,8 @@ fun EmptyStateContent(
         Spacer(Modifier.height(if (compact) 12.dp else 16.dp))
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = if (compact) 14.sp else 16.sp,
+            style = AppTheme.typography.title.copy(
+                fontSize = if (compact) AppTheme.typography.subtitle.fontSize else AppTheme.typography.title.fontSize,
                 lineHeight = if (compact) 20.sp else 22.sp,
             ),
             fontWeight = FontWeight.SemiBold,
@@ -163,8 +161,8 @@ fun EmptyStateContent(
         Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
         Text(
             text = body,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontSize = if (compact) 12.5.sp else 13.5.sp,
+            style = AppTheme.typography.body.copy(
+                fontSize = if (compact) AppTheme.typography.caption.fontSize else AppTheme.typography.body.fontSize,
                 lineHeight = if (compact) 18.sp else 20.sp,
             ),
             color = colors.onSurfaceVariant,
@@ -179,7 +177,7 @@ fun EmptyStateContent(
             Spacer(Modifier.height(12.dp))
             Text(
                 text = hint,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.caption.fontSize),
                 color = colors.outline,
                 textAlign = TextAlign.Center,
             )
@@ -216,7 +214,7 @@ fun EmptyStateSecondaryButton(label: String, icon: DrawableResource, onClick: ()
 /** Small monospaced chips naming file formats, such as ".pptx". */
 @Composable
 fun FormatChips(formats: List<String>) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         formats.forEach { format ->
             Box(
@@ -227,9 +225,9 @@ fun FormatChips(formats: List<String>) {
             ) {
                 Text(
                     format,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 11.5.sp,
-                        fontFamily = FontFamily.Monospace,
+                    style = AppTheme.typography.captionSmall.copy(
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        fontFamily = AppTheme.typography.code.fontFamily,
                     ),
                     fontWeight = FontWeight.SemiBold,
                     color = colors.onSurfaceVariant,

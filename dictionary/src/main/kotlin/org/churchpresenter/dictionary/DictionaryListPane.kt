@@ -1,5 +1,7 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -18,10 +20,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -32,10 +32,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -48,7 +46,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.dictionary_entry_count
 import org.churchpresenter.strings.generated.resources.dictionary_filter_all
@@ -60,13 +57,13 @@ import org.churchpresenter.strings.generated.resources.dictionary_loading
 import org.churchpresenter.strings.generated.resources.dictionary_no_results
 import org.churchpresenter.strings.generated.resources.dictionary_search_hint
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.theme.AppTheme
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -166,7 +163,7 @@ private fun BibleSelector(viewModel: DictionaryViewModel) {
             label = stringResource(Res.string.dictionary_bible_select),
         )
         if (viewModel.isDictBibleLoading) {
-            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
         }
     }
 }
@@ -224,19 +221,19 @@ private fun ListStatus(viewModel: DictionaryViewModel, count: Int) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                CircularProgressIndicator(modifier = Modifier.width(16.dp).height(16.dp), strokeWidth = 2.dp)
+                ProgressSpinner(size = ProgressSpinnerSize.Small)
                 Text(
                     text = stringResource(Res.string.dictionary_loading),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
     } else if (viewModel.entries.isNotEmpty()) {
         Text(
             text = stringResource(Res.string.dictionary_entry_count, count),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 4.dp),
         )
     }
@@ -253,8 +250,8 @@ private fun EntryList(viewModel: DictionaryViewModel, results: List<StrongsEntry
         ) {
             Text(
                 text = stringResource(Res.string.dictionary_no_results),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
         }
@@ -291,7 +288,7 @@ private fun DictionaryEntryRow(
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
-    val numberColor = if (entry.isHebrew) MaterialTheme.semantic.hebrew else MaterialTheme.semantic.greek
+    val numberColor = if (entry.isHebrew) AppTheme.colors.hebrew else AppTheme.colors.greek
     val (hover, hovered) = rememberRowHover()
     val colors = bibleRowColors(isSelected, hovered)
 
@@ -310,14 +307,14 @@ private fun DictionaryEntryRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Number badge
-        Surface(
+        Panel(
             shape = AppShape(4.dp),
             color = numberColor.copy(alpha = 0.12f),
             modifier = Modifier.widthIn(min = 44.dp),
         ) {
             Text(
                 text = entry.number,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.Bold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
@@ -328,16 +325,16 @@ private fun DictionaryEntryRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = entry.word,
-                fontSize = 18.sp,
+                style = AppTheme.typography.reading,
                 fontWeight = FontWeight.Medium,
-                color = if (isSelected) colors.ink else MaterialTheme.colorScheme.onSurface,
+                color = if (isSelected) colors.ink else AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = entry.transliteration,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 fontStyle = FontStyle.Italic,
                 maxLines = 1,
             )

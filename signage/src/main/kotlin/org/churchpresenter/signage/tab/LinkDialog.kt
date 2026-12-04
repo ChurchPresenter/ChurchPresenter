@@ -11,9 +11,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -85,6 +84,7 @@ import org.churchpresenter.strings.generated.resources.signage_link_touch_reload
 import org.churchpresenter.strings.generated.resources.signage_link_web
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Adds a link playlist, or edits [initial]: its address, a name, and whether it is a web page or a
@@ -493,7 +493,7 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
 /** The line under a field, as small as every other hint in the dialog. */
 @Composable
 private fun FieldHint(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+    Text(text, style = AppTheme.typography.caption, modifier = modifier)
 }
 
 /** A switch with what it does, and what it costs, said under it: the app's own labelled switch. */

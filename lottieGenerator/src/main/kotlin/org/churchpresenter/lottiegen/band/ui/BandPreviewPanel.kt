@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,7 +35,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
@@ -45,6 +44,7 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.PlayButton
+import org.churchpresenter.theme.AppTheme
 
 private val STAGE_MAX_WIDTH = 880.dp
 private const val GUIDE_DASH = 4f
@@ -68,11 +68,13 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
             Caption(Strings.previewLabel)
-            Text("${cfg.canvasW} × ${cfg.canvasH}", fontSize = 11.sp, color = Tokens.DimText, maxLines = 1)
+            Text("${cfg.canvasW} × ${cfg.canvasH}", fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.DimText, maxLines = 1)
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),
-                fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Tokens.Accent, maxLines = 1,
+                fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                    color = Tokens.Accent, maxLines = 1,
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.PreviewDivider))
@@ -91,7 +93,8 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             Text(
                 viewModel.statusText,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
-                fontSize = 11.5.sp, color = Tokens.DimText, textAlign = TextAlign.Center, maxLines = 2,
+                fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
+                    textAlign = TextAlign.Center, maxLines = 2,
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.PreviewDivider))
@@ -123,7 +126,7 @@ private fun Stage(
     ) {
         val jsonString = viewModel.generatedJson
         if (jsonString == null) {
-            Text(Strings.generating, fontSize = 13.sp, color = Tokens.UnitText)
+            Text(Strings.generating, fontSize = AppTheme.typography.label.fontSize, color = Tokens.UnitText)
             return@Box
         }
         val composition by rememberLottieComposition(jsonString) { LottieCompositionSpec.JsonString(jsonString) }
@@ -208,7 +211,8 @@ private fun Transport(
         Text(
             BandPhase.at(timeline, seekValue).label,
             modifier = Modifier.widthIn(min = 52.dp),
-            fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = Tokens.LabelText,
+            fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                color = Tokens.LabelText,
             textAlign = TextAlign.End, maxLines = 1,
         )
     }

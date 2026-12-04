@@ -20,9 +20,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +51,6 @@ import org.churchpresenter.strings.generated.resources.qa_show_less
 import org.churchpresenter.strings.generated.resources.qa_show_more
 import org.churchpresenter.strings.generated.resources.tooltip_edit
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -61,6 +59,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import org.churchpresenter.theme.AppTheme
 
 private const val DISPLAYED_ROW_ALPHA = 0.35f
 private const val QUESTION_MAX_LINES = 3
@@ -98,13 +97,13 @@ internal fun QuestionRow(
     onDelete: () -> Unit,
 ) {
     val (hover, hovered) = rememberRowHover()
-    val bgColor = if (isDisplayed) MaterialTheme.semantic.successContainer.copy(alpha = DISPLAYED_ROW_ALPHA)
+    val bgColor = if (isDisplayed) AppTheme.colors.successContainer.copy(alpha = DISPLAYED_ROW_ALPHA)
     else bibleRowColors(selected = false, hovered = hovered).background
     val statusColor = when (question.status) {
-        QuestionStatus.PENDING -> MaterialTheme.colorScheme.tertiary
-        QuestionStatus.APPROVED -> MaterialTheme.colorScheme.inverseSurface
-        QuestionStatus.DENIED -> MaterialTheme.colorScheme.error
-        QuestionStatus.DONE -> MaterialTheme.colorScheme.secondary
+        QuestionStatus.PENDING -> AppTheme.colors.tertiary
+        QuestionStatus.APPROVED -> AppTheme.colors.inverseSurface
+        QuestionStatus.DENIED -> AppTheme.colors.error
+        QuestionStatus.DONE -> AppTheme.colors.secondary
     }
     val timeFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
     val state = remember(question.text) { QuestionRowState(question.text) }
@@ -126,14 +125,14 @@ internal fun QuestionRow(
             Column(modifier = Modifier.width(SENDER_COLUMN_WIDTH)) {
                 Text(
                     text = timeFormat.format(Date(question.timestamp)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
                 if (question.submitterName.isNotBlank()) {
                     Text(
                         text = question.submitterName,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -169,21 +168,21 @@ private fun VoteBadges(question: Question) {
     if (question.upvotes <= 0 && question.downvotes <= 0) return
     Row(modifier = Modifier.padding(end = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         if (question.upvotes > 0) {
-            Surface(shape = AppShape(4.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+            Panel(shape = AppShape(4.dp), color = AppTheme.colors.secondaryContainer) {
                 Text(
                     text = "▲ ${question.upvotes}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSecondaryContainer,
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                 )
             }
         }
         if (question.downvotes > 0) {
-            Surface(shape = AppShape(4.dp), color = MaterialTheme.colorScheme.errorContainer) {
+            Panel(shape = AppShape(4.dp), color = AppTheme.colors.errorContainer) {
                 Text(
                     text = "▼ ${question.downvotes}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onErrorContainer,
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                 )
             }
@@ -201,7 +200,7 @@ private fun StatusLabel(status: QuestionStatus, color: Color) {
     }
     Text(
         text = label,
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         color = color,
         modifier = Modifier.padding(end = 8.dp)
     )
@@ -234,8 +233,8 @@ private fun ExpandableQuestionText(question: Question, modifier: Modifier) {
     Column(modifier = modifier) {
         Text(
             text = question.text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface,
             maxLines = if (expanded) Int.MAX_VALUE else QUESTION_MAX_LINES,
             overflow = TextOverflow.Ellipsis,
             onTextLayout = { layout ->
@@ -258,24 +257,24 @@ private fun SubmitterTooltip(question: Question) {
         Box {}
         return
     }
-    Surface(
-        color = MaterialTheme.colorScheme.inverseSurface,
-        shape = MaterialTheme.shapes.extraSmall,
+    Panel(
+        color = AppTheme.colors.inverseSurface,
+        shape = AppTheme.shapes.xs,
         tonalElevation = 4.dp
     ) {
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
             if (question.submitterName.isNotBlank()) {
                 Text(
                     text = question.submitterName,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption
                 )
             }
             if (question.submitterDeviceId.isNotBlank()) {
                 Text(
                     text = stringResource(Res.string.qa_submitter_device, question.submitterDeviceId),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption
                 )
             }
         }

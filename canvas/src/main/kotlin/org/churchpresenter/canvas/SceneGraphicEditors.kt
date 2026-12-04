@@ -10,9 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -89,6 +88,7 @@ import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private const val MAX_STROKE_WIDTH = 20f
 private const val MAX_ANGLE_DEGREES = 360f
@@ -118,8 +118,8 @@ private const val SECONDS_PER_HOUR = 3600
 internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_shape),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     val isStrokeOnly = source.shapeType in listOf("line", "arrow", "freehand")
 
@@ -206,8 +206,8 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
 internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_timer),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     val format24hLabel = stringResource(Res.string.canvas_clock_format_24h)
     val format12hLabel = stringResource(Res.string.canvas_clock_format_12h)
@@ -380,8 +380,8 @@ private fun ClockTargetTimeFields(source: SceneSource.ClockSource, onUpdate: (Sc
             stringResource(Res.string.timer_target_time),
             source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond
         ),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.primary,
         modifier = Modifier.fillMaxWidth(),
         textAlign = TextAlign.Center
     )
@@ -405,8 +405,8 @@ private fun TimeFieldRow(fields: List<TimeField>) {
             if (index > 0) {
                 Text(
                     ":",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.title,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
             PropertyTextField(field.label, field.value.toString(), Modifier.weight(1f)) { typed ->
@@ -438,8 +438,8 @@ private fun ClockTimerTransport(
             (seconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE,
             seconds % SECONDS_PER_MINUTE
         ),
-        style = MaterialTheme.typography.titleLarge,
-        color = MaterialTheme.colorScheme.onSurface,
+        style = AppTheme.typography.headline,
+        color = AppTheme.colors.onSurface,
         modifier = Modifier.fillMaxWidth(),
         textAlign = TextAlign.Center
     )
@@ -472,8 +472,8 @@ private fun SceneSource.ClockSource.durationSeconds(): Int =
 internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_qrcode),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     val urlLabel    = stringResource(Res.string.canvas_qr_type_url)
     val textLabel   = stringResource(Res.string.canvas_qr_type_text)

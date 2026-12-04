@@ -18,9 +18,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,8 +59,8 @@ import org.churchpresenter.strings.generated.resources.font_shown_note
 import org.churchpresenter.strings.generated.resources.no_results_found
 import org.churchpresenter.sharedui.utils.FontCatalogSnapshot
 import org.churchpresenter.sharedui.utils.rememberFontCatalog
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Room left around the panel so it never runs off the top or the bottom of the window. */
 private val PANEL_WINDOW_MARGIN = 32.dp
@@ -166,13 +165,13 @@ private fun FontPickerTrigger(
         ) {
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 13.sp,
+                style = AppTheme.typography.caption.copy(
+                    fontSize = AppTheme.typography.label.fontSize,
                     lineHeight = 14.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = LocalFontPreviewFace.current(value),
                 ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -268,7 +267,7 @@ private fun FontPickerPanel(
         (room * PANEL_HEIGHT_FRACTION).coerceAtLeast(240.dp)
     }
 
-    Surface(
+    Panel(
         modifier = Modifier
             .width(FONT_PANEL_WIDTH)
             .heightIn(max = maxHeight)
@@ -285,9 +284,9 @@ private fun FontPickerPanel(
                     }
                 }
             },
-        color = MaterialTheme.colorScheme.surface,
+        color = AppTheme.colors.surface,
         shape = AppShape(9.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
         shadowElevation = 12.dp,
     ) {
         Column {
@@ -378,14 +377,14 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
     ) {
         Text(
             text = stringResource(Res.string.no_results_found, query),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
         Box(
             modifier = Modifier
                 .height(24.dp)
-                .background(MaterialTheme.colorScheme.primaryContainer, AppShape(6.dp))
+                .background(AppTheme.colors.primaryContainer, AppShape(6.dp))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -396,9 +395,9 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
         ) {
             Text(
                 text = stringResource(Res.string.font_picker_clear_search),
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = AppTheme.colors.onPrimaryContainer,
             )
         }
     }
@@ -421,7 +420,7 @@ internal fun groupLabel(kind: FontGroupKind): String = when (kind) {
 /** Its colour, which is how strong a recommendation the heading is. */
 @Composable
 internal fun groupColor(kind: FontGroupKind) = when (kind) {
-    FontGroupKind.RECENT, FontGroupKind.MATCHES -> MaterialTheme.colorScheme.primary
-    FontGroupKind.RECOMMENDED -> MaterialTheme.semantic.success
-    FontGroupKind.ALL -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+    FontGroupKind.RECENT, FontGroupKind.MATCHES -> AppTheme.colors.primary
+    FontGroupKind.RECOMMENDED -> AppTheme.colors.success
+    FontGroupKind.ALL -> AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f)
 }

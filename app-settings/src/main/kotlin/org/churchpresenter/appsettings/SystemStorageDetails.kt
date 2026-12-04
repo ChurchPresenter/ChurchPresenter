@@ -1,5 +1,7 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
@@ -15,10 +17,8 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -60,11 +60,11 @@ import org.churchpresenter.profiles.FileManager
 import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.withInstalledBible
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Bibles in the chosen folder, or null while the scan is still running.
@@ -192,11 +192,11 @@ private fun DetectedLabel(empty: Boolean) {
         } else {
             stringResource(Res.string.detected_files_label)
         },
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         color = if (empty) {
-            MaterialTheme.colorScheme.error
+            AppTheme.colors.error
         } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
+            AppTheme.colors.onSurfaceVariant
         },
     )
 }
@@ -236,8 +236,8 @@ internal fun BibleStorageDetail(
             if (notWritable) {
                 Text(
                     text = stringResource(Res.string.bible_catalog_folder_not_writable),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.error,
                 )
             }
         },
@@ -295,7 +295,7 @@ internal fun SongsStorageDetail(directory: String, scan: SongScan, actionStart: 
                     }
                 }
                 if (copyingSamples) {
-                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                    ProgressSpinner(size = ProgressSpinnerSize.Small)
                 }
             }
         },
@@ -345,7 +345,7 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShape(7.dp))
-            .background(MaterialTheme.semantic.warningContainer)
+            .background(AppTheme.colors.warningContainer)
             .padding(horizontal = 9.dp, vertical = 5.dp),
         horizontalArrangement = Arrangement.spacedBy(9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -354,23 +354,23 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
             painter = painterResource(IconRes.drawable.ic_warning),
             contentDescription = null,
             modifier = Modifier.size(13.dp),
-            tint = MaterialTheme.semantic.onWarningContainer,
+            tint = AppTheme.colors.onWarningContainer,
         )
         Text(
             text = fileName,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.semantic.onWarningContainer,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onWarningContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = stringResource(Res.string.file_not_supported_short),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (converting) {
-            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
         } else {
             StandardButton(
                 text = stringResource(Res.string.convert),

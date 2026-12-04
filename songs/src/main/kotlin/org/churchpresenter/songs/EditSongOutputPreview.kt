@@ -11,8 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -22,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,13 +49,13 @@ import org.churchpresenter.strings.generated.resources.song_output_lower_third
 import org.churchpresenter.strings.generated.resources.song_output_nothing
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Test handles for the editor's two output previews. */
 internal const val OUTPUT_PREVIEW_FULL_TAG = "song_editor_output_full"
 internal const val OUTPUT_PREVIEW_BAND_TAG = "song_editor_output_band"
 
 /** The plate a preview sits on — what an output with nothing behind its words shows. */
-private val PREVIEW_PLATE = Color(0xFF08090B)
 private val PreviewShape = AppShape(6.dp)
 
 /** How much of a lower-third output the band preview shows, past the band's own height. */
@@ -135,8 +133,8 @@ internal fun EditSongOutputPane(state: EditSongState, appSettings: AppSettings, 
             if (slide == null) {
                 Text(
                     text = stringResource(Res.string.song_output_nothing),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             } else {
                 PaneTabRow {
@@ -170,10 +168,10 @@ internal fun EditSongOutputPane(state: EditSongState, appSettings: AppSettings, 
 private fun PreviewCaption(kind: String, profileName: String) {
     Text(
         text = listOf(kind.uppercase(), profileName).filter { it.isNotBlank() }.joinToString(" · "),
-        fontSize = 9.5.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 1.0.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 }
 
@@ -203,8 +201,8 @@ private fun OutputPreview(
             .fillMaxWidth()
             .aspectRatio(output.aspectRatio / shownFraction)
             .clip(PreviewShape)
-            .background(PREVIEW_PLATE, PreviewShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, PreviewShape)
+            .background(AppTheme.colors.screen, PreviewShape)
+            .border(1.dp, AppTheme.colors.outlineVariant, PreviewShape)
             .testTag(if (lowerThird) OUTPUT_PREVIEW_BAND_TAG else OUTPUT_PREVIEW_FULL_TAG),
     ) {
         Box(

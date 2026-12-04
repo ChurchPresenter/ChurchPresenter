@@ -12,9 +12,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -38,6 +37,7 @@ import org.churchpresenter.media.viewmodel.SubtitleTrack
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val CHECK_SIZE = 14.dp
 private val ROUTE_INDENT = 18.dp
@@ -168,7 +168,7 @@ private fun SidecarRow(
 /** Where a track goes, and the handle that opens its routing. */
 @Composable
 private fun RoutingHandle(index: Int, summary: String, open: Boolean, onToggle: () -> Unit) {
-    val ink = if (open) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val ink = if (open) AppTheme.colors.primary else AppTheme.colors.onSurfaceVariant
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -178,7 +178,7 @@ private fun RoutingHandle(index: Int, summary: String, open: Boolean, onToggle: 
     ) {
         Text(
             text = summary,
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             color = ink,

@@ -1,5 +1,7 @@
 package org.churchpresenter.planningcenter.ui
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -8,7 +10,7 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.strings.generated.resources.planning_center_import_button
 import org.churchpresenter.strings.generated.resources.cancel
 import androidx.compose.ui.semantics.Role
-import androidx.compose.material3.minimumInteractiveComponentSize
+import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import org.churchpresenter.planningcenter.PcoItemType
 import org.churchpresenter.theme.components.toggleRow
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -36,10 +38,8 @@ import androidx.compose.material.icons.filled.PlayCircle
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,9 +67,9 @@ import org.churchpresenter.strings.generated.resources.planning_center_status_co
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.settings.PlanningCenterSettings
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.RowScope
+import org.churchpresenter.theme.AppTheme
 
 /** The service type and plan pickers, and who is connected with a way to disconnect. */
 @Composable
@@ -105,7 +105,7 @@ Row(
     }
     Spacer(Modifier.width(12.dp))
     Box(
-        modifier = Modifier.size(8.dp).clip(CircleShape).background(MaterialTheme.semantic.success)
+        modifier = Modifier.size(8.dp).clip(CircleShape).background(AppTheme.colors.success)
     )
     Spacer(Modifier.width(6.dp))
     Text(
@@ -113,8 +113,8 @@ Row(
             Res.string.planning_center_status_connected,
             settings.connectedPersonName.ifBlank { "?" }
         ),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.semantic.success
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.success
     )
     Spacer(Modifier.width(10.dp))
     StandardButton(
@@ -135,7 +135,7 @@ Row(
 ) {
     Text(
         stringResource(Res.string.planning_center_import_items),
-        style = MaterialTheme.typography.titleSmall,
+        style = AppTheme.typography.subtitle,
         fontWeight = FontWeight.Bold
     )
     Spacer(Modifier.width(12.dp))
@@ -156,7 +156,7 @@ Row(
             onCheckedChange = null,
             enabled = canSelect,
             interactionSource = selectAllInteraction,
-            modifier = Modifier.minimumInteractiveComponentSize(),
+            modifier = Modifier.minimumTouchTarget(),
         )
         Text(
             if (viewModel.allSelected) {
@@ -164,7 +164,7 @@ Row(
             } else {
                 stringResource(Res.string.planning_center_import_select_all)
             },
-            style = MaterialTheme.typography.bodySmall
+            style = AppTheme.typography.caption
         )
     }
 }
@@ -207,11 +207,11 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 )
                 PlanItemTypeIcon(
                     Icons.AutoMirrored.Filled.Label,
-                    tint = MaterialTheme.semantic.warning
+                    tint = AppTheme.colors.warning
                 )
                 Text(
                     pco.title,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = AppTheme.typography.subtitle,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
@@ -230,12 +230,12 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 CheckboxControl(checked = false, enabled = false, onCheckedChange = {})
                 PlanItemTypeIcon(
                     Icons.Filled.PlayCircle,
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                    tint = AppTheme.colors.onSurface.copy(alpha = 0.4f)
                 )
                 Text(
                     pco.title,
                     modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                     textDecoration = TextDecoration.LineThrough
                 )
             }
@@ -268,10 +268,7 @@ private fun RowScope.SongItemCells(
     if (entry.matchedSongId != null) {
         MatchedTag()
     } else if (isFetchingArrangement == pco.id) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(16.dp),
-            strokeWidth = 2.dp
-        )
+        ProgressSpinner(size = ProgressSpinnerSize.Small)
     } else {
         StandardButton(
             text = stringResource(Res.string.planning_center_import_add_song),
@@ -307,7 +304,7 @@ private fun RowScope.GenericItemCells(
     Text(
         pco.title,
         modifier = Modifier.weight(1f),
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+        color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
     )
     // Attachments are now loaded eagerly (see selectPlan),
     // so the button only appears once we actually know
@@ -315,10 +312,7 @@ private fun RowScope.GenericItemCells(
     val attachmentsLoaded = viewModel.attachmentsByItemId.containsKey(pco.id)
     val fileCount = viewModel.attachmentsByItemId[pco.id]?.size ?: 0
     if (!attachmentsLoaded) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(16.dp),
-            strokeWidth = 2.dp
-        )
+        ProgressSpinner(size = ProgressSpinnerSize.Small)
     } else if (fileCount > 0) {
         // Plain badge — the whole row is the click target
         // for expand/collapse (see isExpandable above).
@@ -326,11 +320,11 @@ private fun RowScope.GenericItemCells(
             modifier = Modifier
                 .clip(AppShape(PILL_CORNER_PERCENT))
                 .background(
-                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
+                    AppTheme.colors.surfaceVariant.copy(alpha = 0.7f)
                 )
                 .border(
                     1.dp,
-                    MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                    AppTheme.colors.outline.copy(alpha = 0.4f),
                     AppShape(PILL_CORNER_PERCENT)
                 )
                 .padding(horizontal = 12.dp, vertical = 5.dp)
@@ -340,8 +334,8 @@ private fun RowScope.GenericItemCells(
                     Res.string.planning_center_import_file_count,
                     fileCount
                 ),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
     }
@@ -390,11 +384,11 @@ attachments.forEach { att ->
         }
         Text(
             att.filename,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = if (supported) {
                 Color.Unspecified
             } else {
-                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                AppTheme.colors.onSurface.copy(alpha = 0.4f)
             },
             textDecoration = if (supported) null else TextDecoration.LineThrough
         )
@@ -408,14 +402,14 @@ private fun MatchedTag() {
     Box(
         modifier = Modifier
             .clip(AppShape(PILL_CORNER_PERCENT))
-            .background(MaterialTheme.semantic.successContainer)
+            .background(AppTheme.colors.successContainer)
             .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         // The string already carries a leading "✓".
         Text(
             stringResource(Res.string.planning_center_import_matched),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.semantic.onSuccessContainer
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSuccessContainer
         )
     }
 }
@@ -424,7 +418,7 @@ private fun MatchedTag() {
 @Composable
 private fun PlanItemTypeIcon(
     icon: ImageVector,
-    tint: Color = MaterialTheme.colorScheme.primary
+    tint: Color = AppTheme.colors.primary
 ) {
     Box(
         modifier = Modifier

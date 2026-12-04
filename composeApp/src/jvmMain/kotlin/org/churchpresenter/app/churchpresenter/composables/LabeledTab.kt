@@ -1,21 +1,17 @@
 package org.churchpresenter.app.churchpresenter.composables
 
+import org.churchpresenter.hosanna.composables.navigation.ScrollTab
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabIndicatorScope
-import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.theme.AppTheme
 
 private val TAB_ICON_SIZE = 20.dp
 
@@ -68,12 +65,6 @@ private fun namedTabHorizontalPadding(margin: TabLabelMargin): Dp = when (margin
     TabLabelMargin.NORMAL_LARGE -> NAMED_TAB_HORIZONTAL_PADDING_NORMAL_LARGE
     TabLabelMargin.LARGE -> NAMED_TAB_HORIZONTAL_PADDING_LARGE
 }
-private val NAMED_TAB_HEIGHT = 48.dp
-
-@Composable
-fun TabIndicatorScope.LabeledTabIndicator(selectedTabIndex: Int) {
-    TabRowDefaults.PrimaryIndicator(Modifier.tabIndicatorOffset(selectedTabIndex), width = Dp.Unspecified)
-}
 
 @Composable
 fun LabeledTab(
@@ -88,8 +79,10 @@ fun LabeledTab(
     modifier: Modifier = Modifier,
 ) {
     when (labelStyle) {
-        TabLabelStyle.TEXT -> NamedTab(selected, onClick, labelMargin, modifier) { TabName(name, textStyle, color) }
-        TabLabelStyle.ICONS_AND_TEXT -> NamedTab(selected, onClick, labelMargin, modifier) {
+        TabLabelStyle.TEXT -> NamedTab(selected, onClick, labelStyle, labelMargin, modifier) {
+            TabName(name, textStyle, color)
+        }
+        TabLabelStyle.ICONS_AND_TEXT -> NamedTab(selected, onClick, labelStyle, labelMargin, modifier) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -99,12 +92,11 @@ fun LabeledTab(
             }
         }
         TabLabelStyle.ICONS -> TabNameTooltip(name) {
-            Tab(
+            ScrollTab(
                 selected = selected,
                 onClick = onClick,
                 modifier = modifier.widthIn(min = labeledTabMinWidth(labelStyle, labelMargin)),
-                icon = { TabIcon(icon, color, contentDescription = name) },
-            )
+            ) { TabIcon(icon, color, contentDescription = name) }
         }
     }
 }
@@ -113,14 +105,16 @@ fun LabeledTab(
 private fun NamedTab(
     selected: Boolean,
     onClick: () -> Unit,
+    style: TabLabelStyle,
     margin: TabLabelMargin,
     modifier: Modifier,
     content: @Composable () -> Unit,
 ) {
-    Tab(
+    val minWidth = labeledTabMinWidth(style, margin)
+    ScrollTab(
         selected = selected,
         onClick = onClick,
-        modifier = modifier.height(NAMED_TAB_HEIGHT),
+        modifier = modifier.widthIn(min = minWidth),
     ) {
         Box(
             modifier = Modifier.padding(horizontal = namedTabHorizontalPadding(margin)),
@@ -153,15 +147,15 @@ private fun TabIcon(icon: ImageVector, color: Color, contentDescription: String?
 private fun TabNameTooltip(name: String, content: @Composable () -> Unit) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+            Panel(
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp
             ) {
                 Text(
                     text = name,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }

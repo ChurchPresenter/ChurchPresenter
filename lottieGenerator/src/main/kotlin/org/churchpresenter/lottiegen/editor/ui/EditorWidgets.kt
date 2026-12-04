@@ -1,10 +1,10 @@
 package org.churchpresenter.lottiegen.editor.ui
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,14 +16,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -32,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.components.LottieNumberField
+import org.churchpresenter.theme.AppTheme
 
 /** Small shared widgets for the Style Editor's inspector panels. */
 
@@ -39,24 +36,7 @@ import org.churchpresenter.lottiegen.ui.components.LottieNumberField
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EditorTooltip(text: String, content: @Composable () -> Unit) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                shape = AppShape(6.dp),
-                color = MaterialTheme.colorScheme.inverseSurface,
-                contentColor = MaterialTheme.colorScheme.inverseOnSurface
-            ) {
-                Text(
-                    text,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier
-                        .widthIn(max = 320.dp)
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                )
-            }
-        },
-        content = content
-    )
+    Tooltip(text = text, content = content)
 }
 
 /**
@@ -141,6 +121,6 @@ fun CheckboxRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         CheckboxControl(checked = checked, onCheckedChange = onCheckedChange)
-        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Text(label, style = AppTheme.typography.body)
     }
 }

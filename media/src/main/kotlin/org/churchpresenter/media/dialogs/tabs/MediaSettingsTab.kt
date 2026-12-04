@@ -20,9 +20,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +46,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun MediaSettingsTab(
@@ -56,15 +56,15 @@ fun MediaSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(8.dp)
     ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .background(MaterialTheme.colorScheme.surface, AppShape(10.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), AppShape(10.dp))
+            .background(AppTheme.colors.surface, AppShape(10.dp))
+            .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppShape(10.dp))
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -90,8 +90,8 @@ private fun ColumnScope.SlideshowSection(
     ) {
         Text(
             text = stringResource(Res.string.auto_scroll_interval),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.width(140.dp)
         )
         SlimSlider(
@@ -154,8 +154,8 @@ private fun ColumnScope.TransitionSection(
     ) {
         Text(
             text = stringResource(Res.string.transition_duration),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.width(140.dp)
         )
         SlimSlider(
@@ -236,16 +236,16 @@ private fun SectionHeader(text: String) {
                 modifier = Modifier
                     .width(3.dp)
                     .height(18.dp)
-                    .background(MaterialTheme.colorScheme.primary, AppShape(2.dp))
+                    .background(AppTheme.colors.primary, AppShape(2.dp))
             )
             Text(
                 text = text,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.title,
+                color = AppTheme.colors.onSurface,
             )
         }
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+            color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f),
             thickness = 1.dp,
             modifier = Modifier.fillMaxWidth()
         )
@@ -264,8 +264,8 @@ private fun SettingRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.width(140.dp)
         )
         content()

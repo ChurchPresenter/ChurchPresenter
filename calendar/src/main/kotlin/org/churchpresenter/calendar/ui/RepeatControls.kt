@@ -3,12 +3,10 @@ package org.churchpresenter.calendar.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_applies_to
 import org.churchpresenter.calendar.generated.resources.calendar_repeat_biweekly
@@ -22,6 +20,7 @@ import org.churchpresenter.calendar.model.ServiceRepeat
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import androidx.compose.foundation.layout.fillMaxWidth
+import org.churchpresenter.theme.AppTheme
 
 /**
  * For a service that is one of a series: whether Save and Delete touch this one or all of them.
@@ -48,8 +47,8 @@ fun SeriesScopeSection(
         Spacer(Modifier.height(5.dp))
         Text(
             text = stringResource(Res.string.calendar_series_note, repeatLabel(repeat), seriesSize),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

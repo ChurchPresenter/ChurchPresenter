@@ -22,9 +22,8 @@ import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,7 +54,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_add_item
 import org.churchpresenter.calendar.generated.resources.calendar_copy_last
@@ -111,6 +109,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.theme.AppTheme
 
 private const val ROW_ALPHA = 0.45f
 private const val BADGE_ALPHA = 0.18f
@@ -272,7 +271,7 @@ private fun RunRow(
     onFixProblem: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val look = lookFor(item)
     val dragging = reorder.isDragging(item.id)
     Row(
@@ -298,7 +297,7 @@ private fun RunRow(
         DragGrip(reorder = reorder, key = item.id)
         Text(
             text = clock?.let { clockText(it.time, LocalUse24HourClock.current) }.orEmpty(),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
             // Dimmed once an earlier row has no estimate: the clock is a projection from there on,
             // and a confident-looking time nobody can rely on is worse than an obviously soft one.
             color = scheme.onSurfaceVariant.copy(alpha = if (clock?.exact == true) 1f else DIM_ALPHA),
@@ -320,7 +319,7 @@ private fun RunRow(
                 if (problem != null) ProblemMark(problem, onFix = onFixProblem)
                 Text(
                     text = item.displayText,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                     color = if (problem == null) scheme.onSurface else scheme.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -330,7 +329,7 @@ private fun RunRow(
             if (subtitle.isNotBlank()) {
                 Text(
                     text = subtitle,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.5.sp),
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -374,7 +373,7 @@ private fun TimingChips(
     stranded: Boolean,
     onOpen: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     if (timing.repeats != 1) {
         RowChip(
             text = if (timing.loops()) {
@@ -430,7 +429,7 @@ private fun RowChip(text: String, icon: ImageVector?, tone: Color, onClick: () -
         onClick = onClick,
         icon = icon?.let { rememberVectorPainter(it) },
         size = ChipSize.Small,
-        color = if (tone == MaterialTheme.colorScheme.error) ChipColor.Live else ChipColor.Neutral,
+        color = if (tone == AppTheme.colors.error) ChipColor.Live else ChipColor.Neutral,
     )
 }
 
@@ -463,7 +462,7 @@ private fun RowAction(
  */
 @Composable
 private fun DragGrip(reorder: ReorderState, key: Any) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(
         verticalArrangement = Arrangement.spacedBy(2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -508,7 +507,7 @@ private fun SectionRow(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val color = (item as? ScheduleItem.LabelItem)?.let { parseHex(it.backgroundColor) } ?: scheme.outline
     val dragging = reorder.isDragging(item.id)
     Row(
@@ -529,7 +528,8 @@ private fun SectionRow(
         )
         Text(
             text = item.displayText.uppercase(),
-            style = overlineStyle(letterSpacingEm = SECTION_TRACKING).copy(fontSize = 10.5.sp),
+            style = overlineStyle(letterSpacingEm = SECTION_TRACKING)
+                .copy(fontSize = AppTheme.typography.overline.fontSize),
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -556,7 +556,7 @@ private fun SectionRow(
  */
 @Composable
 private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     var editing by remember { mutableStateOf(false) }
 
     if (!editing) {
@@ -571,7 +571,7 @@ private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
             ) {
                 Text(
                     text = formatDuration(seconds),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.5.sp),
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
                     color = scheme.onSurfaceVariant.copy(alpha = if (seconds == null) DIM_ALPHA else 1f),
                     maxLines = 1,
                 )
@@ -650,7 +650,7 @@ fun NoServicesPane(
     onCopyLast: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(
         modifier.fillMaxSize().padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(11.dp, Alignment.CenterVertically),
@@ -674,14 +674,14 @@ fun NoServicesPane(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = stringResource(Res.string.calendar_nothing_planned_for, dayLabel),
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.5.sp),
+                style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                 fontWeight = FontWeight.SemiBold,
                 color = scheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(3.dp))
             Text(
                 text = stringResource(Res.string.calendar_empty_hint),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
                 color = scheme.onSurfaceVariant.copy(alpha = HINT_ALPHA),
             )
         }

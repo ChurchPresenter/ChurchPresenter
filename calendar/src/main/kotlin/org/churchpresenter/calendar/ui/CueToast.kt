@@ -16,9 +16,8 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.FiredCue
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fired_title
@@ -47,6 +45,7 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 private val TOAST_WIDTH = 310.dp
 private val TOAST_ICON = 24.dp
@@ -64,7 +63,7 @@ private const val SUB_ALPHA = 0.8f
  */
 @Composable
 fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val row = event.row
     val cue = row as? ScheduleItem.CueItem
     val payload = cue?.payload
@@ -112,20 +111,20 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                                 Res.string.calendar_cue_fired_title
                             }
                         ).uppercase(),
-                        style = overlineStyle().copy(fontSize = 9.sp),
+                        style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
                         color = tone,
                         maxLines = 1,
                     )
                     Text(
                         text = clockText(event.at, LocalUse24HourClock.current),
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                         color = scheme.onSurfaceVariant,
                         maxLines = 1,
                     )
                 }
                 Text(
                     text = if (cue != null) cue.label.ifBlank { cueActionLabel(cue.action) } else row.displayText,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.5.sp),
+                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -134,7 +133,7 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                 if (event.skipped) {
                     Text(
                         text = stringResource(Res.string.calendar_cue_skipped_reason),
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                         color = scheme.onSurfaceVariant,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -164,7 +163,7 @@ private fun playsLabel(plays: Int, canRepeat: Boolean): String? = when {
 /** `→ Sunday announcements · loops`: what the cue put on screen, and how many times it plays. */
 @Composable
 private fun ToastTarget(payload: ScheduleItem, plays: Int) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -177,7 +176,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
         )
         Text(
             text = payload.displayText,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
             color = scheme.onSurfaceVariant.copy(alpha = SUB_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -186,7 +185,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
         playsLabel(plays, payload.canPlayRepeatedly())?.let { label ->
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
                 fontWeight = FontWeight.Bold,
                 color = scheme.tertiary,
                 maxLines = 1,

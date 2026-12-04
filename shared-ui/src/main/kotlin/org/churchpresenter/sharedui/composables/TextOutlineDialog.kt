@@ -9,10 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +34,7 @@ import org.churchpresenter.strings.generated.resources.text_outline_width
 import org.churchpresenter.core.models.text.TextOutline
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_WIDTH = 300.dp
 private val SECTION_PADDING = 12.dp
@@ -59,9 +59,9 @@ fun TextOutlineDialog(
     var applied by remember { mutableStateOf(outline) }
     var draft by remember { mutableStateOf(outline) }
     Dialog(onDismissRequest = onDismiss) {
-        Surface(
+        Panel(
             shape = AppShape(12.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             modifier = Modifier.width(DIALOG_WIDTH),
         ) {
@@ -72,10 +72,10 @@ fun TextOutlineDialog(
                 ) {
                     Text(
                         text = stringResource(Res.string.text_outline).uppercase(),
-                        fontSize = 10.sp,
+                        fontSize = AppTheme.typography.overline.fontSize,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.8.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
                     IconButton(
@@ -85,7 +85,7 @@ fun TextOutlineDialog(
                         hierarchy = ButtonHierarchy.Tertiary,
                     )
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 Column(
                     modifier = Modifier.padding(SECTION_PADDING),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -115,7 +115,7 @@ fun TextOutlineDialog(
                         )
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 StyleDialogButtons(
                     changed = draft != applied,
                     onCancel = onDismiss,

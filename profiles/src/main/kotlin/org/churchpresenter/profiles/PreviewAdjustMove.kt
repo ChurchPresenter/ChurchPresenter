@@ -10,8 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenWith
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,8 +21,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.ContentRegion
-import org.churchpresenter.theme.semantic
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 private val MOVE_HANDLE = 26.dp
 
@@ -47,7 +46,7 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                 restY - MOVE_HANDLE / 2 + (shift.y * scale).dp,
             )
             .size(MOVE_HANDLE)
-            .background(MaterialTheme.semantic.adjustHandle, CircleShape)
+            .background(AppTheme.colors.adjustHandle, CircleShape)
             .adjustDrag(
                 scale,
                 onStart = {
@@ -83,7 +82,7 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
         Icon(
             Icons.Filled.OpenWith,
             contentDescription = null,
-            tint = MaterialTheme.semantic.onAdjustHandle,
+            tint = AppTheme.colors.onAdjustHandle,
             modifier = Modifier.padding(5.dp),
         )
     }
@@ -112,7 +111,7 @@ private fun SnapGuides(frame: AdjustFrame) {
                 .offset(frame.left, frame.top + frame.height * fraction)
                 .width(frame.width)
                 .height(1.dp)
-                .dashedBorder(MaterialTheme.semantic.adjustAccent, 0.dp),
+                .dashedBorder(AppTheme.colors.adjustAccent, 0.dp),
         )
     }
 }

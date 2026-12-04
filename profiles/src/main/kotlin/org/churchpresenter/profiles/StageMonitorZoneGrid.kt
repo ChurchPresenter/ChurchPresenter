@@ -14,13 +14,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -77,6 +75,7 @@ import org.churchpresenter.sharedui.composables.toAlignment
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The stage monitor grid on the Screen Content card, and the controls that resize it.
@@ -99,7 +98,6 @@ private const val ZONE_CAPTION_ALPHA = 0.6f
 private const val SELECTED_ZONE_ALPHA = 0.38f
 private const val SIZE_FIELD_WIDTH = 132
 private const val SIZE_GRIP_ALPHA = 0.5f
-private const val FIELD_LABEL_SIZE = 10
 private const val FIELD_LABEL_ALPHA = 0.5f
 private val SIZE_HANDLE_THICKNESS = 12.dp
 private val SIZE_HANDLE_INSET = 3.dp
@@ -127,7 +125,7 @@ internal fun ZoneGrid(
             .widthIn(max = tvScreenBoxWidthFor(STAGE_PREVIEW_MAX_HEIGHT, screenAspect)),
         screenAspectRatio = screenAspect,
         bezelColor = stageMonitorBezelColor(),
-        screenColor = Color.Black,
+        screenColor = AppTheme.colors.projector,
     ) {
         // Inset, so the screen itself shows around the zones instead of being papered over.
         BoxWithConstraints(modifier = Modifier.fillMaxSize().padding(4.dp)) {
@@ -221,8 +219,8 @@ internal fun ZoneSizeControls(
     ) {
         Text(
             text = stringResource(Res.string.stage_monitor_size_even),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         EvenOutButton(
             label = stringResource(Res.string.stage_monitor_size_even_row),
@@ -349,7 +347,7 @@ private fun ResizeDivider(
                     width = if (horizontal) SIZE_GRIP_THICKNESS else SIZE_GRIP_LENGTH,
                     height = if (horizontal) SIZE_GRIP_LENGTH else SIZE_GRIP_THICKNESS
                 )
-                .background(Color.White.copy(alpha = SIZE_GRIP_ALPHA), AppShape(2.dp))
+                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppShape(2.dp))
         )
     }
 }
@@ -368,16 +366,16 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
     ) {
         Text(
             text = label.uppercase(),
-            fontSize = FIELD_LABEL_SIZE.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = FIELD_LABEL_ALPHA),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = FIELD_LABEL_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -406,7 +404,7 @@ private fun ZoneLabelCell(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     val shape = AppShape(3.dp)
     // Content on a lit screen — a translucent panel over the black, not an opaque tile. The one
     // that is selected is lifted to the accent, since the fields below it are pointed at it.
@@ -415,14 +413,15 @@ private fun ZoneLabelCell(
             .fillMaxSize()
             .padding(2.dp)
             .background(
-                if (selected) accent.copy(alpha = SELECTED_ZONE_ALPHA) else Color.White.copy(alpha = ZONE_ALPHA),
+                if (selected) accent.copy(alpha = SELECTED_ZONE_ALPHA)
+                else AppTheme.colors.shine.copy(alpha = ZONE_ALPHA),
                 shape
             )
             // Two pixels when selected: these cells sit on black whatever the theme, so a light
             // theme's primary is a dark blue there and the fill alone barely separates from grey.
             .border(
                 if (selected) 2.dp else 1.dp,
-                if (selected) accent else Color.White.copy(alpha = ZONE_BORDER_ALPHA),
+                if (selected) accent else AppTheme.colors.shine.copy(alpha = ZONE_BORDER_ALPHA),
                 shape
             )
             .clickable(onClick = onClick)
@@ -434,7 +433,7 @@ private fun ZoneLabelCell(
             // A narrow zone in a five-zone layout has room for a word, not a list, so the label
             // steps down until it fits rather than being clipped mid-name.
             val measurer = rememberTextMeasurer()
-            val base = MaterialTheme.typography.labelSmall
+            val base = AppTheme.typography.captionSmall
             val ceiling = base.fontSize.value.toInt()
             val fitted = remember(caption, body, size, base, maxWidth, maxHeight) {
                 calculateAutoFitFontSize(
@@ -452,14 +451,14 @@ private fun ZoneLabelCell(
                     fontSize = fitted.sp,
                     lineHeight = (fitted * ZONE_LINE_HEIGHT).sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White.copy(alpha = ZONE_CAPTION_ALPHA),
+                    color = AppTheme.colors.shine.copy(alpha = ZONE_CAPTION_ALPHA),
                 )
                 Text(
                     text = body,
                     style = base,
                     fontSize = fitted.sp,
                     lineHeight = (fitted * ZONE_LINE_HEIGHT).sp,
-                    color = Color.White.copy(alpha = if (text.isBlank()) ZONE_BORDER_ALPHA else 1f),
+                    color = AppTheme.colors.shine.copy(alpha = if (text.isBlank()) ZONE_BORDER_ALPHA else 1f),
                     textAlign = TextAlign.Center
                 )
                 Text(
@@ -469,7 +468,7 @@ private fun ZoneLabelCell(
                     lineHeight = (fitted * ZONE_LINE_HEIGHT).sp,
                     // White on the selected cell: its fill is already the accent, and the accent
                     // on top of itself is a light theme's dark blue on dark blue.
-                    color = if (selected) Color.White else Color.White.copy(alpha = ZONE_CAPTION_ALPHA),
+                    color = AppTheme.colors.shine.copy(alpha = if (selected) 1f else ZONE_CAPTION_ALPHA),
                 )
             }
         }

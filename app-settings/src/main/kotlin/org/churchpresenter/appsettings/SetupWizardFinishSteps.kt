@@ -15,9 +15,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -27,7 +26,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.appearance
@@ -50,12 +48,12 @@ import org.churchpresenter.strings.generated.resources.song
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun InfoCard(title: String, body: String) {
@@ -64,21 +62,21 @@ internal fun InfoCard(title: String, body: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
+            .background(AppTheme.colors.surfaceContainer)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyLarge,
+            style = AppTheme.typography.reading,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
         Text(
             text = body,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -131,7 +129,7 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true) 
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -141,8 +139,8 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true) 
                 .size(20.dp)
                 .clip(CircleShape)
                 .background(
-                    if (satisfied) MaterialTheme.semantic.success
-                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f)
+                    if (satisfied) AppTheme.colors.success
+                    else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.25f)
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -151,21 +149,21 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true) 
                     imageVector = Icons.Filled.Check,
                     contentDescription = null,
                     modifier = Modifier.size(12.dp),
-                    tint = MaterialTheme.semantic.onSuccess,
+                    tint = AppTheme.colors.onSuccess,
                 )
             }
         }
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
     }
 }
@@ -188,21 +186,21 @@ internal fun InstructionStep(number: Int, text: String, content: (@Composable ()
             modifier = Modifier
                 .size(22.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+                .background(AppTheme.colors.primary.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = "$number",
-                fontSize = 10.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.primary,
             )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = withoutLeadingNumber(text),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = DIM_ALPHA),
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface.copy(alpha = DIM_ALPHA),
             )
             if (content != null) content()
         }
@@ -236,7 +234,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -246,26 +244,26 @@ internal fun SettingsTabHint(highlightedTab: String) {
             Box(
                 modifier = Modifier
                     .clip(AppShape(6.dp))
-                    .background(if (active) MaterialTheme.colorScheme.primary else Color.Transparent)
+                    .background(if (active) AppTheme.colors.primary else Color.Transparent)
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Text(
                     text = tab,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
                     // A tab name is a label, not prose: wrapping "Projection" onto two lines makes
                     // the strip read as two tabs.
                     maxLines = 1,
                     softWrap = false,
-                    color = if (active) MaterialTheme.colorScheme.onPrimary
-                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    color = if (active) AppTheme.colors.onPrimary
+                            else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
                 )
             }
         }
         Text(
             text = "…",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
         )
     }
 }
@@ -276,13 +274,13 @@ internal fun TipBox(text: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShape(8.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(AppTheme.colors.secondaryContainer)
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSecondaryContainer
         )
     }
 }

@@ -4,20 +4,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.core.models.songs.sectionOrderLabel
 import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.AppTheme
 
 /** How many sections a song list's Order cell shows before it says how many more there are. */
 const val ORDER_TOKENS_SHOWN = 5
@@ -28,22 +26,23 @@ const val ORDER_TOKENS_SHOWN = 5
  */
 @Composable
 fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Modifier = Modifier) {
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val muted = AppTheme.colors.onSurfaceVariant
     Row(
         modifier = modifier.clipToBounds(),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (order.isEmpty()) {
-            Text(text = asWrittenLabel, fontSize = 11.sp, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = asWrittenLabel, fontSize = AppTheme.typography.captionSmall.fontSize, color = muted,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
             return@Row
         }
         order.take(ORDER_TOKENS_SHOWN).forEach { key ->
             val ink = SectionInk.of(sectionKindOf(sectionOrderLabel(key)))
             Text(
                 text = sectionOrderAbbreviation(key),
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
+                fontFamily = AppTheme.typography.code.fontFamily,
+                fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = ink,
                 maxLines = 1,
@@ -55,7 +54,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
         if (order.size > ORDER_TOKENS_SHOWN) {
             Text(
                 text = "+${order.size - ORDER_TOKENS_SHOWN}",
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = muted,
                 maxLines = 1,
                 softWrap = false,

@@ -10,11 +10,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.strings.generated.resources.web_url_hint
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.theme.ProvideUiScale
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +35,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun AddWebsiteDialog(
@@ -69,9 +69,9 @@ internal fun AddWebsiteDialogContent(
     var url by remember { mutableStateOf("https://") }
     var displayTitle by remember { mutableStateOf("") }
 
-    Surface(
+    Panel(
         modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surface
+        color = AppTheme.colors.surface
     ) {
             Column(
                 modifier = Modifier
@@ -80,8 +80,8 @@ internal fun AddWebsiteDialogContent(
             ) {
                 Text(
                     text = stringResource(Res.string.website_dialog_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    style = AppTheme.typography.headline,
+                    color = AppTheme.colors.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -111,8 +111,8 @@ internal fun AddWebsiteDialogContent(
                     // Disclaimer
                     Text(
                         text = stringResource(Res.string.website_disclaimer),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
 
@@ -152,8 +152,8 @@ private fun WebsiteField(label: String, hint: String, value: String, onValueChan
     Column {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface
         )
         Spacer(modifier = Modifier.height(6.dp))
         TextField(

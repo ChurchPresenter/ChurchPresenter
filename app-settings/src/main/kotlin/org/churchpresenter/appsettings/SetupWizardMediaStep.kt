@@ -12,9 +12,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,11 +52,11 @@ import org.churchpresenter.media.composables.isVlcLoadFailed
 import org.churchpresenter.media.composables.recheckVlcAvailability
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** The real probe: re-runs [recheckVlcAvailability] and reads the two detail flags it leaves behind. */
 private fun vlcCheckResultFromRecheck(): VlcCheckResult =
@@ -109,8 +108,8 @@ internal fun VlcStep(
             .fillMaxWidth()
             .clip(AppShape(10.dp))
             .background(
-                if (vlcOk) MaterialTheme.semantic.successContainer
-                else MaterialTheme.colorScheme.errorContainer
+                if (vlcOk) AppTheme.colors.successContainer
+                else AppTheme.colors.errorContainer
             )
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -120,15 +119,15 @@ internal fun VlcStep(
             if (archMismatch) {
                 Text(
                     text = stringResource(Res.string.setup_step5_vlc_wrong_arch_detail),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onErrorContainer,
                 )
             }
             if (loadFailed) {
                 Text(
                     text = stringResource(Res.string.setup_step5_vlc_load_failed_detail),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onErrorContainer,
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -179,7 +178,7 @@ private fun VlcStatusLine(vlcOk: Boolean, archMismatch: Boolean, loadFailed: Boo
             imageVector = if (vlcOk) Icons.Filled.CheckCircle else Icons.Filled.Warning,
             contentDescription = null,
             modifier = Modifier.size(22.dp),
-            tint = if (vlcOk) MaterialTheme.semantic.onSuccessContainer else MaterialTheme.colorScheme.error,
+            tint = if (vlcOk) AppTheme.colors.onSuccessContainer else AppTheme.colors.error,
         )
         Text(
             text = stringResource(
@@ -190,9 +189,9 @@ private fun VlcStatusLine(vlcOk: Boolean, archMismatch: Boolean, loadFailed: Boo
                     else -> Res.string.setup_step5_vlc_missing
                 }
             ),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.SemiBold,
-            color = if (vlcOk) MaterialTheme.semantic.onSuccessContainer else MaterialTheme.colorScheme.error,
+            color = if (vlcOk) AppTheme.colors.onSuccessContainer else AppTheme.colors.error,
         )
     }
 }

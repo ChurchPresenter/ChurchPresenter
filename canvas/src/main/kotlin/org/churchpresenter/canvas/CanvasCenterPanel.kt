@@ -1,8 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 
 import org.churchpresenter.sharedui.composables.AddToScheduleButton
@@ -25,10 +24,8 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -37,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
@@ -73,6 +69,7 @@ import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /* The Canvas tab's centre: the toolbar, the warnings, and the scene's canvas (or both layouts). */
 
@@ -103,8 +100,8 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         stringResource(Res.string.canvas_no_scene_selected),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.reading,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                     Spacer(Modifier.height(8.dp))
                     StandardButton(
@@ -151,40 +148,21 @@ private fun CanvasTabScope.CanvasDrawingTools() {
 
         tools.forEach { tool ->
             val isActive = activeTool == tool.id
-            TooltipArea(
-                tooltip = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.inverseSurface,
-                        shape = MaterialTheme.shapes.extraSmall,
-                        tonalElevation = 4.dp,
-                    ) {
-                        Text(
-                            tool.label,
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomCenter,
-                    offset = DpOffset(0.dp, 4.dp),
-                )
-            ) {
+            Tooltip(text = tool.label) {
                 KeyIconButton(
                     onClick = { activeTool = tool.id },
                     modifier = Modifier.size(32.dp),
                     colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = if (isActive) MaterialTheme.colorScheme.primaryContainer
+                        containerColor = if (isActive) AppTheme.colors.primaryContainer
                         else Color.Transparent,
-                        contentColor = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer
-                        else MaterialTheme.colorScheme.onSurface
+                        contentColor = if (isActive) AppTheme.colors.onPrimaryContainer
+                        else AppTheme.colors.onSurface
                     )
                 ) {
                     // Geometric glyphs, not `painterResource` icons, and kept that
                     // way deliberately: AGENT.md's "no text as icons" rule is about
                     // letters and emoji standing in for artwork, and these are the
-                    // shapes the tools draw. Their names live in the TooltipArea
+                    // shapes the tools draw. Their names live in the Tooltip
                     // above — see CanvasTabToolTooltipTest, which addresses the
                     // buttons by these glyphs.
                     Text(
@@ -199,7 +177,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
                         },
                         // Trimmed to the glyph, so the shape itself is centred
                         // in the key rather than the font's line box around it.
-                        style = MaterialTheme.typography.titleSmall.let {
+                        style = AppTheme.typography.subtitle.let {
                             it.copy(lineHeight = it.fontSize, lineHeightStyle = CenteredGlyphLine)
                         }
                     )
@@ -211,7 +189,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
         if (activeTool != "select") {
             VerticalDivider(
                 modifier = Modifier.height(24.dp).padding(horizontal = 4.dp),
-                color = MaterialTheme.colorScheme.outlineVariant
+                color = AppTheme.colors.outlineVariant
             )
             ColorPickerField(
                 color = drawingStrokeColor,
@@ -279,7 +257,7 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.errorContainer, AppShape(4.dp))
+                .background(AppTheme.colors.errorContainer, AppShape(4.dp))
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -290,8 +268,8 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
                     formatAspectRatio(usedLayout.canvasWidth, usedLayout.canvasHeight),
                     formatAspectRatio(displayW, displayH)
                 ),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onErrorContainer
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onErrorContainer
             )
             StandardButton(
                 text = stringResource(Res.string.canvas_fix_aspect_ratio),
@@ -322,7 +300,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp)
-                .background(MaterialTheme.colorScheme.errorContainer, AppShape(4.dp))
+                .background(AppTheme.colors.errorContainer, AppShape(4.dp))
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -333,8 +311,8 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                 } else {
                     stringResource(Res.string.canvas_layers_outside, outsideLayers.size)
                 },
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onErrorContainer
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onErrorContainer
             )
             StandardButton(
                 text = stringResource(Res.string.canvas_bring_into_view),
@@ -401,8 +379,8 @@ private fun CanvasTabScope.CanvasEditorArea(
                                 else Res.string.canvas_layout_portrait,
                                 size,
                             ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 4.dp),
                         )
                         val tag = CANVAS_LAYOUT_TAG_PREFIX + if (layout.isAlternate) "alternate" else "main"
@@ -452,8 +430,8 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
             ) {
                 Text(
                     stringResource(Res.string.canvas_select_source),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
         }

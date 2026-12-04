@@ -29,9 +29,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,6 +72,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.theme.AppTheme
 
 /** What an empty list says, which depends on the filter and on whether a session is running. */
 @Composable
@@ -91,8 +91,8 @@ internal fun QATabScope.EmptyNotice() {
                     FILTER_HISTORY -> stringResource(Res.string.qa_no_history)
                     else -> ""
                 },
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.reading,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
     }

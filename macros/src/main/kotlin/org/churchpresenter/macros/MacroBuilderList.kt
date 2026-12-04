@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.layout.width
@@ -29,9 +28,8 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -73,8 +71,8 @@ import org.churchpresenter.strings.generated.resources.macro_builder_list_hint
 import org.churchpresenter.strings.generated.resources.macro_builder_new
 import org.churchpresenter.strings.generated.resources.macro_builder_untitled
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The key that runs the Run Macro key [slot] (from 1), as it reads on screen, or blank for none. */
 @Composable
@@ -88,24 +86,24 @@ internal fun MacroBuilderList(model: MacroBuilderModel, shortcuts: ShortcutMap, 
     val shown = model.drafts.withIndex().filter { query.isEmpty() || it.value.name.contains(query, ignoreCase = true) }
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer).padding(
+        modifier = modifier.background(AppTheme.colors.surfaceContainer).padding(
             horizontal = 10.dp,
             vertical = 14.dp,
         ),
     ) {
         Text(
             stringResource(Res.string.macro_builder_list_title, model.drafts.size),
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.8.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, bottom = 2.dp),
         )
         Text(
             stringResource(Res.string.macro_builder_list_hint),
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 14.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
         )
         ScrollingColumn(
@@ -173,7 +171,7 @@ private class RowActions(
  */
 @Composable
 private fun MacroListRow(row: ListRow, actions: RowActions, index: Int, reorder: MacroReorder?) {
-    val shape = RoundedCornerShape(7.dp)
+    val shape = AppTheme.shapes.s
     val macro = row.macro
     val vector = remember(macro.icon) { MacroIcons.icon(macro.icon) }
     val currentIndex by rememberUpdatedState(index)
@@ -193,8 +191,8 @@ private fun MacroListRow(row: ListRow, actions: RowActions, index: Int, reorder:
                 .clip(shape)
                 .background(
                     when {
-                        row.selected -> MaterialTheme.semantic.successContainer
-                        reorder?.from == index -> MaterialTheme.colorScheme.surfaceContainerHigh
+                        row.selected -> AppTheme.colors.successContainer
+                        reorder?.from == index -> AppTheme.colors.surfaceContainerHigh
                         else -> Color.Transparent
                     },
                 )
@@ -252,7 +250,7 @@ private fun MacroRowMenu(
         ContextMenuItem(
             label = stringResource(Res.string.macro_builder_duplicate),
             icon = painterResource(IconRes.drawable.ic_copy),
-            accent = MaterialTheme.colorScheme.primary,
+            accent = AppTheme.colors.primary,
             onClick = {
                 onDismiss()
                 actions.onDuplicate()
@@ -262,7 +260,7 @@ private fun MacroRowMenu(
         ContextMenuItem(
             label = stringResource(Res.string.macro_builder_delete),
             icon = painterResource(IconRes.drawable.ic_delete),
-            accent = MaterialTheme.colorScheme.error,
+            accent = AppTheme.colors.error,
             danger = true,
             onClick = {
                 onDismiss()
@@ -278,38 +276,38 @@ private fun RowScope.MacroListRowContent(row: ListRow, vector: ImageVector?) {
     Icon(
         Icons.Outlined.DragIndicator,
         contentDescription = null,
-        tint = MaterialTheme.colorScheme.outline,
+        tint = AppTheme.colors.outline,
         modifier = Modifier.size(14.dp),
     )
     Text(
         row.position.toString(),
-        fontSize = 10.5.sp,
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.End,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.width(16.dp),
     )
     Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
         if (vector != null) {
             Icon(vector, contentDescription = null, tint = row.color, modifier = Modifier.size(16.dp))
         } else {
-            Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(row.color))
+            Box(Modifier.size(10.dp).clip(AppTheme.shapes.xs).background(row.color))
         }
     }
     Text(
         macro.name.ifBlank { stringResource(Res.string.macro_builder_untitled) },
-        fontSize = 12.5.sp,
+        fontSize = AppTheme.typography.caption.fontSize,
         fontWeight = FontWeight.SemiBold,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         color = if (row.selected) {
-            MaterialTheme.semantic.onSuccessContainer
+            AppTheme.colors.onSuccessContainer
         } else {
-            MaterialTheme.colorScheme.onSurface
+            AppTheme.colors.onSurface
         },
         modifier = Modifier.weight(1f),
     )
-    Text(row.keyLabel, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(row.keyLabel, fontSize = AppTheme.typography.overline.fontSize, color = AppTheme.colors.onSurfaceVariant)
 }
 
 /** Alt+Up and Alt+Down move the row at [index] a place; true when the key was one of them. */

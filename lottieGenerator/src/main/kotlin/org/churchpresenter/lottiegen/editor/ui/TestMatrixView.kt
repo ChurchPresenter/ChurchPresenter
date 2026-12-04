@@ -16,8 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -31,6 +30,7 @@ import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.MatrixCell
 import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.theme.AppTheme
 
 private val CellBorderColor = Color(0xFF2A2D35)
 private val CellBackgroundColor = Color(0xFF10131A)
@@ -53,8 +53,8 @@ fun TestMatrixView(state: EditorState, modifier: Modifier = Modifier) {
         if (cells.isEmpty()) {
             Text(
                 Strings.generating,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant
             )
             return@Column
         }
@@ -80,8 +80,8 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                 if (cell.logo) append(" · ${Strings.editorMatrixTagLogo}")
                 if (cell.bg) append(" · ${Strings.editorMatrixTagBg}")
             },
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
         Box(
             modifier = Modifier

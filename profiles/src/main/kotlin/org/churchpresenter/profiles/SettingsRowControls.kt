@@ -14,8 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +28,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.decrement
 import org.churchpresenter.strings.generated.resources.increment
@@ -38,6 +36,7 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The controls a [SettingsRow] carries, each sized for a 46dp row: the app's own segmented control,
@@ -71,8 +70,8 @@ internal fun <T> RowSegmented(
 ) {
     if (options.isEmpty()) return
     val allowance = if (compact) COMPACT_TRACK_ALLOWANCE else SEGMENT_TRACK_ALLOWANCE
-    val type = MaterialTheme.typography
-    val fontSize = if (compact) type.labelSmall.fontSize else type.labelMedium.fontSize
+    val type = AppTheme.typography
+    val fontSize = if (compact) type.captionSmall.fontSize else type.captionStrong.fontSize
     // The compact row measures its labels rather than estimating them from a letter count, since
     // it is sized to fit and a wide word ("Number") would otherwise be cut short. Measured in the
     // style the segment draws them in -- labelLarge, bold -- so a label is never narrower here than
@@ -80,7 +79,7 @@ internal fun <T> RowSegmented(
     // into a width that almost holds it.
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val labelStyle = type.labelLarge.copy(fontSize = fontSize, fontWeight = FontWeight.Bold)
+    val labelStyle = type.label.copy(fontSize = fontSize, fontWeight = FontWeight.Bold)
     val width: (String) -> Dp = { label ->
         if (compact) {
             val measured = with(density) { measurer.measure(label, labelStyle).size.width.toDp() }
@@ -264,7 +263,7 @@ internal fun RowNumberField(
     val faint = profilesPalette().faintText
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         if (caption != null) {
-            Text(caption, fontSize = 10.sp, color = faint, maxLines = 1)
+            Text(caption, fontSize = AppTheme.typography.overline.fontSize, color = faint, maxLines = 1)
         }
         TextField(
             value = text,

@@ -5,6 +5,7 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.IconToggleButton
 import org.churchpresenter.hosanna.composables.field.Menu
@@ -15,9 +16,6 @@ import org.churchpresenter.sharedui.utils.sharedScaleMode
 import org.churchpresenter.sharedui.utils.ScaleButtonContent
 import org.churchpresenter.sharedui.utils.scaleButtonLabel
 import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,7 +27,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -75,6 +71,7 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlinx.coroutines.launch
+import org.churchpresenter.theme.AppTheme
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable
@@ -97,19 +94,19 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         // no longer shown here.)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         MediaLoopControls(viewModel)
 
         MediaScaleButton(viewModel,)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         MediaSubtitlesButton(viewModel,)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         MediaVolume(viewModel,)
     }
@@ -121,13 +118,7 @@ private fun MediaTabScope.MediaTransport(
     viewModel: MediaViewModel,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        TooltipArea(
-            tooltip = { TransportTooltip(stringResource(Res.string.media_seek_backward)) },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = stringResource(Res.string.media_seek_backward)) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_fast_rewind),
                 contentDescription = stringResource(Res.string.media_seek_backward),
@@ -137,13 +128,7 @@ private fun MediaTabScope.MediaTransport(
             )
         }
         MediaPlayKey(viewModel,)
-        TooltipArea(
-            tooltip = { TransportTooltip(stringResource(Res.string.stop)) },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = stringResource(Res.string.stop)) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_stop),
                 contentDescription = stringResource(Res.string.stop),
@@ -152,13 +137,7 @@ private fun MediaTabScope.MediaTransport(
                 enabled = viewModel.isLoaded,
             )
         }
-        TooltipArea(
-            tooltip = { TransportTooltip(stringResource(Res.string.media_seek_forward)) },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = stringResource(Res.string.media_seek_forward)) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_fast_forward),
                 contentDescription = stringResource(Res.string.media_seek_forward),
@@ -172,13 +151,7 @@ private fun MediaTabScope.MediaTransport(
 
 @Composable
 private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel,) {
-    TooltipArea(
-        tooltip = { TransportTooltip(stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
         IconButton(
             icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play
@@ -201,16 +174,10 @@ private fun MediaTabScope.MediaLoopControls(
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         val loopLabel = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
-        TooltipArea(
-            tooltip = { TransportTooltip(loopLabel) },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp)
-            )
-        ) {
+        Tooltip(text = loopLabel) {
             IconToggleButton(
                 icon = painterResource(IconRes.drawable.ic_refresh),
-                // TooltipArea is a hover popup and contributes no semantics, so without
+                // Tooltip is a hover popup and contributes no semantics, so without
                 // this the button would have no name at all.
                 contentDescription = loopLabel,
                 checked = viewModel.isLooping,
@@ -222,13 +189,7 @@ private fun MediaTabScope.MediaLoopControls(
         }
         if (viewModel.isLooping) {
             val loopCountHint = stringResource(Res.string.media_loop_count_tooltip)
-            TooltipArea(
-                tooltip = { TransportTooltip(loopCountHint) },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomCenter,
-                    offset = DpOffset(0.dp, 4.dp)
-                )
-            ) {
+            Tooltip(text = loopCountHint) {
                 NumberSettingsTextField(
                     // Wide enough for the longest of the translated labels
                     // ("SCHLEIFEN", "TAKRORLAR") before it starts ellipsizing.
@@ -251,13 +212,7 @@ private fun MediaTabScope.MediaScaleButton(
     val shared = sharedScaleMode(appSettings.projectionSettings.outputProfiles) { it.mediaScaleMode }
     val scaleMode = shared ?: OutputScaleMode.FIT
     val scaleLabel = scaleButtonLabel(shared, scaleMode, ScaleButtonContent.MEDIA)
-    TooltipArea(
-        tooltip = { TransportTooltip(scaleLabel) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
-        )
-    ) {
+    Tooltip(text = scaleLabel) {
         IconButton(
             icon = scaleMode.icon,
             contentDescription = scaleLabel,
@@ -281,13 +236,7 @@ private fun MediaTabScope.MediaSubtitlesButton(
     val subtitleFilesLabel = stringResource(Res.string.media_subtitles_files)
     val subtitleFileTitle = stringResource(Res.string.media_subtitles_load_file)
     Box {
-        TooltipArea(
-            tooltip = { TransportTooltip(subtitlesLabel) },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp)
-            )
-        ) {
+        Tooltip(text = subtitlesLabel) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_subtitles),
                 contentDescription = subtitlesLabel,
@@ -350,13 +299,7 @@ private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel,) {
         val muteLabel = stringResource(
             if (viewModel.isMuted) Res.string.media_unmute else Res.string.media_mute
         )
-        TooltipArea(
-            tooltip = { TransportTooltip(muteLabel) },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = muteLabel) {
             IconButton(
                 icon = painterResource(if (viewModel.isMuted ||
                         viewModel.volume == 0f) IconRes.drawable.ic_volume_off else IconRes.drawable.ic_volume_up),

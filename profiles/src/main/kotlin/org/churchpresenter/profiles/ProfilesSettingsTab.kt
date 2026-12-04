@@ -4,9 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,6 +41,7 @@ import org.churchpresenter.settings.newOutputProfile
 import org.churchpresenter.settings.renameOutputProfile
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Profiles tab: every named [OutputProfile] down the left, and the one selected in four
@@ -132,7 +132,7 @@ fun ProfilesSettingsTab(
                 onDelete = { pendingDeleteId = it },
             ),
         )
-        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        VerticalDivider(color = AppTheme.colors.outlineVariant)
         if (profile != null) {
             ProfileEditor(
                 settings = settings,
@@ -189,8 +189,8 @@ private fun NoProfileSelected(modifier: Modifier) {
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Text(
             text = stringResource(Res.string.output_profile_empty_state),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

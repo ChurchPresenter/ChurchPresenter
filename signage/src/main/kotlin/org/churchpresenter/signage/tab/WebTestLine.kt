@@ -1,15 +1,14 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.PlayerMessage
@@ -24,9 +23,9 @@ import org.churchpresenter.strings.generated.resources.signage_web_test_running
 import org.churchpresenter.strings.generated.resources.signage_web_test_smooth
 import org.churchpresenter.strings.generated.resources.signage_web_test_software
 import org.churchpresenter.strings.generated.resources.signage_web_test_too_slow
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.util.Locale
+import org.churchpresenter.theme.AppTheme
 
 /**
  * For a connected screen that can draw web pages: the web page test running, then what it found (the
@@ -42,8 +41,8 @@ internal fun WebTestLine(row: ScreenRowState) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-            Text(stringResource(Res.string.signage_web_test_running), style = MaterialTheme.typography.bodySmall)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
+            Text(stringResource(Res.string.signage_web_test_running), style = AppTheme.typography.caption)
         }
         result != null -> WebTestResultText(result)
     }
@@ -56,15 +55,15 @@ private fun WebTestResultText(result: PlayerMessage.WebTestResult) {
         val (text, color) = when {
             result.error != null -> {
                 stringResource(Res.string.signage_web_test_failed, result.error.orEmpty()) to
-                    MaterialTheme.colorScheme.error
+                    AppTheme.colors.error
             }
             verdict == WebTestVerdict.SMOOTH ->
-                stringResource(Res.string.signage_web_test_smooth) to MaterialTheme.semantic.success
+                stringResource(Res.string.signage_web_test_smooth) to AppTheme.colors.success
             verdict == WebTestVerdict.TOO_SLOW ->
-                stringResource(Res.string.signage_web_test_too_slow) to MaterialTheme.colorScheme.error
-            else -> stringResource(Res.string.signage_web_test_normal_only) to MaterialTheme.semantic.warning
+                stringResource(Res.string.signage_web_test_too_slow) to AppTheme.colors.error
+            else -> stringResource(Res.string.signage_web_test_normal_only) to AppTheme.colors.warning
         }
-        Text(text, style = MaterialTheme.typography.bodySmall, color = color)
+        Text(text, style = AppTheme.typography.caption, color = color)
         val runs = result.runs.map { run ->
             val shown = String.format(Locale.getDefault(), "%.1f", run.shownFps)
             stringResource(Res.string.signage_web_test_run, run.fps, shown)
@@ -78,15 +77,15 @@ private fun WebTestResultText(result: PlayerMessage.WebTestResult) {
         if (numbers.isNotEmpty()) {
             Text(
                 numbers.joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         result.hotDegrees()?.let { degrees ->
             Text(
                 stringResource(Res.string.signage_web_test_hot, degrees),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.semantic.warning,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.warning,
             )
         }
     }

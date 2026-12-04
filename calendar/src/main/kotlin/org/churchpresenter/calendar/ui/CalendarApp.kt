@@ -19,12 +19,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -38,7 +37,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -99,6 +97,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Calendar Manager.
@@ -235,7 +234,7 @@ fun CalendarApp(
         LocalUse24HourClock provides state.document.preferences.use24HourClock,
         LocalCalendarIo provides io,
     ) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Panel(Modifier.fillMaxSize(), color = AppTheme.colors.background) {
             Box(Modifier.fillMaxSize()) {
                 CalendarBody(
                     state = state,
@@ -520,7 +519,7 @@ private fun Header(
     nextSyncAt: (() -> Long?)?,
     onSettings: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -547,7 +546,7 @@ private fun Header(
         Column {
             Text(
                 text = stringResource(Res.string.calendar_title),
-                style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.5.sp),
+                style = AppTheme.typography.title.copy(fontSize = AppTheme.typography.subtitle.fontSize),
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
@@ -557,7 +556,7 @@ private fun Header(
                 } else {
                     stringResource(Res.string.calendar_header_sub_other, plannedThisMonth, monthLabel)
                 },
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                 color = scheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -572,7 +571,7 @@ private fun Header(
         // of fact rather than a save button.
         Text(
             text = stringResource(Res.string.calendar_all_saved),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
             color = scheme.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -622,7 +621,7 @@ private fun HeaderButton(
  */
 @Composable
 private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -632,7 +631,7 @@ private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?
         // said once where it is read last.
         Text(
             text = status,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
+            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
             color = scheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -665,7 +664,7 @@ private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?
 @Composable
 private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
     if (source != CalendarSource.RECOVERED && source != CalendarSource.LOST) return
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -682,7 +681,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_lost_title
                     }
                 ),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
                 color = scheme.onErrorContainer,
             )
@@ -694,7 +693,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_lost_body
                     }
                 ),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = scheme.onErrorContainer,
             )
         }

@@ -31,9 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -81,6 +80,7 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import org.churchpresenter.theme.AppTheme
 
 // The grid itself: the header row, one row per song, and what stands in when there are none.
 
@@ -150,7 +150,7 @@ private fun TableHeader(
     scrolling: List<SongField>,
     scroll: ScrollState,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val visible = state.rows.map { it.sourceFile }
     val all = visible.isNotEmpty() && visible.all { it in state.selected }
     val some = !all && visible.any { it in state.selected }
@@ -201,7 +201,7 @@ private fun TableHeader(
 /** One column heading: click to sort by it, with the arrow on the one the grid is ordered by. */
 @Composable
 private fun HeadCell(state: SongLibraryState, label: String, sort: SortColumn, width: Dp) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val sorted = state.view.sortBy == sort
     Row(
         Modifier.width(width)
@@ -242,7 +242,7 @@ private fun SongRow(
     onDelete: () -> Unit,
     onNewBook: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val checked = song.sourceFile in state.selected
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
@@ -354,7 +354,7 @@ private fun SongCells(
 
 @Composable
 private fun EmptyState(state: SongLibraryState) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(
         Modifier.fillMaxWidth().padding(vertical = 70.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -44,8 +44,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -101,6 +100,7 @@ import org.churchpresenter.strings.generated.resources.helper_undo
 import org.churchpresenter.strings.generated.resources.helper_yes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** How long Not now, Show me or the teaser's × puts a suggestion away. */
 internal const val SNOOZE_MS = 24L * 60L * 60L * 1000L
@@ -180,7 +180,7 @@ internal fun ThreadLines(thread: List<ThreadEntry>) {
                     entry.topic?.takeIf { entry.about != TIP_ABOUT }?.let {
                         BubbleHeading(stringResource(it), topicIcon(entry.about))
                     }
-                    BubbleText(entry.text.resolve(), MaterialTheme.colorScheme.onSurface)
+                    BubbleText(entry.text.resolve(), AppTheme.colors.onSurface)
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -283,7 +283,7 @@ private fun IdleBody(
     }
     val showMe = stringResource(Res.string.helper_show_me)
     NoticeCard(stringResource(Res.string.helper_tip_title)) {
-        BubbleText(tip.text.resolve(), MaterialTheme.colorScheme.onSurface)
+        BubbleText(tip.text.resolve(), AppTheme.colors.onSurface)
         Actions(
             Res.string.helper_previous_tip to { state.tipOffset-- },
             Res.string.helper_next_tip to { state.tipOffset++ },
@@ -316,8 +316,8 @@ private fun SuggestionCard(
         suggestion.topic?.let { BubbleHeading(stringResource(it), topicIcon(suggestion.id)) }
         Text(
             suggestion.text.resolve(),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.testTag("helper.suggestion"),
         )
         Actions(
@@ -413,8 +413,8 @@ private fun TourBody(state: HelperState, reply: HelperReply.Touring, executor: H
     if (reply.tour.steps.size > 1) {
         Text(
             stringResource(Res.string.helper_tour_step, reply.index + 1, reply.tour.steps.size),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.primary,
         )
     }
     Said(step.hint, Modifier.testTag("helper.tourHint"))

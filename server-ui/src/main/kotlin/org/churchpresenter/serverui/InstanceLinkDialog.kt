@@ -13,11 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -83,6 +82,7 @@ import org.churchpresenter.sharedui.composables.LabeledRadioButton
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 private const val STATUS_POLL_MS = 1000L
 private const val SECONDS_PER_MINUTE = 60
@@ -173,9 +173,9 @@ fun InstanceLinkDialogContent(
 ) {
     val form = remember(isVisible) { InstanceLinkForm(settings) }
 
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.surface
+            color = AppTheme.colors.surface
         ) {
             Column(
                 modifier = Modifier
@@ -184,15 +184,15 @@ fun InstanceLinkDialogContent(
             ) {
                 Text(
                     text = stringResource(Res.string.instance_link_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    style = AppTheme.typography.headline,
+                    color = AppTheme.colors.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = stringResource(Res.string.instance_link_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -311,8 +311,8 @@ private class InstanceLinkForm(private val settings: InstanceLinkSettings) {
 private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, remoteLiveState: LiveStateDto?) {
     Text(
         text = stringResource(Res.string.instance_link_schedule_count, remoteScheduleCount),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant
     )
     if (lastMessageAtMs != null) {
         // 1s ticker keeps the age readout current while the dialog is open
@@ -327,8 +327,8 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
         val ageText = formatInstanceLinkAge(ageSeconds)
         Text(
             text = stringResource(Res.string.instance_link_last_update_age, ageText),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
     remoteLiveState?.let { state ->
@@ -337,8 +337,8 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
                 Res.string.instance_link_last_received,
                 liveStateSummary(state)
             ),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -389,8 +389,8 @@ SettingRow(label = stringResource(Res.string.instance_link_reconnect_delay)) {
 }
 Text(
     text = stringResource(Res.string.instance_link_reconnect_delay_hint),
-    style = MaterialTheme.typography.bodySmall,
-    color = MaterialTheme.colorScheme.onSurfaceVariant
+    style = AppTheme.typography.caption,
+    color = AppTheme.colors.onSurfaceVariant
 )
 }
 
@@ -399,8 +399,8 @@ Text(
 private fun RoleOptions(form: InstanceLinkForm) {
 Text(
     stringResource(Res.string.instance_link_role),
-    style = MaterialTheme.typography.labelLarge,
-    color = MaterialTheme.colorScheme.onSurfaceVariant
+    style = AppTheme.typography.label,
+    color = AppTheme.colors.onSurfaceVariant
 )
 
 LabeledRadioButton(
@@ -431,8 +431,8 @@ if (form.role == InstanceLinkRole.CONTROLLED) {
 
     Text(
         stringResource(Res.string.instance_link_bible_sync_mode),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.label,
+        color = AppTheme.colors.onSurfaceVariant
     )
 
     LabeledRadioButton(

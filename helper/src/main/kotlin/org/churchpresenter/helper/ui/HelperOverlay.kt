@@ -34,17 +34,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -104,8 +102,8 @@ import org.churchpresenter.strings.generated.resources.helper_name
 import org.churchpresenter.strings.generated.resources.helper_send
 import org.churchpresenter.strings.generated.resources.helper_send_chat
 import org.churchpresenter.strings.generated.resources.helper_status
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** How long nothing has to be live before the lamp offers a tip. */
 private const val TIP_IDLE_MS = 60_000L
@@ -275,16 +273,16 @@ private fun HelperPanel(
     LaunchedEffect(state.thread.entries.size, state.reply, state.confirmingHide, state.sharingChat) {
         scroll.animateScrollTo(scroll.maxValue)
     }
-    val panelShape = RoundedCornerShape(18.dp)
-    Surface(
+    val panelShape = AppTheme.shapes.xl
+    Panel(
         modifier = Modifier
             .width(size.width)
             .heightIn(max = size.height)
             .floating(panelShape)
             .testTag("helper.bubble"),
         shape = panelShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = LINE_ALPHA)),
+        color = AppTheme.colors.surfaceContainerHigh,
+        border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
     ) {
         Column {
             PanelHeader(
@@ -320,7 +318,7 @@ private fun HelperPanel(
                 }
                 SettingsScrollbar(scroll)
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = LINE_ALPHA))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA))
             Composer(state, ask)
         }
     }
@@ -344,15 +342,15 @@ private fun PanelHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.helper_name),
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.Bold,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                Box(Modifier.size(6.dp).background(MaterialTheme.semantic.success, CircleShape))
+                Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
                 Text(
                     stringResource(Res.string.helper_status),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }

@@ -23,9 +23,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -71,10 +70,11 @@ import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary) -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
+    val primary = AppTheme.colors.primary
     val totalPlays = songs.sumOf { it.count }
 
     if (songs.isEmpty()) {
@@ -112,7 +112,7 @@ internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary)
 
 @Composable
 internal fun BibleReportContent(verses: List<VerseSummary>, onClear: (VerseSummary) -> Unit) {
-    val secondary = MaterialTheme.colorScheme.tertiary
+    val secondary = AppTheme.colors.tertiary
     val totalPlays = verses.sumOf { it.count }
 
     if (verses.isEmpty()) {
@@ -156,12 +156,12 @@ internal fun BibleReportContent(verses: List<VerseSummary>, onClear: (VerseSumma
 private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, modifier: Modifier = Modifier) {
     val dateFmt = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
     val maxCount = remember(songs) { songs.maxOfOrNull { it.count } ?: 1 }
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Column(modifier = modifier) {
         // Header
         Row(
             modifier = Modifier.fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .background(AppTheme.colors.surfaceVariant)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -191,7 +191,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                                 if (index % 2 == 0) {
                                     Color.Transparent
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                                    AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
                                 }
                             )
                             .padding(start = 12.dp, end = 20.dp, top = 5.dp, bottom = 5.dp),
@@ -212,7 +212,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                         TableCell(dateFmt.format(Date(song.lastUsed)), fixedWidth = 90.dp.value)
                         RowClearButton(label = song.title, alpha = clearAlpha) { onClear(song) }
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                    HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.4f))
                 }
             }
             VerticalScrollbar(
@@ -227,11 +227,11 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
 private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Unit, modifier: Modifier = Modifier) {
     val dateFmt = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
     val maxCount = remember(verses) { verses.maxOfOrNull { it.count } ?: 1 }
-    val accent = MaterialTheme.colorScheme.tertiary
+    val accent = AppTheme.colors.tertiary
     Column(modifier = modifier) {
         Row(
             modifier = Modifier.fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .background(AppTheme.colors.surfaceVariant)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -259,7 +259,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
                                 if (index % 2 == 0) {
                                     Color.Transparent
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                                    AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
                                 }
                             )
                             .padding(start = 12.dp, end = 20.dp, top = 5.dp, bottom = 5.dp),
@@ -277,7 +277,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
                             alpha = clearAlpha,
                         ) { onClear(verse) }
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                    HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.4f))
                 }
             }
             VerticalScrollbar(
@@ -311,7 +311,7 @@ private fun RowClearButton(label: String, alpha: Float, onClear: () -> Unit) {
 @Composable
 internal fun EmptyState(text: String) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text, style = AppTheme.typography.body, color = AppTheme.colors.onSurfaceVariant)
     }
 }
 
@@ -324,9 +324,9 @@ private fun RowScope.TableHeader(
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
+        style = AppTheme.typography.captionSmall.copy(letterSpacing = 0.6.sp),
         fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = mod, maxLines = 1
     )
 }
@@ -344,7 +344,7 @@ private fun RowScope.UsageBadgeCell(
 ) {
     val ratio = if (maxCount > 0) count.toFloat() / maxCount else 0f
     val bg = accent.copy(alpha = (0.18f + 0.72f * ratio).coerceIn(0.18f, 0.9f))
-    val fg = if (ratio > 0.5f) Color.White else accent
+    val fg = if (ratio > 0.5f) AppTheme.colors.shine else accent
     Box(modifier = Modifier.width(fixedWidth.dp)) {
         Box(
             modifier = Modifier
@@ -356,7 +356,7 @@ private fun RowScope.UsageBadgeCell(
         ) {
             Text(
                 "$count",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
                 color = fg
             )
         }
@@ -375,11 +375,11 @@ private fun RowScope.TableCell(
 ) {
     val textColor = when {
         color != null -> color
-        muted -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
-        else -> MaterialTheme.colorScheme.onSurface
+        muted -> AppTheme.colors.onSurface.copy(alpha = 0.45f)
+        else -> AppTheme.colors.onSurface
     }
-    val style = if (bold) MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold)
-    else MaterialTheme.typography.bodySmall
+    val style = if (bold) AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold)
+    else AppTheme.typography.caption
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text,

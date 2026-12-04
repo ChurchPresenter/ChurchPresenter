@@ -1,13 +1,12 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.strings.generated.resources.preview_merged_label
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import org.churchpresenter.sharedui.composables.initialPassClickable
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
@@ -25,10 +24,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -36,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -83,6 +79,7 @@ import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /* The Canvas tab's left panel: the scenes, and the selected scene's sources. */
 
@@ -99,8 +96,8 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         // Scene selector section
         Text(
             stringResource(Res.string.canvas_scenes),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.subtitle,
+            color = AppTheme.colors.onSurface
         )
         Spacer(Modifier.height(4.dp))
         CanvasSceneList(sceneViewModel, Modifier.weight(CANVAS_SCENE_LIST_WEIGHT).fillMaxWidth())
@@ -119,8 +116,8 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         // Source list section
         Text(
             stringResource(Res.string.canvas_sources),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.subtitle,
+            color = AppTheme.colors.onSurface
         )
         Spacer(Modifier.height(4.dp))
 
@@ -235,8 +232,8 @@ private fun CanvasTabScope.SceneRow(
         } else {
             Text(
                 scene.name,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (isSelected) sceneColors.ink else MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.caption,
+                color = if (isSelected) sceneColors.ink else AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f)
                     .initialPassCombinedClickable(
                         onClick = { sceneViewModel.selectScene(scene.id) },
@@ -251,7 +248,7 @@ private fun CanvasTabScope.SceneRow(
                     Icons.Filled.Warning,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.error,
+                    tint = AppTheme.colors.error,
                 )
             }
             SceneRowActions(sceneViewModel, scene, canvasOutputs)
@@ -267,26 +264,7 @@ private fun CanvasTabScope.SceneRowActions(
     scene: Scene,
     canvasOutputs: List<CanvasOutputSize>,
 ) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_rename_scene),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.canvas_rename_scene)) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_edit),
             contentDescription = stringResource(Res.string.canvas_rename_scene),
@@ -299,26 +277,7 @@ private fun CanvasTabScope.SceneRowActions(
         )
     }
     val copyName = stringResource(Res.string.canvas_scene_copy_name, scene.name)
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_duplicate_scene),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.canvas_duplicate_scene)) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_copy),
             contentDescription = stringResource(Res.string.canvas_duplicate_scene),
@@ -352,26 +311,7 @@ private fun CanvasTabScope.SceneRowSizeAndRemove(
             }
         },
     )
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.tooltip_remove),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.tooltip_remove)) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_close),
             contentDescription = stringResource(Res.string.tooltip_remove),
@@ -436,8 +376,8 @@ private fun CanvasTabScope.SourceRow(
 
         Text(
             source.name,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f).alpha(if (source.visible) 1f else CANVAS_HIDDEN_SOURCE_ALPHA)
                 .initialPassClickable { sceneViewModel.selectSource(source.id) }
         )
@@ -450,31 +390,12 @@ private fun CanvasTabScope.SourceRow(
             val placementText = misplaced.joinToString("\n") { (layout, placement) ->
                 placementTexts.getValue(layout.scene.isLandscape to placement)
             }
-            TooltipArea(
-                tooltip = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.inverseSurface,
-                        shape = MaterialTheme.shapes.extraSmall,
-                        tonalElevation = 4.dp,
-                    ) {
-                        Text(
-                            placementText,
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                    }
-                },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomCenter,
-                    offset = DpOffset(0.dp, 4.dp),
-                )
-            ) {
+            Tooltip(text = placementText) {
                 Icon(
                     Icons.Filled.Warning,
                     contentDescription = placementText,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.error
+                    tint = AppTheme.colors.error
                 )
             }
         }
@@ -486,26 +407,7 @@ private fun CanvasTabScope.SourceRow(
 @Composable
 private fun CanvasTabScope.SourceRowToggles(sceneViewModel: SceneViewModel, source: SceneSource) {
     // Visibility toggle
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_toggle_visibility),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.canvas_toggle_visibility)) {
         IconButton(
             icon = if (source.visible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
             contentDescription = stringResource(Res.string.canvas_toggle_visibility),
@@ -516,26 +418,7 @@ private fun CanvasTabScope.SourceRowToggles(sceneViewModel: SceneViewModel, sour
     }
 
     // Lock toggle
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_toggle_lock),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.canvas_toggle_lock)) {
         IconButton(
             icon = if (source.locked) Icons.Filled.Lock else Icons.Filled.LockOpen,
             contentDescription = stringResource(Res.string.canvas_toggle_lock),
@@ -553,26 +436,7 @@ private fun CanvasTabScope.SelectedSourceButtons(sceneViewModel: SceneViewModel)
     val selectedSourceId = sceneViewModel.selectedSourceId.value
     val currentSelectedId = selectedSourceId
     if (currentSelectedId != null) {
-        TooltipArea(
-            tooltip = {
-                Surface(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.extraSmall,
-                    tonalElevation = 4.dp,
-                ) {
-                    Text(
-                        stringResource(Res.string.canvas_delete_source),
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            },
-            tooltipPlacement = TooltipPlacement.ComponentRect(
-                anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp),
-            )
-        ) {
+        Tooltip(text = stringResource(Res.string.canvas_delete_source)) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_delete),
                 contentDescription = stringResource(Res.string.canvas_delete_source),
@@ -589,26 +453,7 @@ private fun CanvasTabScope.SelectedSourceButtons(sceneViewModel: SceneViewModel)
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CanvasTabScope.SourceOrderButtons(sceneViewModel: SceneViewModel, currentSelectedId: String) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_source_move_forward),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.canvas_source_move_forward)) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_arrow_up),
             contentDescription = stringResource(Res.string.canvas_source_move_forward),
@@ -617,26 +462,7 @@ private fun CanvasTabScope.SourceOrderButtons(sceneViewModel: SceneViewModel, cu
             hierarchy = ButtonHierarchy.Tertiary,
         )
     }
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    stringResource(Res.string.canvas_source_move_backward),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.canvas_source_move_backward)) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_arrow_down),
             contentDescription = stringResource(Res.string.canvas_source_move_backward),

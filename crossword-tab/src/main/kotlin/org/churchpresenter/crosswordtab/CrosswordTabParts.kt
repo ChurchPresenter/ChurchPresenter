@@ -1,5 +1,7 @@
 package org.churchpresenter.crosswordtab
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,12 +38,13 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.platform.testTag
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun LoadingNotice() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            CircularProgressIndicator()
+            ProgressSpinner(size = ProgressSpinnerSize.Regular)
             Spacer(Modifier.height(8.dp))
             Text(stringResource(Res.string.crossword_loading))
         }
@@ -55,8 +56,8 @@ internal fun NoPuzzlesNotice() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
             text = stringResource(Res.string.crossword_no_puzzles),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.reading,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -85,9 +86,9 @@ internal fun LevelHeader(
 
         Text(
             text = stringResource(Res.string.crossword_level_label, level),
-            style = MaterialTheme.typography.titleMedium,
+            style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = AppTheme.colors.onSurface
         )
 
         IconButton(
@@ -147,15 +148,15 @@ internal fun ClueSection(title: String, clues: List<Pair<Int, String>>) {
     Text(
         text = title,
         fontWeight = FontWeight.Bold,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurface
+        style = AppTheme.typography.label,
+        color = AppTheme.colors.onSurface
     )
     Spacer(Modifier.height(4.dp))
     clues.forEach { (num, clue) ->
         Text(
             text = "$num. $clue",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface
         )
         Spacer(Modifier.height(2.dp))
     }
@@ -203,10 +204,10 @@ internal fun CheckBar(
         Text(
             text = feedback ?: "",
             color = if (feedbackIsCorrect)
-                MaterialTheme.colorScheme.primary
+                AppTheme.colors.primary
             else
-                MaterialTheme.colorScheme.error,
-            style = MaterialTheme.typography.bodyMedium,
+                AppTheme.colors.error,
+            style = AppTheme.typography.body,
             modifier = Modifier.weight(1f)
         )
 
@@ -216,14 +217,14 @@ internal fun CheckBar(
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = allDoneText,
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppTheme.colors.primary,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     text = askMoreText,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall
+                    color = AppTheme.colors.onSurfaceVariant,
+                    style = AppTheme.typography.caption
                 )
             }
         }

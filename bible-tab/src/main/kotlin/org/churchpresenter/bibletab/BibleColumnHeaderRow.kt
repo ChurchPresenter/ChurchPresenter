@@ -24,9 +24,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -64,6 +63,7 @@ import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.bible.bibleDisplayNames
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The narrowest the "Left off" note gets before the buttons wrap below it. */
 private val LEFT_OFF_MIN_WIDTH = 220.dp
@@ -152,14 +152,14 @@ internal fun BibleVerseHeader(
                 tooltipText = sttActionStr,
                 icon = Icons.Filled.Mic,
                 containerColor = if (sttConnected) {
-                    MaterialTheme.colorScheme.primary
+                    AppTheme.colors.primary
                 } else {
-                    MaterialTheme.colorScheme.surfaceVariant
+                    AppTheme.colors.surfaceVariant
                 },
                 contentColor = if (sttConnected) {
-                    MaterialTheme.colorScheme.onPrimary
+                    AppTheme.colors.onPrimary
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    AppTheme.colors.onSurfaceVariant
                 }
             )
         }
@@ -184,9 +184,9 @@ internal fun BibleVerseHeader(
 internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
@@ -263,22 +263,22 @@ private fun TranslationControls(
             },
             tooltipText = swapBiblesStr,
             painter = painterResource(IconRes.drawable.ic_swap),
-            containerColor = MaterialTheme.colorScheme.tertiary,
-            contentColor = MaterialTheme.colorScheme.onTertiary,
+            containerColor = AppTheme.colors.tertiary,
+            contentColor = AppTheme.colors.onTertiary,
             tooltipContent = {
                 val pair = translations
                 Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
                     Text(
                         stringResource(Res.string.swap_bibles_hint),
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        style = MaterialTheme.typography.bodySmall,
+                        color = AppTheme.colors.inverseOnSurface,
+                        style = AppTheme.typography.caption,
                         fontWeight = FontWeight.Bold
                     )
                     pair.forEachIndexed { position, item ->
                         Text(
                             "${position + 1}. ${item.fileName.substringBeforeLast('.').ifEmpty { "-" }}",
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            style = MaterialTheme.typography.bodySmall,
+                            color = AppTheme.colors.inverseOnSurface,
+                            style = AppTheme.typography.caption,
                         )
                     }
                 }
@@ -319,12 +319,12 @@ private fun TranslationControls(
 
 @Composable
 private fun HeaderTooltip(text: String) {
-    Surface(color = MaterialTheme.colorScheme.inverseSurface, shape = MaterialTheme.shapes.extraSmall) {
+    Panel(color = AppTheme.colors.inverseSurface, shape = AppTheme.shapes.xs) {
         Text(
             text,
-            color = MaterialTheme.colorScheme.inverseOnSurface,
+            color = AppTheme.colors.inverseOnSurface,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
         )
     }
 }

@@ -29,10 +29,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
@@ -85,13 +84,14 @@ import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.rowSpan
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifier = Modifier) {
-    Surface(
+    Panel(
         modifier = modifier,
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        color = AppTheme.colors.errorContainer,
+        contentColor = AppTheme.colors.onErrorContainer,
         shape = AppShape(8.dp),
     ) {
         Row(
@@ -110,24 +110,24 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
                         if (anyPartial) Res.string.bible_load_failed_partial_title
                         else Res.string.bible_load_failed_title
                     ),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.Bold,
                 )
                 errors.forEach { error ->
                     Text(
                         text = stringResource(Res.string.bible_load_failed_detail, error.fileName, error.reason),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                     )
                 }
                 if (anyPartial) {
                     Text(
                         text = stringResource(Res.string.bible_load_failed_partial_hint),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                     )
                 }
                 Text(
                     text = stringResource(Res.string.bible_load_failed_report_hint),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                 )
             }
         }
@@ -192,13 +192,13 @@ internal fun LiveChapterPanel(
                 val verseNum = verseNumberOf(verseStr)
                 val isLive = verseNum != null && verseNum in liveVerseNumbers
                 val (hover, hovered) = rememberRowHover()
-                val numberInk = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                val numberInk = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
                 Text(
                     text = styledVerseLine(verseStr, null, Color.Unspecified, numberInk),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        lineHeight = MaterialTheme.typography.bodyMedium.fontSize * 1.55f,
+                    style = AppTheme.typography.body.copy(
+                        lineHeight = AppTheme.typography.body.fontSize * 1.55f,
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(BibleVerseRowShape)
@@ -327,7 +327,7 @@ internal fun BibleBrowserColumn(
                 ) {
                     Text(
                         text = item,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = AppTheme.typography.body,
                         fontWeight = FontWeight.Medium,
                         color = colors.ink,
                         maxLines = if (singleLine) 1 else Int.MAX_VALUE,
@@ -456,10 +456,10 @@ private fun VerseRow(
     onPointerAction: (VerseRowAction) -> Unit,
 ) {
     val mark = LocalVerseSplitMark.current?.takeIf { verseNumberOf(verseStr) == it.verseNumber }
-    val offScreenHalf = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+    val offScreenHalf = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.38f)
     val (hover, hovered) = rememberRowHover()
     val colors = bibleRowColors(isSelected, hovered)
-    val numberInk = if (isSelected) colors.ink else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+    val numberInk = if (isSelected) colors.ink else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
     // Read through state, not keyed on: a new callback must not restart the gesture between the two
     // clicks of a double-click.
     val currentOnPointerAction by rememberUpdatedState(onPointerAction)
@@ -474,10 +474,10 @@ private fun VerseRow(
         VerseDragSlop(Modifier.weight(1f)) {
             Text(
                 text = styledVerseLine(verseStr, mark, offScreenHalf, numberInk),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    lineHeight = MaterialTheme.typography.bodyMedium.fontSize * 1.55f,
+                style = AppTheme.typography.body.copy(
+                    lineHeight = AppTheme.typography.body.fontSize * 1.55f,
                 ),
-                color = if (isSelected) colors.ink else MaterialTheme.colorScheme.onSurface,
+                color = if (isSelected) colors.ink else AppTheme.colors.onSurface,
                 modifier = Modifier
                     .fillMaxWidth()
                     .verseRowGestures(dragRow) { currentOnPointerAction(it) }

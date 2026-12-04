@@ -7,17 +7,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The recessed track a set of [PaneTab]s sits on.
@@ -51,12 +50,12 @@ fun PaneTabRow(
 fun PaneTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Text(
         text = label,
-        fontSize = 12.sp,
+        fontSize = AppTheme.typography.caption.fontSize,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-        color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.onSurfaceVariant,
         modifier = modifier
             .background(
-                if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                if (selected) AppTheme.colors.primary else Color.Transparent,
                 AppShape(7.dp),
             )
             .clickable(onClick = onClick)

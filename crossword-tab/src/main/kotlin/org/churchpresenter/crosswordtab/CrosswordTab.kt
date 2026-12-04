@@ -13,9 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -34,11 +33,9 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.crossword_all_done
 import org.churchpresenter.strings.generated.resources.crossword_ask_more
@@ -54,6 +51,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import org.churchpresenter.theme.AppTheme
 
 private const val SETTLE_MS = 500L
 
@@ -62,14 +60,6 @@ private const val MAX_LEVELS = 100
 
 /** The test tag on the grid square at [row], [col]. */
 internal fun crosswordCellTag(row: Int, col: Int) = "crossword_cell_${row}_$col"
-
-// Fixed crossword colours — grid always looks like paper regardless of app theme
-private val CellBackground    = Color.White
-private val CellText          = Color(0xFF1A1A1A)
-private val CellBorder        = Color(0xFF9E9E9E)
-private val BlockedCell       = Color(0xFF1A1A1A)
-private val FocusedBorder     = Color(0xFF1565C0)
-private val FocusedBackground = Color(0xFFBBDEFB)
 
 // Serialise/deserialise user input as "row,col:C|row,col:C|…"
 internal fun serializeInput(input: Map<Pair<Int, Int>, Char>): String =
@@ -234,7 +224,7 @@ internal fun CrosswordCellBox(
         Box(
             modifier = modifier
                 .size(CELL_SIZE)
-                .background(BlockedCell)
+                .background(AppTheme.colors.onPaper)
         )
         return
     }
@@ -247,9 +237,9 @@ internal fun CrosswordCellBox(
             .size(CELL_SIZE)
             .border(
                 width = if (isFocused) 2.dp else 1.dp,
-                color = if (isFocused) FocusedBorder else CellBorder
+                color = if (isFocused) AppTheme.colors.paperMarker else AppTheme.colors.paperLine
             )
-            .background(if (isFocused) FocusedBackground else CellBackground)
+            .background(if (isFocused) AppTheme.colors.paperMarkerContainer else AppTheme.colors.paper)
             .focusRequester(focusRequester)
             .onFocusChanged { isFocused = it.isFocused }
             .clickable { focusRequester.requestFocus() }
@@ -272,9 +262,8 @@ internal fun CrosswordCellBox(
         if (cell.clueNumber != null) {
             Text(
                 text = cell.clueNumber.toString(),
-                fontSize = 7.sp,
-                lineHeight = 7.sp,
-                color = CellText,
+                style = AppTheme.typography.gridNumber,
+                color = AppTheme.colors.onPaper,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(1.dp)
@@ -282,8 +271,8 @@ internal fun CrosswordCellBox(
         }
         Text(
             text = inputChar?.toString() ?: "",
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = CellText
+            style = AppTheme.typography.body.copy(fontWeight = FontWeight.Bold),
+            color = AppTheme.colors.onPaper
         )
     }
 }

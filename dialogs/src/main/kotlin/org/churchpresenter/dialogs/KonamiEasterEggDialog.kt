@@ -8,9 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +40,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 private const val WOBBLE_FREQUENCY = 20f
 private const val CONFETTI_HEIGHT_DIVISOR = 4
@@ -78,9 +78,9 @@ fun KonamiEasterEggDialog(
         resizable = false
     ) {
         ProvideUiScale {
-            Surface(
+            Panel(
                 modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
+                color = AppTheme.colors.background
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     ConfettiOverlay()
@@ -100,22 +100,22 @@ internal fun KonamiEasterEggDialogContent(onDismiss: () -> Unit) {
     ) {
         Text(
             text = stringResource(Res.string.konami_dialog_headline),
-            style = MaterialTheme.typography.headlineSmall,
+            style = AppTheme.typography.headline,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(Res.string.konami_dialog_blessings),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
+            style = AppTheme.typography.title,
+            color = AppTheme.colors.primary,
             fontWeight = FontWeight.SemiBold
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(Res.string.konami_dialog_message),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(24.dp))

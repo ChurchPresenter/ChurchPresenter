@@ -24,10 +24,9 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.TextFormat
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -59,6 +58,7 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.theme.AppTheme
 
 // =============================================================================
 // Duplicate Finder Tab
@@ -150,7 +150,8 @@ internal class DuplicateFinderState(val scope: CoroutineScope) {
         scope.launch {
             val result = withContext(Dispatchers.IO) {
                 val songs = DuplicateFinder.scanSongs(directory!!)
-                val groups = DuplicateFinder.findDuplicates(directory!!, threshold = useThreshold, matchByNumber = useNumber, matchByTitle = useTitle)
+                val groups = DuplicateFinder.findDuplicates(directory!!, threshold = useThreshold,
+                    matchByNumber = useNumber, matchByTitle = useTitle)
                 val folders = songs.map { it.file.parentFile }.distinct().sortedBy { it.absolutePath }
                 Triple(songs.size, groups, folders)
             }
@@ -171,12 +172,12 @@ private fun DuplicateFinderState.DuplicateControlsPanel() {
     ) {
         Text(
             Strings.dupesTitle,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+            style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold)
         )
         Text(
             Strings.dupesDesc,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
 
         HorizontalDivider()
@@ -215,8 +216,8 @@ private fun DuplicateFinderState.DuplicateScanControls() {
         )
     }
     if (directory != null) {
-        Text(directory!!.absolutePath, style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(directory!!.absolutePath, style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant)
     }
 
     // Match options
@@ -234,8 +235,8 @@ private fun DuplicateFinderState.DuplicateScanControls() {
     Column {
         Text(
             Strings.similarityThreshold,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
         Slider(
             value = threshold.toDouble(),
@@ -305,15 +306,16 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
     val dupeCount = duplicateGroups.sumOf { it.songs.size }
     if (duplicateGroups.isEmpty()) {
         Text(Strings.noDupesFound(totalScanned),
-            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            style = AppTheme.typography.subtitle, color = AppTheme.colors.primary)
     } else {
         Text(Strings.groupSummary(duplicateGroups.size, dupeCount, totalScanned),
-            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.error)
+            style = AppTheme.typography.subtitle, color = AppTheme.colors.error)
 
         // Keep folder
         Dropdown(
             entries = songFolders.mapIndexed { idx, folder ->
-                MenuEntry.Item(idx.toString(), directory?.let { folder.toRelativeString(it).ifEmpty { "." } } ?: folder.name)
+                MenuEntry.Item(idx.toString(),
+                    directory?.let { folder.toRelativeString(it).ifEmpty { "." } } ?: folder.name)
             },
             selectedKey = songFolders.indexOf(keepFolder).takeIf { it >= 0 }?.toString(),
             onSelect = { key ->
@@ -333,15 +335,15 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
         }
         if (markedForDelete.isEmpty() && deleteLog.isEmpty()) {
             Text(Strings.selectHint,
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         }
 
         if (deleteLog.isNotEmpty()) {
             val deleted = deleteLog.count { it.startsWith("Deleted") }
             val errors = deleteLog.count { it.startsWith("ERROR") }
             Text(Strings.doneDeleted(deleted, errors),
-                style = MaterialTheme.typography.titleSmall,
-                color = if (errors > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                style = AppTheme.typography.subtitle,
+                color = if (errors > 0) AppTheme.colors.error else AppTheme.colors.primary)
             StandardButton(
                 text = Strings.rescan,
                 icon = rememberVectorPainter(Icons.Default.Refresh),
@@ -379,19 +381,19 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
     )
     if (homoglyphFiles != null && homoglyphFiles!!.isEmpty()) {
         Text(Strings.noHomoglyphs,
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            style = AppTheme.typography.caption, color = AppTheme.colors.primary)
     }
     if (homoglyphFiles != null && homoglyphFiles!!.isNotEmpty() && homoglyphLog.isEmpty()) {
         Text(Strings.filesWithHomoglyphs(homoglyphFiles!!.size),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            style = AppTheme.typography.caption, color = AppTheme.colors.error)
         homoglyphFiles!!.take(5).forEach { f ->
-            Text(f.name, style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(f.name, style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp))
         }
         if (homoglyphFiles!!.size > 5) {
             Text(Strings.andNMore(homoglyphFiles!!.size - 5),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         }
         StandardButton(
             text = Strings.fixNFiles(homoglyphFiles!!.size),
@@ -411,14 +413,14 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
             modifier = Modifier.fillMaxWidth(),
         )
         Text(Strings.homoglyphFixNote,
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
     }
     if (homoglyphLog.isNotEmpty()) {
         val fixed = homoglyphLog.count { it.startsWith("Fixed") }
         val errors = homoglyphLog.count { it.startsWith("ERROR") }
         Text(Strings.doneFixed(fixed, errors),
-            style = MaterialTheme.typography.titleSmall,
-            color = if (errors > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+            style = AppTheme.typography.subtitle,
+            color = if (errors > 0) AppTheme.colors.error else AppTheme.colors.primary)
     }
 }
 
@@ -445,19 +447,19 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
     )
     if (sanitizeFiles != null && sanitizeFiles!!.isEmpty()) {
         Text(Strings.noControlChars,
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            style = AppTheme.typography.caption, color = AppTheme.colors.primary)
     }
     if (sanitizeFiles != null && sanitizeFiles!!.isNotEmpty() && sanitizeLog.isEmpty()) {
         Text(Strings.filesWithControlChars(sanitizeFiles!!.size),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            style = AppTheme.typography.caption, color = AppTheme.colors.error)
         sanitizeFiles!!.take(5).forEach { f ->
-            Text(f.name, style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(f.name, style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp))
         }
         if (sanitizeFiles!!.size > 5) {
             Text(Strings.andNMore(sanitizeFiles!!.size - 5),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         }
         StandardButton(
             text = Strings.fixNFiles(sanitizeFiles!!.size),
@@ -481,8 +483,8 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
         val fixed = sanitizeLog.count { it.startsWith("Fixed") }
         val errors = sanitizeLog.count { it.startsWith("ERROR") }
         Text(Strings.doneFixed(fixed, errors),
-            style = MaterialTheme.typography.titleSmall,
-            color = if (errors > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+            style = AppTheme.typography.subtitle,
+            color = if (errors > 0) AppTheme.colors.error else AppTheme.colors.primary)
     }
 }
 
@@ -490,10 +492,11 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
 private fun DuplicateFinderState.DuplicateFilters() {
     // Filters
     HorizontalDivider()
-    Text(Strings.filters, style = MaterialTheme.typography.labelMedium)
+    Text(Strings.filters, style = AppTheme.typography.captionStrong)
 
     val allCategories = listOf("Same song number", "Same title", "Similar lyrics")
-    val categoryLabels = mapOf("Same song number" to Strings.catSameNumber, "Same title" to Strings.catSameTitle, "Similar lyrics" to Strings.catSimilarLyrics)
+    val categoryLabels = mapOf("Same song number" to Strings.catSameNumber, "Same title" to Strings.catSameTitle,
+        "Similar lyrics" to Strings.catSimilarLyrics)
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         allCategories.forEach { cat ->
             FilterChip(
@@ -508,7 +511,7 @@ private fun DuplicateFinderState.DuplicateFilters() {
     }
 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(Strings.minSim, style = MaterialTheme.typography.bodySmall)
+        Text(Strings.minSim, style = AppTheme.typography.caption)
         Slider(
             value = filterMinSimilarity.toDouble(),
             onValueChange = { filterMinSimilarity = it.toFloat() },
@@ -520,10 +523,14 @@ private fun DuplicateFinderState.DuplicateFilters() {
     }
 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(Strings.filesPerGroup, style = MaterialTheme.typography.bodySmall)
-        TextField(value = filterMinFiles.toString(), onValueChange = { v -> v.filter { it.isDigit() }.toIntOrNull()?.let { if (it >= 2) filterMinFiles = it } }, modifier = Modifier.width(55.dp))
-        Text("-", style = MaterialTheme.typography.bodySmall)
-        TextField(value = filterMaxFiles.toString(), onValueChange = { v -> v.filter { it.isDigit() }.toIntOrNull()?.let { if (it >= 2) filterMaxFiles = it } }, modifier = Modifier.width(55.dp))
+        Text(Strings.filesPerGroup, style = AppTheme.typography.caption)
+        TextField(value = filterMinFiles.toString(),
+            onValueChange = { v -> v.filter { it.isDigit() }.toIntOrNull()?.let { if (it >= 2) filterMinFiles = it } },
+            modifier = Modifier.width(55.dp))
+        Text("-", style = AppTheme.typography.caption)
+        TextField(value = filterMaxFiles.toString(),
+            onValueChange = { v -> v.filter { it.isDigit() }.toIntOrNull()?.let { if (it >= 2) filterMaxFiles = it } },
+            modifier = Modifier.width(55.dp))
     }
 
     if (filterMinSimilarity > 0f || filterMinFiles > 2 || filterMaxFiles < 10 || filterCategories.size < 3) {

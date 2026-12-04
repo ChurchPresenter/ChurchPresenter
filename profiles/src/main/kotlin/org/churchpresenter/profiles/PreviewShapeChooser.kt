@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.canvas.CustomShapeMode
@@ -17,14 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UnfoldMore
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +43,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 /** The value the Custom entry stands for among the preset names. */
 private const val CUSTOM = "CUSTOM"
@@ -95,7 +90,6 @@ internal fun PreviewShapeState.customShown(profile: OutputProfile): Boolean =
  * this control needs no migration, and one written by it reads back the same way. Custom's fields
  * are [PreviewCustomShapeFields], drawn by the toolbar under its row.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PreviewShapeMenu(
     profile: OutputProfile,
@@ -103,11 +97,7 @@ internal fun PreviewShapeMenu(
     onProfileChange: (OutputProfile) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(stringResource(Res.string.output_profile_shape_tooltip)) } },
-        state = rememberTooltipState(),
-    ) {
+    Tooltip(text = stringResource(Res.string.output_profile_shape_tooltip)) {
         Box {
             StandardButton(
                 text = previewShapeLabel(profile.previewWidth, profile.previewHeight),
@@ -194,7 +184,7 @@ private fun CustomShapeRow(
             onValueChange = onModeChange,
             buttonWidth = MODE_SEGMENT_WIDTH,
             buttonHeight = SHAPE_SEGMENT_HEIGHT,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
         )
         when (mode) {
             CustomShapeMode.RATIO -> {
@@ -216,7 +206,7 @@ private fun CustomShapeRow(
                     range = PREVIEW_RATIO_RANGE,
                     width = FIELD_WIDTH,
                 )
-                Text(":", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(":", color = AppTheme.colors.onSurfaceVariant)
                 NumberControl(
                     label = stringResource(Res.string.output_profile_shape_height),
                     value = ratio.second,
@@ -237,7 +227,7 @@ private fun CustomShapeRow(
                     range = PREVIEW_SIDE_RANGE,
                     width = FIELD_WIDTH,
                 )
-                Text("×", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("×", color = AppTheme.colors.onSurfaceVariant)
                 NumberControl(
                     label = stringResource(Res.string.output_profile_shape_height),
                     value = profile.previewHeight,

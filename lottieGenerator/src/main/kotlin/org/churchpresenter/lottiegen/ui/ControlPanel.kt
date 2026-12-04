@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +38,7 @@ import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.components.AccentButton
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
+import org.churchpresenter.theme.AppTheme
 
 /** The ranges every numeric field in this panel is clamped to. */
 internal const val MIN_CANVAS_PX = 100
@@ -101,7 +102,7 @@ private fun PanelHeader() {
         Text(
             Strings.appTitle,
             modifier = Modifier.weight(1f),
-            fontSize = 14.sp,
+            fontSize = AppTheme.typography.subtitle.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.21).sp,
             color = Tokens.TitleText,
@@ -155,16 +156,16 @@ fun ControlPanel(
     if (showBatchImport) {
         AlertDialog(
             onDismissRequest = { showBatchImport = false; batchImportText = "" },
-            containerColor = Tokens.CardBg,
             title = { Text(
                 Strings.batchImportTitle,
-                fontSize = 15.sp,
+                fontSize = AppTheme.typography.title.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = Tokens.TitleText,
             ) },
             text = {
                 Column {
-                    Text(Strings.batchImportHint, fontSize = 12.sp, color = Tokens.LabelText)
+                    Text(Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
+                        color = Tokens.LabelText)
                     Spacer(Modifier.height(8.dp))
                     LottieTextField(
                         value = batchImportText,

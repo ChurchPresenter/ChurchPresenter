@@ -24,8 +24,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -65,8 +64,8 @@ import org.churchpresenter.songlibrary.generated.resources.compare_placeholder
 import org.churchpresenter.songlibrary.generated.resources.compare_section_n
 import org.churchpresenter.songlibrary.generated.resources.compare_window_title
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** One language as the comparison shows it: where it sits in the song, what it is called, its color. */
 internal data class CompareLanguage(val index: Int, val code: String, val name: String, val accent: Color)
@@ -160,7 +159,7 @@ fun CompareTranslationsContent(song: SongItem, onDismiss: () -> Unit, onSave: (S
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(AppTheme.colors.background)) {
         CompareHeader(
             song = song,
             languages = languages,
@@ -179,7 +178,7 @@ fun CompareTranslationsContent(song: SongItem, onDismiss: () -> Unit, onSave: (S
                 val position = cards.indexOfFirst { it.index == index }
                 if (position >= 0) scope.launch { listState.animateScrollToItem(position) }
             }
-            Box(Modifier.width(1.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
+            Box(Modifier.width(1.dp).fillMaxHeight().background(AppTheme.colors.outlineVariant))
             CompareCards(visible, reference, cards, listState) { language, section, text ->
                 edits[language to section] = text
             }
@@ -201,7 +200,7 @@ private fun CompareCards(
     listState: LazyListState,
     onEdit: (language: Int, section: Int, text: String) -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column(Modifier.fillMaxHeight()) {
         Row(
             Modifier.fillMaxWidth().padding(start = 30.dp, end = 42.dp, top = 14.dp, bottom = 8.dp),
@@ -267,8 +266,8 @@ private fun applied(
  */
 @Composable
 private fun languagesOf(translations: List<SongTranslation>): List<CompareLanguage> {
-    val scheme = MaterialTheme.colorScheme
-    val accents = listOf(scheme.primary, scheme.tertiary, MaterialTheme.semantic.info, scheme.secondary)
+    val scheme = AppTheme.colors
+    val accents = listOf(scheme.primary, scheme.tertiary, AppTheme.colors.info, scheme.secondary)
     return translations.withIndex()
         .filter { (index, translation) -> index == 0 || !translation.isEmpty }
         .map { (index, translation) ->
@@ -280,14 +279,14 @@ private fun languagesOf(translations: List<SongTranslation>): List<CompareLangua
 
 @Composable
 internal fun statusColor(status: SectionStatus): Color = when (status) {
-    SectionStatus.OK -> MaterialTheme.semantic.success
-    SectionStatus.MISMATCH -> MaterialTheme.semantic.warning
-    SectionStatus.MISSING -> MaterialTheme.colorScheme.error
+    SectionStatus.OK -> AppTheme.colors.success
+    SectionStatus.MISMATCH -> AppTheme.colors.warning
+    SectionStatus.MISSING -> AppTheme.colors.error
 }
 
 @Composable
 private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (language: Int, text: String) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val status = row.status
     val tint = statusColor(status)
     val referenceCell = row.cells.first { it.language == reference }
@@ -317,7 +316,8 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
                         )
                         SectionStatus.MISMATCH -> stringResource(Res.string.compare_legend_mismatch)
                     },
-                    style = LibraryType.small.copy(fontSize = 11.sp, fontWeight = FontWeight.Bold),
+                    style = LibraryType.small.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
+                        fontWeight = FontWeight.Bold),
                     color = tint,
                     maxLines = 1,
                 )
@@ -342,7 +342,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
 
 @Composable
 private fun SectionEditor(cell: CompareCell, section: String, lines: Int, onChange: (String) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val shape = AppShape(9.dp)
     val border = when (cell.status) {
         SectionStatus.OK -> scheme.outlineVariant
@@ -387,7 +387,7 @@ private fun SectionEditor(cell: CompareCell, section: String, lines: Int, onChan
 
 @Composable
 private fun CellNote(cell: CompareCell, reference: CompareCell) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val tint = statusColor(cell.status)
     val code = reference.language.code
     Row(
@@ -405,7 +405,7 @@ private fun CellNote(cell: CompareCell, reference: CompareCell) {
                     stringResource(Res.string.compare_note_slides, cell.slides, code, reference.slides)
                 else -> stringResource(Res.string.compare_note_mismatch, cell.lines, code, reference.lines)
             },
-            style = LibraryType.small.copy(fontSize = 11.sp),
+            style = LibraryType.small.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
             color = if (cell.status == SectionStatus.OK) {
                 scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA)
             } else {

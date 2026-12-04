@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,13 +23,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 /** Alpha arrives from the UI as a percentage; Compose wants one 0..255 channel. */
 private const val FULLY_OPAQUE_PERCENT = 100
@@ -74,7 +74,7 @@ fun ColorPickerRow(
         Text(
             label,
             modifier = Modifier.width(78.dp),
-            fontSize = 12.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             color = Tokens.LabelText,
             maxLines = 1
         )
@@ -99,8 +99,8 @@ fun ColorPickerRow(
             )
             Text(
                 color.uppercase(),
-                fontSize = 11.5.sp,
-                fontFamily = FontFamily.Monospace,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontFamily = AppTheme.typography.code.fontFamily,
                 letterSpacing = 0.23.sp,
                 color = Tokens.HexText,
                 maxLines = 1
@@ -118,7 +118,7 @@ fun ColorPickerRow(
             Text(
                 "$alpha",
                 modifier = Modifier.width(26.dp),
-                fontSize = 11.5.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = Tokens.ValueText,
                 textAlign = TextAlign.End,
                 maxLines = 1

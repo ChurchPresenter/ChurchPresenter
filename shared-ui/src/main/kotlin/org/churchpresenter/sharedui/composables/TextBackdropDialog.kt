@@ -26,10 +26,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -68,6 +67,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_WIDTH = 320.dp
 private val OPACITY_FIELD_WIDTH = 104.dp
@@ -113,9 +113,9 @@ fun TextBackdropDialog(
     val setDraft: (TextBackdrop) -> Unit = { draft = it }
     val mode = draft.mode
     Dialog(onDismissRequest = onDismiss) {
-        Surface(
+        Panel(
             shape = AppShape(12.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             modifier = Modifier.width(DIALOG_WIDTH),
         ) {
@@ -133,12 +133,12 @@ fun TextBackdropDialog(
                     Spacer(Modifier.height(8.dp))
                     BackdropModeRow(draft) { draft = draft.withMode(it) }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 if (mode == TextBackdropMode.OFF) {
                     Text(
                         text = stringResource(Res.string.backdrop_mode_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.padding(SECTION_PADDING),
                     )
                 } else {
@@ -147,7 +147,7 @@ fun TextBackdropDialog(
                         Spacer(Modifier.height(7.dp))
                         BackdropPresetRow(current = draft, onPick = setDraft)
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    HorizontalDivider(color = AppTheme.colors.outlineVariant)
                     // No height cap: the dialog is as tall as the fields the chosen mode has, so
                     // Both shows its last row instead of clipping it. The scroll is what saves a
                     // short screen, and does nothing at all when the content already fits.
@@ -161,7 +161,7 @@ fun TextBackdropDialog(
                         if (mode.drawsBorder) BorderFields(draft, setDraft)
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 StyleDialogButtons(
                     changed = draft != applied,
                     onCancel = onDismiss,
@@ -183,8 +183,8 @@ fun TextBackdropDialog(
 @Composable
 private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropMode) -> Unit) {
     val modes = TextBackdropMode.entries
-    val accent = MaterialTheme.colorScheme.primary
-    val outline = MaterialTheme.colorScheme.outline.copy(alpha = OUTLINE_ALPHA)
+    val accent = AppTheme.colors.primary
+    val outline = AppTheme.colors.outline.copy(alpha = OUTLINE_ALPHA)
     Row(modifier = Modifier.fillMaxWidth()) {
         modes.forEachIndexed { index, mode ->
             val selected = backdrop.mode == mode
@@ -194,7 +194,7 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
             val ink = if (selected) {
                 elevationPalette().selected.ink
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                AppTheme.colors.onSurfaceVariant
             }
             Column(
                 modifier = Modifier
@@ -226,7 +226,7 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = stringResource(mode.label),
-                    fontSize = 10.sp,
+                    fontSize = AppTheme.typography.overline.fontSize,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                     color = ink,
                     maxLines = 1,
@@ -252,8 +252,8 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> Unit) {
-    val outline = MaterialTheme.colorScheme.outline.copy(alpha = OUTLINE_ALPHA)
-    val ink = MaterialTheme.colorScheme.onSurfaceVariant
+    val outline = AppTheme.colors.outline.copy(alpha = OUTLINE_ALPHA)
+    val ink = AppTheme.colors.onSurfaceVariant
     val saved = SavedTextBackdrops.looks
     val choices = backdropChoices(saved.toList())
     val savedName = stringResource(Res.string.backdrop_saved_look)
@@ -434,7 +434,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
                 modifier = Modifier
                     .width(4.dp)
                     .height(11.dp)
-                    .background(MaterialTheme.colorScheme.primary, AppShape(2.dp))
+                    .background(AppTheme.colors.primary, AppShape(2.dp))
             )
             SectionLabel(title)
         }
@@ -446,10 +446,10 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
 private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = 10.sp,
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.8.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
 }

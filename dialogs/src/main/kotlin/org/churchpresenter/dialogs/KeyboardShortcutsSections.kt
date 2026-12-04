@@ -12,8 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,6 +66,7 @@ import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.strings.generated.resources.search_clear
+import org.churchpresenter.theme.AppTheme
 
 /**
  * What the shortcut list is narrowed by. "Press key" mode filters by pressing a combination rather
@@ -198,7 +198,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface)
+            .background(AppTheme.colors.surface)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -213,7 +213,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
                     .sunken(
                         AppShape(8.dp),
                         elevationPalette(),
-                        rim = MaterialTheme.colorScheme.primary,
+                        rim = AppTheme.colors.primary,
                     )
                     .focusRequester(pressFocus)
                     .focusable()
@@ -226,9 +226,9 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
             ) {
                 Text(
                     text = filter.pressed?.label() ?: stringResource(Res.string.shortcut_search_press_prompt),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = if (filter.pressed != null) FontWeight.Bold else FontWeight.Normal,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -334,8 +334,8 @@ internal fun ShortcutRows(
         val describedFilter = filter.pressed?.label() ?: filter.query
         Text(
             text = stringResource(Res.string.no_results_found, describedFilter),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 24.dp)
@@ -358,7 +358,7 @@ internal fun ShortcutsFooter(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface)
+            .background(AppTheme.colors.surface)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -377,8 +377,8 @@ internal fun ShortcutsFooter(
                 } else {
                     stringResource(Res.string.shortcut_unsaved_many, unsavedCount)
                 },
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.primary,
                 modifier = Modifier.testTag(SHORTCUT_UNSAVED_TAG),
             )
         }

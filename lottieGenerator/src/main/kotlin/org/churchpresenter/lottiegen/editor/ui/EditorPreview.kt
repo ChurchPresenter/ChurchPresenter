@@ -18,8 +18,7 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,6 +39,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.selection.Slider
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The preview's own chrome. Deliberately fixed rather than themed: this is the neutral ground a
@@ -113,8 +113,8 @@ fun EditorPreview(
                 } else {
                     Text(
                         Strings.generating,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
@@ -146,8 +146,8 @@ fun EditorPreview(
 
             Text(
                 "%.0f%%".format(seek * PERCENT_SCALE),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }

@@ -33,9 +33,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DragIndicator
 import androidx.compose.material.icons.filled.SubdirectoryArrowRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -88,8 +87,8 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The profile list is this wide: a name, its badge, and what uses it under them. */
 private val PROFILE_LIST_WIDTH = 250.dp
@@ -270,7 +269,7 @@ private fun ProfileListHint() {
     val palette = profilesPalette()
     Text(
         text = stringResource(Res.string.profile_list_hint),
-        fontSize = 11.sp,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
         lineHeight = 15.sp,
         color = palette.faintText,
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 14.dp),
@@ -315,7 +314,7 @@ private fun DropLine(topPx: Float, scroll: Int) {
             .fillMaxWidth()
             .offset(y = y)
             .height(DROP_LINE)
-            .background(MaterialTheme.semantic.dropIndicator)
+            .background(AppTheme.colors.dropIndicator)
             .testTag(PROFILE_DROP_LINE_TAG),
     )
 }
@@ -340,7 +339,7 @@ private fun ProfileListRow(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val background = when {
         selected -> scheme.secondaryContainer
         hovered -> scheme.onSurface.copy(alpha = HOVER_WASH_ALPHA)
@@ -393,7 +392,7 @@ private fun ProfileListRow(
                 } else {
                     Text(
                         text = profile.displayName(),
-                        fontSize = 14.sp,
+                        fontSize = AppTheme.typography.subtitle.fontSize,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                         color = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
                         maxLines = 1,
@@ -402,7 +401,7 @@ private fun ProfileListRow(
                 }
                 Text(
                     text = listOfNotNull(usageText(usedBy), moreMastersNote(profile)).joinToString(" · "),
-                    fontSize = 11.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

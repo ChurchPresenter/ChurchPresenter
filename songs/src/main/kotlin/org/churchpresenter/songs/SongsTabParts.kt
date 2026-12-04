@@ -13,9 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,6 +63,7 @@ import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** The tab's effects: play counts, a storage-folder change, schedule selection, opening focus and remote lyrics. */
 @Composable
@@ -466,13 +466,13 @@ internal fun SongsTabController.DeleteSongDialog() {
                 title = { Text(stringResource(Res.string.confirm_delete)) },
                 text = {
                     Column {
-                        Text(s.title, style = MaterialTheme.typography.titleMedium)
+                        Text(s.title, style = AppTheme.typography.title)
                         if (s.sourceFile.isNotEmpty()) {
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 s.sourceFile,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = AppTheme.typography.caption,
+                                color = AppTheme.colors.onSurfaceVariant
                             )
                         }
                     }

@@ -15,8 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -42,6 +41,7 @@ import org.churchpresenter.strings.generated.resources.book_names_use_file_name
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val BUTTON_SHAPE = AppShape(6.dp)
 private val NUMBER_WIDTH = 34.dp
@@ -81,8 +81,8 @@ internal fun ColumnHeaders() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            .background(AppTheme.colors.surfaceContainer)
+            .border(1.dp, AppTheme.colors.outlineVariant)
             .padding(start = 26.dp, end = 26.dp, top = 6.dp, bottom = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP),
     ) {
@@ -98,10 +98,10 @@ internal fun ColumnCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        fontSize = 10.sp,
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.SemiBold,
         letterSpacing = 0.6.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -120,8 +120,8 @@ internal fun BookList(
         Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(
                 stringResource(Res.string.book_names_no_match),
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.label.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         return
@@ -158,7 +158,7 @@ private fun BookRow(
     onEdit: (String) -> Unit,
 ) {
     val overridden = override != null
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -170,8 +170,8 @@ private fun BookRow(
         Text(
             id.toString(),
             modifier = Modifier.width(NUMBER_WIDTH),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         BookTitle(localizedName, englishName, Modifier.weight(SOURCE_WEIGHT))
         SunkenField(
@@ -201,18 +201,18 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
     Column(modifier = modifier) {
         Text(
             localizedName,
-            fontSize = 13.sp,
+            fontSize = AppTheme.typography.label.fontSize,
             lineHeight = 16.sp,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         if (englishName != localizedName) {
             Text(
                 englishName,
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 lineHeight = 13.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

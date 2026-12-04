@@ -1,7 +1,6 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
@@ -22,9 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -52,6 +50,7 @@ import org.churchpresenter.sharedui.composables.updateName
 import org.churchpresenter.sharedui.composables.updateTransform
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 private const val MIN_SOURCE_SIZE = 0.01f
 private const val MAX_ROTATION_DEGREES = 180f
@@ -76,8 +75,8 @@ fun SourcePropertiesPanel(
     ) {
         Text(
             text = stringResource(Res.string.canvas_properties),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.subtitle,
+            color = AppTheme.colors.onSurface
         )
 
         PropertyTextField(stringResource(Res.string.canvas_source_name), source.name) { newName ->
@@ -147,8 +146,8 @@ private fun TransformSection(
 ) {
     Text(
         stringResource(Res.string.canvas_transform),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     // The second layout, when that is the one being edited.
     val second = layouts?.takeIf { it.editingAlternate }
@@ -234,7 +233,7 @@ private fun LayoutSwitch(layouts: SourceLayouts) = BoxWithConstraints(Modifier.f
         onValueChange = layouts.actions.onEditLayout,
         buttonWidth = maxWidth / 2,
         buttonHeight = 28.dp,
-        fontSize = 12.sp,
+        fontSize = AppTheme.typography.caption.fontSize,
     )
 }
 
@@ -243,8 +242,8 @@ private fun LayoutSwitch(layouts: SourceLayouts) = BoxWithConstraints(Modifier.f
 private fun CropPosition(t: SourceTransform, set: (SourceTransform) -> Unit) {
     Text(
         stringResource(Res.string.canvas_crop_position),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurfaceVariant
     )
     PropertySlider(stringResource(Res.string.canvas_crop_horizontal), t.cropX, 0f, 1f) { v -> set(t.copy(cropX = v)) }
     PropertySlider(stringResource(Res.string.canvas_crop_vertical), t.cropY, 0f, 1f) { v -> set(t.copy(cropY = v)) }

@@ -8,8 +8,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.AppTheme
 
 /** One row's eye: what it toggles, and whether this row may be hidden (not the last one shown). */
 internal class OrderRowEye(val shown: OrderShown, val canHide: Boolean)
@@ -31,17 +31,17 @@ internal class OrderRowEye(val shown: OrderShown, val canHide: Boolean)
 internal fun OrderShownToggle(entry: OrderEntry, eye: OrderRowEye) {
     val enabled = !entry.shown || eye.canHide
     val shape = AppShape(6.dp)
-    val tint = if (entry.shown) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val tint = if (entry.shown) AppTheme.colors.primary else AppTheme.colors.onSurfaceVariant
     Box(
         modifier = Modifier
             .keyboardFocusRing(shape)
             .size(26.dp)
             .background(
-                if (entry.shown) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                else MaterialTheme.colorScheme.surfaceVariant,
+                if (entry.shown) AppTheme.colors.primaryContainer.copy(alpha = 0.45f)
+                else AppTheme.colors.surfaceVariant,
                 shape,
             )
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f), shape)
+            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f), shape)
             .toggleable(
                 value = entry.shown,
                 enabled = enabled,

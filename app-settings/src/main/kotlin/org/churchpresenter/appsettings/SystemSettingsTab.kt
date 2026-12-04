@@ -42,11 +42,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -110,6 +109,7 @@ import org.churchpresenter.profiles.SettingsCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun SystemSettingsTab(
@@ -137,7 +137,7 @@ fun SystemSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -202,13 +202,13 @@ private fun HelperCard(
                 checked = helper.enabled,
                 onCheckedChange = { update(helper.copy(enabled = it)) }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.settings_helper_tips,
                 checked = helper.tipsEnabled,
                 onCheckedChange = { update(helper.copy(tipsEnabled = it)) }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             StandardButton(
                 text = stringResource(Res.string.settings_helper_reset),
                 onClick = { update(helper.resettingSuggestions()) },
@@ -285,7 +285,7 @@ private fun GeneralCard(
                     }
                 }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.start_outputs_hidden,
                 hint = stringResource(Res.string.start_outputs_hidden_hint),
@@ -296,7 +296,7 @@ private fun GeneralCard(
                     }
                 }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.hide_cursor_on_outputs,
                 hint = stringResource(Res.string.hide_cursor_on_outputs_hint),
@@ -307,9 +307,9 @@ private fun GeneralCard(
                     }
                 }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             OffscreenWebRow(settings, onSettingsChange)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.overlay_end_clears_display,
                 hint = stringResource(Res.string.overlay_end_clears_display_hint),
@@ -320,7 +320,7 @@ private fun GeneralCard(
                     }
                 }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.focus_search_on_tab_open,
                 hint = stringResource(Res.string.focus_search_on_tab_open_hint),
@@ -331,14 +331,14 @@ private fun GeneralCard(
                     }
                 }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             TabLabelsRow(
                 style = settings.tabLabelStyle,
                 margin = settings.tabLabelMargin,
                 onStyleChange = { style -> onSettingsChange { s -> s.copy(tabLabelStyle = style) } },
                 onMarginChange = { margin -> onSettingsChange { s -> s.copy(tabLabelMargin = margin) } },
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.analytics_reporting,
                 hint = stringResource(Res.string.analytics_reporting_hint),
@@ -348,7 +348,7 @@ private fun GeneralCard(
                     onSettingsChange { s -> s.copy(analyticsReportingEnabled = enabled) }
                 }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.macros_deck_show,
                 hint = stringResource(Res.string.macros_deck_show_hint),
@@ -381,9 +381,9 @@ private fun DevModeCard(
                 checked = settings.projectionSettings.previewModeEnabled,
                 onCheckedChange = { on -> onSettingsChange { s -> s.withPreviewMode(on) } }
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             OutputGuardRows(settings.projectionSettings, onSettingsChange)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             // Checks the crash-reporting pipeline end to end; there is nothing to send with reporting off.
             TestEventRow(scope, enabled = settings.analyticsReportingEnabled)
         }
@@ -435,13 +435,13 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.send_test_event),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface
             )
             Text(
                 text = stringResource(Res.string.test_event_dev_only),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp)
             )
         }

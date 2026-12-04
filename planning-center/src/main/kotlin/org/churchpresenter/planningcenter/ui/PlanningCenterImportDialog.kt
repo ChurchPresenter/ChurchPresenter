@@ -1,5 +1,7 @@
 package org.churchpresenter.planningcenter.ui
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.VerticalScrollbar
@@ -22,11 +24,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,6 +57,7 @@ import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.settings.PlanningCenterSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.theme.AppTheme
 
 /** The small window that connects to Planning Center before anything can be imported. */
 @Composable
@@ -274,19 +275,19 @@ internal fun PlanningCenterConnectDialogContent(
     onDismiss: () -> Unit,
     onConnectClick: () -> Unit
 ) {
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Column {
                 Text(
                     stringResource(Res.string.planning_center_description),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = AppTheme.typography.body
                 )
                 Spacer(Modifier.height(12.dp))
                 connectionError?.let {
                     Text(
                         stringResource(Res.string.atem_status_error, it),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall
+                        color = AppTheme.colors.error,
+                        style = AppTheme.typography.caption
                     )
                 }
             }
@@ -333,10 +334,10 @@ internal fun PlanningCenterImportDialogContent(
     val scope = rememberCoroutineScope()
     // Header rows import with no color-picker step, so they need a default — sourced from the
     // current theme (matching AddLabelDialog's own picker) instead of a hardcoded hex pair.
-    val defaultHeaderTextColor = cpColorToHex(MaterialTheme.colorScheme.onPrimary)
-    val defaultHeaderBackgroundColor = cpColorToHex(MaterialTheme.colorScheme.primary)
+    val defaultHeaderTextColor = cpColorToHex(AppTheme.colors.onPrimary)
+    val defaultHeaderBackgroundColor = cpColorToHex(AppTheme.colors.primary)
 
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
             PcoImportHeader(viewModel, settings, onDisconnect)
 
@@ -345,19 +346,19 @@ internal fun PlanningCenterImportDialogContent(
             viewModel.errorMessage?.let { err ->
                 Text(
                     stringResource(err),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.error,
+                    style = AppTheme.typography.caption,
                 )
                 Spacer(Modifier.height(8.dp))
             }
 
             if (viewModel.isLoadingServiceTypes || viewModel.isLoadingPlans) {
-                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                ProgressSpinner(size = ProgressSpinnerSize.Inline)
             } else if (viewModel.plans.isEmpty()) {
                 Text(
                     stringResource(Res.string.planning_center_import_no_plans),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 )
             }
 
@@ -368,7 +369,7 @@ internal fun PlanningCenterImportDialogContent(
                 Spacer(Modifier.height(4.dp))
 
                 if (viewModel.isLoadingItems) {
-                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                    ProgressSpinner(size = ProgressSpinnerSize.Inline)
                 } else {
                     val itemsListState = rememberLazyListState()
                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {

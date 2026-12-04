@@ -5,6 +5,7 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import java.io.File
@@ -28,11 +29,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +44,6 @@ import androidx.compose.ui.graphics.RectangleShape
 import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -106,6 +103,7 @@ import org.churchpresenter.media.MediaOutput
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.media.viewmodel.formatMediaTime
+import org.churchpresenter.theme.AppTheme
 
 private const val HANDLE_VISIBLE_ALPHA = 0.01f
 
@@ -268,20 +266,20 @@ private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vl
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = if (vlcArchMismatch || vlcLoadFailed) {
-                    MaterialTheme.colorScheme.error
+                    AppTheme.colors.error
                 } else {
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                    AppTheme.colors.onSurface.copy(alpha = 0.4f)
                 }
             )
-            Text(stringResource(Res.string.media_vlc_required), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(Res.string.media_vlc_required), style = AppTheme.typography.title)
             Text(
                 text = when {
                     vlcArchMismatch -> stringResource(Res.string.media_vlc_arch_mismatch)
                     vlcLoadFailed -> stringResource(Res.string.media_vlc_load_failed)
                     else -> stringResource(Res.string.media_vlc_install)
                 },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
     }
@@ -311,7 +309,7 @@ private fun MediaTabScope.MediaPreviewCard(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
             )
         } else if (viewModel.isLoaded && viewModel.isPlaying) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            LinearProgress(progress = null, modifier = Modifier.fillMaxWidth(), thin = true)
         }
 
         // ── Content area ──────────────────────────────────────────────
@@ -324,8 +322,8 @@ private fun MediaTabScope.MediaPreviewCard(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     stringResource(Res.string.media_audio_continues),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         } else {
@@ -358,8 +356,8 @@ private fun MediaTabScope.MediaOutputPreview(
         Box(
             modifier = Modifier
                 .aspectRatio(previewOutput.size.aspectRatio)
-                .background(Color.Black, AppShape(8.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(8.dp)),
+                .background(AppTheme.colors.projector, AppShape(8.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
             contentAlignment = Alignment.Center
         ) {
             when {
@@ -371,17 +369,17 @@ private fun MediaTabScope.MediaOutputPreview(
                         Icons.Default.Movie,
                         contentDescription = null,
                         modifier = Modifier.size(56.dp),
-                        tint = Color.White.copy(alpha = 0.6f),
+                        tint = AppTheme.colors.onScreen.copy(alpha = 0.6f),
                     )
                     Text(
                         stringResource(Res.string.media_now_presenting),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White.copy(alpha = 0.8f),
+                        style = AppTheme.typography.reading,
+                        color = AppTheme.colors.onScreen.copy(alpha = 0.8f),
                     )
                     Text(
                         viewModel.mediaTitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.5f),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onScreen.copy(alpha = 0.5f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -398,38 +396,21 @@ private fun MediaTabScope.MediaOutputPreview(
                         Icons.Default.Videocam,
                         contentDescription = null,
                         modifier = Modifier.size(56.dp),
-                        tint = Color.White.copy(alpha = 0.4f),
+                        tint = AppTheme.colors.onScreen.copy(alpha = 0.4f),
                     )
                     Text(
                         stringResource(Res.string.media_no_source),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White.copy(alpha = 0.6f),
+                        style = AppTheme.typography.reading,
+                        color = AppTheme.colors.onScreen.copy(alpha = 0.6f),
                     )
                     Text(
                         stringResource(Res.string.media_select_to_begin),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.4f),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onScreen.copy(alpha = 0.4f),
                     )
                 }
             }
         }
-    }
-}
-
-/** The dark tooltip bubble the media transport controls hover. */
-@Composable
-internal fun TransportTooltip(text: String) {
-    Surface(
-        color = MaterialTheme.colorScheme.inverseSurface,
-        shape = MaterialTheme.shapes.extraSmall,
-        tonalElevation = 4.dp
-    ) {
-        Text(
-            text,
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.bodySmall
-        )
     }
 }
 
@@ -458,12 +439,12 @@ private fun MediaSeekBar(
     val handleAlpha by animateFloatAsState(if (active) 1f else 0f, label = "seekHandleAlpha")
     val handleScale by animateFloatAsState(if (active) 1f else 0.35f, label = "seekHandleScale")
 
-    val primary = MaterialTheme.colorScheme.primary
-    val trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
-    val bufferedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.28f)
+    val primary = AppTheme.colors.primary
+    val trackColor = AppTheme.colors.onSurface.copy(alpha = 0.14f)
+    val bufferedColor = AppTheme.colors.onSurface.copy(alpha = 0.28f)
     val playedStart = primary.copy(alpha = 0.65f)
     // Hoisted for the Canvas below, which cannot read the theme itself.
-    val handleColor = MaterialTheme.colorScheme.onPrimary
+    val handleColor = AppTheme.colors.onPrimary
 
     Row(
         modifier = modifier,
@@ -472,7 +453,7 @@ private fun MediaSeekBar(
     ) {
         Text(
             text = formatTime(position),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.SemiBold,
             color = primary,
             maxLines = 1,
@@ -535,8 +516,8 @@ private fun MediaSeekBar(
         }
         Text(
             text = formatTime(duration),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             modifier = Modifier.widthIn(min = 42.dp)
         )

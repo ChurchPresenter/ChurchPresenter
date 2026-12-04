@@ -9,8 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,7 +21,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.book_names
@@ -31,8 +29,8 @@ import org.churchpresenter.strings.generated.resources.book_names_edited
 import org.churchpresenter.strings.generated.resources.book_names_from_file
 import org.churchpresenter.strings.generated.resources.book_names_not_set
 import org.churchpresenter.strings.generated.resources.book_names_partly_set
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The Book names key of a translation's row, and the dialog it opens. */
 @Composable
@@ -90,9 +88,9 @@ internal fun BookNamesKey(status: BookNamesStatus?, onClick: () -> Unit, modifie
 @Composable
 private fun StatusLine(status: BookNamesStatus) {
     val color = when (status) {
-        BookNamesStatus.FromFile -> MaterialTheme.semantic.success
-        is BookNamesStatus.Edited, BookNamesStatus.Custom -> MaterialTheme.colorScheme.primary
-        BookNamesStatus.NotSet, is BookNamesStatus.PartlySet -> MaterialTheme.semantic.warning
+        BookNamesStatus.FromFile -> AppTheme.colors.success
+        is BookNamesStatus.Edited, BookNamesStatus.Custom -> AppTheme.colors.primary
+        BookNamesStatus.NotSet, is BookNamesStatus.PartlySet -> AppTheme.colors.warning
     }
     val text = when (status) {
         BookNamesStatus.FromFile -> stringResource(Res.string.book_names_from_file)
@@ -106,7 +104,7 @@ private fun StatusLine(status: BookNamesStatus) {
         Text(
             text = text,
             color = color,
-            fontSize = 12.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

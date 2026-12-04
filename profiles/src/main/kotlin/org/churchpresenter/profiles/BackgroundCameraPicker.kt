@@ -12,8 +12,7 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -58,6 +57,7 @@ import org.churchpresenter.core.models.camera.asCameraSource
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.settings.BackgroundConfig
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The device this background draws, and the format it is asked for.
@@ -110,8 +110,8 @@ internal fun CameraPickerRow(
         ).forEach { hint ->
             Text(
                 text = stringResource(hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         // Wrapped rather than an early `return@Column`, so the failure line and the way out of a
@@ -135,8 +135,8 @@ internal fun CameraPickerRow(
             if (!config.camera.isDeckLink && isScreenCaptureDevice(config.camera.deviceName)) {
                 Text(
                     text = stringResource(Res.string.canvas_camera_is_screen_capture),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.error,
                 )
             }
             if (config.camera.isDeckLink && config.camera.deckLinkIndex >= 0) {
@@ -190,8 +190,8 @@ private fun CameraFailureRow(camera: CameraDeviceRef) {
     failure?.let {
         Text(
             text = stringResource(cameraFailureStringRes(it)),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
     }
 }

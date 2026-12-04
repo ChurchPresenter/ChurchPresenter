@@ -18,9 +18,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -41,6 +40,7 @@ import org.churchpresenter.strings.generated.resources.toggle_menu_count
 import org.churchpresenter.strings.generated.resources.toggle_menu_show_all
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val ToggleItemShape = AppShape(8.dp)
 private val ToggleChipShape = AppShape(6.dp)
@@ -57,10 +57,10 @@ fun ToggleMenuSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.1.em,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )
 }
@@ -79,8 +79,8 @@ fun ToggleMenuHeader(title: String, shown: Int, total: Int, onShowAll: () -> Uni
         ToggleMenuSectionLabel(title, modifier = Modifier.weight(1f))
         Text(
             stringResource(Res.string.toggle_menu_count, shown, total),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )
         if (shown < total) {
@@ -91,15 +91,15 @@ fun ToggleMenuHeader(title: String, shown: Int, total: Int, onShowAll: () -> Uni
                 modifier = Modifier
                     .clip(ShowAllShape)
                     .background(
-                        if (hovered) MaterialTheme.colorScheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
+                        if (hovered) AppTheme.colors.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
                         else Color.Transparent
                     )
                     .hoverable(interaction)
                     .clickable(interactionSource = interaction, indication = null, onClick = onShowAll)
                     .padding(horizontal = 8.dp, vertical = 3.dp),
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.primary,
                 maxLines = 1,
             )
         }
@@ -120,14 +120,14 @@ fun ToggleMenuItem(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     icon: Painter? = null,
-    accent: Color = MaterialTheme.colorScheme.primary,
+    accent: Color = AppTheme.colors.primary,
     enabled: Boolean = true,
     locked: Boolean = false,
 ) {
     val toggleEnabled = enabled && !locked
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -165,7 +165,7 @@ fun ToggleMenuItem(
         Text(
             label,
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
             color = if (checked) scheme.onSurface else scheme.onSurfaceVariant,
             maxLines = 1,
@@ -177,11 +177,11 @@ fun ToggleMenuItem(
 
 @Composable
 private fun ToggleMenuLock() {
-    val tint = MaterialTheme.colorScheme.onSurfaceVariant
+    val tint = AppTheme.colors.onSurfaceVariant
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(Res.string.toggle_menu_always),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             color = tint,
             maxLines = 1,
         )
@@ -194,7 +194,7 @@ private fun ToggleMenuLock() {
 
 @Composable
 private fun ToggleMenuCheck(checked: Boolean) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Box(
         modifier = Modifier
             .size(18.dp)

@@ -2,7 +2,6 @@ package org.churchpresenter.profiles
 
 import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.isLowerThird
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -13,6 +12,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Which languages a song is presented in -- read and written where it actually lives.
@@ -117,6 +117,6 @@ internal fun SongLanguageScopeButtons(
         },
         buttonWidth = LANGUAGE_BUTTON_WIDTH,
         buttonHeight = 30.dp,
-        fontSize = MaterialTheme.typography.labelSmall.fontSize,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
     )
 }

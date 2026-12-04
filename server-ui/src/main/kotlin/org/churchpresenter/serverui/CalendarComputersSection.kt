@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -33,7 +32,6 @@ import org.churchpresenter.strings.generated.resources.calendar_joined_take_over
 import org.churchpresenter.strings.generated.resources.calendar_joined_take_over_hint
 import org.churchpresenter.strings.generated.resources.calendar_joined_viewer
 import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.time.Duration
 import java.time.Instant
@@ -43,6 +41,7 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The main computer's list of the computers that joined its calendar, with adding one and joining
@@ -54,7 +53,7 @@ internal fun ComputersSection(actions: ComputerActions, clock: LocalTimeText, ca
     SubCard {
         SubCardHeader(
             icon = Icons.Outlined.Computer,
-            tint = MaterialTheme.semantic.contentSongs,
+            tint = AppTheme.colors.song,
             title = stringResource(Res.string.calendar_computers_title),
             count = if (canAdd) computers.size else null,
             hint = stringResource(Res.string.calendar_computers_hint),
@@ -83,9 +82,9 @@ private fun ComputerRow(
 ) {
     val viewer = computer.role == CalendarSyncSettings.ROLE_VIEWER
     val joined = computer.lastSeen.isNotBlank()
-    val roleTint = if (viewer) MaterialTheme.semantic.success else MaterialTheme.semantic.info
+    val roleTint = if (viewer) AppTheme.colors.success else AppTheme.colors.info
     ListRow(
-        dot = if (joined) MaterialTheme.semantic.success else MaterialTheme.colorScheme.outline,
+        dot = if (joined) AppTheme.colors.success else AppTheme.colors.outline,
         title = computer.name.ifBlank { computer.id },
         subtitle = if (joined) {
             stringResource(Res.string.calendar_computers_last_seen, clock.format(computer.lastSeen))
@@ -142,7 +141,7 @@ internal fun JoinedSection(
     SubCard {
         SubCardHeader(
             icon = Icons.Outlined.Computer,
-            tint = MaterialTheme.semantic.contentSongs,
+            tint = AppTheme.colors.song,
             title = mainName,
             count = null,
             hint = stringResource(
@@ -163,7 +162,7 @@ internal fun JoinedSection(
     val silent = seenAt != null && Duration.between(seenAt, now) >= TAKE_OVER_AFTER
     if (settings.role == CalendarSyncSettings.ROLE_FOLLOWER && silent) {
         Banner(
-            tint = MaterialTheme.semantic.warning,
+            tint = AppTheme.colors.warning,
             icon = Icons.Outlined.WarningAmber,
             title = stringResource(Res.string.calendar_joined_take_over_hint, mainName),
             trailing = {

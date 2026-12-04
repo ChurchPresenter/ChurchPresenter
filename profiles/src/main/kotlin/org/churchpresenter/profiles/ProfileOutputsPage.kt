@@ -17,9 +17,8 @@ import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lan
 import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,7 +28,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.browser_source_output_label
 import org.churchpresenter.strings.generated.resources.identify_screen
@@ -54,6 +52,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** Which of the three output lists a tile stands for. */
 internal enum class OutputKind { SCREEN, NDI, OMT, BROWSER_SOURCE }
@@ -174,13 +173,13 @@ internal fun ProfileOutputsPage(
         SettingsWideRow {
             Text(
                 stringResource(Res.string.profile_outputs_hint),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             if (tiles.isEmpty()) {
                 Text(
                     stringResource(Res.string.profile_outputs_empty),
-                    fontSize = 12.sp,
+                    fontSize = AppTheme.typography.caption.fontSize,
                     color = profilesPalette().faintText,
                 )
             }
@@ -224,7 +223,7 @@ private fun OutputTileCard(
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val palette = profilesPalette()
     val mine = tile.profileId == profile.id && !tile.notUsed
     val shape = AppShape(10.dp)
@@ -243,7 +242,7 @@ private fun OutputTileCard(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 tile.label,
-                fontSize = 13.sp,
+                fontSize = AppTheme.typography.label.fontSize,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -252,37 +251,38 @@ private fun OutputTileCard(
             val follows = if (mine) profile else other
             val description = listOfNotNull(follows?.let { displayModeLabel(it.displayMode) }, tile.size)
             if (description.isNotEmpty()) {
-                Text(description.joinToString(" · "), fontSize = 11.sp, color = palette.faintText, maxLines = 1)
+                Text(description.joinToString(" · "), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    color = palette.faintText, maxLines = 1)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 when {
                     tile.notUsed -> Text(
                         stringResource(Res.string.profile_outputs_not_used),
-                        fontSize = 11.sp,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         color = palette.faintText,
                     )
                     mine -> Text(
                         stringResource(Res.string.profile_outputs_uses_this),
-                        fontSize = 11.sp,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         color = scheme.primary,
                     )
                     other != null -> {
                         ProfileModeDot(other.displayMode)
                         Text(
                             stringResource(Res.string.profile_outputs_uses_other, other.displayName()),
-                            fontSize = 11.sp,
+                            fontSize = AppTheme.typography.captionSmall.fontSize,
                             color = scheme.onSurfaceVariant,
                             maxLines = 1,
                         )
                     }
                     tile.profileId == BLANK_OUTPUT_PROFILE_ID -> Text(
                         stringResource(Res.string.output_profile_blank),
-                        fontSize = 11.sp,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         color = palette.faintText,
                     )
                     else -> Text(
                         stringResource(Res.string.profile_not_in_use),
-                        fontSize = 11.sp,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         color = palette.faintText,
                     )
                 }

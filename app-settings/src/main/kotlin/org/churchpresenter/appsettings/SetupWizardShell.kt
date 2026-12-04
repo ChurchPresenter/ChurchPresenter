@@ -20,9 +20,8 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,7 +32,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.setup_wizard_next
 import org.churchpresenter.strings.generated.resources.setup_wizard_skip
@@ -45,6 +43,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /*
  * The wizard's chrome: the left step rail and the right panel's header and footer.
@@ -52,7 +51,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
  * Held apart from SetupWizardDialog.kt because that file is already the eight steps' content and
  * little else; the shell is shared by all of them and changes for different reasons.
  *
- * Every colour here comes from `MaterialTheme.colorScheme`, never a literal. The wizard is the one
+ * Every colour here comes from `AppTheme.colors`, never a literal. The wizard is the one
  * window that can be looked at in all ten themes in a row — its own Appearance step invites exactly
  * that — so a hardcoded palette would be visible as a bug within seconds of opening step 2.
  */
@@ -93,19 +92,19 @@ internal fun WizardRail(
         modifier = modifier
             .width(WIZARD_RAIL_WIDTH)
             .fillMaxHeight()
-            .background(MaterialTheme.colorScheme.surfaceContainer),
+            .background(AppTheme.colors.surfaceContainer),
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 20.dp)) {
             Text(
                 text = stringResource(Res.string.setup_wizard_title),
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.setup_wizard_step, currentStep + 1, steps.size),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(14.dp))
             WizardProgressBar(current = currentStep, total = steps.size)
@@ -154,14 +153,14 @@ private fun WizardProgressBar(current: Int, total: Int) {
             .fillMaxWidth()
             .height(3.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.22f)),
+            .background(AppTheme.colors.onSurfaceVariant.copy(alpha = 0.22f)),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth(fraction = (current + 1).toFloat() / total.toFloat())
                 .fillMaxHeight()
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary),
+                .background(AppTheme.colors.primary),
         )
     }
 }
@@ -175,9 +174,9 @@ private fun WizardRailRow(
     onClick: () -> Unit,
 ) {
     val titleColor = when {
-        selected -> MaterialTheme.colorScheme.onSurface
-        complete -> MaterialTheme.colorScheme.onSurface
-        else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = PENDING_ALPHA)
+        selected -> AppTheme.colors.onSurface
+        complete -> AppTheme.colors.onSurface
+        else -> AppTheme.colors.onSurfaceVariant.copy(alpha = PENDING_ALPHA)
     }
     Row(
         modifier = Modifier
@@ -185,7 +184,7 @@ private fun WizardRailRow(
             .clip(RAIL_ROW_SHAPE)
             .background(
                 if (selected) {
-                    MaterialTheme.colorScheme.primary.copy(alpha = SELECTED_ROW_TINT)
+                    AppTheme.colors.primary.copy(alpha = SELECTED_ROW_TINT)
                 } else {
                     Color.Transparent
                 },
@@ -200,7 +199,7 @@ private fun WizardRailRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = step.title,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -209,10 +208,10 @@ private fun WizardRailRow(
             if (step.chosen != null) {
                 Text(
                     text = step.chosen,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -229,9 +228,9 @@ private fun WizardStepMarker(index: Int, selected: Boolean, complete: Boolean) {
             .clip(CircleShape)
             .background(
                 if (filled) {
-                    MaterialTheme.colorScheme.primary
+                    AppTheme.colors.primary
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f)
+                    AppTheme.colors.onSurfaceVariant.copy(alpha = 0.12f)
                 },
             ),
         contentAlignment = Alignment.Center,
@@ -241,17 +240,17 @@ private fun WizardStepMarker(index: Int, selected: Boolean, complete: Boolean) {
                 imageVector = Icons.Filled.Check,
                 contentDescription = null,
                 modifier = Modifier.size(15.dp),
-                tint = MaterialTheme.colorScheme.onPrimary,
+                tint = AppTheme.colors.onPrimary,
             )
         } else {
             Text(
                 text = "${index + 1}",
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = if (filled) {
-                    MaterialTheme.colorScheme.onPrimary
+                    AppTheme.colors.onPrimary
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = PENDING_ALPHA)
+                    AppTheme.colors.onSurfaceVariant.copy(alpha = PENDING_ALPHA)
                 },
             )
         }
@@ -281,41 +280,41 @@ internal fun WizardPanelHeader(
             modifier = Modifier
                 .size(52.dp)
                 .clip(AppShape(14.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 modifier = Modifier.size(25.dp),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = AppTheme.colors.primary,
             )
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineSmall,
+                style = AppTheme.typography.headline,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         if (instructionCount != null) {
             Box(
                 modifier = Modifier
                     .clip(AppShape(6.dp))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f))
+                    .background(AppTheme.colors.primary.copy(alpha = 0.16f))
                     .padding(horizontal = 9.dp, vertical = 4.dp),
             ) {
                 Text(
                     text = stringResource(Res.string.setup_step_count, instructionCount),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                 )
             }
         }
@@ -355,8 +354,8 @@ internal fun WizardPanelFooter(
         if (status.isNotEmpty()) {
             Text(
                 text = status,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = 14.dp),
             )
         }
@@ -378,23 +377,23 @@ internal fun WizardMockPanel(
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShape(9.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(9.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(9.dp))
+            .background(AppTheme.colors.surfaceContainer),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .background(AppTheme.colors.surfaceContainerHigh)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(modifier = Modifier.width(3.dp).height(13.dp).background(MaterialTheme.colorScheme.primary))
+            Box(modifier = Modifier.width(3.dp).height(13.dp).background(AppTheme.colors.primary))
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                style = MaterialTheme.typography.labelMedium,
+                style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             if (trailing != null) {
                 Spacer(modifier = Modifier.weight(1f))

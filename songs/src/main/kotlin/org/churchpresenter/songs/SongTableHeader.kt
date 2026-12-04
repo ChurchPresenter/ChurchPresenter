@@ -27,9 +27,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,6 +59,7 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.ScrollState
 import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The column header row: sortable, resizable and reorderable cells that scroll with the list, the
@@ -134,12 +134,12 @@ private fun SongListScope.SongHeaderCell(colId: String, colHeaderLabels: Map<Str
     val isSorted = isSortable && currentSortColumn == sk
     val reorderDragMod = columnReorderDrag(colId)
     val cellColor = when {
-        isBeingDragged -> MaterialTheme.colorScheme.primary
-        isSorted -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
+        isBeingDragged -> AppTheme.colors.primary
+        isSorted -> AppTheme.colors.primary
+        else -> AppTheme.colors.onSurfaceVariant
     }
     val cellBg = if (isSorted)
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+        AppTheme.colors.primaryContainer.copy(alpha = 0.4f)
     else
         Color.Transparent
 
@@ -191,10 +191,10 @@ private fun SongListScope.SongActionHeaderCell(
             .width(with(density) { colWidth(colId).toDp() })
             .fillMaxHeight()
             .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
-            .background(cellBg, shape = MaterialTheme.shapes.extraSmall)
+            .background(cellBg, shape = AppTheme.shapes.xs)
             .then(
                 if (isSortable) {
-                    Modifier.keyboardFocusRing(MaterialTheme.shapes.extraSmall).clickable { onSortChange(sk) }
+                    Modifier.keyboardFocusRing(AppTheme.shapes.xs).clickable { onSortChange(sk) }
                 } else {
                     Modifier
                 },
@@ -249,10 +249,10 @@ private fun SongListScope.SongDataHeaderCell(
             .width(with(density) { colWidth(colId).toDp() })
             .fillMaxHeight()
             .padding(vertical = 4.dp)
-            .background(cellBg, shape = MaterialTheme.shapes.extraSmall)
+            .background(cellBg, shape = AppTheme.shapes.xs)
             .then(
                 if (isSortable) {
-                    Modifier.keyboardFocusRing(MaterialTheme.shapes.extraSmall).clickable { onSortChange(sk) }
+                    Modifier.keyboardFocusRing(AppTheme.shapes.xs).clickable { onSortChange(sk) }
                 } else {
                     Modifier
                 },
@@ -266,7 +266,7 @@ private fun SongListScope.SongDataHeaderCell(
         ) {
             Text(
                 text = colHeaderLabels[colId] ?: colId,
-                style = MaterialTheme.typography.labelMedium,
+                style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.SemiBold,
                 color = cellColor,
                 maxLines = 1,

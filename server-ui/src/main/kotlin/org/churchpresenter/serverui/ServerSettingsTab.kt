@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.SwapHoriz
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -81,13 +80,13 @@ import org.churchpresenter.strings.generated.resources.server_stopped
 import org.churchpresenter.strings.generated.resources.server_url_interface
 import org.churchpresenter.strings.generated.resources.server_url_label
 import org.churchpresenter.strings.generated.resources.server_url_next_address
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.util.UUID
 import kotlin.math.roundToInt
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun ServerSettingsTab(
@@ -128,7 +127,7 @@ fun ServerSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(14.dp)
     ) {
         Column(
@@ -229,14 +228,14 @@ private fun ServerCard(
 
     ServerSettingsCard(
         icon = Icons.Outlined.Dns,
-        tint = MaterialTheme.semantic.info,
+        tint = AppTheme.colors.info,
         title = stringResource(Res.string.companion_server),
         description = stringResource(Res.string.server_description),
         titleExtra = {
             if (isRunning) {
-                Pill(stringResource(Res.string.server_running), MaterialTheme.semantic.success, dot = true)
+                Pill(stringResource(Res.string.server_running), AppTheme.colors.success, dot = true)
             } else {
-                Pill(stringResource(Res.string.server_stopped), MaterialTheme.colorScheme.onSurfaceVariant, dot = true)
+                Pill(stringResource(Res.string.server_stopped), AppTheme.colors.onSurfaceVariant, dot = true)
             }
         },
         actions = {

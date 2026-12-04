@@ -14,9 +14,8 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +47,7 @@ import org.churchpresenter.icons.generated.resources.ic_play
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import org.churchpresenter.theme.AppTheme
 
 /*
  * A cue row of the run of show -- what a cue looks like inside the list.
@@ -65,7 +65,7 @@ private val CUE_ACCENT = 2.dp
 @Composable
 internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTime: String?) {
     if (!status.fired && !status.isNext && !status.skipped) return
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val color = when {
         status.skipped -> scheme.error
         status.fired -> scheme.tertiary
@@ -78,7 +78,7 @@ internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTi
     }
     Text(
         text = text,
-        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+        style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
         fontWeight = FontWeight.Bold,
         color = color,
         maxLines = 1,
@@ -123,10 +123,11 @@ private fun FireButton(onFire: () -> Unit) {
 @Composable
 private fun CueBadge(action: String, ink: Float) {
     val badge = cueBadge(action) ?: return
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Text(
         text = badge.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.5.sp, letterSpacing = 0.4.sp),
+        style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize,
+            letterSpacing = 0.4.sp),
         fontWeight = FontWeight.ExtraBold,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier
@@ -154,7 +155,7 @@ internal fun CueRow(
     /** The fix for [problem]; a cue has no editor, so only a moved file can be found from here. */
     onFixProblem: () -> Unit = {},
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val on = cue.enabled && armed
     val ink = if (on) 1f else DIM_ALPHA
     Row(
@@ -185,7 +186,7 @@ internal fun CueRow(
         )
         Text(
             text = cueTimeText(cue, startTime),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
+            style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.overline.fontSize),
             fontWeight = FontWeight.Bold,
             color = if (on) scheme.primary else scheme.onSurfaceVariant.copy(alpha = DIM_ALPHA),
             maxLines = 1,
@@ -215,7 +216,7 @@ internal fun CueRow(
                 }
                 Text(
                     text = cue.label.ifBlank { cueActionLabel(cue.action) },
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                     fontWeight = FontWeight.SemiBold,
                     color = if (problem == null) scheme.onSurface.copy(alpha = ink) else scheme.error,
                     maxLines = 1,
@@ -224,7 +225,7 @@ internal fun CueRow(
             }
             Text(
                 text = cueSubtitle(cue),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.5.sp),
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
                 color = scheme.onSurfaceVariant.copy(alpha = ink),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -16,10 +16,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Sets every song's alias in a folder from one pattern, `{n}` standing for each song's number.
@@ -78,11 +78,11 @@ fun SongAliasTab() {
         modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(Strings.aliasTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+        Text(Strings.aliasTitle, style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold))
         Text(
             Strings.aliasDesc,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
 
@@ -102,8 +102,8 @@ fun SongAliasTab() {
             directory?.let {
                 Text(
                     it.absolutePath,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -111,8 +111,8 @@ fun SongAliasTab() {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 Strings.aliasPattern,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             TextField(
                 value = pattern,
@@ -122,8 +122,8 @@ fun SongAliasTab() {
             )
             Text(
                 Strings.aliasPatternHelp,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
 
@@ -145,7 +145,7 @@ fun SongAliasTab() {
                 enabled = !working && changing.isNotEmpty(),
             )
             if (working) ProgressSpinner()
-            result?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            result?.let { Text(it, style = AppTheme.typography.caption) }
         }
 
         if (directory != null && !working) {
@@ -164,12 +164,12 @@ private fun AliasPreview(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             Strings.aliasSummary(changing.size, entries.size - changing.size - noNumber, noNumber),
-            style = MaterialTheme.typography.titleSmall,
+            style = AppTheme.typography.subtitle,
         )
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxWidth().weight(1f),
-            shape = MaterialTheme.shapes.small,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = AppTheme.shapes.m,
+            color = AppTheme.colors.surfaceContainerHigh,
         ) {
             LazyColumn(modifier = Modifier.padding(8.dp)) {
                 items(changing) { entry -> AliasRow(entry) }
@@ -184,23 +184,23 @@ private fun AliasRow(entry: SongAliases.Entry) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(entry.file.name, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+        Text(entry.file.name, style = AppTheme.typography.caption, modifier = Modifier.weight(1f))
         Text(
             entry.oldAlias.ifEmpty { Strings.aliasNone },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.width(120.dp),
         )
         Icon(
             Icons.AutoMirrored.Filled.ArrowForward,
             null,
             Modifier.size(14.dp).padding(horizontal = 4.dp),
-            tint = MaterialTheme.colorScheme.primary,
+            tint = AppTheme.colors.primary,
         )
         Text(
             entry.newAlias.orEmpty().ifEmpty { Strings.aliasNone },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.primary,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.primary,
             modifier = Modifier.width(120.dp),
         )
     }

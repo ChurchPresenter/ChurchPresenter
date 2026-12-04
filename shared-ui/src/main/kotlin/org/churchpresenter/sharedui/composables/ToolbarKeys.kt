@@ -12,9 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -32,6 +31,7 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.theme.flatDisabled
+import org.churchpresenter.theme.AppTheme
 
 private const val DISABLED_INK_ALPHA = 0.35f
 private val KEY_INSET = 2.dp
@@ -70,19 +70,19 @@ fun ToolbarKey(
     enabled: Boolean = true,
     buttonSize: Dp = 36.dp,
     iconSize: Dp = 18.dp,
-    tint: Color = MaterialTheme.colorScheme.onSurface,
+    tint: Color = AppTheme.colors.onSurface,
 ) {
     ConditionalTooltipArea(
         tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+            Panel(
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp,
             ) {
                 Text(
                     text = text,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }

@@ -6,7 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.showcontrol.Action
@@ -18,8 +18,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +39,7 @@ import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * What sits under a row's title: the chip listing its cue actions, then its note -- closed as a
@@ -79,7 +79,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_ACTIONS_CHIP_TAG)
             .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
-            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f), AppShape(6.dp))
+            .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppShape(6.dp))
             .padding(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -87,12 +87,12 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             rememberVectorPainter(Icons.Outlined.Bolt),
             contentDescription = null,
             modifier = Modifier.size(12.dp),
-            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            tint = AppTheme.colors.onPrimaryContainer,
         )
         Text(
             text = actions.map { actionSummary(it, rows) }.joinToString("  ·  "),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(start = 6.dp)
@@ -114,14 +114,14 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
-            .background(MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.35f), AppShape(6.dp))
+            .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppShape(6.dp))
             .padding(start = 8.dp, end = 2.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.Top
     ) {
         Text(
             text = note,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onTertiaryContainer,
             modifier = Modifier.weight(1f).padding(top = 2.dp, bottom = 2.dp)
         )
         ScheduleRowActionButton(
@@ -165,7 +165,7 @@ private fun ScheduleRowNoteEditor(
             },
             buttonSize = 32.dp,
             iconSize = 15.dp,
-            iconTint = MaterialTheme.colorScheme.primary
+            iconTint = AppTheme.colors.primary
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_close),
@@ -177,7 +177,7 @@ private fun ScheduleRowNoteEditor(
             modifier = Modifier.padding(end = 4.dp),
             buttonSize = 32.dp,
             iconSize = 15.dp,
-            iconTint = MaterialTheme.colorScheme.error
+            iconTint = AppTheme.colors.error
         )
     }
 }

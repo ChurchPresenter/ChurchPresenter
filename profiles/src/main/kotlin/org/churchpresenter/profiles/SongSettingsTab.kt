@@ -27,8 +27,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +60,7 @@ import org.churchpresenter.settings.SongNumberOffset
 import org.churchpresenter.settings.SongTitleSlideNumber
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val SCOPE_BUTTON_WIDTH = 82.dp
 
@@ -134,7 +134,7 @@ internal fun SongElementOptions(
             },
             buttonWidth = SCOPE_BUTTON_WIDTH,
             buttonHeight = 30.dp,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
         )
         }
         LabeledControl(stringResource(Res.string.song_language_scope)) {
@@ -326,7 +326,7 @@ private fun SongAppearanceRow(
             },
             buttonWidth = SCOPE_BUTTON_WIDTH,
             buttonHeight = 30.dp,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             modifier = Modifier.testTag("song_show_${element.name.lowercase()}"),
         )
         }
@@ -382,8 +382,8 @@ private fun SongNumberOffsetControls(
     if (corner == Constants.NONE) {
         Text(
             text = stringResource(Res.string.song_number_offset_needs_corner),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         return
     }

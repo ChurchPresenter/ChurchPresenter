@@ -12,8 +12,7 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,6 +69,7 @@ import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.theme.AppTheme
 
 /** The report's date range as the From and To pickers show it, and the quick period that set it. */
 @Stable
@@ -158,7 +158,7 @@ internal fun ReportRangeHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+            .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f))
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -192,8 +192,8 @@ internal fun ReportRangeHeader(
         ) {
             Text(
                 stringResource(Res.string.ccli_from),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant
             )
             DatePicker(
                 year = range.fromYear, month = range.fromMonth, day = range.fromDay,
@@ -203,8 +203,8 @@ internal fun ReportRangeHeader(
             Spacer(Modifier.width(16.dp))
             Text(
                 stringResource(Res.string.ccli_to),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant
             )
             DatePicker(
                 year = range.toYear, month = range.toMonth, day = range.toDay,

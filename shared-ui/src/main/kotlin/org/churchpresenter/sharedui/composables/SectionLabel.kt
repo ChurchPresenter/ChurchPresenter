@@ -5,9 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,7 +17,7 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.songchords.SongSectionWordGroup
 import org.churchpresenter.songchords.SongSectionWords
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 /** How a section reads in the preview — the colour tells verses from choruses at a glance. */
 enum class SongSectionKind { VERSE, CHORUS, BRIDGE, TAG }
@@ -51,12 +50,12 @@ fun sectionKindOf(label: String): SongSectionKind = when (SongSectionWords.group
  */
 object SectionInk {
     @Composable
-    fun of(kind: SongSectionKind): Color = with(MaterialTheme.semantic) {
+    fun of(kind: SongSectionKind): Color = with(AppTheme.colors) {
         when (kind) {
-            SongSectionKind.VERSE -> chordVerse
-            SongSectionKind.CHORUS -> chordChorus
-            SongSectionKind.BRIDGE -> chordBridge
-            SongSectionKind.TAG -> chordTag
+            SongSectionKind.VERSE -> verse
+            SongSectionKind.CHORUS -> chorus
+            SongSectionKind.BRIDGE -> bridge
+            SongSectionKind.TAG -> tag
         }
     }
 }
@@ -95,7 +94,7 @@ fun SectionLabelRow(
             ZoneLabel(text = "${slideIndex + 1}/$slideCount")
         }
         HorizontalDivider(
-            color = MaterialTheme.colorScheme.outlineVariant,
+            color = AppTheme.colors.outlineVariant,
             modifier = Modifier.weight(1f),
         )
     }
@@ -105,10 +104,10 @@ fun SectionLabelRow(
 fun ZoneLabel(text: String, modifier: Modifier = Modifier, color: Color? = null) {
     Text(
         text = text.uppercase(),
-        fontSize = 9.5.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 1.0.sp,
-        color = color ?: MaterialTheme.colorScheme.onSurfaceVariant,
+        color = color ?: AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
 }

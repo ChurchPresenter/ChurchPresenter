@@ -9,9 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
 import org.churchpresenter.settings.AppSettings
@@ -36,6 +34,7 @@ import org.churchpresenter.strings.generated.resources.schedule_view_title
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 private const val DARK_LUMINANCE = 0.5f
 
@@ -76,7 +75,7 @@ internal fun ColumnScope.ScheduleViewSection(
 
 @Composable
 private fun ScheduleViewQrDialog(url: String, onDismiss: () -> Unit) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < DARK_LUMINANCE
+    val isDark = AppTheme.colors.background.luminance() < DARK_LUMINANCE
     val mainWindowState = LocalMainWindowState.current
     DialogWindow(
         onCloseRequest = onDismiss,
@@ -94,7 +93,7 @@ private fun ScheduleViewQrDialog(url: String, onDismiss: () -> Unit) {
 @Composable
 internal fun ScheduleViewQrContent(url: String, onDismiss: () -> Unit) {
     val qrBitmap = remember(url) { connectionQrBitmap(url) }
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -109,7 +108,7 @@ internal fun ScheduleViewQrContent(url: String, onDismiss: () -> Unit) {
                 )
             }
             SelectionContainer {
-                Text(url, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace))
+                Text(url, style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily))
             }
             StandardButton(text = stringResource(Res.string.close), onClick = onDismiss)
         }

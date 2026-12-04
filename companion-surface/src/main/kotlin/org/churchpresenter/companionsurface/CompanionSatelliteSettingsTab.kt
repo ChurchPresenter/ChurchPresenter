@@ -24,8 +24,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -81,7 +80,7 @@ import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledSwitch
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 private const val MIN_RECONNECT_DELAY_MS = 500
 
@@ -118,7 +117,7 @@ fun CompanionSatelliteSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(12.dp)
     ) {
         Column(
@@ -174,8 +173,8 @@ private fun CompanionConnectionCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.companion_satellite_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 )
                 Spacer(Modifier.height(12.dp))
 
@@ -386,15 +385,15 @@ private fun CompanionConnectRow(
             val (statusText, statusColor) = when (state.status) {
                 CompanionConnectionStatus.CONNECTING ->
                     stringResource(Res.string.companion_satellite_status_connecting) to
-                        MaterialTheme.semantic.warning
+                        AppTheme.colors.warning
                 CompanionConnectionStatus.ERROR ->
                     stringResource(Res.string.atem_status_error, state.errorMessage) to
-                        MaterialTheme.colorScheme.error
+                        AppTheme.colors.error
                 else ->
                     stringResource(Res.string.companion_satellite_status_disconnected) to
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        AppTheme.colors.onSurface.copy(alpha = 0.6f)
             }
-            Text(statusText, style = MaterialTheme.typography.bodySmall, color = statusColor)
+            Text(statusText, style = AppTheme.typography.caption, color = statusColor)
         }
     }
 }
@@ -498,13 +497,13 @@ private fun CompanionPlacements(
 ) {
     Text(
         stringResource(Res.string.companion_satellite_show_in),
-        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium)
+        style = AppTheme.typography.body.copy(fontWeight = FontWeight.Medium)
     )
     Spacer(Modifier.height(2.dp))
     Text(
         stringResource(Res.string.companion_satellite_companion_config_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
     )
     Spacer(Modifier.height(4.dp))
 

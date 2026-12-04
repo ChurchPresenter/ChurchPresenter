@@ -18,10 +18,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,6 +59,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Edits what a schedule row does when it goes live (`docs/SHOW_CONTROL.md`, Cue actions): a list of
@@ -94,17 +94,17 @@ internal fun RowActionsDialogContent(
 ) {
     var draft by remember(row.id, actions) { mutableStateOf(actions) }
     LaunchedEffect(Unit) { choices.onOpen() }
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
         Column(modifier = Modifier.padding(24.dp)) {
             Text(
                 stringResource(Res.string.row_actions_for, row.displayText),
-                style = MaterialTheme.typography.headlineSmall,
+                style = AppTheme.typography.headline,
             )
             Spacer(Modifier.padding(top = 4.dp))
             Text(
                 stringResource(Res.string.row_actions_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Spacer(Modifier.padding(top = 12.dp))
             HorizontalDivider()
@@ -149,7 +149,7 @@ internal fun ActionCards(
     onChange: (List<Action>) -> Unit,
 ) {
     if (actions.isEmpty()) {
-        Text(stringResource(Res.string.row_actions_empty), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(Res.string.row_actions_empty), style = AppTheme.typography.body)
     }
     actions.forEachIndexed { index, action ->
         RowActionCard(
@@ -201,14 +201,14 @@ private fun RowActionCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(rowActionCardTag(index))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f), AppShape(8.dp))
+            .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppShape(8.dp))
             .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "${index + 1}.  " + stringResource(action.kind?.label ?: Res.string.action_unknown),
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )

@@ -11,8 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +26,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun PropertyTextField(
@@ -153,8 +153,8 @@ fun PropertySlider(label: String, value: Float, min: Float, max: Float, onValueC
     Column {
         Text(
             label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
         SlimSlider(
             value = value,
@@ -179,8 +179,8 @@ fun PropertySliderWithInput(
     Column {
         Text(
             label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,

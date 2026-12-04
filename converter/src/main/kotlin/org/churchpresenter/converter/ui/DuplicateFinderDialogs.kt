@@ -20,11 +20,10 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -32,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.DialogWindow
@@ -51,6 +49,7 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.theme.AppTheme
 
 /** Confirms deleting the marked files. */
 @Composable
@@ -65,18 +64,18 @@ internal fun DuplicateFinderState.DuplicateDeleteConfirmDialog() {
                 if (keepFolder != null) {
                     Spacer(Modifier.height(4.dp))
                     Text(Strings.keepFolderPrefix(keepFolder!!.absolutePath),
-                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                        color = MaterialTheme.colorScheme.primary)
+                        style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                        color = AppTheme.colors.primary)
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(Strings.filesToDeleteLabel, style = MaterialTheme.typography.titleSmall)
+                Text(Strings.filesToDeleteLabel, style = AppTheme.typography.subtitle)
                 Spacer(Modifier.height(4.dp))
                 filesToDelete.take(10).forEach { f ->
-                    Text(f.name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    Text(f.name, style = AppTheme.typography.caption, color = AppTheme.colors.error)
                 }
                 if (filesToDelete.size > 10) {
                     Text(Strings.andNMore(filesToDelete.size - 10),
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
                 }
             }
         },
@@ -118,10 +117,10 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
                 Text("${pendingHomoglyphFiles.size} ${Strings.homoglyphDialogDescSuffix}")
                 Spacer(Modifier.height(8.dp))
                 Text(Strings.homoglyphDialogQuestion,
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 Text(Strings.homoglyphDialogNote,
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
             }
         },
         confirmButton = {
@@ -164,7 +163,7 @@ internal fun DuplicateFinderState.DuplicateCompareWindow() {
         state = rememberDialogState(size = DpSize(900.dp, 700.dp))
     ) {
         ConverterTheme {
-            Surface(modifier = Modifier.fillMaxSize()) {
+            Panel(modifier = Modifier.fillMaxSize()) {
                 Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
                     // Top bar: file selectors + delete buttons
                     Row(
@@ -172,8 +171,10 @@ internal fun DuplicateFinderState.DuplicateCompareWindow() {
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it }, Modifier.weight(1f))
-                        CompareFileColumn(cg, Strings.right, compareRight, compareLeft, { compareRight = it }, Modifier.weight(1f))
+                        CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it },
+                            Modifier.weight(1f))
+                        CompareFileColumn(cg, Strings.right, compareRight, compareLeft, { compareRight = it },
+                            Modifier.weight(1f))
                     }
 
                     Spacer(Modifier.height(8.dp))
@@ -206,7 +207,7 @@ private fun DuplicateFinderState.CompareFileColumn(
     modifier: Modifier,
 ) {
     Column(modifier = modifier) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label, style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)
         Dropdown(
             entries = cg.songs.mapIndexed { idx, song ->
                 MenuEntry.Item(idx.toString(), "${song.file.parentFile.name}/${song.file.name}", enabled = idx != other)
@@ -251,18 +252,18 @@ private fun CompareSectionSummary(leftSong: SongInfo, rightSong: SongInfo) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(modifier = Modifier.weight(1f)) {
             Text(Strings.sectionsLines(leftSong.sections.size, leftSong.lyricsText.lines().size),
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)
             if (leftMissing.isNotEmpty()) {
                 Text(Strings.missingPrefix(leftMissing.joinToString(", ")),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    style = AppTheme.typography.captionSmall, color = AppTheme.colors.error)
             }
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(Strings.sectionsLines(rightSong.sections.size, rightSong.lyricsText.lines().size),
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)
             if (rightMissing.isNotEmpty()) {
                 Text(Strings.missingPrefix(rightMissing.joinToString(", ")),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    style = AppTheme.typography.captionSmall, color = AppTheme.colors.error)
             }
         }
     }
@@ -273,18 +274,18 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
     // Side-by-side diff
     val diffRows = computeSideBySide(leftSong.lyricsText.lines(), rightSong.lyricsText.lines())
     val diffScrollV = rememberScrollState()
-    val monoStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace)
-    val addBg = Color(0xFF1B3A2A)
-    val delBg = Color(0xFF3A1B1B)
-    val emptyBg = MaterialTheme.colorScheme.surfaceContainerLow
-    val gutterColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-    val dividerColor = MaterialTheme.colorScheme.outlineVariant
+    val monoStyle = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily)
+    val addBg = AppTheme.colors.diffAddedFill
+    val delBg = AppTheme.colors.diffRemovedFill
+    val emptyBg = AppTheme.colors.surfaceContainerLow
+    val gutterColor = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
+    val dividerColor = AppTheme.colors.outlineVariant
 
     Box(
         modifier = modifier.fillMaxWidth()
             .clip(AppShape(6.dp))
             .border(1.dp, dividerColor, AppShape(6.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .background(AppTheme.colors.surfaceContainerLowest)
     ) {
         Column(modifier = Modifier.verticalScroll(diffScrollV)) {
             diffRows.forEach { row ->
@@ -296,8 +297,8 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
                         else -> Color.Transparent
                     }
                     val leftColor = when (row.leftType) {
-                        DiffType.DEL -> Color(0xFFE27E7E)
-                        else -> MaterialTheme.colorScheme.onSurface
+                        DiffType.DEL -> AppTheme.colors.diffRemovedInk
+                        else -> AppTheme.colors.onSurface
                     }
                     Row(
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -323,8 +324,8 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
                         else -> Color.Transparent
                     }
                     val rightColor = when (row.rightType) {
-                        DiffType.ADD -> Color(0xFF7EE2A8)
-                        else -> MaterialTheme.colorScheme.onSurface
+                        DiffType.ADD -> AppTheme.colors.diffAddedInk
+                        else -> AppTheme.colors.onSurface
                     }
                     Row(
                         modifier = Modifier.weight(1f).fillMaxHeight()

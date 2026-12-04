@@ -1,5 +1,10 @@
 package org.churchpresenter.hosanna.composables.progress
 
+import org.churchpresenter.theme.AppTheme
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
@@ -16,6 +21,7 @@ class CircularProgressScreenshotTest {
     @Test
     fun spinners() = hosannaComponent(section, "spinners") {
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
             ProgressSpinner()
             ProgressSpinner(size = ProgressSpinnerSize.Regular)
         }
@@ -34,6 +40,13 @@ class CircularProgressScreenshotTest {
             CircularProgress(1f, status = ProgressStatus.Finished)
             CircularProgress(0.4f, status = ProgressStatus.Failed)
             CircularProgress(0.4f, status = ProgressStatus.Paused)
+        }
+    }
+
+    @Test
+    fun onAccent() = hosannaComponent(section, "on_accent") {
+        Box(Modifier.background(AppTheme.colors.primary).padding(8.dp)) {
+            ProgressSpinner(size = ProgressSpinnerSize.Small, onAccent = true)
         }
     }
 }

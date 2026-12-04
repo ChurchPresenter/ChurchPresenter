@@ -11,8 +11,7 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +57,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 // The pills of the Schedule header's two rows -- each group of its toolbar, and the zoom pill --
 // drawn by ScheduleHeader in the order TOOLBAR_GROUPS gives them.
@@ -87,7 +87,7 @@ internal fun ScheduleZoomPill(
             buttonSize = 24.dp,
             iconSize = 13.dp,
             style = ToolbarKeyStyle.RAISED,
-            tint = MaterialTheme.colorScheme.onSurface,
+            tint = AppTheme.colors.onSurface,
         )
         val compactName = stringResource(Res.string.schedule_density_compact)
         val normalName = stringResource(Res.string.schedule_density_normal)
@@ -106,7 +106,7 @@ internal fun ScheduleZoomPill(
             listOf(compactName, normalName, detailedName).forEach { name ->
                 Text(
                     text = name,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     softWrap = false,
@@ -115,9 +115,9 @@ internal fun ScheduleZoomPill(
             }
             Text(
                 text = densityName,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 softWrap = false
             )
@@ -130,7 +130,7 @@ internal fun ScheduleZoomPill(
             buttonSize = 24.dp,
             iconSize = 13.dp,
             style = ToolbarKeyStyle.RAISED,
-            tint = MaterialTheme.colorScheme.onSurface,
+            tint = AppTheme.colors.onSurface,
         )
     }
 }
@@ -175,7 +175,7 @@ internal fun ScheduleFileButtons(
             text = stringResource(Res.string.menu_clear_schedule),
             onClick = onClearSchedule,
             enabled = canClear,
-            tint = MaterialTheme.colorScheme.error,
+            tint = AppTheme.colors.error,
             buttonSize = size.buttonSize,
             iconSize = size.iconSize,
         )
@@ -269,7 +269,7 @@ private fun ToolbarButton(
     enabled: Boolean = true,
     buttonSize: Dp = 26.dp,
     iconSize: Dp = 14.dp,
-    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    tint: Color = AppTheme.colors.onSurfaceVariant,
     style: ToolbarKeyStyle = ToolbarKeyStyle.FLAT,
 ) {
     ToolbarKey(

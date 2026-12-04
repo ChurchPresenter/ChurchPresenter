@@ -1,5 +1,7 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -35,9 +37,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -81,6 +81,7 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.theme.AppTheme
 
 /* The Presentation tab's body: the slide grid, or the loading, error and empty states, and the open files. */
 
@@ -103,7 +104,7 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface)
+                        .background(AppTheme.colors.surface)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -120,7 +121,7 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                         ) {
                             Text(
                                 f.nameWithoutExtension,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = openFill.ink,
                                 maxLines = 1
                             )
@@ -288,8 +289,8 @@ private fun PresentationTabScope.PresentationLoadingOrError(viewModel: Presentat
                             PresentationLoadError.RENDER_FAILED -> Res.string.presentation_error_render_failed
                         }
                     ),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.reading,
+                    color = AppTheme.colors.error,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 32.dp)
                 )
@@ -299,11 +300,11 @@ private fun PresentationTabScope.PresentationLoadingOrError(viewModel: Presentat
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                CircularProgressIndicator(modifier = Modifier.size(48.dp))
+                ProgressSpinner(size = ProgressSpinnerSize.Regular)
                 Text(
                     stringResource(Res.string.loading_slides),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    style = AppTheme.typography.reading,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                 )
             }
         }

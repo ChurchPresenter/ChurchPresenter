@@ -9,15 +9,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.content_announcements
 import org.churchpresenter.strings.generated.resources.content_bible_background
@@ -66,6 +64,7 @@ import org.churchpresenter.settings.withMedia
 import org.churchpresenter.settings.withSlide
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** One content switch: its caption, whether it is on, and how to write it onto a profile. */
 private class ContentSwitch(
@@ -328,8 +327,8 @@ private fun ContentSummary(
     ) {
         Text(
             summary,
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(1f).testTag(PROFILE_CONTENT_SUMMARY_TAG),
         )
         GroupCaptionAction(stringResource(Res.string.output_profile_show_all), onClick = {

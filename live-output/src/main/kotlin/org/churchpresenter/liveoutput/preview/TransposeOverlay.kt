@@ -9,13 +9,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_add
@@ -26,6 +24,7 @@ import org.churchpresenter.strings.generated.resources.song_transpose_up
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A Browser Source tile's musician transpose, drawn over its live preview: a step down, the
@@ -37,10 +36,10 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modifier = Modifier) {
-    val ink = Color.White
+    val ink = AppTheme.colors.shine
     Row(
         modifier = modifier
-            .background(Color.Black.copy(alpha = 0.6f), AppShape(4.dp))
+            .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppShape(4.dp))
             .padding(horizontal = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(1.dp),
@@ -55,7 +54,7 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
         Text(
             text = stringResource(Res.string.preview_transpose, if (steps > 0) "+$steps" else "$steps"),
             color = if (steps == 0) ink.copy(alpha = 0.6f) else ink,
-            fontSize = 9.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             modifier = Modifier
                 .clickable(enabled = steps != 0) { onStep(null) }
                 .padding(horizontal = 3.dp, vertical = 2.dp),

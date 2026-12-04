@@ -28,7 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clip
@@ -36,9 +36,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.TextUnit
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -70,6 +69,7 @@ import org.churchpresenter.strings.generated.resources.macro_builder_pick_step
 import org.churchpresenter.strings.generated.resources.macro_builder_step_header
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The step picked, to change, and the action library, to add one from. */
 @Composable
@@ -79,10 +79,10 @@ internal fun MacroBuilderAside(model: MacroBuilderModel, rows: List<ScheduleItem
     LaunchedEffect(Unit) { choices.onOpen() }
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer).padding(14.dp),
+        modifier = modifier.background(AppTheme.colors.surfaceContainer).padding(14.dp),
     ) {
         StepEditor(model, rows)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         MacroFieldLabel(stringResource(Res.string.macro_builder_library))
         Library(
             Modifier.weight(1f),
@@ -98,8 +98,8 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
     if (action == null) {
         Text(
             stringResource(Res.string.macro_builder_pick_step),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         return
     }
@@ -112,7 +112,7 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
         ))
         Text(
             stringResource(action.kind?.label ?: Res.string.action_unknown),
-            fontSize = 14.sp,
+            fontSize = AppTheme.typography.subtitle.fontSize,
             fontWeight = FontWeight.Bold,
         )
         val step = model.step
@@ -149,8 +149,8 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
         } else {
             Text(
                 stringResource(Res.string.macro_builder_no_fields),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         StandardButton(
@@ -183,7 +183,7 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
                 title = stringResource(group.title),
                 count = kinds.size.toString(),
                 ink = groupInk(group),
-                fontSize = 10.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 letterSpacing = 0.6.sp,
                 modifier = Modifier.height(GROUP_HEADER_HEIGHT),
             )
@@ -249,7 +249,8 @@ private fun FoldHeader(
             color = ink,
             modifier = Modifier.weight(1f),
         )
-        Text(count, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.outline)
+        Text(count, fontSize = AppTheme.typography.overline.fontSize, fontWeight = FontWeight.SemiBold,
+            color = AppTheme.colors.outline)
     }
 }
 

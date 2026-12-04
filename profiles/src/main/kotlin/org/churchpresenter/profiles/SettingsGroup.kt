@@ -22,9 +22,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -50,6 +49,7 @@ import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val CARD_RADIUS = 10.dp
 private val GROUP_GAP = 16.dp
@@ -230,7 +230,7 @@ private fun FoldableCaption(
                 if (folded) Res.string.profile_group_open else Res.string.profile_group_fold,
             ),
             modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = AppTheme.colors.onSurfaceVariant,
         )
         GroupCaption(caption, Modifier.weight(1f))
         end()
@@ -242,8 +242,8 @@ private fun FoldableCaption(
 private fun GroupSummary(text: String) {
     Text(
         text,
-        fontSize = 12.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = AppTheme.typography.caption.fontSize,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -261,10 +261,10 @@ private class CardBounds {
 internal fun GroupCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = 10.sp,
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 1.2.sp,
-        color = MaterialTheme.colorScheme.tertiary,
+        color = AppTheme.colors.tertiary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
@@ -288,7 +288,8 @@ internal fun GroupCaptionAction(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
-        Text(label, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
+            maxLines = 1)
     }
 }
 
@@ -363,13 +364,13 @@ internal fun SettingsRowBody(
                     Column {
                         Text(
                             text = label,
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            fontSize = AppTheme.typography.label.fontSize,
+                            color = AppTheme.colors.onSurface,
                         )
                         if (!sub.isNullOrBlank()) {
                             Text(
                                 text = sub,
-                                fontSize = 11.sp,
+                                fontSize = AppTheme.typography.captionSmall.fontSize,
                                 lineHeight = 14.sp,
                                 color = palette.faintText,
                             )

@@ -12,8 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PriorityHigh
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -30,7 +29,6 @@ import org.churchpresenter.songlibrary.generated.resources.compare_single_langua
 import org.churchpresenter.songlibrary.generated.resources.compare_translations
 import org.churchpresenter.songlibrary.generated.resources.compare_translations_mismatch
 import org.churchpresenter.songlibrary.TranslationProblems
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.sin
@@ -43,6 +41,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_swap
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.graphics.painter.Painter
+import org.churchpresenter.theme.AppTheme
 
 // The small controls on a song row: its buttons, and the mark that flags a translation problem.
 
@@ -102,7 +101,7 @@ private fun SirenIcon(description: String) {
     val red = cycle < HALF
     // How far into its own flash each colour is: up to full brightness and back down.
     val flash = sin((cycle % HALF) / HALF * PI).toFloat()
-    val color = if (red) MaterialTheme.colorScheme.error else MaterialTheme.semantic.info
+    val color = if (red) AppTheme.colors.error else AppTheme.colors.info
     Box(Modifier.size(PROBLEM_WIDTH), contentAlignment = Alignment.Center) {
         Box(Modifier.matchParentSize().clip(CircleShape).background(color.copy(alpha = GLOW_ALPHA * flash)))
         Icon(

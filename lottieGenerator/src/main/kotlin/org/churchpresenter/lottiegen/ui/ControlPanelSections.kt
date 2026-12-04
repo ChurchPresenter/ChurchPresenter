@@ -11,7 +11,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
@@ -27,14 +26,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.model.CANVAS_PRESETS
 import org.churchpresenter.lottiegen.model.StyleCatalog
@@ -51,6 +49,8 @@ import org.churchpresenter.lottiegen.ui.components.SegmentedButtons
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import javax.swing.SwingUtilities
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun CanvasSection(viewModel: LottieGenState) {
@@ -94,7 +94,7 @@ private val MENU_THUMB_WIDTH = 104.dp
 private val MENU_THUMB_HEIGHT = 36.dp
 private val FIELD_THUMB_WIDTH = 40.dp
 private val FIELD_THUMB_HEIGHT = 16.dp
-private val THUMB_SHAPE = RoundedCornerShape(4.dp)
+private val THUMB_SHAPE = DefaultAppShapes.xs
 private const val LOGO_NONE_KEY = "none"
 private const val LOGO_IMPORT_KEY = "import"
 private const val LOGO_KEY_PREFIX = "logo:"
@@ -369,7 +369,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
 
         if (viewModel.presets.isEmpty()) {
             Box(Modifier.fillMaxWidth().padding(vertical = 7.dp), contentAlignment = Alignment.Center) {
-                Text(Strings.noPresets, fontSize = 12.sp, color = Tokens.UnitText)
+                Text(Strings.noPresets, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.UnitText)
             }
         } else {
             viewModel.presets.forEachIndexed { i, preset ->
@@ -379,11 +379,12 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(preset.name, fontSize = 12.sp, color = Tokens.PrimaryText, maxLines = 1)
+                        Text(preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,
+                            maxLines = 1)
                         Text(
                             "${preset.config.canvasW}×${preset.config.canvasH} · " +
                                 StyleCatalog.labelFor(preset.config.style),
-                            fontSize = 10.sp,
+                            fontSize = AppTheme.typography.overline.fontSize,
                             color = Tokens.UnitText,
                             maxLines = 1
                         )

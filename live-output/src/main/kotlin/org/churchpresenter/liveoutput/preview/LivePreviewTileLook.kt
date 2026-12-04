@@ -1,6 +1,5 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
 import org.churchpresenter.strings.generated.resources.full_screen
@@ -24,6 +23,7 @@ import org.churchpresenter.settings.withOmtOutput
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.OutputKind
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The settings change that points output [screenIndex] of [outputKind] at profile [pickedId]. */
 internal fun withPreviewProfile(
@@ -89,8 +89,6 @@ internal fun previewCrossfadeMs(outputSettings: AppSettings): Int {
  */
 internal enum class BusRole { PREVIEW, PROGRAM }
 
-private val PREVIEW_BUS_GREEN = Color(0xFF00C853)
-
 /** How thick a tile's frame is while preview mode is on. */
 internal val BUS_BORDER_WIDTH = 3.dp
 
@@ -102,10 +100,10 @@ internal val BUS_BORDER_WIDTH = 3.dp
 internal fun previewBorderColor(isLive: Boolean, role: BusRole? = null): Color {
     val borderColor by animateColorAsState(
         targetValue = when {
-            role == BusRole.PREVIEW -> PREVIEW_BUS_GREEN
-            role == BusRole.PROGRAM -> Color.Red
-            isLive -> Color.Red.copy(alpha = 0.85f)
-            else -> MaterialTheme.colorScheme.outlineVariant
+            role == BusRole.PREVIEW -> AppTheme.colors.tallyPreview
+            role == BusRole.PROGRAM -> AppTheme.colors.tallyProgram
+            isLive -> AppTheme.colors.tallyProgram.copy(alpha = 0.85f)
+            else -> AppTheme.colors.outlineVariant
         },
         animationSpec = tween(300),
         label = "border_color"

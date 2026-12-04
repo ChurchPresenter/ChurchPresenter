@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -17,9 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,6 +76,7 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_title_edi
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The playlists screens can play, and the Add menu that makes them. */
 @Composable
@@ -91,16 +90,16 @@ internal fun SignageFolderPanel(state: SignageFolderState, actions: FolderAction
         state.copying.forEach { name ->
             Text(
                 stringResource(Res.string.signage_copying, name),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp),
             )
         }
         state.copyFailed?.let { name ->
             Text(
                 stringResource(Res.string.signage_copy_failed, name),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error,
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp),
             )
         }
@@ -122,8 +121,8 @@ private fun PlaylistList(state: SignageFolderState, actions: FolderActions, modi
         if (message != null) {
             Text(
                 message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(16.dp),
             )
             return@Column
@@ -291,8 +290,8 @@ private fun PlaylistText(playlist: PlaylistSummary, modifier: Modifier) {
         PlaylistName(playlist.name, beside = playlist.detail.takeIf { folder && !playlist.missing })
         Text(
             meta,
-            style = MaterialTheme.typography.bodySmall,
-            color = with(MaterialTheme.colorScheme) { if (playlist.missing) error else onSurfaceVariant },
+            style = AppTheme.typography.caption,
+            color = with(AppTheme.colors) { if (playlist.missing) error else onSurfaceVariant },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -305,7 +304,7 @@ private fun PlaylistName(name: String, beside: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             name,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -315,8 +314,8 @@ private fun PlaylistName(name: String, beside: String? = null) {
             Spacer(Modifier.width(8.dp))
             Text(
                 beside,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.outline,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.outline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -361,8 +360,8 @@ private fun SlideshowText(
         PlaylistName(playlist.name)
         Text(
             line,
-            style = MaterialTheme.typography.bodySmall,
-            color = with(MaterialTheme.colorScheme) { if (failure != null && !picking) error else onSurfaceVariant },
+            style = AppTheme.typography.caption,
+            color = with(AppTheme.colors) { if (failure != null && !picking) error else onSurfaceVariant },
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -376,21 +375,12 @@ private fun SlideshowText(
  */
 @Composable
 private fun PickBar(progress: SmugMugProgress?) {
-    val modifier = Modifier.padding(top = 5.dp, end = 8.dp).fillMaxWidth().height(3.dp)
     val share = progress?.takeIf { it.total > 0 }?.let { it.done.toFloat() / it.total }
-    val colour = MaterialTheme.colorScheme.primary
-    val track = MaterialTheme.colorScheme.onSurface.copy(alpha = TRACK_ALPHA)
-    if (share == null) {
-        LinearProgressIndicator(modifier = modifier, color = colour, trackColor = track)
-    } else {
-        LinearProgressIndicator(
-            progress = { share },
-            modifier = modifier,
-            color = colour,
-            trackColor = track,
-            drawStopIndicator = {},
-        )
-    }
+    LinearProgress(
+        progress = share,
+        modifier = Modifier.padding(top = 5.dp, end = 8.dp).fillMaxWidth(),
+        thin = true,
+    )
 }
 
 /** [ms] as a time of day, or a date and time when it was not today by [clock]. */
@@ -433,7 +423,6 @@ private fun rememberLocate(state: SignageFolderState, actions: FolderActions): (
 }
 
 private const val SECONDS_PER_MINUTE = 60
-private const val TRACK_ALPHA = 0.1f
 
 /**
  * What a touchscreen page's screen may play while nobody uses it: any entry but a rotation, another

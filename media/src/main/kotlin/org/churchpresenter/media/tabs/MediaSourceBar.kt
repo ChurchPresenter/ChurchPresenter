@@ -5,6 +5,7 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -22,9 +23,6 @@ import androidx.compose.runtime.remember
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,9 +35,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as lazyItems
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.media.MediaOutput
 import androidx.compose.runtime.getValue
@@ -49,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -84,6 +79,7 @@ import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /** The top card: the source bar, the recent files, and the playback controls. */
 @Composable
@@ -122,7 +118,7 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
             onValueChange = { selectedSourceType = it },
             buttonWidth = 90.dp,
             buttonHeight = 32.dp,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize
+            fontSize = AppTheme.typography.captionSmall.fontSize
         )
 
         when (selectedSourceType) {
@@ -193,10 +189,10 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
     Text(
         text = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL) viewModel.mediaTitle
                else stringResource(Res.string.media_no_source),
-        style = MaterialTheme.typography.bodySmall,
+        style = AppTheme.typography.caption,
         color = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL)
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                    AppTheme.colors.onSurface.copy(alpha = 0.75f)
+                else AppTheme.colors.onSurface.copy(alpha = 0.4f),
         modifier = modifier,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
@@ -233,8 +229,8 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
         if (viewModel.isLoaded) {
             Text(
                 text = stringResource(Res.string.media_now_playing),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = AppTheme.colors.primary
             )
         }
         if (onSavePreset != null) {
@@ -287,8 +283,8 @@ private fun MediaTabScope.SetAsBackgroundButton(
             tooltipText = stringResource(Res.string.set_as_background),
             painter = painterResource(IconRes.drawable.ic_layer_image),
             enabled = canBeBackground,
-            containerColor = MaterialTheme.colorScheme.tertiary,
-            contentColor = MaterialTheme.colorScheme.onTertiary,
+            containerColor = AppTheme.colors.tertiary,
+            contentColor = AppTheme.colors.onTertiary,
             modifier = Modifier.testTag(MEDIA_SET_AS_BACKGROUND_TAG),
         )
         ContextMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -323,29 +319,10 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
         ) {
             Text(
                 stringResource(Res.string.recent),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
-            TooltipArea(
-                tooltip = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.inverseSurface,
-                        shape = MaterialTheme.shapes.extraSmall,
-                        tonalElevation = 4.dp,
-                    ) {
-                        Text(
-                            stringResource(Res.string.clear_recents),
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomCenter,
-                    offset = DpOffset(0.dp, 4.dp),
-                )
-            ) {
+            Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.clear),

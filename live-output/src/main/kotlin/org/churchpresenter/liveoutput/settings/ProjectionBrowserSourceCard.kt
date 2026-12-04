@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import org.churchpresenter.hosanna.composables.field.MenuItem
@@ -20,15 +21,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,6 +65,7 @@ import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -97,8 +91,8 @@ internal fun BrowserSourceOutputsCard(
 SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
     Text(
         text = stringResource(Res.string.browser_source_outputs_help),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant
     )
     Spacer(modifier = Modifier.height(8.dp))
 
@@ -111,7 +105,7 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f), AppShape(4.dp))
+                .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppShape(4.dp))
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -202,12 +196,7 @@ private fun BrowserSourceHeaderRow(
                 onCheckedChange = { checked -> update(output.copy(browserSourceEnabled = checked)) },
                 label = stringResource(Res.string.browser_source_enabled),
             )
-        @OptIn(ExperimentalMaterial3Api::class)
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { PlainTooltip { Text(stringResource(Res.string.browser_source_name_tooltip)) } },
-            state = rememberTooltipState()
-        ) {
+        Tooltip(text = stringResource(Res.string.browser_source_name_tooltip)) {
             TextField(
                 value = output.browserSourceName,
                 onValueChange = { name ->
@@ -221,9 +210,9 @@ private fun BrowserSourceHeaderRow(
             if (overlayUrl != null) {
                 Text(
                     text = overlayUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    fontFamily = AppTheme.typography.code.fontFamily,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -302,7 +291,6 @@ private fun BrowserSourceOptions(
     val contentLabelHeight = OPTION_LABEL_HEIGHT
     Row(verticalAlignment = Alignment.Top) {
         Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            @OptIn(ExperimentalMaterial3Api::class)
             Column(
                 modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -313,8 +301,8 @@ private fun BrowserSourceOptions(
                 ) {
                     Text(
                         text = stringResource(Res.string.output_profile_picker_tooltip),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.primary,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -358,8 +346,8 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
         ) {
             Text(
                 text = stringResource(Res.string.browser_source_fps),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -394,7 +382,6 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
 private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit) {
     val langDropdownWidth = OPTION_CELL_WIDTH
     val contentLabelHeight = OPTION_LABEL_HEIGHT
-    @OptIn(ExperimentalMaterial3Api::class)
     Column(
         modifier = Modifier.width(langDropdownWidth),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -405,22 +392,14 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
         ) {
             Text(
                 text = stringResource(Res.string.browser_source_require_api_key),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                TooltipAnchorPosition.Above
-            ),
-            tooltip = {
-                PlainTooltip { Text(stringResource(Res.string.browser_source_uses_server_api_key)) }
-            },
-            state = rememberTooltipState()
-        ) {
+        Tooltip(text = stringResource(Res.string.browser_source_uses_server_api_key)) {
             CheckboxControl(
                 checked = output.browserSourceApiKeyRequired,
                 onCheckedChange = { checked ->

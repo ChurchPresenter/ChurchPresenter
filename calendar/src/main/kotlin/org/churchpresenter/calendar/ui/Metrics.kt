@@ -1,25 +1,24 @@
 package org.churchpresenter.calendar.ui
 
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The window's metrics and type, taken from the design it was drawn from.
  *
  * Here rather than inline at each call site so the sizes are stated once and the screens read as
- * layout. **Colors are deliberately absent** — those come from `MaterialTheme.colorScheme` and
+ * layout. **Colors are deliberately absent** — those come from `AppTheme.colors` and
  * `:theme`'s semantic roles, so the window follows all nine themes; the design's own palette is a
  * single dark one and is not reproduced.
  *
- * The numbers are the design's, kept as `dp`/`sp` at the values it specifies (a 10.5px label stays
- * 10.5.sp) rather than rounded to a scale, because the panes are dense and rounding them drifts the
- * whole column.
+ * The numbers are the design's, kept as `dp` at the values it specifies rather than rounded to a
+ * scale, because the panes are dense and rounding them drifts the whole column.
  */
 object CalendarMetrics {
     /** The month pane: `clamp(232px, 21%, 296px)` in the design. */
@@ -80,8 +79,8 @@ object SheetMetrics {
 @Composable
 @ReadOnlyComposable
 fun overlineStyle(letterSpacingEm: Float = OVERLINE_TRACKING): TextStyle =
-    MaterialTheme.typography.labelSmall.copy(
-        fontSize = 10.sp,
+    AppTheme.typography.captionSmall.copy(
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (10 * letterSpacingEm).sp,
     )
@@ -90,8 +89,8 @@ fun overlineStyle(letterSpacingEm: Float = OVERLINE_TRACKING): TextStyle =
 @Composable
 @ReadOnlyComposable
 fun weekdayStyle(): TextStyle =
-    MaterialTheme.typography.labelSmall.copy(
-        fontSize = 9.sp,
+    AppTheme.typography.captionSmall.copy(
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.45.sp,
     )

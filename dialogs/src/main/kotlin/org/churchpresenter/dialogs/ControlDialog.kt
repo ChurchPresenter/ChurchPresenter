@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,11 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +52,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** What the MIDI & OSC dialog shows: how the ports stand, the devices there are, and the schedule's rows. */
 class ControlPanelData(
@@ -120,25 +120,25 @@ internal fun ControlDialogContent(
 ) {
     var tab by remember { mutableStateOf(ControlTab.PORTS) }
     var draft by remember(settings) { mutableStateOf(settings) }
-    Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
         Column(modifier = Modifier.padding(24.dp)) {
-            Text(stringResource(Res.string.control_title), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(Res.string.control_title), style = AppTheme.typography.headline)
             Spacer(Modifier.padding(top = 4.dp))
             Text(
                 stringResource(Res.string.control_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Spacer(Modifier.padding(top = 12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ControlTab.entries.forEach { entry ->
                     FilterChip(
+                        label = stringResource(entry.label),
                         selected = tab == entry,
-                        onClick = {
+                        onSelectedChange = {
                             actions.onCancelLearn()
                             tab = entry
                         },
-                        label = { Text(stringResource(entry.label)) },
                         modifier = Modifier.testTag(controlTabTag(entry.name)),
                     )
                 }
@@ -236,11 +236,11 @@ private fun PortRow(state: PortState, fields: @Composable () -> Unit) {
                     PortState.FAILED -> Res.string.control_state_failed
                 },
             ),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = if (state == PortState.FAILED) {
-                MaterialTheme.colorScheme.error
+                AppTheme.colors.error
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                AppTheme.colors.onSurfaceVariant
             },
         )
     }

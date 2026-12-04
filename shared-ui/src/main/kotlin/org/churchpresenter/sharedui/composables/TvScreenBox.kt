@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 private const val LIGHT_THEME_BEZEL_COLOR = 0xFF2B2B2B
 private const val DARK_THEME_BEZEL_COLOR = 0xFF585858
@@ -71,7 +71,7 @@ fun tvScreenBoxWidthFor(totalHeight: Dp, screenAspectRatio: Float): Dp =
  */
 @Composable
 private fun defaultBezelColor(): Color = Color(
-    if (MaterialTheme.colorScheme.surface.luminance() < DARK_SURFACE_LUMINANCE) DARK_THEME_BEZEL_COLOR
+    if (AppTheme.colors.surface.luminance() < DARK_SURFACE_LUMINANCE) DARK_THEME_BEZEL_COLOR
     else LIGHT_THEME_BEZEL_COLOR
 )
 
@@ -112,7 +112,7 @@ fun TvScreenBox(
                 // from the screen inside it, so the column has to wrap rather than divide.
                 .then(if (screenAspectRatio == null) Modifier.weight(1f) else Modifier)
                 .background(bezelColor, AppShape(BEZEL_RADIUS))
-                .border(1.dp, MaterialTheme.colorScheme.outline, AppShape(BEZEL_RADIUS))
+                .border(1.dp, AppTheme.colors.outline, AppShape(BEZEL_RADIUS))
                 .padding(BEZEL_PADDING)
         ) {
             Box(
@@ -123,7 +123,7 @@ fun TvScreenBox(
                         else Modifier.aspectRatio(screenAspectRatio)
                     )
                     .background(screenColor, AppShape(SCREEN_RADIUS))
-                    .border(1.dp, Color.Black.copy(alpha = 0.4f), AppShape(SCREEN_RADIUS)),
+                    .border(1.dp, AppTheme.colors.projector.copy(alpha = 0.4f), AppShape(SCREEN_RADIUS)),
                 contentAlignment = Alignment.Center,
                 content = content
             )

@@ -12,11 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +52,7 @@ import org.churchpresenter.settings.operatorSongSettings
 import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The Background button's slot: the app draws `:profiles`' `SongBackgroundButton` in it. */
 typealias SongBackgroundButtonSlot = @Composable (SongBackgroundButtonState) -> Unit
@@ -194,9 +194,9 @@ fun EditSongContent(
     }
 
     AppWindowRoot(theme = theme) {
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = AppTheme.colors.background
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 EditSongMetadata(
@@ -207,7 +207,7 @@ fun EditSongContent(
                     isVisible = isVisible,
                     isDuplicate = isDuplicate,
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
 
                 // ── Body: editor on the left, the song as the band reads it on the right ────
                 Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -228,15 +228,15 @@ fun EditSongContent(
                         },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
-                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    VerticalDivider(color = AppTheme.colors.outlineVariant)
                     EditSongOrderColumn(state, sections)
-                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    VerticalDivider(color = AppTheme.colors.outlineVariant)
                     EditSongRightPane(state, sections, showChords, appSettings)
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 EditSongComments(notes = state.notes, onNotesChange = { state.notes = it })
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
 
                 EditSongFooter(
                     stats = rememberSongStats(state.paneValue.text),
@@ -350,7 +350,7 @@ private fun EditSongFooter(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(AppTheme.colors.surfaceContainerLow)
             .height(58.dp)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -360,8 +360,8 @@ private fun EditSongFooter(
         val typical = typicalSeconds?.let { stringResource(Res.string.song_typical_live, formatDuration(it)) }
         Text(
             text = listOfNotNull(counts, typical).joinToString(" · "),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
         StandardButton(

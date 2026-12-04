@@ -7,10 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -46,6 +45,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import androidx.compose.foundation.layout.width
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The temp-file suffix for a downloaded installer, inferred from the release asset's URL so the
@@ -211,9 +211,9 @@ internal fun UpdateAvailableContent(
 ) {
     val updateInfo = (result as? UpdateCheckResult.Available)?.info
 
-    Surface(
+    Panel(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.surface
+        color = AppTheme.colors.surface
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             if (updateInfo != null) {
@@ -233,7 +233,7 @@ internal fun UpdateAvailableContent(
                 ) {
                     Text(
                         text = stringResource(Res.string.update_dialog_check_interval),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = AppTheme.typography.body,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
                     )
@@ -245,7 +245,7 @@ internal fun UpdateAvailableContent(
             }
             HorizontalDivider(
                 modifier = Modifier.padding(top = 12.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
+                color = AppTheme.colors.outlineVariant,
             )
 
             if (updateInfo != null) {

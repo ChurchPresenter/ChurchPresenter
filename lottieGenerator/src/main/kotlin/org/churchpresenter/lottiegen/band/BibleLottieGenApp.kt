@@ -7,8 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -32,6 +31,7 @@ import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.band.ui.OwnColorField
 import java.awt.Cursor
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 /** A font picker a host lends the generator: the current family, where a pick goes, and the field's modifier. */
 typealias BandFontPicker = @Composable (value: String, onValueChange: (String) -> Unit, modifier: Modifier) -> Unit
@@ -82,7 +82,7 @@ fun BibleLottieGenApp(
     val viewModel = remember(scope) { BibleLottieGenViewModel(scope, outputDir, onFileSaved, seed) }
 
     val content: @Composable () -> Unit = {
-        Surface(modifier = Modifier.fillMaxSize(), color = Tokens.AppBg) {
+        Panel(modifier = Modifier.fillMaxSize(), color = Tokens.AppBg) {
             var controlPanelWidth by remember { mutableStateOf(DEFAULT_PANEL_WIDTH) }
             val density = LocalDensity.current
             Row(modifier = Modifier.fillMaxSize()) {
@@ -111,7 +111,7 @@ fun BibleLottieGenApp(
     }
     if (embedded) {
         // The host's own scheme, so the window is in whichever of the app's themes is on.
-        ProvideLottieGenPalette(paletteFrom(MaterialTheme.colorScheme)) { themed() }
+        ProvideLottieGenPalette(paletteFrom(AppTheme.colors.materialScheme)) { themed() }
     } else {
         LottieGenTheme { themed() }
     }

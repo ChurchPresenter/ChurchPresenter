@@ -1,13 +1,13 @@
 package org.churchpresenter.signage.tab
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.signage.core.BlockAction
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_cannot_play
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The links [plan] asks a screen to play that its player cannot, by name. The manifest leaves them
@@ -39,7 +39,7 @@ internal fun UnplayableLine(row: ScreenRowState) {
     if (names.isEmpty()) return
     Text(
         stringResource(Res.string.signage_cannot_play, names.joinToString()),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.error,
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.error,
     )
 }

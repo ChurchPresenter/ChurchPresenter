@@ -8,9 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +35,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Toolbar project actions (New/Open/Save/Save As/Export) plus the dialogs they open —
@@ -272,8 +272,8 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                 if (files.isEmpty()) {
                     Text(
                         Strings.editorNoProjects,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
                 for (file in files) {
@@ -288,7 +288,7 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                     ) {
                         Text(
                             file.nameWithoutExtension,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = AppTheme.typography.body,
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(
@@ -384,26 +384,26 @@ private fun ExportDialog(
                         EditorStrings.exportLabelPreview(
                             EditorStrings.styleLabelFormat(state.spec.id.trim(), state.spec.name.trim())
                         ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.primary
                     )
                 }
                 StyleCatalog.entries.firstOrNull { it.id == state.spec.id.trim() }?.let { taken ->
                     Text(
                         EditorStrings.exportReplaces(taken.label),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.tertiary
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.tertiary
                     )
                 }
                 Text(
                     Strings.editorExportRegistered,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.captionStrong,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
                 Text(
                     StyleCatalog.entries.joinToString("\n") { it.label },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
                 for (issue in issues) {
                     Text(
@@ -412,8 +412,8 @@ private fun ExportDialog(
                             ExportIssue.NO_ELEMENTS -> Strings.editorExportErrNoElements
                             ExportIssue.BAD_KEYFRAMES -> Strings.editorExportErrKeyframes
                         },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.error
                     )
                 }
             }

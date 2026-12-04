@@ -22,9 +22,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -43,9 +42,9 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_drag_dots
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.theme.isDarkScheme
 import org.churchpresenter.sharedui.utils.Utils
 import androidx.compose.ui.graphics.lerp
+import org.churchpresenter.theme.AppTheme
 
 /** The grip a row is dragged by, and the chip naming what kind of row it is -- or its [thumbnail]. */
 @Composable
@@ -68,7 +67,7 @@ internal fun ScheduleRowDragHandle(
             Icon(
                 painter = painterResource(IconRes.drawable.ic_drag_dots),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
                 modifier = Modifier
                     .width(4.dp)
                     .height(16.dp)
@@ -134,8 +133,8 @@ private fun ScheduleRowThumbnail(
             .testTag(SCHEDULE_ROW_THUMBNAIL_TAG)
             .size(width, width / THUMBNAIL_ASPECT)
             .clip(AppShape(5.dp))
-            .background(Color.Black)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), AppShape(5.dp))
+            .background(AppTheme.colors.projector)
+            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppShape(5.dp))
     ) {
         Image(
             bitmap = thumbnail,
@@ -205,7 +204,7 @@ internal fun ScheduleRowTitle(
                 if (isSection) {
                     Text(
                         text = item.displayText,
-                        style = MaterialTheme.typography.labelLarge,
+                        style = AppTheme.typography.label,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.sp,
                         color = look.sectionText,
@@ -282,21 +281,21 @@ internal fun scheduleRowColors(item: ScheduleItem, isSelected: Boolean, isLive: 
         isSection -> Utils.parseHexColor(item.backgroundColor)
         // Tinted toward the accent, and opaque so the raised gradient still reads.
         isSelected -> lerp(
-            MaterialTheme.colorScheme.surfaceContainer,
-            MaterialTheme.colorScheme.primary,
-            if (isDarkScheme(MaterialTheme.colorScheme)) SELECTED_CARD_TINT_DARK else SELECTED_CARD_TINT_LIGHT,
+            AppTheme.colors.surfaceContainer,
+            AppTheme.colors.primary,
+            if (AppTheme.colors.isDark) SELECTED_CARD_TINT_DARK else SELECTED_CARD_TINT_LIGHT,
         )
-        else -> MaterialTheme.colorScheme.surfaceContainer
+        else -> AppTheme.colors.surfaceContainer
     }
 
     val sectionText = if (isSection) Utils.ensureContrast(sectionAccent, cardBg, minRatio = 7.0) else sectionAccent
     val cardBorder = when {
-        isLive -> MaterialTheme.colorScheme.error.copy(alpha = LIVE_BORDER_ALPHA)
+        isLive -> AppTheme.colors.error.copy(alpha = LIVE_BORDER_ALPHA)
         isSection -> sectionAccent.copy(alpha = 0.35f)
-        else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        else -> AppTheme.colors.outlineVariant.copy(alpha = 0.5f)
     }
     val leftAccent = when {
-        isLive -> MaterialTheme.colorScheme.error
+        isLive -> AppTheme.colors.error
         isSection -> sectionAccent
         else -> Color.Transparent
     }

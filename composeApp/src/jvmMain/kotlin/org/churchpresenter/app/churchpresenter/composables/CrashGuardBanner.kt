@@ -6,9 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +22,7 @@ import org.churchpresenter.strings.generated.resources.crash_video_bg_dismiss
 import org.churchpresenter.strings.generated.resources.crash_video_bg_reenable
 import org.churchpresenter.diagnostics.CrashReporter
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val BANNER_HORIZONTAL_PADDING = 16.dp
 private val BANNER_VERTICAL_PADDING = 8.dp
@@ -58,10 +58,10 @@ fun CrashGuardBanner(
     var showBanner by remember { mutableStateOf(true) }
     if (!showBanner) return
 
-    Surface(
+    Panel(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        color = AppTheme.colors.errorContainer,
+        contentColor = AppTheme.colors.onErrorContainer,
         tonalElevation = BANNER_ELEVATION,
     ) {
         Row(
@@ -74,7 +74,7 @@ fun CrashGuardBanner(
         ) {
             Text(
                 text = stringResource(Res.string.crash_video_bg_banner, consecutiveCrashes),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 modifier = Modifier.weight(1f),
             )
             StandardButton(

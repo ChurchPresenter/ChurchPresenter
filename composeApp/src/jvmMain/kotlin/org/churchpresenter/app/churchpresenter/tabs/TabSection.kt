@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter.tabs
 
+import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -18,18 +19,13 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.composables.LabeledTab
-import org.churchpresenter.app.churchpresenter.composables.LabeledTabIndicator
-import org.churchpresenter.app.churchpresenter.composables.labeledTabMinWidth
 import org.churchpresenter.app.churchpresenter.composables.TabStripBackArrow
 import org.churchpresenter.app.churchpresenter.composables.TabStripForwardArrow
 import org.churchpresenter.settings.TabLabelMargin
@@ -39,6 +35,7 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.models.labelRes
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun TabSection(
@@ -57,17 +54,7 @@ fun TabSection(
     ) {
         TabStripBackArrow(scrollState)
 
-        PrimaryScrollableTabRow(
-            selectedTabIndex = selectedTabIndex,
-            modifier = Modifier.weight(1f),
-            scrollState = scrollState,
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            edgePadding = 0.dp,
-            minTabWidth = labeledTabMinWidth(labelStyle, labelMargin),
-            indicator = { LabeledTabIndicator(selectedTabIndex) },
-            divider = {},
-        ) {
+        ScrollableTabStrip(scrollState, Modifier.weight(1f)) {
             visibleTabs.forEachIndexed { index, tab ->
                 val selected = selectedTabIndex == index
                 LabeledTab(
@@ -78,13 +65,13 @@ fun TabSection(
                     labelMargin = labelMargin,
                     onClick = { onTabSelected.invoke(index) },
                     modifier = Modifier.guideTarget(GuideTargets.mainTab(tab)),
-                    textStyle = MaterialTheme.typography.titleSmall.copy(
+                    textStyle = AppTheme.typography.subtitle.copy(
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                     ),
                     color = if (selected)
-                        MaterialTheme.colorScheme.onSurface
+                        AppTheme.colors.onSurface
                     else
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
+                        AppTheme.colors.onSurface.copy(alpha = 0.52f),
                 )
             }
         }

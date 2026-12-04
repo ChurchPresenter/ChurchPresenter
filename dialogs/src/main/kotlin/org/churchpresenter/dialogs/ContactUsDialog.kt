@@ -10,10 +10,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +47,7 @@ import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.theme.AppTheme
 
 private const val SENT_CONFIRMATION_MS = 1500L
 
@@ -215,15 +215,15 @@ fun ContactUsDialogContent(
     // Same reason as openUrl: a test watches the copy instead of taking the real clipboard.
     copyText: (String) -> Unit = { SystemClipboard.copy(it) }
 ) {
-        Surface(
+        Panel(
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.surface
+            color = AppTheme.colors.surface
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(24.dp)) {
                 Text(
                     text = stringResource(Res.string.contact_us_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    style = AppTheme.typography.headline,
+                    color = AppTheme.colors.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -298,8 +298,8 @@ fun ContactUsDialogContent(
 private fun FieldLabel(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant
     )
 }
 

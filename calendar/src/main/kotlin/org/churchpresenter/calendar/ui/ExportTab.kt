@@ -11,9 +11,8 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -54,6 +53,7 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.theme.AppTheme
 
 private val LOGO_PREVIEW = 44.dp
 private val TEXT_FIELD = 300.dp
@@ -67,8 +67,9 @@ internal fun ExportTab(
 ) {
     Text(
         text = stringResource(Res.string.calendar_export_note),
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 16.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
+            lineHeight = 16.sp),
+        color = AppTheme.colors.onSurfaceVariant,
     )
     LogoRow(settings.logoPath, onChooseLogo, onRemove = { onChange(settings.copy(logoPath = "")) })
     TextRow(
@@ -85,8 +86,9 @@ internal fun ExportTab(
     SheetOverline(stringResource(Res.string.calendar_export_public_heading), Modifier)
     Text(
         text = stringResource(Res.string.calendar_export_public_note),
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 16.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
+            lineHeight = 16.sp),
+        color = AppTheme.colors.onSurfaceVariant,
     )
     if (sections.isEmpty()) {
         SettingCard { CardText(title = stringResource(Res.string.calendar_export_sections_empty), subtitle = null) }
@@ -115,7 +117,7 @@ internal fun ExportTab(
 
 @Composable
 private fun LogoRow(path: String, onChoose: () -> Unit, onRemove: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val preview = rememberThumbnail(path).value
     SettingCard {
         Box(

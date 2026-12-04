@@ -23,10 +23,9 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -75,6 +74,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 /** How every row is drawn: its density and layout, when it is due, and the live row's drift. */
 internal class ScheduleRowLook(
@@ -357,7 +357,7 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
             .height(DELETE_ZONE_HEIGHT)
             .zIndex(DRAG_TARGET_Z_INDEX)
             .background(
-                MaterialTheme.colorScheme.error.copy(alpha = if (isOverDeleteZone) 0.9f else 0.25f),
+                AppTheme.colors.error.copy(alpha = if (isOverDeleteZone) 0.9f else 0.25f),
                 AppShape(4.dp)
             ),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -366,13 +366,13 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_delete),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onError
+            tint = AppTheme.colors.onError
         )
         Text(
             text = stringResource(Res.string.schedule_drop_to_remove),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onError
+            color = AppTheme.colors.onError
         )
     }
 }
@@ -384,23 +384,23 @@ private fun BoxScope.ScheduleFileDropOverlay(showCallout: Boolean) {
             .matchParentSize()
             .zIndex(FILE_DROP_OVERLAY_Z_INDEX)
             .background(
-                MaterialTheme.colorScheme.primary.copy(alpha = FILE_DROP_SCRIM_ALPHA),
+                AppTheme.colors.primary.copy(alpha = FILE_DROP_SCRIM_ALPHA),
                 CARD_SHAPE,
             )
-            .border(FILE_DROP_BORDER, MaterialTheme.colorScheme.primary, CARD_SHAPE),
+            .border(FILE_DROP_BORDER, AppTheme.colors.primary, CARD_SHAPE),
         contentAlignment = Alignment.Center,
     ) {
         // A solid callout rather than text straight onto the scrim: translucent text on a
         // translucent wash is unreadable.
-        if (showCallout) Surface(
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        if (showCallout) Panel(
+            color = AppTheme.colors.primaryContainer,
+            contentColor = AppTheme.colors.onPrimaryContainer,
             shape = CARD_SHAPE,
             shadowElevation = FILE_DROP_CALLOUT_ELEVATION,
         ) {
             Text(
                 text = stringResource(Res.string.schedule_drop_hint),
-                style = MaterialTheme.typography.titleSmall,
+                style = AppTheme.typography.subtitle,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(
                     horizontal = FILE_DROP_CALLOUT_PADDING_H,
@@ -438,27 +438,27 @@ private fun ScheduleDropMark(lineY: Float) {
             .padding(horizontal = DROP_MARK_INSET)
             .fillMaxWidth()
             .height(DROP_MARK_HEIGHT)
-            .background(MaterialTheme.colorScheme.primary, AppShape(DROP_MARK_HEIGHT / 2))
+            .background(AppTheme.colors.primary, AppShape(DROP_MARK_HEIGHT / 2))
             .testTag(SCHEDULE_DROP_MARK_TAG)
     )
 }
 
 @Composable
 private fun BoxScope.ScheduleSkippedFiles(skippedFiles: List<String>) {
-    Surface(
+    Panel(
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .padding(SKIPPED_FILES_MARGIN)
             .zIndex(FILE_DROP_OVERLAY_Z_INDEX)
             .testTag(SCHEDULE_SKIPPED_FILES_TAG),
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        color = AppTheme.colors.errorContainer,
+        contentColor = AppTheme.colors.onErrorContainer,
         shape = CARD_SHAPE,
         shadowElevation = FILE_DROP_CALLOUT_ELEVATION,
     ) {
         Text(
             text = stringResource(Res.string.schedule_drop_unsupported, skippedFiles.joinToString()),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             maxLines = SKIPPED_FILES_MAX_LINES,
             overflow = TextOverflow.Ellipsis,
@@ -483,7 +483,7 @@ private fun ScheduleDragGhost(item: ScheduleItem, drag: ScheduleDragState) {
                 scaleY = DRAGGED_ITEM_SCALE
                 shadowElevation = DRAGGED_ITEM_ELEVATION
             }
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CARD_SHAPE)
+            .background(AppTheme.colors.surfaceContainerHigh, CARD_SHAPE)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -491,14 +491,14 @@ private fun ScheduleDragGhost(item: ScheduleItem, drag: ScheduleDragState) {
         Icon(
             imageVector = scheduleItemIcon(item),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = AppTheme.colors.primary,
             modifier = Modifier.size(20.dp)
         )
         Text(
             text = item.displayText,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1
         )
     }

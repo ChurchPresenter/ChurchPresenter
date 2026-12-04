@@ -1,13 +1,12 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -19,10 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -31,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -52,6 +48,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.semantics.Role
 import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.sharedui.composables.searchBarCard
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The smart search box, its scope and mode selectors, and the search button.
@@ -197,40 +194,21 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
     val (label, container, content) = when (searchMode) {
         BibleSearchMode.AUTO -> Triple(
             Res.string.bible_search_mode_auto,
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.onPrimary
+            AppTheme.colors.primary,
+            AppTheme.colors.onPrimary
         )
         BibleSearchMode.REFERENCE -> Triple(
             Res.string.customize_group_reference,
-            MaterialTheme.colorScheme.secondary,
-            MaterialTheme.colorScheme.onSecondary
+            AppTheme.colors.secondary,
+            AppTheme.colors.onSecondary
         )
         BibleSearchMode.TEXT -> Triple(
             Res.string.bible_search_mode_text,
-            MaterialTheme.colorScheme.tertiary,
-            MaterialTheme.colorScheme.onTertiary
+            AppTheme.colors.tertiary,
+            AppTheme.colors.onTertiary
         )
     }
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
-                tonalElevation = 4.dp
-            ) {
-                Text(
-                    text = stringResource(Res.string.bible_search_mode_tooltip),
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-        },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
-        )
-    ) {
+    Tooltip(text = stringResource(Res.string.bible_search_mode_tooltip)) {
         val palette = elevationPalette()
         val fill = if (searchMode == BibleSearchMode.AUTO) palette.accent else palette.tinted(container, content)
         val interaction = remember { MutableInteractionSource() }
@@ -243,8 +221,8 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
         ) {
             Text(
                 text = stringResource(label),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 11.sp,
+                style = AppTheme.typography.captionSmall.copy(
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.05.sp
                 ),

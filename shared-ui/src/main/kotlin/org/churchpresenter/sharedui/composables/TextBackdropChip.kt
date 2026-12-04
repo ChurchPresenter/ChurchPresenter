@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,10 +19,10 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.theme.components.ControlTooltip
+import org.churchpresenter.theme.TypeSizes
 
 /** A stored `#RRGGBB` at a stored 0-100 opacity, as the renderers read the same pair. */
 internal fun String.backdropColor(opacity: Int): Color =
@@ -50,7 +50,7 @@ internal fun TextBackdropChip(
     emptyInk: Color,
     modifier: Modifier = Modifier,
     label: String? = "A",
-    fontSize: TextUnit = 9.sp,
+    fontSize: TextUnit = TypeSizes.micro,
 ) {
     val mode = backdrop.mode
     val fill = if (mode.drawsFill) {

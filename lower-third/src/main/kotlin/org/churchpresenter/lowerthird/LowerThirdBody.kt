@@ -1,5 +1,8 @@
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -27,21 +30,16 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.button.StandardButton
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -78,6 +76,7 @@ import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.rowSpan
+import org.churchpresenter.theme.AppTheme
 
 /** The file list, its drag handle, and the preview column. */
 @Composable
@@ -150,8 +149,8 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
                                         stringResource(Res.string.scanning_directory)
                                     else -> stringResource(Res.string.no_lottie_files)
                                 },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                                style = AppTheme.typography.caption,
+                                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
                             )
                         }
                     }
@@ -209,7 +208,7 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
                 Tooltip(file.nameWithoutExtension) {
                     Text(
                         text = file.nameWithoutExtension,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = AppTheme.typography.body,
                         fontWeight = FontWeight.Medium,
                         color = rowColors.ink,
                         maxLines = 1,
@@ -223,7 +222,7 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
                 modifier = Modifier.size(14.dp).initialPassClickable {
                     confirmRemove(confirmMsg, confirmTitle) { removePreset(file) }
                 },
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
             )
         }
     }
@@ -272,22 +271,22 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
             ) {
                 Text(
                     uploadingMsg,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
-                LinearProgressIndicator(progress = { upload.progress }, modifier = Modifier.fillMaxWidth())
+                LinearProgress(progress = upload.progress, modifier = Modifier.fillMaxWidth())
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
         }
         val err = upload?.error
         if (err != null) {
             Text(
                 stringResource(Res.string.atem_upload_error, err),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.error,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.error,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
         }
 
         // ── Lottie preview ────────────────────────────────────────
@@ -301,8 +300,8 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 modifier = Modifier
                     .aspectRatio(previewOutput.size.aspectRatio)
                     .testTag(LOWER_THIRD_PREVIEW_TAG)
-                    .background(Color.Black, AppShape(8.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(8.dp)),
+                    .background(AppTheme.colors.projector, AppShape(8.dp))
+                    .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 if (canPlay) {
@@ -313,13 +312,13 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                         enableTextGrouping = groupsText,
                     ), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
                 } else if (selectedFile != null && isCompositionLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(36.dp))
+                    ProgressSpinner(size = ProgressSpinnerSize.Regular)
                 } else if (selectedFile != null) {
                     Icon(
                         Icons.Filled.Warning,
                         contentDescription = null,
                         modifier = Modifier.size(40.dp),
-                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.5f),
+                        tint = AppTheme.colors.error.copy(alpha = 0.5f),
                     )
                 }
             }

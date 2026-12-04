@@ -7,8 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenInFull
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -42,12 +41,12 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 /**
  * What the Adjust handles can reach on the page being edited, pointed where its Text rows are --
@@ -226,38 +225,38 @@ internal fun AdjustSwitch(
             SwitchControl(checked = checked, onCheckedChange = null)
             Text(
                 stringResource(Res.string.profile_adjust),
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = AppTheme.typography.label.fontSize,
+                color = AppTheme.colors.onSurface,
             )
         }
         if (checked && boxesOnly && noBoxes) {
             // Nothing on the preview to pick until a box is on, so say so plainly, not as a hint.
             Text(
                 stringResource(Res.string.profile_adjust_no_boxes),
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.semantic.warning,
+                color = AppTheme.colors.warning,
                 modifier = Modifier.testTag(ADJUST_NO_BOXES_TAG),
             )
         } else if (checked && boxesOnly) {
             Text(
                 stringResource(Res.string.profile_adjust_guide_boxes),
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 lineHeight = 15.sp,
                 color = profilesPalette().faintText,
             )
         } else if (checked) {
             Text(
                 stringResource(if (band) Res.string.profile_adjust_guide_band else Res.string.profile_adjust_guide),
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 lineHeight = 15.sp,
                 color = profilesPalette().faintText,
             )
             if (blocks) {
                 Text(
                     stringResource(Res.string.profile_adjust_guide_blocks),
-                    fontSize = 11.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     lineHeight = 15.sp,
                     color = profilesPalette().faintText,
                 )
@@ -289,7 +288,7 @@ internal fun ResetPositionsKey(
         if (note) {
             Text(
                 stringResource(Res.string.profile_reset_positions_sub),
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 lineHeight = 15.sp,
                 color = profilesPalette().faintText,
             )

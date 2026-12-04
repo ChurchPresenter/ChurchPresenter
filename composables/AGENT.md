@@ -31,6 +31,9 @@ foundation — nothing else.**
   `TextField`, …): read the theme through `AppTheme`, and build on `androidx.compose.foundation`
   (`BasicText`, `BasicTextField`, `Box`, `clickable`, `indication`, …). Nothing of `:theme`'s other
   than its colors either — no `AppShape`, `raised()`/`sunken()` or its components.
+  The exceptions are what makes `Text`, `Icon` and `Panel` agree with Material about the color and
+  style in force: `LocalContentColor`, `LocalTextStyle`, the tonal-elevation local and the
+  `contentColorFor`/`surfaceColorAtElevation` functions.
 - **Every clickable composable takes `onClick`, `modifier: Modifier = Modifier` and
   `interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }`** — in
   that order, the source right after the modifier. It draws its hover, pressed and focus states
@@ -51,7 +54,7 @@ Code is split by role, and every family puts its pieces in the same places. Pack
 
 | Folder | Holds |
 |---|---|
-| `button/`, `chip/`, `field/`, … | The composables of one family, and nothing else (`button/StandardButton.kt`) |
+| `button/`, `chip/`, `field/`, `icon/`, `surface/`, `text/`, … | The composables of one family, and nothing else (`button/StandardButton.kt`) |
 | `foundation/` | What several composables are built from: state, state colors, frames, focus ring, spinner, the icon-segment group, hold-to-repeat |
 | `model/` | Public types and pure logic: enums and option classes (`ButtonHierarchy`, `ChipColor`, `MenuEntry`, `ScreenPosition`…), the caller-supplied text bundles in `Labels.kt`, and the `…Model.kt` / `…Key.kt` files of plain functions (parsing, stepping, formatting, key mapping) |
 | `defaults/` | Every `internal object <Name>Defaults` and its metrics class — sizes and timings, never public: callers choose a hierarchy or intent, never a height |

@@ -1,6 +1,7 @@
 package org.churchpresenter.theme
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -10,6 +11,10 @@ import androidx.compose.ui.unit.sp
 
 @Immutable
 data class TypeScale(
+    /** A figure read from across the room, such as a running timer. */
+    /** One word shown by itself at poster size, such as a dictionary headword. */
+    val specimen: TextStyle,
+    val readout: TextStyle,
     val display: TextStyle,
     val headline: TextStyle,
     val title: TextStyle,
@@ -19,12 +24,36 @@ data class TypeScale(
     val label: TextStyle,
     val caption: TextStyle,
     val captionStrong: TextStyle,
+    /** The smallest running text: a badge, a count, a note under a control. */
+    val captionSmall: TextStyle,
+    /** Chart axes and marks inside a row, where [captionSmall] does not fit. */
+    val micro: TextStyle,
     val overline: TextStyle,
+    /** The clue number in the corner of a puzzle square. */
+    val gridNumber: TextStyle,
     /** Text where every letter takes the same width: a code or text editor. */
     val code: TextStyle,
     /** Long passages read or typed word for word, such as scripture. */
     val reading: TextStyle,
 )
+
+/**
+ * The scale's sizes that a parameter can default to without reading the theme in composition; the
+ * sizes are the same in every theme, which changes only the font. `@Stable`, as `.sp` itself is, so
+ * that Compose takes such a default as a fixed one.
+ */
+object TypeSizes {
+    val title: TextUnit
+        @Stable get() = 16.sp
+    val label: TextUnit
+        @Stable get() = 13.sp
+    val caption: TextUnit
+        @Stable get() = 12.sp
+    val overline: TextUnit
+        @Stable get() = 10.5.sp
+    val micro: TextUnit
+        @Stable get() = 9.sp
+}
 
 private fun style(size: TextUnit, line: TextUnit, weight: FontWeight, tracking: TextUnit = 0.em) = TextStyle(
     fontWeight = weight,
@@ -34,16 +63,21 @@ private fun style(size: TextUnit, line: TextUnit, weight: FontWeight, tracking: 
 )
 
 private val BaseTypography = TypeScale(
+    specimen = style(52.sp, 60.sp, FontWeight.Light),
+    readout = style(45.sp, 52.sp, FontWeight.Normal),
     display = style(32.sp, 40.sp, FontWeight.Light, (-0.01).em),
     headline = style(20.sp, 28.sp, FontWeight.SemiBold, (-0.01).em),
-    title = style(16.sp, 22.sp, FontWeight.SemiBold),
+    title = style(TypeSizes.title, 22.sp, FontWeight.SemiBold),
     subtitle = style(14.sp, 20.sp, FontWeight.SemiBold),
     body = style(13.5.sp, 20.sp, FontWeight.Normal),
     bodyStrong = style(13.5.sp, 20.sp, FontWeight.SemiBold),
-    label = style(13.sp, 18.sp, FontWeight.SemiBold),
-    caption = style(12.sp, 16.sp, FontWeight.Normal),
-    captionStrong = style(12.sp, 16.sp, FontWeight.SemiBold),
-    overline = style(10.5.sp, 14.sp, FontWeight.Bold, 0.06.em),
+    label = style(TypeSizes.label, 18.sp, FontWeight.SemiBold),
+    caption = style(TypeSizes.caption, 16.sp, FontWeight.Normal),
+    captionStrong = style(TypeSizes.caption, 16.sp, FontWeight.SemiBold),
+    captionSmall = style(11.sp, 16.sp, FontWeight.Medium),
+    micro = style(TypeSizes.micro, 16.sp, FontWeight.Medium),
+    overline = style(TypeSizes.overline, 14.sp, FontWeight.Bold, 0.06.em),
+    gridNumber = style(7.sp, 7.sp, FontWeight.Normal),
     code = style(13.sp, 20.sp, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
     reading = style(17.sp, 26.sp, FontWeight.Normal),
 )
@@ -51,6 +85,8 @@ private val BaseTypography = TypeScale(
 /** The components' type scale, in [family] -- the font the app's theme uses. */
 fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
     TypeScale(
+        specimen = specimen.copy(fontFamily = family),
+        readout = readout.copy(fontFamily = family),
         display = display.copy(fontFamily = family),
         headline = headline.copy(fontFamily = family),
         title = title.copy(fontFamily = family),
@@ -60,7 +96,10 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         label = label.copy(fontFamily = family),
         caption = caption.copy(fontFamily = family),
         captionStrong = captionStrong.copy(fontFamily = family),
+        captionSmall = captionSmall.copy(fontFamily = family),
+        micro = micro.copy(fontFamily = family),
         overline = overline.copy(fontFamily = family),
+        gridNumber = gridNumber.copy(fontFamily = family),
         code = code,
         reading = reading.copy(fontFamily = family),
     )

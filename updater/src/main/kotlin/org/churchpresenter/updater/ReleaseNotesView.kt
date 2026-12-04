@@ -25,9 +25,8 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Slideshow
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
@@ -47,8 +46,7 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.isDarkScheme
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 private val PanelShape = AppShape(12.dp)
 private val GroupChipShape = AppShape(7.dp)
@@ -64,7 +62,7 @@ private const val BULLET_ALPHA = 0.8f
  */
 @Composable
 internal fun ReleaseNotesPanel(groups: List<NotesGroup>, onOpenUrl: (String) -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val scrollState = rememberScrollState()
     Box(
         modifier = modifier
@@ -109,9 +107,9 @@ private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
         }
         Text(
             title,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
     }
 }
@@ -133,8 +131,8 @@ private fun NotesLineRow(line: NotesLine, accent: Color, onOpenUrl: (String) -> 
         Text(
             text = notesLineText(line, onOpenUrl),
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodySmall.copy(lineHeight = 19.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption.copy(lineHeight = 19.sp),
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -144,10 +142,10 @@ private fun NotesLineRow(line: NotesLine, accent: Color, onOpenUrl: (String) -> 
 private fun notesLineText(line: NotesLine, onOpenUrl: (String) -> Unit): AnnotatedString {
     val chip = TextLinkStyles(
         SpanStyle(
-            background = MaterialTheme.colorScheme.primary.copy(alpha = PULL_CHIP_ALPHA),
-            color = MaterialTheme.colorScheme.primary,
+            background = AppTheme.colors.primary.copy(alpha = PULL_CHIP_ALPHA),
+            color = AppTheme.colors.primary,
             fontWeight = FontWeight.Bold,
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
         ),
     )
     return buildAnnotatedString {
@@ -169,23 +167,22 @@ private fun notesLineText(line: NotesLine, onOpenUrl: (String) -> Unit): Annotat
 @Composable
 @ReadOnlyComposable
 private fun groupStyle(title: String?, index: Int): Pair<ImageVector, Color> {
-    val semantic = MaterialTheme.semantic
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val words = title.orEmpty().lowercase()
     fun has(vararg keys: String) = keys.any { it in words }
     return when {
-        has("song", "lyric") -> Icons.Default.MusicNote to semantic.contentSongs
-        has("bible", "scripture") -> Icons.AutoMirrored.Filled.MenuBook to semantic.contentBible
-        has("media", "video", "audio") -> Icons.Default.Movie to semantic.contentMedia
-        has("presentation", "slide") -> Icons.Default.Slideshow to semantic.contentPresentation
-        has("picture", "image") -> Icons.Default.Image to semantic.contentPictures
+        has("song", "lyric") -> Icons.Default.MusicNote to scheme.song
+        has("bible", "scripture") -> Icons.AutoMirrored.Filled.MenuBook to scheme.bible
+        has("media", "video", "audio") -> Icons.Default.Movie to scheme.media
+        has("presentation", "slide") -> Icons.Default.Slideshow to scheme.presentation
+        has("picture", "image") -> Icons.Default.Image to scheme.pictures
         has("schedule") -> Icons.AutoMirrored.Filled.List to scheme.primary
-        has("calendar") -> Icons.Default.Event to semantic.contentCalendar
-        has("display", "output", "screen", "canvas") -> Icons.Default.DesktopWindows to semantic.contentLowerThird
+        has("calendar") -> Icons.Default.Event to scheme.calendar
+        has("display", "output", "screen", "canvas") -> Icons.Default.DesktopWindows to scheme.lowerThird
         has("q&a", "qr", "caption") -> Icons.Default.QuestionAnswer to scheme.tertiary
-        has("fix", "bug", "reliab") -> Icons.Default.Build to semantic.success
+        has("fix", "bug", "reliab") -> Icons.Default.Build to scheme.success
         else -> {
-            val neutral = listOf(scheme.primary, scheme.tertiary, semantic.info)
+            val neutral = listOf(scheme.primary, scheme.tertiary, scheme.info)
             Icons.Default.AutoAwesome to neutral[index % neutral.size]
         }
     }
@@ -194,4 +191,4 @@ private fun groupStyle(title: String?, index: Int): Pair<ImageVector, Color> {
 @Composable
 @ReadOnlyComposable
 internal fun chipColor(accent: Color): Color =
-    accent.copy(alpha = if (isDarkScheme(MaterialTheme.colorScheme)) CHIP_ALPHA_DARK else CHIP_ALPHA_LIGHT)
+    accent.copy(alpha = if (AppTheme.colors.isDark) CHIP_ALPHA_DARK else CHIP_ALPHA_LIGHT)

@@ -6,7 +6,7 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.composables.handleGoLiveKey
 import org.churchpresenter.slides.PresentationSlidesLoaded
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material3.Surface
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,9 +24,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.foundation.focusable
@@ -49,7 +47,6 @@ import androidx.compose.ui.layout.ContentScale
 
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.clear
@@ -77,6 +74,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.awt.Window as AwtWindow
 import java.io.File
 import org.churchpresenter.sharedui.composables.hoverLift
+import org.churchpresenter.theme.AppTheme
 
 internal const val PRESENTATION_MILLIS_PER_SECOND = 1000
 internal const val PRESENTATION_MAX_AUTO_SCROLL_SECONDS = 30
@@ -259,11 +257,11 @@ fun PresentationTab(
  *  this only explains why to the operator. Resets per deck load via the caller's `remember` key. */
 @Composable
 internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(
+    Panel(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        shape = MaterialTheme.shapes.small
+        color = AppTheme.colors.tertiaryContainer,
+        contentColor = AppTheme.colors.onTertiaryContainer,
+        shape = AppTheme.shapes.m
     ) {
         Row(
             modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
@@ -272,8 +270,8 @@ internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: M
         ) {
             Icon(Icons.Default.Warning, contentDescription = null)
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(Res.string.media_vlc_required), style = MaterialTheme.typography.titleSmall)
-                Text(detail, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(Res.string.media_vlc_required), style = AppTheme.typography.subtitle)
+                Text(detail, style = AppTheme.typography.caption)
             }
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_close),
@@ -297,7 +295,7 @@ internal fun SlideThumbnail(
     onClick: () -> Unit,
     onDoubleClick: () -> Unit = {}
 ) {
-    val borderColor = if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant
+    val borderColor = if (isSelected) AppTheme.colors.secondary else AppTheme.colors.outlineVariant
     Column(
         modifier = Modifier
             .hoverLift(AppShape(8.dp))
@@ -309,7 +307,7 @@ internal fun SlideThumbnail(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(148.dp)
-                .background(Color.Black),
+                .background(AppTheme.colors.projector),
             contentAlignment = Alignment.Center
         ) {
             if (slide != null) Image(
@@ -323,12 +321,12 @@ internal fun SlideThumbnail(
             if (buildCount > 0) {
                 Text(
                     text = buildCount.toString(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onPrimary,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(4.dp)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.85f), AppShape(4.dp))
+                        .background(AppTheme.colors.primary.copy(alpha = 0.85f), AppShape(4.dp))
                         .padding(horizontal = 5.dp, vertical = 1.dp)
                 )
             }
@@ -336,21 +334,21 @@ internal fun SlideThumbnail(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .background(AppTheme.colors.surfaceVariant)
                 .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 modifier = Modifier.weight(1f),
                 text = stringResource(Res.string.slide_number, slideNumber),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 11.5.sp,
+                style = AppTheme.typography.captionSmall.copy(
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                 ),
                 color = if (isSelected) {
-                    MaterialTheme.colorScheme.onSurface
+                    AppTheme.colors.onSurface
                 } else {
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
+                    AppTheme.colors.onSurface.copy(alpha = 0.62f)
                 },
                 maxLines = 1
             )

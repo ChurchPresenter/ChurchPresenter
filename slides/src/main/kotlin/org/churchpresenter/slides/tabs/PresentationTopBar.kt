@@ -1,5 +1,8 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -7,10 +10,7 @@ import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material3.Surface
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,9 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as lazyItems
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -32,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -76,6 +73,7 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /* The Presentation tab's top bar: the file bar, the recent files, and the playback controls. */
 
@@ -104,14 +102,14 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
         Text(
             text = viewModel.selectedPresentationDisplayName
                 ?: stringResource(Res.string.no_file_selected_presentation),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         if (viewModel.isLoading) {
-            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
         }
         if (viewModel.isLoading && viewModel.totalSlides > 0) {
             Text(
@@ -120,8 +118,8 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
                     viewModel.slideFiles.size,
                     viewModel.totalSlides,
                 ),
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.captionStrong.copy(fontWeight = FontWeight.SemiBold),
+                color = AppTheme.colors.primary
             )
         }
         PresentationOutputButtons(viewModel)
@@ -251,29 +249,10 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
         ) {
             Text(
                 text = stringResource(Res.string.recent),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
             )
-            TooltipArea(
-                tooltip = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.inverseSurface,
-                        shape = MaterialTheme.shapes.extraSmall,
-                        tonalElevation = 4.dp,
-                    ) {
-                        Text(
-                            stringResource(Res.string.clear_recents),
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    anchor = Alignment.BottomCenter,
-                    offset = DpOffset(0.dp, 4.dp),
-                )
-            ) {
+            Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.clear),
@@ -318,8 +297,8 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
         onClick = { showRemoteDialog = true },
         tooltipText = stringResource(Res.string.tooltip_presentation_remote),
         icon = Icons.Default.SettingsRemote,
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+        containerColor = AppTheme.colors.secondaryContainer,
+        contentColor = AppTheme.colors.onSecondaryContainer
     )
     if (presenterManager != null) {
         ActionIconButton(
@@ -334,14 +313,14 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
             ),
             icon = if (presentationFrozen) Icons.Default.VisibilityOff else Icons.Default.Visibility,
             containerColor = if (presentationFrozen) {
-                MaterialTheme.colorScheme.errorContainer
+                AppTheme.colors.errorContainer
             } else {
-                MaterialTheme.colorScheme.secondaryContainer
+                AppTheme.colors.secondaryContainer
             },
             contentColor = if (presentationFrozen) {
-                MaterialTheme.colorScheme.onErrorContainer
+                AppTheme.colors.onErrorContainer
             } else {
-                MaterialTheme.colorScheme.onSecondaryContainer
+                AppTheme.colors.onSecondaryContainer
             }
         )
     }
@@ -350,8 +329,8 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
         enabled = viewModel.slideFiles.isNotEmpty(),
         tooltipText = stringResource(Res.string.presentation_clear),
         painter = painterResource(IconRes.drawable.ic_stop),
-        containerColor = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer
+        containerColor = AppTheme.colors.errorContainer,
+        contentColor = AppTheme.colors.onErrorContainer
     )
 }
 

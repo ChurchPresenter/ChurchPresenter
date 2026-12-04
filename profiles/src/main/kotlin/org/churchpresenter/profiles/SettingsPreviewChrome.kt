@@ -6,8 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -24,6 +23,7 @@ import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.presenter.ScaledOutputBox
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.stageMonitorScreenIndices
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Chrome shared by the Song and Bible settings previews.
@@ -140,7 +140,7 @@ internal fun MarginGuide(
     margins: PreviewMargins,
     bandPercent: Int,
     lowerThird: Boolean,
-    color: Color = MaterialTheme.colorScheme.primary.copy(alpha = MARGIN_GUIDE_ALPHA),
+    color: Color = AppTheme.colors.primary.copy(alpha = MARGIN_GUIDE_ALPHA),
 ) {
     val projection = settings.projectionSettings
     val leftFraction = (projection.windowLeft + margins.left).toFloat() / output.width
@@ -176,13 +176,13 @@ internal fun MarginGuide(
 internal fun PreviewBadge(label: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .background(Color.Black.copy(alpha = BADGE_ALPHA), AppShape(4.dp))
+            .background(AppTheme.colors.projector.copy(alpha = BADGE_ALPHA), AppShape(4.dp))
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = Color.White.copy(alpha = BADGE_TEXT_ALPHA),
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.shine.copy(alpha = BADGE_TEXT_ALPHA),
         )
     }
 }

@@ -15,8 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.calendar.CalendarBibleBook
@@ -51,7 +49,7 @@ import org.churchpresenter.calendar.generated.resources.calendar_saved_as_you_ch
 import org.churchpresenter.calendar.generated.resources.calendar_ministry_no_timing
 import org.churchpresenter.calendar.generated.resources.calendar_section_no_timing
 import org.churchpresenter.calendar.generated.resources.calendar_editing_row
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.songs.SongItem
 import org.jetbrains.compose.resources.stringResource
@@ -60,6 +58,7 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_search
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Wide enough for the timing panel's longest row to stay on one line.
@@ -187,7 +186,7 @@ fun AddItemSheet(
                     },
                 )
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             TimingPanel(
                 draft = draft,
                 serviceStartTime = serviceStartTime,
@@ -228,8 +227,8 @@ private fun RowScope.PickerFooter(
 ) {
     Text(
         text = summary,
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.weight(1f),

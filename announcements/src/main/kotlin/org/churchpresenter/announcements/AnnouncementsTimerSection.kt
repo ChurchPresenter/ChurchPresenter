@@ -20,8 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +65,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleInsetFill
 import org.churchpresenter.core.models.schedule.formatTimer
+import org.churchpresenter.theme.AppTheme
 
 /* The Announcements tab's timer: its mode, its display, its steppers, its controls. */
 
@@ -118,9 +118,9 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                     viewModel.liveClockText
                 else -> formatTimer(viewModel.timerDisplayValue)
             },
-            style = MaterialTheme.typography.displayMedium,
-            color = if (viewModel.isTimerExpired) MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.readout,
+            color = if (viewModel.isTimerExpired) AppTheme.colors.error
+                    else AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center
         )
@@ -131,8 +131,8 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
             text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
                 displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
             ),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.primary,
             modifier = Modifier.fillMaxWidth().graphicsLayer {
                 alpha = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK) 1f else 0f
             },
@@ -140,8 +140,8 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
         )
 
         // Steppers
-        val sepColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-        val sepStyle = MaterialTheme.typography.titleLarge
+        val sepColor = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
+        val sepStyle = AppTheme.typography.headline
         // separator aligns with the center of the number well (after the + key and its gap)
         val sepBox: @Composable () -> Unit = {
             Box(
@@ -347,14 +347,14 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
             tooltipText = if (isTimerRunning) pauseLabel else startLabel,
             painter = painterResource(if (isTimerRunning) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
             containerColor = if (isTimerRunning) {
-                MaterialTheme.colorScheme.secondaryContainer
+                AppTheme.colors.secondaryContainer
             } else {
-                MaterialTheme.colorScheme.primaryContainer
+                AppTheme.colors.primaryContainer
             },
             contentColor = if (isTimerRunning) {
-                MaterialTheme.colorScheme.onSecondaryContainer
+                AppTheme.colors.onSecondaryContainer
             } else {
-                MaterialTheme.colorScheme.onPrimaryContainer
+                AppTheme.colors.onPrimaryContainer
             }
         )
         // Reset only makes sense for Timer/Duration, which count down/up from a
@@ -365,8 +365,8 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
                 onClick = { viewModel.resetTimer(output) },
                 tooltipText = resetLabel,
                 painter = painterResource(IconRes.drawable.ic_refresh),
-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                containerColor = AppTheme.colors.surfaceVariant,
+                contentColor = AppTheme.colors.onSurfaceVariant
             )
         }
         // Stage Monitor already shows its own always-on clock, so the plain
@@ -407,14 +407,14 @@ private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: Announcemen
             ) else stringResource(Res.string.tooltip_send_to_stage_monitor),
             icon = if (isSentToStageMonitor) Icons.Default.CastConnected else Icons.Default.Cast,
             containerColor = if (isSentToStageMonitor) {
-                MaterialTheme.colorScheme.secondaryContainer
+                AppTheme.colors.secondaryContainer
             } else {
-                MaterialTheme.colorScheme.surfaceVariant
+                AppTheme.colors.surfaceVariant
             },
             contentColor = if (isSentToStageMonitor) {
-                MaterialTheme.colorScheme.onSecondaryContainer
+                AppTheme.colors.onSecondaryContainer
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                AppTheme.colors.onSurfaceVariant
             }
         )
     }

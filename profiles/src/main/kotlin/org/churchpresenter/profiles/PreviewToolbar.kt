@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +24,7 @@ import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val MODE_SEGMENT_WIDTH = 64.dp
 private val SAMPLE_SEGMENT_WIDTH = 66.dp
@@ -97,7 +97,7 @@ internal fun PreviewToolbar(
                         onValueChange = onBackgroundModeChange,
                         buttonWidth = MODE_SEGMENT_WIDTH,
                         buttonHeight = TOOLBAR_SEGMENT_HEIGHT,
-                        fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                     )
                 }
                 if (backgroundMode != null && slot != null) Spacer(modifier = Modifier.width(10.dp))
@@ -122,7 +122,7 @@ internal fun PreviewToolbar(
                         onValueChange = onSlotChange,
                         buttonWidth = SAMPLE_SEGMENT_WIDTH,
                         buttonHeight = TOOLBAR_SEGMENT_HEIGHT,
-                        fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         modifier = Modifier.testTag(PREVIEW_SAMPLE_ROW_TAG),
                     )
                 }

@@ -11,10 +11,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -33,8 +31,10 @@ import org.churchpresenter.strings.generated.resources.helper_commands_intro
 import org.churchpresenter.strings.generated.resources.helper_commands_wick_does
 import org.churchpresenter.strings.generated.resources.helper_commands_you_type
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 
-private val TableShape = RoundedCornerShape(14.dp)
+private val TableShape = DefaultAppShapes.l
 private const val EXAMPLE_WEIGHT = 0.52f
 private const val DOES_WEIGHT = 0.48f
 private const val ROW_HOVER_LIFT = 0.1f
@@ -44,7 +44,7 @@ private const val DIVIDER_ALPHA = 0.5f
 @Composable
 internal fun CommandsTable(ask: Ask) {
     Said(HelperText.Res(Res.string.helper_commands_intro))
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Column(
         Modifier
             .fillMaxWidth()
@@ -61,7 +61,7 @@ internal fun CommandsTable(ask: Ask) {
             HorizontalDivider(color = colors.outlineVariant.copy(alpha = DIVIDER_ALPHA))
             Text(
                 stringResource(section.title),
-                style = MaterialTheme.typography.labelMedium,
+                style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.primary,
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp),
@@ -75,9 +75,9 @@ internal fun CommandsTable(ask: Ask) {
 private fun HeaderCell(text: String, modifier: Modifier) {
     Text(
         text,
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
 }
@@ -99,15 +99,15 @@ private fun CommandRow(command: HelperCommand, ask: Ask) {
     ) {
         Text(
             "“$example”",
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(EXAMPLE_WEIGHT),
         )
         Text(
             stringResource(command.does),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(DOES_WEIGHT),
         )
     }
