@@ -64,6 +64,9 @@ private const val METAL_GRAPHICS_CONFIG = "sun.java2d.metal.MTLGraphicsConfig"
 
 private const val METAL_SURFACE_DATA = "sun.java2d.metal.MTLSurfaceData"
 
+/** Ktor's selector manager, which closes its NIO selector from the CIO engine's own coroutine. */
+private const val KTOR_SELECTOR_MANAGER = "io.ktor.network.selector.ActorSelectorManager"
+
 private const val DISPLAYS_CONTEXT = "displays"
 
 /**
@@ -893,6 +896,13 @@ object CrashReporter {
      * display-changed callback. Only that window's minimum size goes unrefreshed, and the next
      * display change refreshes it (Sentry CHURCH-PRESENTER-DESKTOP-1HB).
      *
+     * The fifth is a Ktor CIO client closing on Windows when software on the PC (an antivirus or
+     * firewall) has cut the selector's internal loopback connection: `WEPollSelectorImpl.wakeup`
+     * fails its write and the JDK wraps the `IOException` in an `InternalError`. It is thrown in the
+     * CIO engine's own coroutine, which takes no exception handler of ours, so `HttpClient.close()`
+     * cannot catch it. Only that selector's close is cut short, on a pooled worker that carries on;
+     * it was seen when the app's clients closed as it quit (Sentry CHURCH-PRESENTER-DESKTOP-1PC).
+     *
      * Widen this only for something with the same two properties: a named platform condition, and
      * a thread that demonstrably survives it.
      *
@@ -907,7 +917,8 @@ object CrashReporter {
         (throwable is IllegalStateException && throwable.thrownFrom { it in CLIPBOARD_PEERS }) ||
             (throwable is InternalError && throwable.thrownFrom { it.startsWith(WINDOWS_SHELL_FOLDER) }) ||
             (throwable is NullPointerException && throwable.thrownFrom { it.startsWith(FILE_CHOOSER_PANE) }) ||
-            (throwable is ArithmeticException && throwable.thrownFrom { it == METAL_GRAPHICS_CONFIG })
+            (throwable is ArithmeticException && throwable.thrownFrom { it == METAL_GRAPHICS_CONFIG }) ||
+            (throwable is InternalError && throwable.thrownFrom { it.startsWith(KTOR_SELECTOR_MANAGER) })
 
     /**
      * The JDK's macOS Metal pipeline refusing a window's back buffer: `MTLLayer.replaceSurfaceData`
