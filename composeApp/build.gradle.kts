@@ -457,6 +457,9 @@ compose.desktop {
             macOS {
                 bundleID = "org.churchpresenter.app"
                 iconFile.set(project.file("src/jvmMain/appResources/macos/icon.icns"))
+                // skiko's dylib is built for macOS 11 and links Metal API from it, so on 10.15 it
+                // fails to load before the first window. LSMinimumSystemVersion lets macOS say so.
+                minimumSystemVersion = "11.0"
 
                 // ── No renderApi here ─────────────────────────────────────────
                 // A platform block has NO jvmArgs of its own: `jvmArgs` is declared only on
