@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -72,6 +71,7 @@ import org.churchpresenter.theme.colorSchemeFor
 import org.churchpresenter.theme.isLightTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Every interface language as a chip, with a search field above them.
@@ -111,8 +111,8 @@ internal fun LanguageStep(selectedLanguage: Language, onLanguageSelected: (Langu
     if (matches.isEmpty()) {
         Text(
             text = stringResource(Res.string.setup_language_none, query),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     } else {
         FlowRow(
@@ -139,12 +139,12 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .clip(shape)
             .background(
-                if (selected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.surfaceContainerHigh
+                if (selected) AppTheme.colors.primary
+                else AppTheme.colors.surfaceContainerHigh
             )
             .border(
                 width = 1.dp,
-                color = if (selected) Color.Transparent else MaterialTheme.colorScheme.outlineVariant,
+                color = if (selected) Color.Transparent else AppTheme.colors.outlineVariant,
                 shape = shape
             )
             .clickable(onClick = onClick)
@@ -152,10 +152,10 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            color = if (selected) MaterialTheme.colorScheme.onPrimary
-                    else MaterialTheme.colorScheme.onSurface
+            color = if (selected) AppTheme.colors.onPrimary
+                    else AppTheme.colors.onSurface
         )
     }
 }
@@ -206,9 +206,9 @@ private fun ThemeSection(
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
         Text(
             text = heading,
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -250,7 +250,7 @@ private fun ThemeSwatchCard(
             .clip(shape)
             .border(
                 width = if (selected) 2.dp else 1.dp,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                color = if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 shape = shape,
             )
             .clickable(onClick = onClick),
@@ -275,29 +275,29 @@ private fun ThemeSwatchCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .background(AppTheme.colors.surfaceContainer)
                 .padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
             if (selected) {
                 Box(
-                    modifier = Modifier.size(16.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.size(16.dp).clip(CircleShape).background(AppTheme.colors.primary),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Check,
                         contentDescription = null,
                         modifier = Modifier.size(10.dp),
-                        tint = MaterialTheme.colorScheme.onPrimary,
+                        tint = AppTheme.colors.onPrimary,
                     )
                 }
             }
@@ -315,7 +315,7 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
             modifier = Modifier
                 .size(52.dp)
                 .clip(AppShape(14.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             Image(
@@ -327,14 +327,14 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
         Column {
             Text(
                 text = stringResource(Res.string.setup_step1_title),
-                style = MaterialTheme.typography.headlineSmall,
+                style = AppTheme.typography.headline,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.setup_step1_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -368,8 +368,8 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
+            .background(AppTheme.colors.surfaceContainer)
             .clickable(onClick = onClick)
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -379,33 +379,33 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
             modifier = Modifier
                 .size(36.dp)
                 .clip(AppShape(9.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 modifier = Modifier.size(19.dp),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = AppTheme.colors.primary,
             )
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge,
+                style = AppTheme.typography.reading,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         Text(
             text = stringResource(Res.string.setup_welcome_card_step, step + 1),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
