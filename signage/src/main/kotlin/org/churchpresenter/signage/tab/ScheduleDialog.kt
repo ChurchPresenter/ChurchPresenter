@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -18,11 +19,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -211,12 +211,12 @@ private fun TimeBlock(
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             Day.entries.forEach { day ->
                 FilterChip(
+                    label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
                     selected = day in draft.days,
-                    onClick = {
+                    onSelectedChange = {
                         val days = if (day in draft.days) draft.days - day else draft.days + day
                         onChange(draft.copy(days = days))
                     },
-                    label = { Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())) },
                 )
             }
             Spacer(Modifier.weight(1f))

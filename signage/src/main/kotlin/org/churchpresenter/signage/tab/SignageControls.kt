@@ -1,14 +1,12 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -22,17 +20,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,7 +41,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.keyboardFocusRing
 
@@ -143,30 +138,9 @@ internal fun InfoSwitch(
  * A small ⓘ that shows [text] as a tooltip on hover, so a long explanation is there when wanted and
  * out of the way when not. It is a Tab stop, and a screen reader reads [text] as its name.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun InfoHint(text: String, modifier: Modifier = Modifier) {
-    TooltipArea(
-        tooltip = {
-            Surface(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = RoundedCornerShape(8.dp),
-                tonalElevation = 4.dp,
-            ) {
-                Text(
-                    text,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.widthIn(max = INFO_MAX_WIDTH).padding(horizontal = 10.dp, vertical = 7.dp),
-                )
-            }
-        },
-        delayMillis = INFO_DELAY_MS,
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        ),
-    ) {
+    Tooltip(text = text) {
         val shape = CircleShape
         Icon(
             Icons.Outlined.Info,
@@ -287,6 +261,4 @@ internal fun PickerField(
 internal class PickerOption(val label: String, val leading: (@Composable () -> Unit)? = null)
 
 private const val CHOICE_WASH = 0.10f
-private const val INFO_DELAY_MS = 300
-private val INFO_MAX_WIDTH = 320.dp
 private const val PANEL_ALPHA = 0.03f

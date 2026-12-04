@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -17,9 +17,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -376,21 +375,12 @@ private fun SlideshowText(
  */
 @Composable
 private fun PickBar(progress: SmugMugProgress?) {
-    val modifier = Modifier.padding(top = 5.dp, end = 8.dp).fillMaxWidth().height(3.dp)
     val share = progress?.takeIf { it.total > 0 }?.let { it.done.toFloat() / it.total }
-    val colour = MaterialTheme.colorScheme.primary
-    val track = MaterialTheme.colorScheme.onSurface.copy(alpha = TRACK_ALPHA)
-    if (share == null) {
-        LinearProgressIndicator(modifier = modifier, color = colour, trackColor = track)
-    } else {
-        LinearProgressIndicator(
-            progress = { share },
-            modifier = modifier,
-            color = colour,
-            trackColor = track,
-            drawStopIndicator = {},
-        )
-    }
+    LinearProgress(
+        progress = share,
+        modifier = Modifier.padding(top = 5.dp, end = 8.dp).fillMaxWidth(),
+        thin = true,
+    )
 }
 
 /** [ms] as a time of day, or a date and time when it was not today by [clock]. */
@@ -433,7 +423,6 @@ private fun rememberLocate(state: SignageFolderState, actions: FolderActions): (
 }
 
 private const val SECONDS_PER_MINUTE = 60
-private const val TRACK_ALPHA = 0.1f
 
 /**
  * What a touchscreen page's screen may play while nobody uses it: any entry but a rotation, another

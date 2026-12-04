@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -22,7 +22,7 @@ import org.churchpresenter.strings.generated.resources.signage_chip_hours
 import org.churchpresenter.strings.generated.resources.signage_chip_minutes
 import org.churchpresenter.strings.generated.resources.signage_chip_up
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.strings.generated.resources.Res
