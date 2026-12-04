@@ -24,8 +24,8 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -360,7 +360,7 @@ private const val MIN_BAR_FRACTION = 0.004f
 /** One bar group's tooltip: the period, then its song and verse counts. */
 @Composable
 private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabel: String) {
-    Surface(
+    Panel(
         color = MaterialTheme.colorScheme.inverseSurface,
         shape = MaterialTheme.shapes.extraSmall,
         tonalElevation = 4.dp

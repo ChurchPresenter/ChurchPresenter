@@ -1,5 +1,6 @@
 package org.churchpresenter.statistics
 
+import org.churchpresenter.hosanna.composables.navigation.TabRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,16 +12,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -168,7 +167,7 @@ fun CCLIReportContent(
     }
 
     AppWindowRoot(theme = theme) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(modifier = Modifier.fillMaxSize()) {
                 // ── Date range header ────────────────────────────────────
                 ReportRangeHeader(
@@ -251,14 +250,15 @@ private fun ColumnScope.ReportTabs(
     onClearSong: (SongSummary) -> Unit,
     onClearVerse: (VerseSummary) -> Unit,
 ) {
-    PrimaryTabRow(selectedTabIndex = selectedTab) {
-        Tab(selected = selectedTab == SONGS_TAB, onClick = { onSelectTab(SONGS_TAB) },
-            text = { Text(stringResource(Res.string.obs_mode_songs) + " (${songs.size})") })
-        Tab(selected = selectedTab == BIBLE_TAB, onClick = { onSelectTab(BIBLE_TAB) },
-            text = { Text(stringResource(Res.string.obs_mode_bible) + " (${verses.size})") })
-        Tab(selected = selectedTab == ACTIVITY_TAB, onClick = { onSelectTab(ACTIVITY_TAB) },
-            text = { Text(stringResource(Res.string.ccli_tab_activity)) })
-    }
+    TabRow(
+        labels = listOf(
+            stringResource(Res.string.obs_mode_songs) + " (${songs.size})",
+            stringResource(Res.string.obs_mode_bible) + " (${verses.size})",
+            stringResource(Res.string.ccli_tab_activity),
+        ),
+        selectedIndex = selectedTab,
+        onSelect = onSelectTab,
+    )
 
     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
         when (selectedTab) {
