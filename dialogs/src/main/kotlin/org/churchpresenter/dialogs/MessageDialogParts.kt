@@ -1,5 +1,8 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -7,13 +10,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,8 +41,6 @@ import org.churchpresenter.strings.generated.resources.message_insert_blank
 import org.churchpresenter.strings.generated.resources.message_one_minute
 import org.churchpresenter.strings.generated.resources.message_preview_empty
 import org.churchpresenter.strings.generated.resources.message_seconds_short
-import org.churchpresenter.theme.components.SegmentTrack
-import org.churchpresenter.theme.components.SegmentTrackItem
 import org.jetbrains.compose.resources.stringResource
 
 /** The blanks a message is most often written with, one click each to add to the text. */
@@ -85,24 +83,31 @@ internal fun StaysUpFor(duration: String, onChange: (String) -> Unit) {
     val seconds = duration.toIntOrNull()
     val custom = customPicked || (seconds != null && seconds !in DURATION_PRESETS)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SegmentTrack(modifier = Modifier.fillMaxWidth()) {
-            DurationSegment(stringResource(Res.string.message_duration_hint), !custom && seconds == null) {
-                customPicked = false
-                onChange("")
+        val presets = DURATION_PRESETS.toList()
+        val labels = presets.map { preset ->
+            if (preset == SECONDS_PER_MINUTE) {
+                stringResource(Res.string.message_one_minute)
+            } else {
+                stringResource(Res.string.message_seconds_short, preset)
             }
-            DURATION_PRESETS.forEach { preset ->
-                val label = if (preset == SECONDS_PER_MINUTE) {
-                    stringResource(Res.string.message_one_minute)
-                } else {
-                    stringResource(Res.string.message_seconds_short, preset)
-                }
-                DurationSegment(label, !custom && seconds == preset) {
-                    customPicked = false
-                    onChange(preset.toString())
-                }
-            }
-            DurationSegment(stringResource(Res.string.message_duration_custom), custom) { customPicked = true }
         }
+        val options = listOf(stringResource(Res.string.message_duration_hint)) + labels +
+            stringResource(Res.string.message_duration_custom)
+        SegmentedButton(
+            options = options.map { SegmentedOption(it) },
+            selectedIndex = when {
+                custom -> options.lastIndex
+                seconds == null -> 0
+                else -> presets.indexOf(seconds) + 1
+            },
+            onSelectionChange = { index ->
+                customPicked = index == options.lastIndex
+                if (!customPicked) onChange(presets.getOrNull(index - 1)?.toString().orEmpty())
+            },
+            modifier = Modifier.fillMaxWidth(),
+            size = SegmentedButtonSize.Small,
+            fillWidth = true,
+        )
         if (custom) {
             TextField(
                 value = duration,
@@ -112,20 +117,6 @@ internal fun StaysUpFor(duration: String, onChange: (String) -> Unit) {
                 modifier = Modifier.fillMaxWidth().testTag(MESSAGE_DURATION_TAG),
             )
         }
-    }
-}
-
-@Composable
-private fun RowScope.DurationSegment(label: String, selected: Boolean, onClick: () -> Unit) {
-    SegmentTrackItem(selected = selected, onClick = onClick, modifier = Modifier.weight(1f).height(28.dp)) {
-        Text(
-            label,
-            fontSize = 12.5.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = LocalContentColor.current,
-            maxLines = 1,
-            textAlign = TextAlign.Center,
-        )
     }
 }
 
