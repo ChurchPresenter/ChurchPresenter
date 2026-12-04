@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Preview
 import androidx.compose.material.icons.filled.Transform
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -41,7 +40,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -65,6 +63,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.theme.AppTheme
 
 // =============================================================================
 // Songs Tab — "convert from" rail plus a stepped conversion panel
@@ -108,12 +107,12 @@ private fun SourceRail(
     modifier: Modifier = Modifier
 ) {
     val matches = SongSources.matching(query)
-    Column(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+    Column(modifier = modifier.background(AppTheme.colors.surfaceContainerLow)) {
         Column(modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 9.dp)) {
             Text(
                 Strings.convertFrom.uppercase(),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant
             )
             Spacer(Modifier.height(8.dp))
             SearchField(
@@ -128,8 +127,8 @@ private fun SourceRail(
         if (matches.isEmpty()) {
             Text(
                 Strings.noFormatMatches(query),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 30.dp),
                 textAlign = TextAlign.Center
             )
@@ -182,19 +181,19 @@ private fun SourceHeader(source: SongSource) {
                 ) {
                     Text(
                         source.name,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                        style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold)
                     )
                     ExtensionBadge(source.ext)
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = AppTheme.colors.onSurfaceVariant
                     )
                     ExtensionBadge(".song", emphasized = true)
                 }
                 Text(
                     source.description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(top = 3.dp)
                 )
             }
@@ -365,7 +364,7 @@ private fun BatchFilePanel(
         }
 
         if (state == ConvertState.PREVIEW && previewItems.isNotEmpty()) {
-            item { Text(Strings.previewLabel, style = MaterialTheme.typography.titleSmall) }
+            item { Text(Strings.previewLabel, style = AppTheme.typography.subtitle) }
             items(previewItems) { item -> PreviewRow(item) }
         }
         if (state == ConvertState.DONE && log.isNotEmpty()) {
@@ -374,8 +373,8 @@ private fun BatchFilePanel(
                 val err = log.count { it.startsWith("ERROR") }
                 Text(
                     Strings.doneConverted(ok, err),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (err > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                    style = AppTheme.typography.subtitle,
+                    color = if (err > 0) AppTheme.colors.error else AppTheme.colors.primary
                 )
             }
             items(log) { msg -> LogLine(msg) }
@@ -545,8 +544,8 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
                 val hasErr = log.any { it.startsWith("ERROR") }
                 Text(
                     if (hasErr) Strings.completedWithErrors else Strings.doneLabel,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (hasErr) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                    style = AppTheme.typography.subtitle,
+                    color = if (hasErr) AppTheme.colors.error else AppTheme.colors.primary
                 )
             }
             items(log) { msg -> LogLine(msg) }
@@ -558,32 +557,32 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
 @Composable
 private fun SpsPreviewCard(preview: SpsPreviewData, showTitles: Boolean) {
     if (preview.error != null) {
-        Text(Strings.errorPrefix(preview.error), color = MaterialTheme.colorScheme.error)
+        Text(Strings.errorPrefix(preview.error), color = AppTheme.colors.error)
         return
     }
     Column {
-        Text(Strings.songbookPrefix(preview.songbookName), style = MaterialTheme.typography.bodyMedium)
-        Text(Strings.songsFound(preview.songCount), style = MaterialTheme.typography.bodyMedium)
+        Text(Strings.songbookPrefix(preview.songbookName), style = AppTheme.typography.body)
+        Text(Strings.songsFound(preview.songCount), style = AppTheme.typography.body)
         Text(
             Strings.outputFolderPrefix(preview.outputFolder),
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
+            color = AppTheme.colors.onSurfaceVariant
         )
         if (preview.folderExists) {
             Text(
                 Strings.outputFolderOverwrite,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error
             )
         }
         if (showTitles && preview.sampleTitles.isNotEmpty()) {
             Spacer(Modifier.height(4.dp))
-            Text(Strings.songsLabel, style = MaterialTheme.typography.titleSmall)
+            Text(Strings.songsLabel, style = AppTheme.typography.subtitle)
             preview.sampleTitles.forEach { title ->
                 Text(
                     title,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
         }
@@ -756,7 +755,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
         if (state == ConvertState.PREVIEW && parsedSongs.isNotEmpty()) {
             item {
                 Column {
-                    Text(Strings.songsExtracted(parsedSongs.size), style = MaterialTheme.typography.titleSmall)
+                    Text(Strings.songsExtracted(parsedSongs.size), style = AppTheme.typography.subtitle)
                     Spacer(Modifier.height(4.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         FilterChip(
@@ -775,13 +774,13 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
             if (showMarkdown) {
                 item {
                     Panel(
-                        shape = MaterialTheme.shapes.medium,
+                        shape = AppTheme.shapes.l,
                         modifier = Modifier.fillMaxWidth(),
-                        color = MaterialTheme.colorScheme.surfaceContainer
+                        color = AppTheme.colors.surfaceContainer
                     ) {
                         Text(
                             markdown,
-                            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                            style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
                             modifier = Modifier.padding(10.dp).horizontalScroll(rememberScrollState())
                         )
                     }
@@ -789,25 +788,26 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
             } else {
                 items(parsedSongs) { song ->
                     Panel(
-                        shape = MaterialTheme.shapes.medium,
+                        shape = AppTheme.shapes.l,
                         modifier = Modifier.fillMaxWidth(),
-                        color = MaterialTheme.colorScheme.surfaceContainer
+                        color = AppTheme.colors.surfaceContainer
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
-                            Text(song.title, style = MaterialTheme.typography.bodyMedium)
+                            Text(song.title, style = AppTheme.typography.body)
                             val details = mutableListOf<String>()
                             if (song.author.isNotBlank()) details.add(song.author)
-                            details.add(Strings.sectionsLines(song.sections.size, song.sections.sumOf { it.lines.size }))
+                            details.add(Strings.sectionsLines(song.sections.size,
+                                song.sections.sumOf { it.lines.size }))
                             Text(
                                 details.joinToString(" | "),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                style = AppTheme.typography.caption,
+                                color = AppTheme.colors.onSurfaceVariant
                             )
                             if (song.sections.isNotEmpty()) {
                                 Text(
                                     song.sections.joinToString(", ") { it.label },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    style = AppTheme.typography.caption,
+                                    color = AppTheme.colors.onSurfaceVariant
                                 )
                             }
                         }
@@ -821,8 +821,8 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                 val err = log.count { it.startsWith("ERROR") }
                 Text(
                     Strings.doneConverted(ok, err),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (err > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                    style = AppTheme.typography.subtitle,
+                    color = if (err > 0) AppTheme.colors.error else AppTheme.colors.primary
                 )
             }
             items(log) { msg -> LogLine(msg) }

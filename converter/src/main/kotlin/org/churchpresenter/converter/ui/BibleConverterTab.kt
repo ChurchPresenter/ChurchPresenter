@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Preview
 import androidx.compose.material.icons.filled.Transform
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 // =============================================================================
 // Bible Tab
@@ -100,7 +100,7 @@ fun BibleConverterTab(
                 intent = ButtonIntent.Neutral,
             )
             if (inputFiles.isNotEmpty()) {
-                Text(Strings.fileCount(inputFiles.size), style = MaterialTheme.typography.bodySmall)
+                Text(Strings.fileCount(inputFiles.size), style = AppTheme.typography.caption)
             }
         }
 
@@ -208,13 +208,13 @@ fun BibleConverterTab(
 
         when (state) {
             ConvertState.PREVIEW -> {
-                Text(Strings.previewLabel, style = MaterialTheme.typography.titleSmall)
+                Text(Strings.previewLabel, style = AppTheme.typography.subtitle)
                 previewItems.forEach { item -> PreviewRow(item) }
             }
             ConvertState.DONE -> {
                 val ok = logMessages.count { it.startsWith("OK") }; val err = logMessages.count { it.startsWith("ERROR") }
-                Text(Strings.doneConverted(ok, err), style = MaterialTheme.typography.titleSmall,
-                    color = if (err > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                Text(Strings.doneConverted(ok, err), style = AppTheme.typography.subtitle,
+                    color = if (err > 0) AppTheme.colors.error else AppTheme.colors.primary)
                 logMessages.forEach { msg -> LogLine(msg) }
             }
             else -> {}
@@ -280,7 +280,7 @@ fun BibleConverterTab(
             }
 
             if (spbFiles.isNotEmpty()) {
-                Text(Strings.fileCount(spbFiles.size), style = MaterialTheme.typography.bodySmall)
+                Text(Strings.fileCount(spbFiles.size), style = AppTheme.typography.caption)
             }
         }
 
@@ -289,8 +289,8 @@ fun BibleConverterTab(
             val errCount = fixLog.count { it.startsWith("ERROR") }
             Text(
                 Strings.doneFixed(fixedCount, errCount),
-                style = MaterialTheme.typography.titleSmall,
-                color = if (errCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.subtitle,
+                color = if (errCount > 0) AppTheme.colors.error else AppTheme.colors.primary
             )
             fixLog.forEach { msg -> LogLine(msg) }
         }

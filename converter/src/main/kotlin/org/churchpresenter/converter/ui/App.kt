@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.song.findFormatInputs
 import org.churchpresenter.converter.song.inputSize
@@ -43,6 +41,7 @@ import java.util.Locale
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileFilter
 import javax.swing.filechooser.FileNameExtensionFilter
+import org.churchpresenter.theme.AppTheme
 
 internal val ButtonShape = AppShape(6.dp)
 
@@ -76,8 +75,8 @@ fun App(
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background,
-        contentColor = MaterialTheme.colorScheme.onBackground,
+        color = AppTheme.colors.background,
+        contentColor = AppTheme.colors.onBackground,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             ConverterTabRow(tabs, selectedTab) { selectedTab = it }
@@ -124,38 +123,39 @@ data class SpsPreviewData(
 @Composable
 internal fun PreviewRow(item: PreviewItem) {
     Panel(
-        shape = MaterialTheme.shapes.medium,
+        shape = AppTheme.shapes.l,
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer
+        color = AppTheme.colors.surfaceContainer
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Filled.InsertDriveFile, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(item.inputName, style = MaterialTheme.typography.bodyMedium)
+                Text(item.inputName, style = AppTheme.typography.body)
                 Spacer(Modifier.width(8.dp))
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(14.dp), tint = AppTheme.colors.primary)
                 Spacer(Modifier.width(8.dp))
-                Text(item.outputName, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                Text(item.outputName, style = AppTheme.typography.body, color = AppTheme.colors.primary)
             }
             if (item.details.isNotBlank()) {
-                Text(item.details, style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
+                Text(item.details, style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
             }
             if (item.willOverwrite) {
-                Text(Strings.outputOverwrite, style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
+                Text(Strings.outputOverwrite, style = AppTheme.typography.caption,
+                    color = AppTheme.colors.error, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
             }
-            Text(item.outputPath, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
+            Text(item.outputPath,
+                style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                color = AppTheme.colors.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
         }
     }
 }
 
 @Composable
 internal fun LogLine(msg: String) {
-    val color = if (msg.startsWith("ERROR")) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    Text(msg, style = MaterialTheme.typography.bodySmall, color = color)
+    val color = if (msg.startsWith("ERROR")) AppTheme.colors.error else AppTheme.colors.onSurface
+    Text(msg, style = AppTheme.typography.caption, color = color)
 }
 
 // =============================================================================
@@ -473,7 +473,8 @@ internal fun computeSideBySide(leftLines: List<String>, rightLines: List<String>
                     val a = adds.getOrNull(k)
                     rows.add(SideBySideRow(
                         leftNum = d?.li, leftText = d?.text, leftType = if (d != null) DiffType.DEL else DiffType.SAME,
-                        rightNum = a?.ri, rightText = a?.text, rightType = if (a != null) DiffType.ADD else DiffType.SAME
+                        rightNum = a?.ri, rightText = a?.text,
+                            rightType = if (a != null) DiffType.ADD else DiffType.SAME
                     ))
                 }
             }
