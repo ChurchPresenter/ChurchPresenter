@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -11,7 +12,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -59,14 +58,12 @@ import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.strings.generated.resources.value_dialog_keys_hint
 import org.churchpresenter.strings.generated.resources.value_dialog_out_of_range
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.churchpresenter.theme.isDarkScheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val ValueDialogShape = AppShape(18.dp)
-private val ValueFieldShape = AppShape(12.dp)
 private val ValueChipShape = AppShape(9.dp)
 private const val VALUE_MAX_DIGITS = 5
 private const val VALUE_CHIP_ALPHA_DARK = 0.22f
@@ -241,15 +238,14 @@ private fun ValueStepper(
 
 @Composable
 private fun ValueStepKey(icon: Painter, description: String, onClick: () -> Unit) {
-    KeyButton(
+    StandardButton(
+        icon = icon,
+        contentDescription = description,
         onClick = onClick,
         modifier = Modifier.width(44.dp).height(52.dp),
-        shape = ValueFieldShape,
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-        contentPadding = PaddingValues(0.dp),
-    ) {
-        Icon(icon, contentDescription = description, modifier = Modifier.size(20.dp))
-    }
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 @Composable
