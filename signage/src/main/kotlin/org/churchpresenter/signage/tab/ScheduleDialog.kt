@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.Menu
@@ -49,13 +50,11 @@ import org.churchpresenter.strings.generated.resources.signage_schedule_tv_off
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -63,10 +62,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -77,9 +74,7 @@ import java.time.format.FormatStyle
 import org.churchpresenter.strings.generated.resources.signage_schedule_next_day
 import org.churchpresenter.strings.generated.resources.signage_schedule_outside
 import org.churchpresenter.strings.generated.resources.signage_schedule_week
-import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.isDarkScheme
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import java.time.format.TextStyle
 import java.util.Locale
@@ -278,44 +273,26 @@ private fun ShowsPicker(
     modifier: Modifier,
 ) {
     var open by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
     val label = stringResource(Res.string.signage_schedule_shows)
     Box(modifier) {
-        Row(
-            modifier = Modifier.fillMaxWidth().height(FIELD_HEIGHT)
-                .keyboardFocusRing(shape)
-                .dropdownField(shape, open)
-                .semantics { contentDescription = "$label $shows" }
-                .clickable(role = Role.DropdownList) { open = true }
-                .padding(start = 10.dp, end = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        DropdownTrigger(
+            expanded = open,
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth().height(FIELD_HEIGHT),
+            label = label,
+            name = "$label $shows",
         ) {
-            Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Swatch(colourOf(shows))
+                Spacer(Modifier.width(7.dp))
                 Text(
-                    label.uppercase(),
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    shows,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Swatch(colourOf(shows))
-                    Spacer(Modifier.width(7.dp))
-                    Text(
-                        shows,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
             }
-            Icon(
-                Icons.Filled.ExpandMore,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.outline,
-                modifier = Modifier.size(16.dp),
-            )
         }
             Menu(
                 expanded = open,
