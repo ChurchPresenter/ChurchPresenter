@@ -1,20 +1,16 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
@@ -27,11 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -44,9 +37,6 @@ import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -243,12 +233,16 @@ internal fun RowStepper(
 }
 
 private val STEPPER_FIELD_WIDTH = 66.dp
-private val NUMBER_MIN_WIDTH = 24.dp
 
 // The field's width follows its text by a count, not by asking the layout: an intrinsic-width query
 // lays a Skia paragraph out on every measure, and a page of number rows paid for it each time.
-private const val DIGIT_WIDTH_DP = 8
-private const val CARET_DP = 2
+
+/** What each character of a stepper's unit adds to its width. */
+private val UNIT_CHAR_WIDTH = 6.dp
+
+/** A stepper is its set width up to this many characters, and wider by each one past it. */
+private const val STEPPER_DIGITS = 3
+private val DIGIT_WIDTH = 8.dp
 
 /**
  * A typed whole number in a small well, with its unit after it and, optionally, a caption above --
@@ -272,49 +266,22 @@ internal fun RowNumberField(
         if (caption != null) {
             Text(caption, fontSize = 10.sp, color = faint, maxLines = 1)
         }
-        Row(
-            // At least [width], and wider when the number and its unit need it: a long unit such as
-            // "words" used to leave the number no room and push it out of the well.
-            modifier = Modifier
-                .widthIn(min = width)
-                .height(CONTROL_HEIGHT)
-                .sunken(
-                    AppShape(7.dp),
-                    elevationPalette(),
-                    rim = if (error) MaterialTheme.colorScheme.error else Color.Unspecified,
-                )
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.End,
-        ) {
-            // Hugging its digits and drawn start-aligned, in a box that keeps the minimum and puts it
-            // at the end: an end-aligned single-line field sized to its own text scrolls the text
-            // out of view once it is three or four digits long.
-            Box(Modifier.widthIn(min = NUMBER_MIN_WIDTH), contentAlignment = Alignment.CenterEnd) {
-                BasicTextField(
-                    value = text,
-                    onValueChange = { typed ->
-                        val digits = typed.filter { it.isDigit() || it == '-' }
-                        text = digits
-                        digits.toIntOrNull()?.takeIf { it in range }?.let(onValueChange)
-                    },
-                    singleLine = true,
-                    interactionSource = remember { MutableInteractionSource() },
-                    textStyle = TextStyle(
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    ),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    modifier = Modifier.width((text.length.coerceAtLeast(1) * DIGIT_WIDTH_DP + CARET_DP).dp)
-                        .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
-                )
-            }
-            if (unit != null) {
-                Box(Modifier.padding(start = 3.dp)) {
-                    Text(unit, fontSize = 11.sp, color = faint, maxLines = 1)
-                }
-            }
-        }
+        TextField(
+            value = text,
+            onValueChange = { typed ->
+                val digits = typed.filter { it.isDigit() || it == '-' }
+                text = digits
+                digits.toIntOrNull()?.takeIf { it in range }?.let(onValueChange)
+            },
+            // At least [width], and wider by what a long unit needs.
+            modifier = Modifier.width(
+                width + DIGIT_WIDTH * (text.length - STEPPER_DIGITS).coerceAtLeast(0) +
+                    UNIT_CHAR_WIDTH * (unit?.length ?: 0),
+            ),
+            inputModifier = if (testTag != null) Modifier.testTag(testTag) else Modifier,
+            suffix = unit,
+            invalid = error,
+            compact = true,
+        )
     }
 }

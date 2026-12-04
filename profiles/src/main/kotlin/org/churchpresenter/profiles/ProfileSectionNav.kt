@@ -1,14 +1,14 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.strings.generated.resources.search_clear
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,23 +16,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,8 +36,6 @@ import org.churchpresenter.strings.generated.resources.profile_search_settings
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 
 /** The section list is this wide: the longest page name and a count beside it. */
@@ -158,40 +149,15 @@ private fun NavItem(
 
 @Composable
 private fun SearchField(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    val faint = profilesPalette().faintText
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(32.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Filled.Search, contentDescription = null, tint = faint, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(6.dp))
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (query.isEmpty()) {
-                Text(stringResource(Res.string.profile_search_settings), fontSize = 12.sp, color = faint, maxLines = 1)
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
-                interactionSource = remember { MutableInteractionSource() },
-                textStyle = TextStyle(fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier.fillMaxWidth().testTag(PROFILE_SEARCH_TAG),
-            )
-        }
-        if (query.isNotEmpty()) {
-            Icon(
-                Icons.Filled.Close,
-                contentDescription = null,
-                tint = faint,
-                modifier = Modifier.size(14.dp).clickable { onQueryChange("") },
-            )
-        }
-    }
+    HosannaSearchField(
+        query = query,
+        onQueryChange = onQueryChange,
+        placeholder = stringResource(Res.string.profile_search_settings),
+        clearContentDescription = stringResource(Res.string.search_clear),
+        modifier = modifier.fillMaxWidth(),
+        inputModifier = Modifier.testTag(PROFILE_SEARCH_TAG),
+        compact = true,
+    )
 }
 
 /** Test handle for the settings search. */

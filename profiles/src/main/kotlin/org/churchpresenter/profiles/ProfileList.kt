@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ContextMenuArea
@@ -25,7 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -52,7 +52,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -65,7 +64,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -439,29 +437,23 @@ private fun RenameField(profile: OutputProfile, onRename: (String) -> Unit, onDo
     val focus = remember { FocusRequester() }
     var hadFocus by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    BasicTextField(
+    TextField(
         value = profile.name,
         onValueChange = onRename,
-        singleLine = true,
-        textStyle = TextStyle(
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface,
-        ),
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { onDone() }),
+        compact = true,
         modifier = Modifier
             .fillMaxWidth()
             .focusRequester(focus)
             .onFocusChanged { state ->
-                if (state.isFocused) hadFocus = true else if (hadFocus) onDone()
+                if (state.hasFocus) hadFocus = true else if (hadFocus) onDone()
             }
             .onPreviewKeyEvent { event ->
                 (event.type == KeyEventType.KeyDown && (event.key == Key.Enter || event.key == Key.Escape))
                     .also { if (it) onDone() }
-            }
-            .testTag(PROFILE_RENAME_FIELD_TAG),
+            },
+        inputModifier = Modifier.testTag(PROFILE_RENAME_FIELD_TAG),
     )
 }
 

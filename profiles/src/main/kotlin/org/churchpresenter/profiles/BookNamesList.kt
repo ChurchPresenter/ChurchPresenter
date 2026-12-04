@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,11 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -44,9 +40,6 @@ import org.churchpresenter.strings.generated.resources.book_names_show_as
 import org.churchpresenter.strings.generated.resources.book_names_use_default
 import org.churchpresenter.strings.generated.resources.book_names_use_file_name
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -57,8 +50,6 @@ private val COLUMN_GAP = 10.dp
 private const val SOURCE_WEIGHT = 1f
 private const val FIELD_WEIGHT = 1.25f
 private const val OVERRIDDEN_ROW_ALPHA = 0.06f
-private const val OVERRIDDEN_FIELD_ALPHA = 0.14f
-private const val FAINT_ALPHA = 0.7f
 
 @Composable
 internal fun SunkenField(
@@ -66,43 +57,22 @@ internal fun SunkenField(
     onValueChange: (String) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
-    fill: Color = Color.Unspecified,
-    bold: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
 ) {
-    val shape = AppShape(6.dp)
     Row(
-        modifier = modifier
-            .keyboardFocusRing(shape, includeChildren = true)
-            .sunken(shape, elevationPalette(), fill = fill)
-            .padding(horizontal = 9.dp),
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         leading?.invoke()
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (value.isEmpty()) {
-                Text(
-                    placeholder,
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = FAINT_ALPHA),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                textStyle = TextStyle(
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal,
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder },
-            )
-        }
+        TextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.weight(1f),
+            placeholder = placeholder,
+            name = placeholder,
+            compact = true,
+        )
     }
 }
 
@@ -209,8 +179,6 @@ private fun BookRow(
             onValueChange = onEdit,
             placeholder = fileName ?: englishName,
             modifier = Modifier.weight(FIELD_WEIGHT).height(28.dp),
-            fill = if (overridden) accent.copy(alpha = OVERRIDDEN_FIELD_ALPHA) else Color.Unspecified,
-            bold = overridden,
         )
         if (overridden) {
             TooltipIconButton(
