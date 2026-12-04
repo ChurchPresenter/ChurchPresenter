@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -29,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -39,7 +37,7 @@ import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.isDarkScheme
+import org.churchpresenter.theme.AppTheme
 
 private val ContextMenuWidth = 264.dp
 private val ContextMenuMaxHeight = 640.dp
@@ -56,7 +54,7 @@ private const val SHORTCUT_ALPHA = 0.75f
 @Composable
 @ReadOnlyComposable
 internal fun chipColor(accent: Color): Color =
-    accent.copy(alpha = if (isDarkScheme(MaterialTheme.colorScheme)) CHIP_ALPHA_DARK else CHIP_ALPHA_LIGHT)
+    accent.copy(alpha = if (AppTheme.colors.isDark) CHIP_ALPHA_DARK else CHIP_ALPHA_LIGHT)
 
 /**
  * A right-click menu: an optional header naming what was clicked, then [ContextMenuItem]s. The
@@ -82,7 +80,7 @@ fun ContextMenu(
             header()
             HorizontalDivider(
                 modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 5.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
+                color = AppTheme.colors.outlineVariant,
             )
         }
         content()
@@ -102,7 +100,7 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
         ) {
             Text(
                 badge,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.ExtraBold,
                 color = accent,
                 maxLines = 1,
@@ -112,17 +110,17 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             if (subtitle.isNotEmpty()) {
                 Text(
                     subtitle,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -143,7 +141,7 @@ fun ContextMenuItem(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val iconColor = if (danger) scheme.error else accent
     val hoverColor = if (danger) scheme.error.copy(alpha = DANGER_HOVER_ALPHA)
     else scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
@@ -168,7 +166,7 @@ fun ContextMenuItem(
         Text(
             label,
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = if (emphasized) FontWeight.Bold else FontWeight.Medium,
             color = if (danger) scheme.error else scheme.onSurface,
             maxLines = 1,
@@ -177,8 +175,8 @@ fun ContextMenuItem(
         if (shortcut != null) {
             Text(
                 shortcut,
-                style = MaterialTheme.typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.captionSmall,
+                fontFamily = AppTheme.typography.code.fontFamily,
                 color = scheme.onSurfaceVariant.copy(alpha = SHORTCUT_ALPHA),
                 maxLines = 1,
             )
@@ -190,7 +188,7 @@ fun ContextMenuItem(
 fun ContextMenuDivider() {
     HorizontalDivider(
         modifier = Modifier.padding(horizontal = 4.dp, vertical = 5.dp),
-        color = MaterialTheme.colorScheme.outlineVariant,
+        color = AppTheme.colors.outlineVariant,
     )
 }
 

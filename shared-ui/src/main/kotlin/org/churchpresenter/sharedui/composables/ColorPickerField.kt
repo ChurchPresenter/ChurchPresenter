@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,6 +37,7 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.sunken
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 private const val CHECKERBOARD_COLOR = 0xFFCCCCCC
 private const val CHECKER_CELLS = 4
@@ -87,11 +87,11 @@ fun ColorPickerField(
         if (label.isNotEmpty()) {
             Text(
                 text = label.uppercase(),
-                fontSize = 10.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 lineHeight = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -107,7 +107,7 @@ fun ColorPickerField(
                 modifier = Modifier
                     .size(SWATCH_SIZE)
                     .clip(AppShape(4.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), AppShape(4.dp))
+                    .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppShape(4.dp))
             ) {
                 Canvas(modifier = Modifier.matchParentSize()) {
                     val sq = size.width / CHECKER_CELLS
@@ -127,12 +127,12 @@ fun ColorPickerField(
             val opacity = displayedOpacity(color, currentColor, isTransparent)
             Text(
                 text = if (opacity == null) color else "#" + color.removePrefix("#").takeLast(HEX_RGB_DIGITS),
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 13.sp,
+                style = AppTheme.typography.caption.copy(
+                    fontSize = AppTheme.typography.label.fontSize,
                     lineHeight = 14.sp,
                     fontWeight = FontWeight.Medium
                 ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 // No weight(1f) here: this Row has no fillMaxWidth of its own, so a weighted
                 // child makes the whole field claim as much width as its parent allows — fine
                 // when the caller bounds it with fillMaxWidth()/weight(), but inside a FlowRow
@@ -145,8 +145,9 @@ fun ColorPickerField(
             if (opacity != null) {
                 Text(
                     text = "$opacity%",
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 14.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = OPACITY_TEXT_ALPHA),
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.caption.fontSize,
+                        lineHeight = 14.sp),
+                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = OPACITY_TEXT_ALPHA),
                     maxLines = 1,
                 )
             }

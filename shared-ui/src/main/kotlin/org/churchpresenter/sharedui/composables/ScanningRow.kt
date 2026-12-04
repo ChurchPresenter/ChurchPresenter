@@ -6,13 +6,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Tags every one of these rows, so a test can wait for "no scan is still running" in one place
@@ -42,8 +42,8 @@ fun ScanningRow(scanningText: String) {
         ProgressSpinner(size = ProgressSpinnerSize.Small)
         Text(
             text = scanningText,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }

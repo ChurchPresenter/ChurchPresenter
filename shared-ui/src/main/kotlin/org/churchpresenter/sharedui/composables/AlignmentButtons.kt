@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -47,6 +46,7 @@ import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 private val TRACK_INSET = 2.dp
 private const val ICON_FRACTION = 0.7f
@@ -163,8 +163,8 @@ private fun IconChoiceTrack(
                 val hovered by interaction.collectIsHoveredAsState()
                 val tint = when {
                     isSelected -> palette.selected.ink
-                    hovered -> MaterialTheme.colorScheme.onSurface
-                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    hovered -> AppTheme.colors.onSurface
+                    else -> AppTheme.colors.onSurfaceVariant
                 }
                 Box(
                     modifier = Modifier

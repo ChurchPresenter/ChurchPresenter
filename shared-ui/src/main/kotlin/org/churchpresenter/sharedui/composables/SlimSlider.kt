@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.elevationPalette
 import kotlin.math.abs
+import org.churchpresenter.theme.AppTheme
 
 private const val DISABLED_ALPHA = 0.5f
 private const val HANDLE_REST_SCALE = 0.85f
@@ -128,8 +128,8 @@ fun SlimSlider(
         if (trailingLabel != null) {
             Text(
                 text = trailingLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 textAlign = TextAlign.End,
                 modifier = Modifier.widthIn(min = 44.dp)

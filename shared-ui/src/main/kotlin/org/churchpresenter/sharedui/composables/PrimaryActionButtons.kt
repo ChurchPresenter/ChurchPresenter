@@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res as StringsRes
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.AppTheme
 
 private const val DIMMED_ALPHA = 0.5f
 
@@ -57,10 +57,10 @@ fun ActionIconButton(
     icon: ImageVector? = null,
     painter: Painter? = null,
     enabled: Boolean = true,
-    containerColor: Color = MaterialTheme.colorScheme.primary,
-    contentColor: Color = MaterialTheme.colorScheme.onPrimary,
-    disabledContainerColor: Color = MaterialTheme.colorScheme.outlineVariant,
-    disabledContentColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+    containerColor: Color = AppTheme.colors.primary,
+    contentColor: Color = AppTheme.colors.onPrimary,
+    disabledContainerColor: Color = AppTheme.colors.outlineVariant,
+    disabledContentColor: Color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
     buttonSize: Dp = 34.dp,
     iconSize: Dp = 16.dp,
     modifier: Modifier = Modifier,
@@ -71,8 +71,8 @@ fun ActionIconButton(
     ConditionalTooltipArea(
         tooltip = {
             Panel(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp
             ) {
                 if (tooltipContent != null) {
@@ -80,8 +80,8 @@ fun ActionIconButton(
                 } else {
                     Text(
                         text = tooltipText,
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
-                        style = MaterialTheme.typography.bodySmall,
+                        color = AppTheme.colors.inverseOnSurface,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
@@ -150,8 +150,8 @@ fun GoLiveButton(
         contentDescription = tooltipText,
         icon = Icons.Default.Tv,
         enabled = enabled,
-        containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
+        containerColor = AppTheme.colors.primary,
+        contentColor = AppTheme.colors.onPrimary,
         modifier = if (dimmed) modifier.alpha(DIMMED_ALPHA) else modifier
     )
 }
@@ -174,8 +174,8 @@ fun SavePresetButton(
         icon = Icons.Filled.BookmarkAdd,
         enabled = enabled,
         // Filled like its neighbours: surfaceVariant read as the disabled state next to them.
-        containerColor = MaterialTheme.colorScheme.tertiary,
-        contentColor = MaterialTheme.colorScheme.onTertiary,
+        containerColor = AppTheme.colors.tertiary,
+        contentColor = AppTheme.colors.onTertiary,
         modifier = modifier
     )
 }
@@ -193,8 +193,8 @@ fun AddToScheduleButton(
         tooltipText = tooltipText,
         painter = painterResource(Res.drawable.ic_playlist_add),
         enabled = enabled,
-        containerColor = MaterialTheme.colorScheme.secondary,
-        contentColor = MaterialTheme.colorScheme.onSecondary,
+        containerColor = AppTheme.colors.secondary,
+        contentColor = AppTheme.colors.onSecondary,
         modifier = modifier
     )
 }

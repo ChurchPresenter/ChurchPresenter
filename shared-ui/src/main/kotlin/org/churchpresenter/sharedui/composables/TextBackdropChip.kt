@@ -19,10 +19,10 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.theme.components.ControlTooltip
+import org.churchpresenter.theme.AppTheme
 
 /** A stored `#RRGGBB` at a stored 0-100 opacity, as the renderers read the same pair. */
 internal fun String.backdropColor(opacity: Int): Color =
@@ -50,7 +50,7 @@ internal fun TextBackdropChip(
     emptyInk: Color,
     modifier: Modifier = Modifier,
     label: String? = "A",
-    fontSize: TextUnit = 9.sp,
+    fontSize: TextUnit = AppTheme.typography.micro.fontSize,
 ) {
     val mode = backdrop.mode
     val fill = if (mode.drawsFill) {

@@ -5,12 +5,12 @@ import org.churchpresenter.hosanna.composables.selection.RadioButton
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 /** The design's gap between a checkbox or radio and its label; the box used to touch the text. */
 
@@ -94,8 +94,8 @@ fun LabeledControl(label: String, content: @Composable () -> Unit) {
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         content()
     }

@@ -1,12 +1,12 @@
 package org.churchpresenter.sharedui.utils
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The `[start, end)` spans of [text] that match [query] case-insensitively, left to right and
@@ -40,8 +40,8 @@ internal fun highlightRanges(text: String, query: String): List<Pair<Int, Int>> 
 @Composable
 fun highlightedText(text: String, query: String): AnnotatedString {
     val style = SpanStyle(
-        background = MaterialTheme.colorScheme.primaryContainer,
-        color = MaterialTheme.colorScheme.onPrimaryContainer,
+        background = AppTheme.colors.primaryContainer,
+        color = AppTheme.colors.onPrimaryContainer,
         fontWeight = FontWeight.Bold,
     )
     return buildAnnotatedString {
