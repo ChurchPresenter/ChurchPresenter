@@ -13,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -206,32 +207,40 @@ private fun DetectionStatusRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(end = 4.dp)
+        // The chips wrap when the panel is too narrow for them, so the clear key keeps its room.
+        FlowRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Filled.Mic,
-                contentDescription = null,
-                tint = if (statusIsError) MaterialTheme.colorScheme.error
-                       else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
-                modifier = Modifier.size(12.dp)
-            )
-            Spacer(Modifier.width(5.dp))
-            Text(
-                text = statusText,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                color = if (statusIsError) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-            )
-        }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 4.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Mic,
+                    contentDescription = null,
+                    tint = if (statusIsError) MaterialTheme.colorScheme.error
+                           else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                    modifier = Modifier.size(12.dp)
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    text = statusText,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                    color = if (statusIsError) MaterialTheme.colorScheme.error
+                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+                )
+            }
 
-        DetectionEngineChips(
-            autoFollowEnabled, textMatchLevel, continuationSpeed,
-            onAutoFollowChange, onTextMatchLevelChange, onContinuationSpeedChange,
-        )
-        if (showFlagButtons) {
-            DetectionFlagButtons(canFlagLive, onFlag)
+            DetectionEngineChips(
+                autoFollowEnabled, textMatchLevel, continuationSpeed,
+                onAutoFollowChange, onTextMatchLevelChange, onContinuationSpeedChange,
+            )
+            if (showFlagButtons) {
+                DetectionFlagButtons(canFlagLive, onFlag)
+            }
         }
         if (hasDetections) {
             IconButton(

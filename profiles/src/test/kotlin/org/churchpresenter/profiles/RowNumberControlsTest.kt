@@ -124,11 +124,10 @@ class RowNumberControlsTest {
         }
         val ink = lightColorScheme().onSurface
         val field = onNodeWithTag("field").captureToImage().toPixelMap()
-        var inked = 0
-        for (y in 0 until field.height) for (x in 0 until field.width) {
-            if (isInk(field[x, y], ink)) inked++
-        }
-        assertTrue(inked > field.width, "the digits must be drawn inside the field; $inked inked pixels")
+        // How far across the ink reaches, not how many pixels it covers: anti-aliasing differs by platform.
+        val inkedColumns = (0 until field.width).filter { x -> (0 until field.height).any { isInk(field[x, it], ink) } }
+        val reach = if (inkedColumns.isEmpty()) 0 else inkedColumns.last() - inkedColumns.first()
+        assertTrue(reach >= FOUR_DIGITS_PX, "all four digits must be drawn inside the field; ink reaches $reach px")
     }
 
     private fun isInk(c: Color, ink: Color): Boolean {
@@ -138,5 +137,6 @@ class RowNumberControlsTest {
 
     private companion object {
         const val INK_TOLERANCE = 0.2f
+        const val FOUR_DIGITS_PX = 20
     }
 }
