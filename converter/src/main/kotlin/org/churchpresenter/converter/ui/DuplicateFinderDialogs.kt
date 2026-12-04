@@ -20,11 +20,11 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -164,7 +164,7 @@ internal fun DuplicateFinderState.DuplicateCompareWindow() {
         state = rememberDialogState(size = DpSize(900.dp, 700.dp))
     ) {
         ConverterTheme {
-            Surface(modifier = Modifier.fillMaxSize()) {
+            Panel(modifier = Modifier.fillMaxSize()) {
                 Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
                     // Top bar: file selectors + delete buttons
                     Row(

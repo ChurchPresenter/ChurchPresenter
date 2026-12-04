@@ -23,12 +23,10 @@ import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -47,7 +45,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 /** The groups the scan found, each expandable to its songs. */
 @Composable
 internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
-    Surface(
+    Panel(
         modifier = modifier.fillMaxHeight(),
         shape = MaterialTheme.shapes.small,
         color = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -133,9 +131,10 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
 
 @Composable
 private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: DuplicateGroup) {
-    Card(
+    Panel(
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        color = MaterialTheme.colorScheme.surfaceContainer,
         onClick = {
             expandedGroups = if (groupIdx in expandedGroups)
                 expandedGroups - groupIdx else expandedGroups + groupIdx
@@ -180,18 +179,17 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
     val isMarked = canonPath in markedForDelete
     val isKept = keepFolder != null &&
             canonPath.startsWith(keepFolder!!.canonicalPath)
-    Card(
+    Panel(
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth().padding(start = 28.dp).clickable {
             markedForDelete = if (isMarked) markedForDelete - canonPath
                 else markedForDelete + canonPath
         },
-        colors = CardDefaults.cardColors(
-            containerColor = when {
+        color = when {
                 isMarked -> MaterialTheme.colorScheme.errorContainer
                 isKept -> MaterialTheme.colorScheme.primaryContainer
                 else -> MaterialTheme.colorScheme.surface
             }
-        )
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

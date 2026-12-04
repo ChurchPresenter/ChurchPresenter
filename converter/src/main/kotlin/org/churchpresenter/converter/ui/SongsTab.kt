@@ -1,5 +1,6 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -27,13 +28,11 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Preview
 import androidx.compose.material.icons.filled.Transform
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -775,9 +774,10 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
             }
             if (showMarkdown) {
                 item {
-                    Card(
+                    Panel(
+                        shape = MaterialTheme.shapes.medium,
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                        color = MaterialTheme.colorScheme.surfaceContainer
                     ) {
                         Text(
                             markdown,
@@ -788,9 +788,10 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                 }
             } else {
                 items(parsedSongs) { song ->
-                    Card(
+                    Panel(
+                        shape = MaterialTheme.shapes.medium,
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                        color = MaterialTheme.colorScheme.surfaceContainer
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
                             Text(song.title, style = MaterialTheme.typography.bodyMedium)

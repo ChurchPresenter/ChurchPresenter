@@ -29,14 +29,12 @@ import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Preview
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -297,22 +295,21 @@ fun BulkRenameTab() {
                         )
                     }
                 }
-                Surface(
+                Panel(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     shape = MaterialTheme.shapes.small,
                     color = MaterialTheme.colorScheme.surfaceContainerHigh
                 ) {
                     LazyColumn(modifier = Modifier.padding(8.dp)) {
                         items(preview.filter { it.file.name != it.newName }) { entry ->
-                            Card(
+                            Panel(
+                                shape = MaterialTheme.shapes.medium,
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = when {
+                                color = when {
                                         entry.file.canonicalPath in renameMarkedForDelete -> MaterialTheme.colorScheme.errorContainer
                                         entry.conflict -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)
                                         else -> MaterialTheme.colorScheme.surfaceContainer
                                     }
-                                )
                             ) {
                                 Row(
                                     modifier = Modifier.padding(8.dp),
@@ -359,7 +356,7 @@ fun BulkRenameTab() {
                 val err = logMessages.count { it.startsWith("ERROR") }
                 Text(Strings.doneRenamed(ok, skipped, err), style = MaterialTheme.typography.titleSmall,
                     color = if (err > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
-                Surface(
+                Panel(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     shape = MaterialTheme.shapes.small,
                     color = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -388,7 +385,7 @@ fun BulkRenameTab() {
             state = rememberDialogState(size = DpSize(900.dp, 700.dp))
         ) {
             ConverterTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
+                Panel(modifier = Modifier.fillMaxSize()) {
                     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
                         // File selectors + delete checkboxes
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
