@@ -1,5 +1,6 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
@@ -19,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -290,6 +290,7 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
     val strCancel = stringResource(Res.string.cancel)
     QAIconButton(
         tooltip = if (editing) strSave else strEdit,
+        icon = if (editing) Icons.Default.Check else Icons.Default.Edit,
         onClick = {
             if (editing) {
                 if (editText.isNotBlank() && editText.trim() != question.text) onEdit(editText)
@@ -298,18 +299,15 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
                 editText = question.text
                 editing = true
             }
-        }
-    ) {
-        Icon(
-            imageVector = if (editing) Icons.Default.Check else Icons.Default.Edit,
-            contentDescription = if (editing) strSave else strEdit,
-            tint = if (editing) MaterialTheme.colorScheme.inverseSurface else MaterialTheme.colorScheme.tertiary
-        )
-    }
+        },
+        intent = if (editing) ButtonIntent.Neutral else ButtonIntent.Warning,
+    )
     if (editing) {
-        QAIconButton(tooltip = strCancel, onClick = { editText = question.text; editing = false }) {
-            Icon(Icons.Default.Close, strCancel, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        QAIconButton(
+            tooltip = strCancel,
+            icon = Icons.Default.Close,
+            onClick = { editText = question.text; editing = false },
+        )
     }
 }
 
