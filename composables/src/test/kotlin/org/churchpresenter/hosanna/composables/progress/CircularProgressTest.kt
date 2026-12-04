@@ -2,6 +2,11 @@
 
 package org.churchpresenter.hosanna.composables.progress
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -57,5 +62,23 @@ class CircularProgressTest {
         }
         settle()
         onAllNodes(busy).assertCountEquals(2)
+    }
+
+    @Test
+    fun `each spinner size is laid out at its own diameter`() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        setContent {
+            HosannaSurface {
+                Column {
+                    ProgressSpinnerSize.entries.forEach { size ->
+                        ProgressSpinner(Modifier.testTag(size.name), size, onAccent = size == ProgressSpinnerSize.Small)
+                    }
+                }
+            }
+        }
+        settle()
+        onNodeWithTag("Small").assertWidthIsEqualTo(16.dp)
+        onNodeWithTag("Inline").assertWidthIsEqualTo(20.dp)
+        onNodeWithTag("Regular").assertWidthIsEqualTo(32.dp)
     }
 }
