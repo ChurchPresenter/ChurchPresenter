@@ -5,6 +5,8 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -27,9 +29,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.components.RaisedIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,7 +37,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -77,7 +75,6 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlinx.coroutines.launch
-import androidx.compose.material3.IconButtonColors
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable
@@ -94,21 +91,6 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         // heightIn box, so the controls sat high in the bar instead of centred in it.
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
     ) {
-        // One tint for every transport control, so the enabled/disabled ramp cannot drift
-        // between the rewind, stop, forward and volume buttons.
-        val transportTint = MaterialTheme.colorScheme.onSurface
-            .copy(alpha = if (viewModel.isLoaded) 1f else MEDIA_DISABLED_TRANSPORT_ALPHA)
-        val keyColors = IconButtonDefaults.iconButtonColors(
-            containerColor = Color.Transparent,
-            contentColor = transportTint,
-            disabledContentColor = transportTint,
-        )
-        val litKeyColors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            disabledContentColor = transportTint,
-        )
-
         MediaTransport(viewModel,)
 
         // (Elapsed / total time now flank the seek bar below, so the combined time is
@@ -117,7 +99,7 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
 
-        MediaLoopControls(viewModel, keyColors, litKeyColors)
+        MediaLoopControls(viewModel)
 
         MediaScaleButton(viewModel,)
 
@@ -213,9 +195,7 @@ private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel,) {
 @Composable
 private fun MediaTabScope.MediaLoopControls(
     viewModel: MediaViewModel,
-    keyColors: IconButtonColors,
-    litKeyColors: IconButtonColors,
-) {
+    ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -228,20 +208,17 @@ private fun MediaTabScope.MediaLoopControls(
                 offset = DpOffset(0.dp, 4.dp)
             )
         ) {
-            RaisedIconButton(
-                onClick = { viewModel.looping.toggleLooping() },
-                enabled = viewModel.isLoaded,
-                modifier = Modifier.size(MEDIA_TRANSPORT_KEY_SIZE),
-                colors = if (viewModel.isLooping) litKeyColors else keyColors
-            ) {
+            IconToggleButton(
+                icon = painterResource(IconRes.drawable.ic_refresh),
                 // TooltipArea is a hover popup and contributes no semantics, so without
                 // this the button would have no name at all.
-                Icon(
-                    painterResource(IconRes.drawable.ic_refresh),
-                    contentDescription = loopLabel,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+                contentDescription = loopLabel,
+                checked = viewModel.isLooping,
+                onCheckedChange = { viewModel.looping.toggleLooping() },
+                size = IconButtonSize.Medium,
+                hierarchy = ButtonHierarchy.Tertiary,
+                enabled = viewModel.isLoaded,
+            )
         }
         if (viewModel.isLooping) {
             val loopCountHint = stringResource(Res.string.media_loop_count_tooltip)

@@ -35,7 +35,6 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
@@ -454,23 +453,14 @@ private fun StockMediaThumbnail(
             )
         }
 
-        KeyIconButton(
+        IconButton(
+            icon = Icons.Default.Download,
+            contentDescription = downloadTooltip,
             onClick = onDownload,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp),
             enabled = !isDownloading,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(4.dp)
-                .background(
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                    shape = AppShape(4.dp)
-                )
-        ) {
-            if (isDownloading) {
-                CircularProgressIndicator(modifier = Modifier.size(18.dp))
-            } else {
-                Icon(Icons.Default.Download, contentDescription = downloadTooltip)
-            }
-        }
+            loading = isDownloading,
+        )
     }
 }
 
