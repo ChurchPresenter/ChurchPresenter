@@ -284,6 +284,8 @@ private fun NumberArrow(icon: DrawableResource, contentDescription: String, enab
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val pressed by source.collectIsPressedAsState()
+    val focused by source.collectIsFocusedAsState()
+    val ring = colors.primary.copy(alpha = StateAlpha.FOCUS_RING)
     val hold = rememberHoldRepeat(source, enabled) { onStep() }
     val fill = when {
         enabled && pressed -> colors.onSurface.copy(alpha = StateAlpha.PRESSED)
@@ -293,6 +295,7 @@ private fun NumberArrow(icon: DrawableResource, contentDescription: String, enab
     Box(
         modifier = Modifier
             .size(NumberFieldDefaults.ArrowWidth, NumberFieldDefaults.ArrowHeight)
+            .then(if (focused) Modifier.focusRing(ring, AppRadius.XS) else Modifier)
             .background(fill, AppTheme.shapes.xs)
             .clickable(source, null, enabled, role = Role.Button) { hold.click { onStep() } }
             .semantics { this.contentDescription = contentDescription },
