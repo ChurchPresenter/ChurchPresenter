@@ -1,11 +1,10 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.composables.HintTooltip
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +19,6 @@ import org.churchpresenter.strings.generated.resources.projection_merged_by_prof
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -75,27 +73,23 @@ internal fun OutputProfilePicker(
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
             if (onDontUse != null) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            stringResource(Res.string.output_profile_dont_use),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    },
+                MenuItem(
+                    label = stringResource(Res.string.output_profile_dont_use),
                     onClick = { expanded = false; onDontUse() },
                 )
             }
-            DropdownMenuItem(
-                text = {
-                    Text(stringResource(Res.string.output_profile_blank), style = MaterialTheme.typography.bodySmall)
-                },
+            MenuItem(
+                label = stringResource(Res.string.output_profile_blank),
                 onClick = { expanded = false; onPick(BLANK_OUTPUT_PROFILE_ID) },
             )
             profiles.forEach { profile ->
-                DropdownMenuItem(
-                    text = { Text(profile.name.ifBlank { profile.id }, style = MaterialTheme.typography.bodySmall) },
+                MenuItem(
+                    label = profile.name.ifBlank { profile.id },
                     onClick = { expanded = false; onPick(profile.id) },
                 )
             }

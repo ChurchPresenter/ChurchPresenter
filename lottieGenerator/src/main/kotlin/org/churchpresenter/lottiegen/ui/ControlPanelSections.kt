@@ -1,4 +1,7 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.clickable
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.GuidedControl
@@ -24,15 +27,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +44,6 @@ import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.DeleteIconButton
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
-import org.churchpresenter.lottiegen.ui.components.LottieDropdown
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
@@ -55,10 +51,7 @@ import org.churchpresenter.lottiegen.ui.components.SegmentedButtons
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import javax.swing.SwingUtilities
-import org.churchpresenter.lottiegen.ui.components.ScrollingMenuItems
-import org.churchpresenter.theme.components.AppExposedDropdownMenu
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CanvasSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
@@ -81,15 +74,13 @@ internal fun CanvasSection(viewModel: LottieGenState) {
                 value = cfg.canvasW,
                 onCommit = { w -> viewModel.updateConfig { c -> c.copy(canvasW = w) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_W_PX,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
             LottieIntField(
                 label = Strings.height,
                 value = cfg.canvasH,
                 onCommit = { h -> viewModel.updateConfig { c -> c.copy(canvasH = h) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_H_PX,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
         }
         SliderWithLabel(
             Strings.scale, cfg.scaleFactor,
@@ -101,9 +92,12 @@ internal fun CanvasSection(viewModel: LottieGenState) {
 
 private val MENU_THUMB_WIDTH = 104.dp
 private val MENU_THUMB_HEIGHT = 36.dp
-private val FIELD_THUMB_WIDTH = 56.dp
-private val FIELD_THUMB_HEIGHT = 20.dp
+private val FIELD_THUMB_WIDTH = 40.dp
+private val FIELD_THUMB_HEIGHT = 16.dp
 private val THUMB_SHAPE = RoundedCornerShape(4.dp)
+private const val LOGO_NONE_KEY = "none"
+private const val LOGO_IMPORT_KEY = "import"
+private const val LOGO_KEY_PREFIX = "logo:"
 private val STYLE_MENU_WIDTH = 340.dp
 
 /** On every drawn style thumbnail; a test waits for it. */
@@ -134,79 +128,53 @@ private fun StyleThumbnail(picture: ImageBitmap?, width: Dp, height: Dp) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun StyleLayoutSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
     // ═══ Style & Layout ═══
     SectionCard(Strings.sectionStyleLayout) {
         FieldRow {
-            var styleExpanded by remember { mutableStateOf(false) }
-            ExposedDropdownMenuBox(styleExpanded, { styleExpanded = it }, Modifier.weight(1f)) {
-                // Built as soon as the section shows rather than when the menu opens, so the
-                // pictures are there by the time anyone looks; the key makes a repeat a no-op.
-                LaunchedEffect(cfg) { viewModel.ensureStyleThumbnails() }
-                val thumbnails = viewModel.styleThumbnails
-                LottieDropdown(
-                    label = Strings.style,
-                    value = StyleCatalog.labelFor(cfg.style),
-                    expanded = styleExpanded,
-                    modifier = Modifier.fillMaxWidth()
-                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-                    leading = { StyleThumbnail(thumbnails[cfg.style], FIELD_THUMB_WIDTH, FIELD_THUMB_HEIGHT) },
-                )
-                // Wider than its field, which shares the row with Alignment: a thumbnail and the
-                // style's name side by side do not fit in half the panel.
-                AppExposedDropdownMenu(
-                    expanded = styleExpanded,
-                    onDismissRequest = { styleExpanded = false },
-                    matchAnchorWidth = false,
-                    modifier = Modifier.width(STYLE_MENU_WIDTH),
-                ) {
-                    ScrollingMenuItems(StyleCatalog.entries.size) {
-                        StyleCatalog.entries.forEach { style ->
-                            DropdownMenuItem(
-                                leadingIcon = {
-                                    StyleThumbnail(thumbnails[style.id], MENU_THUMB_WIDTH, MENU_THUMB_HEIGHT)
-                                },
-                                text = { Text(style.label) },
-                                onClick = {
-                                    viewModel.updateConfig { it.copy(style = style.id) }
-                                    styleExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-            var alignExpanded by remember { mutableStateOf(false) }
+            StyleDropdown(viewModel, Modifier.weight(1f))
             val alignmentLabels = mapOf(
                 "left" to Strings.alignLeft,
                 "center" to Strings.alignCenter,
                 "right" to Strings.alignRight
             )
-            ExposedDropdownMenuBox(alignExpanded, { alignExpanded = it }, Modifier.weight(1f)) {
-                LottieDropdown(
-                    label = Strings.alignment,
-                    value = alignmentLabels[cfg.align] ?: cfg.align,
-                    expanded = alignExpanded,
-                    modifier = Modifier.fillMaxWidth()
-                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                )
-                AppExposedDropdownMenu(alignExpanded, { alignExpanded = false }) {
-                    alignmentLabels.forEach { (id, label) ->
-                        DropdownMenuItem(
-                            text = { Text(label) },
-                            onClick = { viewModel.updateConfig { it.copy(align = id) }; alignExpanded = false }
-                        )
-                    }
-                }
-            }
+            OptionDropdown(
+                label = Strings.alignment,
+                options = alignmentLabels.keys.toList(),
+                selected = cfg.align,
+                display = { alignmentLabels[it] ?: it },
+                onSelect = { id -> viewModel.updateConfig { it.copy(align = id) } },
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** The style, each with a thumbnail of what it looks like. */
+@Composable
+private fun StyleDropdown(viewModel: LottieGenState, modifier: Modifier) {
+    val cfg = viewModel.config
+    // Built as soon as the section shows rather than when the menu opens, so the pictures are there by
+    // the time anyone looks; the key makes a repeat a no-op.
+    LaunchedEffect(cfg) { viewModel.ensureStyleThumbnails() }
+    val thumbnails = viewModel.styleThumbnails
+    Dropdown(
+        entries = StyleCatalog.entries.map { MenuEntry.Item(it.id, it.label) },
+        selectedKey = cfg.style,
+        onSelect = { id -> viewModel.updateConfig { it.copy(style = id) } },
+        modifier = modifier,
+        label = Strings.style,
+        placeholder = StyleCatalog.labelFor(cfg.style),
+        itemLeading = { id -> StyleThumbnail(thumbnails[id], MENU_THUMB_WIDTH, MENU_THUMB_HEIGHT) },
+        // Wider than its field, which shares the row with Alignment: a thumbnail and the style's name
+        // side by side do not fit in half the panel.
+        menuWidth = STYLE_MENU_WIDTH,
+        fieldLeading = { StyleThumbnail(thumbnails[cfg.style], FIELD_THUMB_WIDTH, FIELD_THUMB_HEIGHT) },
+    )
+}
+
 @Composable
 internal fun ShapeSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
@@ -244,7 +212,6 @@ internal fun ShapeSection(viewModel: LottieGenState) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LogoSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
@@ -257,28 +224,25 @@ internal fun LogoSection(viewModel: LottieGenState) {
         LottieCheckbox(Strings.showLogo, cfg.logoEnabled,
             { viewModel.updateConfig { c -> c.copy(logoEnabled = it) } })
 
-        var logoExpanded by remember { mutableStateOf(false) }
-        ExposedDropdownMenuBox(logoExpanded, { logoExpanded = it }, Modifier.fillMaxWidth()) {
-            LottieDropdown(
-                label = Strings.logoLabel,
-                value = cfg.logoSelect.ifEmpty { Strings.logoNone },
-                expanded = logoExpanded,
-                modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-            AppExposedDropdownMenu(logoExpanded, { logoExpanded = false }) {
-                DropdownMenuItem({ Text(Strings.logoNone) }, { viewModel.clearLogo(); logoExpanded = false })
-                viewModel.availableLogos.forEach { logo ->
-                    DropdownMenuItem({ Text(logo) }, { viewModel.selectLogo(logo); logoExpanded = false })
-                }
-                DropdownMenuItem({ Text(Strings.logoImport) }, {
-                    logoExpanded = false
-                    SwingUtilities.invokeLater {
+        Dropdown(
+            entries = listOf(MenuEntry.Item(LOGO_NONE_KEY, Strings.logoNone)) +
+                viewModel.availableLogos.map { MenuEntry.Item(LOGO_KEY_PREFIX + it, it) } +
+                MenuEntry.Item(LOGO_IMPORT_KEY, Strings.logoImport),
+            selectedKey = if (cfg.logoSelect.isEmpty()) LOGO_NONE_KEY else LOGO_KEY_PREFIX + cfg.logoSelect,
+            onSelect = { key ->
+                when (key) {
+                    LOGO_NONE_KEY -> viewModel.clearLogo()
+                    LOGO_IMPORT_KEY -> SwingUtilities.invokeLater {
                         pickers.openFile("Images", "png", "jpg", "jpeg", "svg", "webp")
                             ?.let { viewModel.importAndLoadLogo(it) }
                     }
-                })
-            }
-        }
+                    else -> viewModel.selectLogo(key.removePrefix(LOGO_KEY_PREFIX))
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            label = Strings.logoLabel,
+            placeholder = cfg.logoSelect.ifEmpty { Strings.logoNone },
+        )
 
         SliderWithLabel(
             Strings.logoSize, cfg.logoSize,
@@ -288,7 +252,6 @@ internal fun LogoSection(viewModel: LottieGenState) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TimingSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
@@ -314,20 +277,17 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 value = cfg.animDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(animDuration = s) } },
                 range = MIN_ANIM_SECONDS..MAX_ANIM_SECONDS,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
             LottieFloatField(
                 label = Strings.holdDuration,
                 value = cfg.holdDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(holdDuration = s) } },
                 range = 0f..MAX_HOLD_SECONDS,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PositionSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
@@ -351,7 +311,6 @@ internal fun PositionSection(viewModel: LottieGenState) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = NoControlTag) {
     val cfg = viewModel.config
@@ -381,7 +340,6 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit) {
     val cfg = viewModel.config

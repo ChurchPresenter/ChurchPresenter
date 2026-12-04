@@ -1,5 +1,7 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -18,8 +20,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,7 +52,6 @@ import org.churchpresenter.strings.generated.resources.message_text
 import org.churchpresenter.strings.generated.resources.message_text_hint
 import org.churchpresenter.strings.generated.resources.message_title
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -145,24 +144,22 @@ internal fun MessageDialogContent(
                         }
                     }
                 }
-                SettingsTextField(
+                TextField(
                     value = text,
                     onValueChange = { text = it },
                     label = stringResource(Res.string.message_text),
-                    fillWidth = true,
-                    singleLine = false,
-                    placeholder = { Text(stringResource(Res.string.message_text_hint)) },
+                    multiline = true,
+                    placeholder = stringResource(Res.string.message_text_hint),
                     modifier = Modifier.fillMaxWidth().testTag(MESSAGE_TEXT_TAG),
                 )
                 InsertBlank { blank ->
                     text = if (text.isEmpty() || text.last().isWhitespace()) text + blank else "$text $blank"
                 }
                 tokens.forEach { token ->
-                    SettingsTextField(
+                    TextField(
                         value = values[token].orEmpty(),
                         onValueChange = { values = values + (token to it) },
                         label = token,
-                        fillWidth = true,
                         modifier = Modifier.fillMaxWidth().testTag(messageTokenTag(token)),
                     )
                 }
@@ -206,13 +203,14 @@ private fun OnAirRow(message: Cue.Message, onClear: () -> Unit) {
             color = MaterialTheme.colorScheme.error,
             modifier = Modifier.weight(1f),
         )
-        IconButton(onClick = onClear, modifier = Modifier.testTag(MESSAGE_CLEAR_TAG)) {
-            Icon(
-                painterResource(IconRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.message_clear),
-                tint = MaterialTheme.colorScheme.error,
-            )
-        }
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.message_clear),
+            onClick = onClear,
+            modifier = Modifier.testTag(MESSAGE_CLEAR_TAG),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
+        )
     }
 }
 

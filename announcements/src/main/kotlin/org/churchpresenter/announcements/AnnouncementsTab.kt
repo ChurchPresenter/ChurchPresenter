@@ -1,5 +1,14 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -15,7 +24,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,12 +31,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.sharedui.utils.PreviewOutput
@@ -56,11 +59,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.sharedui.utils.Utils
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.LocalContentColor
 import org.churchpresenter.sharedui.composables.DragHandle
 
 internal val ANNOUNCEMENT_STEP_KEY_HEIGHT = 20.dp
@@ -214,7 +212,7 @@ internal fun SectionLabel(text: String) {
     }
 }
 
-/** The four timer types in one sunken track, two to a row. */
+/** The four timer types, two to a row. */
 @Composable
 internal fun TimerModeTrack(
     modes: List<Pair<String, String>>,
@@ -222,35 +220,18 @@ internal fun TimerModeTrack(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .sunken(AppShape(10.dp), elevationPalette())
-            .padding(3.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
-    ) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         modes.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                row.forEach { (mode, label) ->
-                    SegmentTrackItem(
-                        selected = mode == selected,
-                        onClick = { onSelect(mode) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(30.dp)
-                            .guideTarget(GuideTargets.timerMode(mode)),
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (mode == selected) FontWeight.Bold else FontWeight.SemiBold,
-                            color = LocalContentColor.current,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
+            SegmentedButton(
+                options = row.map { (mode, label) ->
+                    SegmentedOption(label, modifier = Modifier.guideTarget(GuideTargets.timerMode(mode)))
+                },
+                selectedIndex = row.indexOfFirst { it.first == selected },
+                onSelectionChange = { onSelect(row[it].first) },
+                modifier = Modifier.fillMaxWidth(),
+                size = SegmentedButtonSize.Small,
+                fillWidth = true,
+            )
         }
     }
 }
@@ -264,57 +245,33 @@ internal fun TimerColumn(
     onDecrement: () -> Unit,
     onValueChange: (String) -> Unit
 ) {
-    val keyShape = AppShape(9.dp)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
     ) {
-        KeyButton(
+        IconButton(
+            icon = Icons.Default.Add,
+            contentDescription = stringResource(Res.string.timer_step_increase, label),
             onClick = onIncrement,
             modifier = Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT).width(ANNOUNCEMENT_STEP_KEY_WIDTH)
                 .testTag(timerStepTag(label, up = true)),
-            shape = keyShape,
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Icon(
-                Icons.Default.Add,
-                contentDescription = stringResource(Res.string.timer_step_increase, label),
-                modifier = Modifier.size(12.dp),
-            )
-        }
-        BasicTextField(
+            size = IconButtonSize.Compact,
+        )
+        TextField(
             value = value,
             onValueChange = onValueChange,
-            textStyle = MaterialTheme.typography.titleLarge.copy(
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                fontWeight = FontWeight.SemiBold,
-                fontFeatureSettings = "tnum",
-            ),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            singleLine = true,
-            modifier = Modifier
-                .testTag(timerFieldTag(label))
-                .size(ANNOUNCEMENT_WELL_WIDTH, ANNOUNCEMENT_WELL_HEIGHT)
-                .sunken(AppShape(10.dp), elevationPalette())
-                .padding(horizontal = 2.dp),
-            decorationBox = { inner ->
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) { inner() }
-            }
+            modifier = Modifier.width(ANNOUNCEMENT_WELL_WIDTH).testTag(timerFieldTag(label)),
+            textStyle = AppTheme.typography.title.copy(textAlign = TextAlign.Center, fontFeatureSettings = "tnum"),
+            compact = true,
         )
-        KeyButton(
+        IconButton(
+            icon = Icons.Default.Remove,
+            contentDescription = stringResource(Res.string.timer_step_decrease, label),
             onClick = onDecrement,
             modifier = Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT).width(ANNOUNCEMENT_STEP_KEY_WIDTH)
                 .testTag(timerStepTag(label, up = false)),
-            shape = keyShape,
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Icon(
-                Icons.Default.Remove,
-                contentDescription = stringResource(Res.string.timer_step_decrease, label),
-                modifier = Modifier.size(12.dp),
-            )
-        }
+            size = IconButtonSize.Compact,
+        )
         Text(
             label.uppercase(),
             style = MaterialTheme.typography.labelSmall,
@@ -331,20 +288,12 @@ internal fun AmPmToggle(isPm: Boolean, onToggle: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
     ) {
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
-        KeyButton(
+        StandardButton(
+            text = stringResource(if (isPm) Res.string.timer_pm else Res.string.timer_am),
             onClick = onToggle,
             modifier = Modifier.size(40.dp, ANNOUNCEMENT_WELL_HEIGHT),
-            shape = AppShape(10.dp),
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Text(
-                text = stringResource(if (isPm) Res.string.timer_pm else Res.string.timer_am),
-                style = MaterialTheme.typography.labelMedium,
-                maxLines = 1,
-                softWrap = false,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+        )
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
     }
 }

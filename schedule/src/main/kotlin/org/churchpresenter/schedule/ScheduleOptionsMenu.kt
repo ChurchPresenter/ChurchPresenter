@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.strings.generated.resources.add_label
 import org.churchpresenter.strings.generated.resources.menu_clear_schedule
 import androidx.compose.foundation.layout.Arrangement
@@ -71,7 +72,6 @@ import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
 import org.churchpresenter.sharedui.composables.ToggleMenuSectionLabel
 import org.churchpresenter.strings.generated.resources.schedule_option_buttons
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -231,7 +231,7 @@ private fun ScheduleOptionSwitch(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        RaisedSwitch(checked = checked, onCheckedChange = null)
+        SwitchControl(checked = checked, onCheckedChange = null)
     }
 }
 

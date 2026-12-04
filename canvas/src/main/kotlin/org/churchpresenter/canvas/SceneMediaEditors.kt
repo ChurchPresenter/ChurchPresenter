@@ -1,5 +1,8 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Surface
@@ -79,7 +82,6 @@ import org.jetbrains.compose.resources.painterResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
@@ -88,7 +90,6 @@ import org.churchpresenter.sharedui.composables.PropertyIntField
 import org.churchpresenter.sharedui.composables.PropertySlider
 import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.opacityLabel
@@ -178,12 +179,12 @@ internal fun ImageProperties(
     val scaleOptions = listOf(fitLabel, fillLabel, stretchLabel, noneLabel)
     val scaleMap = mapOf("FIT" to fitLabel, "FILL" to fillLabel, "STRETCH" to stretchLabel, "NONE" to noneLabel)
     val reverseMap = mapOf(fitLabel to "FIT", fillLabel to "FILL", stretchLabel to "STRETCH", noneLabel to "NONE")
-    DropdownSelector(
+    Dropdown(
+        entries = scaleOptions.map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = scaleMap[source.contentScale] ?: fitLabel,
+        onSelect = { onUpdate(source.copy(contentScale = reverseMap[it] ?: "FIT")) },
+        modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.canvas_scale),
-        items = scaleOptions,
-        selected = scaleMap[source.contentScale] ?: fitLabel,
-        onSelectedChange = { onUpdate(source.copy(contentScale = reverseMap[it] ?: "FIT")) },
-        modifier = Modifier.fillMaxWidth()
     )
 }
 
@@ -262,9 +263,6 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
                 ))
             },
         label = stringResource(Res.string.canvas_transparent_bg),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     if (!isTransparentBg) {
         ColorPickerField(
@@ -280,16 +278,14 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
 private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSource) -> Unit) {
     var textValue by remember(source.text) { mutableStateOf(source.text) }
     var showTextDialog by remember { mutableStateOf(false) }
-    StyledTextField(
+    TextField(
         value = textValue,
         onValueChange = {
             textValue = it
             onUpdate(source.copy(text = it))
         },
         label = stringResource(Res.string.canvas_text_content),
-        singleLine = false,
-        minLines = 2,
-        maxLines = 5,
+        multiline = true,
         modifier = Modifier.fillMaxWidth()
     )
     Text(
@@ -311,15 +307,15 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
                     color = MaterialTheme.colorScheme.background
                 ) {
                     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-                        StyledTextField(
+                        TextField(
                             value = textValue,
                             onValueChange = {
                                 textValue = it
                                 onUpdate(source.copy(text = it))
                             },
                             label = stringResource(Res.string.canvas_text_content),
-                            singleLine = false,
-                            modifier = Modifier.fillMaxWidth().weight(1f)
+                            multiline = true,
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -389,9 +385,6 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
         checked = source.isGradient,
         onCheckedChange = { onUpdate(source.copy(isGradient = it)) },
         label = stringResource(Res.string.canvas_gradient),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     PropertySlider(opacityLabel(Res.string.canvas_color_1), source.sourceOpacity, 0f, 1f) { v ->
         onUpdate(source.copy(sourceOpacity = v))
@@ -482,9 +475,6 @@ internal fun VideoProperties(
         checked = source.loop,
         onCheckedChange = { onUpdate(source.copy(loop = it)) },
         label = stringResource(Res.string.canvas_video_loop),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
 
     PropertySlider(stringResource(Res.string.canvas_video_volume), source.volume, 0f, 1f) { v ->
@@ -543,9 +533,6 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
         checked = source.forceTransparent,
         onCheckedChange = { onUpdate(source.copy(forceTransparent = it)) },
         label = stringResource(Res.string.canvas_transparent_bg),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     PropertyTextField(stringResource(Res.string.canvas_custom_css), source.customCss) { v ->
         onUpdate(source.copy(customCss = v))

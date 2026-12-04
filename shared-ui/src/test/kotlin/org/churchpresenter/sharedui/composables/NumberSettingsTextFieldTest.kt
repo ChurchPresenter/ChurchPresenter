@@ -164,7 +164,7 @@ class NumberSettingsTextFieldTest {
     }
 
     @Test
-    fun `clearing the field falls back to zero rather than crashing`() = runComposeUiTest {
+    fun `clearing the field reports nothing until a number is typed`() = runComposeUiTest {
         var reported: Int? = null
         setContent {
             MaterialTheme {
@@ -174,9 +174,9 @@ class NumberSettingsTextFieldTest {
 
         onAllNodes(hasSetTextAction())[0].performTextReplacement("")
 
-        // `toIntOrNull() ?: 0` — with 0 inside the range it is a legitimate value and is reported.
-        assertEquals(0, reported, "an emptied field must resolve to 0, not throw")
-        assertEquals("0", shownValue())
+        // An emptied box is not a number, so the setting keeps its last value while the operator retypes.
+        assertNull(reported, "an emptied field must not write a value, and must not throw")
+        assertEquals("", shownValue())
     }
 
     @Test

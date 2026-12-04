@@ -1,5 +1,7 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.RowScope
@@ -13,7 +15,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.props_purpose
-import org.churchpresenter.theme.components.RaisedSwitch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -66,7 +67,6 @@ import org.churchpresenter.strings.generated.resources.props_save
 import org.churchpresenter.strings.generated.resources.props_size
 import org.churchpresenter.strings.generated.resources.props_title
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -223,7 +223,7 @@ private fun PropRow(
                 maxLines = 1,
             )
         }
-        RaisedSwitch(checked = on, onCheckedChange = onSwitch, modifier = Modifier.testTag(propSwitchTag(prop.id)))
+        SwitchControl(checked = on, onCheckedChange = onSwitch, modifier = Modifier.testTag(propSwitchTag(prop.id)))
     }
 }
 
@@ -237,11 +237,10 @@ private fun PropEditor(
 ) {
     val scope = rememberCoroutineScope()
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SettingsTextField(
+        TextField(
             value = draft.name,
             onValueChange = { onChange(draft.copy(name = it)) },
             label = stringResource(Res.string.props_name),
-            fillWidth = true,
             modifier = Modifier.fillMaxWidth().testTag(PROP_NAME_TAG),
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -264,7 +263,7 @@ private fun PropEditor(
                 )
             }
         }
-        SettingsTextField(
+        TextField(
             value = draft.sizePercent.toString(),
             onValueChange = { typed ->
                 typed.filter(Char::isDigit).take(2).toIntOrNull()?.let { onChange(draft.copy(sizePercent = it)) }
@@ -274,7 +273,7 @@ private fun PropEditor(
         )
         when (draft.kind) {
             PropKind.IMAGE -> Row(verticalAlignment = Alignment.CenterVertically) {
-                SettingsTextField(
+                TextField(
                     value = draft.imagePath,
                     onValueChange = { onChange(draft.copy(imagePath = it)) },
                     label = stringResource(Res.string.props_picture),
@@ -289,13 +288,13 @@ private fun PropEditor(
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-            PropKind.BADGE -> SettingsTextField(
+            PropKind.BADGE -> TextField(
                 value = draft.text,
                 onValueChange = { onChange(draft.copy(text = it)) },
                 label = stringResource(Res.string.props_badge_text),
                 modifier = Modifier.width(TEXT_FIELD_WIDTH).testTag(PROP_TEXT_TAG),
             )
-            PropKind.COUNTDOWN -> SettingsTextField(
+            PropKind.COUNTDOWN -> TextField(
                 value = draft.countdownTo,
                 onValueChange = { onChange(draft.copy(countdownTo = it.take(TIME_CHARS))) },
                 label = stringResource(Res.string.props_countdown_to),

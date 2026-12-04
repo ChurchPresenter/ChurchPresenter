@@ -20,7 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -111,7 +110,6 @@ private fun PanelHeader() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ControlPanel(
     viewModel: LottieGenState,
@@ -173,8 +171,7 @@ fun ControlPanel(
                         onValueChange = { batchImportText = it },
                         modifier = Modifier.fillMaxWidth().height(200.dp),
                         singleLine = false,
-                        fillWidth = true,
-                        placeholder = { Text(Strings.batchImportPlaceholder, fontSize = 12.sp) }
+                        placeholder = Strings.batchImportPlaceholder
                     )
                 }
             },

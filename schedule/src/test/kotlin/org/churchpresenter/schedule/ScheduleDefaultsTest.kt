@@ -8,7 +8,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -60,8 +59,7 @@ class ScheduleDefaultsTest {
                         SchedulePlanningButtons(allHidden, ScheduleToolbarIconSize.SMALL, {}, {}, {})
                         ScheduleRowActionButton(rememberVectorPainter(Icons.Filled.Add), "Plain", {})
                         ScheduleRowActionButton(
-                            rememberVectorPainter(Icons.Filled.Add), "Tinted", {}, iconTint = Color.Red,
-                            tooltipBelow = true,
+                            rememberVectorPainter(Icons.Filled.Add), "Below", {}, tooltipBelow = true,
                         )
                         ScheduleAddFilesButton(onClick = {})
                         listOf(song, label).forEach { item ->

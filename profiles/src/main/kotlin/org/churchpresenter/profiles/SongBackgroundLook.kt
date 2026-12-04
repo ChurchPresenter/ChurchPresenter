@@ -5,6 +5,8 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -31,8 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -52,9 +51,6 @@ import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 
 @Composable
 internal fun SongBackgroundLookColumn(
@@ -189,10 +185,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         PanelCaption(stringResource(Res.string.song_background_your_color))
         Row(
-            modifier = Modifier.fillMaxWidth().height(27.dp)
-                .sunken(AppShape(7.dp), elevationPalette())
-                .hoverTint(AppShape(7.dp))
-                .padding(start = 8.dp, end = 4.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -201,20 +194,15 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                     .background(parseHexColor(background.color))
                     .border(1.dp, MaterialTheme.colorScheme.outline, AppShape(4.dp))
             )
-            BasicTextField(
+            TextField(
                 value = background.color,
                 onValueChange = { raw ->
                     val v = raw.trim().let { if (it.startsWith("#")) it else "#$it" }.take(HEX_LENGTH)
                     onChange(background.copy(type = SongBackgroundType.COLOR, color = v))
                 },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 11.sp,
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                textStyle = AppTheme.typography.code,
                 modifier = Modifier.weight(1f),
+                compact = true,
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {

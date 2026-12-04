@@ -2,6 +2,12 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.slides.viewmodel.PicturesViewModel
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.settings.AppSettings
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.runBlocking
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -92,6 +98,42 @@ class SlidesFileChooserTest {
 
     private fun ComposeUiTest.awaitAnswered(chooser: FakeChooser) =
         waitUntil("the file dialog to have been answered", ANSWER_TIMEOUT_MS) { chooser.answered == 1 }
+
+    @Test
+    fun `a dropped folder opens, is saved as the folder and remembered`() {
+        val dropped = pictureFolder()
+        val settings = AppSettings()
+        var saved = settings
+        val vm = PicturesViewModel(settings)
+        val tab = PicturesTabScope(
+            appSettings = settings,
+            onAddToSchedule = null,
+            onAddPictureToSchedule = null,
+            backgroundTargets = emptyList(),
+            onSetAsBackground = null,
+            isBackground = { _, _, _ -> false },
+            onSavePreset = null,
+            onInstanceLinkSendProject = null,
+            onInstanceLinkSendNextPicture = null,
+            onInstanceLinkSendPreviousPicture = null,
+            presenterManager = null,
+            onSettingsChange = { transform -> saved = transform(saved) },
+            folderDialogTitle = "Choose",
+            gridState = LazyGridState(),
+            shortcuts = ShortcutMap.DEFAULT,
+            wentLive = {},
+        )
+        try {
+            runBlocking { withTimeout(ANSWER_TIMEOUT_MS) { tab.openDropped(vm, listOf(dropped)).join() } }
+
+            assertEquals(dropped.absolutePath, vm.selectedFolder?.absolutePath)
+            assertEquals(dropped.absolutePath, saved.pictureSettings.storageDirectory)
+            assertTrue(dropped.absolutePath in RecentPictureFolders.folders)
+        } finally {
+            vm.dispose()
+            dropped.deleteRecursively()
+        }
+    }
 
     @Test
     fun `Select Folder shows the chosen folder's pictures and remembers the folder`() {

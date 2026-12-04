@@ -1,5 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -17,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,12 +27,9 @@ import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import org.churchpresenter.theme.components.GhostButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -85,8 +84,6 @@ private val SECTION_PADDING = 12.dp
 /** The close button, at the size the rest of the app draws a close icon at rather than the
  *  10dp glyph in a 20dp target this opened with -- which was smaller than anything else in
  *  the dialog and hard to hit. */
-private val CLOSE_BUTTON_SIZE = 28.dp
-private val CLOSE_ICON_SIZE = 14.dp
 
 /**
  * Everything that goes behind and around a piece of text, in one dialog.
@@ -126,14 +123,12 @@ fun TextBackdropDialog(
                 Column(Modifier.padding(SECTION_PADDING)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         SectionLabel(stringResource(Res.string.backdrop_style), Modifier.weight(1f))
-                        KeyIconButton(onClick = onDismiss, modifier = Modifier.size(CLOSE_BUTTON_SIZE)) {
-                            Icon(
-                                painter = painterResource(IconRes.drawable.ic_close),
-                                contentDescription = stringResource(Res.string.close),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(CLOSE_ICON_SIZE),
-                            )
-                        }
+                        IconButton(
+                            icon = painterResource(IconRes.drawable.ic_close),
+                            contentDescription = stringResource(Res.string.close),
+                            onClick = onDismiss,
+                            hierarchy = ButtonHierarchy.Tertiary,
+                        )
                     }
                     Spacer(Modifier.height(8.dp))
                     BackdropModeRow(draft) { draft = draft.withMode(it) }
@@ -307,20 +302,15 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
         }
         val alreadySaved = saved.firstOrNull() == current
         Spacer(Modifier.height(2.dp))
-        GhostButton(
-            onClick = { SavedTextBackdrops.add(current) },
-            enabled = !alreadySaved,
-            shape = AppShape(6.dp),
-            modifier = Modifier.height(28.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp),
-        ) {
-            Text(
-                text = stringResource(
+        StandardButton(
+            text = stringResource(
                     if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
                 ),
-                style = MaterialTheme.typography.labelSmall,
-            )
-        }
+            onClick = { SavedTextBackdrops.add(current) },
+            modifier = Modifier.height(28.dp),
+            hierarchy = ButtonHierarchy.Tertiary,
+            enabled = !alreadySaved,
+        )
     }
 }
 
@@ -379,7 +369,6 @@ private fun FillFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit)
             checked = backdrop.lineBackgroundUniformWidth,
             onCheckedChange = { onChange(backdrop.copy(lineBackgroundUniformWidth = it)) },
             label = stringResource(Res.string.backdrop_fill_uniform_width),
-            style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag(BACKDROP_UNIFORM_WIDTH_TAG),
         )
     }

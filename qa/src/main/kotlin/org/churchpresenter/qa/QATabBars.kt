@@ -1,36 +1,32 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.items
-import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HowToVote
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.theme.components.RaisedIconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -67,14 +63,10 @@ import org.churchpresenter.strings.generated.resources.qa_denied
 import org.churchpresenter.strings.generated.resources.qa_done
 import org.churchpresenter.strings.generated.resources.qa_incoming_approved
 import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
 import org.churchpresenter.sharedui.models.Presenting
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -263,22 +255,24 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        DropdownSelector(
-            label = stringResource(Res.string.qa_filter_label),
-            items = filterItemsWithCount,
-            selected = if (selectedFilter < FILTER_HISTORY) {
+        Dropdown(
+            entries = filterItemsWithCount.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = if (selectedFilter < FILTER_HISTORY) {
                 filterItemsWithCount[selectedFilter]
             } else {
                 filterItemsWithCount[0]
             },
-            onSelectedChange = { sel -> selectedFilter = filterItemsWithCount.indexOf(sel).coerceAtLeast(0) }
+            onSelect = { sel -> selectedFilter = filterItemsWithCount.indexOf(sel).coerceAtLeast(0) },
+            modifier = Modifier.width(170.dp),
+            label = stringResource(Res.string.qa_filter_label),
         )
 
-        DropdownSelector(
+        Dropdown(
+            entries = sortLabels.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = sortLabels[sortMode],
+            onSelect = { sel -> sortMode = sortLabels.indexOf(sel).coerceAtLeast(0) },
+            modifier = Modifier.width(150.dp),
             label = stringResource(Res.string.qa_sort_label),
-            items = sortLabels,
-            selected = sortLabels[sortMode],
-            onSelectedChange = { sel -> sortMode = sortLabels.indexOf(sel).coerceAtLeast(0) }
         )
 
         Spacer(Modifier.weight(1f))
@@ -303,55 +297,23 @@ internal fun QATabScope.AddQuestionField() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(42.dp)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .hoverTint(AppShape(8.dp)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                BasicTextField(
-                    value = addQuestionText,
-                    onValueChange = { addQuestionText = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface
-                    ),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    decorationBox = { innerTextField ->
-                        if (addQuestionText.isEmpty()) {
-                            Text(
-                                stringResource(Res.string.qa_add_question_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                maxLines = 1
-                            )
-                        }
-                        innerTextField()
-                    }
-                )
-            }
-            if (addQuestionText.isNotEmpty()) {
-                RaisedIconButton(
-                    onClick = { addQuestionText = "" },
-                    modifier = Modifier.size(30.dp),
-                    shape = AppShape(5.dp),
-                    colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = Color.Transparent,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(IconRes.drawable.ic_close),
+        TextField(
+            value = addQuestionText,
+            onValueChange = { addQuestionText = it },
+            modifier = Modifier.weight(1f),
+            placeholder = stringResource(Res.string.qa_add_question_hint),
+            trailing = {
+                if (addQuestionText.isNotEmpty()) {
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
                         contentDescription = stringResource(Res.string.qa_clear_question_text),
-                        modifier = Modifier.size(14.dp)
+                        onClick = { addQuestionText = "" },
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
                     )
                 }
-            }
-        }
+            },
+        )
         StandardButton(
             text = stringResource(Res.string.qa_add),
             onClick = {

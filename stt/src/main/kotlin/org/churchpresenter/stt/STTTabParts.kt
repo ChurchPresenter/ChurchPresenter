@@ -1,5 +1,6 @@
 package org.churchpresenter.stt
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,13 +19,9 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +52,6 @@ import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.churchpresenter.strings.generated.resources.tooltip_stt_settings
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.GoLiveButton
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.core.models.stt.STTSegment
@@ -84,29 +80,13 @@ internal fun ConnectionBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        StyledTextField(
+        TextField(
             value = urlInput,
             onValueChange = onUrlInputChange,
             label = stringResource(Res.string.stt_server_url),
-            singleLine = true,
             modifier = Modifier.weight(1f),
+            clearContentDescription = stringResource(Res.string.clear),
             enabled = !connected && !connecting,
-            trailingIcon = {
-                if (!connected && !connecting && urlInput.isNotEmpty()) {
-                    KeyIconButton(
-                        onClick = { onUrlInputChange("") },
-                        colors = IconButtonDefaults.iconButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Clear,
-                            contentDescription = stringResource(Res.string.clear),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            }
         )
 
         // Status indicator

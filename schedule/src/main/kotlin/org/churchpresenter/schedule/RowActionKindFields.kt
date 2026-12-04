@@ -41,14 +41,14 @@ internal fun MessageFields(action: Action.Message, messages: List<MessageChoice>
     ) { onChange(action.copy(template = it, tokens = emptyMap())) }
     val template = messages.firstOrNull { it.name == action.template }
     if (action.template.isBlank()) {
-        TextField(stringResource(Res.string.action_field_text), action.text, FULL) { onChange(action.copy(text = it)) }
+        TextRow(stringResource(Res.string.action_field_text), action.text, FULL) { onChange(action.copy(text = it)) }
     }
     template?.tokens?.forEach { token ->
-        TextField(token, action.tokens[token].orEmpty()) {
+        TextRow(token, action.tokens[token].orEmpty()) {
             onChange(action.copy(tokens = action.tokens + (token to it)))
         }
     }
-    TextField(stringResource(Res.string.action_field_duration), action.durationSeconds?.toString().orEmpty(), FULL) {
+    TextRow(stringResource(Res.string.action_field_duration), action.durationSeconds?.toString().orEmpty(), FULL) {
         onChange(action.copy(durationSeconds = it.filter(Char::isDigit).toIntOrNull()))
     }
 }
@@ -72,7 +72,7 @@ internal fun PropFields(action: Action.Prop, props: List<String>, onChange: (Act
 /** Which screen to hold, typed as a number or `all`; whether it freezes or goes black; and on or off. */
 @Composable
 internal fun HoldScreenFields(action: Action.HoldScreen, onChange: (Action) -> Unit) {
-    TextField(stringResource(Res.string.action_field_screen), action.screen, FULL) {
+    TextRow(stringResource(Res.string.action_field_screen), action.screen, FULL) {
         onChange(action.copy(screen = it.trim().ifBlank { "all" }))
     }
     Picker(

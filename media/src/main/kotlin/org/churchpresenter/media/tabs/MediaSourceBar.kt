@@ -5,6 +5,10 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.settings.BackgroundContent
 import java.io.File
 import org.churchpresenter.sharedui.composables.ActionIconButton
@@ -32,12 +36,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.lazy.items as lazyItems
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -82,9 +81,6 @@ import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.extension
 import kotlinx.coroutines.launch
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -210,36 +206,12 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
 /** The address field and Load. */
 @Composable
 private fun MediaTabScope.MediaUrlSource(viewModel: MediaViewModel, modifier: Modifier) {
-    Row(
-        modifier = modifier
-            .height(42.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            BasicTextField(
-                value = urlInput,
-                onValueChange = { urlInput = it },
-                modifier = Modifier.fillMaxWidth(),
-                textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                singleLine = true,
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                decorationBox = { innerTextField ->
-                    if (urlInput.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.media_url_placeholder),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    innerTextField()
-                }
-            )
-        }
-    }
+    TextField(
+        value = urlInput,
+        onValueChange = { urlInput = it },
+        modifier = modifier,
+        placeholder = stringResource(Res.string.media_url_placeholder),
+    )
     StandardButton(
         text = stringResource(Res.string.media_load),
         onClick = {
@@ -374,14 +346,13 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
                     offset = DpOffset(0.dp, 4.dp),
                 )
             ) {
-                KeyIconButton(onClick = { RecentMediaFiles.clear() }, modifier = Modifier.size(20.dp)) {
-                    Icon(
-                        painterResource(IconRes.drawable.ic_close),
-                        contentDescription = stringResource(Res.string.clear),
-                        modifier = Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                    )
-                }
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.clear),
+                    onClick = { RecentMediaFiles.clear() },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
             LazyRow(
                 modifier = Modifier.weight(1f),

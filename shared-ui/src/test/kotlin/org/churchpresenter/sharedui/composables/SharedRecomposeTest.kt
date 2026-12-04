@@ -77,15 +77,15 @@ class SharedRecomposeTest {
                 Column {
                     LabeledCheckbox(
                         checked = f.on, onCheckedChange = { f.on = it; gen }, label = "Box",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null, controlAtEnd = f.atEnd,
+                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledRadioButton(
                         selected = f.on, onClick = { gen }, label = "Radio",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null, controlAtEnd = f.atEnd,
+                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledSwitch(
                         checked = f.on, onCheckedChange = { gen }, label = "Switch",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null, controlAtEnd = f.atEnd,
+                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
                     )
                 }
             }

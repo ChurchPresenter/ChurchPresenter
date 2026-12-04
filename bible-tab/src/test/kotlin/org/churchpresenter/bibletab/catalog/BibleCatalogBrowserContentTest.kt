@@ -2,6 +2,7 @@
 
 package org.churchpresenter.bibletab.catalog
 
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -262,7 +263,7 @@ class BibleCatalogBrowserContentTest {
             module(identifier = "KJV", displayName = "King James Version", fileStem = "ENG_KJV"),
         )),
     ) { _, _ ->
-        onNodeWithText("Filter by name or language…").performTextInput("King James")
+        onAllNodes(hasSetTextAction()).onLast().performTextInput("King James")
         waitForIdle()
 
         onNodeWithText("King James Version").assertExists()

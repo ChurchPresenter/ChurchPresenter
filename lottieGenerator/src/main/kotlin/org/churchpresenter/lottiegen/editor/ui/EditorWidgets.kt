@@ -1,5 +1,8 @@
 package org.churchpresenter.lottiegen.editor.ui
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.VerticalScrollbar
@@ -18,26 +21,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedCheckbox
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.lottiegen.ui.components.LottieDropdown
 import org.churchpresenter.lottiegen.ui.components.LottieNumberField
-import org.churchpresenter.theme.components.AppExposedDropdownMenu
 
 /** Small shared widgets for the Style Editor's inspector panels. */
 
@@ -86,8 +80,7 @@ fun NumberField(
     )
 }
 
-/** Generic dropdown over a fixed option list, built on the shared LottieDropdown row. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Generic dropdown over a fixed option list. */
 @Composable
 fun <T> OptionDropdown(
     label: String,
@@ -97,26 +90,14 @@ fun <T> OptionDropdown(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }, modifier = modifier) {
-        LottieDropdown(
-            label = label,
-            value = display(selected),
-            expanded = expanded,
-            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
-        AppExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { option ->
-                DropdownMenuItem(
-                    text = { Text(display(option)) },
-                    onClick = {
-                        onSelect(option)
-                        expanded = false
-                    }
-                )
-            }
-        }
-    }
+    Dropdown(
+        entries = options.mapIndexed { index, option -> MenuEntry.Item(index.toString(), display(option)) },
+        selectedKey = options.indexOf(selected).takeIf { it >= 0 }?.toString(),
+        onSelect = { key -> onSelect(options[key.toInt()]) },
+        modifier = modifier,
+        label = label,
+        placeholder = display(selected),
+    )
 }
 
 /**
@@ -159,7 +140,7 @@ fun CheckboxRow(
             .padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RaisedCheckbox(checked = checked, onCheckedChange = onCheckedChange)
+        CheckboxControl(checked = checked, onCheckedChange = onCheckedChange)
         Text(label, style = MaterialTheme.typography.bodyMedium)
     }
 }

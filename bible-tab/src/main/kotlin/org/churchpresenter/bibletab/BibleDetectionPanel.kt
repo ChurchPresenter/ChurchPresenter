@@ -1,5 +1,11 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.VerticalScrollbar
@@ -7,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -34,7 +41,6 @@ import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -105,8 +111,6 @@ import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.RaisedFilterChip
-import androidx.compose.material3.LocalContentColor
 
 private const val SELECTION_BAR_WIDTH = 4f
 
@@ -203,45 +207,49 @@ private fun DetectionStatusRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(end = 4.dp)
+        // The chips wrap when the panel is too narrow for them, so the clear key keeps its room.
+        FlowRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Filled.Mic,
-                contentDescription = null,
-                tint = if (statusIsError) MaterialTheme.colorScheme.error
-                       else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
-                modifier = Modifier.size(12.dp)
-            )
-            Spacer(Modifier.width(5.dp))
-            Text(
-                text = statusText,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                color = if (statusIsError) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-            )
-        }
-
-        DetectionEngineChips(
-            autoFollowEnabled, textMatchLevel, continuationSpeed,
-            onAutoFollowChange, onTextMatchLevelChange, onContinuationSpeedChange,
-        )
-        if (showFlagButtons) {
-            DetectionFlagButtons(canFlagLive, onFlag)
-        }
-        if (hasDetections) {
-            KeyIconButton(
-                onClick = onClearDetections,
-                modifier = Modifier.size(27.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 4.dp)
             ) {
                 Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.bible_stt_clear),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    imageVector = Icons.Filled.Mic,
+                    contentDescription = null,
+                    tint = if (statusIsError) MaterialTheme.colorScheme.error
+                           else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                    modifier = Modifier.size(12.dp)
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    text = statusText,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                    color = if (statusIsError) MaterialTheme.colorScheme.error
+                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
                 )
             }
+
+            DetectionEngineChips(
+                autoFollowEnabled, textMatchLevel, continuationSpeed,
+                onAutoFollowChange, onTextMatchLevelChange, onContinuationSpeedChange,
+            )
+            if (showFlagButtons) {
+                DetectionFlagButtons(canFlagLive, onFlag)
+            }
+        }
+        if (hasDetections) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.bible_stt_clear),
+                onClick = onClearDetections,
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -308,7 +316,6 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         icon = Icons.Filled.Flag,
         label = stringResource(Res.string.bible_stt_flag_wrong),
         tooltip = stringResource(Res.string.bible_stt_flag_wrong_hint),
-        tint = MaterialTheme.colorScheme.error,
 
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
@@ -318,7 +325,6 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         icon = Icons.Filled.FastForward,
         label = stringResource(Res.string.bible_stt_flag_premature),
         tooltip = stringResource(Res.string.bible_stt_flag_premature_hint),
-        tint = MaterialTheme.colorScheme.tertiary,
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
         onClick = { onFlag("premature") }
@@ -327,8 +333,6 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         icon = Icons.Filled.SearchOff,
         label = stringResource(Res.string.bible_stt_flag_missed),
         tooltip = stringResource(Res.string.bible_stt_flag_missed_hint),
-
-        tint = MaterialTheme.colorScheme.secondary,
         onClick = { onFlag("missed_passage") }
     )
 }
@@ -508,7 +512,6 @@ private fun FlagPillButton(
     icon: ImageVector,
     label: String,
     tooltip: String,
-    tint: Color,
     onClick: () -> Unit,
     enabled: Boolean = true,
     disabledTooltip: String? = null,
@@ -522,39 +525,19 @@ private fun FlagPillButton(
     }
 
     TooltipArea(tooltip = { EngineTooltip(if (enabled) tooltip else (disabledTooltip ?: tooltip)) }) {
-        val leading: @Composable () -> Unit = {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(12.dp),
-                tint = if (flashing || !enabled) LocalContentColor.current else tint,
-            )
-        }
-        val text: @Composable () -> Unit = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        // A raised key in the neutral colour, filling with its own colour for a moment when pressed.
-        // With nothing live to describe it is shown but not pressable, rather than swallowing clicks.
-        if (enabled) {
-            RaisedFilterChip(
-                selected = flashing,
-                onClick = {
-                    flashing = true
-                    onClick()
-                },
-                selectedContainerColor = tint,
-                selectedLabelColor = MaterialTheme.colorScheme.surface,
-                leadingIcon = leading,
-                label = text,
-            )
-        } else {
-            InertChip(leadingIcon = leading, label = text)
-        }
+        // A key that fills for a moment when pressed. With nothing live to describe it is shown but not
+        // pressable, rather than swallowing clicks.
+        FilterChip(
+            label = label,
+            selected = flashing,
+            onSelectedChange = {
+                flashing = true
+                onClick()
+            },
+            icon = rememberVectorPainter(icon),
+            size = ChipSize.Small,
+            enabled = enabled,
+        )
     }
 }
 
@@ -571,17 +554,12 @@ private fun EngineChip(
     onClick: () -> Unit,
 ) {
     TooltipArea(tooltip = { EngineTooltip(tooltip) }) {
-        RaisedFilterChip(
+        FilterChip(
+            label = label,
             selected = selected,
-            onClick = onClick,
-            leadingIcon = { Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(12.dp)) },
-            label = {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium),
-                    maxLines = 1,
-                )
-            },
+            onSelectedChange = { onClick() },
+            icon = rememberVectorPainter(icon),
+            size = ChipSize.Small,
         )
     }
 }

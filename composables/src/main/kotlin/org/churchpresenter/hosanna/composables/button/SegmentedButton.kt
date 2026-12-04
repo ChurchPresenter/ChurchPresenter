@@ -202,7 +202,7 @@ private fun Segment(
     val shape = RoundedCornerShape(SegmentedButtonDefaults.SegmentRadius)
     val iconOnly = option.iconOnly && option.icon != null
     Box(
-        modifier = Modifier
+        modifier = option.modifier
             .focusRequester(requester)
             .focusProperties { canFocus = focusable }
             .elevationShadow(segmentLevel(selected, state), shape, AppTheme.elevation)

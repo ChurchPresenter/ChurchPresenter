@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -14,13 +16,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,25 +84,16 @@ internal fun MediaPreviewControls(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        KeyIconButton(
-            onClick = onTogglePlayPause,
-            modifier = Modifier.size(32.dp),
-            colors = IconButtonDefaults.iconButtonColors(
-                containerColor = if (isPlaying) MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
-                else MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
-            )
-        ) {
-            Icon(
-                painter = painterResource(
+        IconButton(
+            icon = painterResource(
                     if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play
                 ),
-                contentDescription = stringResource(
+            contentDescription = stringResource(
                     if (isPlaying) Res.string.pause else Res.string.play
                 ),
-                modifier = Modifier.size(18.dp),
-                tint = Color.White
-            )
-        }
+            onClick = onTogglePlayPause,
+            hierarchy = ButtonHierarchy.Secondary,
+        )
 
         if (duration > 0) {
             SlimSlider(

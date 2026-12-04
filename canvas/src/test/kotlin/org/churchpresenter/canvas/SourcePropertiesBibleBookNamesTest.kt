@@ -2,6 +2,7 @@
 
 package org.churchpresenter.canvas
 
+import kotlin.test.assertNull
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -68,5 +69,12 @@ class SourcePropertiesBibleBookNamesTest {
 
             assertEquals("Genesis 1:1", (get() as SceneSource.BibleSource).referenceText)
         }
+    }
+
+    @Test
+    fun `no source is loaded without a folder, a file name or the file itself`() {
+        assertNull(loadBibleSource("", "kjv.spb", emptyMap()))
+        assertNull(loadBibleSource(dir.absolutePath, "", emptyMap()))
+        assertNull(loadBibleSource(dir.absolutePath, "missing.spb", emptyMap()))
     }
 }

@@ -1,5 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_download
 import org.churchpresenter.theme.semantic
@@ -9,14 +12,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,7 +46,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import java.awt.datatransfer.DataFlavor
@@ -58,9 +58,6 @@ private val TILE_ICON_SIZE = 26.dp
 private val COMPACT_TILE_SIZE = 40.dp
 private val COMPACT_TILE_RADIUS = 12.dp
 private val COMPACT_TILE_ICON_SIZE = 20.dp
-private val BUTTON_HEIGHT = 36.dp
-private val BUTTON_RADIUS = 8.dp
-private val BUTTON_ICON_SIZE = 16.dp
 private val CHIP_HEIGHT = 22.dp
 private val CHIP_RADIUS = 6.dp
 private val CONTENT_MAX_WIDTH = 400.dp
@@ -197,52 +194,23 @@ fun EmptyStateContent(
 /** The empty state's button: filled primary, with [icon] before its label. */
 @Composable
 fun EmptyStateButton(label: String, icon: DrawableResource, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    RaisedButton(
+    StandardButton(
+        text = label,
         onClick = onClick,
-        modifier = Modifier.height(BUTTON_HEIGHT),
-        shape = AppShape(BUTTON_RADIUS),
-        colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(BUTTON_ICON_SIZE))
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
-    }
+        icon = painterResource(icon),
+    )
 }
 
 /** A second, lesser action beside [EmptyStateButton]: tonal, with [icon] before its label. */
 @Composable
 fun EmptyStateSecondaryButton(label: String, icon: DrawableResource, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    RaisedButton(
+    StandardButton(
+        text = label,
         onClick = onClick,
-        modifier = Modifier.height(BUTTON_HEIGHT),
-        shape = AppShape(BUTTON_RADIUS),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = colors.surfaceVariant,
-            contentColor = colors.onSurface,
-        ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(BUTTON_ICON_SIZE))
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
-    }
+            hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = painterResource(icon),
+    )
 }
 
 /** Small monospaced chips naming file formats, such as ".pptx". */

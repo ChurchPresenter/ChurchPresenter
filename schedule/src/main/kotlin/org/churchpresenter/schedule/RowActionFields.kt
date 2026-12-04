@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.field.TextField as AppTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.showcontrol.Action
@@ -77,10 +77,10 @@ fun RowActionFields(
             -> MediaFields(action, onChange)
             is Action.SelectTab -> TabPicker(action, onChange)
             is Action.BibleOrder -> BibleOrderFields(action, choices.bibles, onChange)
-            is Action.ShowSong -> TextField(stringResource(Res.string.action_field_song), action.query, FULL) {
+            is Action.ShowSong -> TextRow(stringResource(Res.string.action_field_song), action.query, FULL) {
                 onChange(action.copy(query = it))
             }
-            is Action.SearchSongs -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
+            is Action.SearchSongs -> TextRow(stringResource(Res.string.action_field_search), action.query, FULL) {
                 onChange(action.copy(query = it))
             }
             is Action.SongLanguageOrder -> SongLanguageOrderFields(action, choices.songLanguages, onChange)
@@ -89,7 +89,7 @@ fun RowActionFields(
             is Action.PresentationLoop, is Action.PresentationBlank,
             -> SlideFields(action, onChange)
             is Action.FilterSongbook -> SongbookPicker(action, choices.songbooks, onChange)
-            is Action.SearchBible -> TextField(stringResource(Res.string.action_field_search), action.query, FULL) {
+            is Action.SearchBible -> TextRow(stringResource(Res.string.action_field_search), action.query, FULL) {
                 onChange(action.copy(query = it))
             }
             is Action.ShowPassage -> PassageFields(action, choices.passageBooks, onChange)
@@ -125,7 +125,7 @@ fun RowActionFields(
             is Action.GoToSection, is Action.Blackout, is Action.SelectRow,
             -> FlowFields(action, choices, rows, onChange)
             is Action.WaitUntil -> StepTime(action.time) { onChange(action.copy(time = it)) }
-            is Action.WaitForOperator -> TextField(
+            is Action.WaitForOperator -> TextRow(
                 stringResource(Res.string.action_field_prompt),
                 action.prompt,
                 FULL,
@@ -165,7 +165,7 @@ internal fun NamePicker(
     onPick: (String) -> Unit,
 ) {
     if (names.isEmpty() || (value.isNotBlank() && value !in names)) {
-        TextField(stringResource(label), value, FULL, onPick)
+        TextRow(stringResource(label), value, FULL, onPick)
     } else {
         Picker(stringResource(label), value, names.map { it to it }, onPick = onPick)
     }
@@ -198,8 +198,8 @@ internal fun CountField(label: String, zeroBased: Int, onChange: (Int) -> Unit) 
 }
 
 @Composable
-internal fun TextField(label: String, value: String, width: Dp = FULL, onChange: (String) -> Unit) {
-    AppTextField(
+internal fun TextRow(label: String, value: String, width: Dp = FULL, onChange: (String) -> Unit) {
+    TextField(
         value = value,
         onValueChange = onChange,
         label = label,

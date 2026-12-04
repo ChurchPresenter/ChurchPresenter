@@ -94,6 +94,8 @@ internal fun ThemeColors.menuRowContainer(selected: Boolean, highlighted: Boolea
 internal class MenuPositionProvider(
     private val gap: Int,
     private val alignEnd: Boolean = false,
+    private val offset: IntOffset = IntOffset.Zero,
+    private val edgeMargin: Int = 0,
 ) : PopupPositionProvider {
     override fun calculatePosition(
         anchorBounds: IntRect,
@@ -101,12 +103,20 @@ internal class MenuPositionProvider(
         layoutDirection: LayoutDirection,
         popupContentSize: IntSize,
     ): IntOffset {
-        val below = anchorBounds.bottom + gap
-        val above = anchorBounds.top - gap - popupContentSize.height
-        val fitsBelow = below + popupContentSize.height <= windowSize.height
-        val y = if (fitsBelow || above < 0) below else above
-        val start = if (alignEnd) anchorBounds.right - popupContentSize.width else anchorBounds.left
-        val x = start.coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width))
+        // A menu placed at a point, such as under a right-click, sits right at it and stays off the window's edge.
+        val atPoint = offset != IntOffset.Zero
+        val space = if (atPoint) 0 else gap
+        val floor = windowSize.height - if (atPoint) edgeMargin else 0
+        val below = anchorBounds.bottom + space + offset.y
+        val above = anchorBounds.top - space - popupContentSize.height + offset.y
+        val y = when {
+            below + popupContentSize.height <= floor -> below
+            above >= 0 -> above
+            atPoint -> maxOf(0, floor - popupContentSize.height)
+            else -> below
+        }
+        val edge = if (alignEnd) anchorBounds.right - popupContentSize.width else anchorBounds.left
+        val x = (edge + offset.x).coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width))
         return IntOffset(x, y)
     }
 }

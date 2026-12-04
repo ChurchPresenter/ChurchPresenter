@@ -1,19 +1,17 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.foundation.BorderStroke
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -66,6 +63,7 @@ internal fun profileSetNameTag(id: String) = "profile_set_name_$id"
 internal const val TAG_SAVE_PROFILE_SET = "profile_set_save"
 
 private val POPOVER_WIDTH = 300.dp
+private val POPOVER_MAX_HEIGHT = 640.dp
 
 /**
  * The saved profile sets, opened from their button in the preview header -- shown while the layout
@@ -78,13 +76,8 @@ fun ProfileSetsPopover(
     proj: ProjectionSettings,
     onChange: (ProjectionSettings) -> Unit,
 ) {
-    DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(modifier = Modifier.width(POPOVER_WIDTH).padding(horizontal = 6.dp)) {
+    Menu(expanded = expanded, onDismiss = onDismiss, maxHeight = POPOVER_MAX_HEIGHT) {
+        Column(modifier = Modifier.width(POPOVER_WIDTH)) {
             ProfileSetsSection(proj, onChange)
         }
     }
@@ -175,21 +168,14 @@ private fun SetRow(
             if (renaming) {
                 val focus = remember { FocusRequester() }
                 LaunchedEffect(Unit) { focus.requestFocus() }
-                BasicTextField(
+                TextField(
                     value = set.name,
                     onValueChange = onName,
-                    singleLine = true,
-                    textStyle = nameStyle,
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag(profileSetNameTag(set.id)),
+                    placeholder = shownName,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onRenameDone() }),
-                    decorationBox = { field ->
-                        Box {
-                            if (set.name.isBlank()) Text(shownName, style = nameStyle, maxLines = 1)
-                            field()
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag(profileSetNameTag(set.id)),
+                    compact = true,
                 )
             } else {
                 Text(shownName, style = nameStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)

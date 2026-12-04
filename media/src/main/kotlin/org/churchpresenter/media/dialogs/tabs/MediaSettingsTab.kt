@@ -1,5 +1,8 @@
 package org.churchpresenter.media.dialogs.tabs
 
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,7 +42,6 @@ import org.churchpresenter.strings.generated.resources.seconds_suffix
 import org.churchpresenter.strings.generated.resources.slideshow_settings
 import org.churchpresenter.strings.generated.resources.transition_duration
 import org.churchpresenter.strings.generated.resources.transition_settings
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.presentation.AnimationType
@@ -109,7 +110,7 @@ private fun ColumnScope.SlideshowSection(
 
     // Loop checkbox
     SettingRow(stringResource(Res.string.loop)) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = settings.pictureSettings.isLooping,
             onCheckedChange = { value ->
                 onSettingsChange { s ->
@@ -123,7 +124,7 @@ private fun ColumnScope.SlideshowSection(
     // Keynote animated playback (the parser is reverse-engineered — this is the
     // one-click escape hatch back to static slides if a .key renders wrong)
     SettingRow(stringResource(Res.string.presentation_animate_keynote)) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = settings.presentationSettings.animateKeynote,
             onCheckedChange = { value ->
                 onSettingsChange { s ->
@@ -192,24 +193,22 @@ private fun ColumnScope.TransitionSection(
             else -> AnimationType.CROSSFADE
         }
 
-        DropdownSelector(
-            modifier = Modifier.width(200.dp),
-            label = "",
-            items = listOf(
+        Dropdown(
+            entries = listOf(
                 crossfadeText,
                 fadeText,
                 slideLeftText,
                 slideRightText,
                 noneText
-            ),
-            selected = when (animationType) {
+            ).map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = when (animationType) {
                 AnimationType.CROSSFADE -> crossfadeText
                 AnimationType.FADE -> fadeText
                 AnimationType.SLIDE_LEFT -> slideLeftText
                 AnimationType.SLIDE_RIGHT -> slideRightText
                 AnimationType.NONE -> noneText
             },
-            onSelectedChange = { selected ->
+            onSelect = { selected ->
                 val newTypeString = when (selected) {
                     fadeText -> Constants.ANIMATION_FADE
                     slideLeftText -> Constants.ANIMATION_SLIDE_LEFT
@@ -220,7 +219,8 @@ private fun ColumnScope.TransitionSection(
                 onSettingsChange { s ->
                     s.copy(pictureSettings = s.pictureSettings.copy(animationType = newTypeString))
                 }
-            }
+            },
+            modifier = Modifier.width(200.dp),
         )
     }
 }

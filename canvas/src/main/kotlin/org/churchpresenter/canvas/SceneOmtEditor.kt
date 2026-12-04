@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -30,7 +32,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.omt.OmtRuntimeStatus
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyCommitTextField
@@ -117,12 +118,12 @@ internal fun OmtProperties(
             modifier = Modifier.padding(vertical = 4.dp)
         )
     } else {
-        DropdownSelector(
+        Dropdown(
+            entries = names.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = source.sourceAddress,
+            onSelect = { chosen -> onUpdate(source.copy(sourceAddress = chosen)) },
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(Res.string.canvas_ndi_source),
-            items = names,
-            selected = source.sourceAddress,
-            onSelectedChange = { chosen -> onUpdate(source.copy(sourceAddress = chosen)) },
-            modifier = Modifier.fillMaxWidth()
         )
     }
 
@@ -141,9 +142,6 @@ internal fun OmtProperties(
         checked = source.preview,
         onCheckedChange = { onUpdate(source.copy(preview = it)) },
         label = stringResource(Res.string.canvas_omt_preview),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        spacing = 4.dp,
     )
     Text(
         text = stringResource(Res.string.canvas_omt_preview_help),

@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,7 +67,6 @@ import org.churchpresenter.strings.generated.resources.signage_message_title
 import org.churchpresenter.strings.generated.resources.signage_message_too_old
 import org.churchpresenter.strings.generated.resources.signage_message_until_cleared
 import org.churchpresenter.strings.generated.resources.signage_message_until_time
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
 import java.time.ZoneId
@@ -127,11 +127,10 @@ internal fun ScreenMessageDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.width(DIALOG_WIDTH).verticalScroll(rememberScrollState()),
             ) {
-                SettingsTextField(
+                TextField(
                     value = text,
                     onValueChange = { text = it },
                     label = stringResource(Res.string.signage_message_text),
-                    fillWidth = true,
                     modifier = Modifier.fillMaxWidth().testTag(MESSAGE_TEXT_TAG),
                 )
                 MessageStyle(

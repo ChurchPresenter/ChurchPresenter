@@ -1,5 +1,9 @@
 package org.churchpresenter.helper.ui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,12 +18,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -42,9 +44,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.resolve
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -57,12 +56,10 @@ internal class ChipOption(val label: HelperText, val icon: ImageVector? = null, 
 /** Wick's bubbles have their sharp corner top left, under the lamp; the operator's bottom right. */
 private val WickShape = RoundedCornerShape(topStart = 4.dp, topEnd = 14.dp, bottomEnd = 14.dp, bottomStart = 14.dp)
 private val OperatorShape = RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp, bottomEnd = 4.dp, bottomStart = 14.dp)
-private val ButtonShape = RoundedCornerShape(10.dp)
 private val BubblePadding = PaddingValues(horizontal = 13.dp, vertical = 10.dp)
 
 /** The room a bubble leaves on its far side, so a long line never runs the panel's full width. */
 private val BubbleInset = 24.dp
-private val BUTTON_HEIGHT = 34.dp
 
 /**
  * The panel's own color, lifted [fraction] of the way toward its ink — how a bubble, a chip or a card
@@ -190,46 +187,36 @@ internal fun Actions(
     primaryLeads: Boolean = false,
     quiet: Boolean = false,
 ) {
+    val forward = rememberVectorPainter(Icons.AutoMirrored.Filled.ArrowForward)
     FlowRow(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         buttons.forEach { (label, onClick) ->
-            val text = @Composable { Text(stringResource(label)) }
+            val text = stringResource(label)
             if (quiet) {
-                GhostButton(
+                StandardButton(
+                    text = text,
                     onClick = onClick,
-                    shape = ButtonShape,
-                    contentPadding = PaddingValues(horizontal = 14.dp),
-                    modifier = Modifier.height(BUTTON_HEIGHT),
-                ) { text() }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             } else {
-                KeyButton(
+                StandardButton(
+                    text = text,
                     onClick = onClick,
-                    shape = ButtonShape,
-                    contentPadding = PaddingValues(horizontal = 14.dp),
-                    modifier = Modifier.height(BUTTON_HEIGHT),
-                ) { text() }
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
         primary?.let { (label, onClick) ->
-            RaisedButton(
+            StandardButton(
+                text = stringResource(label),
                 onClick = onClick,
-                shape = ButtonShape,
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                modifier = Modifier.height(BUTTON_HEIGHT).testTag("helper.primary"),
-            ) {
-                Text(stringResource(label))
-                if (primaryLeads) {
-                    Spacer(Modifier.width(7.dp))
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(14.dp),
-                    )
-                }
-            }
+                modifier = Modifier.testTag("helper.primary"),
+                trailingIcon = if (primaryLeads) forward else null,
+            )
         }
     }
 }

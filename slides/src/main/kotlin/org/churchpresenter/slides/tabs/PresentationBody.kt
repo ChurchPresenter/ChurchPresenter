@@ -1,5 +1,8 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.sharedui.composables.EmptyStateButton
 import org.churchpresenter.sharedui.composables.EmptyStateContent
 import org.churchpresenter.sharedui.composables.EmptyStatePanel
@@ -33,8 +36,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -123,18 +124,17 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                                 color = openFill.ink,
                                 maxLines = 1
                             )
-                            KeyIconButton(onClick = {
+                            IconButton(
+                                icon = painterResource(IconRes.drawable.ic_close),
+                                contentDescription = stringResource(Res.string.remove),
+                                onClick = {
                                 val inRecents = f.absolutePath in RecentPresentationFiles.files
                                 val inPinned = f.absolutePath in RecentPresentationFiles.pinned
                                 viewModel.removePresentation(f, isInRecentsOrPinned = inRecents || inPinned)
-                            }, modifier = Modifier.size(16.dp)) {
-                                Icon(
-                                    painterResource(IconRes.drawable.ic_close),
-                                    contentDescription = stringResource(Res.string.remove),
-                                    modifier = Modifier.size(10.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                                )
-                            }
+                            },
+                                size = IconButtonSize.Compact,
+                                hierarchy = ButtonHierarchy.Tertiary,
+                            )
                         }
                     }
                 }

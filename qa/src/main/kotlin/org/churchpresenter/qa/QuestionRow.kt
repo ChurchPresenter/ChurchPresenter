@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -14,12 +16,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -53,10 +52,7 @@ import org.churchpresenter.strings.generated.resources.qa_show_less
 import org.churchpresenter.strings.generated.resources.qa_show_more
 import org.churchpresenter.strings.generated.resources.tooltip_edit
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.semantic
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -67,9 +63,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 private const val DISPLAYED_ROW_ALPHA = 0.35f
-private const val HINT_ALPHA = 0.5f
 private const val QUESTION_MAX_LINES = 3
-private const val EDIT_MAX_LINES = 5
 private val SENDER_COLUMN_WIDTH = 72.dp
 
 /** What a question's buttons do; each acts on the one question the row shows. */
@@ -296,6 +290,7 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
     val strCancel = stringResource(Res.string.cancel)
     QAIconButton(
         tooltip = if (editing) strSave else strEdit,
+        icon = if (editing) Icons.Default.Check else Icons.Default.Edit,
         onClick = {
             if (editing) {
                 if (editText.isNotBlank() && editText.trim() != question.text) onEdit(editText)
@@ -304,49 +299,27 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
                 editText = question.text
                 editing = true
             }
-        }
-    ) {
-        Icon(
-            imageVector = if (editing) Icons.Default.Check else Icons.Default.Edit,
-            contentDescription = if (editing) strSave else strEdit,
-            tint = if (editing) MaterialTheme.colorScheme.inverseSurface else MaterialTheme.colorScheme.tertiary
-        )
-    }
+        },
+        intent = if (editing) ButtonIntent.Neutral else ButtonIntent.Warning,
+    )
     if (editing) {
-        QAIconButton(tooltip = strCancel, onClick = { editText = question.text; editing = false }) {
-            Icon(Icons.Default.Close, strCancel, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        QAIconButton(
+            tooltip = strCancel,
+            icon = Icons.Default.Close,
+            onClick = { editText = question.text; editing = false },
+        )
     }
 }
 
 /** The question's text, being edited in place. */
 @Composable
 private fun EditField(state: QuestionRowState) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 50.dp, top = 4.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp))
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        BasicTextField(
-            value = state.editText,
-            onValueChange = { state.editText = it },
-            modifier = Modifier.fillMaxWidth().tabMovesFocus(),
-            textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            maxLines = EDIT_MAX_LINES,
-            decorationBox = { innerTextField ->
-                if (state.editText.isEmpty()) {
-                    Text(
-                        stringResource(Res.string.qa_edit_question_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = HINT_ALPHA)
-                    )
-                }
-                innerTextField()
-            }
-        )
-    }
+    TextField(
+        value = state.editText,
+        onValueChange = { state.editText = it },
+        modifier = Modifier.fillMaxWidth().padding(start = 50.dp, top = 4.dp).tabMovesFocus(),
+        placeholder = stringResource(Res.string.qa_edit_question_hint),
+        multiline = true,
+        compact = true,
+    )
 }

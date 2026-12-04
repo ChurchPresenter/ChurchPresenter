@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -16,8 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -120,13 +120,13 @@ internal fun PanelResizeHandle(
             Grip(gripColor, Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
             Grip(gripColor, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
         }
-        KeyIconButton(onClick = onToggleCollapsed, modifier = Modifier.wrapContentHeight()) {
-            Icon(
-                painter = icon,
-                contentDescription = contentDescription,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        IconButton(
+            icon = icon,
+            contentDescription = contentDescription,
+            onClick = onToggleCollapsed,
+            modifier = Modifier.wrapContentHeight(),
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 

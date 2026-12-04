@@ -3,6 +3,7 @@
 package org.churchpresenter.bibletab
 
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
@@ -17,7 +18,7 @@ import kotlin.test.assertTrue
 class BibleTabHoldPillTest {
 
     private fun ComposeUiTest.clickable() =
-        onAllNodes(hasText("⌘/Ctrl Shift") and hasClickAction())
+        onAllNodes(hasText("⌘/Ctrl Shift") and hasClickAction() and isEnabled())
             .fetchSemanticsNodes(atLeastOneRootRequired = false)
             .isNotEmpty()
 

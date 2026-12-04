@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -69,7 +70,6 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedFilterChip
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -283,10 +283,10 @@ private fun FilterBar(
 
 @Composable
 private fun FilterKey(label: String, count: Int, selected: Boolean, onClick: () -> Unit) {
-    RaisedFilterChip(
+    FilterChip(
+        label = "$label  $count",
         selected = selected,
-        onClick = onClick,
-        label = { Text("$label  $count", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) },
+        onSelectedChange = { onClick() },
     )
 }
 

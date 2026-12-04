@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
@@ -47,6 +48,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.theme.ElevationLevel
@@ -78,6 +80,7 @@ internal fun DropdownMenu(
     onDismiss: () -> Unit,
     width: Dp,
     search: MenuSearch?,
+    itemLeading: (@Composable (key: String) -> Unit)? = null,
 ) {
     var query by remember { mutableStateOf("") }
     val searchable = search != null && itemCount(entries) > MenuDefaults.SEARCH_AFTER
@@ -128,8 +131,7 @@ internal fun DropdownMenu(
     ) {
         AnimatedVisibility(
             visibleState = visible,
-            enter = fadeIn(tween(MenuDefaults.OPEN_MILLIS)) +
-                slideInVertically(tween(MenuDefaults.OPEN_MILLIS)) { -slide },
+            enter = menuEnter(slide),
         ) {
             MenuSurface(menuWidth) {
                 if (searchable) {
@@ -161,6 +163,7 @@ internal fun DropdownMenu(
                                         active = index
                                     },
                                     onClick = { onPick(entry.key) },
+                                    leading = leadingFor(itemLeading, entry.key),
                                 )
                             }
                         }
@@ -177,6 +180,13 @@ internal fun DropdownMenu(
         }
     }
 }
+
+private fun menuEnter(slide: Int) = fadeIn(tween(MenuDefaults.OPEN_MILLIS)) +
+    slideInVertically(tween(MenuDefaults.OPEN_MILLIS)) { -slide }
+
+/** [draw] bound to one item, or nothing where a menu draws no pictures. */
+private fun leadingFor(draw: (@Composable (key: String) -> Unit)?, key: String): (@Composable () -> Unit)? =
+    draw?.let { { it(key) } }
 
 @Composable
 private fun menuScrollbarStyle(): ScrollbarStyle {
@@ -205,8 +215,9 @@ internal fun MenuSurface(width: Dp?, padding: Dp = MenuDefaults.Padding, content
     }
 }
 
+/** A small title over a group of [MenuItem]s in a [Menu]. */
 @Composable
-internal fun MenuHeader(title: String) {
+fun MenuHeader(title: String) {
     BasicText(
         title.asOverline(),
         Modifier.padding(
@@ -219,8 +230,9 @@ internal fun MenuHeader(title: String) {
     )
 }
 
+/** A line between groups of [MenuItem]s in a [Menu]. */
 @Composable
-internal fun MenuDivider() {
+fun MenuDivider() {
     Box(
         Modifier
             .fillMaxWidth()
@@ -231,12 +243,17 @@ internal fun MenuDivider() {
 }
 
 @Composable
-private fun MenuRow(
+internal fun MenuRow(
     item: MenuEntry.Item,
     selected: Boolean,
     active: Boolean,
     onHover: () -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    leadingIcon: Painter? = null,
+    supportingLines: Int = 1,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
@@ -250,17 +267,29 @@ private fun MenuRow(
         else -> colors.onSurface
     }
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .height(if (item.supporting != null) MenuDefaults.TwoLineRowHeight else MenuDefaults.RowHeight)
+            .then(
+                when {
+                    item.supporting == null && leading == null -> Modifier.height(MenuDefaults.RowHeight)
+                    item.supporting == null -> Modifier.heightIn(min = MenuDefaults.RowHeight)
+                    supportingLines == 1 -> Modifier.height(MenuDefaults.TwoLineRowHeight)
+                    else -> Modifier.heightIn(min = MenuDefaults.TwoLineRowHeight)
+                },
+            )
             .background(colors.menuRowContainer(selected, item.enabled && (hovered || active)), shape)
             .then(if (active && item.enabled) Modifier.keyboardRing(colors.primary, shape) else Modifier)
             .clickable(source, null, item.enabled, role = Role.DropdownList, onClick = onClick)
             .semantics { this.selected = selected }
-            .padding(horizontal = MenuDefaults.RowPadding),
+            .padding(
+                horizontal = MenuDefaults.RowPadding,
+                vertical = if (supportingLines > 1) MenuDefaults.Padding else 0.dp,
+            ),
         horizontalArrangement = Arrangement.spacedBy(MenuDefaults.Gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        leadingIcon?.let { FieldGlyph(it, ink, MenuDefaults.Check) }
+        leading?.invoke()
         Column(Modifier.weight(1f)) {
             BasicText(
                 item.label,
@@ -269,10 +298,16 @@ private fun MenuRow(
                 overflow = TextOverflow.Ellipsis,
             )
             item.supporting?.let {
-                BasicText(it, style = typography.caption.copy(color = colors.onSurfaceFaint), maxLines = 1)
+                BasicText(
+                    it,
+                    style = typography.caption.copy(color = colors.onSurfaceFaint),
+                    maxLines = supportingLines,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         item.count?.let { CountBadge(it, selected) }
+        trailing?.invoke()
         if (selected) FieldGlyph(painterResource(Res.drawable.ic_check), colors.primary, MenuDefaults.Check)
     }
 }

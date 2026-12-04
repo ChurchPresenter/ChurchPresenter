@@ -127,7 +127,7 @@ class BibleSettingsTabBookNamesTest {
     fun `the dialog opens on the file's names and says when there are none`() = runComposeUiTest {
         showTab("bare.spb")
 
-        onNodeWithText("BOOK NAMES").performClick()
+        onNodeWithText("Book names").performClick()
         waitForIdle()
 
         onNodeWithText("Book names could not be extracted from this file.").assertExists()
@@ -137,7 +137,7 @@ class BibleSettingsTabBookNamesTest {
     fun `saving in the dialog writes the translation and closes it`() = runComposeUiTest {
         val harness = showTab("named.spb")
 
-        onNodeWithText("BOOK NAMES").performClick()
+        onNodeWithText("Book names").performClick()
         waitForIdle()
         onNodeWithContentDescription("Real 1").performTextReplacement("Bereshit")
         waitForIdle()
@@ -153,7 +153,7 @@ class BibleSettingsTabBookNamesTest {
     fun `cancelling in the dialog writes nothing`() = runComposeUiTest {
         val harness = showTab("named.spb")
 
-        onNodeWithText("BOOK NAMES").performClick()
+        onNodeWithText("Book names").performClick()
         waitForIdle()
         onNodeWithContentDescription("Real 1").performTextReplacement("Bereshit")
         waitForIdle()

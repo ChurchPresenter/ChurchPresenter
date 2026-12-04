@@ -1,5 +1,6 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -19,10 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,9 +64,6 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.sharedui.composables.bibleInsetFill
 import org.churchpresenter.core.models.schedule.formatTimer
 
@@ -490,36 +485,16 @@ private fun AnnouncementsTabScope.ExpiredTextField(viewModel: AnnouncementsViewM
     // live Clock display never "expire".
     if (viewModel.timerMode == Constants.TIMER_MODE_DURATION || viewModel.timerMode == Constants.TIMER_MODE_CLOCK) {
         SectionLabel(stringResource(Res.string.timer_expired_text_label))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .keyboardFocusRing(AppShape(8.dp), includeChildren = true)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .hoverTint(AppShape(8.dp))
-                .padding(horizontal = 12.dp, vertical = 10.dp)
-        ) {
-            BasicTextField(
-                value = viewModel.timerExpiredText,
-                onValueChange = {
-                    viewModel.timerExpiredText = it
-                    viewModel.saveToSettings(onSettingsChange)
-                },
-                textStyle = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                maxLines = 4,
-                modifier = Modifier.fillMaxWidth().tabMovesFocus(),
-                decorationBox = { inner ->
-                    if (viewModel.timerExpiredText.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.timer_expired_text_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                        )
-                    }
-                    inner()
-                }
-            )
-        }
+        TextField(
+            value = viewModel.timerExpiredText,
+            onValueChange = {
+                viewModel.timerExpiredText = it
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            modifier = Modifier.fillMaxWidth().tabMovesFocus(),
+            placeholder = stringResource(Res.string.timer_expired_text_hint),
+            multiline = true,
+        )
     }
 }
 

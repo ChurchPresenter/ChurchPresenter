@@ -1,5 +1,7 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.composables.handleGoLiveKey
 import org.churchpresenter.slides.PresentationSlidesLoaded
@@ -23,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -274,9 +275,12 @@ internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: M
                 Text(stringResource(Res.string.media_vlc_required), style = MaterialTheme.typography.titleSmall)
                 Text(detail, style = MaterialTheme.typography.bodySmall)
             }
-            KeyIconButton(onClick = onDismiss) {
-                Icon(painterResource(IconRes.drawable.ic_close), contentDescription = stringResource(Res.string.clear))
-            }
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.clear),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,7 +48,6 @@ import org.churchpresenter.strings.generated.resources.control_tab_ports
 import org.churchpresenter.strings.generated.resources.control_tab_triggers
 import org.churchpresenter.strings.generated.resources.control_title
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -210,7 +210,7 @@ private fun ControlPortsTab(draft: ControlSettings, data: ControlPanelData, onCh
             }
         }
         PortRow(data.status.oscOutput) {
-            SettingsTextField(
+            TextField(
                 value = draft.oscOutHost,
                 onValueChange = { onChange(draft.copy(oscOutHost = it.trim())) },
                 label = stringResource(Res.string.control_osc_out_host),

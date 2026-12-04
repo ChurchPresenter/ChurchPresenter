@@ -4,6 +4,8 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -54,7 +56,6 @@ import org.churchpresenter.strings.generated.resources.song_background_inherit
 import org.churchpresenter.strings.generated.resources.song_background_lower_third
 import org.churchpresenter.strings.generated.resources.song_background_own
 import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.jetbrains.compose.resources.StringResource
@@ -272,12 +273,12 @@ private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int)
             maxLines = 1,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        DropdownSelector(
-            label = "",
-            value = scopeIndex.toString(),
-            options = scopes.mapIndexed { index, name -> index.toString() to name },
-            onValueChange = { onScopeChange(it.toIntOrNull() ?: 0) },
-            compact = true,
+        Dropdown(
+            entries = scopes.mapIndexed { index, name -> index.toString() to name }.map {
+                MenuEntry.Item(key = it.first, label = it.second)
+            },
+            selectedKey = scopeIndex.toString(),
+            onSelect = { onScopeChange(it.toIntOrNull() ?: 0) },
             modifier = Modifier.width(SCOPE_SELECTOR_WIDTH).testTag(SONG_BACKGROUND_SCOPE_TAG),
         )
     }

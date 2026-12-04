@@ -80,7 +80,7 @@ private fun TypedValueField(
     // A whole value that is not this step's: another step was picked. Half-typed text is left alone.
     val typed = read(text)
     if (typed != null && typed != value) text = show(value)
-    TextField(label, text, FULL) { typed ->
+    TextRow(label, text, FULL) { typed ->
         text = typed
         read(typed)?.let(onValue)
     }

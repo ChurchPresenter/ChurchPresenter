@@ -14,6 +14,9 @@ import org.churchpresenter.theme.AppRadius
 internal object FieldDefaults {
     val LabeledHeight: Dp = 44.dp
     val CompactHeight: Dp = 36.dp
+    val InlineHeight: Dp = 28.dp
+    val InlinePadding: Dp = 8.dp
+    val InlineVerticalPadding: Dp = 5.dp
     val MultilineMinHeight: Dp = 72.dp
     val MultilineMaxHeight: Dp = 200.dp
     val HorizontalPadding: Dp = 12.dp
@@ -41,6 +44,8 @@ internal object FieldDefaults {
 }
 
 internal object MenuDefaults {
+    val EdgeMargin: Dp = 48.dp
+    val ComboWidth: Dp = 280.dp
     val Padding: Dp = 6.dp
     val RowPadding: Dp = 10.dp
     val RowHeight: Dp = 36.dp
@@ -48,6 +53,7 @@ internal object MenuDefaults {
     val Check: Dp = 14.dp
     val Gap: Dp = 6.dp
     val MaxHeight: Dp = 314.dp
+    val PopupMaxHeight: Dp = 520.dp
     val MaxGrowWidth: Dp = 320.dp
     val KeyboardRing: Dp = 1.5.dp
     val HeaderTop: Dp = 10.dp

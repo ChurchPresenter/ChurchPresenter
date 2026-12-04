@@ -59,7 +59,6 @@ class LabeledControlsScreenshotTest {
             onCheckedChange = {},
             label = LABEL,
             supporting = SUPPORTING,
-            controlAtEnd = true,
         )
     }
 
@@ -92,7 +91,6 @@ class LabeledControlsScreenshotTest {
             onClick = {},
             label = LABEL,
             supporting = SUPPORTING,
-            controlAtEnd = true,
         )
     }
 
@@ -125,7 +123,6 @@ class LabeledControlsScreenshotTest {
             onCheckedChange = {},
             label = LABEL,
             supporting = SUPPORTING,
-            controlAtEnd = true,
         )
     }
 

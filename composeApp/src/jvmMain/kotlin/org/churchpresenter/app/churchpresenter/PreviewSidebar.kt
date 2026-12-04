@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.runtime.setValue
@@ -96,8 +97,6 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.dialogs.LiveActionButton
 import org.churchpresenter.dialogs.LiveTool
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /**
  * A Companion surface drawn in one of the main screen's sidebars: the connection it shows and where.
@@ -482,7 +481,10 @@ private fun ClearLayersButton(
             onClick = { menuOpen = true },
             modifier = Modifier.testTag(CLEAR_LAYERS_BUTTON_TAG),
         )
-        AppDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+        Menu(
+            expanded = menuOpen,
+            onDismiss = { menuOpen = false },
+        ) {
             ClearLayersMenuItems(
                 groups = appSettings.clearGroups,
                 onAir = presenterManager.program.value.keys,
@@ -584,7 +586,6 @@ internal fun RowScope.PreviewTakeButton(presenterManager: PresenterManager) {
         label = stringResource(Res.string.preview_take),
         enabled = bus.anythingCued,
         onClick = bus::take,
-        shape = AppShape(12.dp),
         modifier = Modifier.height(40.dp).testTag(PREVIEW_TAKE_TAG).guideTarget(GuideTargets.TAKE),
     )
 }

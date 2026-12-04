@@ -1,8 +1,8 @@
 # ChurchPresenter Development Guide
 
 > Workflow, verification and contributing. The style rules themselves are in
-> [CODING_STANDARDS.md](CODING_STANDARDS.md); agent-specific rules, architecture and the test rules
-> are in [AGENT.md](AGENT.md).
+> [CODING_STANDARDS.md](CODING_STANDARDS.md); agent-specific rules are in [AGENT.md](AGENT.md), and the test,
+> screenshot and build rules in `.claude/rules/`.
 >
 > Last updated: 2026-09-29
 
@@ -188,7 +188,7 @@ through a symbol three layers down or know a composable moved pixels in an unrel
 suite, so run the full `check` before you commit.
 
 The suite runs on up to 4 parallel JVMs (~5 min). Tests that bind a port go through `testPort()`,
-and the shared fake home is per fork — see AGENT.md, "The suite runs in parallel forks".
+and the shared fake home is per fork — see `.claude/rules/tests.md`, "The suite runs in parallel forks".
 
 | Platform | Status |
 |----------|--------|
@@ -197,12 +197,12 @@ and the shared fake home is per fork — see AGENT.md, "The suite runs in parall
 | **macOS** | Runs the suite; the canonical platform for the committed screenshot set — record and verify here. |
 
 If Compose UI tests fail with `NoClassDefFoundError: Could not initialize class
-org.jetbrains.skia.Surface`, a test faked `os.name` before Compose was first touched — see AGENT.md
+org.jetbrains.skia.Surface`, a test faked `os.name` before Compose was first touched — see `.claude/rules/tests.md`
 (`TestSingletons.latchSkikoHostOs()`). `--rerun-tasks` will not clear it.
 
 ### The modules of this build
 
-Every module is part of this one build (see the table in AGENT.md), tested through the root
+Every module is part of this one build (the `include(...)` lines of `settings.gradle.kts`), tested through the root
 wrapper:
 
 ```bash
@@ -235,7 +235,7 @@ files; `bash test-changed.sh` names the module tasks a change implies.
 
 1. `include(":<name>")` in `settings.gradle.kts`, with a comment saying what the module is.
 2. `<name>/build.gradle.kts`: the conventions it is, then its dependencies — nothing the
-   conventions already say (see "Build conventions" in AGENT.md):
+   conventions already say (see "Build conventions" in `.claude/rules/build.md`):
 
    ```kotlin
    plugins {
@@ -245,9 +245,9 @@ files; `bash test-changed.sh` names the module tasks a change implies.
    }
    ```
 3. `<name>/AGENT.md` (what it is, what uses it, its rules and gates) and `<name>/CLAUDE.md`
-   holding `@AGENT.md`; a row in AGENT.md's module table.
+   holding `@AGENT.md`.
 4. A row in `.github/ci/plan_ci.py`'s `MODULES`, or CI warns that its suite never runs.
-5. Its layer in `config/architecture/layers.properties` (AGENT.md, "Layers") — `checkModuleLayers`
+5. Its layer in `config/architecture/layers.properties` (AGENT.md, "Layers"; the table is in `.claude/rules/build.md`) — `checkModuleLayers`
    fails until it has one.
 
 When something below the feature layer needs a tab's code — an output drawing what the tab
@@ -268,7 +268,7 @@ frame to whatever the card is wired to. To do a deliberate hardware pass on a ma
 
 - Keep PRs focused on a single feature or fix.
 - Follow CODING_STANDARDS.md; add string resources for any new UI text.
-- Re-record the screenshots of any state you changed (AGENT.md, "Screenshots").
+- Re-record the screenshots of any state you changed (`.claude/rules/screenshots.md`).
 - Run the verification commands before submitting.
 
 ### Credential files

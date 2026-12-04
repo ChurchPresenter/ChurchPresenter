@@ -1,5 +1,8 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.foundation.layout.width
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
@@ -15,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.items
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +44,6 @@ import org.churchpresenter.icons.generated.resources.ic_search
 import org.churchpresenter.strings.generated.resources.mode
 import org.churchpresenter.strings.generated.resources.scope
 import org.churchpresenter.strings.generated.resources.search
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -122,21 +123,23 @@ internal fun BibleSearchRow(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    DropdownSelector(
-                        label = stringResource(Res.string.scope),
-                        items = scopeOptions,
-                        selected = selectedScope,
-                        onSelectedChange = { newValue ->
+                    Dropdown(
+                        entries = scopeOptions.map { MenuEntry.Item(key = it, label = it) },
+                        selectedKey = selectedScope,
+                        onSelect = { newValue ->
                             onScopeSelected(scopeOptions.indexOf(newValue).coerceAtLeast(0))
-                        }
+                        },
+                        modifier = Modifier.weight(1f),
+                        label = stringResource(Res.string.scope),
                     )
-                    DropdownSelector(
-                        label = stringResource(Res.string.mode),
-                        items = modeOptions,
-                        selected = selectedMode,
-                        onSelectedChange = { newValue ->
+                    Dropdown(
+                        entries = modeOptions.map { MenuEntry.Item(key = it, label = it) },
+                        selectedKey = selectedMode,
+                        onSelect = { newValue ->
                             onModeSelected(modeOptions.indexOf(newValue).coerceAtLeast(0))
-                        }
+                        },
+                        modifier = Modifier.weight(1f),
+                        label = stringResource(Res.string.mode),
                     )
                     SearchSubmitButton(onSubmit)
                 }
@@ -164,21 +167,23 @@ internal fun BibleSearchRow(
                     modifier = Modifier.weight(1f).guideTarget(GuideTargets.BIBLE_SEARCH),
                     focus = searchFocus,
                 )
-                DropdownSelector(
-                    label = stringResource(Res.string.scope),
-                    items = scopeOptions,
-                    selected = selectedScope,
-                    onSelectedChange = { newValue ->
+                Dropdown(
+                    entries = scopeOptions.map { MenuEntry.Item(key = it, label = it) },
+                    selectedKey = selectedScope,
+                    onSelect = { newValue ->
                         onScopeSelected(scopeOptions.indexOf(newValue).coerceAtLeast(0))
-                    }
+                    },
+                    modifier = Modifier.width(140.dp),
+                    label = stringResource(Res.string.scope),
                 )
-                DropdownSelector(
-                    label = stringResource(Res.string.mode),
-                    items = modeOptions,
-                    selected = selectedMode,
-                    onSelectedChange = { newValue ->
+                Dropdown(
+                    entries = modeOptions.map { MenuEntry.Item(key = it, label = it) },
+                    selectedKey = selectedMode,
+                    onSelect = { newValue ->
                         onModeSelected(modeOptions.indexOf(newValue).coerceAtLeast(0))
-                    }
+                    },
+                    modifier = Modifier.width(175.dp),
+                    label = stringResource(Res.string.mode),
                 )
                 SearchSubmitButton(onSubmit)
             }

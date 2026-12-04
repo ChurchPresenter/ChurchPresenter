@@ -7,6 +7,8 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,7 +45,6 @@ import org.churchpresenter.canvas.CameraEnumerator
 import org.churchpresenter.canvas.CameraHost
 import org.churchpresenter.canvas.CameraPrivacyHint
 import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.canvas.isFfmpegAvailable
 import org.churchpresenter.canvas.isScreenCaptureDevice
 import org.churchpresenter.canvas.listCameraFormats
@@ -118,16 +119,16 @@ internal fun CameraPickerRow(
         // symptom: a TCC denial makes AVFoundation enumerate nothing, so returning here hid the
         // remedy in precisely the case it exists for.
         if (found.isNotEmpty()) {
-            DropdownSelector(
-                label = stringResource(Res.string.background_camera_device),
-                items = found.map { it.displayName },
-                selected = selectedBackgroundCameraName(found, config.camera),
-                onSelectedChange = { name ->
+            Dropdown(
+                entries = found.map { it.displayName }.map { MenuEntry.Item(key = it, label = it) },
+                selectedKey = selectedBackgroundCameraName(found, config.camera),
+                onSelect = { name ->
                     found.firstOrNull { it.displayName == name }?.let {
                         onConfigChange(config.copy(camera = cameraRefOn(config.camera, it)))
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
+                label = stringResource(Res.string.background_camera_device),
             )
             // A background opens as the presenter window does, so a display saved here is what
             // re-raises the Screen Recording prompt on every launch. It keeps working; it is named.
@@ -209,15 +210,15 @@ private fun CameraFormatRow(
         }
     }
     if (formats.isEmpty()) return
-    DropdownSelector(
-        label = stringResource(Res.string.background_camera_format),
-        items = listOf(autoLabel) + formats.map { it.displayName },
-        selected = selectedFormatName(formats, config.camera.videoFormat, autoLabel),
-        onSelectedChange = { name ->
+    Dropdown(
+        entries = (listOf(autoLabel) + formats.map { it.displayName }).map { MenuEntry.Item(key = it, label = it) },
+        selectedKey = selectedFormatName(formats, config.camera.videoFormat, autoLabel),
+        onSelect = { name ->
             val chosen = formats.firstOrNull { it.displayName == name }?.encodedValue.orEmpty()
             onConfigChange(config.copy(camera = config.camera.copy(videoFormat = chosen)))
         },
         modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.background_camera_format),
     )
 }
 
@@ -237,28 +238,28 @@ private fun DeckLinkFormatRows(
         }
     }
     if (connections.isNotEmpty()) {
-        DropdownSelector(
-            label = stringResource(Res.string.background_camera_connection),
-            items = connections.map { it.name },
-            selected = selectedConnectionName(connections, config.camera.videoConnection),
-            onSelectedChange = { name ->
+        Dropdown(
+            entries = connections.map { it.name }.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = selectedConnectionName(connections, config.camera.videoConnection),
+            onSelect = { name ->
                 connections.firstOrNull { it.name == name }?.let {
                     onConfigChange(config.copy(camera = config.camera.copy(videoConnection = it.value)))
                 }
             },
             modifier = Modifier.fillMaxWidth(),
+            label = stringResource(Res.string.background_camera_connection),
         )
     }
     if (modes.isNotEmpty()) {
-        DropdownSelector(
-            label = stringResource(Res.string.background_camera_format),
-            items = listOf(autoLabel) + modes.map { it.name },
-            selected = selectedModeName(modes, config.camera.videoFormat, autoLabel),
-            onSelectedChange = { name ->
+        Dropdown(
+            entries = (listOf(autoLabel) + modes.map { it.name }).map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = selectedModeName(modes, config.camera.videoFormat, autoLabel),
+            onSelect = { name ->
                 val chosen = modes.firstOrNull { it.name == name }?.encodedValue.orEmpty()
                 onConfigChange(config.copy(camera = config.camera.copy(videoFormat = chosen)))
             },
             modifier = Modifier.fillMaxWidth(),
+            label = stringResource(Res.string.background_camera_format),
         )
     }
 }

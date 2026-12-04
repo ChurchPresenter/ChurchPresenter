@@ -1,5 +1,8 @@
 package org.churchpresenter.planningcenter.ui
 
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.strings.generated.resources.planning_center_import_button
@@ -33,7 +36,6 @@ import androidx.compose.material.icons.filled.PlayCircle
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.components.RaisedCheckbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +64,6 @@ import org.churchpresenter.strings.generated.resources.planning_center_import_se
 import org.churchpresenter.strings.generated.resources.planning_center_import_select_plan
 import org.churchpresenter.strings.generated.resources.planning_center_import_service_type
 import org.churchpresenter.strings.generated.resources.planning_center_status_connected
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.settings.PlanningCenterSettings
@@ -81,23 +82,25 @@ Row(
     modifier = Modifier.fillMaxWidth(),
     verticalAlignment = Alignment.CenterVertically
 ) {
-    DropdownSelector(
+    Dropdown(
+        entries = viewModel.serviceTypes.map { it.id to it.name }.map {
+            MenuEntry.Item(key = it.first, label = it.second)
+        },
+        selectedKey = viewModel.selectedServiceTypeId,
+        onSelect = { id -> viewModel.selectServiceType(id) },
+        modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_SERVICE_TYPE),
         label = stringResource(Res.string.planning_center_import_service_type),
-        value = viewModel.selectedServiceTypeId,
-        options = viewModel.serviceTypes.map { it.id to it.name },
-        onValueChange = { id -> viewModel.selectServiceType(id) },
-        modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_SERVICE_TYPE)
     )
     if (viewModel.plans.isNotEmpty() && !viewModel.isLoadingPlans) {
         Spacer(Modifier.width(12.dp))
-        DropdownSelector(
-            label = stringResource(Res.string.planning_center_import_select_plan),
-            value = viewModel.selectedPlanId ?: "",
-            options = viewModel.plans.map { plan ->
+        Dropdown(
+            entries = viewModel.plans.map { plan ->
                 plan.id to "${plan.title}${if (plan.dates.isNotBlank()) " — ${plan.dates}" else ""}"
-            },
-            onValueChange = { viewModel.selectPlan(it) },
-            modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_PLAN)
+            }.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = viewModel.selectedPlanId ?: "",
+            onSelect = { viewModel.selectPlan(it) },
+            modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_PLAN),
+            label = stringResource(Res.string.planning_center_import_select_plan),
         )
     }
     Spacer(Modifier.width(12.dp))
@@ -148,7 +151,7 @@ Row(
         ),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = viewModel.allSelected,
             onCheckedChange = null,
             enabled = canSelect,
@@ -198,7 +201,7 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         when (pco.itemType) {
             PcoItemType.SONG -> SongItemCells(entry, viewModel, isFetchingArrangement, onAddSong)
             PcoItemType.HEADER -> {
-                RaisedCheckbox(
+                CheckboxControl(
                     checked = entry.selected,
                     onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
                 )
@@ -224,7 +227,7 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 // Non-null (no-op) onCheckedChange keeps the same
                 // minimumInteractiveComponentSize footprint as the
                 // interactive rows so the checkbox stays aligned.
-                RaisedCheckbox(checked = false, enabled = false, onCheckedChange = {})
+                CheckboxControl(checked = false, enabled = false, onCheckedChange = {})
                 PlanItemTypeIcon(
                     Icons.Filled.PlayCircle,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
@@ -255,7 +258,7 @@ private fun RowScope.SongItemCells(
     onAddSong: (PlanningCenterClient.PlanItem) -> Unit,
 ) {
     val pco = entry.pco
-    RaisedCheckbox(
+    CheckboxControl(
         checked = entry.selected && entry.matchedSongId != null,
         enabled = entry.matchedSongId != null,
         onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
@@ -291,7 +294,7 @@ private fun RowScope.GenericItemCells(
     // Otherwise fall back to a plain checkbox (import the
     // title as an announcement). hasScripture is hoisted above.
     if (!hasScripture) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = entry.selected,
             onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
         )
@@ -356,8 +359,6 @@ if (scriptures.isNotEmpty()) {
             onCheckedChange = { viewModel.toggleScriptureSelected(pco.id, index) },
             label = verse.displayReference,
             modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
-            style = MaterialTheme.typography.bodySmall,
-            spacing = 8.dp,
         )
     }
 }
@@ -376,7 +377,7 @@ attachments.forEach { att ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        RaisedCheckbox(
+        CheckboxControl(
             checked = supported && att.id in selectedIds,
             enabled = supported,
             onCheckedChange = { viewModel.toggleAttachmentSelected(pco.id, att.id) }

@@ -132,3 +132,9 @@ class TabMenuLabels(
     val lastTab: String,
     val move: MoveLabels,
 )
+
+/**
+ * A [org.churchpresenter.hosanna.composables.field.ComboBox]'s words: the screen-reader names of its clear
+ * and show-list buttons, and the line shown when what was typed matches nothing.
+ */
+class ComboBoxLabels(val clear: String, val showList: String, val noMatches: (query: String) -> String)

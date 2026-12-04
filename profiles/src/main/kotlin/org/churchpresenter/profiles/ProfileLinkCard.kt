@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,7 +48,6 @@ import org.churchpresenter.settings.valueAt
 import org.churchpresenter.settings.withDefaultAt
 import org.churchpresenter.settings.withValueAt
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.jetbrains.compose.resources.stringResource
 
 /** How many of a linked profile's changes the card lists before "Show N more". */
@@ -305,7 +305,7 @@ private fun InlineValue(
     val primitive = value as? JsonPrimitive
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         when {
-            primitive?.booleanOrNull != null -> RaisedSwitch(
+            primitive?.booleanOrNull != null -> SwitchControl(
                 checked = primitive.booleanOrNull == true,
                 onCheckedChange = { onValueChange(path, JsonPrimitive(it)) },
             )

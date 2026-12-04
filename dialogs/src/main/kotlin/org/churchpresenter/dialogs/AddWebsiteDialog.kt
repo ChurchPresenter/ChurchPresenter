@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +13,6 @@ import org.churchpresenter.strings.generated.resources.web_url_hint
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -156,12 +156,11 @@ private fun WebsiteField(label: String, hint: String, value: String, onValueChan
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(6.dp))
-        SettingsTextField(
+        TextField(
             value = value,
             onValueChange = onValueChange,
-            placeholder = { Text(hint, style = MaterialTheme.typography.bodyMedium) },
+            placeholder = hint,
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
         )
     }
 }

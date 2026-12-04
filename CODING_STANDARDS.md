@@ -1,142 +1,31 @@
-# Coding Standards for ChurchPresenter
+# Coding Standards
 
-## Import Guidelines
+Style rules for ChurchPresenter's Kotlin and Compose code. Formatting and unused imports are enforced
+by detekt (`./gradlew :composeApp:detekt`); the rules below are the ones it cannot see.
 
-### ✅ DO: Use proper imports
-```kotlin
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.app.churchpresenter.viewmodel.BibleViewModel
+## Imports
+- Import every class explicitly. No wildcard imports and no fully qualified names in signatures or
+  bodies (`item: ScheduleItem`, not `item: org.churchpresenter.core.models.schedule.ScheduleItem`).
+- Remove imports a change leaves unused.
 
-fun myFunction(
-    item: ScheduleItem,
-    section: LyricSection,
-    viewModel: BibleViewModel
-) { ... }
-```
+## User-facing text
+- Every user-facing string is a resource in `:strings`, never a literal in a composable:
 
-### ❌ DON'T: Use fully qualified class names
-```kotlin
-// WRONG - Don't do this!
-fun myFunction(
-    item: org.churchpresenter.core.models.schedule.ScheduleItem,
-    section: org.churchpresenter.core.models.songs.LyricSection,
-    viewModel: org.churchpresenter.app.churchpresenter.viewmodel.BibleViewModel
-) { ... }
-```
+  ```kotlin
+  import org.churchpresenter.strings.generated.resources.Res
+  import org.churchpresenter.strings.generated.resources.bible_tab
 
-### Import Style Rules
+  Text(stringResource(Res.string.bible_tab))
+  ```
+- Keys, file names and other non-user-facing strings are constants (`Constants` in `:settings`).
+- Only the default English file is edited; see "Translations" in `AGENT.md`.
 
-1. **Always import classes explicitly** - Add the proper import statement at the top of the file
-2. **Never use wildcard imports** - Avoid `import org.churchpresenter.core.models.schedule.*`
-3. **Remove unused imports** - Clean up imports that are no longer needed
-4. **Group imports properly** - Keep imports organized by package
+## Compose
+- The app's look comes from `:theme` through `:composables`; see `composables/AGENT.md` before adding or
+  restyling a control. Do not mix Material 2 and Material 3 imports.
+- Import Compose types (`Dp`, `Modifier`, …) instead of fully qualifying them.
 
-## String Resources
-
-### ✅ DO: Use string resources for user-facing text
-```kotlin
-import churchpresenter.composeapp.generated.resources.Res
-import churchpresenter.composeapp.generated.resources.bible_tab
-
-Text(stringResource(Res.string.bible_tab))
-```
-
-### ❌ DON'T: Use hard-coded strings for user-facing text
-```kotlin
-// WRONG - Don't do this!
-Text("Bible")
-```
-
-### ✅ DO: Use constants for non-user-facing strings
-```kotlin
-object Constants {
-    const val PRIMARY_BIBLE_KEY = "primary_bible"
-    const val SECONDARY_BIBLE_KEY = "secondary_bible"
-}
-```
-
-## Type Declarations
-
-### ✅ DO: Use proper type imports for Compose
-```kotlin
-import androidx.compose.ui.unit.Dp
-
-width: Dp = 120.dp
-```
-
-### ❌ DON'T: Use fully qualified types
-```kotlin
-// WRONG - Don't do this!
-width: androidx.compose.ui.unit.Dp = 120.dp
-```
-
-## Material Design
-
-### ✅ DO: Always use Material3
-```kotlin
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.material3.MaterialTheme
-```
-
-### ❌ DON'T: Mix Material2 and Material3
-```kotlin
-// WRONG - Don't do this!
-import androidx.compose.material.Button // Material2
-import androidx.compose.material3.Text  // Material3
-```
-
-## Code Organization
-
-### Clean Up Unused Code
-- Remove unused imports regularly
-- Delete commented-out code
-- Remove unused functions and classes
-
-### Avoid Code Duplication
-- Extract reusable components into separate functions
-- Move shared code into utility files
-- Use composition over copy-paste
-
-## Documentation
-
-### Document Public APIs
-```kotlin
-/**
- * Displays a tab for managing Bible verses.
- *
- * @param modifier The modifier to apply to this layout
- * @param viewModel The view model containing Bible data
- * @param onVerseSelected Callback when a verse is selected
- */
-@Composable
-fun BibleTab(
-    modifier: Modifier = Modifier,
-    viewModel: BibleViewModel,
-    onVerseSelected: (List<SelectedVerse>) -> Unit
-) { ... }
-```
-
-## File Organization
-
-### Markdown Documentation
-- Consolidate related documentation into single files
-- Use clear headings and sections
-- Keep documentation up-to-date with code changes
-
-## Best Practices Summary
-
-1. **Use proper imports** - Never fully qualify class names in function signatures
-2. **Use string resources** - For all user-facing text
-3. **Use constants** - For internal keys and identifiers
-4. **Use Material3** - Consistently across the entire app
-5. **Clean code** - Remove unused code and imports
-6. **Avoid duplication** - Extract and reuse common code
-7. **Document** - Add documentation for public APIs
-8. **Organize** - Keep files and code well-structured
-
----
-
-**Remember**: Code is read more often than it's written. Make it clean, consistent, and easy to understand!
-
+## Code hygiene
+- Delete commented-out code and unused functions and classes rather than leaving them.
+- Extract repeated UI into a shared composable, and shared logic into a utility, instead of copying.
+- Document public APIs with KDoc: what it does, its parameters, and what a callback means.

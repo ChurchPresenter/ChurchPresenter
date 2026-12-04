@@ -114,7 +114,7 @@ private fun AddFields(action: Action.AddToSchedule, onChange: (Action) -> Unit) 
             ADDABLE_FILTER,
             Res.string.action_choose_file,
         ) { onChange(action.copy(value = it)) }
-        else -> TextField(stringResource(addValueLabel(action.kind)), action.value, FULL) {
+        else -> TextRow(stringResource(addValueLabel(action.kind)), action.value, FULL) {
             onChange(action.copy(value = it))
         }
     }
@@ -128,14 +128,14 @@ private fun addValueLabel(kind: String): StringResource = when (kind) {
 
 @Composable
 private fun VmixFields(action: Action.VmixFunction, onChange: (Action) -> Unit) {
-    TextField(stringResource(Res.string.action_field_vmix_host), action.host, FULL) { onChange(action.copy(host = it)) }
-    TextField(stringResource(Res.string.action_field_vmix_function), action.function, FULL) {
+    TextRow(stringResource(Res.string.action_field_vmix_host), action.host, FULL) { onChange(action.copy(host = it)) }
+    TextRow(stringResource(Res.string.action_field_vmix_function), action.function, FULL) {
         onChange(action.copy(function = it))
     }
-    TextField(stringResource(Res.string.action_field_vmix_input), action.input, FULL) {
+    TextRow(stringResource(Res.string.action_field_vmix_input), action.input, FULL) {
         onChange(action.copy(input = it))
     }
-    TextField(stringResource(Res.string.action_field_vmix_value), action.value, FULL) {
+    TextRow(stringResource(Res.string.action_field_vmix_value), action.value, FULL) {
         onChange(action.copy(value = it))
     }
 }

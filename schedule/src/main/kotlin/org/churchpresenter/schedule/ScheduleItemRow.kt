@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import org.churchpresenter.strings.generated.resources.edit_label
@@ -130,8 +131,6 @@ internal const val SCHEDULE_ROW_LEGACY_ACTIONS_TAG = "schedule_row_legacy_action
 @Composable
 private fun RowScope.ScheduleRowActionButtons(
     isSection: Boolean,
-    note: String,
-    noteExpanded: Boolean,
     removeFirst: Boolean,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
@@ -139,11 +138,9 @@ private fun RowScope.ScheduleRowActionButtons(
     onRemove: () -> Unit,
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
-    hasActions: Boolean = false,
     onEditActions: () -> Unit = {},
 ) {
-    val actionSize = if (isSection) SECTION_ACTION_BUTTON_SIZE else ACTION_BUTTON_SIZE
-    val actionIcon = if (isSection) SECTION_ACTION_ICON_SIZE else ACTION_ICON_SIZE
+    val actionSize = if (isSection) IconButtonSize.Compact else IconButtonSize.Small
 
     @Composable
     fun removeButton() {
@@ -151,9 +148,7 @@ private fun RowScope.ScheduleRowActionButtons(
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.tooltip_remove),
             onClick = onRemove,
-            buttonSize = actionSize,
-            iconSize = actionIcon,
-            iconTint = MaterialTheme.colorScheme.error,
+            size = actionSize,
             tooltipBelow = removeFirst
         )
     }
@@ -166,28 +161,21 @@ private fun RowScope.ScheduleRowActionButtons(
         painter = painterResource(IconRes.drawable.ic_arrow_up),
         text = stringResource(Res.string.tooltip_move_up),
         onClick = onMoveUp,
-        buttonSize = actionSize,
-        iconSize = actionIcon,
-        iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+        size = actionSize,
         tooltipBelow = removeFirst
     )
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_arrow_down),
         text = stringResource(Res.string.tooltip_move_down),
         onClick = onMoveDown,
-        buttonSize = actionSize,
-        iconSize = actionIcon,
-        iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+        size = actionSize,
         tooltipBelow = removeFirst
     )
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_note),
         text = stringResource(Res.string.tooltip_note),
         onClick = onToggleNote,
-        buttonSize = actionSize,
-        iconSize = actionIcon,
-        iconTint = if (note.isNotEmpty() || noteExpanded) MaterialTheme.colorScheme.primary
-                   else MaterialTheme.colorScheme.onSurfaceVariant,
+        size = actionSize,
         tooltipBelow = removeFirst
     )
     if (!isSection && LocalShowControlEnabled.current) {
@@ -196,10 +184,7 @@ private fun RowScope.ScheduleRowActionButtons(
             text = stringResource(Res.string.tooltip_row_actions),
             onClick = onEditActions,
             modifier = Modifier.testTag(SCHEDULE_ROW_ACTIONS_BUTTON_TAG),
-            buttonSize = actionSize,
-            iconSize = actionIcon,
-            iconTint = if (hasActions) MaterialTheme.colorScheme.primary
-                       else MaterialTheme.colorScheme.onSurfaceVariant,
+            size = actionSize,
             tooltipBelow = removeFirst
         )
     }
@@ -211,9 +196,7 @@ private fun RowScope.ScheduleRowActionButtons(
             text = stringResource(Res.string.edit_label),
             onClick = onEditLabel,
             modifier = Modifier.padding(start = 2.dp),
-            buttonSize = actionSize,
-            iconSize = SECTION_ACTION_ICON_SIZE,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            size = actionSize,
             tooltipBelow = removeFirst
         )
     } else {
@@ -222,8 +205,7 @@ private fun RowScope.ScheduleRowActionButtons(
             text = stringResource(Res.string.tooltip_go_live),
             onClick = onPresent,
             modifier = Modifier.padding(start = 2.dp),
-            iconSize = 15.dp,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            size = actionSize,
             tooltipBelow = removeFirst
         )
     }
@@ -321,8 +303,6 @@ internal fun ScheduleItemRow(
                     item = item,
                     look = ScheduleRowTitleLook(density, isSelected, timing, clock, colors.sectionText, isLive),
                     legacyRowActions = legacyRowActions,
-                    note = note,
-                    noteExpanded = noteExpanded,
                     actionsAlpha = actionsAlpha,
                     cardBg = cardBg,
                     onSelect = onSelect,
@@ -333,7 +313,6 @@ internal fun ScheduleItemRow(
                     onPresent = onPresent,
                     onEditLabel = onEditLabel,
                     modifier = Modifier.weight(1f),
-                    hasActions = actions.isNotEmpty(),
                     onEditActions = { editingActions = true },
                 )
             }
@@ -341,8 +320,6 @@ internal fun ScheduleItemRow(
             if (legacyRowActions) {
                 ScheduleRowLegacyActions(
                     isSection = isSection,
-                    note = note,
-                    noteExpanded = noteExpanded,
                     onSelect = onSelect,
                     onMoveUp = onMoveUp,
                     onMoveDown = onMoveDown,
@@ -350,7 +327,6 @@ internal fun ScheduleItemRow(
                     onRemove = onRemove,
                     onPresent = onPresent,
                     onEditLabel = onEditLabel,
-                    hasActions = actions.isNotEmpty(),
                     onEditActions = { editingActions = true },
                 )
             }
@@ -388,8 +364,6 @@ private const val DONE_ROW_ALPHA = 0.4f
 @Composable
 internal fun BoxScope.ScheduleRowHoverActions(
     isSection: Boolean,
-    note: String,
-    noteExpanded: Boolean,
     alpha: Float,
     cardBg: Color,
     onSelect: () -> Unit,
@@ -399,7 +373,6 @@ internal fun BoxScope.ScheduleRowHoverActions(
     onRemove: () -> Unit,
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
-    hasActions: Boolean = false,
     onEditActions: () -> Unit = {},
 ) {
 Row(
@@ -425,8 +398,6 @@ Row(
 ) {
     ScheduleRowActionButtons(
         isSection = isSection,
-        note = note,
-        noteExpanded = noteExpanded,
         removeFirst = false,
         onMoveUp = onMoveUp,
         onMoveDown = onMoveDown,
@@ -434,7 +405,6 @@ Row(
         onRemove = onRemove,
         onPresent = onPresent,
         onEditLabel = onEditLabel,
-        hasActions = hasActions,
         onEditActions = onEditActions,
     )
 }
@@ -443,8 +413,6 @@ Row(
 @Composable
 private fun ScheduleRowLegacyActions(
     isSection: Boolean,
-    note: String,
-    noteExpanded: Boolean,
     onSelect: () -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
@@ -452,7 +420,6 @@ private fun ScheduleRowLegacyActions(
     onRemove: () -> Unit,
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
-    hasActions: Boolean = false,
     onEditActions: () -> Unit = {},
 ) {
     Row(
@@ -469,8 +436,6 @@ private fun ScheduleRowLegacyActions(
     ) {
         ScheduleRowActionButtons(
             isSection = isSection,
-            note = note,
-            noteExpanded = noteExpanded,
             removeFirst = true,
             onMoveUp = onMoveUp,
             onMoveDown = onMoveDown,
@@ -478,7 +443,6 @@ private fun ScheduleRowLegacyActions(
             onRemove = onRemove,
             onPresent = onPresent,
             onEditLabel = onEditLabel,
-            hasActions = hasActions,
             onEditActions = onEditActions,
         )
     }

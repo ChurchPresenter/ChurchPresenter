@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -17,9 +19,7 @@ import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import org.churchpresenter.canvas.CenteredGlyphLine
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -166,9 +166,12 @@ private fun TooltipIconButton(
             offset = DpOffset(0.dp, 4.dp)
         )
     ) {
-        KeyIconButton(onClick = onClick) {
-            Icon(icon, contentDescription = tooltip)
-        }
+        IconButton(
+            icon = icon,
+            contentDescription = tooltip,
+            onClick = onClick,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 

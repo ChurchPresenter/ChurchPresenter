@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.canvas.DeckLinkManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,7 +44,6 @@ import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.mode
 
 /**
@@ -210,11 +211,10 @@ fun PreviewOutputPicker(
 
     val selected = rememberPreviewOutput(settings, tabId, mode, realWindowCount)
     Column(modifier = modifier) {
-        DropdownSelector(
-            label = stringResource(Res.string.preview_output),
-            value = selected.key,
-            options = outputs.map { it.key to it.label },
-            onValueChange = { key ->
+        Dropdown(
+            entries = outputs.map { it.key to it.label }.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = selected.key,
+            onSelect = { key ->
                 onSettingsChange { s ->
                     s.copy(
                         projectionSettings = s.projectionSettings.copy(
@@ -224,7 +224,7 @@ fun PreviewOutputPicker(
                 }
             },
             modifier = Modifier.width(PREVIEW_OUTPUT_PICKER_WIDTH),
-            compact = true,
+            label = stringResource(Res.string.preview_output),
         )
         if (!selected.showsMode) {
             PreviewOutputWarning(stringResource(Res.string.preview_output_mode_disabled_warning))

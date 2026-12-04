@@ -1,5 +1,8 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.ui.focus.focusProperties
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
@@ -30,7 +33,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.CircularProgressIndicator
-import org.churchpresenter.theme.components.RaisedFilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,7 +59,6 @@ import org.churchpresenter.strings.generated.resources.dictionary_bible_select
 import org.churchpresenter.strings.generated.resources.dictionary_loading
 import org.churchpresenter.strings.generated.resources.dictionary_no_results
 import org.churchpresenter.strings.generated.resources.dictionary_search_hint
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
@@ -130,21 +131,14 @@ private fun LanguageChips(viewModel: DictionaryViewModel) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         DictionaryLanguageFilter.entries.forEach { filter ->
-            RaisedFilterChip(
-                selected = viewModel.filterLanguage == filter,
-                onClick = { viewModel.setLanguageFilter(filter) },
-                label = {
-                    Text(
-                        text = when (filter) {
+            FilterChip(
+                label = when (filter) {
                             DictionaryLanguageFilter.ALL -> stringResource(Res.string.dictionary_filter_all)
                             DictionaryLanguageFilter.HEBREW -> stringResource(Res.string.dictionary_filter_hebrew)
                             DictionaryLanguageFilter.GREEK -> stringResource(Res.string.dictionary_filter_greek)
                         },
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                },
-                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                selected = viewModel.filterLanguage == filter,
+                onSelectedChange = { viewModel.setLanguageFilter(filter) },
             )
         }
     }
@@ -164,11 +158,12 @@ private fun BibleSelector(viewModel: DictionaryViewModel) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        DropdownSelector(
+        Dropdown(
+            entries = bibleOptions.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = viewModel.dictBibleFile,
+            onSelect = { viewModel.setDictBible(it) },
+            modifier = Modifier.weight(1f),
             label = stringResource(Res.string.dictionary_bible_select),
-            value = viewModel.dictBibleFile,
-            options = bibleOptions,
-            onValueChange = { viewModel.setDictBible(it) }
         )
         if (viewModel.isDictBibleLoading) {
             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)

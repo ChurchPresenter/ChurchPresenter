@@ -1,7 +1,7 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.signage.core.MediaKind
-import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -207,11 +207,10 @@ private fun NameDialog(
         title = { SignageDialogTitle(title, subtitle, kind = kind) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.width(DIALOG_WIDTH)) {
-                SettingsTextField(
+                TextField(
                     value = name,
                     onValueChange = { name = it },
                     label = stringResource(Res.string.signage_link_name),
-                    fillWidth = true,
                     modifier = Modifier.fillMaxWidth().testTag(FILE_NAME_TAG),
                 )
                 content()

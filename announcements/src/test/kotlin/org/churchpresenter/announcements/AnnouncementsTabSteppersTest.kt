@@ -2,6 +2,9 @@
 
 package org.churchpresenter.announcements
 
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithTag
@@ -42,7 +45,7 @@ class AnnouncementsTabSteppersTest {
         settings!!.let { Triple(it.targetHour, it.targetMinute, it.targetSecond) }
 
     private fun ComposeUiTest.type(label: String, digits: String) {
-        onNodeWithTag(timerFieldTag(label)).performTextReplacement(digits)
+        onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag(timerFieldTag(label)))).performTextReplacement(digits)
         waitForIdle()
     }
 

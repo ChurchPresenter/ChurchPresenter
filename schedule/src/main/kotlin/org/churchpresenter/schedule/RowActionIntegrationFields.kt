@@ -35,10 +35,10 @@ internal fun IntegrationFields(action: Action, onChange: (Action) -> Unit) {
         is Action.ObsRecord -> StepSwitch(action.on) { onChange(action.copy(on = it)) }
         is Action.HttpRequest -> HttpFields(action, onChange)
         is Action.SendOsc -> {
-            TextField(stringResource(Res.string.action_field_osc_address), action.address, FULL) {
+            TextRow(stringResource(Res.string.action_field_osc_address), action.address, FULL) {
                 onChange(action.copy(address = it))
             }
-            TextField(stringResource(Res.string.action_field_osc_argument), action.argument, FULL) {
+            TextRow(stringResource(Res.string.action_field_osc_argument), action.argument, FULL) {
                 onChange(action.copy(argument = it))
             }
         }
@@ -56,9 +56,9 @@ private fun HttpFields(action: Action.HttpRequest, onChange: (Action) -> Unit) {
     Picker(stringResource(Res.string.action_field_method), action.method, HTTP_METHODS.map { it to it }) {
         onChange(action.copy(method = it))
     }
-    TextField(stringResource(Res.string.action_field_url), action.url, FULL) { onChange(action.copy(url = it)) }
+    TextRow(stringResource(Res.string.action_field_url), action.url, FULL) { onChange(action.copy(url = it)) }
     if (action.method != "GET") {
-        TextField(stringResource(Res.string.action_field_body), action.body, FULL) { onChange(action.copy(body = it)) }
+        TextRow(stringResource(Res.string.action_field_body), action.body, FULL) { onChange(action.copy(body = it)) }
     }
 }
 

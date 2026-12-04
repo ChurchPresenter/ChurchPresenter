@@ -1,5 +1,7 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
@@ -22,7 +24,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -108,14 +109,12 @@ internal fun BibleHistoryPanel(
                         offset = DpOffset(0.dp, 4.dp)
                     )
                 ) {
-                    KeyIconButton(onClick = onClear) {
-                        Icon(
-                            painter = painterResource(IconRes.drawable.ic_delete),
-                            contentDescription = stringResource(Res.string.bible_history_clear),
-                            modifier = Modifier.size(20.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_delete),
+                        contentDescription = stringResource(Res.string.bible_history_clear),
+                        onClick = onClear,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 }
             }
             AnimatedVisibility(visible = expanded) {

@@ -1,5 +1,6 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -23,12 +24,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -59,10 +56,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
 
@@ -211,7 +204,9 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
 @Composable
 private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: AnnouncementsViewModel) {
     // ── Text input ────────────────────────────────────────────────
-    Box(
+    TextField(
+        value = viewModel.text,
+        onValueChange = { viewModel.text = it; viewModel.saveToSettings(onSettingsChange) },
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
@@ -222,35 +217,11 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
                 if (shownTextHeightPx > 0f) Modifier.height(with(density) { shownTextHeightPx.toDp() })
                 else Modifier
             )
-            .keyboardFocusRing(AppShape(8.dp), includeChildren = true)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp)
-    ) {
-        BasicTextField(
-            value = viewModel.text,
-            onValueChange = { viewModel.text = it; viewModel.saveToSettings(onSettingsChange) },
-            textStyle = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface
-            ),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            maxLines = if (textHeightPx > 0f) Int.MAX_VALUE else 3,
-            modifier = Modifier
-                .fillMaxWidth()
-                .tabMovesFocus()
-                .then(if (textHeightPx > 0f) Modifier.fillMaxHeight() else Modifier),
-            decorationBox = { inner ->
-                if (viewModel.text.isEmpty()) {
-                    Text(
-                        stringResource(Res.string.announcement_text_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                    )
-                }
-                inner()
-            }
-        )
-    }
+            .tabMovesFocus(),
+        placeholder = stringResource(Res.string.announcement_text_hint),
+        multiline = true,
+        fillHeight = shownTextHeightPx > 0f,
+    )
 }
 
 /** Colour, style, alignment, font and size — wraps to the column's width. */

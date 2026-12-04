@@ -1,5 +1,7 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.ActionChip
@@ -55,8 +57,6 @@ import org.churchpresenter.schedule.hint
 import org.churchpresenter.schedule.SWITCHABLE_TABS
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.strings.generated.resources.macro_builder_add_tab_step
-import org.churchpresenter.theme.components.AppDropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import org.churchpresenter.schedule.kind
 import org.churchpresenter.schedule.newAction
 import org.churchpresenter.showcontrol.Action
@@ -259,10 +259,13 @@ private fun TabChip(label: String, onAdd: (Action) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         LibraryChip(label, stringResource(Res.string.macro_builder_add_tab_step), dropdown = true) { open = true }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             SWITCHABLE_TABS.forEach { tab ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(tab.labelRes), fontSize = 12.sp) },
+                MenuItem(
+                    label = stringResource(tab.labelRes),
                     onClick = {
                         open = false
                         onAdd(Action.SelectTab(tab.name))

@@ -1,20 +1,19 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.foundation.BorderStroke
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,7 +53,6 @@ import org.churchpresenter.settings.activeLayout
 import org.churchpresenter.settings.newPreviewLayout
 import org.churchpresenter.settings.offersProfileSets
 import org.churchpresenter.settings.updateLayout
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.TooltipIconButton
@@ -72,6 +69,7 @@ internal fun previewLayoutTag(id: String) = "preview_layout_$id"
 internal fun previewTemplateTag(index: Int) = "preview_template_$index"
 
 private val POPOVER_WIDTH = 300.dp
+private val POPOVER_MAX_HEIGHT = 640.dp
 
 /**
  * The editor for how the preview panel is arranged, opened from the gear beside the clear button:
@@ -91,13 +89,8 @@ fun PreviewGroupsPopover(
     onChange: (ProjectionSettings) -> Unit,
     onEditLayout: () -> Unit = {},
 ) {
-    DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(modifier = Modifier.width(POPOVER_WIDTH).padding(horizontal = 6.dp)) {
+    Menu(expanded = expanded, onDismiss = onDismiss, maxHeight = POPOVER_MAX_HEIGHT) {
+        Column(modifier = Modifier.width(POPOVER_WIDTH)) {
             SectionLabel(stringResource(Res.string.preview_section_display))
             SwitchRow(
                 label = stringResource(Res.string.preview_settings_show_labels),
@@ -128,30 +121,23 @@ fun PreviewGroupsPopover(
             NewLayout(proj, onChange)
             val active = proj.activeLayout()
             if (active != null) {
-                KeyButton(
+                StandardButton(
+                    text = stringResource(Res.string.preview_layout_edit),
                     onClick = {
                         onEditLayout()
                         onDismiss()
                     },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(6.dp)
-                        .height(ROW_HEIGHT)
-                        .testTag(TAG_EDIT_LAYOUT),
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                ) {
-                    LayoutPicture(
-                        area = active.root,
-                        cell = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Spacer(Modifier.width(7.dp))
-                    Text(
-                        stringResource(Res.string.preview_layout_edit),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+                    modifier = Modifier.fillMaxWidth().padding(6.dp).testTag(TAG_EDIT_LAYOUT),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    leading = {
+                        LayoutPicture(
+                            area = active.root,
+                            cell = AppTheme.colors.onSecondaryContainer,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    },
+                )
                 SwitchRow(
                     label = stringResource(Res.string.preview_layout_fills_panel),
                     checked = proj.previewLayoutFillsPanel,
@@ -191,26 +177,12 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
         val position = proj.previewLayouts.indexOfFirst { it.id == active.id }
         val shownName = active.name.ifBlank { stringResource(Res.string.preview_layout_default_name, position + 1) }
         val focus = remember { FocusRequester() }
-        val nameStyle = MaterialTheme.typography.bodyMedium.copy(
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        BasicTextField(
+        TextField(
             value = active.name,
             onValueChange = { typed -> onChange(proj.updateLayout(active.id) { it.copy(name = typed) }) },
-            singleLine = true,
-            textStyle = nameStyle,
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            decorationBox = { field ->
-                Box {
-                    if (active.name.isBlank()) {
-                        Text(shownName, style = nameStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    field()
-                }
-            },
             modifier = Modifier.weight(1f).focusRequester(focus),
+            placeholder = shownName,
+            compact = true,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_edit),

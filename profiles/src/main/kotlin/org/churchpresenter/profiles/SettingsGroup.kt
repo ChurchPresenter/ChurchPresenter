@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.sharedui.guide.GuideTarget
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -48,7 +49,6 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.jetbrains.compose.resources.stringResource
 
 private val CARD_RADIUS = 10.dp
@@ -416,7 +416,7 @@ internal fun SettingsSwitchRow(
         modifier = modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
     ) {
         extra()
-        RaisedSwitch(checked = checked, onCheckedChange = null)
+        SwitchControl(checked = checked, onCheckedChange = null)
     }
 }
 

@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +34,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.toggleRow
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.remember
@@ -238,7 +238,7 @@ private fun SettingSwitchRowBody(
                 maxLines = 1,
                 modifier = Modifier.width(width)
             )
-            RaisedSwitch(
+            SwitchControl(
                 checked = checked,
                 onCheckedChange = null,
                 interactionSource = interaction,

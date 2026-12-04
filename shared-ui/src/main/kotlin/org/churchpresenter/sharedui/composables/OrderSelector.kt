@@ -1,11 +1,13 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.foundation.BorderStroke
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,12 +21,10 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -33,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -43,18 +42,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.BasicTextField
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_translation_order_hint
@@ -69,10 +63,8 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.dropdownField
-import org.churchpresenter.theme.keyboardFocusRing
 
-private const val EXPANDED_ROTATION = 180f
+private val ORDER_MENU_MAX_HEIGHT = 560.dp
 
 private val TRANSLATION_ORDER_ROW_HEIGHT = 46.dp
 
@@ -138,31 +130,16 @@ fun OrderSelector(
     val extraCount = entries.size - 1
 
     Box(modifier = modifier) {
-        Row(
-            modifier = Modifier
-                // First, ahead of the field: dropdownField clips, which would cut the ring off.
-                .keyboardFocusRing(AppShape(10.dp))
-                .fillMaxWidth()
-                .height(34.dp)
-                .dropdownField(AppShape(10.dp), open = expanded)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null
-                ) { expanded = true }
-                .padding(horizontal = 10.dp, vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        DropdownTrigger(
+            expanded = expanded,
+            onClick = { expanded = true },
+            modifier = Modifier.fillMaxWidth(),
+            label = label,
         ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                Text(
-                    text = label.uppercase(),
-                    fontSize = 8.5.sp,
-                    lineHeight = 9.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                    maxLines = 1,
-                )
-                Spacer(Modifier.height(1.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text(
                     text = primaryName,
                     style = MaterialTheme.typography.bodySmall.copy(
@@ -173,36 +150,26 @@ fun OrderSelector(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
-            }
-            if (extraCount > 0) {
-                Box(
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.surface, AppShape(5.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                ) {
+                if (extraCount > 0) {
                     Text(
                         text = stringResource(Res.string.bible_translation_order_more, extraCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.surface, AppShape(5.dp))
+                            .padding(horizontal = 6.dp),
                     )
                 }
             }
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_arrow_down),
-                contentDescription = null,
-                modifier = Modifier.size(12.dp).rotate(if (expanded) EXPANDED_ROTATION else 0f),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
 
-        DropdownMenu(
+        Menu(
             expanded = expanded,
-            onDismissRequest = { expanded = false },
-            containerColor = MaterialTheme.colorScheme.surface,
-            shape = AppShape(13.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            offset = DpOffset(0.dp, 8.dp),
+            onDismiss = { expanded = false },
+            alignEnd = true,
+            maxHeight = ORDER_MENU_MAX_HEIGHT,
         ) {
             OrderPanel(
                 entries = entries,
@@ -267,15 +234,13 @@ private fun OrderPanel(
             }
             rename?.onAdd?.let { onAdd ->
                 Spacer(Modifier.height(4.dp))
-                TextButton(onClick = onAdd, modifier = Modifier.fillMaxWidth()) {
-                    Icon(
-                        painterResource(IconRes.drawable.ic_add),
-                        contentDescription = null,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(rename.addLabel, style = MaterialTheme.typography.labelMedium)
-                }
+                StandardButton(
+                    text = rename.addLabel,
+                    onClick = onAdd,
+                    modifier = Modifier.fillMaxWidth(),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    icon = painterResource(IconRes.drawable.ic_add),
+                )
             }
         }
 
@@ -394,7 +359,7 @@ private fun OrderRow(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 if (rename != null) {
-                    OrderNameField(entry, nameStyle, rename, Modifier.weight(1f))
+                    OrderNameField(entry, rename, Modifier.weight(1f))
                 } else {
                     Text(
                         text = entry.shownName,
@@ -468,7 +433,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
  * is written once per rename rather than once per keystroke.
  */
 @Composable
-private fun OrderNameField(entry: OrderEntry, style: TextStyle, rename: OrderRename, modifier: Modifier) {
+private fun OrderNameField(entry: OrderEntry, rename: OrderRename, modifier: Modifier) {
     var text by remember(entry.key, entry.name) { mutableStateOf(entry.name) }
     // Read at commit time, not captured: the panel closing disposes the field long after it was
     // first composed, and it must write what was typed against the entry as it is now.
@@ -488,27 +453,13 @@ private fun OrderNameField(entry: OrderEntry, style: TextStyle, rename: OrderRen
     }
     val latestCommit = rememberUpdatedState(commit)
     DisposableEffect(entry.key) { onDispose { latestCommit.value() } }
-    BasicTextField(
+    TextField(
         value = text,
         onValueChange = { text = it },
-        singleLine = true,
-        textStyle = style,
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         keyboardActions = KeyboardActions(onDone = { commit() }),
-        modifier = modifier
-            .semantics { contentDescription = rename.label }
-            .onFocusChanged { if (!it.isFocused) commit() },
-        decorationBox = { field ->
-            Box {
-                if (text.isEmpty()) {
-                    Text(
-                        text = entry.placeholder,
-                        style = style.copy(color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)),
-                        maxLines = 1,
-                    )
-                }
-                field()
-            }
-        },
+        modifier = modifier.onFocusChanged { if (!it.hasFocus) commit() },
+        placeholder = entry.placeholder,
+        name = rename.label,
+        compact = true,
     )
 }

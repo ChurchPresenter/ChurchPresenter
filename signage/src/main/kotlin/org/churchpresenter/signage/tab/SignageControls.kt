@@ -1,5 +1,9 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -7,7 +11,6 @@ import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -25,9 +28,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,16 +42,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.components.RaisedSwitch
-import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /**
  * A signage dialog's title: [kind]'s tile (or [icon] on [tint]), the title, and a line under it on
@@ -138,7 +135,7 @@ internal fun InfoSwitch(
             InfoHint(info)
         }
         Spacer(Modifier.weight(1f).size(12.dp))
-        RaisedSwitch(checked = checked, onCheckedChange = null)
+        SwitchControl(checked = checked, onCheckedChange = null)
     }
 }
 
@@ -247,39 +244,35 @@ internal fun PickerField(
     leading: (@Composable () -> Unit)? = null,
 ) {
     var open by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
     Box(modifier) {
-        Row(
-            modifier = Modifier.fillMaxWidth().height(height)
-                .keyboardFocusRing(shape)
-                .dropdownField(shape, open)
-                .semantics { contentDescription = "$name $value" }
-                .clickable(role = Role.DropdownList) { open = true }
-                .padding(start = 10.dp, end = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+        DropdownTrigger(
+            expanded = open,
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth().height(height),
+            name = "$name $value",
         ) {
-            leading?.invoke()
-            Text(
-                value,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                Icons.Filled.ExpandMore,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.outline,
-                modifier = Modifier.size(16.dp),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+            ) {
+                leading?.invoke()
+                Text(
+                    value,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             options.forEachIndexed { index, option ->
-                DropdownMenuItem(
-                    text = { Text(option.label) },
-                    leadingIcon = option.leading,
+                MenuItem(
+                    label = option.label,
+                    leading = option.leading,
                     onClick = {
                         open = false
                         onPick(index)

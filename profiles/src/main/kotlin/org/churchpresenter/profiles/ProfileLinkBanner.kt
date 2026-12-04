@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -48,7 +49,6 @@ import org.churchpresenter.settings.followsInSection
 import org.churchpresenter.settings.sectionsFollowing
 import org.churchpresenter.settings.overrideCount
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 
@@ -235,7 +235,7 @@ private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        RaisedSwitch(checked = checked, onCheckedChange = null)
+        SwitchControl(checked = checked, onCheckedChange = null)
     }
 }
 

@@ -1,5 +1,7 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,7 +9,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +34,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -182,14 +181,12 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
 
 @Composable
 private fun DraftField(state: BibleEditorState, focus: FocusRequester, onSave: () -> Unit) {
-    val colors = editorColors()
-    val shape = RoundedCornerShape(10.dp)
-    BasicTextField(
+    TextField(
         value = state.draft,
         onValueChange = { state.draft = it },
-        textStyle = TextStyle(color = colors.ink, fontFamily = ScriptureFamily, fontSize = 17.sp, lineHeight = 26.sp),
-        cursorBrush = SolidColor(colors.accent),
-        minLines = 3,
+        placeholder = stringResource(Res.string.bible_editor_placeholder),
+        multiline = true,
+        textStyle = AppTheme.typography.reading.copy(fontFamily = ScriptureFamily),
         modifier = Modifier.fillMaxWidth().focusRequester(focus).tabMovesFocus()
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -199,21 +196,6 @@ private fun DraftField(state: BibleEditorState, focus: FocusRequester, onSave: (
                     else -> false
                 }
             },
-        decorationBox = { inner ->
-            Box(
-                Modifier.clip(shape).background(colors.well).border(1.dp, colors.line, shape)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-            ) {
-                if (state.draft.isEmpty()) {
-                    Text(
-                        stringResource(Res.string.bible_editor_placeholder), color = colors.faint,
-                        fontFamily = ScriptureFamily,
-                        fontSize = 17.sp,
-                    )
-                }
-                inner()
-            }
-        },
     )
 }
 

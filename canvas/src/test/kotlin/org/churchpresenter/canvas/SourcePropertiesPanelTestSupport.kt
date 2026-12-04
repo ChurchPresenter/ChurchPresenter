@@ -443,10 +443,10 @@ internal object Gap {
     const val READOUT = 10f
 
     /**
-     * `PropertySliderWithInput`: a `StyledTextField` 4dp after the track, whose own text is inset a
-     * further 11dp by the field's padding.
+     * `PropertySliderWithInput`: a `TextField` 4dp after the track, whose own text is inset a
+     * further 12dp by the field's padding.
      */
-    const val INPUT = 15f
+    const val INPUT = 16f
 }
 
 // ── Assertions ──────────────────────────────────────────────────────────────────────────────────

@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.editor.ui
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +24,6 @@ import androidx.compose.material.icons.filled.Rectangle
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.outlined.ChangeHistory
 import androidx.compose.material.icons.outlined.Photo
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,7 +51,6 @@ import org.churchpresenter.lottiegen.spec.PolygonElement
 import org.churchpresenter.lottiegen.spec.RectElement
 import org.churchpresenter.lottiegen.spec.TextElement
 import org.churchpresenter.lottiegen.ui.Strings
-import org.churchpresenter.theme.components.AppDropdownMenu
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -95,15 +95,18 @@ private fun AddElementButton(state: EditorState) {
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        Menu(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+        ) {
             for (kind in NewElementKind.entries) {
-                DropdownMenuItem(
-                    text = { Text(newElementLabel(kind)) },
+                MenuItem(
+                    label = newElementLabel(kind),
                     onClick = {
                         expanded = false
                         state.updateSpec { it.addElement(kind) }
                         state.selectElement(state.spec.elements.firstOrNull()?.id)
-                    }
+                    },
                 )
             }
         }

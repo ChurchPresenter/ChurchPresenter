@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.size
@@ -13,23 +14,16 @@ import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -46,9 +40,6 @@ import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 
 /**
  * What sits under a row's title: the chip listing its cue actions, then its note -- closed as a
@@ -109,10 +100,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.tooltip_row_actions),
-            onClick = onEdit,
-            iconSize = 11.dp,
-            iconTint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-        )
+            onClick = onEdit,)
     }
 }
 
@@ -139,10 +127,7 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.tooltip_note),
-            onClick = onEdit,
-            iconSize = 11.dp,
-            iconTint = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f)
-        )
+            onClick = onEdit,)
     }
 }
 
@@ -159,44 +144,17 @@ private fun ScheduleRowNoteEditor(
     onCommit: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    val noteInteractionSource = remember { MutableInteractionSource() }
-    val noteFieldFocused by noteInteractionSource.collectIsFocusedAsState()
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
-            .sunken(
-                AppShape(7.dp),
-                elevationPalette(),
-                rim = if (noteFieldFocused) MaterialTheme.colorScheme.primary else Color.Unspecified
-            )
-            .hoverTint(AppShape(7.dp)),
+        modifier = Modifier.fillMaxWidth().padding(start = 38.dp, end = 8.dp, bottom = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        BasicTextField(
+        TextField(
             value = noteText,
             onValueChange = onNoteTextChange,
-            modifier = Modifier.tabMovesFocus()
-                .weight(1f)
-                .padding(horizontal = 10.dp, vertical = 8.dp),
-            textStyle = MaterialTheme.typography.bodySmall.copy(
-                color = MaterialTheme.colorScheme.onSurface
-            ),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            maxLines = 3,
-            interactionSource = noteInteractionSource,
-            decorationBox = { innerTextField ->
-                Box {
-                    if (noteText.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.schedule_note_placeholder),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                        )
-                    }
-                    innerTextField()
-                }
-            }
+            modifier = Modifier.tabMovesFocus().weight(1f),
+            placeholder = stringResource(Res.string.schedule_note_placeholder),
+            multiline = true,
+            compact = true,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_check),

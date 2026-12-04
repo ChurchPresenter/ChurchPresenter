@@ -1,17 +1,12 @@
 package org.churchpresenter.dictionary
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.focusRequester
@@ -19,11 +14,7 @@ import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.book
@@ -32,13 +23,8 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_search
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.verse
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.keyboardFocusRing
 
 @Composable
 internal fun InScriptureBookDropdown(
@@ -52,12 +38,12 @@ internal fun InScriptureBookDropdown(
 ) {
     val options = listOf("" to allBooksLabel) +
         availableBooks.map { it.toString() to (getBookName?.invoke(it) ?: "Book $it") }
-    DropdownSelector(
-        label = stringResource(Res.string.book),
-        value = selectedBookId?.toString() ?: "",
-        options = options,
-        onValueChange = { onSelect(it.toIntOrNull()) },
+    Dropdown(
+        entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = selectedBookId?.toString() ?: "",
+        onSelect = { onSelect(it.toIntOrNull()) },
         modifier = modifier,
+        label = stringResource(Res.string.book),
         enabled = enabled,
     )
 }
@@ -72,12 +58,12 @@ internal fun InScriptureChapterDropdown(
 ) {
     val options = listOf("" to allChaptersLabel) +
         availableChapters.map { it.toString() to it.toString() }
-    DropdownSelector(
-        label = stringResource(Res.string.chapter),
-        value = selectedChapter?.toString() ?: "",
-        options = options,
-        onValueChange = { onSelect(it.toIntOrNull()) },
+    Dropdown(
+        entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = selectedChapter?.toString() ?: "",
+        onSelect = { onSelect(it.toIntOrNull()) },
         modifier = modifier,
+        label = stringResource(Res.string.chapter),
     )
 }
 
@@ -91,12 +77,12 @@ internal fun InScriptureVerseDropdown(
 ) {
     val options = listOf("" to allVersesLabel) +
         availableVerses.map { it.toString() to it.toString() }
-    DropdownSelector(
-        label = stringResource(Res.string.verse),
-        value = selectedVerse?.toString() ?: "",
-        options = options,
-        onValueChange = { onSelect(it.toIntOrNull()) },
+    Dropdown(
+        entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = selectedVerse?.toString() ?: "",
+        onSelect = { onSelect(it.toIntOrNull()) },
         modifier = modifier,
+        label = stringResource(Res.string.verse),
     )
 }
 
@@ -110,57 +96,26 @@ internal fun DictionarySearchField(
     /** How the tab moves the keyboard in here with the query selected. */
     focus: SearchFieldFocus = remember { SearchFieldFocus() },
 ) {
-    Row(
-        modifier = modifier
-            .height(42.dp)
-            .keyboardFocusRing(AppShape(8.dp), includeChildren = true)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_search),
-            contentDescription = null,
-            modifier = Modifier.padding(start = 11.dp).size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-        )
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 8.dp)) {
-            var fieldValue by rememberSearchFieldValue(value, focus)
-            BasicTextField(
-                value = fieldValue,
-                onValueChange = {
-                    fieldValue = it
-                    if (it.text != value) onValueChange(it.text)
-                },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus.requester),
-                decorationBox = { innerTextField ->
-                    if (value.isEmpty()) {
-                        Text(
-                            text = placeholder,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    innerTextField()
-                }
-            )
-        }
-        if (value.isNotEmpty()) {
-            KeyIconButton(onClick = onClear, modifier = Modifier.size(30.dp)) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
+    var fieldValue by rememberSearchFieldValue(value, focus)
+    TextField(
+        value = fieldValue,
+        onValueChange = {
+            fieldValue = it
+            if (it.text != value) onValueChange(it.text)
+        },
+        modifier = modifier.focusRequester(focus.requester),
+        leadingIcon = painterResource(IconRes.drawable.ic_search),
+        placeholder = placeholder,
+        trailing = {
+            if (value.isNotEmpty()) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.search_clear),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    onClick = onClear,
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-        }
-    }
+        },
+    )
 }

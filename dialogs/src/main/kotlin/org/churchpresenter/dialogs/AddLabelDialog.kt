@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -210,17 +210,11 @@ private fun LabelTextField(value: String, onValueChange: (String) -> Unit) {
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(8.dp))
-        SettingsTextField(
+        TextField(
             value = value,
             onValueChange = onValueChange,
-            placeholder = {
-                Text(
-                    stringResource(Res.string.enter_label_text),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            },
+            placeholder = stringResource(Res.string.enter_label_text),
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
         )
     }
 }

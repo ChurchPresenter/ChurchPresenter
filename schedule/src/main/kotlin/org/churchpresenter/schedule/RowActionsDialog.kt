@@ -1,5 +1,7 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -16,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -59,7 +60,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.theme.components.AppDropdownMenu
 
 /**
  * Edits what a schedule row does when it goes live (`docs/SHOW_CONTROL.md`, Cue actions): a list of
@@ -253,11 +253,14 @@ private fun AddActionButton(onAdd: (ActionKind) -> Unit) {
             hierarchy = ButtonHierarchy.Secondary,
             modifier = Modifier.testTag(ROW_ACTIONS_ADD_TAG),
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             val devMode = LocalShowControlDevMode.current
             ActionKind.entries.filter { devMode || !it.devOnly }.forEach { kind ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(kind.label)) },
+                MenuItem(
+                    label = stringResource(kind.label),
                     onClick = {
                         open = false
                         onAdd(kind)

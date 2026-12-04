@@ -2,13 +2,12 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
@@ -81,12 +80,9 @@ class SongEditorHappyPathTest {
         click("Go Live")
     }
 
-    /** The editor's songbook: a read-only dropdown anchor, then the book picked from its menu. */
+    /** The editor's songbook: the dropdown captioned SONG BOOK, then the book picked from its menu. */
     private fun ComposeUiTest.pickSongbook(name: String) {
-        val anchor = SemanticsMatcher("the songbook dropdown") {
-            it.config.getOrNull(SemanticsProperties.EditableText) != null &&
-                it.config.getOrNull(SemanticsActions.SetText) == null
-        }
+        val anchor = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList) and hasText("SONG BOOK")
         onAllNodes(anchor and inEditor)[0].performClick()
         waitForIdle()
         val items = onAllNodes(hasText(name))

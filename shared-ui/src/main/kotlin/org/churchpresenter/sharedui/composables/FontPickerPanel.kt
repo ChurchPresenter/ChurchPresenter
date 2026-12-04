@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,9 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,9 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -51,17 +48,12 @@ import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.strings.generated.resources.font_warning_no_cyrillic
 import org.churchpresenter.strings.generated.resources.font_warning_no_hebrew
 import org.churchpresenter.icons.generated.resources.ic_check
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_search
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.churchpresenter.sharedui.utils.FontCategory
 import org.churchpresenter.sharedui.utils.FontFace
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 
 /** The panel is a fixed slab: the names it lists are long and must not resize as they are filtered. */
 internal val FONT_PANEL_WIDTH = 378.dp
@@ -77,73 +69,16 @@ internal sealed interface FontRow {
 internal fun FontSearchRow(
     query: String,
     onQueryChange: (String) -> Unit,
-    onClear: () -> Unit,
     focusRequester: FocusRequester,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(28.dp)
-            .sunken(AppShape(6.dp), elevationPalette())
-            .hoverTint(AppShape(6.dp))
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_search),
-            contentDescription = null,
-            modifier = Modifier.size(12.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-        )
-        Spacer(Modifier.width(6.dp))
-        val searchLabel = stringResource(Res.string.font_picker_search)
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (query.isEmpty()) {
-                Text(
-                    text = searchLabel,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                )
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-                    // The placeholder above is the only thing naming this box, and it is drawn only
-                    // while the box is empty -- so from the first keystroke the field would have no
-                    // accessible name at all. The name is carried here, where it does not come and go.
-                    .semantics { contentDescription = searchLabel },
-            )
-        }
-        if (query.isNotEmpty()) {
-            Box(
-                modifier = Modifier
-                    .size(17.dp)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onClear,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.font_picker_clear_search),
-                    modifier = Modifier.size(9.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
+    HosannaSearchField(
+        query = query,
+        onQueryChange = onQueryChange,
+        placeholder = stringResource(Res.string.font_picker_search),
+        clearContentDescription = stringResource(Res.string.font_picker_clear_search),
+        modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
+        compact = true,
+    )
 }
 
 /** A group heading: what the rows under it have in common, and how many there are. */

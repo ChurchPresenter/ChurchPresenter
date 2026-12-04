@@ -49,4 +49,13 @@ class SlideshowHideToggleTest {
         setContent { MaterialTheme { HiddenBadge() } }
         onNodeWithText("Hidden").assertExists()
     }
+
+    @Test
+    fun `hovering the eye says what it would do`() = runComposeUiTest {
+        setContent { MaterialTheme { SlideshowHideToggle(hidden = false, position = 3, onToggle = {}) } }
+        onNodeWithTag(SLIDESHOW_HIDE_TOGGLE_TAG + 3).performMouseInput { moveTo(center) }
+        mainClock.advanceTimeBy(2_000)
+        waitForIdle()
+        onNodeWithText("Hide — skipped by Next and the slideshow").assertExists()
+    }
 }

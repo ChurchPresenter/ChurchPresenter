@@ -1,5 +1,6 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.theme.semantic
 import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -65,7 +66,6 @@ import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
 import org.churchpresenter.strings.generated.resources.song_language_names_where
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
 import org.jetbrains.compose.resources.stringResource
@@ -279,7 +279,7 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
                 color = if (on) MaterialTheme.colorScheme.onSurface
                         else MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            RaisedSwitch(
+            SwitchControl(
                 checked = on,
                 onCheckedChange = { onToggle() },
                 modifier = Modifier.scale(CHORD_PREVIEW_SCALE),

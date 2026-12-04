@@ -1,5 +1,10 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.MenuDivider
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -11,9 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_dual_layout
 import org.churchpresenter.strings.generated.resources.canvas_size
@@ -36,13 +37,9 @@ import org.churchpresenter.strings.generated.resources.canvas_size_custom
 import org.churchpresenter.strings.generated.resources.canvas_size_match_output
 import org.churchpresenter.strings.generated.resources.canvas_size_set
 import org.churchpresenter.strings.generated.resources.canvas_size_tooltip
-import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 
-import org.churchpresenter.theme.components.KeyIconButton
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -61,7 +58,6 @@ internal const val CANVAS_SIZE_WIDTH_TAG = "canvas_size_width"
 internal const val CANVAS_SIZE_HEIGHT_TAG = "canvas_size_height"
 
 private val CUSTOM_FIELD_WIDTH = 90.dp
-private val CHECK_SIZE = 14.dp
 
 /** `1920×1080` -- digits and a multiplication sign, the same in every language. */
 private fun sizeText(width: Int, height: Int) = "$width×$height"
@@ -109,40 +105,38 @@ internal fun CanvasSizeMenu(
                 offset = DpOffset(0.dp, 4.dp),
             ),
         ) {
-            KeyIconButton(
+            IconButton(
+                icon = Icons.Filled.AspectRatio,
+                contentDescription = stringResource(Res.string.canvas_size),
                 onClick = { open = true },
-                modifier = Modifier.size(20.dp).testTag(CANVAS_SIZE_BUTTON_TAG),
-            ) {
-                Icon(
-                    Icons.Filled.AspectRatio,
-                    contentDescription = stringResource(Res.string.canvas_size),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+                modifier = Modifier.testTag(CANVAS_SIZE_BUTTON_TAG),
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
             val choose: (Int, Int) -> Unit = { w, h ->
                 onSetSize(w, h)
                 open = false
             }
-            DropdownMenuItem(
-                text = {
-                    Text(stringResource(Res.string.canvas_dual_layout), style = MaterialTheme.typography.bodySmall)
-                },
+            MenuItem(
+                label = stringResource(Res.string.canvas_dual_layout),
                 onClick = {
                     open = false
                     onDualLayoutChange(!dualLayout)
                 },
-                trailingIcon = { if (dualLayout) Tick() },
                 modifier = Modifier.testTag(CANVAS_DUAL_LAYOUT_TAG),
+                selected = dualLayout,
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            MenuDivider()
             PreviewShapePreset.entries.forEach { preset ->
                 SizeItem(preset.label, preset.width, preset.height, width, height, choose)
             }
             if (outputs.isNotEmpty()) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                MenuDivider()
                 outputs.forEach { output ->
                     SizeItem(
                         stringResource(Res.string.canvas_size_match_output, output.label),
@@ -154,7 +148,7 @@ internal fun CanvasSizeMenu(
                     )
                 }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            MenuDivider()
             CustomSizeRow(width, height, choose)
         }
     }
@@ -170,29 +164,17 @@ private fun SizeItem(
     currentHeight: Int,
     onChoose: (Int, Int) -> Unit,
 ) {
-    DropdownMenuItem(
-        text = {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(label, style = MaterialTheme.typography.bodySmall)
-                Text(
-                    sizeText(itemWidth, itemHeight),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
+    MenuItem(
+        label = label,
         onClick = { onChoose(itemWidth, itemHeight) },
-        trailingIcon = { if (itemWidth == currentWidth && itemHeight == currentHeight) Tick() },
-    )
-}
-
-/** The tick beside whichever menu item is on. */
-@Composable
-private fun Tick() {
-    Icon(
-        painterResource(IconRes.drawable.ic_check),
-        contentDescription = null,
-        modifier = Modifier.size(CHECK_SIZE),
+        selected = itemWidth == currentWidth && itemHeight == currentHeight,
+        trailing = {
+            Text(
+                sizeText(itemWidth, itemHeight),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
     )
 }
 

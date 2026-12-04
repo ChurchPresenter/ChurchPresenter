@@ -1,12 +1,14 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.strings.generated.resources.preview_merged_label
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.border
 import org.churchpresenter.sharedui.composables.initialPassClickable
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,9 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -216,32 +216,22 @@ private fun CanvasTabScope.SceneRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isRenaming) {
-            BasicTextField(
+            TextField(
                 value = renameText,
                 onValueChange = { renameText = it },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                modifier = Modifier
-                    .weight(1f)
-                    .border(1.dp, MaterialTheme.colorScheme.primary, AppShape(4.dp))
-                    .padding(horizontal = 6.dp, vertical = 4.dp)
+                modifier = Modifier.weight(1f),
+                compact = true,
             )
-            KeyIconButton(
+            IconButton(
+                icon = Icons.Filled.Check,
+                contentDescription = stringResource(Res.string.canvas_rename_confirm),
                 onClick = {
                     sceneViewModel.renameScene(scene.id, renameText)
                     renamingSceneId = null
                 },
-                modifier = Modifier.size(20.dp)
-            ) {
-                Icon(
-                    Icons.Filled.Check,
-                    contentDescription = stringResource(Res.string.canvas_rename_confirm),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         } else {
             Text(
                 scene.name,
@@ -297,20 +287,16 @@ private fun CanvasTabScope.SceneRowActions(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_edit),
+            contentDescription = stringResource(Res.string.canvas_rename_scene),
             onClick = {
                 renamingSceneId = scene.id
                 renameText = scene.name
             },
-            modifier = Modifier.size(20.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_edit),
-                contentDescription = stringResource(Res.string.canvas_rename_scene),
-                modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     val copyName = stringResource(Res.string.canvas_scene_copy_name, scene.name)
     TooltipArea(
@@ -333,17 +319,13 @@ private fun CanvasTabScope.SceneRowActions(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_copy),
+            contentDescription = stringResource(Res.string.canvas_duplicate_scene),
             onClick = { sceneViewModel.duplicateScene(scene.id, copyName) },
-            modifier = Modifier.size(20.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_copy),
-                contentDescription = stringResource(Res.string.canvas_duplicate_scene),
-                modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     SceneRowSizeAndRemove(sceneViewModel, scene, canvasOutputs)
 }
@@ -390,17 +372,13 @@ private fun CanvasTabScope.SceneRowSizeAndRemove(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.tooltip_remove),
             onClick = { sceneViewModel.removeScene(scene.id) },
-            modifier = Modifier.size(20.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.tooltip_remove),
-                modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
@@ -528,17 +506,13 @@ private fun CanvasTabScope.SourceRowToggles(sceneViewModel: SceneViewModel, sour
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = if (source.visible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+            contentDescription = stringResource(Res.string.canvas_toggle_visibility),
             onClick = { sceneViewModel.toggleSourceVisibility(source.id) },
-            modifier = Modifier.size(20.dp)
-        ) {
-            Icon(
-                if (source.visible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                contentDescription = stringResource(Res.string.canvas_toggle_visibility),
-                modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 
     // Lock toggle
@@ -562,17 +536,13 @@ private fun CanvasTabScope.SourceRowToggles(sceneViewModel: SceneViewModel, sour
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = if (source.locked) Icons.Filled.Lock else Icons.Filled.LockOpen,
+            contentDescription = stringResource(Res.string.canvas_toggle_lock),
             onClick = { sceneViewModel.toggleSourceLock(source.id) },
-            modifier = Modifier.size(20.dp)
-        ) {
-            Icon(
-                if (source.locked) Icons.Filled.Lock else Icons.Filled.LockOpen,
-                contentDescription = stringResource(Res.string.canvas_toggle_lock),
-                modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
@@ -603,17 +573,13 @@ private fun CanvasTabScope.SelectedSourceButtons(sceneViewModel: SceneViewModel)
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            KeyIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_delete),
+                contentDescription = stringResource(Res.string.canvas_delete_source),
                 onClick = { sceneViewModel.removeSource(currentSelectedId) },
-                modifier = Modifier.size(28.dp)
-            ) {
-                Icon(
-                    painterResource(IconRes.drawable.ic_delete),
-                    contentDescription = stringResource(Res.string.canvas_delete_source),
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurface
-                )
-            }
+                size = IconButtonSize.Small,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
         SourceOrderButtons(sceneViewModel, currentSelectedId)
     }
@@ -643,17 +609,13 @@ private fun CanvasTabScope.SourceOrderButtons(sceneViewModel: SceneViewModel, cu
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_arrow_up),
+            contentDescription = stringResource(Res.string.canvas_source_move_forward),
             onClick = { sceneViewModel.moveSourceDown(currentSelectedId) },
-            modifier = Modifier.size(28.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_arrow_up),
-                contentDescription = stringResource(Res.string.canvas_source_move_forward),
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.onSurface
-            )
-        }
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
     TooltipArea(
         tooltip = {
@@ -675,16 +637,12 @@ private fun CanvasTabScope.SourceOrderButtons(sceneViewModel: SceneViewModel, cu
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        KeyIconButton(
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_arrow_down),
+            contentDescription = stringResource(Res.string.canvas_source_move_backward),
             onClick = { sceneViewModel.moveSourceUp(currentSelectedId) },
-            modifier = Modifier.size(28.dp)
-        ) {
-            Icon(
-                painterResource(IconRes.drawable.ic_arrow_down),
-                contentDescription = stringResource(Res.string.canvas_source_move_backward),
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.onSurface
-            )
-        }
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }

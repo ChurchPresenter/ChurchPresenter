@@ -23,6 +23,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
+private const val TWO_MINUTES_MS = 120_000L
+
 class BibleEditorAppTest {
 
     @Test
@@ -45,6 +47,29 @@ class BibleEditorAppTest {
                     }
                 }
                 awaitText("No Bible files found in ${empty.path}")
+            }
+        } finally {
+            empty.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `the clock behind the history's times moves on while the window is open`() {
+        val empty = Files.createTempDirectory("cp-bible-editor-clock").toFile()
+        try {
+            var reads = 0
+            runDesktopComposeUiTest(width = WINDOW_WIDTH, height = WINDOW_HEIGHT) {
+                mainClock.autoAdvance = false
+                setContent {
+                    ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
+                        BibleEditorApp(empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
+                            clock = { reads++; 0L })
+                    }
+                }
+                mainClock.advanceTimeByFrame()
+                val before = reads
+                mainClock.advanceTimeBy(TWO_MINUTES_MS)
+                assertTrue(reads > before, "read again without anything else happening")
             }
         } finally {
             empty.deleteRecursively()
@@ -88,7 +113,7 @@ class BibleEditorAppTest {
     @Test
     fun `the book picker flags books with missing verses and opens the one picked`() = withEditor { _, _ ->
         click("Matthew")
-        assertTrue(isShowingDescription("Has missing verses"))
+        assertTrue(isShowing("Has missing verses"))
         click("Mark")
         assertTrue(isShowing("Mark 1"))
     }
@@ -145,4 +170,21 @@ class BibleEditorAppTest {
         waitForIdle()
         assertFalse(isShowing("This chapter"))
     }
+
+    @Test
+    fun `the Go to box ignores other keys and an Enter with nothing typed`() =
+        withEditor(openMatthew17 = false) { _, _ ->
+            openChapterPicker()
+            chapterField().performClick()
+            chapterField().performKeyInput { pressKey(Key.A) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 1"))
+            chapterField().performKeyInput { pressKey(Key.NumPadEnter) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 1"))
+            chapterField().performTextReplacement("")
+            chapterField().performKeyInput { pressKey(Key.NumPadEnter) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 1"), "a box emptied of its number goes nowhere")
+        }
 }

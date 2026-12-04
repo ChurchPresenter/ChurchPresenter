@@ -1,5 +1,9 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.settings.ProjectionSettings
@@ -17,8 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.AlertDialog
-import org.churchpresenter.theme.components.RaisedCheckbox
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -60,7 +62,6 @@ import org.churchpresenter.strings.generated.resources.output_profile_picker_too
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.addBrowserSourceOutput
 import org.churchpresenter.settings.removeBrowserSourceOutput
@@ -68,7 +69,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBrowserSourceOutput
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -201,9 +201,6 @@ private fun BrowserSourceHeaderRow(
                 checked = output.browserSourceEnabled,
                 onCheckedChange = { checked -> update(output.copy(browserSourceEnabled = checked)) },
                 label = stringResource(Res.string.browser_source_enabled),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                spacing = 4.dp,
             )
         @OptIn(ExperimentalMaterial3Api::class)
         TooltipBox(
@@ -211,22 +208,14 @@ private fun BrowserSourceHeaderRow(
             tooltip = { PlainTooltip { Text(stringResource(Res.string.browser_source_name_tooltip)) } },
             state = rememberTooltipState()
         ) {
-            SettingsTextField(
+            TextField(
                 value = output.browserSourceName,
                 onValueChange = { name ->
                     update(output.copy(browserSourceName = name))
                 },
-                placeholder = {
-                    Text(
-                        text = defaultLabel,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
+                placeholder = defaultLabel,
                 modifier = Modifier.width(NAME_FIELD_WIDTH)
-                    .then(if (index == 0) Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_FIRST_NAME) else Modifier)
+                    .then(if (index == 0) Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_FIRST_NAME) else Modifier),
             )
         }
             if (overlayUrl != null) {
@@ -383,17 +372,17 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        AppDropdownMenu(
+        Menu(
             expanded = fpsExpanded,
-            onDismissRequest = { fpsExpanded = false }
+            onDismiss = { fpsExpanded = false },
         ) {
             BROWSER_SOURCE_FRAME_RATES.forEach { fps ->
-                DropdownMenuItem(
-                    text = { Text(fps.toString(), style = MaterialTheme.typography.bodySmall) },
+                MenuItem(
+                    label = fps.toString(),
                     onClick = {
                         fpsExpanded = false
                         update(output.copy(browserSourceFps = fps))
-                    }
+                    },
                 )
             }
         }
@@ -432,7 +421,7 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
             },
             state = rememberTooltipState()
         ) {
-            RaisedCheckbox(
+            CheckboxControl(
                 checked = output.browserSourceApiKeyRequired,
                 onCheckedChange = { checked ->
                     update(output.copy(browserSourceApiKeyRequired = checked))

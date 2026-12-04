@@ -2,6 +2,7 @@ package org.churchpresenter.lottiegen.viewmodel
 
 import androidx.compose.ui.graphics.ImageBitmap
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,7 +25,9 @@ import kotlin.test.assertTrue
  */
 class ThumbnailDiagnosticsTest {
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    // Some tests feed it input that fails on purpose; the failure is the test's to read, and must not
+    // surface as an uncaught exception that the next test in the JVM would trip over.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> })
     private val diagnostics = ThumbnailDiagnostics(clock = { FIXED_MS })
 
     @AfterTest

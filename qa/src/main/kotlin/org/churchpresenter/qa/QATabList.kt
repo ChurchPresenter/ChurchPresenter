@@ -1,5 +1,7 @@
 package org.churchpresenter.qa
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.strings.generated.resources.qa_join_hide
 import org.churchpresenter.strings.generated.resources.qa_join_show
 import org.churchpresenter.strings.generated.resources.qa_waiting_body
@@ -46,7 +48,6 @@ import org.churchpresenter.strings.generated.resources.qa_delete_all_history
 import org.churchpresenter.strings.generated.resources.qa_delete_session
 import org.churchpresenter.strings.generated.resources.qa_resume_session
 import org.churchpresenter.strings.generated.resources.qa_session_label
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.strings.generated.resources.qa_export_to_file
 import org.churchpresenter.strings.generated.resources.qa_import_from_file
 import org.churchpresenter.strings.generated.resources.qa_no_approved
@@ -152,12 +153,12 @@ internal fun QATabScope.HistoryActions(session: QASession) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        DropdownSelector(
+        Dropdown(
+            entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = session.id,
+            onSelect = { selectedSessionId = it },
+            modifier = Modifier.weight(1f, fill = false),
             label = stringResource(Res.string.qa_session_label),
-            value = session.id,
-            options = options,
-            onValueChange = { selectedSessionId = it },
-            modifier = Modifier.weight(1f, fill = false)
         )
         StandardButton(
             text = stringResource(Res.string.qa_resume_session),

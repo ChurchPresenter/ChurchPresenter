@@ -42,6 +42,8 @@ private fun look(hierarchy: ButtonHierarchy, intent: ButtonIntent) =
  * @param icon an optional icon before the label.
  * @param enabled whether the button can be pressed.
  * @param loading shows a spinner in place of the content and stops presses.
+ * @param trailingIcon an optional icon after the label, such as a chevron.
+ * @param leading a picture before the label that an icon cannot draw, such as a status dot.
  */
 @Composable
 fun StandardButton(
@@ -54,6 +56,8 @@ fun StandardButton(
     icon: Painter? = null,
     enabled: Boolean = true,
     loading: Boolean = false,
+    trailingIcon: Painter? = null,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val tertiary = hierarchy == ButtonHierarchy.Tertiary
     val end = if (tertiary) {
@@ -85,12 +89,14 @@ fun StandardButton(
                         ButtonIcon(icon, content, StandardButtonDefaults.IconSize)
                     }
                 }
+                leading?.invoke()
                 BasicText(
                     text = text,
                     style = AppTheme.typography.label.copy(color = content),
                     maxLines = 1,
                     softWrap = false,
                 )
+                trailingIcon?.let { ButtonIcon(it, content, StandardButtonDefaults.IconSize) }
             }
             if (loading && icon == null) Spinner(content, StandardButtonDefaults.IconSize)
         }

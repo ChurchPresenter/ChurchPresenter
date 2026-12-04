@@ -1,12 +1,14 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.helper.ui.GuideSpotlightHost
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,16 +20,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,8 +33,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -87,9 +82,6 @@ import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -424,57 +416,25 @@ Column(modifier = modifier) {
         color = MaterialTheme.colorScheme.onSurface
     )
     Spacer(Modifier.height(4.dp))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(42.dp)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            BasicTextField(
-                value = qaSettings.qrCodeMessage,
-                onValueChange = {
-                    onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                decorationBox = { innerTextField ->
-                    if (qaSettings.qrCodeMessage.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.qa_qr_message_default),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1
-                        )
-                    }
-                    innerTextField()
-                }
-            )
-        }
-        RaisedIconButton(
-            onClick = {
-                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
-            },
-            modifier = Modifier.size(30.dp),
-            shape = AppShape(5.dp),
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        ) {
-            Icon(
-                Icons.Default.Refresh,
+    TextField(
+        value = qaSettings.qrCodeMessage,
+        onValueChange = {
+            onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
+        },
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = stringResource(Res.string.qa_qr_message_default),
+        trailing = {
+            IconButton(
+                icon = Icons.Default.Refresh,
                 contentDescription = stringResource(Res.string.qa_qr_message_reset),
-                modifier = Modifier.size(16.dp)
+                onClick = {
+                    onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
+                },
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
-    }
+        },
+    )
     Spacer(Modifier.height(8.dp))
 }
 }
@@ -564,46 +524,26 @@ private fun QaAdminPasswordField(
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(Modifier.height(4.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(42.dp)
-                .sunken(AppShape(8.dp), elevationPalette())
-                .hoverTint(AppShape(8.dp)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                BasicTextField(
-                    value = qaSettings.adminPassword,
-                    onValueChange = { pw ->
-                        onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(adminPassword = pw)) }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
-                )
-            }
-            RaisedIconButton(
-                onClick = { shown = !shown },
-                modifier = Modifier.size(30.dp),
-                shape = AppShape(5.dp),
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            ) {
-                Icon(
-                    if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+        TextField(
+            value = qaSettings.adminPassword,
+            onValueChange = { pw ->
+                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(adminPassword = pw)) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
+            trailing = {
+                IconButton(
+                    icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                     contentDescription = stringResource(
                         if (shown) Res.string.qa_hide_password else Res.string.qa_show_password
                     ),
-                    modifier = Modifier.size(16.dp)
+                    onClick = { shown = !shown },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
-            }
-        }
+            },
+        )
         Spacer(Modifier.height(4.dp))
         Text(
             stringResource(Res.string.qa_admin_password_hint),

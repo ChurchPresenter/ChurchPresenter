@@ -1,5 +1,7 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
@@ -25,12 +27,9 @@ import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.calendar.generated.resources.calendar_export_choose
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
-import org.churchpresenter.icons.generated.resources.ic_check
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.StateAlpha
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -46,7 +45,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
@@ -58,8 +56,8 @@ import androidx.compose.foundation.layout.padding
  * and opens the choice between the public and the staff copy -- picking one exports it.
  *
  * The kit has no split button, so this one is drawn here from the kit's own roles: the secondary
- * neutral button's fill and ink, its hover layer, its label type and its corner, and the kit
- * menu's surface for the choice.
+ * neutral button's fill and ink, its hover layer, its label type and its corner. The choice is
+ * the kit's [Menu].
  */
 @Composable
 internal fun ExportSplitButton(
@@ -110,47 +108,19 @@ internal fun ExportSplitButton(
                 )
             }
         }
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            modifier = Modifier.width(MENU_WIDTH),
-            shape = AppTheme.shapes.l,
-            containerColor = colors.surfaceContainerHigh,
-        ) {
+        Menu(expanded = open, onDismiss = { open = false }, width = MENU_WIDTH) {
             PdfAudience.entries.forEach { entry ->
-                DropdownMenuItem(
-                    text = {
-                        Column(Modifier.padding(vertical = 4.dp)) {
-                            Text(
-                                text = audienceLabel(entry),
-                                style = AppTheme.typography.label,
-                                color = colors.onSurface,
-                            )
-                            Text(
-                                text = stringResource(
-                                    if (entry == PdfAudience.PUBLIC) {
-                                        Res.string.calendar_export_public_sub
-                                    } else {
-                                        Res.string.calendar_export_staff_sub
-                                    }
-                                ),
-                                style = AppTheme.typography.caption,
-                                color = colors.onSurfaceVariant,
-                            )
+                MenuItem(
+                    label = audienceLabel(entry),
+                    supporting = stringResource(
+                        if (entry == PdfAudience.PUBLIC) {
+                            Res.string.calendar_export_public_sub
+                        } else {
+                            Res.string.calendar_export_staff_sub
                         }
-                    },
-                    trailingIcon = if (entry == audience) {
-                        {
-                            Icon(
-                                painterResource(IconRes.drawable.ic_check),
-                                contentDescription = null,
-                                tint = colors.primary,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
-                    } else {
-                        null
-                    },
+                    ),
+                    supportingLines = SUB_LINES,
+                    selected = entry == audience,
                     onClick = {
                         open = false
                         onExport(entry)
@@ -203,4 +173,5 @@ private fun audienceLabel(audience: PdfAudience): String = stringResource(
 
 private val SPLIT_HEIGHT = 34.dp
 private val MENU_WIDTH = 300.dp
+private const val SUB_LINES = 4
 private const val DIVIDER_ALPHA = 0.25f

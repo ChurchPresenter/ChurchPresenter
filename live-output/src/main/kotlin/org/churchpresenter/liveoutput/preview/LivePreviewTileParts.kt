@@ -1,5 +1,8 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.web.offscreen.OffscreenWebView
 import org.churchpresenter.presenter.LocalBandOutgoing
 import org.churchpresenter.presenter.LocalBandSongLineIndex
@@ -22,9 +25,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -199,26 +199,20 @@ private fun BoxScope.LockControl(
         )
         return
     }
-    KeyIconButton(
-        onClick = { onToggleLock(if (lockedMode != null) null else effectiveMode) },
-        modifier = Modifier
-            .align(Alignment.BottomEnd)
-            .padding(2.dp)
-            .size(24.dp),
-        colors = IconButtonDefaults.iconButtonColors(
-            contentColor = if (lockedMode != null) Color(LOCK_BADGE_COLOR) else Color.White.copy(alpha = 0.5f)
-        )
-    ) {
-        Icon(
-            imageVector = if (lockedMode != null) Icons.Filled.Lock else Icons.Filled.LockOpen,
-            contentDescription = if (lockedMode != null) {
+    IconButton(
+        icon = if (lockedMode != null) Icons.Filled.Lock else Icons.Filled.LockOpen,
+        contentDescription = if (lockedMode != null) {
                 stringResource(Res.string.unlock_screen)
             } else {
                 stringResource(Res.string.lock_screen_to_tab)
             },
-            modifier = Modifier.size(13.dp)
-        )
-    }
+        onClick = { onToggleLock(if (lockedMode != null) null else effectiveMode) },
+        modifier = Modifier
+            .align(Alignment.BottomEnd)
+            .padding(2.dp),
+        size = IconButtonSize.Compact,
+        hierarchy = ButtonHierarchy.Tertiary,
+    )
 }
 
 /**

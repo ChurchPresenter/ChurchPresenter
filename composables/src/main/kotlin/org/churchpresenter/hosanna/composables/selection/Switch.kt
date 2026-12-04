@@ -60,6 +60,7 @@ private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
  * @param modifier applied to the outermost layout.
  * @param interactionSource drives the hover, pressed and focus looks; pass one to watch or freeze them.
  * @param description an optional line under the label.
+ * @param error why the last change did not take, shown under the description in the error color.
  * @param trailing optional text at the end, such as "3 phones connected".
  * @param live draws [trailing] in the success color while on.
  * @param layout where the switch sits beside its label.
@@ -76,6 +77,7 @@ fun Switch(
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     description: String? = null,
+    error: String? = null,
     trailing: String? = null,
     live: Boolean = false,
     layout: SwitchLayout = SwitchLayout.Form,
@@ -89,7 +91,7 @@ fun Switch(
     val focused by interactionSource.collectIsFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.switchColors(checked, state, isLoading)
-    val described = description != null && !compact && layout != SwitchLayout.Inline
+    val described = (description != null || error != null) && !compact && layout != SwitchLayout.Inline
     val minHeight = when {
         compact -> SwitchDefaults.CompactHeight
         layout == SwitchLayout.Row -> SwitchDefaults.RowHeight
@@ -122,6 +124,7 @@ fun Switch(
         SwitchText(
             label = label,
             description = if (described) description else null,
+            error = if (described) error else null,
             strong = compact || layout == SwitchLayout.Inline,
             colors = colors,
             fill = trailing != null || layout == SwitchLayout.Row,
@@ -138,10 +141,59 @@ fun Switch(
     }
 }
 
+/**
+ * Just the switch, for a row of the caller's own that holds the label and takes the press: pass
+ * [onCheckedChange] as null and hand over that row's [interactionSource] so the switch lights with it.
+ *
+ * @param checked whether it is on.
+ * @param onCheckedChange called with the new state when the switch itself is pressed; null when the row
+ * around it owns the press.
+ * @param modifier applied to the switch.
+ * @param interactionSource drives the hover, pressed and focus looks; pass the row's own.
+ * @param compact uses the small switch.
+ * @param showCheck shows a check inside the knob while on.
+ * @param enabled whether it can be toggled.
+ */
+@Composable
+fun SwitchControl(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    compact: Boolean = false,
+    showCheck: Boolean = false,
+    enabled: Boolean = true,
+) {
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val pressed by interactionSource.collectIsPressedAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+    val state = buttonState(enabled, false, hovered, pressed, focused)
+    val colors = AppTheme.colors.switchColors(checked, state, false)
+    Box(
+        modifier = modifier.then(
+            if (onCheckedChange != null) {
+                Modifier.toggleable(checked, interactionSource, null, enabled, Role.Switch, onCheckedChange)
+            } else {
+                Modifier
+            },
+        ),
+    ) {
+        SwitchTrack(
+            checked = checked,
+            pressed = state == ButtonState.Pressed,
+            isLoading = false,
+            showCheck = showCheck,
+            metrics = SwitchDefaults.metrics(compact),
+            colors = colors,
+        )
+    }
+}
+
 @Composable
 private fun RowScope.SwitchText(
     label: String,
     description: String?,
+    error: String?,
     strong: Boolean,
     colors: SwitchColors,
     fill: Boolean,
@@ -153,6 +205,7 @@ private fun RowScope.SwitchText(
     ) {
         BasicText(label, style = (if (strong) typography.label else typography.bodyStrong).copy(color = colors.label))
         description?.let { BasicText(it, style = typography.caption.copy(color = colors.description)) }
+        error?.let { BasicText(it, style = typography.caption.copy(color = AppTheme.colors.error)) }
     }
 }
 

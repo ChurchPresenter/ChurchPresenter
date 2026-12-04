@@ -5,6 +5,11 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -33,12 +38,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
-import org.churchpresenter.theme.components.RaisedIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,7 +49,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,7 +77,6 @@ import org.churchpresenter.strings.generated.resources.previous_image
 import org.churchpresenter.strings.generated.resources.transition_duration
 import org.churchpresenter.strings.generated.resources.unit_s
 import org.churchpresenter.strings.generated.resources.unit_ms
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.OutputScaleMode
@@ -90,7 +88,6 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
-import androidx.compose.material3.IconButtonColors
 
 /** Transport, the counter, loop, scale, and the interval, transition and animation settings. */
 @Composable
@@ -105,21 +102,13 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        val neutralKeyColors = IconButtonDefaults.iconButtonColors(
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        )
-        val accentKeyColors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-        )
-        PicturesTransport(viewModel, neutralKeyColors)
+        PicturesTransport(viewModel,)
 
         PicturesImageCounter(viewModel)
 
-        PicturesLoopButton(viewModel, accentKeyColors, neutralKeyColors)
+        PicturesLoopButton(viewModel)
 
-        PicturesScaleButton(accentKeyColors, neutralKeyColors)
+        PicturesScaleButton()
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(30.dp).background(MaterialTheme.colorScheme.outlineVariant))
@@ -137,7 +126,7 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
 
 /** Raised keys either side of the biggest one, Play. */
 @Composable
-private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel, neutralKeyColors: IconButtonColors) {
+private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -162,18 +151,13 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel, neu
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_skip_previous),
+                contentDescription = stringResource(Res.string.previous_image),
                 onClick = { viewModel.previousImage(onInstanceLinkSendPreviousPicture) },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendPreviousPicture != null,
-                modifier = Modifier.size(PICTURES_TRANSPORT_KEY_SIZE),
-                colors = neutralKeyColors
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_skip_previous),
-                    contentDescription = stringResource(Res.string.previous_image),
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            )
         }
         PicturesPlayKey(viewModel)
         TooltipArea(
@@ -196,18 +180,13 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel, neu
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            RaisedIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_skip_next),
+                contentDescription = stringResource(Res.string.next_image),
                 onClick = { viewModel.nextImage(onInstanceLinkSendNextPicture) },
+                hierarchy = ButtonHierarchy.Secondary,
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendNextPicture != null,
-                modifier = Modifier.size(PICTURES_TRANSPORT_KEY_SIZE),
-                colors = neutralKeyColors
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_skip_next),
-                    contentDescription = stringResource(Res.string.next_image),
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+            )
         }
     }
 }
@@ -235,24 +214,16 @@ private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
-            onClick = { viewModel.togglePlayPause() },
-            enabled = viewModel.images.isNotEmpty(),
-            modifier = Modifier.size(PICTURES_PLAY_KEY_SIZE).guideTarget(GuideTargets.PICTURES_PLAY),
-            shape = CircleShape,
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Icon(
-                painter = painterResource(
+        IconButton(
+            icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
                 ),
-                contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
-                modifier = Modifier.size(15.dp)
-            )
-        }
+            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+            onClick = { viewModel.togglePlayPause() },
+            modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
+            hierarchy = ButtonHierarchy.Secondary,
+            enabled = viewModel.images.isNotEmpty(),
+        )
     }
 }
 
@@ -285,8 +256,6 @@ private fun PicturesTabScope.PicturesImageCounter(viewModel: PicturesViewModel) 
 @Composable
 private fun PicturesTabScope.PicturesLoopButton(
     viewModel: PicturesViewModel,
-    accentKeyColors: IconButtonColors,
-    neutralKeyColors: IconButtonColors,
 ) {
     TooltipArea(
         tooltip = {
@@ -308,23 +277,19 @@ private fun PicturesTabScope.PicturesLoopButton(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
-            onClick = {
+        CircularToggleButton(
+            icon = painterResource(IconRes.drawable.ic_refresh),
+            // Same text the tooltip shows: TooltipArea is a hover popup and contributes no
+            // semantics, so without this the button has no name at all.
+            contentDescription = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
+            checked = viewModel.isLooping,
+            onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
                     pictureSettings = s.pictureSettings.copy(isLooping = viewModel.isLooping),
                 ) }
             },
-            modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
-            shape = CircleShape,
-            colors = if (viewModel.isLooping) accentKeyColors else neutralKeyColors
-        ) {
-            // Same text the tooltip shows: TooltipArea is a hover popup and contributes no
-            // semantics, so without this the button has no name at all.
-            Icon(painterResource(IconRes.drawable.ic_refresh), contentDescription = stringResource(
-                if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off,
-            ), modifier = Modifier.size(16.dp))
-        }
+        )
     }
 }
 
@@ -334,15 +299,11 @@ private fun PicturesTabScope.PicturesLoopButton(
  * which it says rather than naming one of them.
  */
 @Composable
-private fun PicturesTabScope.PicturesScaleButton(
-    accentKeyColors: IconButtonColors,
-    neutralKeyColors: IconButtonColors,
-) {
+private fun PicturesTabScope.PicturesScaleButton() {
     val shared = appSettings?.let { s ->
         sharedScaleMode(s.projectionSettings.outputProfiles) { it.pictureScaleMode }
     }
     val scaleMode = shared ?: OutputScaleMode.FIT
-    val scaled = shared != OutputScaleMode.FIT
     val scaleLabel = scaleButtonLabel(shared, scaleMode, ScaleButtonContent.PICTURES)
     TooltipArea(
         tooltip = {
@@ -364,20 +325,15 @@ private fun PicturesTabScope.PicturesScaleButton(
             offset = DpOffset(0.dp, 4.dp),
         )
     ) {
-        RaisedIconButton(
+        IconButton(
+            icon = scaleMode.icon,
+            contentDescription = scaleLabel,
             onClick = {
                 val next = if (shared == null) scaleMode else scaleMode.next()
                 onSettingsChange { s -> s.withPictureScaleEverywhere(next) }
             },
-            modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
-            colors = if (scaled) accentKeyColors else neutralKeyColors
-        ) {
-            Icon(
-                scaleMode.icon,
-                contentDescription = scaleLabel,
-                modifier = Modifier.size(16.dp)
-            )
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+        )
     }
 }
 
@@ -507,11 +463,12 @@ private fun PicturesTabScope.PicturesAnimationDropdown(viewModel: PicturesViewMo
         Constants.ANIMATION_NONE -> noneText
         else -> crossfadeText
     }
-    DropdownSelector(
-        label = stringResource(Res.string.animation_type),
-        items = listOf(crossfadeText, fadeText, slideLeftText, slideRightText, noneText),
-        selected = currentAnimationLabel,
-        onSelectedChange = { selected ->
+    Dropdown(
+        entries = listOf(crossfadeText, fadeText, slideLeftText, slideRightText, noneText).map {
+            MenuEntry.Item(key = it, label = it)
+        },
+        selectedKey = currentAnimationLabel,
+        onSelect = { selected ->
             viewModel.animationType = when (selected) {
                 fadeText -> AnimationType.FADE
                 slideLeftText -> AnimationType.SLIDE_LEFT
@@ -529,6 +486,8 @@ private fun PicturesTabScope.PicturesAnimationDropdown(viewModel: PicturesViewMo
                 }
                 s.copy(pictureSettings = s.pictureSettings.copy(animationType = newType))
             }
-        }
+        },
+        modifier = Modifier.width(150.dp),
+        label = stringResource(Res.string.animation_type),
     )
 }

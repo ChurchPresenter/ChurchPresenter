@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +20,6 @@ import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.band.ReferencePlacement
 import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.ui.Strings
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.lottiegen.ui.components.raisedKey
 import org.churchpresenter.theme.elevationPalette
 
@@ -107,12 +108,12 @@ internal fun <T : Enum<T>> EnumDropdown(
     modifier: Modifier = Modifier,
     onPick: (T) -> Unit,
 ) {
-    DropdownSelector(
-        label = label,
-        value = value.name,
-        options = entries.map { it.name to labelOf(it) },
-        onValueChange = { name -> entries.firstOrNull { it.name == name }?.let(onPick) },
+    Dropdown(
+        entries = entries.map { it.name to labelOf(it) }.map { MenuEntry.Item(key = it.first, label = it.second) },
+        selectedKey = value.name,
+        onSelect = { name -> entries.firstOrNull { it.name == name }?.let(onPick) },
         modifier = modifier,
+        label = label,
     )
 }
 

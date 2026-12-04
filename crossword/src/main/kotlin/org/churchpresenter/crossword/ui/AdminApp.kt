@@ -1,5 +1,10 @@
 package org.churchpresenter.crossword.ui
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -16,18 +21,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import org.churchpresenter.theme.components.RaisedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.SunkenOutlinedTextField
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -42,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -125,10 +123,13 @@ private fun LevelHeader(state: AdminState) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tip("Go to previous level") {
-            KeyIconButton(
+            IconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = Strings.navPrev,
                 onClick = { state.loadLevel(state.levels[index - 1]) },
-                enabled = index > 0
-            ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = Strings.navPrev) }
+                hierarchy = ButtonHierarchy.Tertiary,
+                enabled = index > 0,
+            )
         }
 
         Text(
@@ -139,29 +140,34 @@ private fun LevelHeader(state: AdminState) {
         )
 
         Tip("Go to next level") {
-            KeyIconButton(
+            IconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = Strings.navNext,
                 onClick = { state.loadLevel(state.levels[index + 1]) },
-                enabled = index < state.levels.size - 1
-            ) { Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = Strings.navNext) }
+                hierarchy = ButtonHierarchy.Tertiary,
+                enabled = index < state.levels.size - 1,
+            )
         }
 
         Spacer(Modifier.width(16.dp))
 
         Tip("Create a new empty level and open it for editing") {
-            KeyButton(onClick = { state.newLevel() }) { Text(Strings.newLevel) }
+            StandardButton(
+                text = Strings.newLevel,
+                onClick = { state.newLevel() },
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         Spacer(Modifier.width(16.dp))
 
-        SunkenOutlinedTextField(
+        TextField(
             value = state.jumpText,
             onValueChange = { entered -> state.jumpText = entered.filter { it.isDigit() } },
-            label = { Text(Strings.jumpTo) },
+            label = Strings.jumpTo,
             modifier = Modifier.width(100.dp),
-            singleLine = true,
-            textStyle = MaterialTheme.typography.bodyMedium,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
-            keyboardActions = KeyboardActions(onGo = { state.jumpToLevel() })
+            keyboardActions = KeyboardActions(onGo = { state.jumpToLevel() }),
         )
 
         UnexportedWarnings(state)
@@ -193,14 +199,15 @@ private fun UnexportedWarnings(state: AdminState) {
 @Composable
 private fun EditorPane(state: AdminState, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
-        val editorStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp)
-        SunkenOutlinedTextField(
+        val editorStyle = AppTheme.typography.code
+        TextField(
             value = state.rawText,
             onValueChange = { state.edit(it) },
             modifier = Modifier.fillMaxSize().padding(12.dp).padding(start = 18.dp),
+            placeholder = Strings.editorPlaceholder,
+            multiline = true,
+            fillHeight = true,
             textStyle = editorStyle,
-            colors = TextFieldDefaults.colors(),
-            placeholder = { Text(Strings.editorPlaceholder, fontFamily = FontFamily.Monospace) }
         )
         ClueGutter(state, editorStyle)
     }
@@ -219,8 +226,8 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
     val lineHeightDp = remember(textMeasurer, density) {
         with(density) { textMeasurer.measure("A\nB", editorStyle).getLineTop(1).toDp() }
     }
-    // 12dp outer padding + 16dp M3 content inset + 1dp border stroke
-    Column(modifier = Modifier.align(Alignment.TopStart).padding(top = 29.dp, start = 14.dp)) {
+    // 12dp outer padding + the field's 10dp inset above its first line
+    Column(modifier = Modifier.align(Alignment.TopStart).padding(top = 22.dp, start = 14.dp)) {
         state.lineStatuses.forEach { placed ->
             Box(modifier = Modifier.height(lineHeightDp).width(16.dp)) {
                 if (placed != null) {
@@ -244,26 +251,38 @@ private fun ActionBar(state: AdminState) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tip("Import a .txt plaintext puzzle file from disk into this level") {
-            KeyButton(onClick = {
+            StandardButton(
+                text = Strings.importTxt,
+                onClick = {
                 openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
                     scope.launch {
                         state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
                         state.say("Imported ${file.name}")
                     }
                 }
-            }) { Text(Strings.importTxt) }
+            },
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
 
         Tip("Decode and load the saved .xwp file for this level back into the editor") {
-            KeyButton(onClick = { state.loadEncoded() }) { Text(Strings.loadXwp) }
+            StandardButton(
+                text = Strings.loadXwp,
+                onClick = { state.loadEncoded() },
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
 
         Tip("Encode and save this level as a .xwp file for use in the presenter") {
-            RaisedButton(onClick = { state.exportCurrent() }) { Text(Strings.exportXwp) }
+            StandardButton(
+                text = Strings.exportXwp,
+                onClick = { state.exportCurrent() },
+                hierarchy = ButtonHierarchy.Primary,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
@@ -273,25 +292,37 @@ private fun ActionBar(state: AdminState) {
                 "(top→bottom, left→right). Also converts simplified formats to " +
                 "standard layout."
         ) {
-            KeyButton(onClick = { state.fixReorder() }) { Text(Strings.fixReorder) }
+            StandardButton(
+                text = Strings.fixReorder,
+                onClick = { state.fixReorder() },
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         Spacer(Modifier.width(16.dp))
 
         Tip("Export all levels to .xwp files in one go, skipping any that are invalid or still unedited") {
-            KeyButton(onClick = {
+            StandardButton(
+                text = Strings.exportAll,
+                onClick = {
                 state.say(exportAllLevels())
                 state.refreshLevels()
-            }) { Text(Strings.exportAll) }
+            },
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         Spacer(Modifier.width(8.dp))
 
         Tip("Decode all .xwp files in the encoded/ folder back to plaintext .txt files") {
-            KeyButton(onClick = {
+            StandardButton(
+                text = Strings.decodeAll,
+                onClick = {
                 state.say(decodeAllLevels())
                 state.refreshLevels()
-            }) { Text(Strings.decodeAll) }
+            },
+                hierarchy = ButtonHierarchy.Secondary,
+            )
         }
 
         Spacer(Modifier.weight(1f))

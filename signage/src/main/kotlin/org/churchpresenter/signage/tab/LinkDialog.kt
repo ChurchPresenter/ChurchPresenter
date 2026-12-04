@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -82,7 +83,6 @@ import org.churchpresenter.strings.generated.resources.signage_link_title
 import org.churchpresenter.strings.generated.resources.signage_link_title_edit
 import org.churchpresenter.strings.generated.resources.signage_link_touch_reload_hint
 import org.churchpresenter.strings.generated.resources.signage_link_web
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 
@@ -135,12 +135,11 @@ internal fun LinkDialog(
                         .padding(end = SettingsScrollbarGutter),
                 ) {
                     AddressRow(field, { field = it }, page.takeIf { kind == LinkKind.WEB })
-                    SettingsTextField(
+                    TextField(
                         value = name,
                         onValueChange = { name = it },
                         label = stringResource(Res.string.signage_link_name),
-                        placeholder = { Text(hostOf(url).orEmpty(), style = MaterialTheme.typography.bodySmall) },
-                        fillWidth = true,
+                        placeholder = hostOf(url).orEmpty(),
                         modifier = Modifier.fillMaxWidth().testTag(LINK_NAME_TAG),
                     )
                     Column {
@@ -206,14 +205,13 @@ private enum class IdleChoice { PAGE, PLAYLIST, WEB }
 @Composable
 private fun AddressRow(field: TextFieldValue, onField: (TextFieldValue) -> Unit, page: WebOptions?) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SettingsTextField(
+        TextField(
             value = field,
             onValueChange = { typed ->
                 val text = withoutPrefixTwice(typed.text)
                 onField(if (text == typed.text) typed else TextFieldValue(text, TextRange(text.length)))
             },
             label = stringResource(Res.string.signage_link_address),
-            fillWidth = true,
             modifier = Modifier.weight(1f).testTag(LINK_ADDRESS_TAG),
         )
         if (page != null) {
@@ -316,12 +314,11 @@ private fun WebOptionFields(page: WebOptions, idlePlaylists: List<PlaylistSummar
             checked = page.anySite,
         ) { page.anySite = it }
         if (!page.anySite) {
-            SettingsTextField(
+            TextField(
                 value = page.sites,
                 onValueChange = { page.sites = it },
                 label = stringResource(Res.string.signage_link_allowed_sites),
-                supportingText = { FieldHint(stringResource(Res.string.signage_link_allowed_sites_hint)) },
-                fillWidth = true,
+                helper = stringResource(Res.string.signage_link_allowed_sites_hint),
                 modifier = Modifier.fillMaxWidth().testTag(LINK_SITES_TAG),
             )
         }
@@ -385,14 +382,12 @@ private fun PageCodeFields(page: WebOptions) {
 /** A few lines of code, with an example in the empty field; Tab leaves it rather than typing a tab. */
 @Composable
 private fun CodeField(value: String, onChange: (String) -> Unit, label: String, example: String, tag: String) {
-    SettingsTextField(
+    TextField(
         value = value,
         onValueChange = onChange,
         label = label,
-        singleLine = false,
-        maxLines = CODE_MAX_LINES,
-        placeholder = { Text(example, style = MaterialTheme.typography.bodySmall) },
-        fillWidth = true,
+        multiline = true,
+        placeholder = example,
         modifier = Modifier.fillMaxWidth().tabMovesFocus().testTag(tag),
     )
 }
@@ -466,14 +461,13 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                SettingsTextField(
+                TextField(
                     value = page.idleField,
                     onValueChange = { typed ->
                         val text = withoutPrefixTwice(typed.text)
                         page.idleField = if (text == typed.text) typed else TextFieldValue(text, TextRange(text.length))
                     },
                     label = stringResource(Res.string.signage_link_idle_url),
-                    fillWidth = true,
                     modifier = Modifier.weight(1f).testTag(LINK_IDLE_URL_TAG),
                 )
                 NumberSettingsTextField(
@@ -486,11 +480,10 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
             }
         }
         if (page.idleChoice != IdleChoice.PAGE) {
-            SettingsTextField(
+            TextField(
                 value = page.idlePrompt,
                 onValueChange = { page.idlePrompt = it },
                 label = stringResource(Res.string.signage_link_idle_prompt),
-                fillWidth = true,
                 modifier = Modifier.fillMaxWidth().testTag(LINK_IDLE_PROMPT_TAG),
             )
         }
@@ -524,7 +517,6 @@ internal const val LINK_SCRIPT_TAG = "signage-link-script"
 /** What the empty code fields show: code, the same in every language. */
 private const val CSS_EXAMPLE = "header, footer { display: none !important; }"
 private const val SCRIPT_EXAMPLE = "document.querySelector('a.home').href = location.origin;"
-private const val CODE_MAX_LINES = 8
 
 /** How the touchscreen line is shared: the playlist, what shows while nobody uses it, the reset time. */
 private const val PLAYLIST_SHARE = 0.8f

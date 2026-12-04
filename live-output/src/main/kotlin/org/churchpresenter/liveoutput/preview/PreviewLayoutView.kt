@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,7 +57,6 @@ import org.churchpresenter.settings.without
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import java.awt.Cursor
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 
@@ -271,17 +271,20 @@ private fun OutputPicker(
             modifier = Modifier.testTag(previewAreaOutputTag(path)),
             hierarchy = ButtonHierarchy.Tertiary,
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(Res.string.preview_layout_empty_area)) },
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
+            MenuItem(
+                label = stringResource(Res.string.preview_layout_empty_area),
                 onClick = {
                     open = false
                     edits.onRoot(edits.root.updatedAt(path) { it.copy(output = "") })
                 },
             )
             entries.values.forEach { entry ->
-                DropdownMenuItem(
-                    text = { Text(entry.label) },
+                MenuItem(
+                    label = entry.label,
                     onClick = {
                         open = false
                         // An output is shown in one area at most: placing it here takes it from any other.

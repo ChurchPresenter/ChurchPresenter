@@ -1,23 +1,19 @@
 package org.churchpresenter.signage.tab
 
+import org.jetbrains.compose.resources.StringResource
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.strings.generated.resources.Res
@@ -35,10 +31,12 @@ import org.churchpresenter.strings.generated.resources.signage_add_smugmug_desc
 import org.churchpresenter.strings.generated.resources.signage_choose_file
 import org.churchpresenter.strings.generated.resources.signage_choose_playlist_folder
 import org.churchpresenter.strings.generated.resources.signage_pictures_and_videos
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
+
+private val ADD_MENU_WIDTH = 340.dp
+private val ADD_MENU_MAX_HEIGHT = 560.dp
+private const val DESCRIPTION_LINES = 3
 
 /** Add a link, a single picture or video, a rotation, or a folder, the file and folder from anywhere. */
 @Composable
@@ -57,18 +55,20 @@ internal fun AddPlaylistMenu(state: SignageFolderState, actions: FolderActions) 
             onClick = { open = true },
             icon = rememberVectorPainter(Icons.Filled.Add),
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { AddItemText(Res.string.signage_add_link, Res.string.signage_add_link_desc) },
-                leadingIcon = { KindTile(TileKind.WEB, size = 32.dp) },
+        Menu(expanded = open, onDismiss = { open = false }, width = ADD_MENU_WIDTH, maxHeight = ADD_MENU_MAX_HEIGHT) {
+            AddItem(
+                label = Res.string.signage_add_link,
+                description = Res.string.signage_add_link_desc,
+                kind = TileKind.WEB,
                 onClick = {
                     open = false
                     addingLink = true
                 },
             )
-            DropdownMenuItem(
-                text = { AddItemText(Res.string.signage_add_file, Res.string.signage_add_file_desc) },
-                leadingIcon = { KindTile(TileKind.PICTURE, size = 32.dp) },
+            AddItem(
+                label = Res.string.signage_add_file,
+                description = Res.string.signage_add_file_desc,
+                kind = TileKind.PICTURE,
                 onClick = {
                     open = false
                     scope.launch {
@@ -79,25 +79,28 @@ internal fun AddPlaylistMenu(state: SignageFolderState, actions: FolderActions) 
                     }
                 },
             )
-            DropdownMenuItem(
-                text = { AddItemText(Res.string.signage_add_rotation, Res.string.signage_add_rotation_desc) },
-                leadingIcon = { KindTile(TileKind.ROTATION, size = 32.dp) },
+            AddItem(
+                label = Res.string.signage_add_rotation,
+                description = Res.string.signage_add_rotation_desc,
+                kind = TileKind.ROTATION,
                 onClick = {
                     open = false
                     addingRotation = true
                 },
             )
-            DropdownMenuItem(
-                text = { AddItemText(Res.string.signage_add_smugmug, Res.string.signage_add_smugmug_desc) },
-                leadingIcon = { KindTile(TileKind.SMUGMUG, size = 32.dp) },
+            AddItem(
+                label = Res.string.signage_add_smugmug,
+                description = Res.string.signage_add_smugmug_desc,
+                kind = TileKind.SMUGMUG,
                 onClick = {
                     open = false
                     addingSmugMug = true
                 },
             )
-            DropdownMenuItem(
-                text = { AddItemText(Res.string.signage_add_folder, Res.string.signage_add_folder_desc) },
-                leadingIcon = { KindTile(TileKind.FOLDER, size = 32.dp) },
+            AddItem(
+                label = Res.string.signage_add_folder,
+                description = Res.string.signage_add_folder_desc,
+                kind = TileKind.FOLDER,
                 onClick = {
                     open = false
                     scope.launch {
@@ -137,15 +140,14 @@ internal fun AddPlaylistMenu(state: SignageFolderState, actions: FolderActions) 
     }
 }
 
-/** An Add menu entry: what it makes, and a line on what that is. */
+/** One kind of playlist the menu adds: its tile, its name and what it plays. */
 @Composable
-private fun AddItemText(label: StringResource, description: StringResource) {
-    Column(modifier = Modifier.padding(vertical = 4.dp)) {
-        Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-        Text(
-            stringResource(description),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
+private fun AddItem(label: StringResource, description: StringResource, kind: TileKind, onClick: () -> Unit) {
+    MenuItem(
+        label = stringResource(label),
+        supporting = stringResource(description),
+        supportingLines = DESCRIPTION_LINES,
+        leading = { KindTile(kind, size = 32.dp) },
+        onClick = onClick,
+    )
 }

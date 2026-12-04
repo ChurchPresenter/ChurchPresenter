@@ -224,7 +224,6 @@ class LabeledControlsTest {
                     checked = checked,
                     onCheckedChange = { checked = it },
                     label = "Enabled",
-                    controlAtEnd = true,
                 )
             }
         }
@@ -244,7 +243,6 @@ class LabeledControlsTest {
                     selected = false,
                     onClick = { clicks++ },
                     label = "Still",
-                    controlAtEnd = true,
                 )
             }
         }
@@ -263,7 +261,6 @@ class LabeledControlsTest {
                     checked = on,
                     onCheckedChange = { on = it },
                     label = "Auto-start",
-                    controlAtEnd = true,
                 )
             }
         }
@@ -342,7 +339,6 @@ class LabeledControlsTest {
                         onCheckedChange = { checked = it },
                         label = "Enabled",
                         supporting = "Applies at next start",
-                        controlAtEnd = true,
                     )
                 }
             }
@@ -363,7 +359,6 @@ class LabeledControlsTest {
                     onCheckedChange = { clicks++ },
                     label = "Auto-start",
                     supporting = "Requires permission",
-                    controlAtEnd = true,
                     enabled = false,
                 )
             }

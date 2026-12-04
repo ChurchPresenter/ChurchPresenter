@@ -1,12 +1,15 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,15 +17,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DragIndicator
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -71,17 +70,17 @@ import org.churchpresenter.strings.generated.resources.song_order_repeat
 import org.churchpresenter.strings.generated.resources.song_order_slides
 import org.churchpresenter.strings.generated.resources.song_order_unused
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
-import org.churchpresenter.theme.components.KeyIconButton
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+
+private val PRESET_MENU_WIDTH = 300.dp
+private val SECTION_MENU_WIDTH = 320.dp
 
 internal val ORDER_COLUMN_WIDTH = 176.dp
 private val CHIP_HEIGHT = 30.dp
@@ -245,14 +244,13 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        KeyIconButton(onClick = onRemove, modifier = Modifier.size(20.dp)) {
-            Icon(
-                Icons.Default.Close,
-                contentDescription = stringResource(Res.string.song_order_remove, name),
-                tint = ink,
-                modifier = Modifier.size(12.dp),
-            )
-        }
+        IconButton(
+            icon = Icons.Default.Close,
+            contentDescription = stringResource(Res.string.song_order_remove, name),
+            onClick = onRemove,
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
@@ -261,47 +259,25 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
 private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
     var open by remember { mutableStateOf(false) }
     Box {
-        KeyButton(
+        StandardButton(
+            text = stringResource(Res.string.song_order_presets),
             onClick = { open = true },
             modifier = Modifier.fillMaxWidth().height(28.dp).testTag(ORDER_PRESETS_TAG),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-        ) {
-            Text(stringResource(Res.string.song_order_presets), fontSize = 12.sp, modifier = Modifier.weight(1f))
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
-        val checkInk = MaterialTheme.colorScheme.primary
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            hierarchy = ButtonHierarchy.Secondary,
+        )
+        Menu(expanded = open, onDismiss = { open = false }, width = PRESET_MENU_WIDTH) {
             orderPresetsOf(sections).forEach { preset ->
                 val selected = preset.keys == state.order
                 val sequence = preset.keys.ifEmpty { sections.defaultOrder }
-                DropdownMenuItem(
-                    text = {
-                        Column(Modifier.widthIn(min = 240.dp)) {
-                            MenuTitle(presetName(preset.kind))
-                            Text(
-                                text = sequenceOf(sections, sequence),
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    },
-                    trailingIcon = if (selected) {
-                        { Icon(Icons.Default.Check, contentDescription = null, tint = checkInk) }
-                    } else {
-                        null
-                    },
+                MenuItem(
+                    label = presetName(preset.kind),
                     onClick = { state.order = preset.keys; open = false },
+                    supporting = sequenceOf(sections, sequence),
+                    selected = selected,
                 )
             }
         }
     }
-}
-
-/** A menu entry's name, above its detail line. */
-@Composable
-private fun MenuTitle(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
 }
 
 /** [keys] as their short names, the first few only. */
@@ -335,12 +311,15 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
             intent = ButtonIntent.Neutral,
             enabled = sections.written.isNotEmpty(),
         )
-        AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        Menu(expanded = open, onDismiss = { open = false }, width = SECTION_MENU_WIDTH) {
             sections.written.forEach { section ->
                 val ink = SectionInk.of(section.kind)
                 val count = effective.count { it == section.key }
-                DropdownMenuItem(
-                    leadingIcon = {
+                MenuItem(
+                    label = section.label.ifBlank { untitled },
+                    onClick = { onAdd(section.key); open = false },
+                    supporting = section.lines.firstOrNull().orEmpty(),
+                    leading = {
                         Text(
                             text = section.abbreviation.ifEmpty { "·" },
                             fontFamily = FontFamily.Monospace,
@@ -351,19 +330,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                                 .padding(horizontal = 5.dp, vertical = 3.dp),
                         )
                     },
-                    text = {
-                        Column(Modifier.widthIn(min = 180.dp, max = 260.dp)) {
-                            MenuTitle(section.label.ifBlank { untitled })
-                            Text(
-                                text = section.lines.firstOrNull().orEmpty(),
-                                fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    },
-                    trailingIcon = {
+                    trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
                             fontSize = 10.sp,
@@ -375,7 +342,6 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                             },
                         )
                     },
-                    onClick = { onAdd(section.key); open = false },
                 )
             }
         }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -147,6 +148,45 @@ fun TriStateCheckbox(
                 style = typography.caption.tabular().copy(color = colors.description),
             )
         }
+    }
+}
+
+/**
+ * Just the box, for a row of the caller's own that holds the label and takes the press: pass
+ * [onCheckedChange] as null and hand over that row's [interactionSource] so the box lights with it.
+ *
+ * @param checked whether it is checked.
+ * @param onCheckedChange called with the new state when the box itself is pressed; null when the row
+ * around it owns the press.
+ * @param modifier applied to the box.
+ * @param interactionSource drives the hover, pressed and focus looks; pass the row's own.
+ * @param error turns the box's edge red.
+ * @param enabled whether it can be pressed.
+ */
+@Composable
+fun CheckboxControl(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    error: Boolean = false,
+    enabled: Boolean = true,
+) {
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val pressed by interactionSource.collectIsPressedAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+    val state = if (checked) ToggleableState.On else ToggleableState.Off
+    val colors = AppTheme.colors.checkboxColors(state, buttonState(enabled, false, hovered, pressed, focused), error)
+    Box(
+        modifier = modifier.then(
+            if (onCheckedChange != null) {
+                Modifier.toggleable(checked, interactionSource, null, enabled, Role.Checkbox, onCheckedChange)
+            } else {
+                Modifier
+            },
+        ),
+    ) {
+        CheckboxBox(state, colors)
     }
 }
 

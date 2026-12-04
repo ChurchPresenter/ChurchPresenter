@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,7 +33,6 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.band.LocalBandColorField
 import org.churchpresenter.lottiegen.ui.components.ColorPickerDialog
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
 import org.churchpresenter.lottiegen.ui.components.raisedKey
@@ -169,7 +169,7 @@ internal fun OwnColorField(label: String, color: String, onColorChange: (String)
             onColorSelected = { onColorChange(it) },
         )
     }
-    SettingsTextField(
+    TextField(
         value = text,
         onValueChange = { typed ->
             text = typed
@@ -177,8 +177,7 @@ internal fun OwnColorField(label: String, color: String, onColorChange: (String)
         },
         label = label,
         modifier = modifier,
-        fillWidth = true,
-        trailingIcon = {
+        trailing = {
             Box(
                 Modifier
                     .size(14.dp)

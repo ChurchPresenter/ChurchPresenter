@@ -1,5 +1,6 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +12,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -158,24 +158,24 @@ private fun ShareChatFields(
     onEmail: (String) -> Unit,
     enabled: Boolean,
 ) {
-    OutlinedTextField(
+    TextField(
         value = note,
         onValueChange = onNote,
         enabled = enabled,
-        minLines = 2,
-        maxLines = NOTE_LINES,
-        label = { Text(stringResource(Res.string.helper_send_chat_note)) },
-        textStyle = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.fillMaxWidth().testTag("helper.shareChat.note"),
+        multiline = true,
+        placeholder = stringResource(Res.string.helper_send_chat_note),
+        name = stringResource(Res.string.helper_send_chat_note),
+        modifier = Modifier.fillMaxWidth(),
+        inputModifier = Modifier.testTag("helper.shareChat.note"),
     )
-    OutlinedTextField(
+    TextField(
         value = email,
         onValueChange = onEmail,
-        singleLine = true,
         enabled = enabled,
-        label = { Text(stringResource(Res.string.helper_send_chat_email)) },
-        textStyle = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.fillMaxWidth().testTag("helper.shareChat.email"),
+        placeholder = stringResource(Res.string.helper_send_chat_email),
+        name = stringResource(Res.string.helper_send_chat_email),
+        modifier = Modifier.fillMaxWidth(),
+        inputModifier = Modifier.testTag("helper.shareChat.email"),
     )
 }
 
@@ -193,4 +193,3 @@ private fun chatLines(state: HelperState): List<ChatLine> {
 }
 
 private val PREVIEW_HEIGHT = 160.dp
-private const val NOTE_LINES = 4

@@ -1,5 +1,8 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -18,7 +21,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -39,6 +41,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.StateAlpha
@@ -86,6 +90,14 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param readOnly shows the text but stops editing.
  * @param keyboardOptions passed to the text input.
  * @param keyboardActions passed to the text input.
+ * @param visualTransformation changes how the text is drawn, such as hiding a password.
+ * @param trailing an optional control after the text, such as a copy or show button.
+ * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
+ * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor.
+ * @param name the field's name for screen readers, for a field with no visible [label].
+ * @param compact the shorter field with narrower sides, for a value edited inside a dense row; a multiline
+ * one starts a line tall and grows.
+ * @param inputModifier applied to the editable text itself, for a test tag or a key handler.
  */
 @Composable
 fun TextField(
@@ -107,75 +119,183 @@ fun TextField(
     readOnly: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    trailing: (@Composable () -> Unit)? = null,
+    textStyle: TextStyle? = null,
+    fillHeight: Boolean = false,
+    name: String? = null,
+    compact: Boolean = false,
+    inputModifier: Modifier = Modifier,
+) {
+    TextFieldFrame(
+        text = value,
+        onClear = { onValueChange("") },
+        modifier = modifier,
+        interactionSource = interactionSource,
+        look = FieldLook(
+            label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact, inputModifier,
+        ),
+    ) { fieldModifier, textStyle, cursor, decoration ->
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = fieldModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            singleLine = !multiline,
+            cursorBrush = cursor,
+            interactionSource = interactionSource,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
+            decorationBox = decoration,
+        )
+    }
+}
+
+/**
+ * [TextField] for a caller that places the cursor or the selection itself — a field that starts with
+ * text in it and is typed after it, say. The parameters are [TextField]'s.
+ */
+@Composable
+fun TextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    label: String? = null,
+    placeholder: String? = null,
+    multiline: Boolean = false,
+    leadingIcon: Painter? = null,
+    suffix: String? = null,
+    clearContentDescription: String? = null,
+    helper: String? = null,
+    error: String? = null,
+    invalid: Boolean = false,
+    maxLength: Int? = null,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    trailing: (@Composable () -> Unit)? = null,
+    textStyle: TextStyle? = null,
+    fillHeight: Boolean = false,
+    name: String? = null,
+    compact: Boolean = false,
+    inputModifier: Modifier = Modifier,
+) {
+    TextFieldFrame(
+        text = value.text,
+        onClear = { onValueChange(TextFieldValue("")) },
+        modifier = modifier,
+        interactionSource = interactionSource,
+        look = FieldLook(
+            label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact, inputModifier,
+        ),
+    ) { fieldModifier, textStyle, cursor, decoration ->
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = fieldModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            singleLine = !multiline,
+            cursorBrush = cursor,
+            interactionSource = interactionSource,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
+            decorationBox = decoration,
+        )
+    }
+}
+
+@Composable
+internal fun TextFieldFrame(
+    text: String,
+    onClear: () -> Unit,
+    modifier: Modifier,
+    interactionSource: MutableInteractionSource,
+    look: FieldLook,
+    editor: @Composable (Modifier, TextStyle, Brush, @Composable (@Composable () -> Unit) -> Unit) -> Unit,
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val focused by interactionSource.collectIsFocusedAsState()
-    val overLimit = isOverLimit(value, maxLength)
+    val overLimit = isOverLimit(text, look.maxLength)
     val colors = AppTheme.colors.fieldColors(
-        fieldState(enabled, readOnly, hovered, focused),
-        error = error != null || invalid || overLimit,
+        fieldState(look.enabled, look.readOnly, hovered, focused),
+        error = look.error != null || look.invalid || overLimit,
     )
     val spec = tween<Color>(FieldDefaults.TRANSITION_MILLIS, easing = EaseOut)
     val container by animateColorAsState(colors.container, spec)
     val border by animateColorAsState(colors.border, spec)
     val shape = AppTheme.shapes.m
     val typography = AppTheme.typography
-    val clear = showClear(clearContentDescription != null, value, enabled && !readOnly, hovered || focused)
+    val multiline = look.multiline
+    val clear = showClear(
+        look.clearContentDescription != null, text, look.enabled && !look.readOnly, hovered || focused,
+    )
     Column(modifier) {
-        Box(Modifier.fillMaxWidth().hoverable(interactionSource, enabled)) {
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier
+        val area = if (look.fillHeight) Modifier.weight(1f) else Modifier
+        Box(area.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
+            val fieldModifier = look.inputModifier
                 .fillMaxWidth()
+                .then(look.name?.let { name -> Modifier.semantics { contentDescription = name } } ?: Modifier)
                 .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)
                 .background(container, shape)
                 .then(
-                    if (readOnly) {
+                    if (look.readOnly) {
                         Modifier.dashedBorder(border, FieldDefaults.Border, AppRadius.M)
                     } else {
                         Modifier.border(FieldDefaults.Border, border, shape)
                     },
                 )
-                .then(fieldHeight(multiline, label != null))
-                .padding(
-                    horizontal = FieldDefaults.HorizontalPadding,
-                    vertical = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
-                ),
-            enabled = enabled,
-            readOnly = readOnly,
-            textStyle = typography.body.copy(color = colors.value),
-            singleLine = !multiline,
-            cursorBrush = SolidColor(colors.caret),
-            interactionSource = interactionSource,
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            decorationBox = { inner ->
+                .then(fieldSizing(look))
+            editor(
+                fieldModifier,
+                (look.textStyle ?: typography.body).copy(color = colors.value),
+                SolidColor(colors.caret),
+            ) { inner ->
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(FieldDefaults.IconGap),
                     verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
                 ) {
-                    leadingIcon?.let { FieldGlyph(it, colors.icon, FieldDefaults.Icon) }
+                    look.leadingIcon?.let { FieldGlyph(it, colors.icon, FieldDefaults.Icon) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                        if (label != null) {
-                            BasicText(label.asOverline(), style = typography.overline.copy(color = colors.label))
+                        if (look.label != null) {
+                            BasicText(
+                                look.label.asOverline(),
+                                style = typography.overline.copy(color = colors.label),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                             Spacer(Modifier.height(FieldDefaults.LabelGap))
                         }
                         Box {
-                            if (value.isEmpty() && placeholder != null) {
-                                BasicText(placeholder, style = typography.body.copy(color = colors.icon), maxLines = 1)
+                            if (text.isEmpty() && look.placeholder != null) {
+                                BasicText(
+                                    look.placeholder,
+                                    style = typography.body.copy(color = colors.icon),
+                                    maxLines = if (multiline) Int.MAX_VALUE else 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                             inner()
                         }
                     }
-                    suffix?.let { BasicText(it, style = typography.caption.copy(color = colors.icon)) }
+                    look.suffix?.let { BasicText(it, style = typography.caption.copy(color = colors.icon)) }
+                    look.trailing?.invoke()
                     if (clear) Spacer(Modifier.width(FieldDefaults.ClearCircle))
                 }
-            },
-        )
+            }
             if (clear) {
                 ClearButton(
-                    contentDescription = clearContentDescription.orEmpty(),
+                    contentDescription = look.clearContentDescription.orEmpty(),
                     tint = colors.icon,
                     modifier = Modifier
                         .align(if (multiline) Alignment.TopEnd else Alignment.CenterEnd)
@@ -183,17 +303,12 @@ fun TextField(
                             end = FieldDefaults.HorizontalPadding,
                             top = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
                         ),
-                ) { onValueChange("") }
+                    onClear = onClear,
+                )
             }
         }
-        Supporting(value, helper, error, maxLength, enabled)
+        Supporting(text, look.helper, look.error, look.maxLength, look.enabled)
     }
-}
-
-private fun fieldHeight(multiline: Boolean, labeled: Boolean): Modifier = when {
-    multiline -> Modifier.heightIn(min = FieldDefaults.MultilineMinHeight, max = FieldDefaults.MultilineMaxHeight)
-    labeled -> Modifier.height(FieldDefaults.LabeledHeight)
-    else -> Modifier.height(FieldDefaults.CompactHeight)
 }
 
 @Composable

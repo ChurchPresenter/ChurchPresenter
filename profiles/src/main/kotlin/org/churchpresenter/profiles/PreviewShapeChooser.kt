@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.canvas.CustomShapeMode
 import org.churchpresenter.canvas.DEFAULT_RATIO
 import org.churchpresenter.canvas.PREVIEW_RATIO_RANGE
@@ -15,7 +17,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UnfoldMore
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -32,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_size_custom
@@ -45,7 +45,6 @@ import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -118,10 +117,9 @@ internal fun PreviewShapeMenu(
                 intent = ButtonIntent.Neutral,
                 icon = rememberVectorPainter(Icons.Filled.UnfoldMore),
             )
-            AppDropdownMenu(
+            Menu(
                 expanded = open,
-                onDismissRequest = { open = false },
-                containerColor = MaterialTheme.colorScheme.surface,
+                onDismiss = { open = false },
             ) {
                 val current = PreviewShapePreset.matching(profile.previewWidth, profile.previewHeight)
                 PreviewShapePreset.entries.forEach { preset ->
@@ -150,16 +148,11 @@ internal fun PreviewShapeMenu(
 
 @Composable
 private fun ShapeMenuItem(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = {
-            Text(
-                label,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            )
-        },
+    MenuItem(
+        label = label,
         onClick = onClick,
         modifier = Modifier.testTag(tag),
+        selected = selected,
     )
 }
 

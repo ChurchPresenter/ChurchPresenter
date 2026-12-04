@@ -1,8 +1,11 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,9 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +39,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
@@ -135,18 +135,13 @@ private fun OutputProfileSwapMenu(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        KeyIconButton(
+        IconButton(
+            icon = Icons.Default.SwapHoriz,
+            contentDescription = stringResource(Res.string.output_profile_swap_menu_tooltip),
             onClick = { expanded = true },
-            modifier = Modifier.size(18.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Default.SwapHoriz,
-                contentDescription = stringResource(Res.string.output_profile_swap_menu_tooltip),
-                modifier = Modifier.size(14.dp),
-                tint = if (activeProfileId != null) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         ProfileMenu(expanded, { expanded = false }, profiles, activeProfileId, heading, onPick)
     }
 }
@@ -203,17 +198,12 @@ private fun ProfileMenu(
     heading: String,
     onPick: (String) -> Unit,
 ) {
-    DropdownMenu(
+    Menu(
         expanded = expanded,
-        onDismissRequest = onDismiss,
+        onDismiss = onDismiss,
         modifier = Modifier.widthIn(min = MENU_MIN_WIDTH, max = MENU_MAX_WIDTH),
-        offset = DpOffset(0.dp, 6.dp),
-        shape = AppShape(9.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        shadowElevation = 12.dp,
     ) {
-        Column(Modifier.padding(horizontal = 4.dp)) {
+        Column {
             Text(
                 text = heading,
                 fontSize = 10.sp,

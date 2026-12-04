@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -60,7 +59,6 @@ internal fun NumberControl(
             checked = auto,
             onCheckedChange = onAutoChange,
             label = autoLabel,
-            style = MaterialTheme.typography.bodySmall,
         )
     }
 }

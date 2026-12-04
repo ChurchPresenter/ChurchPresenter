@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -65,7 +66,6 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
 import org.churchpresenter.strings.generated.resources.calendar_sync_card_title
 import org.churchpresenter.strings.generated.resources.calendar_sync_unpair_available_on
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.net.InetAddress
@@ -271,7 +271,7 @@ private fun CardHeader(
             )
         }
         val switchName = stringResource(Res.string.calendar_sync_enable)
-        RaisedSwitch(
+        SwitchControl(
             checked = enabled,
             onCheckedChange = onEnabledChange,
             modifier = Modifier

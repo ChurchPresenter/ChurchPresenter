@@ -1,5 +1,8 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +12,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -166,11 +168,13 @@ internal fun ProfileMergeCard(
                 label = labels[member.output] ?: member.output,
                 sub = "${member.width}×${member.height}",
                 leading = {
-                    Checkbox(
+                    val name = labels[member.output] ?: member.output
+                    CheckboxControl(
                         checked = tile != null,
                         onCheckedChange = { on ->
                             onMergeChange(merge.including(member, on, sizes, candidates.map { it.output }))
                         },
+                        modifier = Modifier.semantics { contentDescription = name },
                     )
                 },
             ) {

@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.settings
 
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
@@ -10,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -47,7 +48,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.isScreenUnused
-import org.churchpresenter.theme.components.AppDropdownMenu
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -130,17 +130,17 @@ internal fun OutputTargetDropdown(
             intent = ButtonIntent.Neutral,
         )
     }
-    AppDropdownMenu(
+    Menu(
         expanded = expanded,
-        onDismissRequest = { expanded = false }
+        onDismiss = { expanded = false },
     ) {
         options.forEach { option ->
-            DropdownMenuItem(
-                text = { Text(option.label, style = MaterialTheme.typography.bodySmall) },
+            MenuItem(
+                label = option.label,
                 onClick = {
                     expanded = false
                     onPick(option)
-                }
+                },
             )
         }
     }

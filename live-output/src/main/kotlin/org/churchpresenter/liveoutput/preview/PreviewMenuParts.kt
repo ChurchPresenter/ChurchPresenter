@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,7 +36,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.settings.PreviewArea
 import org.churchpresenter.settings.SPLIT_ACROSS
-import org.churchpresenter.theme.components.RaisedSwitch
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 
@@ -168,6 +168,6 @@ internal fun SwitchRow(label: String, checked: Boolean, tag: String, onChange: (
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
-        RaisedSwitch(checked = checked, onCheckedChange = null, interactionSource = interaction)
+        SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)
     }
 }

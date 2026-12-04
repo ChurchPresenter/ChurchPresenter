@@ -21,16 +21,9 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.bibletab.catalog.BibleCatalogViewModel.LanguageOption
 
-/**
- * The searchable dropdown, driven through its two configurations.
- *
- * [FontSettingsDropdown] delegates here with both flags off, and it has no test of its own, so the
- * flags-off cases below are what stands behind its 22 call sites: they assert that a field which
- * opts into nothing still behaves the way the font pickers always have.
- */
+/** The download browser's searchable language field: filtering, picking and clearing. */
 class SearchableDropdownFieldTest {
 
     private val fruits = listOf("Apple", "Banana", "Cherry")
@@ -39,7 +32,6 @@ class SearchableDropdownFieldTest {
     private fun ComposeUiTest.field(
         initial: String = "Apple",
         options: List<String> = fruits,
-        clearOnFocus: Boolean = false,
     ): () -> String? {
         var committed: String? = null
         setContent {
@@ -49,7 +41,6 @@ class SearchableDropdownFieldTest {
                     value = value,
                     options = options,
                     onValueChange = { value = it; committed = it },
-                    clearOnFocus = clearOnFocus,
                 )
             }
         }
@@ -199,7 +190,6 @@ class SearchableDropdownFieldTest {
                     value = "Apple",
                     options = fruits,
                     onValueChange = {},
-                    clearOnFocus = true,
                     onClear = { cleared++ },
                 )
             }
@@ -217,39 +207,17 @@ class SearchableDropdownFieldTest {
         onNodeWithText("Apple").assertIsDisplayed()
     }
 
-    // --- the flags-off configuration the font pickers use ---
-
     @Test
-    fun `without clearOnFocus the field keeps its value when focused`() = runComposeUiTest {
+    fun `the value shows as a placeholder while the field is empty`() = runComposeUiTest {
         field(initial = "Apple")
-        open()
-
-        // The font pickers rely on this: the field reads as its current font while the menu is open.
-        onNode(isEditable() and hasTextExactly("Apple")).assertExists()
-    }
-
-    @Test
-    fun `without clearOnFocus an untouched field filters to what its value matches`() = runComposeUiTest {
-        field(initial = "Apple")
-        open()
-
-        onNode(menuItem("Apple")).assertExists()
-        onNode(menuItem("Banana")).assertDoesNotExist()
-    }
-
-    // --- the clearOnFocus configuration the language filter uses ---
-
-    @Test
-    fun `with clearOnFocus the value shows as a placeholder while the field is empty`() = runComposeUiTest {
-        field(initial = "Apple", clearOnFocus = true)
 
         // Unfocused it must still read as the current pick, not as a blank box.
         onNodeWithText("Apple").assertIsDisplayed()
     }
 
     @Test
-    fun `with clearOnFocus focusing empties the field so typing starts fresh`() = runComposeUiTest {
-        val committed = field(initial = "Apple", clearOnFocus = true)
+    fun `focusing empties the field so typing starts fresh`() = runComposeUiTest {
+        val committed = field(initial = "Apple")
         // Were the text kept, the click's caret would splice these characters into "Apple".
         open().performTextInput("Banana")
         waitForIdle()
@@ -261,8 +229,8 @@ class SearchableDropdownFieldTest {
     }
 
     @Test
-    fun `with clearOnFocus the menu opens on the whole list, not just the current pick`() = runComposeUiTest {
-        field(initial = "Apple", clearOnFocus = true)
+    fun `the menu opens on the whole list, not just the current pick`() = runComposeUiTest {
+        field(initial = "Apple")
         open()
 
         fruits.forEach { onNode(menuItem(it)).assertExists() }

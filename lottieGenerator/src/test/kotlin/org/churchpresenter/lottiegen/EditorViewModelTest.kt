@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen
 
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -40,7 +41,10 @@ class EditorViewModelTest {
 
     private lateinit var temp: File
     private lateinit var savedHome: String
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    // Some tests feed it input that fails on purpose; the failure is the test's to read, and must not
+    // surface as an uncaught exception that the next test in the JVM would trip over.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> })
 
     @BeforeTest
     fun isolateHome() {

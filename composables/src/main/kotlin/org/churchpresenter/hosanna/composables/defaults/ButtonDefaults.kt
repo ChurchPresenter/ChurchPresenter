@@ -33,11 +33,13 @@ internal object IconButtonDefaults {
     val Large = IconButtonMetrics(side = 40.dp, icon = 20.dp, spinner = 18.dp, cornerRadius = AppRadius.M)
     val Medium = IconButtonMetrics(side = 34.dp, icon = 16.dp, spinner = 16.dp, cornerRadius = AppRadius.M)
     val Small = IconButtonMetrics(side = 28.dp, icon = 14.dp, spinner = 14.dp, cornerRadius = AppRadius.S)
+    val Compact = IconButtonMetrics(side = 24.dp, icon = 14.dp, spinner = 12.dp, cornerRadius = AppRadius.S)
 
     fun metrics(size: IconButtonSize): IconButtonMetrics = when (size) {
         IconButtonSize.Large -> Large
         IconButtonSize.Medium -> Medium
         IconButtonSize.Small -> Small
+        IconButtonSize.Compact -> Compact
     }
 }
 
@@ -45,6 +47,7 @@ internal object CircularButtonDefaults {
     val Large = IconButtonMetrics(side = 44.dp, icon = 20.dp, spinner = 18.dp, cornerRadius = null)
     val Medium = IconButtonMetrics(side = 36.dp, icon = 16.dp, spinner = 16.dp, cornerRadius = null)
     val Small = IconButtonMetrics(side = 28.dp, icon = 14.dp, spinner = 14.dp, cornerRadius = null)
+    val Compact = IconButtonMetrics(side = 24.dp, icon = 14.dp, spinner = 12.dp, cornerRadius = null)
     val GroupPadding: Dp = 4.dp
     val GroupGap: Dp = 2.dp
 
@@ -52,6 +55,7 @@ internal object CircularButtonDefaults {
         IconButtonSize.Large -> Large
         IconButtonSize.Medium -> Medium
         IconButtonSize.Small -> Small
+        IconButtonSize.Compact -> Compact
     }
 }
 

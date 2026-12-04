@@ -22,7 +22,10 @@ pull.sh
 pull-lottie.sh
 set-identity.sh
 push.sh
-.claude/
+.claude/*
+!.claude/rules/
+!.claude/hooks/
+!.claude/settings.json
 app_log.txt
 DMG_BUILD_SUCCESS.md
 hs_err_pid*.log

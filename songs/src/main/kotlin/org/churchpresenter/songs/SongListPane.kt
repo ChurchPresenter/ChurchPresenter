@@ -6,6 +6,13 @@
 
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import androidx.compose.foundation.layout.width
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.strings.generated.resources.song_alias_column
 import org.churchpresenter.strings.generated.resources.song_order
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -47,10 +54,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -100,7 +104,6 @@ import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.strings.generated.resources.tune
 import org.churchpresenter.strings.generated.resources.author
 import org.churchpresenter.strings.generated.resources.composer
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
@@ -108,9 +111,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raisedHover
 import androidx.compose.foundation.layout.ColumnScope
 import org.churchpresenter.sharedui.composables.bibleListCard
@@ -330,23 +330,24 @@ private fun SongListScope.SongSearchBar() {
         SongSearchField(Modifier.weight(1f).guideTarget(GuideTargets.SONG_SEARCH))
 
         if (songbooks.size > 1) {
-            DropdownSelector(
+            Dropdown(
+                entries = songbookOptions.map { MenuEntry.Item(key = it, label = it) },
+                selectedKey = selectedSongbook.ifEmpty { allSongBooksText },
+                onSelect = { onSongbookChange(it) },
+                modifier = Modifier.width(150.dp),
                 label = stringResource(Res.string.song_book),
-                items = songbookOptions,
-                selected = selectedSongbook.ifEmpty { allSongBooksText },
-                onSelectedChange = { onSongbookChange(it) }
             )
         }
 
-        DropdownSelector(
-            label = stringResource(Res.string.filter),
-            modifier = Modifier.guideTarget(GuideTargets.SONG_SEARCH_FILTER),
-            items = filterTypes,
-            selected = filterTypeDisplayMap[filterType] ?: containsText,
-            onSelectedChange = { displayText ->
+        Dropdown(
+            entries = filterTypes.map { MenuEntry.Item(key = it, label = it) },
+            selectedKey = filterTypeDisplayMap[filterType] ?: containsText,
+            onSelect = { displayText ->
                 val internalKey = filterTypeMap[displayText] ?: Constants.CONTAINS
                 onFilterTypeChange(internalKey)
-            }
+            },
+            modifier = Modifier.width(120.dp).guideTarget(GuideTargets.SONG_SEARCH_FILTER),
+            label = stringResource(Res.string.filter),
         )
 
         // Hidden rebuild: 3 rapid clicks on the search button force-reloads songs from disk
@@ -389,77 +390,43 @@ private fun SongListScope.SongSearchBar() {
 /** Styled search field matching the dropdown aesthetic. */
 @Composable
 private fun SongListScope.SongSearchField(modifier: Modifier) {
-    Row(
+    var fieldValue by rememberSearchFieldValue(searchQuery, searchFocus)
+    TextField(
+        value = fieldValue,
+        onValueChange = {
+            fieldValue = it
+            if (it.text != searchQuery) onSearchQueryChange(it.text)
+        },
         modifier = modifier
             .widthIn(min = 120.dp)
-            .height(42.dp)
-            .keyboardFocusRing(AppShape(8.dp), includeChildren = true)
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_search),
-            contentDescription = null,
-            modifier = Modifier.padding(start = 11.dp).size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-        )
-        Box(modifier = Modifier.weight(1f).padding(horizontal = 8.dp)) {
-            var fieldValue by rememberSearchFieldValue(searchQuery, searchFocus)
-            BasicTextField(
-                value = fieldValue,
-                onValueChange = {
-                    fieldValue = it
-                    if (it.text != searchQuery) onSearchQueryChange(it.text)
-                },
-                modifier = Modifier.fillMaxWidth()
-                    .focusRequester(searchFocus.requester)
-                    .onFocusChanged { onSearchFocusChanged(it.isFocused) }
-                    // Go Live and the arrow keys are the tab's (SongsTabKeys). Enter still hands the
-                    // keyboard to the list when Go Live is bound to something else.
-                    .onPreviewKeyEvent { event ->
-                        if (event.type == KeyEventType.KeyDown && event.key == Key.Enter) {
-                            tabFocusRequester.requestFocus()
-                            true
-                        } else {
-                            false
-                        }
-                    },
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                singleLine = true,
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                decorationBox = { innerTextField ->
-                    if (searchQuery.isEmpty()) {
-                        Text(
-                            text = stringResource(Res.string.search_songs),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    innerTextField()
+            .focusRequester(searchFocus.requester)
+            .onFocusChanged { onSearchFocusChanged(it.hasFocus) }
+            // Go Live and the arrow keys are the tab's (SongsTabKeys). Enter still hands the
+            // keyboard to the list when Go Live is bound to something else.
+            .onPreviewKeyEvent { event ->
+                if (event.type == KeyEventType.KeyDown && event.key == Key.Enter) {
+                    tabFocusRequester.requestFocus()
+                    true
+                } else {
+                    false
                 }
-            )
-        }
-        if (searchQuery.isNotEmpty()) {
-            // Focus goes back to the tab, not to this button — left on the IconButton, a
-            // following Enter or Space would just re-fire the clear. Matches BibleTab.
-            KeyIconButton(
-                onClick = { onSearchQueryChange(""); tabFocusRequester.requestFocus() },
-                modifier = Modifier.size(30.dp),
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_close),
+            },
+        leadingIcon = painterResource(IconRes.drawable.ic_search),
+        placeholder = stringResource(Res.string.search_songs),
+        trailing = {
+            if (searchQuery.isNotEmpty()) {
+                // Focus goes back to the tab, not to this button — left on the IconButton, a
+                // following Enter or Space would just re-fire the clear. Matches BibleTab.
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.search_clear),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    onClick = { onSearchQueryChange(""); tabFocusRequester.requestFocus() },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-        }
-    }
+        },
+    )
 }
 
 /** The favourites panel under the list: a header, and a resizable grid when expanded. */
@@ -560,16 +527,14 @@ private fun SongListScope.SongFavoritesHeader() {
                 offset = DpOffset(0.dp, 4.dp),
             )
         ) {
-            KeyIconButton(onClick = {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_delete),
+                contentDescription = stringResource(Res.string.song_favorites_clear),
+                onClick = {
                 onClearFavorites()
-            }) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_delete),
-                    contentDescription = stringResource(Res.string.song_favorites_clear),
-                    modifier = Modifier.size(20.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -600,19 +565,15 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
             modifier = Modifier.weight(1f, fill = false)
         )
         if (onAddToSchedule != null) {
-            KeyIconButton(
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = stringResource(Res.string.add_to_schedule),
                 onClick = {
                     onAddToSchedule(song.number.toIntOrNull() ?: 0, song.title, song.songbook, song.songId)
                 },
-                modifier = Modifier.size(20.dp)
-            ) {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_playlist_add),
-                    contentDescription = stringResource(Res.string.add_to_schedule),
-                    modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.secondary
-                )
-            }
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

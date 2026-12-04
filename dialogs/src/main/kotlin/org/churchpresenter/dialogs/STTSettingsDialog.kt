@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -36,7 +37,6 @@ import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
 import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleEngineSettings
 import org.jetbrains.compose.resources.stringResource
@@ -147,8 +147,6 @@ private fun ColumnScope.SttStartupFields(
         },
         label = stringResource(Res.string.stt_connect_on_startup),
         modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.onSurface,
-        spacing = 4.dp,
     )
     AnimatedVisibility(visible = stt.connectOnStartup) {
         Column {
@@ -159,8 +157,6 @@ private fun ColumnScope.SttStartupFields(
                 },
                 label = stringResource(Res.string.stt_go_live_on_startup),
                 modifier = Modifier.fillMaxWidth().padding(start = 24.dp),
-                color = MaterialTheme.colorScheme.onSurface,
-                spacing = 4.dp,
             )
             Text(
                 stringResource(Res.string.stt_go_live_on_startup_hint),
@@ -192,7 +188,6 @@ private fun ColumnScope.BibleEngineFields(
                 }
             },
             label = stringResource(Res.string.bible_engine_detect),
-            color = MaterialTheme.colorScheme.onSurface,
         )
         // Toggle hidden for now — engine always runs locally (runLocal defaults true).
         // Flip to true to expose the local/remote choice again.
@@ -209,7 +204,6 @@ private fun ColumnScope.BibleEngineFields(
                     }
                 },
                 label = stringResource(Res.string.bible_engine_run_local),
-                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -223,8 +217,6 @@ private fun ColumnScope.BibleEngineFields(
             },
             label = stringResource(Res.string.stt_help_dev_mode),
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.onSurface,
-            spacing = 4.dp,
         )
     }
     AnimatedVisibility(visible = engine.enabled && !engine.runLocal) {
@@ -233,7 +225,7 @@ private fun ColumnScope.BibleEngineFields(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            StyledTextField(
+            TextField(
                 value = engine.host,
                 onValueChange = {
                     onSettingsChange { s ->
@@ -241,10 +233,9 @@ private fun ColumnScope.BibleEngineFields(
                     }
                 },
                 label = stringResource(Res.string.bible_engine_host),
-                singleLine = true,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
-            StyledTextField(
+            TextField(
                 value = engine.port.toString(),
                 onValueChange = { v ->
                     v.toIntOrNull()?.let { p ->
@@ -254,8 +245,7 @@ private fun ColumnScope.BibleEngineFields(
                     }
                 },
                 label = stringResource(Res.string.server_port),
-                singleLine = true,
-                modifier = Modifier.width(120.dp)
+                modifier = Modifier.width(120.dp),
             )
         }
     }

@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -25,8 +27,7 @@ import org.churchpresenter.lottiegen.lottie.rememberSystemFonts
 import org.churchpresenter.lottiegen.model.LottieFont
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.theme.components.DropdownSelector
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.components.TextStyleToggleButton
 import androidx.compose.material3.LocalContentColor
 import org.churchpresenter.theme.components.SegmentTrackItem
@@ -51,12 +52,12 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
             val bundledFontNames = LottieFont.entries.map { it.familyName }
             val systemFontNames = rememberSystemFonts().filterNot { it in bundledFontNames }
             val fonts = bundledFontNames + systemFontNames
-            DropdownSelector(
-                label = Strings.bandPreviewFont,
-                value = cfg.previewFontFamily,
-                options = fonts.map { it to it },
-                onValueChange = onFont,
+            Dropdown(
+                entries = fonts.map { it to it }.map { MenuEntry.Item(key = it.first, label = it.second) },
+                selectedKey = cfg.previewFontFamily,
+                onSelect = onFont,
                 modifier = Modifier.weight(1f),
+                label = Strings.bandPreviewFont,
             )
         }
         // The app's style row, less what Lottie text cannot carry: no underline, no strikethrough.
@@ -120,18 +121,16 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     }
     val text = previewTextOf(cfg, lang)
     val reference = previewReferenceOf(cfg, lang)
-    SettingsTextField(
+    TextField(
         value = text,
         onValueChange = { v -> viewModel.updateConfig { it.withPreviewText(lang, v) } },
         label = Strings.bandLabel("preview_text_1", kind).substringBefore(' '),
-        singleLine = false,
-        fillWidth = true,
+        multiline = true,
     )
-    SettingsTextField(
+    TextField(
         value = reference,
         onValueChange = { v -> viewModel.updateConfig { it.withPreviewReference(lang, v) } },
         label = Strings.bandLabel("reference", kind),
-        fillWidth = true,
     )
 }
 

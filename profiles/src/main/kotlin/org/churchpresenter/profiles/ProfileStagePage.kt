@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -42,7 +44,6 @@ import org.churchpresenter.settings.withZoneHeight
 import org.churchpresenter.settings.withZoneWidth
 import org.churchpresenter.settings.zoneHeightPercent
 import org.churchpresenter.settings.zoneWidthPercent
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.stringResource
 
 /** Where the stage monitor's settings live on a profile. */
@@ -229,11 +230,12 @@ private fun WhatGoesWhereGroup(
                 advanced = type !in BASIC_CONTENT,
                 paths = listOf("$STAGE_PATH.contentZones.${type.name}"),
             ) {
-                DropdownSelector(
-                    label = "",
-                    value = sm.zoneFor(type).name,
-                    options = zones.map { it.name to zoneLabel(it) },
-                    onValueChange = { picked ->
+                Dropdown(
+                    entries = zones.map { it.name to zoneLabel(it) }.map {
+                        MenuEntry.Item(key = it.first, label = it.second)
+                    },
+                    selectedKey = sm.zoneFor(type).name,
+                    onSelect = { picked ->
                         val zone = StageMonitorZone.valueOf(picked)
                         update { copy(contentZones = contentZones + (type to zone)) }
                     },
@@ -241,7 +243,6 @@ private fun WhatGoesWhereGroup(
                         .width(ZONE_PICKER_WIDTH)
                         .testTag(stageContentTag(type))
                         .guideTarget(GuideTargets.stageContent(type.name)),
-                    compact = true,
                 )
             }
         }
@@ -257,13 +258,13 @@ private fun WhatGoesWhereGroup(
             advanced = true,
             paths = listOf("$STAGE_PATH.metronomePosition"),
         ) {
-            DropdownSelector(
-                label = "",
-                value = sm.metronomePosition.name,
-                options = MetronomePosition.entries.map { it.name to metronomePositionLabel(it) },
-                onValueChange = { picked -> update { copy(metronomePosition = MetronomePosition.valueOf(picked)) } },
+            Dropdown(
+                entries = MetronomePosition.entries.map { it.name to metronomePositionLabel(it) }.map {
+                    MenuEntry.Item(key = it.first, label = it.second)
+                },
+                selectedKey = sm.metronomePosition.name,
+                onSelect = { picked -> update { copy(metronomePosition = MetronomePosition.valueOf(picked)) } },
                 modifier = Modifier.width(ZONE_PICKER_WIDTH),
-                compact = true,
             )
         }
         val stranded = sm.strandedTypes()

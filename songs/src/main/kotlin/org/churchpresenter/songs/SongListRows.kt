@@ -6,6 +6,9 @@
 
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import org.churchpresenter.sharedui.utils.scheduleItemDragData
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
@@ -41,8 +44,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -380,43 +381,34 @@ private fun Modifier.songCellClicks(scope: SongListScope, index: Int): Modifier 
 private fun SongListScope.SongActionCell(colId: String, song: SongItem) {
     Box(modifier = Modifier.width(6.dp))
     when (colId) {
-        SongColumnId.ADD_TO_SCHEDULE -> KeyIconButton(
+        SongColumnId.ADD_TO_SCHEDULE -> IconButton(
+            icon = painterResource(IconRes.drawable.ic_playlist_add),
+            contentDescription = stringResource(Res.string.add_to_schedule),
             onClick = { onAddToSchedule?.invoke(
                 song.number.toIntOrNull() ?: 0,
                 song.title,
                 song.songbook,
                 song.songId,
             ) },
-            modifier = Modifier.size(24.dp)
-        ) {
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_playlist_add),
-                contentDescription = stringResource(Res.string.add_to_schedule),
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.secondary
-            )
-        }
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         SongColumnId.FAVORITES -> {
             val isFav = song.songId in favorites
-            KeyIconButton(
-                onClick = {
-                    onToggleFavorite(song.songId)
-                },
-                modifier = Modifier.size(24.dp)
-            ) {
-                Icon(
-                    painter = painterResource(
+            IconButton(
+                icon = painterResource(
                         if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star
                     ),
-                    contentDescription = if (isFav)
+                contentDescription = if (isFav)
                         stringResource(Res.string.remove_from_favorites)
                     else
                         stringResource(Res.string.add_to_favorites),
-                    modifier = Modifier.size(16.dp),
-                    tint = if (isFav) MaterialTheme.semantic.favorite
-                           else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+                onClick = {
+                    onToggleFavorite(song.songId)
+                },
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }

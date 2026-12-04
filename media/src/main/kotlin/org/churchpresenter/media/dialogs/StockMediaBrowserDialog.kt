@@ -1,5 +1,6 @@
 package org.churchpresenter.media.dialogs
 
+import org.churchpresenter.hosanna.composables.button.IconButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
@@ -86,7 +86,7 @@ import org.churchpresenter.strings.generated.resources.stock_photo_source_pexels
 import org.churchpresenter.strings.generated.resources.stock_photo_source_pixabay
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.media.data.StockMediaClient
 import org.churchpresenter.media.viewmodel.StockDownloadError
 import org.churchpresenter.media.viewmodel.StockMediaViewModel
@@ -302,19 +302,21 @@ private fun StockSourcePane(
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                SettingsTextField(
+                TextField(
                     value = viewModel.query,
                     onValueChange = { viewModel.query = it },
-                    placeholder = { Text(searchPlaceholder) },
+                    placeholder = searchPlaceholder,
                     modifier = Modifier.weight(1f),
-                    singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { viewModel.search(apiKey) })
                 )
                 Spacer(Modifier.width(8.dp))
-                KeyIconButton(onClick = { viewModel.search(apiKey) }) {
-                    Icon(Icons.Default.Search, contentDescription = searchPlaceholder)
-                }
+                IconButton(
+                    icon = Icons.Default.Search,
+                    contentDescription = searchPlaceholder,
+                    onClick = { viewModel.search(apiKey) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
             Spacer(Modifier.height(12.dp))
 
@@ -451,23 +453,14 @@ private fun StockMediaThumbnail(
             )
         }
 
-        KeyIconButton(
+        IconButton(
+            icon = Icons.Default.Download,
+            contentDescription = downloadTooltip,
             onClick = onDownload,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp),
             enabled = !isDownloading,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(4.dp)
-                .background(
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                    shape = AppShape(4.dp)
-                )
-        ) {
-            if (isDownloading) {
-                CircularProgressIndicator(modifier = Modifier.size(18.dp))
-            } else {
-                Icon(Icons.Default.Download, contentDescription = downloadTooltip)
-            }
-        }
+            loading = isDownloading,
+        )
     }
 }
 
@@ -493,24 +486,22 @@ private fun ApiKeyField(
     val getKeyStr = stringResource(Res.string.stock_photo_get_key)
     val hintStr = stringResource(Res.string.stock_photo_get_key_hint)
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        SettingsTextField(
+        TextField(
             value = value,
             onValueChange = onValueChange,
             label = label,
             modifier = Modifier.weight(1f),
-            fillWidth = true,
-            singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-            trailingIcon = {
-                KeyIconButton(onClick = { showKey = !showKey }) {
-                    Icon(
-                        imageVector = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = stringResource(
+            trailing = {
+                IconButton(
+                    icon = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    contentDescription = stringResource(
                             if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key
-                        )
-                    )
-                }
+                        ),
+                    onClick = { showKey = !showKey },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
             }
         )
         Spacer(Modifier.width(8.dp))

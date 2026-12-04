@@ -1,6 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.foundation.BorderStroke
+import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -43,7 +42,7 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.isDarkScheme
 
 private val ContextMenuWidth = 264.dp
-private val ContextMenuShape = AppShape(14.dp)
+private val ContextMenuMaxHeight = 640.dp
 private val ContextMenuItemShape = AppShape(9.dp)
 private val ContextMenuChipShape = AppShape(7.dp)
 private val ContextMenuBadgeShape = AppShape(8.dp)
@@ -72,26 +71,21 @@ fun ContextMenu(
     width: Dp = ContextMenuWidth,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    DropdownMenu(
+    Menu(
         expanded = expanded,
-        onDismissRequest = onDismissRequest,
+        onDismiss = onDismissRequest,
+        width = width,
+        maxHeight = ContextMenuMaxHeight,
         offset = offset,
-        shape = ContextMenuShape,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        tonalElevation = 0.dp,
-        shadowElevation = 12.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(modifier = Modifier.width(width).padding(horizontal = 6.dp)) {
-            if (header != null) {
-                header()
-                HorizontalDivider(
-                    modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 5.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                )
-            }
-            content()
+        if (header != null) {
+            header()
+            HorizontalDivider(
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 5.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
         }
+        content()
     }
 }
 

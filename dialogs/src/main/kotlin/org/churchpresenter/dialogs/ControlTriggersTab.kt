@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,7 +43,6 @@ import org.churchpresenter.strings.generated.resources.control_trigger_add
 import org.churchpresenter.strings.generated.resources.control_trigger_save
 import org.churchpresenter.strings.generated.resources.control_triggers_empty
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -131,11 +131,10 @@ private fun TriggerEditor(
     // actions typed while waiting are kept.
     val latest by rememberUpdatedState(draft)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SettingsTextField(
+        TextField(
             value = draft.name,
             onValueChange = { onChange(draft.copy(name = it)) },
             label = stringResource(Res.string.control_name),
-            fillWidth = true,
             modifier = Modifier.fillMaxWidth().testTag(CONTROL_TRIGGER_NAME_TAG),
         )
         ControlDropdown(
@@ -178,14 +177,14 @@ private fun TriggerFields(trigger: Trigger, onChange: (Trigger) -> Unit) {
                 }
             }
             TriggerKinds.MSC -> {
-                SettingsTextField(
+                TextField(
                     value = trigger.address,
                     onValueChange = { onChange(trigger.copy(address = it.uppercase())) },
                     label = stringResource(Res.string.control_field_command),
                     modifier = Modifier.width(FIELD_WIDTH)
                         .testTag(controlFieldTag(stringResource(Res.string.control_field_command))),
                 )
-                SettingsTextField(
+                TextField(
                     value = trigger.cue,
                     onValueChange = { onChange(trigger.copy(cue = it)) },
                     label = stringResource(Res.string.control_field_cue),
@@ -193,7 +192,7 @@ private fun TriggerFields(trigger: Trigger, onChange: (Trigger) -> Unit) {
                         .testTag(controlFieldTag(stringResource(Res.string.control_field_cue))),
                 )
             }
-            else -> SettingsTextField(
+            else -> TextField(
                 value = trigger.address,
                 onValueChange = { onChange(trigger.copy(address = it)) },
                 label = stringResource(Res.string.control_field_address),

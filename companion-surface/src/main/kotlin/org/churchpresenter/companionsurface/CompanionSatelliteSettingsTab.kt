@@ -73,7 +73,7 @@ import org.churchpresenter.sharedui.composables.SettingRow
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
@@ -203,8 +203,6 @@ private fun CompanionConnectionCard(
             onCheckedChange = { onUpdate { copy(autoConnect = it) } },
             label = stringResource(Res.string.companion_satellite_autoconnect),
             modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.bodyMedium,
-            spacing = 12.dp,
         )
 
         if (canRemove) {
@@ -251,41 +249,36 @@ private fun CompanionPlacementBlock(
             onCheckedChange = onCheckedChange,
             label = label,
             modifier = Modifier.width(156.dp),
-            spacing = 8.dp,
         )
         if (checked) {
-            SettingsTextField(
+            TextField(
                 value = rowsText,
                 onValueChange = onRowsChange,
                 label = stringResource(Res.string.companion_satellite_rows),
-                singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(80.dp)
+                modifier = Modifier.width(96.dp)
             )
-            SettingsTextField(
+            TextField(
                 value = columnsText,
                 onValueChange = onColumnsChange,
                 label = stringResource(Res.string.companion_satellite_columns),
-                singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(80.dp)
+                modifier = Modifier.width(96.dp)
             )
-            SettingsTextField(
+            TextField(
                 value = bitmapSizeText,
                 onValueChange = onBitmapSizeChange,
                 label = stringResource(Res.string.companion_satellite_bitmap_size),
-                singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(110.dp)
+                modifier = Modifier.width(140.dp)
             )
-            SettingsTextField(
+            TextField(
                 value = maxButtonSizeText,
                 onValueChange = onMaxButtonSizeChange,
                 label = stringResource(Res.string.companion_satellite_max_button_size),
-                placeholder = { Text(stringResource(Res.string.companion_satellite_max_button_size_hint)) },
-                singleLine = true,
+                placeholder = stringResource(Res.string.companion_satellite_max_button_size_hint),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(130.dp)
+                modifier = Modifier.width(156.dp)
             )
         }
     }
@@ -435,20 +428,18 @@ private fun CompanionConnectionFields(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.widthIn(max = 350.dp)
         ) {
-            SettingsTextField(
+            TextField(
                 value = hostText,
                 onValueChange = {
                     hostText = it
                     onUpdate { copy(host = it) }
                 },
-                placeholder = { Text(stringResource(Res.string.companion_satellite_host_hint)) },
-                singleLine = true,
+                placeholder = stringResource(Res.string.companion_satellite_host_hint),
                 modifier = Modifier.weight(1f)
             )
-            SettingsTextField(
+            TextField(
                 value = portText,
                 onValueChange = { portText = it },
-                singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Done,
@@ -485,7 +476,7 @@ private fun CompanionConnectionFields(
     ) { value -> onUpdate { copy(productName = value) } }
 
     SettingRow(label = Res.string.companion_satellite_reconnect_delay) {
-        SettingsTextField(
+        TextField(
             value = reconnectDelayText,
             onValueChange = { v ->
                 reconnectDelayText = v
@@ -493,7 +484,6 @@ private fun CompanionConnectionFields(
                     onUpdate { copy(reconnectDelayMs = it.coerceAtLeast(MIN_RECONNECT_DELAY_MS)) }
                 }
             },
-            singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.width(120.dp)
         )
@@ -574,14 +564,13 @@ private fun CompanionTextRow(
 ) {
     var text by rememberFieldText(connectionId, value)
     SettingRow(label = label) {
-        SettingsTextField(
+        TextField(
             value = text,
             onValueChange = {
                 text = it
                 onChange(it)
             },
-            placeholder = placeholder?.let { hint -> { Text(hint) } },
-            singleLine = true,
+            placeholder = placeholder,
             modifier = Modifier.widthIn(max = maxWidth)
         )
     }

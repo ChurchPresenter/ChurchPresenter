@@ -2,6 +2,9 @@
 
 package org.churchpresenter.lottiegen.ui
 
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -45,6 +48,11 @@ internal fun ComposeUiTest.click(text: String, substring: Boolean = false) {
 
 /** Clicks the item of an open menu: the last node with [text], since the anchor shows it too. */
 internal fun ComposeUiTest.pick(text: String) {
+    // A long list composes only the rows in view, so bring the item to the top of its list first.
+    if (onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+        onAllNodes(hasScrollToNodeAction()).onLast().performScrollToNode(hasText(text))
+        waitForIdle()
+    }
     val nodes = onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
     val item = onAllNodesWithText(text, useUnmergedTree = true)[nodes.size - 1]
     // Only a long list scrolls; a short one has no scrollable parent to bring the item into view.

@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,7 +56,6 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.SettingsSection
 import org.churchpresenter.sharedui.composables.rememberDropdownWidthFor
 import org.churchpresenter.bible.defaultTranslationAbbreviation
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.moveBibleTranslation
@@ -342,23 +342,21 @@ private fun TranslationIdentityRow(
         horizontalArrangement = Arrangement.spacedBy(ROW_GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SettingsTextField(
+        TextField(
             value = translation.customName,
             onValueChange = { typed -> edit { it.copy(customName = typed) } },
             label = stringResource(Res.string.bible_custom_name),
-            placeholder = { Text(moduleTitle.ifBlank { translation.fileName.substringBeforeLast('.') }) },
+            placeholder = moduleTitle.ifBlank { translation.fileName.substringBeforeLast('.') },
             modifier = Modifier.weight(1f),
-            fillWidth = true,
         )
-        SettingsTextField(
+        TextField(
             value = translation.customAbbreviation,
             onValueChange = { typed -> edit { it.copy(customAbbreviation = typed) } },
             label = stringResource(Res.string.bible_abbreviation_short),
             // The module's own abbreviation, which is exactly what a blank box falls back to on
             // screen -- so the placeholder is the live value rather than a hint about one.
-            placeholder = { Text(defaultTranslationAbbreviation(moduleTitle, translation.fileName)) },
+            placeholder = defaultTranslationAbbreviation(moduleTitle, translation.fileName),
             modifier = Modifier.width(ABBREVIATION_FIELD_WIDTH),
-            fillWidth = true,
         )
         BookNamesButton(
             translationName = translation.customName.ifBlank {
@@ -399,11 +397,8 @@ private fun MiscellaneousSection(
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(splitBrowseMode = enabled)) }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_split_browse_mode),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.crossReferencesEnabled,
@@ -412,33 +407,24 @@ private fun MiscellaneousSection(
                         s.copy(bibleSettings = s.bibleSettings.copy(crossReferencesEnabled = enabled))
                     }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_cross_references_enable),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.verseAutoScroll,
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(verseAutoScroll = enabled)) }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_verse_auto_scroll),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.showLeftOffNote,
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(showLeftOffNote = enabled)) }
                 },
-                controlModifier = Modifier.size(24.dp),
                 label = stringResource(Res.string.bible_left_off_show),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }

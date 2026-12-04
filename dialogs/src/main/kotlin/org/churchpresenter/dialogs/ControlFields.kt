@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -25,7 +26,6 @@ import org.churchpresenter.strings.generated.resources.control_kind_osc
 import org.churchpresenter.strings.generated.resources.control_label_cc
 import org.churchpresenter.strings.generated.resources.control_label_msc
 import org.churchpresenter.strings.generated.resources.control_label_note
-import org.churchpresenter.theme.components.SettingsTextField
 import org.jetbrains.compose.resources.stringResource
 
 /** A whole-number field: digits only. A blank is [ANY] when [anyWhenBlank], else 0. */
@@ -37,7 +37,7 @@ internal fun IntField(
     width: Dp = FIELD_WIDTH,
     onChange: (Int) -> Unit,
 ) {
-    SettingsTextField(
+    TextField(
         value = if (anyWhenBlank && value == ANY) "" else value.toString(),
         onValueChange = { typed ->
             val digits = typed.filter(Char::isDigit).take(MAX_DIGITS)

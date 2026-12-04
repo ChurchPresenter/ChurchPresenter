@@ -1,14 +1,12 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.animation.core.animateFloatAsState
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,8 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -43,7 +38,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -55,7 +49,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.font_group_all
 import org.churchpresenter.strings.generated.resources.font_group_matches
@@ -64,14 +57,11 @@ import org.churchpresenter.strings.generated.resources.font_group_recommended
 import org.churchpresenter.strings.generated.resources.font_hidden_note
 import org.churchpresenter.strings.generated.resources.font_picker_clear_search
 import org.churchpresenter.strings.generated.resources.font_shown_note
-import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.strings.generated.resources.no_results_found
 import org.churchpresenter.sharedui.utils.FontCatalogSnapshot
 import org.churchpresenter.sharedui.utils.rememberFontCatalog
 import org.churchpresenter.theme.semantic
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.dropdownField
 
 /** Room left around the panel so it never runs off the top or the bottom of the window. */
 private val PANEL_WINDOW_MARGIN = 32.dp
@@ -166,64 +156,25 @@ private fun FontPickerTrigger(
     onClick: () -> Unit,
     popup: @Composable () -> Unit,
 ) {
-    val caret by animateFloatAsState(if (expanded) 180f else 0f, label = "fontPickerCaret")
-    Box(
-        modifier = modifier
-            .heightIn(min = 42.dp)
-            .keyboardFocusRing(AppShape(8.dp))
-            .dropdownField(AppShape(8.dp), open = expanded)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                // What the field announces itself as. The panel behind it is a popup rather than a
-                // menu, so nothing else on the field says "this opens a list of choices" — to a
-                // screen reader it would otherwise read as an unlabelled clickable box.
-                role = Role.DropdownList,
-                onClick = onClick,
-            )
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Row(
+    Box(modifier) {
+        DropdownTrigger(
+            expanded = expanded,
+            onClick = onClick,
             modifier = if (fillWidth) Modifier.fillMaxWidth() else Modifier,
-            verticalAlignment = Alignment.CenterVertically,
+            label = label.ifEmpty { null },
+            fillWidth = fillWidth,
         ) {
-            Column(
-                modifier = if (fillWidth) Modifier.weight(1f) else Modifier,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                if (label.isNotEmpty()) {
-                    Text(
-                        text = label.uppercase(),
-                        fontSize = 10.sp,
-                        lineHeight = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 0.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(1.dp))
-                }
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        fontSize = 13.sp,
-                        lineHeight = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        fontFamily = LocalFontPreviewFace.current(value),
-                    ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Spacer(Modifier.width(4.dp))
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_arrow_down),
-                contentDescription = null,
-                modifier = Modifier.size(14.dp).rotate(caret),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontSize = 13.sp,
+                    lineHeight = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = LocalFontPreviewFace.current(value),
+                ),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         popup()
@@ -344,7 +295,6 @@ private fun FontPickerPanel(
                 FontSearchRow(
                     query = query,
                     onQueryChange = { query = it },
-                    onClear = { query = "" },
                     focusRequester = searchFocus,
                 )
             }

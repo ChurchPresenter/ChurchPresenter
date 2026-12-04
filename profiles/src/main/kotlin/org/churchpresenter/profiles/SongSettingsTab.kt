@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.chunkFor
@@ -50,7 +52,6 @@ import org.churchpresenter.strings.generated.resources.song_number_corner
 import org.churchpresenter.strings.generated.resources.song_number_offset_needs_corner
 import org.churchpresenter.strings.generated.resources.song_number_offset_x
 import org.churchpresenter.strings.generated.resources.song_number_offset_y
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.LabeledControl
 import org.churchpresenter.sharedui.composables.SegmentedButton
@@ -170,7 +171,6 @@ private fun SongTitleSlideOptions(
                     onSettingsChange { s -> s.copy(songSettings = s.songSettings.withShownOnTitleSlide(element, on)) }
                 },
                 label = stringResource(Res.string.song_show_on_title_slide),
-                style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.testTag("song_show_on_title_slide"),
             )
             // The number only: on the title's row ahead of it, or on a row of its own above.
@@ -186,7 +186,6 @@ private fun SongTitleSlideOptions(
                     // Nothing to lead when the number is not in the flow at all.
                     enabled = song.titleSlideShowSongNumber && !cornered,
                     label = stringResource(Res.string.show_song_number_before_title),
-                    style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.testTag("song_titleSlideNumberBeforeTitle"),
                 )
             }
@@ -238,14 +237,12 @@ private fun TitleSlideNumberPlacement(
         )
     }
     LabeledControl(stringResource(Res.string.song_number_corner)) {
-        DropdownSelector(
-            label = "",
-            value = number.cornerFor(lowerThird),
-            options = songNumberCornerOptions(),
-            onValueChange = { v ->
+        Dropdown(
+            entries = songNumberCornerOptions().map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = number.cornerFor(lowerThird),
+            onSelect = { v ->
                 update { if (lowerThird) it.copy(lowerThirdCorner = v) else it.copy(corner = v) }
             },
-            compact = true,
             modifier = Modifier.width(CORNER_DROPDOWN_WIDTH).testTag("title_slide_number_corner"),
         )
     }
@@ -338,16 +335,14 @@ private fun SongAppearanceRow(
         if (element == SongStyleElement.NUMBER) {
             val corner = settings.songSettings.numberCorner(target.isLowerThird)
             LabeledControl(stringResource(Res.string.song_number_corner)) {
-                DropdownSelector(
-                    label = "",
-                    value = corner,
-                    options = songNumberCornerOptions(),
-                    onValueChange = { newCorner ->
+                Dropdown(
+                    entries = songNumberCornerOptions().map { MenuEntry.Item(key = it.first, label = it.second) },
+                    selectedKey = corner,
+                    onSelect = { newCorner ->
                         onSettingsChange { s ->
                             s.copy(songSettings = s.songSettings.withNumberCorner(target.isLowerThird, newCorner))
                         }
                     },
-                    compact = true,
                     modifier = Modifier.width(CORNER_DROPDOWN_WIDTH).testTag("song_number_corner"),
                 )
             }
@@ -361,7 +356,6 @@ private fun SongAppearanceRow(
                     onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(songNumberBeforeTitle = on)) }
                 },
                 label = stringResource(Res.string.number_before_title),
-                style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.testTag("song_songNumberBeforeTitle"),
             )
         }

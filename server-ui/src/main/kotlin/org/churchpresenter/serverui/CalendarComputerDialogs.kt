@@ -1,17 +1,17 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Computer
@@ -32,11 +32,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -87,12 +84,8 @@ import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.RaisedRadioButton
-import org.churchpresenter.theme.components.SettingsTextField
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.semantic
-import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
@@ -164,12 +157,11 @@ private fun AddComputerForm(
     var working by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     DialogBody {
-        SettingsTextField(
+        TextField(
             value = name,
             onValueChange = onNameChange,
             label = stringResource(Res.string.calendar_computer_add_name),
-            placeholder = { Text(stringResource(Res.string.calendar_computer_add_name_placeholder)) },
-            fillWidth = true,
+            placeholder = stringResource(Res.string.calendar_computer_add_name_placeholder),
         )
         FieldHeading(stringResource(Res.string.calendar_computer_add_role), Modifier.padding(top = 6.dp))
         RoleCard(
@@ -248,7 +240,7 @@ private fun RoleCard(
             Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
             DimText(stringResource(hint))
         }
-        RaisedRadioButton(selected = on, onClick = null)
+        RadioControl(selected = on, onClick = null)
     }
 }
 
@@ -440,7 +432,6 @@ private fun CodeField(
     onPaste: () -> Unit,
     onOpenFile: () -> Unit,
 ) {
-    val palette = elevationPalette()
     val shape = AppShape(10.dp)
     val error = MaterialTheme.colorScheme.error
     val (hint, hintColor) = when (parsed) {
@@ -453,35 +444,19 @@ private fun CodeField(
     val label = stringResource(Res.string.calendar_join_code)
     Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .sunken(shape, palette, rim = if (parsed == null || parsed is JoinParse.Ok) Color.Unspecified else error)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box {
-            if (text.isEmpty()) {
-                Text(
-                    "${CalendarJoin.CODE_PREFIX}…",
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = PLACEHOLDER_ALPHA),
-                )
-            }
-            BasicTextField(
-                value = text,
-                onValueChange = onTextChange,
-                textStyle = MaterialTheme.typography.bodySmall.copy(
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurface,
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                maxLines = CODE_LINES,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 54.dp)
-                    .tabMovesFocus()
-                    .semantics { contentDescription = label },
-            )
-        }
+        TextField(
+            value = text,
+            onValueChange = onTextChange,
+            modifier = Modifier.fillMaxWidth().tabMovesFocus(),
+            placeholder = "${CalendarJoin.CODE_PREFIX}…",
+            multiline = true,
+            textStyle = AppTheme.typography.code,
+            invalid = parsed != null && parsed !is JoinParse.Ok,
+            name = label,
+        )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 hint,
@@ -507,4 +482,3 @@ private fun mailEncode(text: String): String =
 
 private const val CODE_LINES = 4
 private const val SELECTED_ALPHA = 0.10f
-private const val PLACEHOLDER_ALPHA = 0.6f

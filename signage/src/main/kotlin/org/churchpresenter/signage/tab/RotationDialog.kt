@@ -1,6 +1,6 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.theme.components.SettingsTextField
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -111,11 +111,10 @@ internal fun RotationDialog(
                     .heightIn(max = DIALOG_MAX_HEIGHT)
                     .verticalScroll(rememberScrollState()),
             ) {
-                SettingsTextField(
+                TextField(
                     value = name,
                     onValueChange = { name = it },
                     label = stringResource(Res.string.signage_rotation_name),
-                    fillWidth = true,
                     modifier = Modifier.fillMaxWidth().testTag(ROTATION_NAME_TAG),
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

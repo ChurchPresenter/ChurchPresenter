@@ -1,5 +1,8 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.Arrangement
@@ -53,13 +56,11 @@ import org.churchpresenter.bible.Bible
 import androidx.compose.runtime.produceState
 import java.io.File
 import org.churchpresenter.bible.readTranslationTitle
-import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.PropertyIntField
 import org.churchpresenter.sharedui.composables.PropertySliderWithInput
-import org.churchpresenter.sharedui.composables.StyledTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.previewLinesFrom
@@ -114,12 +115,12 @@ internal fun BibleProperties(
     )
 
     if (bibleOptions.isNotEmpty()) {
-        DropdownSelector(
+        Dropdown(
+            entries = bibleOptions.map { MenuEntry.Item(key = it.first, label = it.second) },
+            selectedKey = selectedBibleFile,
+            onSelect = { selectedBibleFile = it },
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(Res.string.canvas_bible_version),
-            value = selectedBibleFile,
-            options = bibleOptions,
-            onValueChange = { selectedBibleFile = it },
-            modifier = Modifier.fillMaxWidth()
         )
     }
 
@@ -203,27 +204,29 @@ private fun BibleVersePicker(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            DropdownSelector(
-                label = stringResource(Res.string.book),
-                value = books.getOrElse(selectedBookIndex) { "" },
-                options = books.map { it to it },
-                onValueChange = { bookName ->
+            Dropdown(
+                entries = books.map { it to it }.map { MenuEntry.Item(key = it.first, label = it.second) },
+                selectedKey = books.getOrElse(selectedBookIndex) { "" },
+                onSelect = { bookName ->
                     val idx = books.indexOf(bookName)
                     if (idx >= 0) browser.loadChapter(idx, 1)
                 },
-                modifier = Modifier.weight(BOOK_WEIGHT)
+                modifier = Modifier.weight(BOOK_WEIGHT),
+                label = stringResource(Res.string.book),
             )
             if (chapterCount > 0) {
-                DropdownSelector(
+                Dropdown(
+                    entries = (1..chapterCount).map { it.toString() to it.toString() }.map {
+                        MenuEntry.Item(key = it.first, label = it.second)
+                    },
+                    selectedKey = selectedChapter.toString(),
+                    onSelect = { browser.loadChapter(selectedBookIndex, it.toIntOrNull() ?: 1) },
+                    modifier = Modifier.weight(1f),
                     label = stringResource(Res.string.chapter),
-                    value = selectedChapter.toString(),
-                    options = (1..chapterCount).map { it.toString() to it.toString() },
-                    onValueChange = { browser.loadChapter(selectedBookIndex, it.toIntOrNull() ?: 1) },
-                    modifier = Modifier.weight(1f)
                 )
             }
             if (verses.isNotEmpty()) {
-                StyledTextField(
+                TextField(
                     value = startVerse.toString(),
                     onValueChange = { v ->
                         v.toIntOrNull()?.let { sv ->
@@ -233,9 +236,9 @@ private fun BibleVersePicker(
                     },
                     label = stringResource(Res.string.canvas_bible_start_verse),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
-                StyledTextField(
+                TextField(
                     value = endVerse.toString(),
                     onValueChange = { v ->
                         v.toIntOrNull()?.let { ev ->
@@ -244,7 +247,7 @@ private fun BibleVersePicker(
                     },
                     label = stringResource(Res.string.canvas_bible_end_verse),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
             }
         }
@@ -282,28 +285,26 @@ private fun BibleVersePicker(
 @Composable
 private fun BibleTextFields(source: SceneSource.BibleSource, onUpdate: (SceneSource) -> Unit) {
     var verseTextValue by remember(source.verseText) { mutableStateOf(source.verseText) }
-    StyledTextField(
+    TextField(
         value = verseTextValue,
         onValueChange = {
             verseTextValue = it
             onUpdate(source.copy(verseText = it))
         },
         label = stringResource(Res.string.canvas_bible_verse_text),
-        singleLine = false,
-        minLines = 2,
-        maxLines = 6,
+        multiline = true,
         modifier = Modifier.fillMaxWidth()
     )
 
     var refTextValue by remember(source.referenceText) { mutableStateOf(source.referenceText) }
-    StyledTextField(
+    TextField(
         value = refTextValue,
         onValueChange = {
             refTextValue = it
             onUpdate(source.copy(referenceText = it))
         },
         label = stringResource(Res.string.canvas_bible_reference),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 

@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddLink
@@ -37,7 +39,6 @@ import org.churchpresenter.strings.generated.resources.profile_unlink
 import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProfileSection
-import org.churchpresenter.theme.components.DropdownSelector
 import org.jetbrains.compose.resources.stringResource
 
 private val MASTER_PICKER_WIDTH = 220.dp
@@ -83,13 +84,13 @@ private fun LinkToMasterRows(candidates: List<OutputProfile>, actions: ProfileLi
     var picked by remember(candidates.map { it.id }) { mutableStateOf(candidates.first().id) }
     val master = candidates.find { it.id == picked } ?: candidates.first()
     SettingsRow(Res.string.profile_linking_link_to) {
-        DropdownSelector(
-            label = "",
-            value = master.id,
-            options = candidates.map { it.id to it.displayName() },
-            onValueChange = { picked = it },
+        Dropdown(
+            entries = candidates.map { it.id to it.displayName() }.map {
+                MenuEntry.Item(key = it.first, label = it.second)
+            },
+            selectedKey = master.id,
+            onSelect = { picked = it },
             modifier = Modifier.width(MASTER_PICKER_WIDTH).testTag(MASTER_PICKER_TAG),
-            compact = true,
         )
     }
     SettingsRow(
@@ -132,13 +133,11 @@ private fun SectionMasterRows(
         (OWN_SECTION to stringResource(Res.string.profile_section_own))
     shownSections(profile).forEach { section ->
         SettingsRow(section.label()) {
-            DropdownSelector(
-                label = "",
-                value = profile.sectionMasters[section.id] ?: main.id,
-                options = options,
-                onValueChange = { id -> actions.onSectionMaster(section, id.takeIf { it != main.id }) },
+            Dropdown(
+                entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
+                selectedKey = profile.sectionMasters[section.id] ?: main.id,
+                onSelect = { id -> actions.onSectionMaster(section, id.takeIf { it != main.id }) },
                 modifier = Modifier.width(MASTER_PICKER_WIDTH).testTag(sectionMasterTag(section)),
-                compact = true,
             )
         }
     }

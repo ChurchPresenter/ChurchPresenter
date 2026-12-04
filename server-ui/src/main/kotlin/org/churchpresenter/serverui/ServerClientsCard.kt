@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -71,7 +72,6 @@ import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.components.SettingsTextField
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -246,18 +246,11 @@ private fun ClientRowLine(
             iconSize = 15.dp,
         )
         if (editing) {
-            SettingsTextField(
+            TextField(
                 value = editText,
                 onValueChange = { editText = it },
                 modifier = Modifier.weight(1f),
-                fillWidth = true,
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        stringResource(Res.string.client_label_placeholder),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                },
+                placeholder = stringResource(Res.string.client_label_placeholder),
             )
             RowIconButton(Icons.Filled.Check, stringResource(Res.string.save), MaterialTheme.colorScheme.primary) {
                 onSetLabel(editText)
