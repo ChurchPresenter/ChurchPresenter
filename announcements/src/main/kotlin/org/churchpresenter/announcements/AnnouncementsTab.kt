@@ -1,5 +1,7 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -19,7 +21,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,9 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import org.churchpresenter.theme.components.KeyButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.sharedui.utils.PreviewOutput
@@ -266,24 +265,18 @@ internal fun TimerColumn(
     onDecrement: () -> Unit,
     onValueChange: (String) -> Unit
 ) {
-    val keyShape = AppShape(9.dp)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
     ) {
-        KeyButton(
+        IconButton(
+            icon = Icons.Default.Add,
+            contentDescription = stringResource(Res.string.timer_step_increase, label),
             onClick = onIncrement,
             modifier = Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT).width(ANNOUNCEMENT_STEP_KEY_WIDTH)
                 .testTag(timerStepTag(label, up = true)),
-            shape = keyShape,
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Icon(
-                Icons.Default.Add,
-                contentDescription = stringResource(Res.string.timer_step_increase, label),
-                modifier = Modifier.size(12.dp),
-            )
-        }
+            size = IconButtonSize.Compact,
+        )
         TextField(
             value = value,
             onValueChange = onValueChange,
@@ -291,19 +284,14 @@ internal fun TimerColumn(
             textStyle = AppTheme.typography.title.copy(textAlign = TextAlign.Center, fontFeatureSettings = "tnum"),
             compact = true,
         )
-        KeyButton(
+        IconButton(
+            icon = Icons.Default.Remove,
+            contentDescription = stringResource(Res.string.timer_step_decrease, label),
             onClick = onDecrement,
             modifier = Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT).width(ANNOUNCEMENT_STEP_KEY_WIDTH)
                 .testTag(timerStepTag(label, up = false)),
-            shape = keyShape,
-            contentPadding = PaddingValues(0.dp),
-        ) {
-            Icon(
-                Icons.Default.Remove,
-                contentDescription = stringResource(Res.string.timer_step_decrease, label),
-                modifier = Modifier.size(12.dp),
-            )
-        }
+            size = IconButtonSize.Compact,
+        )
         Text(
             label.uppercase(),
             style = MaterialTheme.typography.labelSmall,
