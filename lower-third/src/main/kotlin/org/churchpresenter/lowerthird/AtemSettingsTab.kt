@@ -23,7 +23,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -84,8 +83,8 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.AtemSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledSwitch
-import org.churchpresenter.theme.semantic
 import java.io.IOException
+import org.churchpresenter.theme.AppTheme
 
 /** The port the ATEM listens on, used when the field does not hold a number. */
 private const val DEFAULT_ATEM_PORT = 9910
@@ -104,7 +103,7 @@ fun AtemSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(12.dp)
     ) {
         Column(
@@ -141,8 +140,8 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
     ) {
         Text(
             text = stringResource(Res.string.atem_description),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
         )
         Spacer(Modifier.height(12.dp))
 
@@ -175,8 +174,8 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Spacer(Modifier.height(12.dp))
         Text(
             text = stringResource(Res.string.atem_render_resolution),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
         )
         Spacer(Modifier.height(6.dp))
         Row(
@@ -211,8 +210,8 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Spacer(Modifier.height(8.dp))
         Text(
             stringResource(Res.string.atem_test_connection_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.primary.copy(alpha = 0.8f)
         )
         Spacer(Modifier.height(8.dp))
 
@@ -293,25 +292,25 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
 
         val (statusText, statusColor) = when {
             isTesting ->
-                stringResource(Res.string.atem_status_connecting) to MaterialTheme.semantic.warning
+                stringResource(Res.string.atem_status_connecting) to AppTheme.colors.warning
             connectionStatus == "connected" ->
-                stringResource(Res.string.atem_status_connected) to MaterialTheme.semantic.success
+                stringResource(Res.string.atem_status_connected) to AppTheme.colors.success
             connectionStatus == "error" ->
                 stringResource(Res.string.atem_status_error, connectionError ?: "") to
-                    MaterialTheme.colorScheme.error
+                    AppTheme.colors.error
             else ->
                 stringResource(Res.string.atem_status_disconnected) to
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                    AppTheme.colors.onSurface.copy(alpha = 0.5f)
         }
         if (connectionStatus != null || isTesting) {
-            Text(statusText, style = MaterialTheme.typography.bodySmall, color = statusColor)
+            Text(statusText, style = AppTheme.typography.caption, color = statusColor)
         }
         val detectedMode = detectedVideoMode
         if (detectedMode != null && connectionStatus == "connected") {
             Text(
                 stringResource(Res.string.atem_detected_video_mode, detectedMode),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.semantic.success
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.success
             )
         }
     }
@@ -356,7 +355,7 @@ private fun AtemLowerThirdUploadsCard(
         AtemDetectedKeyers(atem)
 
         Spacer(Modifier.height(4.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+        HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
         Spacer(Modifier.height(8.dp))
 
         AtemUploadSwitches(atem, update)
@@ -389,14 +388,14 @@ private fun AtemClipCapacity(atem: AtemSettings) {
         } else ""
         Text(
             base + suffix,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
         )
     } else {
         Text(
             stringResource(Res.string.atem_capacity_unknown),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
         )
     }
 }
@@ -455,14 +454,14 @@ private fun AtemDetectedKeyers(atem: AtemSettings) {
             (if (atem.detectedDownstreamKeyers > 0) "   DSK: ${atem.detectedDownstreamKeyers}" else "")
         Text(
             stringResource(Res.string.atem_detected_keyers, perMe),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
         )
     } else {
         Text(
             stringResource(Res.string.atem_detected_keyers_unknown),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
         )
     }
 }

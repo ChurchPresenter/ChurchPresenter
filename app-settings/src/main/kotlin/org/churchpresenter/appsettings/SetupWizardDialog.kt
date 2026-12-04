@@ -22,7 +22,6 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Language
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +61,7 @@ import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
+import org.churchpresenter.theme.AppTheme
 
 /*
  * Getting Started — eight steps in a two-column window.
@@ -196,7 +196,7 @@ fun SetupWizardContent(
 
     LanguageProvider(language = selectedLanguage) {
         AppWindowRoot(theme = theme) {
-            Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
                 Row(modifier = Modifier.fillMaxSize()) {
                     WizardRail(
                         steps = railSteps,
@@ -233,7 +233,7 @@ fun SetupWizardContent(
                                 },
                             )
                         }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        HorizontalDivider(color = AppTheme.colors.outlineVariant)
                         WizardPanelFooter(
                             canGoBack = step > 0,
                             isLastStep = step == TOTAL_STEPS - 1,

@@ -15,7 +15,6 @@ import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +41,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The Help button beside Add, and the dialog it opens: how playlists, folders and sharing work. */
 @Composable
@@ -63,7 +63,7 @@ internal fun SignageHelpDialog(onDismiss: () -> Unit) {
         title = {
             SignageDialogTitle(
                 stringResource(Res.string.signage_help_title),
-                tint = with(MaterialTheme.colorScheme) { KindTint(primary.copy(alpha = ACCENT_WASH), primary) },
+                tint = with(AppTheme.colors) { KindTint(primary.copy(alpha = ACCENT_WASH), primary) },
                 icon = Icons.AutoMirrored.Outlined.HelpOutline,
             )
         },
@@ -73,7 +73,7 @@ internal fun SignageHelpDialog(onDismiss: () -> Unit) {
                 modifier = Modifier.width(HELP_WIDTH).heightIn(max = HELP_HEIGHT).verticalScroll(rememberScrollState()),
             ) {
                 SECTIONS.forEachIndexed { index, (kind, text) ->
-                    if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    if (index > 0) HorizontalDivider(color = AppTheme.colors.outlineVariant)
                     HelpSection(kind, text.first, text.second)
                 }
             }
@@ -92,11 +92,11 @@ private fun HelpSection(kind: TileKind, title: StringResource, body: StringResou
     Row(modifier = Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         KindTile(kind, size = 30.dp)
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(title), style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
             Text(
                 stringResource(body),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }

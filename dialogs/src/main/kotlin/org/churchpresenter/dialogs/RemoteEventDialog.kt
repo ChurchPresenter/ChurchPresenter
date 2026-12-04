@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -43,13 +42,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.semantic
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll
 import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll_detail
@@ -89,6 +86,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun resolveRemoteEventPresentation(
@@ -138,8 +136,8 @@ fun resolveRemoteEventPresentation(
     // Go-live/project actions read as blue; schedule edits read as amber, matching the design.
     val typeAccent: Color = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE,
-        RemoteEventType.REMOVE_FROM_SCHEDULE -> MaterialTheme.semantic.warning
-        else -> MaterialTheme.colorScheme.primary
+        RemoteEventType.REMOVE_FROM_SCHEDULE -> AppTheme.colors.warning
+        else -> AppTheme.colors.primary
     }
     val bodyTitle = event.title.ifBlank {
         when (event.type) {
@@ -267,7 +265,7 @@ fun RemoteEventDialogContent(
 ) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = AppTheme.colors.background
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(20.dp),
@@ -281,11 +279,11 @@ fun RemoteEventDialogContent(
 
                 // ── Item details ──────────────────────────────────────────────
                 Column {
-                    Text(bodyTitle, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    Text(bodyTitle, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold)
                     if (event.detail.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
-                        Text(event.detail, style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+                        Text(event.detail, style = AppTheme.typography.body,
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f))
                     }
                     // Show client identity if present
                     if (event.clientId.isNotBlank()) {
@@ -300,8 +298,8 @@ fun RemoteEventDialogContent(
                     Text(
                         text = if (remaining == 1) stringResource(Res.string.remote_queue_waiting_one)
                                else stringResource(Res.string.remote_queue_waiting_many, remaining),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
                     )
                 }
 
@@ -448,7 +446,7 @@ private fun RemoteEventHeader(
         Spacer(Modifier.width(10.dp))
         Text(
             text = actionLabel,
-            style = MaterialTheme.typography.titleMedium,
+            style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
             color = typeAccent,
             modifier = Modifier.weight(1f)
@@ -459,12 +457,12 @@ private fun RemoteEventHeader(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(28.dp)
-                    .background(MaterialTheme.colorScheme.error, CircleShape)
+                    .background(AppTheme.colors.error, CircleShape)
             ) {
                 Text(
                     text = "+$remaining",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onError,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onError,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -489,20 +487,20 @@ private fun RemoteClientIdentity(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(Res.string.remote_client_label),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f))
         Spacer(Modifier.width(4.dp))
         Column {
             // Label (if set) shown as primary identifier
             if (event.clientLabel.isNotBlank()) {
                 Text(
                     text = event.clientLabel,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     fontWeight = FontWeight.SemiBold,
                     color = when {
-                        isClientKnownAllowed -> MaterialTheme.colorScheme.primary
-                        isClientKnownBlocked -> MaterialTheme.colorScheme.error
-                        else -> MaterialTheme.colorScheme.onSurface
+                        isClientKnownAllowed -> AppTheme.colors.primary
+                        isClientKnownBlocked -> AppTheme.colors.error
+                        else -> AppTheme.colors.onSurface
                     },
                     maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
@@ -510,12 +508,12 @@ private fun RemoteClientIdentity(
             // Raw device ID always shown (smaller when label present)
             Text(
                 text = event.clientId,
-                style = MaterialTheme.typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.captionSmall,
+                fontFamily = AppTheme.typography.code.fontFamily,
                 color = when {
-                    isClientKnownAllowed -> MaterialTheme.colorScheme.primary
-                    isClientKnownBlocked -> MaterialTheme.colorScheme.error
-                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    isClientKnownAllowed -> AppTheme.colors.primary
+                    isClientKnownBlocked -> AppTheme.colors.error
+                    else -> AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 },
                 maxLines = 1, overflow = TextOverflow.Ellipsis
             )
@@ -523,19 +521,19 @@ private fun RemoteClientIdentity(
         if (isClientKnownAllowed) {
             Spacer(Modifier.width(4.dp))
             Text(stringResource(Res.string.remote_client_allowed_badge),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary)
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.primary)
         } else if (isClientKnownBlocked) {
             Spacer(Modifier.width(4.dp))
             Text(stringResource(Res.string.remote_client_blocked_badge),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.error)
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.error)
         }
         if (isInstanceLinkFollower) {
             Spacer(Modifier.width(4.dp))
             Text(stringResource(Res.string.instance_link_follower_badge),
-                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary)
+                style = AppTheme.typography.captionSmall, fontWeight = FontWeight.SemiBold,
+                color = AppTheme.colors.primary)
         }
     }
 }

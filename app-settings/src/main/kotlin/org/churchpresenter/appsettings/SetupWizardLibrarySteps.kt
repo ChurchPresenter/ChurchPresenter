@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,6 +69,7 @@ import org.churchpresenter.strings.generated.resources.setup_step3_subtitle
 import org.churchpresenter.strings.generated.resources.setup_step3_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun BibleStep(onOpenSettings: () -> Unit) {
@@ -133,15 +133,15 @@ private fun ConverterCallout(onOpenConverter: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), shape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.07f))
+            .border(1.dp, AppTheme.colors.primary.copy(alpha = 0.4f), shape)
+            .background(AppTheme.colors.primary.copy(alpha = 0.07f))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
             text = stringResource(Res.string.setup_songs_converter_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface,
         )
         StandardButton(
             text = stringResource(Res.string.shortcut_description_open_converter),
@@ -191,13 +191,13 @@ private fun ScreenAssignmentHint() {
             Box(
                 modifier = Modifier
                     .clip(AppShape(6.dp))
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(AppTheme.colors.primary)
                     .padding(horizontal = 10.dp, vertical = 3.dp),
             ) {
                 Text(
                     text = stringResource(Res.string.identify_screen),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onPrimary,
                 )
             }
         },
@@ -205,13 +205,13 @@ private fun ScreenAssignmentHint() {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = stringResource(Res.string.detected_screens, SAMPLE_SCREENS),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Text(
                 text = stringResource(Res.string.presenter_windows_count, SAMPLE_SCREENS),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.primary,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 MockColumn(
@@ -235,8 +235,8 @@ private fun MockColumn(label: String, value: String) {
     Column(modifier = Modifier.width(96.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -244,13 +244,13 @@ private fun MockColumn(label: String, value: String) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(AppShape(5.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(5.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp))
                 .padding(horizontal = 7.dp, vertical = 4.dp),
         ) {
             Text(
                 text = value,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

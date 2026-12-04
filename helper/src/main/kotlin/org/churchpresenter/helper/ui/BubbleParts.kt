@@ -22,11 +22,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +44,9 @@ import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.resolve
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.SpeechFromStartShape
+import org.churchpresenter.theme.SpeechFromEndShape
 
 /** A button: what it says, and what it does. */
 internal typealias BubbleButton = Pair<StringResource, () -> Unit>
@@ -54,8 +55,6 @@ internal typealias BubbleButton = Pair<StringResource, () -> Unit>
 internal class ChipOption(val label: HelperText, val icon: ImageVector? = null, val onClick: () -> Unit)
 
 /** Wick's bubbles have their sharp corner top left, under the lamp; the operator's bottom right. */
-private val WickShape = RoundedCornerShape(topStart = 4.dp, topEnd = 14.dp, bottomEnd = 14.dp, bottomStart = 14.dp)
-private val OperatorShape = RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp, bottomEnd = 4.dp, bottomStart = 14.dp)
 private val BubblePadding = PaddingValues(horizontal = 13.dp, vertical = 10.dp)
 
 /** The room a bubble leaves on its far side, so a long line never runs the panel's full width. */
@@ -68,7 +67,7 @@ private val BubbleInset = 24.dp
 @Composable
 @ReadOnlyComposable
 internal fun lifted(fraction: Float): Color =
-    lerp(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurface, fraction)
+    lerp(AppTheme.colors.surfaceContainerHigh, AppTheme.colors.onSurface, fraction)
 
 internal const val BUBBLE_LIFT = 0.07f
 internal const val CARD_LIFT = 0.04f
@@ -77,7 +76,7 @@ private const val CHIP_HOVER_LIFT = 0.08f
 /** One line the helper says, in Wick's bubble. */
 @Composable
 internal fun Said(text: HelperText, modifier: Modifier = Modifier) {
-    WickBubble(modifier) { BubbleText(text.resolve(), MaterialTheme.colorScheme.onSurface) }
+    WickBubble(modifier) { BubbleText(text.resolve(), AppTheme.colors.onSurface) }
 }
 
 /** Wick's speech bubble, holding whatever [content] it is given. */
@@ -86,7 +85,7 @@ internal fun WickBubble(modifier: Modifier = Modifier, content: @Composable RowS
     Row(
         modifier
             .padding(end = BubbleInset)
-            .background(lifted(BUBBLE_LIFT), WickShape)
+            .background(lifted(BUBBLE_LIFT), SpeechFromStartShape)
             .padding(BubblePadding),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
@@ -100,28 +99,28 @@ internal fun Asked(text: String) {
         Box(
             Modifier
                 .padding(start = BubbleInset)
-                .background(MaterialTheme.colorScheme.primary, OperatorShape)
+                .background(AppTheme.colors.primary, SpeechFromEndShape)
                 .padding(BubblePadding)
                 .testTag("helper.asked"),
         ) {
-            BubbleText(text, MaterialTheme.colorScheme.onPrimary)
+            BubbleText(text, AppTheme.colors.onPrimary)
         }
     }
 }
 
 @Composable
 internal fun BubbleText(text: String, color: Color) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = color)
+    Text(text, style = AppTheme.typography.body, color = color)
 }
 
 /** The small tag over a message saying what it is about: "Tip of the day", "Schedule · empty". */
 @Composable
 internal fun BubbleHeading(text: String, icon: ImageVector) {
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Row(
         Modifier
             .height(22.dp)
-            .background(accent.copy(alpha = TAG_ALPHA), RoundedCornerShape(11.dp))
+            .background(accent.copy(alpha = TAG_ALPHA), AppTheme.shapes.l)
             .padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -129,7 +128,7 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
         Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(12.dp))
         Text(
             text,
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.SemiBold,
             color = accent,
         )
@@ -149,10 +148,10 @@ internal fun ChipRow(options: List<ChipOption>) {
 private fun WickChip(option: ChipOption) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Panel(
         onClick = option.onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = AppTheme.shapes.xl,
         color = lifted(if (hovered) CHIP_HOVER_LIFT else CARD_LIFT),
         border = BorderStroke(
             1.dp,
@@ -169,7 +168,7 @@ private fun WickChip(option: ChipOption) {
             option.icon?.let {
                 Icon(it, contentDescription = null, tint = colors.primary, modifier = Modifier.size(15.dp))
             }
-            Text(option.label.resolve(), style = MaterialTheme.typography.bodyMedium)
+            Text(option.label.resolve(), style = AppTheme.typography.body)
         }
     }
 }
@@ -228,8 +227,8 @@ internal fun QuietLink(res: StringResource, onClick: () -> Unit, modifier: Modif
     val hovered by interaction.collectIsHoveredAsState()
     Text(
         stringResource(res),
-        style = MaterialTheme.typography.labelMedium,
-        color = if (hovered) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.captionStrong,
+        color = if (hovered) AppTheme.colors.onSurface else AppTheme.colors.onSurfaceVariant,
         textDecoration = if (hovered) TextDecoration.Underline else null,
         modifier = modifier
             .hoverable(interaction)

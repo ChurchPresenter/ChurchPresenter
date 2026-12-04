@@ -16,7 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
@@ -61,6 +60,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.theme.AppTheme
 
 /** Test tag for the reset-everything button, which several tests need to locate. */
 internal const val SHORTCUT_RESET_ALL_TAG = "shortcut_reset_all"
@@ -203,7 +203,7 @@ internal fun KeyboardShortcutsDialogContent(
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = AppTheme.colors.background
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             ShortcutsToolbar(filter, conflicts.size, pressFocus)
@@ -215,7 +215,7 @@ internal fun KeyboardShortcutsDialogContent(
                     enabled = !filter.filtering,
                     onSelect = filter::selectScope,
                 )
-                VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                VerticalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
 
                 val listScroll = rememberScrollState()
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
@@ -278,20 +278,20 @@ private fun SectionHeading(title: String, subtitle: String) {
         Box(
             modifier = Modifier
                 .size(width = 3.dp, height = 15.dp)
-                .background(MaterialTheme.colorScheme.primary, AppShape(2.dp))
+                .background(AppTheme.colors.primary, AppShape(2.dp))
         )
         Text(
             text = title,
-            style = MaterialTheme.typography.titleSmall,
+            style = AppTheme.typography.subtitle,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
             maxLines = 1,
             modifier = Modifier.testTag(SHORTCUT_SECTION_TITLE_TAG),
         )
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

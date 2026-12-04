@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Language
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -48,18 +47,19 @@ import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun IconBadge(
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    container: Color = MaterialTheme.colorScheme.primaryContainer,
-    content: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    container: Color = AppTheme.colors.primaryContainer,
+    content: Color = AppTheme.colors.onPrimaryContainer,
     size: Dp = 40.dp
 ) {
     Panel(
         modifier = modifier.size(size),
-        shape = MaterialTheme.shapes.small,
+        shape = AppTheme.shapes.m,
         color = container,
         contentColor = content
     ) {
@@ -77,21 +77,21 @@ internal fun Header(installedCount: Int) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.bible_catalog_title),
-                style = MaterialTheme.typography.headlineSmall,
+                style = AppTheme.typography.headline,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = AppTheme.colors.onSurface
             )
             Text(
                 text = stringResource(Res.string.bible_catalog_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
         Spacer(Modifier.width(12.dp))
         Panel(
-            shape = MaterialTheme.shapes.small,
-            color = MaterialTheme.colorScheme.inverseSurface,
-            contentColor = MaterialTheme.colorScheme.inverseOnSurface
+            shape = AppTheme.shapes.m,
+            color = AppTheme.colors.inverseSurface,
+            contentColor = AppTheme.colors.inverseOnSurface
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -100,12 +100,12 @@ internal fun Header(installedCount: Int) {
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(MaterialTheme.colorScheme.inverseOnSurface, CircleShape)
+                        .background(AppTheme.colors.inverseOnSurface, CircleShape)
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(Res.string.bible_catalog_installed_count, installedCount),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -196,16 +196,16 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
     if (viewModel.isStale) {
         Text(
             text = stringResource(Res.string.bible_catalog_stale_notice),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
         )
         Spacer(Modifier.height(8.dp))
     }
     viewModel.catalogError?.let { error ->
         Text(
             text = stringResource(catalogErrorStringRes(error)),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -213,8 +213,8 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(installErrorStringRes(error)),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error
             )
 
             if (error == BibleDownloadError.DOWNLOAD_STALLED) {

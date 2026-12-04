@@ -1,8 +1,6 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -67,6 +64,7 @@ import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.theme.AppTheme
 
 /** Chords of a multi-key binding are drawn as two cap groups separated by this. */
 private const val CAP_GROUP_SEPARATOR = "/"
@@ -111,7 +109,7 @@ internal fun ShortcutBindingRow(
     onCaptured: (KeyChord) -> Unit,
     onRevert: () -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val background = when {
         recording -> colors.primaryContainer.copy(alpha = 0.45f)
         conflictsWith != null -> colors.errorContainer.copy(alpha = 0.35f)
@@ -201,7 +199,7 @@ internal fun ShortcutGestureRow(
     description: String,
     categoryName: String?,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     ShortcutRowFrame(
         background = colors.surface,
         outline = colors.outlineVariant.copy(alpha = 0.5f),
@@ -226,7 +224,7 @@ internal fun ShortcutGestureRow(
             ) {
                 Text(
                     text = gesture,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                 )
@@ -267,12 +265,12 @@ private fun ShortcutRowLabel(
     modifier: Modifier = Modifier,
     owner: Pair<String, Color>? = null,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = description,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 color = colors.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -292,7 +290,7 @@ private fun ShortcutRowLabel(
                 )
                 Text(
                     text = stringResource(Res.string.shortcut_capture_conflict, conflictsWith),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     color = colors.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -304,7 +302,7 @@ private fun ShortcutRowLabel(
         if (categoryName != null) {
             Text(
                 text = categoryName,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 color = colors.onSurfaceVariant.copy(alpha = 0.7f),
                 maxLines = 1,
             )
@@ -328,7 +326,7 @@ private fun KeycapBinding(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val background = when {
         conflicted -> colors.errorContainer.copy(alpha = 0.5f)
         customized -> colors.primaryContainer.copy(alpha = 0.6f)
@@ -362,7 +360,7 @@ private fun KeycapBinding(
         if (chords.isEmpty()) {
             Text(
                 text = stringResource(Res.string.shortcut_unbound),
-                style = MaterialTheme.typography.labelMedium,
+                style = AppTheme.typography.captionStrong,
                 color = colors.onSurfaceVariant,
                 maxLines = 1,
             )
@@ -371,7 +369,7 @@ private fun KeycapBinding(
             if (index > 0) {
                 Text(
                     text = CAP_GROUP_SEPARATOR,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     color = colors.onSurfaceVariant.copy(alpha = 0.6f),
                 )
             }
@@ -381,7 +379,7 @@ private fun KeycapBinding(
                 if (part > 0) {
                     Text(
                         text = "+",
-                        style = MaterialTheme.typography.labelSmall,
+                        style = AppTheme.typography.captionSmall,
                         color = colors.onSurfaceVariant.copy(alpha = 0.6f),
                     )
                 }
@@ -408,7 +406,7 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold,
             color = content,
             maxLines = 1,
@@ -424,7 +422,7 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
  */
 @Composable
 private fun RecordingChip(onCaptured: (KeyChord) -> Unit, modifier: Modifier = Modifier) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val focus = remember { FocusRequester() }
 
     Box(
@@ -443,7 +441,7 @@ private fun RecordingChip(onCaptured: (KeyChord) -> Unit, modifier: Modifier = M
     ) {
         Text(
             text = stringResource(Res.string.shortcut_capture_title),
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold,
             color = colors.onPrimaryContainer,
             maxLines = 1,
@@ -472,11 +470,11 @@ private fun shortcutBindingLabel(chords: List<KeyChord>): String {
 @Composable
 private fun OwnerTag(name: String, dot: Color) {
     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(8.dp).clip(RoundedCornerShape(2.dp)).background(dot))
+        Box(Modifier.size(8.dp).clip(AppTheme.shapes.xs).background(dot))
         Text(
             name,
-            fontSize = 11.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

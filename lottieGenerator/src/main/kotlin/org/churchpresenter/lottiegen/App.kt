@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.LottieGenTheme
@@ -33,6 +32,7 @@ import org.churchpresenter.lottiegen.viewmodel.StyleThumbnails
 import org.churchpresenter.lottiegen.viewmodel.ThumbnailDiagnostics
 import java.awt.Cursor
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The generator.
@@ -110,7 +110,7 @@ fun App(
     if (embedded) {
         // Inherit the host's MaterialTheme, and draw the chrome from it: whichever of the app's
         // themes is on — including the six accent themes — is what the panels come out in.
-        ProvideLottieGenPalette(paletteFrom(MaterialTheme.colorScheme)) {
+        ProvideLottieGenPalette(paletteFrom(AppTheme.colors.materialScheme)) {
             content()
         }
     } else {

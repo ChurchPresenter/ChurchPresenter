@@ -53,7 +53,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -112,6 +111,7 @@ import org.churchpresenter.theme.raisedHover
 import androidx.compose.foundation.layout.ColumnScope
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.searchBarCard
+import org.churchpresenter.theme.AppTheme
 
 internal const val SONG_LIST_REBUILD_CLICK_WINDOW_MS = 800
 internal const val SONG_LIST_REBUILD_CLICK_COUNT = 3
@@ -373,7 +373,7 @@ private fun SongListScope.SongSearchBar() {
                     painter = painterResource(IconRes.drawable.ic_search),
                     contentDescription = stringResource(Res.string.search),
                     modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onPrimary,
+                    tint = AppTheme.colors.onPrimary,
                 )
             }
         }
@@ -438,7 +438,7 @@ private fun ColumnScope.SongFavoritesPanel(pane: SongListScope) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(6.dp)
-                            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                            .background(AppTheme.colors.outlineVariant.copy(alpha = 0.6f))
                             .pointerHoverIcon(PointerIcon(Cursor(Cursor.N_RESIZE_CURSOR)))
                             .draggable(
                                 orientation = Orientation.Vertical,
@@ -491,12 +491,12 @@ private fun SongListScope.SongFavoritesHeader() {
             ),
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            tint = AppTheme.colors.onSurfaceVariant
         )
         Text(
             text = stringResource(Res.string.song_favorites),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.captionStrong,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.padding(start = 4.dp)
         )
         Spacer(modifier = Modifier.weight(1f))
@@ -532,8 +532,8 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     ) {
         Text(
             text = if (song.number.isNotBlank()) "${song.number}. ${song.title}" else song.title,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false)

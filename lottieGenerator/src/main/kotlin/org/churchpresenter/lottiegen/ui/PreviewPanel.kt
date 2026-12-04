@@ -53,6 +53,7 @@ import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.components.raisedKey
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 /** Dotted outlines over the composition: where the host's text will go, so the margins can be judged. */
 @Composable
@@ -169,7 +170,7 @@ fun PreviewPanel(
             Text(
                 statusText,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
-                fontSize = 11.5.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = Tokens.DimText,
                 textAlign = TextAlign.Center,
                 maxLines = 2
@@ -203,13 +204,14 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
     ) {
         Text(
             Strings.previewLabel,
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.99.sp,
             color = Tokens.HintText
         )
         if (canvasW > 0 && canvasH > 0) {
-            Text("$canvasW × $canvasH", fontSize = 11.5.sp, color = Tokens.DimText, maxLines = 1)
+            Text("$canvasW × $canvasH", fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
+                maxLines = 1)
         }
         Spacer(Modifier.weight(1f))
         if (durationSeconds > 0f) {
@@ -225,7 +227,7 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
                 Box(Modifier.size(6.dp).clip(CircleShape).background(Tokens.LiveDot))
                 Text(
                     "%.1fs / %.1fs".format(seekValue * durationSeconds, durationSeconds),
-                    fontSize = 11.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = Tokens.ValueText,
                     maxLines = 1
                 )
@@ -258,7 +260,7 @@ private fun PreviewCanvas(
         ) {
             CheckerBoard(Modifier.fillMaxSize())
             if (jsonString == null) {
-                Text(Strings.generating, fontSize = 13.sp, color = Tokens.UnitText)
+                Text(Strings.generating, fontSize = AppTheme.typography.label.fontSize, color = Tokens.UnitText)
                 return@Box
             }
             val composition by rememberLottieComposition(jsonString) {
@@ -322,7 +324,7 @@ private fun TransportBar(
         Text(
             "%.0f%%".format(seekValue * PERCENT_SCALE),
             modifier = Modifier.widthIn(min = 42.dp),
-            fontSize = 12.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = FontWeight.SemiBold,
             color = Tokens.HexText,
             textAlign = TextAlign.End,

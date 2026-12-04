@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,6 +78,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 /* The Presentation tab's playback controls: transport, counter, loop, timings, animation and the key hint. */
 
@@ -99,8 +99,8 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
     } else {
         stringResource(Res.string.presentation_arrow_key_hint, slideLabel, playLabel, blankLabel)
     }
-    val hintStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp)
-    val hintColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val hintStyle = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize)
+    val hintColor = AppTheme.colors.onSurface.copy(alpha = 0.38f)
     var hintOnOwnRow by remember { mutableStateOf(false) }
     FlowRow(
         modifier = Modifier
@@ -116,7 +116,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
         PresentationLoopButton(viewModel)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         AutoScrollIntervalBox(viewModel)
         TransitionDurationBox(viewModel)
@@ -214,8 +214,8 @@ private fun PresentationTabScope.PresentationSlideCounter(viewModel: Presentatio
                     hiddenCount,
                 )
             },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.widthIn(min = 60.dp)
         )
         // Build progress of the live animated slide (only shown when it has builds).
@@ -227,8 +227,8 @@ private fun PresentationTabScope.PresentationSlideCounter(viewModel: Presentatio
                     liveFrame.completedSteps,
                     liveFrame.stepCount,
                 ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary.copy(alpha = 0.8f),
                 modifier = Modifier.widthIn(min = 60.dp)
             )
         }
@@ -272,11 +272,11 @@ private fun PresentationTabScope.AutoScrollIntervalBox(viewModel: PresentationVi
     ) {
         Text(
             stringResource(Res.string.auto_scroll_interval).uppercase(),
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -284,12 +284,12 @@ private fun PresentationTabScope.AutoScrollIntervalBox(viewModel: PresentationVi
         Text(
             "${appSettings.presentationSettings.autoScrollInterval.toInt()} " +
                 stringResource(Res.string.unit_s),
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 13.sp,
+            style = AppTheme.typography.caption.copy(
+                fontSize = AppTheme.typography.label.fontSize,
                 lineHeight = 14.sp,
                 fontWeight = FontWeight.Medium
             ),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1
         )
     }
@@ -324,11 +324,11 @@ private fun PresentationTabScope.TransitionDurationBox(viewModel: PresentationVi
     ) {
         Text(
             stringResource(Res.string.transition_duration).uppercase(),
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -336,12 +336,12 @@ private fun PresentationTabScope.TransitionDurationBox(viewModel: PresentationVi
         Text(
             "${appSettings.presentationSettings.transitionDuration.toInt()} " +
                 stringResource(Res.string.unit_ms),
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 13.sp,
+            style = AppTheme.typography.caption.copy(
+                fontSize = AppTheme.typography.label.fontSize,
                 lineHeight = 14.sp,
                 fontWeight = FontWeight.Medium
             ),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1
         )
     }

@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.Warning
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +69,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun BibleCatalogBrowserDialog(
@@ -141,7 +141,7 @@ fun BibleCatalogBrowserDialogContent(
         onBibleInstalled(fileName)
     }
 
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
             Header(installedCount = viewModels.first().installedFiles.size)
             Spacer(Modifier.height(16.dp))
@@ -212,8 +212,8 @@ private fun CatalogModuleArea(
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                     )
                 }
             }
@@ -234,20 +234,20 @@ private fun CatalogModuleArea(
                         Icons.Default.Search,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
-                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
+                        tint = AppTheme.colors.onSurface.copy(alpha = 0.35f)
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_empty),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = AppTheme.typography.body,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.8f)
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_empty_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
                     )
                 }
             }
@@ -291,13 +291,13 @@ private fun CatalogFooter(onDismiss: () -> Unit) {
             Icons.Filled.Warning,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+            tint = AppTheme.colors.onSurface.copy(alpha = 0.6f)
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = stringResource(Res.string.bible_catalog_attribution),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
             modifier = Modifier.weight(1f)
         )
         Spacer(Modifier.width(12.dp))
@@ -320,8 +320,8 @@ private fun InstalledNotice(viewModel: BibleCatalogViewModel) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_rights, installed.rights),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                     )
                 }
             }

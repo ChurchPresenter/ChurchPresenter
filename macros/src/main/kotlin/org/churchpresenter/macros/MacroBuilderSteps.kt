@@ -22,12 +22,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DragIndicator
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,20 +62,22 @@ import org.churchpresenter.strings.generated.resources.macro_builder_steps_hint
 import org.churchpresenter.strings.generated.resources.macro_builder_undo
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The macro's steps, top to bottom: picked to edit, dragged to reorder, removed with an Undo. */
 @Composable
 internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem>, modifier: Modifier = Modifier) {
     val macro = model.selected ?: return
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(Res.string.macro_builder_steps), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.macro_builder_steps), fontSize = AppTheme.typography.subtitle.fontSize,
+                fontWeight = FontWeight.Bold)
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(Res.string.macro_builder_steps_hint),
-                fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         ScrollingColumn(
@@ -87,8 +87,8 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
             if (macro.actions.isEmpty()) {
                 Text(
                     stringResource(Res.string.macro_builder_no_steps),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = AppTheme.typography.caption.fontSize,
+                    color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 12.dp),
                 )
             }
@@ -112,7 +112,7 @@ private fun StepRow(
     rows: List<ScheduleItem>,
     reorder: MacroReorder,
 ) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = AppTheme.shapes.m
     val selected = index == model.step
     val group = MacroActionGroup.of(action.kind)
     val title = stringResource(action.kind?.label ?: Res.string.action_unknown)
@@ -132,14 +132,14 @@ private fun StepRow(
                 .clip(shape)
                 .background(
                     if (selected) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = SELECTED_ALPHA)
+                        AppTheme.colors.primary.copy(alpha = SELECTED_ALPHA)
                     } else {
-                        MaterialTheme.colorScheme.surfaceContainer
+                        AppTheme.colors.surfaceContainer
                     },
                 )
                 .border(
                     1.dp,
-                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                    if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                     shape,
                 )
                 .clickable(role = Role.Button) { model.step = index }
@@ -154,19 +154,20 @@ private fun StepRow(
             Icon(
                 Icons.Outlined.DragIndicator,
                 contentDescription = handle,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.size(18.dp).reorderDrag(reorder, index, model::moveStep),
             )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(22.dp).clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-            ) { Text((index + 1).toString(), fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                    .background(AppTheme.colors.surfaceContainerHigh),
+            ) { Text((index + 1).toString(), fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontWeight = FontWeight.Bold) }
             GroupBadge(group)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     title,
-                    fontSize = 13.sp,
+                    fontSize = AppTheme.typography.label.fontSize,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -174,8 +175,8 @@ private fun StepRow(
                 if (detail.isNotBlank()) {
                     Text(
                         detail,
-                        fontSize = 11.5.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -200,28 +201,29 @@ private fun StepRow(
 internal fun GroupBadge(group: MacroActionGroup) {
     Text(
         stringResource(group.title),
-        fontSize = 10.sp,
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.6.sp,
         maxLines = 1,
         color = group.color,
         textAlign = TextAlign.Center,
-        modifier = Modifier.widthIn(min = BADGE_MIN_WIDTH).clip(RoundedCornerShape(4.dp))
+        modifier = Modifier.widthIn(min = BADGE_MIN_WIDTH).clip(AppTheme.shapes.xs)
             .background(group.badge).padding(horizontal = 7.dp, vertical = 3.dp),
     )
 }
 
 @Composable
 private fun UndoBar(text: String, onUndo: () -> Unit) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = AppTheme.shapes.m
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().height(UNDO_HEIGHT).clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(AppTheme.colors.surfaceContainerHigh)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(start = 12.dp, end = 4.dp),
     ) {
-        Text(text, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+        Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurface,
+            modifier = Modifier.weight(1f))
         StandardButton(
             text = stringResource(Res.string.macro_builder_undo),
             onClick = onUndo,

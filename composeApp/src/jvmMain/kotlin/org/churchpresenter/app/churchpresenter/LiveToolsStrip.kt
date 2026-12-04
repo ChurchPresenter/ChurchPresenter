@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.hoverable
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -32,13 +30,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.dialogs.LiveTool
 import org.churchpresenter.dialogs.LiveToolChip
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 
 /** Whether the live tools show their names beside their chips -- only where the sidebar has room. */
 internal val LocalLiveToolLabels = compositionLocalOf { false }
@@ -65,7 +64,7 @@ internal fun LiveToolDivider() {
             .padding(horizontal = 4.dp)
             .width(1.dp)
             .height(22.dp)
-            .background(MaterialTheme.colorScheme.outlineVariant),
+            .background(AppTheme.colors.outlineVariant),
     )
 }
 
@@ -89,11 +88,11 @@ internal fun LiveToolButton(
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val on = selected == true
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     val background = when {
         on && hovered -> accent.copy(alpha = SELECTED_HOVER_ALPHA)
         on -> accent.copy(alpha = SELECTED_ALPHA)
-        hovered -> MaterialTheme.colorScheme.onSurface.copy(alpha = HOVER_ALPHA)
+        hovered -> AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
         else -> Color.Transparent
     }
     val button: @Composable () -> Unit = {
@@ -117,9 +116,9 @@ internal fun LiveToolButton(
             if (showLabel) {
                 Text(
                     label,
-                    fontSize = 12.5.sp,
+                    fontSize = AppTheme.typography.caption.fontSize,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (on) accent else MaterialTheme.colorScheme.onSurface,
+                    color = if (on) accent else AppTheme.colors.onSurface,
                     maxLines = 1,
                 )
             }
@@ -135,21 +134,21 @@ internal fun LiveToolButton(
 @Composable
 private fun ToolTooltip(text: String) {
     Panel(
-        color = MaterialTheme.colorScheme.inverseSurface,
-        shape = MaterialTheme.shapes.extraSmall,
+        color = AppTheme.colors.inverseSurface,
+        shape = AppTheme.shapes.xs,
         tonalElevation = 4.dp,
     ) {
         Text(
             text = text,
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            style = MaterialTheme.typography.bodySmall,
+            color = AppTheme.colors.inverseOnSurface,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
         )
     }
 }
 
-private val STRIP_SHAPE = RoundedCornerShape(13.dp)
-private val BUTTON_SHAPE = RoundedCornerShape(10.dp)
+private val STRIP_SHAPE = DefaultAppShapes.l
+private val BUTTON_SHAPE = DefaultAppShapes.m
 private val BUTTON_HEIGHT = 38.dp
 private const val HOVER_ALPHA = 0.06f
 private const val SELECTED_ALPHA = 0.14f

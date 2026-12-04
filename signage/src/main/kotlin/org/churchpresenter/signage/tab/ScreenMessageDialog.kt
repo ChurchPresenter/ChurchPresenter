@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,14 +28,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -75,6 +72,7 @@ import java.time.format.FormatStyle
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** How long a message stays: until cleared, a number of minutes, or (editing one) until it was due to end. */
 private sealed interface MessageLength {
@@ -118,7 +116,7 @@ internal fun ScreenMessageDialog(
             SignageDialogTitle(
                 stringResource(Res.string.signage_message_title),
                 stringResource(Res.string.signage_message_subtitle),
-                tint = with(MaterialTheme.colorScheme) { KindTint(primary.copy(alpha = ACCENT_WASH), primary) },
+                tint = with(AppTheme.colors) { KindTint(primary.copy(alpha = ACCENT_WASH), primary) },
                 icon = Icons.Filled.Campaign,
             )
         },
@@ -151,7 +149,7 @@ internal fun ScreenMessageDialog(
                     FieldCaption(stringResource(Res.string.signage_message_screens))
                     Column(
                         modifier = Modifier.fillMaxWidth()
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+                            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.l)
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                     ) {
                         screens.forEach { screen ->
@@ -239,20 +237,20 @@ private fun MessageStyle(
  */
 @Composable
 private fun MessagePreview(text: String, fullScreen: Boolean) {
-    val shape = RoundedCornerShape(9.dp)
+    val shape = AppTheme.shapes.m
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(
             modifier = Modifier.size(width = PREVIEW_WIDTH, height = PREVIEW_HEIGHT)
-                .border(3.dp, TV_BEZEL, shape)
+                .border(3.dp, AppTheme.colors.screen, shape)
                 .clip(shape)
-                .background(Brush.linearGradient(listOf(TV_TOP, TV_BOTTOM))),
+                .background(Brush.linearGradient(listOf(TvArt.TV_TOP, TvArt.TV_BOTTOM))),
         ) {
             if (fullScreen) {
-                Box(Modifier.fillMaxSize().background(TV_FULL), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxSize().background(TvArt.TV_FULL), contentAlignment = Alignment.Center) {
                     Text(
                         text,
-                        color = Color.White,
-                        fontSize = 13.sp,
+                        color = AppTheme.colors.shine,
+                        fontSize = AppTheme.typography.label.fontSize,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
                         maxLines = 4,
@@ -263,20 +261,21 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
             } else {
                 Text(
                     text,
-                    color = Color.White,
-                    fontSize = 9.5.sp,
+                    color = AppTheme.colors.shine,
+                    fontSize = AppTheme.typography.micro.fontSize,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().background(TV_BAND).padding(horizontal = 8.dp, vertical = 5.dp),
+                    modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(horizontal = 8.dp,
+                        vertical = 5.dp),
                 )
             }
         }
         Text(
             stringResource(Res.string.signage_message_preview),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.outline,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.outline,
         )
     }
 }
@@ -300,11 +299,11 @@ internal fun ActiveMessageCard(
     val until = message.untilMs?.let { stringResource(Res.string.signage_message_active_until, timeOf(it, zone)) }
     TintedBanner(
         icon = Icons.Filled.Campaign,
-        color = MaterialTheme.colorScheme.primary,
+        color = AppTheme.colors.primary,
         title = {
             Text(
                 message.text,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -351,8 +350,11 @@ private val PREVIEW_WIDTH = 196.dp
 private val PREVIEW_HEIGHT = 110.dp
 
 // A picture of a TV: its bezel and a dim picture, the same in either theme.
-private val TV_BEZEL = Color(0xFF0B0C0E)
-private val TV_TOP = Color(0xFF3A6AA0)
-private val TV_BOTTOM = Color(0xFF141D33)
-private val TV_FULL = Color(0xFF0E1013)
-private val TV_BAND = Color(0xFF2F6FD0)
+// A drawing of the player on its TV: the same in every theme.
+@Suppress("ThemeTokensOnly")
+private object TvArt {
+    val TV_TOP = Color(0xFF3A6AA0)
+    val TV_BOTTOM = Color(0xFF141D33)
+    val TV_FULL = Color(0xFF0E1013)
+    val TV_BAND = Color(0xFF2F6FD0)
+}

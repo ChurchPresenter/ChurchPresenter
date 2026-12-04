@@ -16,8 +16,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.songlibrary.menuMaxHeight
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A box that works out how tall a menu opened under it may be, and hands that to [content].
@@ -70,7 +71,7 @@ fun MenuAnchorBox(modifier: Modifier = Modifier, content: @Composable (menuMaxHe
  */
 @Composable
 fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Composable () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val scroll = rememberScrollState()
     Popup(
         onDismissRequest = onDismiss,
@@ -104,7 +105,7 @@ fun MenuDivider() {
         Modifier.fillMaxWidth()
             .padding(horizontal = 6.dp, vertical = 4.dp)
             .height(1.dp)
-            .background(MaterialTheme.colorScheme.outlineVariant)
+            .background(AppTheme.colors.outlineVariant)
     )
 }
 
@@ -121,12 +122,22 @@ internal const val SKELETON_HIGHLIGHT_ALPHA = 0.20f
 
 /** The type scale of the design: small, tight, and even down the table. */
 object LibraryType {
-    val title = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp)
-    val body = TextStyle(fontSize = 12.5.sp)
-    val bodyStrong = TextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-    val small = TextStyle(fontSize = 11.5.sp)
-    val button = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-    val columnHead = TextStyle(fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.9.sp)
+    val title: TextStyle
+        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.reading.fontSize,
+            fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp)
+    val body: TextStyle
+        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.caption.fontSize)
+    val bodyStrong: TextStyle
+        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.caption.fontSize,
+            fontWeight = FontWeight.SemiBold)
+    val small: TextStyle
+        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.captionSmall.fontSize)
+    val button: TextStyle
+        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.caption.fontSize,
+            fontWeight = FontWeight.SemiBold)
+    val columnHead: TextStyle
+        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.micro.fontSize,
+            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.9.sp)
 }
 
 /** Corner radii, control heights and the row height the whole table is built on. */
@@ -143,6 +154,6 @@ internal fun Hairline() {
     Box(
         Modifier.fillMaxWidth()
             .height(1.dp)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = HAIRLINE_ALPHA))
+            .background(AppTheme.colors.onSurface.copy(alpha = HAIRLINE_ALPHA))
     )
 }

@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,9 +24,9 @@ import org.churchpresenter.sharedui.presenter.overlapsOf
 import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import java.awt.Cursor
 import kotlin.math.abs
+import org.churchpresenter.theme.AppTheme
 
 private val BOX_HANDLE = 9.dp
 private const val BOX_PICKED_BORDER = 2
@@ -107,8 +106,8 @@ internal fun snapLines(others: List<TextBox>): Pair<List<Float>, List<Float>> {
  */
 @Composable
 internal fun BoxHandles(targets: BoxTargets, area: Rect, scale: Float) {
-    val colors = MaterialTheme.semantic
-    val error = MaterialTheme.colorScheme.error
+    val colors = AppTheme.colors
+    val error = AppTheme.colors.error
     val rects = targets.handles.map { it.box.rectIn(area) }
     // A page whose rows do not say which box they point at leaves the pick to the preview itself.
     var pickedHere by remember { mutableStateOf<String?>(null) }
@@ -180,7 +179,7 @@ private fun MovableBox(handle: BoxHandle, area: Rect, scale: Float, others: List
             Modifier
                 .offset(x.dp - BOX_HANDLE / 2, y.dp - BOX_HANDLE / 2)
                 .size(BOX_HANDLE)
-                .background(MaterialTheme.semantic.adjustAccent, AppShape(2.dp))
+                .background(AppTheme.colors.adjustAccent, AppShape(2.dp))
                 .pointerHoverIcon(PointerIcon(Cursor(gripCursor(grip))))
                 .adjustDrag(scale, onStart = { from = handle.box }, onDrag = { total ->
                     val move = percent(total)

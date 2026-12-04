@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -71,7 +70,7 @@ internal fun EditSongMetadata(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(AppTheme.colors.surfaceContainerLow)
             .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -80,8 +79,8 @@ internal fun EditSongMetadata(
         if (isDuplicate) {
             Text(
                 text = stringResource(Res.string.duplicate_song_error),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
+                color = AppTheme.colors.error,
+                style = AppTheme.typography.caption,
             )
         }
     }
@@ -196,12 +195,12 @@ private fun EditSongDetailsRow(state: EditSongState, tuning: EditSongTuning?) {
  * when a card puts its value next to an icon or a unit — sits visibly off the line they share.
  */
 @Composable
-internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = MaterialTheme.typography.bodyMedium.copy(
-    color = MaterialTheme.colorScheme.onSurface,
+internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = AppTheme.typography.body.copy(
+    color = AppTheme.colors.onSurface,
     // One size for every card, emphasis carried by the weight alone. The song title used to be set
     // two points larger, and it shares its row with up to three translation titles and the song
     // book -- five cards where there used to be three, and the largest text in the narrowest space.
-    fontSize = 13.5.sp,
+    fontSize = AppTheme.typography.body.fontSize,
     fontWeight = if (emphasis) FontWeight.SemiBold else FontWeight.Normal,
     lineHeight = 19.sp,
 )
@@ -211,10 +210,10 @@ internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = MaterialThe
 internal fun CardLabel(text: String) {
     Text(
         text = text.uppercase(),
-        fontSize = 9.5.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.Bold,
         letterSpacing = 1.0.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )
 }

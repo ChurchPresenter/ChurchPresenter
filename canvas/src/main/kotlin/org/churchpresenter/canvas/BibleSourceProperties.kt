@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -65,6 +64,7 @@ import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.previewLinesFrom
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 /** The font name needs the room; its size is three digits. */
@@ -110,8 +110,8 @@ internal fun BibleProperties(
 
     Text(
         stringResource(Res.string.canvas_source_bible),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
 
     if (bibleOptions.isNotEmpty()) {
@@ -152,8 +152,8 @@ internal fun BibleProperties(
         Column {
             Text(
                 stringResource(Res.string.canvas_align_horizontal),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant
             )
             HorizontalAlignmentButtons(
                 selectedAlignment = source.horizontalAlignment,
@@ -166,8 +166,8 @@ internal fun BibleProperties(
         Column {
             Text(
                 stringResource(Res.string.canvas_align_vertical),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant
             )
             VerticalAlignmentButtons(
                 selectedAlignment = source.verticalAlignment,
@@ -275,8 +275,8 @@ private fun BibleVersePicker(
     } else if (noBibleConfigured) {
         Text(
             stringResource(Res.string.bible_no_primary_title),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -318,8 +318,8 @@ private fun BibleVerseStyle(
 ) {
     Text(
         stringResource(Res.string.canvas_verse_style),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -394,8 +394,8 @@ private fun BibleVerseStyle(
 private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_reference_style),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionStrong,
+        color = AppTheme.colors.onSurfaceVariant
     )
     Row(
         modifier = Modifier.fillMaxWidth(),

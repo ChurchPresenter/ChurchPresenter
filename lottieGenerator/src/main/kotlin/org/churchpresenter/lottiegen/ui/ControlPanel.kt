@@ -38,6 +38,7 @@ import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.components.AccentButton
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
+import org.churchpresenter.theme.AppTheme
 
 /** The ranges every numeric field in this panel is clamped to. */
 internal const val MIN_CANVAS_PX = 100
@@ -101,7 +102,7 @@ private fun PanelHeader() {
         Text(
             Strings.appTitle,
             modifier = Modifier.weight(1f),
-            fontSize = 14.sp,
+            fontSize = AppTheme.typography.subtitle.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.21).sp,
             color = Tokens.TitleText,
@@ -157,13 +158,14 @@ fun ControlPanel(
             onDismissRequest = { showBatchImport = false; batchImportText = "" },
             title = { Text(
                 Strings.batchImportTitle,
-                fontSize = 15.sp,
+                fontSize = AppTheme.typography.title.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = Tokens.TitleText,
             ) },
             text = {
                 Column {
-                    Text(Strings.batchImportHint, fontSize = 12.sp, color = Tokens.LabelText)
+                    Text(Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
+                        color = Tokens.LabelText)
                     Spacer(Modifier.height(8.dp))
                     LottieTextField(
                         value = batchImportText,

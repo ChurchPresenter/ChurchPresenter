@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +25,7 @@ import org.churchpresenter.strings.generated.resources.hide_from_slideshow
 import org.churchpresenter.strings.generated.resources.show_in_slideshow
 import org.churchpresenter.strings.generated.resources.slideshow_hidden
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Test handle for a tile's hide/show button: this plus the tile's position. */
 const val SLIDESHOW_HIDE_TOGGLE_TAG = "slideshow_hide_toggle_"
@@ -41,7 +41,7 @@ const val HIDDEN_TILE_ALPHA = 0.3f
 fun HiddenBadge(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
-            .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.extraSmall)
+            .background(AppTheme.colors.errorContainer, AppTheme.shapes.xs)
             .padding(horizontal = 6.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -50,12 +50,12 @@ fun HiddenBadge(modifier: Modifier = Modifier) {
             Icons.Filled.VisibilityOff,
             contentDescription = null,
             modifier = Modifier.size(12.dp),
-            tint = MaterialTheme.colorScheme.onErrorContainer,
+            tint = AppTheme.colors.onErrorContainer,
         )
         Text(
             stringResource(Res.string.slideshow_hidden),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onErrorContainer,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onErrorContainer,
         )
     }
 }

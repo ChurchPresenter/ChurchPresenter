@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -38,6 +35,7 @@ import org.jetbrains.skia.Image as SkiaImage
 import java.util.Base64
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A small picture of what a screen shows, as it last sent one; black with [placeholder] until the
@@ -50,7 +48,7 @@ internal fun PreviewThumbnail(
     placeholder: String = stringResource(Res.string.signage_no_preview),
     onOpen: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(6.dp)
+    val shape = AppTheme.shapes.s
     val bitmap = rememberPreview(preview)
     val description = stringResource(Res.string.signage_preview)
     Box(
@@ -58,7 +56,7 @@ internal fun PreviewThumbnail(
             .keyboardFocusRing(shape)
             .clip(shape)
             // The TV's own black, in either theme: this is a picture of the screen.
-            .background(Color.Black)
+            .background(AppTheme.colors.projector)
             .clickable(enabled = bitmap != null, onClickLabel = description, onClick = onOpen),
         contentAlignment = Alignment.Center,
     ) {
@@ -72,8 +70,8 @@ internal fun PreviewThumbnail(
         } else {
             Text(
                 placeholder,
-                style = MaterialTheme.typography.labelSmall,
-                color = Color.White.copy(alpha = NO_PREVIEW_ALPHA),
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.shine.copy(alpha = NO_PREVIEW_ALPHA),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(8.dp),
             )
@@ -101,7 +99,8 @@ internal fun LargePreviewDialog(screenName: String, preview: PlayerMessage.Previ
         title = { Text(stringResource(Res.string.signage_preview_large, screenName)) },
         text = {
             Box(
-                modifier = Modifier.widthIn(max = LARGE_WIDTH.dp).aspectRatio(TV_ASPECT).background(Color.Black),
+                modifier = Modifier.widthIn(max = LARGE_WIDTH.dp).aspectRatio(TV_ASPECT)
+                    .background(AppTheme.colors.projector),
                 contentAlignment = Alignment.Center,
             ) {
                 if (bitmap != null) {

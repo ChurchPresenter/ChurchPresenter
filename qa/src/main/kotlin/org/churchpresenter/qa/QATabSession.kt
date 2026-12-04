@@ -10,14 +10,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.strings.generated.resources.qa_session_running
-import org.churchpresenter.theme.semantic
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,6 +49,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_refresh
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import org.churchpresenter.theme.AppTheme
 
 // Naming, resuming and the absence of a session -- the tab's pieces that deal in sessions.
 
@@ -138,16 +137,16 @@ internal fun QATabScope.NewSessionDialog() {
 internal fun RunningSessionChip(name: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
-            .background(MaterialTheme.semantic.successContainer, AppShape(8.dp))
+            .background(AppTheme.colors.successContainer, AppShape(8.dp))
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(8.dp).background(MaterialTheme.semantic.success, CircleShape))
+        Box(Modifier.size(8.dp).background(AppTheme.colors.success, CircleShape))
         Spacer(Modifier.width(6.dp))
         Text(
             stringResource(Res.string.qa_session_running, name),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.semantic.onSuccessContainer,
+            style = AppTheme.typography.subtitle,
+            color = AppTheme.colors.onSuccessContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

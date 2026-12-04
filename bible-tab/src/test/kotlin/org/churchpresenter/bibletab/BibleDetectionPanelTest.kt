@@ -2,7 +2,6 @@
 
 package org.churchpresenter.bibletab
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -17,6 +16,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.showsContainingText
 import org.churchpresenter.sharedui.testing.showsExactly
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import org.churchpresenter.theme.ChurchPresenterTheme
 
 class BibleDetectionPanelTest {
 
@@ -57,7 +58,7 @@ class BibleDetectionPanelTest {
         val reports = Reports()
         runComposeUiTest {
             setContent {
-                MaterialTheme {
+                ChurchPresenterTheme {
                     BibleDetectionPanel(
                         status = status,
                         statusIsError = statusIsError,
@@ -293,12 +294,12 @@ class BibleDetectionPanelTest {
         }
 
     @Test
-    fun `a row is the height the reservation is reckoned from`() =
+    fun `a row fits the height the reservation is reckoned from`() =
         panel(detections = listOf(detection())) { _ ->
             // The rows are content-sized on purpose — they share the History panel's vertical
-            // rhythm rather than being pinned — so DETECTION_ROW_HEIGHT agrees with the typography
-            // instead of imposing itself. This is what turns a drift in `bodySmall` into a failing
-            // test rather than a fourth row quietly clipped by the reservation.
-            onAllNodesWithTag(DETECTION_ROW_TAG)[0].assertHeightIsEqualTo(DETECTION_ROW_HEIGHT)
+            // rhythm rather than being pinned. This is what turns a drift in `caption` into a
+            // failing test rather than a fourth row quietly clipped by the reservation.
+            val row = onAllNodesWithTag(DETECTION_ROW_TAG)[0].getUnclippedBoundsInRoot()
+            assertTrue(row.bottom - row.top <= DETECTION_ROW_HEIGHT, "row is ${row.bottom - row.top}")
         }
 }

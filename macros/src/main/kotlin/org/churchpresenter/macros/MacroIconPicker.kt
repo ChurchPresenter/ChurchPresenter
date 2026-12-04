@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.ExpandMore
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,7 +40,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.strings.generated.resources.Res
@@ -51,6 +49,7 @@ import org.churchpresenter.strings.generated.resources.macro_builder_no_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_search_icons
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The macro's icon: a button showing the one chosen, opening a searchable grid of every outlined
@@ -130,8 +129,8 @@ private fun IconGrid(current: String, onPick: (String) -> Unit) {
         }
         Text(
             stringResource(Res.string.macro_builder_icon_count, names.size),
-            fontSize = 10.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = AppTheme.typography.overline.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

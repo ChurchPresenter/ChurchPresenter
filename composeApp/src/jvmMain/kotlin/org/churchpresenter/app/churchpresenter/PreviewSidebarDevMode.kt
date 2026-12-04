@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.dialogs.LiveTool
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,7 +26,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -37,6 +35,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.Macro
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The features that are built but not ready for production, together in one outlined box headed
@@ -46,7 +45,7 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
-    val dash = MaterialTheme.colorScheme.outlineVariant
+    val dash = AppTheme.colors.outlineVariant
     BoxWithConstraints(
         modifier = Modifier
             .drawBehind {
@@ -66,10 +65,10 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 stringResource(Res.string.dev_mode_only).uppercase(),
-                fontSize = 10.5.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.11.em,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             CompositionLocalProvider(LocalLiveToolLabels provides wide) {
                 FlowRow(

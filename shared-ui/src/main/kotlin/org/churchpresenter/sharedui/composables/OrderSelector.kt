@@ -23,7 +23,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +38,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -63,6 +61,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val ORDER_MENU_MAX_HEIGHT = 560.dp
 
@@ -142,12 +141,12 @@ fun OrderSelector(
             ) {
                 Text(
                     text = primaryName,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        fontSize = 12.sp,
+                    style = AppTheme.typography.caption.copy(
+                        fontSize = AppTheme.typography.caption.fontSize,
                         lineHeight = 13.sp,
                         fontWeight = FontWeight.SemiBold
                     ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -155,10 +154,10 @@ fun OrderSelector(
                 if (extraCount > 0) {
                     Text(
                         text = stringResource(Res.string.bible_translation_order_more, extraCount),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier
-                            .background(MaterialTheme.colorScheme.surface, AppShape(5.dp))
+                            .background(AppTheme.colors.surface, AppShape(5.dp))
                             .padding(horizontal = 6.dp),
                     )
                 }
@@ -198,16 +197,16 @@ private fun OrderPanel(
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
             Text(
                 text = stringResource(Res.string.bible_translation_order_panel_title),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.subtitle,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
 
         val rowHeightPx = with(LocalDensity.current) { TRANSLATION_ORDER_ROW_HEIGHT.toPx() }
         val entriesState = rememberUpdatedState(entries)
@@ -244,7 +243,7 @@ private fun OrderPanel(
             }
         }
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -254,19 +253,19 @@ private fun OrderPanel(
                 imageVector = Icons.Filled.Info,
                 contentDescription = null,
                 modifier = Modifier.size(12.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Column {
                 Text(
                     text = stringResource(Res.string.bible_translation_order_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                 )
                 listOfNotNull(rename?.hint, shown?.hint).forEach { hint ->
                     Text(
                         text = hint,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                     )
                 }
             }
@@ -321,7 +320,7 @@ private fun OrderRow(
             .graphicsLayer { translationY = if (drag.key == entry.key) drag.offsetY else 0f }
             .background(
                 if (isPrimary) {
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
+                    AppTheme.colors.primaryContainer.copy(alpha = 0.28f)
                 } else {
                     Color.Transparent
                 },
@@ -329,7 +328,7 @@ private fun OrderRow(
             )
             .border(
                 1.dp,
-                if (isPrimary) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f) else Color.Transparent,
+                if (isPrimary) AppTheme.colors.primary.copy(alpha = 0.35f) else Color.Transparent,
                 AppShape(9.dp),
             )
             .padding(horizontal = 8.dp, vertical = 6.dp),
@@ -339,7 +338,7 @@ private fun OrderRow(
         Icon(
             painter = painterResource(IconRes.drawable.ic_drag_dots),
             contentDescription = stringResource(Res.string.drag_to_reorder_translation),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+            tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f),
             modifier = Modifier
                 .size(width = 4.dp, height = 16.dp)
                 .pointerHoverIcon(PointerIcon.Hand)
@@ -353,10 +352,10 @@ private fun OrderRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                val nameStyle = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 13.sp,
+                val nameStyle = AppTheme.typography.body.copy(
+                    fontSize = AppTheme.typography.label.fontSize,
                     fontWeight = if (isPrimary) FontWeight.SemiBold else FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                 )
                 if (rename != null) {
                     OrderNameField(entry, rename, Modifier.weight(1f))
@@ -373,8 +372,8 @@ private fun OrderRow(
             if (entry.detail.isNotEmpty()) {
                 Text(
                     text = entry.detail,
-                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                     maxLines = 1,
                 )
             }
@@ -406,9 +405,9 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
             .size(22.dp)
             .background(
                 if (isPrimary) {
-                    MaterialTheme.colorScheme.primary
+                    AppTheme.colors.primary
                 } else {
-                    MaterialTheme.colorScheme.surfaceVariant
+                    AppTheme.colors.surfaceVariant
                 },
                 AppShape(7.dp),
             ),
@@ -416,12 +415,12 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
     ) {
         Text(
             text = "${index + 1}",
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Bold,
             color = if (isPrimary) {
-                MaterialTheme.colorScheme.onPrimary
+                AppTheme.colors.onPrimary
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                AppTheme.colors.onSurfaceVariant
             },
         )
     }

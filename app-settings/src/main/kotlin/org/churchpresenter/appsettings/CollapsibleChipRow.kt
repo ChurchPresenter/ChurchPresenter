@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +23,6 @@ import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -38,6 +36,7 @@ import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A folder's detected files, kept to one line: [lead], as many [chips] as fit, then a "N more"
@@ -152,14 +151,14 @@ private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
+            color = AppTheme.colors.primary,
         )
         Icon(
             painter = painterResource(if (expanded) IconRes.drawable.ic_arrow_up else IconRes.drawable.ic_arrow_down),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = AppTheme.colors.primary,
             modifier = Modifier.padding(start = 3.dp).size(12.dp),
         )
     }
@@ -170,14 +169,14 @@ private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
 internal fun DetectedChip(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.labelSmall,
-        fontFamily = FontFamily.Monospace,
-        color = MaterialTheme.colorScheme.onSurface,
+        style = AppTheme.typography.captionSmall,
+        fontFamily = AppTheme.typography.code.fontFamily,
+        color = AppTheme.colors.onSurface,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .clip(AppShape(6.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .background(AppTheme.colors.surfaceContainerHighest)
             .padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }

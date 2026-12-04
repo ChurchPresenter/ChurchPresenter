@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +45,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -56,6 +54,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.theme.AppTheme
 
 internal val CardShape = AppShape(10.dp)
 internal val FieldShape = AppShape(8.dp)
@@ -72,16 +71,16 @@ fun SourceInitialsTile(initials: String, selected: Boolean, size: Dp) {
             .size(size)
             .clip(TileShape)
             .background(
-                if (selected) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerHighest
+                if (selected) AppTheme.colors.primaryContainer
+                else AppTheme.colors.surfaceContainerHighest
             ),
         contentAlignment = Alignment.Center
     ) {
         Text(
             initials,
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
-            else MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+            color = if (selected) AppTheme.colors.onPrimaryContainer
+            else AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -96,10 +95,10 @@ fun RailGroupLabel(label: String) {
     ) {
         Text(
             label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
-        Box(Modifier.weight(1f).height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(Modifier.weight(1f).height(1.dp).background(AppTheme.colors.outlineVariant))
     }
 }
 
@@ -111,10 +110,10 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(38.dp)
             .clip(FieldShape)
-            .background(if (selected) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
+            .background(if (selected) AppTheme.colors.surfaceContainerHigh else Color.Transparent)
             .border(
                 1.dp,
-                if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                if (selected) AppTheme.colors.primary else Color.Transparent,
                 FieldShape
             )
             .clickable(onClick = onClick)
@@ -125,18 +124,18 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
         SourceInitialsTile(source.initials, selected, 25.dp)
         Text(
             source.name,
-            style = MaterialTheme.typography.bodySmall.copy(
+            style = AppTheme.typography.caption.copy(
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
             ),
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
         Text(
             source.ext,
-            style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -149,12 +148,12 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
  */
 @Composable
 fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit) {
-    val indicator = MaterialTheme.colorScheme.primary
+    val indicator = AppTheme.colors.primary
     Column {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .background(AppTheme.colors.surfaceContainerLow)
                 .padding(horizontal = 6.dp)
         ) {
             tabs.forEachIndexed { index, title ->
@@ -179,17 +178,17 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
                 ) {
                     Text(
                         title,
-                        style = MaterialTheme.typography.bodySmall.copy(
+                        style = AppTheme.typography.caption.copy(
                             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                         ),
-                        color = if (selected) MaterialTheme.colorScheme.onSurface
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (selected) AppTheme.colors.onSurface
+                        else AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(AppTheme.colors.outlineVariant))
     }
 }
 
@@ -203,25 +202,25 @@ fun RequestFormatNote() {
         modifier = Modifier
             .fillMaxWidth()
             .clip(FieldShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, FieldShape)
+            .background(AppTheme.colors.surfaceContainerHigh)
+            .border(1.dp, AppTheme.colors.outlineVariant, FieldShape)
             .padding(horizontal = 11.dp, vertical = 10.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Icon(
                 Icons.Default.Info, null, Modifier.size(13.dp),
-                tint = MaterialTheme.colorScheme.primary
+                tint = AppTheme.colors.primary
             )
             Text(
                 Strings.requestFormatTitle,
-                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold)
+                style = AppTheme.typography.caption.copy(fontWeight = FontWeight.SemiBold)
             )
         }
         Spacer(Modifier.height(5.dp))
         Text(
             Strings.requestFormatBody,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }
@@ -231,15 +230,15 @@ fun RequestFormatNote() {
 fun ExtensionBadge(text: String, emphasized: Boolean = false) {
     Panel(
         shape = AppShape(5.dp),
-        color = if (emphasized) MaterialTheme.colorScheme.primaryContainer
-        else MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = if (emphasized) AppTheme.colors.primaryContainer
+        else AppTheme.colors.surfaceContainerHigh,
         border = null
     ) {
         Text(
             text,
-            style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-            color = if (emphasized) MaterialTheme.colorScheme.onPrimaryContainer
-            else MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
+            color = if (emphasized) AppTheme.colors.onPrimaryContainer
+            else AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
         )
     }
@@ -258,30 +257,30 @@ fun StepHeader(index: Int, complete: Boolean, label: String, hint: String = "") 
                 .size(18.dp)
                 .clip(CircleShape)
                 .background(
-                    if (complete) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.surfaceContainerHighest
+                    if (complete) AppTheme.colors.primary
+                    else AppTheme.colors.surfaceContainerHighest
                 ),
             contentAlignment = Alignment.Center
         ) {
             if (complete) {
                 Icon(
                     Icons.Default.Check, null, Modifier.size(12.dp),
-                    tint = MaterialTheme.colorScheme.onPrimary
+                    tint = AppTheme.colors.onPrimary
                 )
             } else {
                 Text(
                     index.toString(),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
         }
         Text(
             label,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+            style = AppTheme.typography.body.copy(fontWeight = FontWeight.SemiBold)
         )
         if (hint.isNotEmpty()) {
-            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         }
     }
 }
@@ -312,22 +311,22 @@ fun FileDropZone(
         modifier = Modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .dashedOutline(MaterialTheme.colorScheme.outlineVariant, 10.dp)
+            .background(AppTheme.colors.surfaceContainerLow)
+            .dashedOutline(AppTheme.colors.outlineVariant, 10.dp)
             .padding(vertical = 24.dp, horizontal = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Icon(
             Icons.Default.Folder, null, Modifier.size(26.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            tint = AppTheme.colors.onSurfaceVariant
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(prompt, style = MaterialTheme.typography.bodyMedium)
+            Text(prompt, style = AppTheme.typography.body)
             Text(
                 accepts,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions)
@@ -346,8 +345,8 @@ fun SelectedFilesCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
+            .background(AppTheme.colors.surfaceContainer)
+            .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
@@ -355,11 +354,11 @@ fun SelectedFilesCard(
             horizontalArrangement = Arrangement.spacedBy(9.dp)
         ) {
             Box(
-                Modifier.size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary)
+                Modifier.size(7.dp).clip(CircleShape).background(AppTheme.colors.primary)
             )
             Text(
                 summary,
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -377,7 +376,7 @@ fun SelectedFilesCard(
                 intent = ButtonIntent.Neutral,
             )
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(AppTheme.colors.outlineVariant))
         LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(6.dp)) {
             items(entries.size) { index ->
                 val entry = entries[index]
@@ -388,20 +387,20 @@ fun SelectedFilesCard(
                 ) {
                     Icon(
                         Icons.AutoMirrored.Filled.InsertDriveFile, null, Modifier.size(11.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = AppTheme.colors.onSurfaceVariant
                     )
                     Text(
                         entry.name,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
                     Text(
                         entry.meta,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
             }
@@ -427,11 +426,11 @@ fun DestinationRow(
                     .weight(1f)
                     .height(34.dp)
                     .clip(FieldShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .background(AppTheme.colors.surfaceContainerHigh)
                     .border(
                         1.dp,
-                        if (warning != null) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.outlineVariant,
+                        if (warning != null) AppTheme.colors.error
+                        else AppTheme.colors.outlineVariant,
                         FieldShape
                     )
                     .padding(horizontal = 11.dp),
@@ -440,14 +439,14 @@ fun DestinationRow(
             ) {
                 Icon(
                     Icons.Default.Folder, null, Modifier.size(14.dp),
-                    tint = if (chosen) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = if (chosen) AppTheme.colors.primary
+                    else AppTheme.colors.onSurfaceVariant
                 )
                 Text(
                     path,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (chosen) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = if (chosen) AppTheme.colors.onSurface
+                    else AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -467,9 +466,9 @@ fun DestinationRow(
             ) {
                 Icon(
                     Icons.Default.Warning, null, Modifier.size(12.dp),
-                    tint = MaterialTheme.colorScheme.error
+                    tint = AppTheme.colors.error
                 )
-                Text(warning, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                Text(warning, style = AppTheme.typography.caption, color = AppTheme.colors.error)
             }
         }
     }
@@ -486,18 +485,18 @@ fun SectionCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
+            .background(AppTheme.colors.surfaceContainerLow)
+            .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(36.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                .background(AppTheme.colors.surfaceContainerHigh),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Flush against the card edge, as a left border rather than an inset stripe.
-            Box(Modifier.width(3.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary))
+            Box(Modifier.width(3.dp).fillMaxHeight().background(AppTheme.colors.primary))
             Row(
                 modifier = Modifier.weight(1f).padding(horizontal = 13.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -505,22 +504,22 @@ fun SectionCard(
             ) {
                 Text(
                     title,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = AppTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 // Takes the slack so the title keeps its natural width instead of stretching.
                 Text(
                     subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(AppTheme.colors.outlineVariant))
         Column(
             modifier = Modifier.padding(13.dp),
             verticalArrangement = Arrangement.spacedBy(11.dp),
@@ -564,19 +563,19 @@ fun DoneChip(label: String) {
         modifier = Modifier
             .height(30.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer)
+            .background(AppTheme.colors.primaryContainer)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
     ) {
         Icon(
             Icons.Default.CheckCircle, null, Modifier.size(13.dp),
-            tint = MaterialTheme.colorScheme.onPrimaryContainer
+            tint = AppTheme.colors.onPrimaryContainer
         )
         Text(
             label,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onPrimaryContainer
         )
     }
 }
@@ -593,19 +592,19 @@ fun EmptyStatePanel(icon: ImageVector, message: String, modifier: Modifier = Mod
                 modifier = Modifier
                     .size(46.dp)
                     .clip(AppShape(13.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(13.dp)),
+                    .background(AppTheme.colors.surfaceContainerHigh)
+                    .border(1.dp, AppTheme.colors.outlineVariant, AppShape(13.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     icon, null, Modifier.size(22.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = AppTheme.colors.onSurfaceVariant
                 )
             }
             Text(
                 message,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant
             )
         }
     }
@@ -618,33 +617,33 @@ fun RenameExampleCard(before: String, after: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
+            .background(AppTheme.colors.surfaceContainerLow)
+            .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
             .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
         Text(
             Strings.exampleLabel.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant
         )
         Spacer(Modifier.height(9.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
             Text(
                 before,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.caption.copy(
+                    fontFamily = AppTheme.typography.code.fontFamily,
                     textDecoration = TextDecoration.LineThrough
                 ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant
             )
             Icon(
                 Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(12.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = AppTheme.colors.onSurfaceVariant
             )
             Text(
                 after,
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                color = AppTheme.colors.primary
             )
         }
     }

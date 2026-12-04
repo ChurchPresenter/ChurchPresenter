@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +45,7 @@ import org.churchpresenter.strings.generated.resources.helper_ok
 import org.churchpresenter.strings.generated.resources.helper_open_projection
 import org.churchpresenter.strings.generated.resources.helper_display_title
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Display setup, step by step inside the bubble: find the screens, pick the one the congregation
@@ -101,12 +101,12 @@ internal fun DisplaySetupPanel(state: HelperState, screens: List<HelperScreen>, 
 private fun ScreenCard(screen: HelperScreen, onClick: () -> Unit) {
     Panel(
         onClick = onClick,
-        shape = MaterialTheme.shapes.medium,
+        shape = AppTheme.shapes.l,
         modifier = Modifier.fillMaxWidth().testTag("helper.screen.${screen.index}"),
         border = if (screen.isAudience) {
-            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+            BorderStroke(2.dp, AppTheme.colors.primary)
         } else {
-            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            BorderStroke(1.dp, AppTheme.colors.outlineVariant)
         },
     ) {
         Row(
@@ -116,12 +116,12 @@ private fun ScreenCard(screen: HelperScreen, onClick: () -> Unit) {
         ) {
             Icon(Icons.Filled.Tv, contentDescription = null)
             Column(Modifier.weight(1f)) {
-                Text(screen.screenLabel().resolve(), style = MaterialTheme.typography.bodyMedium)
+                Text(screen.screenLabel().resolve(), style = AppTheme.typography.body)
                 if (screen.isAudience) {
                     Text(
                         stringResource(Res.string.helper_display_in_use),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.primary,
                     )
                 }
             }

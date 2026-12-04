@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,9 +50,9 @@ import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.churchpresenter.sharedui.utils.FontCategory
 import org.churchpresenter.sharedui.utils.FontFace
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The panel is a fixed slab: the names it lists are long and must not resize as they are filtered. */
 internal val FONT_PANEL_WIDTH = 378.dp
@@ -90,7 +89,7 @@ internal fun FontGroupHeader(header: FontRow.Header) {
     ) {
         Text(
             text = groupLabel(header.kind).uppercase(),
-            fontSize = 9.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             lineHeight = 10.sp,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.sp,
@@ -101,14 +100,14 @@ internal fun FontGroupHeader(header: FontRow.Header) {
             Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(MaterialTheme.colorScheme.outlineVariant),
+                .background(AppTheme.colors.outlineVariant),
         )
         Spacer(Modifier.width(6.dp))
         Text(
             text = header.count.toString(),
-            fontSize = 9.5.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             lineHeight = 10.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
 }
@@ -146,21 +145,21 @@ internal fun FontFamilyRow(
                     painter = painterResource(IconRes.drawable.ic_check),
                     contentDescription = null,
                     modifier = Modifier.size(10.dp),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = AppTheme.colors.primary,
                 )
             }
         }
         Spacer(Modifier.width(8.dp))
         Text(
             text = face.name,
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 13.sp,
+            style = AppTheme.typography.caption.copy(
+                fontSize = AppTheme.typography.label.fontSize,
                 fontFamily = LocalFontPreviewFace.current(face.name),
             ),
             color = if (selected || highlighted) {
-                MaterialTheme.colorScheme.onSurface
+                AppTheme.colors.onSurface
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                AppTheme.colors.onSurfaceVariant
             },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -169,9 +168,9 @@ internal fun FontFamilyRow(
         Spacer(Modifier.width(6.dp))
         Text(
             text = categoryLabel(face.category),
-            fontSize = 9.5.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             lineHeight = 10.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             // Wide enough for the translated terms: "Bezszeryfowa", "Моноширинный", "Schreefloos"
             // all run past what the English "Sans" needs.
@@ -182,8 +181,8 @@ internal fun FontFamilyRow(
 
 @Composable
 private fun rowBackground(selected: Boolean, highlighted: Boolean): Color = when {
-    highlighted -> MaterialTheme.colorScheme.surfaceVariant
-    selected -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+    highlighted -> AppTheme.colors.surfaceVariant
+    selected -> AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
     else -> Color.Transparent
 }
 
@@ -212,25 +211,25 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(AppTheme.colors.surfaceContainerLow)
             .padding(horizontal = 11.dp, vertical = 9.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(Res.string.preview).uppercase(),
-                fontSize = 9.sp,
+                fontSize = AppTheme.typography.micro.fontSize,
                 lineHeight = 10.sp,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 1.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = face.name,
-                fontSize = 10.5.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 lineHeight = 11.sp,
                 fontFamily = family,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -239,8 +238,8 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color.Black, AppShape(6.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp))
+                .background(AppTheme.colors.projector, AppShape(6.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp))
                 .padding(horizontal = 11.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -250,10 +249,12 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
                 val drawable = measured && missingScripts(line, face).isEmpty()
                 Text(
                     text = line,
-                    fontSize = 15.sp,
+                    fontSize = AppTheme.typography.title.fontSize,
                     lineHeight = 19.sp,
                     fontFamily = if (drawable || !measured) family else null,
-                    color = if (drawable || !measured) Color.White else Color.White.copy(alpha = 0.45f),
+                    color = AppTheme.colors.shine.let {
+                        if (drawable || !measured) it else it.copy(alpha = 0.45f)
+                    },
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -268,7 +269,7 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
 
 @Composable
 private fun FontScriptWarning(name: String, script: PreviewScript) {
-    val semantic = MaterialTheme.semantic
+    val semantic = AppTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -289,7 +290,7 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
                 PreviewScript.CYRILLIC -> stringResource(Res.string.font_warning_no_cyrillic, name)
                 PreviewScript.HEBREW -> stringResource(Res.string.font_warning_no_hebrew, name)
             },
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 15.sp,
             color = semantic.onWarningContainer,
         )
@@ -302,15 +303,15 @@ internal fun FontPickerFooter(note: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(AppTheme.colors.surfaceContainerLow)
             .padding(horizontal = 11.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = note,
-            fontSize = 9.5.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             lineHeight = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -318,9 +319,9 @@ internal fun FontPickerFooter(note: String) {
         Spacer(Modifier.width(9.dp))
         Text(
             text = stringResource(Res.string.font_picker_keys),
-            fontSize = 9.5.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             lineHeight = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.55f),
             maxLines = 1,
         )
     }

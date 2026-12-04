@@ -29,7 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -67,6 +66,7 @@ import java.io.File
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 private const val THUMB_ASPECT_W = 4f
 private const val THUMB_ASPECT_H = 3f
@@ -208,12 +208,12 @@ internal fun LocalLibraryDialogContent(
     val gridState = rememberLazyGridState()
     val coroutineScope = rememberCoroutineScope()
 
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
             Text(
                 text = stringResource(titleRes),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onSurface
+                style = AppTheme.typography.headline,
+                color = AppTheme.colors.onSurface
             )
             Spacer(Modifier.height(12.dp))
             HorizontalDivider()
@@ -232,7 +232,7 @@ internal fun LocalLibraryDialogContent(
                     Text(
                         text = stringResource(Res.string.stock_library_empty),
                         modifier = Modifier.align(Alignment.Center),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
                     )
                 } else {
                     LazyVerticalGrid(
@@ -311,7 +311,7 @@ private fun LibraryThumbnail(
         modifier = Modifier
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
             .clip(AppShape(6.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .clickable(onClick = onClick)
     ) {
         when {
@@ -324,12 +324,12 @@ private fun LibraryThumbnail(
                         imageVector = Icons.Default.Movie,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = AppTheme.colors.onSurfaceVariant
                     )
                     Text(
                         text = entry.name,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )

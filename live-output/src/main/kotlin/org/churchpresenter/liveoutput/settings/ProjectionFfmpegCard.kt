@@ -4,7 +4,6 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,6 +43,7 @@ import kotlin.io.path.absolutePathString
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** Where an operator who wants their own build gets one. Only shown when we could not find any. */
 internal const val FFMPEG_DOWNLOAD_URL = "https://ffmpeg.org/download.html"
@@ -121,8 +121,8 @@ internal fun FfmpegCard(
         )
         Text(
             text = stringResource(Res.string.ffmpeg_path_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -134,12 +134,12 @@ private fun FfmpegStatusMessage(status: FfmpegStatus?) {
     when {
         status.available && status.bundled -> Text(
             text = stringResource(Res.string.ffmpeg_bundled_ready),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
         )
 
         status.available -> Text(
             text = stringResource(Res.string.ffmpeg_ready, status.path),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -147,13 +147,13 @@ private fun FfmpegStatusMessage(status: FfmpegStatus?) {
         else -> {
             Text(
                 text = stringResource(Res.string.ffmpeg_missing_title),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.error,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.error,
             )
             Text(
                 text = stringResource(Res.string.ffmpeg_missing_help),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }

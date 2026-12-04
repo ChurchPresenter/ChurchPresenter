@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
@@ -28,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongField
 import org.churchpresenter.songlibrary.SongLibraryState
+import org.churchpresenter.theme.AppTheme
 
 /**
  * What the table shows while the folder is still being read.
@@ -72,7 +72,7 @@ private fun SkeletonRow(
     scroll: ScrollState,
     row: Int,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     // Every bar is told where it sits across the table, so the highlight crosses the whole row as
     // one sweep rather than restarting inside each cell.
     val scrollingStart = TICK_WIDTH + PROBLEM_WIDTH + columnsWidth(frozen)
@@ -123,7 +123,7 @@ private fun SkeletonCells(fields: List<SongField>, sweep: SkeletonSweep, start: 
 /** One bar, filled with the moving gradient. [xOffset] is where it starts across the table. */
 @Composable
 private fun SkeletonBar(barWidth: Dp, sweep: SkeletonSweep, xOffset: Dp) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Box(
         Modifier.width(barWidth)
             .height(SKELETON_BAR_HEIGHT)

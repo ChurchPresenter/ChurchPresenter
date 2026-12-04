@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,7 +30,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -64,6 +62,7 @@ import java.time.LocalTime
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** How many pictures or slides a preview shows -- the first ten, and it says so. */
 const val PREVIEW_CAP: Int = 10
@@ -75,7 +74,6 @@ internal val THUMB_WIDTH = 96.dp
 internal val THUMB_HEIGHT = 54.dp
 private val VIDEO_WIDTH = 240.dp
 private val VIDEO_HEIGHT = 135.dp
-private val TIMER_READOUT_SIZE = 34.sp
 private const val SECONDS_PER_MINUTE = 60
 private const val SECONDS_PER_HOUR = 3600
 private const val MAX_HOUR = 23
@@ -207,10 +205,10 @@ private fun TimerPreview(item: ScheduleItem.AnnouncementItem, now: LocalTime = L
             item.timerHours * SECONDS_PER_HOUR + item.timerMinutes * SECONDS_PER_MINUTE + item.timerSeconds
         )
     }
-    PreviewFrame(background = Color.Black) {
+    PreviewFrame(background = AppTheme.colors.projector) {
         Text(
             text = readout,
-            style = MaterialTheme.typography.displaySmall.copy(fontSize = TIMER_READOUT_SIZE),
+            style = AppTheme.typography.display,
             fontWeight = FontWeight.Bold,
             color = parseHex(item.timerTextColor),
             maxLines = 1,
@@ -281,7 +279,7 @@ private fun VideoPreview(item: ScheduleItem.MediaItem, sources: PreviewSources) 
 /** The 16:9 box a video, a scene or a timer is drawn in. */
 @Composable
 private fun PreviewFrame(background: Color? = null, content: @Composable () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Box(
         Modifier
             .size(VIDEO_WIDTH, VIDEO_HEIGHT)
@@ -297,7 +295,7 @@ private fun PreviewFrame(background: Color? = null, content: @Composable () -> U
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ThumbnailStrip(thumbs: List<ImageBitmap>) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         thumbs.forEach { bitmap ->
             Image(
@@ -318,8 +316,8 @@ private fun ThumbnailStrip(thumbs: List<ImageBitmap>) {
 private fun Caption(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 2,
     )
 }

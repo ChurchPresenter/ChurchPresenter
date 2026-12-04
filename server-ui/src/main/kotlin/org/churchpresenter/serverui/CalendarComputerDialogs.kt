@@ -21,7 +21,6 @@ import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
@@ -34,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -85,7 +83,6 @@ import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
@@ -124,7 +121,7 @@ fun AddComputerContent(
     Column {
         DialogHeader(
             icon = Icons.Outlined.Computer,
-            tint = MaterialTheme.semantic.contentSongs,
+            tint = AppTheme.colors.song,
             title = stringResource(Res.string.calendar_computer_add_title),
             subtitle = stringResource(
                 if (ready == null) {
@@ -168,7 +165,7 @@ private fun AddComputerForm(
             value = CalendarSyncSettings.ROLE_FOLLOWER,
             selected = role,
             icon = Icons.Outlined.Edit,
-            tint = MaterialTheme.semantic.info,
+            tint = AppTheme.colors.info,
             label = Res.string.calendar_computer_add_follower,
             hint = Res.string.calendar_computer_add_follower_hint,
         ) { role = it }
@@ -176,15 +173,15 @@ private fun AddComputerForm(
             value = CalendarSyncSettings.ROLE_VIEWER,
             selected = role,
             icon = Icons.Outlined.Visibility,
-            tint = MaterialTheme.semantic.success,
+            tint = AppTheme.colors.success,
             label = Res.string.calendar_computer_add_viewer,
             hint = Res.string.calendar_computer_add_viewer_hint,
         ) { role = it }
         if (failed) {
             Text(
                 stringResource(Res.string.calendar_computer_add_failed),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error,
             )
         }
     }
@@ -222,14 +219,14 @@ private fun RoleCard(
     onSelect: (String) -> Unit,
 ) {
     val on = value == selected
-    val primary = MaterialTheme.colorScheme.primary
+    val primary = AppTheme.colors.primary
     val shape = AppShape(10.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .keyboardFocusRing(shape)
             .background(if (on) primary.copy(alpha = SELECTED_ALPHA) else Color.Transparent, shape)
-            .border(1.5.dp, if (on) primary else MaterialTheme.colorScheme.outlineVariant, shape)
+            .border(1.5.dp, if (on) primary else AppTheme.colors.outlineVariant, shape)
             .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(value) })
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -237,7 +234,7 @@ private fun RoleCard(
     ) {
         IconChip(icon, tint, size = 32.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(label), style = AppTheme.typography.body, fontWeight = FontWeight.Bold)
             DimText(stringResource(hint))
         }
         RadioControl(selected = on, onClick = null)
@@ -270,15 +267,15 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLowest, AppShape(10.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(10.dp))
+                .background(AppTheme.colors.surfaceContainerLowest, AppShape(10.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(10.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
                 code,
-                style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = CODE_LINES,
             )
             StandardButton(
@@ -300,15 +297,15 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
             }
         }
         if (note.isNotEmpty()) {
-            Text(note, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.semantic.success)
+            Text(note, style = AppTheme.typography.captionSmall, color = AppTheme.colors.success)
         }
         Text(
             stringResource(Res.string.calendar_computer_join_ready),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, AppShape(10.dp))
+                .background(AppTheme.colors.surfaceContainerHigh, AppShape(10.dp))
                 .padding(horizontal = 12.dp, vertical = 10.dp),
         )
     }
@@ -351,7 +348,7 @@ internal fun JoinCalendarContent(
         val parsed = remember(text) { if (text.isBlank()) null else CalendarJoin.parse(text.trim(), Instant.now()) }
         DialogHeader(
             icon = Icons.Outlined.CalendarMonth,
-            tint = MaterialTheme.semantic.info,
+            tint = AppTheme.colors.info,
             title = stringResource(Res.string.calendar_join_title),
             subtitle = stringResource(Res.string.calendar_join_body),
         )
@@ -373,14 +370,14 @@ internal fun JoinCalendarContent(
             )
             if (replacesOwn) {
                 Banner(
-                    tint = MaterialTheme.semantic.warning,
+                    tint = AppTheme.colors.warning,
                     icon = Icons.Outlined.WarningAmber,
                     title = stringResource(Res.string.calendar_join_replaces_title),
                     body = {
                         Text(
                             stringResource(Res.string.calendar_join_replaces),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurfaceVariant,
                         )
                     },
                 )
@@ -388,8 +385,8 @@ internal fun JoinCalendarContent(
             if (failed) {
                 Text(
                     stringResource(Res.string.calendar_join_failed),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.error,
                 )
             }
         }
@@ -433,11 +430,11 @@ private fun CodeField(
     onOpenFile: () -> Unit,
 ) {
     val shape = AppShape(10.dp)
-    val error = MaterialTheme.colorScheme.error
+    val error = AppTheme.colors.error
     val (hint, hintColor) = when (parsed) {
         null -> stringResource(Res.string.calendar_join_hint_empty, CalendarJoin.CODE_PREFIX) to
-            MaterialTheme.colorScheme.onSurfaceVariant
-        is JoinParse.Ok -> stringResource(Res.string.calendar_join_valid) to MaterialTheme.semantic.success
+            AppTheme.colors.onSurfaceVariant
+        is JoinParse.Ok -> stringResource(Res.string.calendar_join_valid) to AppTheme.colors.success
         JoinParse.Expired -> stringResource(Res.string.calendar_join_expired) to error
         JoinParse.Invalid -> stringResource(Res.string.calendar_join_invalid) to error
     }
@@ -460,7 +457,7 @@ private fun CodeField(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 hint,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 color = hintColor,
                 modifier = Modifier.weight(1f),
             )

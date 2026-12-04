@@ -8,13 +8,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 /** A small up/down arrow for moving an item in a list, dimmed and inert when it can't move. */
 @Composable
@@ -28,12 +28,12 @@ fun ReorderArrowButton(
         modifier = Modifier
             .size(width = 22.dp, height = 16.dp)
             .background(
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (enabled) 1f else 0.4f),
+                AppTheme.colors.surfaceVariant.copy(alpha = if (enabled) 1f else 0.4f),
                 AppShape(5.dp),
             )
             .border(
                 1.dp,
-                MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f),
+                AppTheme.colors.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f),
                 AppShape(5.dp),
             )
             .then(
@@ -53,7 +53,7 @@ fun ReorderArrowButton(
             painter = icon,
             contentDescription = contentDescription,
             modifier = Modifier.size(10.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.35f),
+            tint = AppTheme.colors.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.35f),
         )
     }
 }

@@ -42,7 +42,6 @@ import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Speed
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -65,7 +64,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_next_verse_speed_balanced
@@ -109,20 +107,20 @@ import org.churchpresenter.strings.generated.resources.stt_status_reconnecting
 import org.churchpresenter.strings.generated.resources.stt_status_unreachable
 import kotlinx.coroutines.delay
 import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val SELECTION_BAR_WIDTH = 4f
 
 /**
  * One detected-reference row, **measured rather than imposed**.
  *
- * The rows are content-sized — single-line `bodySmall` with 4dp above and below — so that they keep
+ * The rows are content-sized — single-line `caption` with 4dp above and below — so that they keep
  * the same vertical rhythm as the History panel beside them. They were pinned at a fixed height once
  * and `7e5b2f94e` deliberately un-pinned them for exactly that reason, so this number agrees with
  * the typography rather than dictating it. `BibleDetectionPanelTest` measures a real row against it,
- * which is what turns a drift in `bodySmall` into a failing test instead of a clipped fourth row.
+ * which is what turns a drift in `caption` into a failing test instead of a clipped fourth row.
  */
 internal val DETECTION_ROW_HEIGHT = 24.dp
 internal const val DETECTION_VISIBLE_ROWS = 4
@@ -222,16 +220,16 @@ private fun DetectionStatusRow(
                 Icon(
                     imageVector = Icons.Filled.Mic,
                     contentDescription = null,
-                    tint = if (statusIsError) MaterialTheme.colorScheme.error
-                           else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                    tint = if (statusIsError) AppTheme.colors.error
+                           else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
                     modifier = Modifier.size(12.dp)
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
                     text = statusText,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                    color = if (statusIsError) MaterialTheme.colorScheme.error
-                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
+                    color = if (statusIsError) AppTheme.colors.error
+                            else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
                 )
             }
 
@@ -345,8 +343,8 @@ private fun DetectionList(
     onDetectionClick: (Int) -> Unit,
     onDetectionDoubleClick: (Int) -> Unit,
 ) {
-    val markerColor = MaterialTheme.semantic.marker
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    val markerColor = AppTheme.colors.marker
+    HorizontalDivider(color = AppTheme.colors.outlineVariant)
     val detScroll = rememberScrollState()
     Box(
         modifier = Modifier.fillMaxWidth()
@@ -389,8 +387,8 @@ private fun DetectionRow(
         modifier = Modifier.fillMaxWidth()
             .testTag(DETECTION_ROW_TAG)
             .background(
-                if (isSelected) MaterialTheme.colorScheme.surfaceVariant
-                else MaterialTheme.colorScheme.surface
+                if (isSelected) AppTheme.colors.surfaceVariant
+                else AppTheme.colors.surface
             )
             .drawBehind {
                 if (isSelected) drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
@@ -406,14 +404,14 @@ private fun DetectionRow(
         Text(
             text = buildAnnotatedString {
                 withStyle(
-                    SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                    SpanStyle(fontWeight = FontWeight.SemiBold, color = AppTheme.colors.primary)
                 ) {
                     append(ref.label)
                 }
                 ref.verseText?.let { append("  $it") }
             },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
@@ -434,23 +432,23 @@ private fun DetectionBadges(ref: DetectedReference) {
             val (icon, descRes, tint) = when (src) {
                 DetectionSource.EXPLICIT -> Triple(
                     Icons.Filled.RecordVoiceOver, Res.string.bible_stt_src_explicit,
-                    MaterialTheme.colorScheme.primary
+                    AppTheme.colors.primary
                 )
                 DetectionSource.REVERSE -> Triple(
                     Icons.Filled.FormatQuote, Res.string.bible_stt_src_reverse,
-                    MaterialTheme.colorScheme.tertiary
+                    AppTheme.colors.tertiary
                 )
                 DetectionSource.CONTINUATION -> Triple(
                     Icons.AutoMirrored.Filled.ArrowForward, Res.string.bible_stt_src_continuation,
-                    MaterialTheme.colorScheme.secondary
+                    AppTheme.colors.secondary
                 )
                 DetectionSource.CHAPTER_SCAN -> Triple(
                     Icons.AutoMirrored.Filled.ManageSearch, Res.string.bible_stt_src_chapter_scan,
-                    MaterialTheme.colorScheme.tertiary
+                    AppTheme.colors.tertiary
                 )
                 DetectionSource.CHAPTER_HISTORY -> Triple(
                     Icons.Filled.History, Res.string.bible_stt_src_chapter_history,
-                    MaterialTheme.colorScheme.tertiary
+                    AppTheme.colors.tertiary
                 )
             }
             Tooltip(text = stringResource(descRes)) {
@@ -481,7 +479,7 @@ private fun DetectionBadges(ref: DetectedReference) {
                     Icon(
                         imageVector = icon,
                         contentDescription = stringResource(descRes),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = AppTheme.colors.primary,
                         modifier = Modifier.size(13.dp)
                     )
                 }
@@ -551,7 +549,7 @@ private fun EngineChip(
 
 @Composable
 private fun EngineTooltip(text: String) {
-    Panel(shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surfaceVariant) {
-        Text(text = text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(8.dp))
+    Panel(shadowElevation = 4.dp, color = AppTheme.colors.surfaceVariant) {
+        Text(text = text, style = AppTheme.typography.caption, modifier = Modifier.padding(8.dp))
     }
 }

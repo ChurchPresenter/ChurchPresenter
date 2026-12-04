@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +49,7 @@ import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** The EULA text shown in [LicenseDialog], read from the bundled resource file. */
 internal suspend fun loadEulaText(): String = AppRes.readBytes("files/eula.txt").toString(Charsets.UTF_8)
@@ -114,27 +113,27 @@ fun LicenseDialog(
 internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onDecline: () -> Unit) {
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = AppTheme.colors.background
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .background(AppTheme.colors.primaryContainer)
                     .padding(horizontal = 24.dp, vertical = 16.dp)
             ) {
                 Column {
                     Text(
                         text = stringResource(Res.string.license_title),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = AppTheme.typography.title,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = AppTheme.colors.onPrimaryContainer
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = stringResource(Res.string.license_prompt),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onPrimaryContainer
                     )
                 }
             }
@@ -145,17 +144,17 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .background(AppTheme.colors.surfaceVariant)
                     .padding(horizontal = 20.dp, vertical = 12.dp)
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
                     text = licenseText,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        fontFamily = FontFamily.Monospace,
+                    style = AppTheme.typography.caption.copy(
+                        fontFamily = AppTheme.typography.code.fontFamily,
                         lineHeight = 18.sp
                     ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant
                 )
             }
 
@@ -164,7 +163,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surface)
+                    .background(AppTheme.colors.surface)
                     .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically

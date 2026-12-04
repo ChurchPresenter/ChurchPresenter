@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +36,7 @@ import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.settings.AppSettings
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The pictures beside the whole-form style tabs: captions, subtitles, a Q&A question and a
@@ -135,7 +135,7 @@ private fun FormStageFrame(
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
             .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(6.dp)),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
     ) {
         if (checker) {
             PreviewCheckerboard(Modifier.matchParentSize().clip(AppShape(6.dp)))

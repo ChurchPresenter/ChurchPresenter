@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,7 +25,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_bg_app_default
 import org.churchpresenter.strings.generated.resources.profile_bg_comes_from
@@ -49,6 +47,7 @@ import org.churchpresenter.settings.BackgroundSurface
 import org.churchpresenter.settings.fieldKeys
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * [profile] carrying its own copy of [scope], set to [config].
@@ -229,13 +228,14 @@ private fun ComesFromStrip(
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(AppTheme.colors.surfaceContainerHigh)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(Res.string.profile_bg_comes_from), fontSize = 11.sp, color = palette.faintText)
+        Text(stringResource(Res.string.profile_bg_comes_from), fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = palette.faintText)
         listOf(app, profileDefault, own).forEachIndexed { index, text ->
             if (index > 0) {
                 Icon(
@@ -254,7 +254,7 @@ private fun ComesFromStrip(
 
 @Composable
 private fun LevelChip(text: String, inEffect: Boolean) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val shape = AppShape(PILL_PERCENT)
     Row(
         modifier = Modifier
@@ -273,7 +273,7 @@ private fun LevelChip(text: String, inEffect: Boolean) {
         )
         Text(
             text,
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (inEffect) FontWeight.SemiBold else FontWeight.Normal,
             color = if (inEffect) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
             maxLines = 1,
@@ -286,8 +286,8 @@ private fun LevelChip(text: String, inEffect: Boolean) {
 internal fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = 11.sp,
-        color = MaterialTheme.colorScheme.primary,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
+        color = AppTheme.colors.primary,
         textDecoration = TextDecoration.Underline,
         modifier = modifier.clip(AppShape(4.dp)).clickable(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
     )

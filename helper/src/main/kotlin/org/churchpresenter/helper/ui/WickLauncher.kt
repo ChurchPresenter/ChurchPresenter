@@ -38,8 +38,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +68,8 @@ import org.churchpresenter.strings.generated.resources.helper_intro_pointer
 import org.churchpresenter.strings.generated.resources.helper_open
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.SpeechFromEndShape
 
 // Wick's own colours: the teal of its lamp and the gold of its flame, the same in every theme.
 private val TealLight = Color(0xFF1A9A80)
@@ -84,7 +84,6 @@ internal const val LINE_ALPHA = 0.5f
 
 /** How far the flame's glow reaches past the lamp's edge, as a share of its size. */
 private const val GLOW_REACH = 0.85f
-private val TeaserShape = RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp, bottomEnd = 4.dp, bottomStart = 14.dp)
 private const val AVATAR_GLOW_REACH = 0.75f
 
 /** Where the teal is lightest, as a share of the height from the top: lit from above, like the flame. */
@@ -162,17 +161,17 @@ internal fun Launcher(open: Boolean, waiting: Int, animate: Boolean, mood: LampM
                     .align(Alignment.TopEnd)
                     .heightIn(min = 19.dp)
                     .widthIn(min = 19.dp)
-                    .background(MaterialTheme.colorScheme.error, RoundedCornerShape(10.dp))
-                    .border(2.dp, MaterialTheme.colorScheme.surface, RoundedCornerShape(10.dp))
+                    .background(AppTheme.colors.error, AppTheme.shapes.m)
+                    .border(2.dp, AppTheme.colors.surface, AppTheme.shapes.m)
                     .padding(horizontal = 5.dp)
                     .testTag("helper.badge"),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     waiting.toString(),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onError,
+                    color = AppTheme.colors.onError,
                 )
             }
         }
@@ -263,20 +262,20 @@ internal fun tealGradient(width: Float, height: Float) = Brush.radialGradient(
 internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDismiss: () -> Unit) {
     Panel(
         onClick = onOpen,
-        shape = TeaserShape,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = LINE_ALPHA)),
+        shape = SpeechFromEndShape,
+        color = AppTheme.colors.tertiaryContainer,
+        border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
         modifier = Modifier
             .padding(top = 8.dp)
             .widthIn(max = 250.dp)
-            .floating(TeaserShape)
+            .floating(SpeechFromEndShape)
             .testTag("helper.teaser"),
     ) {
         Column(Modifier.padding(start = 13.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.helper_name),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.Bold,
                 )
                 NoticeCaption(caption, Modifier.padding(start = 8.dp).weight(1f))
@@ -292,8 +291,8 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
             }
             Text(
                 text.resolve(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp, end = 9.dp),
@@ -307,22 +306,22 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
 internal fun IntroPointer(onOpen: () -> Unit, onReplay: () -> Unit) {
     Panel(
         onClick = onOpen,
-        shape = TeaserShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = LINE_ALPHA)),
+        shape = SpeechFromEndShape,
+        color = AppTheme.colors.surfaceContainerHigh,
+        border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
         modifier = Modifier
             .padding(top = 8.dp)
             .widthIn(max = 250.dp)
-            .floating(TeaserShape)
+            .floating(SpeechFromEndShape)
             .testTag("helper.introPointer"),
     ) {
         Column(Modifier.padding(horizontal = 13.dp, vertical = 10.dp)) {
-            Text(stringResource(Res.string.helper_intro_pointer), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(Res.string.helper_intro_pointer), style = AppTheme.typography.caption)
             Text(
                 stringResource(Res.string.helper_intro_replay),
-                style = MaterialTheme.typography.labelMedium,
+                style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.primary,
                 modifier = Modifier.padding(top = 5.dp).clickable(onClick = onReplay),
             )
         }

@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,13 +36,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.TypeSizes
 
 /** Tight enough that a two-line label still fits a segment sized for one and a bit. */
 private const val LINE_HEIGHT_RATIO = 1.15f
@@ -66,7 +66,7 @@ fun <T> SegmentedButton(
     modifier: Modifier = Modifier,
     buttonWidth: Dp = 40.dp,
     buttonHeight: Dp = 40.dp,
-    fontSize: TextUnit = 16.sp,
+    fontSize: TextUnit = TypeSizes.title,
     contentPadding: PaddingValues = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
     compactColumns: Int? = null,
     /** How many lines a label may take before it is ellipsized. One, unless the caller says more. */
@@ -183,8 +183,8 @@ private fun <T> Segment(
     val hovered by interaction.collectIsHoveredAsState()
     val ink = when {
         isSelected -> selectedFill.ink
-        hovered -> MaterialTheme.colorScheme.onSurface
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
+        hovered -> AppTheme.colors.onSurface
+        else -> AppTheme.colors.onSurfaceVariant
     }
     Box(
         modifier = modifier
@@ -214,7 +214,7 @@ private fun <T> Segment(
         contentAlignment = Alignment.Center
     ) {
         CompositionLocalProvider(
-            LocalTextStyle provides LocalTextStyle.current.merge(MaterialTheme.typography.labelLarge),
+            LocalTextStyle provides LocalTextStyle.current.merge(AppTheme.typography.label),
         ) {
             if (item.icon != null) {
                 Icon(

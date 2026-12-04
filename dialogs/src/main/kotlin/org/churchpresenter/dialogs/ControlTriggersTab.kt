@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,6 +45,7 @@ import org.churchpresenter.strings.generated.resources.delete_saved_string
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The saved triggers: each runs its actions when its note, control change, command or address arrives. */
 @Composable
@@ -58,7 +58,7 @@ internal fun ControlTriggersTab(
     var editing by remember { mutableStateOf<ControlMapping?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (mappings.isEmpty() && editing == null) {
-            Text(stringResource(Res.string.control_triggers_empty), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.control_triggers_empty), style = AppTheme.typography.body)
         }
         mappings.forEach { mapping ->
             FilterChip(
@@ -207,7 +207,7 @@ private fun TriggerFields(trigger: Trigger, onChange: (Trigger) -> Unit) {
 @Composable
 private fun LearnButton(learning: TriggerLearning, onLearned: (Trigger) -> Unit) {
     if (learning.isLearning) {
-        Text(stringResource(Res.string.control_learning), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(Res.string.control_learning), style = AppTheme.typography.caption)
     }
     StandardButton(
         text = stringResource(Res.string.control_learn),

@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.outlined.ChangeHistory
 import androidx.compose.material.icons.outlined.Photo
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,6 +56,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The layer stack: elements listed top → bottom in z-order (first = topmost layer),
@@ -72,8 +72,8 @@ fun ElementListPanel(state: EditorState) {
         ) {
             Text(
                 Strings.editorElements,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = AppTheme.typography.subtitle,
+                color = AppTheme.colors.onSurfaceVariant
             )
             AddElementButton(state)
         }
@@ -120,8 +120,8 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-                else MaterialTheme.colorScheme.surface,
+                if (selected) AppTheme.colors.primary.copy(alpha = 0.12f)
+                else AppTheme.colors.surface,
                 AppShape(4.dp)
             )
             .clickable { state.selectElement(if (selected) null else element.id) }
@@ -131,15 +131,15 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
         Icon(
             imageVector = elementIcon(element),
             contentDescription = null,
-            tint = if (selected) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (selected) AppTheme.colors.primary
+            else AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.size(16.dp)
         )
         Text(
             element.name,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (selected) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.body,
+            color = if (selected) AppTheme.colors.primary
+            else AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f).padding(start = 8.dp)
         )
         EditorTooltip(Strings.editorTipMoveUp) {

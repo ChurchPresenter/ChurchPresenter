@@ -21,7 +21,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -45,7 +44,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import org.churchpresenter.theme.AppShape
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -162,9 +160,9 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
                 .aspectRatio(previewOutput.size.aspectRatio, matchHeightConstraintsFirst = true)
                 .testTag(ANNOUNCEMENTS_PREVIEW_TAG)
                 .clip(AppShape(4.dp))
-                .background(Color.Black)
+                .background(AppTheme.colors.projector)
                 .border(
-                    BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                    BorderStroke(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f)),
                     AppShape(4.dp)
                 )
                 .onSizeChanged { size ->
@@ -370,7 +368,7 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
                             viewModel.backgroundColor = "#000000"
                             viewModel.saveToSettings(onSettingsChange)
                         }
-                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), AppShape(8.dp))
+                        .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f), AppShape(8.dp))
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -378,12 +376,12 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
                     Box(
                         modifier = Modifier
                             .size(19.dp)
-                            .border(1.dp, MaterialTheme.colorScheme.outline, AppShape(2.dp))
+                            .border(1.dp, AppTheme.colors.outline, AppShape(2.dp))
                     )
                     Text(
                         text = stringResource(Res.string.transparent_default),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurface
                     )
                 }
             } else {

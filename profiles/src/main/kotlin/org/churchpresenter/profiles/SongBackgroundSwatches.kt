@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,12 +37,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_background_category_cameras
 import org.churchpresenter.strings.generated.resources.song_background_browse
@@ -65,6 +62,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
+import org.churchpresenter.theme.AppTheme
 
 /** The design's library column: the category row, then the only part of the panel that scrolls. */
 @Composable
@@ -105,11 +103,11 @@ internal fun SongBackgroundLibrary(
             Spacer(Modifier.weight(1f))
             Text(
                 text = stringResource(Res.string.song_background_option_count, count),
-                fontSize = 9.5.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = AppTheme.typography.micro.fontSize,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         // A grid state per category: the scrollbar and the grid have to agree about which list is
         // under them, and a category change starts at the top rather than at the old offset.
         val gridState = remember(category) { LazyGridState() }
@@ -186,7 +184,7 @@ private fun LazyGridScope.mediaTiles(
             if (browsedIsChosen && !isVideo) {
                 MediaTileFill(DownloadedEntry(File(chosen)), false)
             } else {
-                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHighest))
+                Box(Modifier.fillMaxSize().background(AppTheme.colors.surfaceContainerHighest))
             }
         }
     }
@@ -232,7 +230,7 @@ private fun ColorTileFill(entry: ColorSwatchDef, background: SongBackground) {
 @Composable
 private fun MediaTileFill(entry: LibraryEntry, isVideo: Boolean) {
     if (isVideo) {
-        Box(Modifier.fillMaxSize().background(Color.Black))
+        Box(Modifier.fillMaxSize().background(AppTheme.colors.projector))
         return
     }
     var bitmap by remember(entry.key) { mutableStateOf<ImageBitmap?>(null) }
@@ -244,7 +242,7 @@ private fun MediaTileFill(entry: LibraryEntry, isVideo: Boolean) {
     }
     val shot = bitmap
     if (shot == null) {
-        val placeholder = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHighest)
+        val placeholder = Modifier.fillMaxSize().background(AppTheme.colors.surfaceContainerHighest)
         Box(if (loading) placeholder.testTag(SONG_BACKGROUND_THUMBNAIL_LOADING_TAG) else placeholder)
     } else {
         Image(

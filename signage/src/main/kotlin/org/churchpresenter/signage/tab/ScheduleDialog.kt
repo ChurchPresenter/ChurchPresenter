@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
@@ -53,7 +52,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,20 +65,19 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import org.churchpresenter.strings.generated.resources.signage_schedule_next_day
 import org.churchpresenter.strings.generated.resources.signage_schedule_outside
 import org.churchpresenter.strings.generated.resources.signage_schedule_week
-import org.churchpresenter.theme.isDarkScheme
 import org.jetbrains.compose.resources.stringResource
 import java.time.format.TextStyle
 import java.util.Locale
 import java.util.UUID
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** One time of a schedule as it is being edited: the times as typed, checked when it is saved. */
 private data class Draft(
@@ -144,8 +141,8 @@ internal fun ScheduleDialog(
                 if (plays.isNotEmpty()) {
                     Text(
                         stringResource(Res.string.signage_schedule_outside, plays),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
@@ -233,21 +230,21 @@ private fun TimeBlock(
             Icon(
                 Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.outline,
+                tint = AppTheme.colors.outline,
                 modifier = Modifier.padding(bottom = 12.dp).size(14.dp),
             )
             TimeField(stringResource(Res.string.signage_schedule_to), draft.end) { onChange(draft.copy(end = it)) }
             if (draft.block()?.crossesMidnight == true) {
                 Text(
                     stringResource(Res.string.signage_schedule_next_day),
-                    fontSize = 11.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.padding(bottom = 10.dp)
                         .background(
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = TAG_ALPHA),
-                            RoundedCornerShape(5.dp),
+                            AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA),
+                            AppTheme.shapes.xs,
                         )
                         .padding(horizontal = 6.dp, vertical = 2.dp),
                 )
@@ -287,7 +284,7 @@ private fun ShowsPicker(
                 Spacer(Modifier.width(7.dp))
                 Text(
                     shows,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -314,7 +311,7 @@ private fun ShowsPicker(
 
 @Composable
 private fun Swatch(colour: Color) {
-    Spacer(Modifier.size(10.dp).background(colour, RoundedCornerShape(3.dp)))
+    Spacer(Modifier.size(10.dp).background(colour, AppTheme.shapes.xs))
 }
 
 /**
@@ -324,15 +321,15 @@ private fun Swatch(colour: Color) {
  */
 @Composable
 private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val track = scheme.onSurface.copy(alpha = TAG_ALPHA)
     val grid = scheme.surface.copy(alpha = GRID_ALPHA)
     val name = stringResource(Res.string.signage_schedule_week)
     val hours = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) }
     Column(
         modifier = Modifier.fillMaxWidth()
-            .background(scheme.onSurface.copy(alpha = PANEL_ALPHA), RoundedCornerShape(12.dp))
-            .border(1.dp, scheme.outlineVariant, RoundedCornerShape(12.dp))
+            .background(scheme.onSurface.copy(alpha = PANEL_ALPHA), AppTheme.shapes.l)
+            .border(1.dp, scheme.outlineVariant, AppTheme.shapes.l)
             .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 10.dp)
             // A picture of the times below, read out as one thing rather than every day and label again.
             .clearAndSetSemantics { contentDescription = name },
@@ -343,12 +340,12 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
-                    fontSize = 11.5.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = FontWeight.SemiBold,
                     color = scheme.onSurfaceVariant,
                     modifier = Modifier.width(DAY_LABEL_WIDTH),
                 )
-                Canvas(Modifier.weight(1f).height(16.dp).clip(RoundedCornerShape(4.dp))) {
+                Canvas(Modifier.weight(1f).height(16.dp).clip(AppTheme.shapes.xs)) {
                     drawRect(track)
                     val perMinute = size.width / ClockTime.MINUTES_PER_DAY
                     fun span(from: Int, to: Int, colour: Color) = drawRect(
@@ -374,7 +371,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             AXIS_HOURS.forEachIndexed { i, hour ->
                 Text(
                     hours.format(LocalTime.of(hour, 0)),
-                    fontSize = 10.5.sp,
+                    fontSize = AppTheme.typography.overline.fontSize,
                     color = scheme.outline,
                     textAlign = when (i) {
                         0 -> TextAlign.Start
@@ -396,7 +393,8 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Swatch(colour)
                         Spacer(Modifier.width(6.dp))
-                        Text(colours.nameOf(block.action), fontSize = 11.5.sp, color = scheme.onSurfaceVariant)
+                        Text(colours.nameOf(block.action), fontSize = AppTheme.typography.captionSmall.fontSize,
+                            color = scheme.onSurfaceVariant)
                     }
                 }
             }
@@ -411,7 +409,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
 private class ScheduleColours(private val playlists: List<PlaylistSummary>) {
     @Composable
     fun of(action: BlockAction): Color = when (action) {
-        BlockAction.TvOff -> MaterialTheme.colorScheme.outline
+        BlockAction.TvOff -> AppTheme.colors.outline
         BlockAction.Service -> barOf(SERVICE_HUE)
         is BlockAction.Play -> barOf(
             playlists.firstOrNull { it.id == action.playlistId }
@@ -429,7 +427,7 @@ private class ScheduleColours(private val playlists: List<PlaylistSummary>) {
 
     @Composable
     private fun barOf(hue: Float): Color =
-        Color.hsl(hue, BAR_S, if (isDarkScheme(MaterialTheme.colorScheme)) BAR_L_DARK else BAR_L_LIGHT)
+        Color.hsl(hue, BAR_S, if (AppTheme.colors.isDark) BAR_L_DARK else BAR_L_LIGHT)
 }
 
 @Composable

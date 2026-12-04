@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +38,6 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -52,6 +50,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 const val SONG_BACKGROUND_BUTTON_TAG = "song_background_button"
 
@@ -82,12 +81,12 @@ fun SongBackgroundButton(
     val custom = background.isCustom || lowerThirdBackground.isCustom
     val shown = if (background.isCustom || !lowerThirdBackground.isCustom) background else lowerThirdBackground
     val tint = when {
-        expanded -> MaterialTheme.colorScheme.primary
-        custom -> MaterialTheme.colorScheme.primary.copy(alpha = QUIET_TINT_ALPHA)
-        else -> MaterialTheme.colorScheme.outlineVariant
+        expanded -> AppTheme.colors.primary
+        custom -> AppTheme.colors.primary.copy(alpha = QUIET_TINT_ALPHA)
+        else -> AppTheme.colors.outlineVariant
     }
-    val ink = if (custom || expanded) MaterialTheme.colorScheme.primary
-              else MaterialTheme.colorScheme.onSurfaceVariant
+    val ink = if (custom || expanded) AppTheme.colors.primary
+              else AppTheme.colors.onSurfaceVariant
     val caret by animateFloatAsState(if (expanded) CARET_OPEN_DEGREES else 0f, label = "bgCaret")
 
     Box {
@@ -97,8 +96,8 @@ fun SongBackgroundButton(
                 .height(28.dp)
                 .clip(AppShape(8.dp))
                 .background(
-                    if (expanded || custom) MaterialTheme.colorScheme.primary.copy(alpha = CHIP_FILL_ALPHA)
-                    else MaterialTheme.colorScheme.surfaceContainerHigh
+                    if (expanded || custom) AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
+                    else AppTheme.colors.surfaceContainerHigh
                 )
                 .border(1.dp, tint, AppShape(8.dp))
                 .clickable { onExpandedChange(!expanded) }
@@ -109,14 +108,14 @@ fun SongBackgroundButton(
             BackgroundChipSwatch(shown)
             Text(
                 text = stringResource(Res.string.background),
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 color = ink,
             )
             Text(
                 text = "⌄",
-                fontSize = 11.sp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = ink,
                 modifier = Modifier.rotate(caret),
             )
@@ -210,11 +209,11 @@ private fun BackgroundChipSwatch(background: SongBackground) {
     Box(
         modifier = Modifier.size(width = 26.dp, height = 18.dp)
             .clip(AppShape(5.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(5.dp)),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp)),
     ) {
         SongBackgroundFill(background, Modifier.fillMaxSize())
         if (!background.isCustom) {
-            val stroke = MaterialTheme.colorScheme.outline
+            val stroke = AppTheme.colors.outline
             Box(
                 Modifier.fillMaxSize().drawBehind {
                     drawLine(

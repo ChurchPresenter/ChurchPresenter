@@ -20,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.obs_connect
 import org.churchpresenter.strings.generated.resources.obs_default_scene
@@ -72,7 +72,6 @@ import org.churchpresenter.sharedui.composables.SettingsSection
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OBSSettings
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 
 /** OBS WebSocket's own default port, used when the field does not hold a number. */
@@ -101,7 +100,7 @@ fun OBSSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(12.dp)
     ) {
         Column(
@@ -118,8 +117,8 @@ fun OBSSettingsTab(
             ) {
                 Text(
                     text = stringResource(Res.string.obs_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 )
                 Spacer(Modifier.height(12.dp))
 
@@ -131,7 +130,7 @@ fun OBSSettingsTab(
 
                 if (obs.enabled) {
                     Spacer(Modifier.height(4.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
                     Spacer(Modifier.height(8.dp))
 
                     SettingRow(label = Res.string.obs_host) {
@@ -225,17 +224,17 @@ private fun ObsConnectionControls(
 
         val (statusText, statusColor) = when (status) {
             OBSWebSocketManager.ConnectionStatus.CONNECTED ->
-                stringResource(Res.string.obs_status_connected) to MaterialTheme.semantic.success
+                stringResource(Res.string.obs_status_connected) to AppTheme.colors.success
             OBSWebSocketManager.ConnectionStatus.CONNECTING ->
-                stringResource(Res.string.obs_status_connecting) to MaterialTheme.semantic.warning
+                stringResource(Res.string.obs_status_connecting) to AppTheme.colors.warning
             OBSWebSocketManager.ConnectionStatus.ERROR ->
                 "${stringResource(Res.string.obs_status_error)}: $errorMessage" to
-                    MaterialTheme.colorScheme.error
+                    AppTheme.colors.error
             OBSWebSocketManager.ConnectionStatus.DISCONNECTED ->
                 stringResource(Res.string.obs_status_disconnected) to
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                    AppTheme.colors.onSurface.copy(alpha = 0.5f)
         }
-        Text(statusText, style = MaterialTheme.typography.bodySmall, color = statusColor)
+        Text(statusText, style = AppTheme.typography.caption, color = statusColor)
     }
 }
 
@@ -248,8 +247,8 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
     ) {
         Text(
             text = stringResource(Res.string.obs_scene_mappings_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
         )
         Spacer(Modifier.height(12.dp))
 
@@ -264,7 +263,7 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
         }
 
         Spacer(Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+        HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
         Spacer(Modifier.height(8.dp))
 
         // Two scene mappings per row
@@ -291,8 +290,8 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
                 val (mode0, label0) = pair[0]
                 Text(
                     text = label0,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.weight(1f)
                 )
@@ -301,8 +300,8 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
                     val (mode1, label1) = pair[1]
                     Text(
                         text = label1,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         modifier = Modifier.weight(1f)
                     )

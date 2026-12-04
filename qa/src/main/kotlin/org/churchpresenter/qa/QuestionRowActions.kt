@@ -15,7 +15,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,6 +38,7 @@ import org.churchpresenter.strings.generated.resources.qa_deny
 import org.churchpresenter.strings.generated.resources.qa_done_clear
 import org.churchpresenter.strings.generated.resources.qa_mark_done
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** Approve, deny, done and Go Live, as fit a question that is pending, approved, done or denied. */
 @Composable
@@ -69,11 +69,11 @@ internal fun StatusActions(
                 onClick = onApprove,
                 intent = ButtonIntent.Warning,
             )
-            ConfirmGoLive(state, actions, MaterialTheme.colorScheme.secondary, dimmed = false)
+            ConfirmGoLive(state, actions, AppTheme.colors.secondary, dimmed = false)
         }
         QuestionStatus.DENIED -> {
             ApproveButton(strApprove, onApprove)
-            ConfirmGoLive(state, actions, MaterialTheme.colorScheme.tertiary, dimmed = true)
+            ConfirmGoLive(state, actions, AppTheme.colors.tertiary, dimmed = true)
         }
     }
 }
@@ -104,7 +104,7 @@ private fun ConfirmGoLive(
     val strCancel = stringResource(Res.string.cancel)
     Text(
         stringResource(Res.string.qa_confirm_go_live_prompt),
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         color = promptColor,
         modifier = Modifier.padding(end = 4.dp)
     )
@@ -130,8 +130,8 @@ internal fun DeleteControl(state: QuestionRowState, onDelete: () -> Unit) = with
     }
     Text(
         stringResource(Res.string.qa_confirm_delete_prompt),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.error,
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.error,
         modifier = Modifier.padding(end = 4.dp)
     )
     QAIconButton(

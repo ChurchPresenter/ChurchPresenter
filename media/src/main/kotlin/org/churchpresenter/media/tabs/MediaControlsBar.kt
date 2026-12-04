@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,6 +71,7 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlinx.coroutines.launch
+import org.churchpresenter.theme.AppTheme
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable
@@ -94,19 +94,19 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         // no longer shown here.)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         MediaLoopControls(viewModel)
 
         MediaScaleButton(viewModel,)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         MediaSubtitlesButton(viewModel,)
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
         MediaVolume(viewModel,)
     }

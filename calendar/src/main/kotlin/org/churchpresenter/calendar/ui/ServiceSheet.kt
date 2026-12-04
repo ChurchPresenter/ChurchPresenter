@@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.automirrored.filled.EventNote
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.calendar.generated.resources.Res
@@ -65,6 +63,7 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.list.ListRow
+import org.churchpresenter.theme.AppTheme
 
 private val SHEET_WIDTH = 460.dp
 
@@ -251,8 +250,8 @@ private fun ServiceFields(
                     Res.string.calendar_invalid_time,
                     clockText(EXAMPLE_TIME, LocalUse24HourClock.current),
                 ),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                color = MaterialTheme.colorScheme.error,
+                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                color = AppTheme.colors.error,
             )
         }
 
@@ -321,7 +320,7 @@ private fun DateField(
 ) {
     var open by remember { mutableStateOf(false) }
     var month by remember(date) { mutableStateOf(YearMonth.from(date)) }
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Box {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -342,7 +341,7 @@ private fun DateField(
             )
             Text(
                 text = fullDate(date),
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.5.sp),
+                style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
                 color = scheme.onSurface,
                 maxLines = 1,
             )

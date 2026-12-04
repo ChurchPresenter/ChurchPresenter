@@ -16,22 +16,18 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.sharedui.composables.TooltipIconButton
@@ -40,22 +36,24 @@ import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-
-/** The chip behind a live tool's icon, and the icon on it. */
-data class LiveToolTint(val chip: Color, val icon: Color)
+import org.churchpresenter.theme.LiveToolPalette
+import org.churchpresenter.theme.LiveToolTint
+import org.churchpresenter.theme.LiveToolTints
+import org.churchpresenter.theme.AppShape
+import androidx.compose.foundation.shape.CornerSize
 
 /** The live tools, each with its own hue so Message, Props and Macros read as different things. */
-enum class LiveTool(private val dark: LiveToolTint, private val light: LiveToolTint) {
-    MESSAGE(LiveToolTint(Color(0xFF1E3A56), Color(0xFF92D0FF)), LiveToolTint(Color(0xFFD8EEFF), Color(0xFF0465AF))),
-    PROPS(LiveToolTint(Color(0xFF3D3052), Color(0xFFD5BAFF)), LiveToolTint(Color(0xFFEFE6FF), Color(0xFF714CA6))),
-    MACROS(LiveToolTint(Color(0xFF1B412A), Color(0xFF8EE0AB)), LiveToolTint(Color(0xFFD7F4E0), Color(0xFF00793D))),
-    CLEAR(LiveToolTint(Color(0xFF532B28), Color(0xFFFFAEA6)), LiveToolTint(Color(0xFFFFE2DE), Color(0xFFA43B38))),
-    PREVIEW(LiveToolTint(Color(0xFF043F4D), Color(0xFF6EDBFC)), LiveToolTint(Color(0xFFCFF2FE), Color(0xFF00739A))),
+enum class LiveTool(private val tints: LiveToolTints) {
+    MESSAGE(LiveToolPalette.message),
+    PROPS(LiveToolPalette.props),
+    MACROS(LiveToolPalette.macros),
+    CLEAR(LiveToolPalette.clear),
+    PREVIEW(LiveToolPalette.preview),
     ;
 
     /** This tool's tint in the current theme. */
     val tint: LiveToolTint
-        @Composable get() = if (elevationPalette().isDark) dark else light
+        @Composable get() = if (elevationPalette().isDark) tints.dark else tints.light
 }
 
 /** A live tool's icon on its colored chip; [onAir] turns it the error red, for what is up now. */
@@ -68,13 +66,13 @@ fun LiveToolChip(
     iconSize: Dp = 14.dp,
     onAir: Boolean = false,
 ) {
-    val tint = if (onAir) LiveTool.CLEAR.tint.copy(icon = MaterialTheme.colorScheme.error) else tool.tint
+    val tint = if (onAir) LiveTool.CLEAR.tint.copy(icon = AppTheme.colors.error) else tool.tint
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(size * CHIP_ROUNDING))
-            .background(if (onAir) MaterialTheme.colorScheme.error.copy(alpha = ON_AIR_CHIP_ALPHA) else tint.chip),
+            .clip(AppShape(CornerSize(size * CHIP_ROUNDING)))
+            .background(if (onAir) AppTheme.colors.error.copy(alpha = ON_AIR_CHIP_ALPHA) else tint.chip),
     ) {
         Image(
             painter,
@@ -95,8 +93,9 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
     ) {
         LiveToolChip(tool, painter, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-            Text(purpose, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(title, fontSize = AppTheme.typography.reading.fontSize, fontWeight = FontWeight.Bold,
+                color = AppTheme.colors.onSurface)
+            Text(purpose, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)
         }
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_close),
@@ -104,7 +103,7 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
             onClick = onClose,
             iconSize = 15.dp,
             buttonSize = 30.dp,
-            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconTint = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -114,10 +113,10 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
 fun LiveToolSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
-        fontSize = 11.sp,
+        fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.11.em,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
 }
@@ -129,7 +128,7 @@ fun LiveToolSectionLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun LiveToolDialogFooter(content: @Composable RowScope.() -> Unit) {
     Column {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -142,11 +141,11 @@ fun LiveToolDialogFooter(content: @Composable RowScope.() -> Unit) {
 /** A list row in a live tool dialog: a slightly sunken panel with a hairline border. */
 @Composable
 fun Modifier.liveToolPanel(): Modifier {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = AppTheme.shapes.m
     return this
         .clip(shape)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+        .background(AppTheme.colors.surfaceContainerLow)
+        .border(1.dp, AppTheme.colors.outlineVariant, shape)
 }
 
 /** The red button that puts something on air -- Go Live, Take -- with its dot. */

@@ -8,7 +8,6 @@ import androidx.compose.ui.window.WindowPlacement
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,7 +32,7 @@ import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.sharedui.utils.VoiceColors
 import org.churchpresenter.sharedui.utils.voicedDisplayText
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 /** The toolbar button that adds the *selected* song, as opposed to any other "Add to Schedule". */
 internal const val SONGS_ADD_SELECTED_TAG = "songs_addSelectedToSchedule"
@@ -158,14 +157,14 @@ internal fun LyricLines(
     // A line and the voice-2 and voice-3 lines answering it go live together, so all light up.
     val activeLines =
         if (activeLineIndex in lines.indices) SecondVoice.lineGroupAt(lines, activeLineIndex) else IntRange.EMPTY
-    val voiceInks = VoiceColors(MaterialTheme.colorScheme.tertiary, MaterialTheme.semantic.success)
+    val voiceInks = VoiceColors(AppTheme.colors.tertiary, AppTheme.colors.success)
     lines.forEachIndexed { lineIndex, line ->
         val isActiveLine = lineIndex in activeLines
         Text(
             text = voicedDisplayText(line, "", 0f, 0f, voiceInks.takeUnless { isActiveLine }),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = if (isActiveLine) FontWeight.Bold else FontWeight.Normal,
-            color = if (isActiveLine) MaterialTheme.colorScheme.primary else textColor,
+            color = if (isActiveLine) AppTheme.colors.primary else textColor,
             modifier = Modifier
                 .padding(vertical = 2.dp)
                 .then(

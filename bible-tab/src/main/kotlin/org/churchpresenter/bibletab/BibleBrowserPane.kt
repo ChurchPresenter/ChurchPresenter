@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,13 +48,13 @@ import org.churchpresenter.sharedui.composables.ContextMenuHeader
 import org.churchpresenter.sharedui.composables.ContextMenuItem
 import org.churchpresenter.sharedui.composables.contextMenuShortcut
 import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.theme.semantic
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The three-column browser: books, chapters, verses, and whatever is docked beside them.
@@ -372,7 +371,7 @@ private fun VerseContextMenu(
                     badge = verse.toString(),
                     title = "${heading.book} ${heading.chapter}:$verse",
                     subtitle = heading.translation,
-                    accent = MaterialTheme.semantic.contentBible,
+                    accent = AppTheme.colors.bible,
                 )
             }
         },
@@ -380,7 +379,7 @@ private fun VerseContextMenu(
         ContextMenuItem(
             label = stringResource(Res.string.go_live),
             icon = painterResource(IconRes.drawable.ic_go_live),
-            accent = MaterialTheme.colorScheme.primary,
+            accent = AppTheme.colors.primary,
             shortcut = contextMenuShortcut(ShortcutAction.GO_LIVE),
             emphasized = true,
             onClick = { onGoLive(); onDismissRequest() },
@@ -388,21 +387,21 @@ private fun VerseContextMenu(
         ContextMenuItem(
             label = stringResource(Res.string.add_to_schedule),
             icon = painterResource(IconRes.drawable.ic_playlist_add),
-            accent = MaterialTheme.semantic.success,
+            accent = AppTheme.colors.success,
             shortcut = contextMenuShortcut(ShortcutAction.ADD_TO_SCHEDULE),
             onClick = { onAddToSchedule(); onDismissRequest() },
         )
         ContextMenuItem(
             label = stringResource(Res.string.copy_verse),
             icon = painterResource(IconRes.drawable.ic_copy),
-            accent = MaterialTheme.semantic.info,
+            accent = AppTheme.colors.info,
             onClick = { onCopyVerse(); onDismissRequest() },
         )
         if (showCrossRefs && menuVerse != null && refCountFor(menuVerse) > 0) {
             ContextMenuItem(
                 label = stringResource(Res.string.bible_cross_references),
                 icon = painterResource(IconRes.drawable.ic_link),
-                accent = MaterialTheme.semantic.warning,
+                accent = AppTheme.colors.warning,
                 onClick = { onCrossRefs(index); onDismissRequest() },
             )
         }

@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -66,6 +65,7 @@ import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.searchBarCard
+import org.churchpresenter.theme.AppTheme
 
 /** The top card: the toolbar, the bookmarks, and while live, the live bar and typing to the page. */
 @Composable
@@ -183,14 +183,14 @@ private fun WebTabScope.WebActionButtons(hasSecondaryDisplay: Boolean, hasWebCap
         tooltipText = stringResource(if (isBookmarked) Res.string.web_bookmark_remove else Res.string.web_bookmark_add),
         icon = if (isBookmarked) Icons.Filled.Star else Icons.Outlined.StarBorder,
         containerColor = if (isBookmarked) {
-            MaterialTheme.colorScheme.tertiaryContainer
+            AppTheme.colors.tertiaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceVariant
+            AppTheme.colors.surfaceVariant
         },
         contentColor = if (isBookmarked) {
-            MaterialTheme.colorScheme.onTertiaryContainer
+            AppTheme.colors.onTertiaryContainer
         } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
+            AppTheme.colors.onSurfaceVariant
         }
     )
 
@@ -222,7 +222,7 @@ private fun WebTabScope.WebBookmarksBar() {
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .background(
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                AppTheme.colors.surfaceVariant.copy(alpha = 0.3f),
                 AppShape(4.dp),
             )
             .padding(horizontal = 4.dp, vertical = 2.dp),
@@ -232,8 +232,8 @@ private fun WebTabScope.WebBookmarksBar() {
         bookmarks.forEach { bookmark ->
             Panel(
                 shape = AppShape(4.dp),
-                color = if (liveUrl == bookmark.url) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surface,
+                color = if (liveUrl == bookmark.url) AppTheme.colors.primaryContainer
+                else AppTheme.colors.surface,
                 modifier = Modifier.clickable { openBookmark(bookmark) }
             ) {
                 Row(
@@ -243,15 +243,15 @@ private fun WebTabScope.WebBookmarksBar() {
                 ) {
                     Text(
                         text = bookmark.title.ifBlank { bookmark.url },
-                        style = MaterialTheme.typography.labelSmall,
+                        style = AppTheme.typography.captionSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.widthIn(max = 160.dp)
                     )
                     Text(
                         text = "\u2715",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                         modifier = Modifier.clickable { removeBookmark(bookmark) }
                     )
                 }
@@ -269,34 +269,34 @@ private fun WebTabScope.WebLiveBadgeRow() {
     ) {
         Panel(
             shape = AppShape(4.dp),
-            color = MaterialTheme.colorScheme.error
+            color = AppTheme.colors.error
         ) {
             Text(
                 text = stringResource(Res.string.web_live_badge),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onError,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onError,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
             )
         }
         Text(
             text = if (pageTitle.isNotBlank()) pageTitle else liveUrl,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             modifier = Modifier.weight(1f)
         )
         // Toggle between screenshot mirror and interactive preview
         Panel(
             shape = AppShape(4.dp),
-            color = if (useInteractivePreview) MaterialTheme.colorScheme.tertiaryContainer
-                    else MaterialTheme.colorScheme.surfaceVariant,
+            color = if (useInteractivePreview) AppTheme.colors.tertiaryContainer
+                    else AppTheme.colors.surfaceVariant,
             modifier = Modifier.clickable { toggleInteractivePreview() }
         ) {
             Text(
                 text = stringResource(
                     if (useInteractivePreview) Res.string.interactive_mode else Res.string.mirror_mode,
                 ),
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
             )
         }

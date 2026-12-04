@@ -25,13 +25,11 @@ import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,7 +59,7 @@ internal fun SongBackgroundLookColumn(
     onApplyToSongbook: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+    Column(modifier = modifier.background(AppTheme.colors.surfaceContainerLow)) {
         Column(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(horizontal = 10.dp, vertical = 8.dp),
@@ -71,18 +69,18 @@ internal fun SongBackgroundLookColumn(
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     text = songBackgroundName(background),
-                    fontSize = 11.5.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                 )
                 Text(
                     text = songBackgroundMeta(background),
-                    fontSize = 9.5.sp,
+                    fontSize = AppTheme.typography.micro.fontSize,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -118,21 +116,21 @@ internal fun SongBackgroundLookColumn(
             }
         }
         if (onApplyToSongbook != null) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Box(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(27.dp)
                         .clip(AppShape(7.dp))
-                        .border(1.dp, MaterialTheme.colorScheme.outline, AppShape(7.dp))
+                        .border(1.dp, AppTheme.colors.outline, AppShape(7.dp))
                         .clickable(onClick = onApplyToSongbook),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = stringResource(Res.string.song_background_apply_to_songbook),
-                        fontSize = 11.sp,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
@@ -152,28 +150,28 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         modifier = Modifier.fillMaxWidth().heightIn(max = STAGE_MAX_HEIGHT)
             .aspectRatio(stageAspect, matchHeightConstraintsFirst = true)
             .clip(AppShape(8.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(8.dp)),
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
     ) {
         SongBackgroundFill(background, Modifier.fillMaxSize())
         if (background.dim > 0) {
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim / 100f)))
+            Box(Modifier.fillMaxSize().background(AppTheme.colors.projector.copy(alpha = background.dim / 100f)))
         }
         Text(
             text = sampleLine.ifBlank { stringResource(Res.string.song_background_sample_line) },
-            fontSize = 10.5.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White,
+            color = AppTheme.colors.shine,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.Center).padding(9.dp),
         )
         Text(
             text = songBackgroundBadge(background).uppercase(),
-            fontSize = 7.5.sp,
+            fontSize = AppTheme.typography.gridNumber.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.6.sp,
             maxLines = 1,
-            color = Color.White.copy(alpha = BADGE_INK_ALPHA),
+            color = AppTheme.colors.shine.copy(alpha = BADGE_INK_ALPHA),
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 4.dp),
         )
     }
@@ -192,7 +190,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
             Box(
                 Modifier.size(14.dp).clip(AppShape(4.dp))
                     .background(parseHexColor(background.color))
-                    .border(1.dp, MaterialTheme.colorScheme.outline, AppShape(4.dp))
+                    .border(1.dp, AppTheme.colors.outline, AppShape(4.dp))
             )
             TextField(
                 value = background.color,
@@ -213,8 +211,8 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                         .background(parseHexColor(hex))
                         .border(
                             1.dp,
-                            if (selected) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.outlineVariant,
+                            if (selected) AppTheme.colors.primary
+                            else AppTheme.colors.outlineVariant,
                             AppShape(4.dp),
                         )
                         .clickable {

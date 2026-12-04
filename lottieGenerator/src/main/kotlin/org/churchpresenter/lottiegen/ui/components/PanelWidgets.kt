@@ -21,11 +21,9 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.RaisedFill
@@ -34,6 +32,7 @@ import org.churchpresenter.theme.components.SegmentTrackItem
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 /** Hover tooltip wrapper for control-panel widgets. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -43,7 +42,6 @@ fun HoverTooltip(text: String, content: @Composable () -> Unit) {
 }
 
 /** The amber used to warn that a field won't render — not a Material or [Tokens] role. */
-private val WarningAmber = Color(0xFFFFC107)
 
 /** Marks a field whose own "Hide X" checkbox is checked elsewhere in the panel. */
 @Composable
@@ -53,7 +51,7 @@ fun HiddenFieldWarning(tooltip: String) {
             Icon(
                 Icons.Default.Warning,
                 contentDescription = null,
-                tint = WarningAmber,
+                tint = AppTheme.colors.warning,
                 modifier = Modifier.size(16.dp)
             )
         }
@@ -101,7 +99,7 @@ fun LottieCheckbox(
         }
         Text(
             label,
-            fontSize = 12.5.sp,
+            fontSize = AppTheme.typography.caption.fontSize,
             color = if (checked) Tokens.PrimaryText else Tokens.LabelText,
             maxLines = 1
         )
@@ -129,7 +127,7 @@ fun SegmentedButtons(
             ) {
                 Text(
                     label,
-                    fontSize = 12.sp,
+                    fontSize = AppTheme.typography.caption.fontSize,
                     fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                     color = LocalContentColor.current,
                     maxLines = 1
@@ -153,7 +151,8 @@ fun AccentButton(
             .raisedKey(Tokens.ButtonShape, fill, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = fill.ink, maxLines = 1)
+        Text(text, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold, color = fill.ink,
+            maxLines = 1)
     }
 }
 
@@ -177,7 +176,7 @@ fun SubtleButton(
     ) {
         Text(
             text,
-            fontSize = if (compact) 11.sp else 13.sp,
+            fontSize = if (compact) AppTheme.typography.captionSmall.fontSize else AppTheme.typography.label.fontSize,
             fontWeight = FontWeight.SemiBold,
             color = fill.ink,
             maxLines = 1

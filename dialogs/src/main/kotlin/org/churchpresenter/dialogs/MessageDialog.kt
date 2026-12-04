@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +57,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Puts a message up (`docs/SHOW_CONTROL.md`, Messages): a saved one or one typed here, its
@@ -112,7 +112,7 @@ internal fun MessageDialogContent(
     val tokens = messageTokens(text)
     val shown = fillMessage(text, values).trim()
 
-    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
         Column {
             LiveToolDialogHeader(
                 tool = LiveTool.MESSAGE,
@@ -199,8 +199,8 @@ private fun OnAirRow(message: Cue.Message, onClear: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(Res.string.message_on_air) + ": " + message.text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.error,
             modifier = Modifier.weight(1f),
         )
         IconButton(

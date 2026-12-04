@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,7 +45,6 @@ import org.churchpresenter.songlibrary.generated.resources.done
 import org.churchpresenter.songlibrary.generated.resources.no_song_book
 import org.churchpresenter.songlibrary.generated.resources.save_changes
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -55,6 +53,7 @@ import org.churchpresenter.hosanna.composables.list.ListRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.theme.AppTheme
 
 // The chrome around the comparison's cards: the header, the section rail, the footer, and the
 // small controls they are built from.
@@ -68,7 +67,7 @@ internal fun CompareHeader(
     onToggleLanguage: (Int) -> Unit,
     onToggleOnlyProblems: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -77,7 +76,8 @@ internal fun CompareHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 song.title,
-                style = LibraryType.bodyStrong.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
+                style = LibraryType.bodyStrong.copy(fontSize = AppTheme.typography.title.fontSize,
+                    fontWeight = FontWeight.Bold),
                 color = scheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -114,7 +114,7 @@ internal fun CompareHeader(
 
 @Composable
 internal fun CompareFooter(changed: Boolean, onDismiss: () -> Unit, onSave: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(
         Modifier.fillMaxWidth().height(58.dp).background(scheme.surfaceContainer).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -144,7 +144,7 @@ internal fun CompareFooter(changed: Boolean, onDismiss: () -> Unit, onSave: () -
 
 @Composable
 internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val problems = rows.count { it.status != SectionStatus.OK }
     Column(Modifier.width(188.dp).fillMaxHeight().background(scheme.surfaceContainerLow)) {
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp)) {
@@ -157,7 +157,7 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
                 if (problems == 0) stringResource(Res.string.compare_summary_ok)
                 else stringResource(Res.string.compare_summary_problems, problems, rows.size),
                 style = LibraryType.small,
-                color = if (problems == 0) MaterialTheme.semantic.success else MaterialTheme.semantic.warning,
+                color = if (problems == 0) AppTheme.colors.success else AppTheme.colors.warning,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
@@ -188,7 +188,7 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
 
 @Composable
 internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifier: Modifier) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         LanguageTag(language)
         Text(
@@ -202,7 +202,8 @@ internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifie
         if (isReference) {
             Text(
                 stringResource(Res.string.compare_reference),
-                style = LibraryType.small.copy(fontSize = 10.sp, fontWeight = FontWeight.Bold),
+                style = LibraryType.small.copy(fontSize = AppTheme.typography.overline.fontSize,
+                    fontWeight = FontWeight.Bold),
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
                 maxLines = 1,
             )
@@ -219,7 +220,7 @@ internal fun StatusDot(color: Color, size: Dp) {
 private fun LegendRow(status: SectionStatus, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         StatusDot(statusColor(status), 7.dp)
-        Text(label, style = LibraryType.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label, style = LibraryType.small, color = AppTheme.colors.onSurfaceVariant)
     }
 }
 
@@ -234,7 +235,7 @@ private fun LanguageTag(language: CompareLanguage) {
     ) {
         Text(
             language.code,
-            style = LibraryType.columnHead.copy(fontSize = 10.5.sp, letterSpacing = 0.sp),
+            style = LibraryType.columnHead.copy(fontSize = AppTheme.typography.overline.fontSize, letterSpacing = 0.sp),
             color = language.accent,
         )
     }

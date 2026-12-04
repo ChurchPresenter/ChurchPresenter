@@ -2,7 +2,6 @@ package org.churchpresenter.signage.tab
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,8 +28,8 @@ import org.churchpresenter.strings.generated.resources.signage_health_temperatur
 import org.churchpresenter.strings.generated.resources.signage_chip_memory
 import org.churchpresenter.strings.generated.resources.signage_chip_percent
 import org.churchpresenter.strings.generated.resources.signage_chip_temperature
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Only what needs a look on a connected screen, as amber chips: memory from 90% and temperature from
@@ -40,7 +38,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun StrainChips(status: PlayerMessage.Status?) {
     status ?: return
-    val warn = MaterialTheme.semantic.warning
+    val warn = AppTheme.colors.warning
     val chips = listOfNotNull(
         status.memoryPercent?.takeIf { it >= FULL_PERCENT }?.let {
             Res.string.signage_chip_memory to stringResource(Res.string.signage_chip_percent, it)
@@ -63,7 +61,7 @@ internal fun StrainChips(status: PlayerMessage.Status?) {
 @Composable
 internal fun HealthGrid(status: PlayerMessage.Status?) {
     status ?: return
-    val warn = MaterialTheme.semantic.warning
+    val warn = AppTheme.colors.warning
     val cells = listOfNotNull(
         status.cpuPercent?.let {
             Triple(Res.string.signage_chip_cpu, stringResource(Res.string.signage_chip_percent, it), false)
@@ -79,8 +77,8 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
         status.uptimeSeconds?.let { Triple(Res.string.signage_chip_up, uptimeLong(it), false) },
     )
     if (cells.isEmpty()) return
-    val edge = MaterialTheme.colorScheme.outlineVariant
-    val shape = RoundedCornerShape(12.dp)
+    val edge = AppTheme.colors.outlineVariant
+    val shape = AppTheme.shapes.l
     Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).border(1.dp, edge, shape)) {
         cells.forEachIndexed { index, (name, value, strained) ->
             if (index > 0) VerticalDivider(color = edge)
@@ -91,15 +89,15 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
             ) {
                 Text(
                     stringResource(name),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (strained) warn else MaterialTheme.colorScheme.outline,
+                    color = if (strained) warn else AppTheme.colors.outline,
                 )
                 Text(
                     value,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = AppTheme.typography.body,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (strained) warn else MaterialTheme.colorScheme.onSurface,
+                    color = if (strained) warn else AppTheme.colors.onSurface,
                     maxLines = 1,
                     modifier = Modifier.padding(top = 3.dp),
                 )

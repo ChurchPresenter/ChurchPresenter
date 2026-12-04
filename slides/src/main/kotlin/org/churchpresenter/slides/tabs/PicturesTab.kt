@@ -45,7 +45,6 @@ import kotlinx.coroutines.withContext
 
 internal const val PICTURES_MILLIS_PER_SECOND = 1000
 internal const val PICTURES_CAPTION_FONT_SP = 12.5f
-internal const val PICTURES_SMALL_LABEL_FONT_SP = 11.5f
 internal const val PICTURES_MAX_AUTO_SCROLL_SECONDS = 30
 internal val PICTURES_RECENT_BAR_HEIGHT = 40.dp
 internal val PICTURES_TRANSPORT_KEY_SIZE = 30.dp

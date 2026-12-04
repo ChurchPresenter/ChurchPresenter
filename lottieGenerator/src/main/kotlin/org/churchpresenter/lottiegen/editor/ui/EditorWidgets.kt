@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.components.LottieNumberField
+import org.churchpresenter.theme.AppTheme
 
 /** Small shared widgets for the Style Editor's inspector panels. */
 
@@ -121,6 +121,6 @@ fun CheckboxRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         CheckboxControl(checked = checked, onCheckedChange = onCheckedChange)
-        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Text(label, style = AppTheme.typography.body)
     }
 }

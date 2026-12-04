@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +39,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /** Test handle for a scene row's canvas-size button. */
 internal const val CANVAS_SIZE_BUTTON_TAG = "canvas_size_button"
@@ -149,8 +149,8 @@ private fun SizeItem(
         trailing = {
             Text(
                 sizeText(itemWidth, itemHeight),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         },
     )
@@ -166,14 +166,14 @@ private fun CustomSizeRow(currentWidth: Int, currentHeight: Int, onChoose: (Int,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(Res.string.canvas_size_custom), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(Res.string.canvas_size_custom), style = AppTheme.typography.caption)
         NumberSettingsTextField(
             modifier = Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_WIDTH_TAG),
             initialText = customWidth,
             range = CANVAS_SIDE_RANGE,
             onValueChange = { customWidth = it },
         )
-        Text("×", style = MaterialTheme.typography.bodySmall)
+        Text("×", style = AppTheme.typography.caption)
         NumberSettingsTextField(
             modifier = Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_HEIGHT_TAG),
             initialText = customHeight,

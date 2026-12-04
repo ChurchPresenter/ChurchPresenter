@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +36,7 @@ import org.churchpresenter.strings.generated.resources.delete_saved_string
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The saved outputs: each sends its note, control change or OSC message when its show event happens. */
 @Composable
@@ -45,7 +45,7 @@ internal fun ControlOutputsTab(outputs: List<ControlOutput>, onChange: (List<Con
     val events = outputEventOptions()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (outputs.isEmpty() && editing == null) {
-            Text(stringResource(Res.string.control_outputs_empty), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.control_outputs_empty), style = AppTheme.typography.body)
         }
         outputs.forEach { output ->
             val event = events.firstOrNull { it.first == output.on }?.second ?: output.on

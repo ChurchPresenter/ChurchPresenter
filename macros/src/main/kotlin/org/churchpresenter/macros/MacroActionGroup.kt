@@ -22,6 +22,8 @@ import org.churchpresenter.strings.generated.resources.macro_group_songs
 import org.churchpresenter.strings.generated.resources.macro_group_pictures
 import org.churchpresenter.strings.generated.resources.macro_group_presentation
 import org.jetbrains.compose.resources.StringResource
+import org.churchpresenter.theme.MacroPalette
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The Macro Builder's action library: what a step can do, in the groups the design lays out, each
@@ -38,8 +40,8 @@ enum class MacroActionGroup(
 ) {
     DISPLAY(
         Res.string.macro_group_display,
-        Color(0xFF8FC7F7),
-        Color(0xFF1F3346),
+        MacroPalette.displayInk,
+        MacroPalette.displayBadge,
         listOf(
             ActionKind.CLEAR, ActionKind.CLEAR_TEXT, ActionKind.CLEAR_GROUP, ActionKind.CLEAR_ALL,
             ActionKind.HOLD_SCREEN, ActionKind.BLACKOUT, ActionKind.RELEASE_SCREENS, ActionKind.CAPTIONS,
@@ -49,14 +51,14 @@ enum class MacroActionGroup(
     ),
     LOWER_THIRD(
         Res.string.macro_group_lower_third,
-        Color(0xFF7FE0BF),
-        Color(0xFF1F3A31),
+        MacroPalette.lowerThirdInk,
+        MacroPalette.lowerThirdBadge,
         listOf(ActionKind.LOWER_THIRD, ActionKind.LOWER_THIRD_HIDE),
     ),
     ANNOUNCEMENTS(
         Res.string.macro_group_announcements,
-        Color(0xFFF5A3C7),
-        Color(0xFF3E2230),
+        MacroPalette.announcementsInk,
+        MacroPalette.announcementsBadge,
         listOf(
             ActionKind.ANNOUNCEMENT_SHOW, ActionKind.ANNOUNCEMENT_TEXT_COLOR, ActionKind.ANNOUNCEMENT_BACKGROUND,
             ActionKind.ANNOUNCEMENT_POSITION, ActionKind.ANNOUNCEMENT_ALIGNMENT, ActionKind.ANNOUNCEMENT_ANIMATION,
@@ -66,8 +68,8 @@ enum class MacroActionGroup(
     ),
     MEDIA(
         Res.string.macro_group_media,
-        Color(0xFFC9A0F5),
-        Color(0xFF2A2440),
+        MacroPalette.mediaInk,
+        MacroPalette.mediaBadge,
         listOf(
             ActionKind.MEDIA_OPEN, ActionKind.MEDIA_SHOW, ActionKind.MEDIA_PLAY, ActionKind.MEDIA_PAUSE,
             ActionKind.MEDIA_TOGGLE, ActionKind.MEDIA_STOP, ActionKind.MEDIA_SEEK, ActionKind.MEDIA_SKIP,
@@ -77,8 +79,8 @@ enum class MacroActionGroup(
     ),
     SCHEDULE(
         Res.string.macro_group_schedule,
-        Color(0xFFE0C58A),
-        Color(0xFF3A3320),
+        MacroPalette.scheduleInk,
+        MacroPalette.scheduleBadge,
         listOf(
             ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS,
             ActionKind.SELECT_ROW, ActionKind.ADD_TO_SCHEDULE, ActionKind.LOAD_SCHEDULE,
@@ -86,8 +88,8 @@ enum class MacroActionGroup(
     ),
     BIBLE(
         Res.string.macro_group_bible,
-        Color(0xFFF0A08F),
-        Color(0xFF3F2622),
+        MacroPalette.bibleInk,
+        MacroPalette.bibleBadge,
         listOf(
             ActionKind.SHOW_PASSAGE, ActionKind.SEARCH_BIBLE, ActionKind.NEXT_VERSE, ActionKind.PREVIOUS_VERSE,
             ActionKind.NEXT_CHAPTER, ActionKind.PREVIOUS_CHAPTER, ActionKind.BIBLE_ORDER,
@@ -97,8 +99,8 @@ enum class MacroActionGroup(
     ),
     SONGS(
         Res.string.macro_group_songs,
-        Color(0xFF8FD6E8),
-        Color(0xFF1E3540),
+        MacroPalette.songsInk,
+        MacroPalette.songsBadge,
         listOf(
             ActionKind.SHOW_SONG, ActionKind.SEARCH_SONGS, ActionKind.FILTER_SONGBOOK, ActionKind.SONG_TITLE,
             ActionKind.NEXT_SECTION, ActionKind.PREVIOUS_SECTION, ActionKind.SONG_LANGUAGE_ORDER,
@@ -109,8 +111,8 @@ enum class MacroActionGroup(
     ),
     PICTURES(
         Res.string.macro_group_pictures,
-        Color(0xFFA8D88A),
-        Color(0xFF26361C),
+        MacroPalette.picturesInk,
+        MacroPalette.picturesBadge,
         listOf(
             ActionKind.OPEN_PICTURES, ActionKind.SHOW_PICTURES, ActionKind.SHOW_PICTURE, ActionKind.SHOW_PICTURE_FILE,
             ActionKind.NEXT_PICTURE, ActionKind.PREVIOUS_PICTURE, ActionKind.SLIDESHOW_PLAY,
@@ -120,8 +122,8 @@ enum class MacroActionGroup(
     ),
     PRESENTATION(
         Res.string.macro_group_presentation,
-        Color(0xFFF2C77E),
-        Color(0xFF3C3020),
+        MacroPalette.presentationInk,
+        MacroPalette.presentationBadge,
         listOf(
             ActionKind.OPEN_PRESENTATION, ActionKind.SHOW_PRESENTATION, ActionKind.GO_TO_SLIDE,
             ActionKind.NEXT_SLIDE, ActionKind.PREVIOUS_SLIDE, ActionKind.PRESENTATION_PLAY,
@@ -131,32 +133,32 @@ enum class MacroActionGroup(
     ),
     WEB_CANVAS(
         Res.string.macro_group_web_canvas,
-        Color(0xFF7FD3D0),
-        Color(0xFF1C3634),
+        MacroPalette.webCanvasInk,
+        MacroPalette.webCanvasBadge,
         listOf(ActionKind.SHOW_WEB_PAGE, ActionKind.SHOW_SCENE),
     ),
     QA(
         Res.string.macro_group_qa,
-        Color(0xFFE3A6F0),
-        Color(0xFF35223B),
+        MacroPalette.qaInk,
+        MacroPalette.qaBadge,
         listOf(ActionKind.NEXT_QUESTION, ActionKind.CLEAR_QUESTION),
     ),
     OUTPUTS(
         Res.string.macro_group_outputs,
-        Color(0xFFB8C4D6),
-        Color(0xFF262C36),
+        MacroPalette.outputsInk,
+        MacroPalette.outputsBadge,
         listOf(ActionKind.OUTPUT_PROFILE, ActionKind.OUTPUT_SWITCH),
     ),
     NAVIGATION(
         Res.string.macro_group_navigation,
-        Color(0xFF9FB8F5),
-        Color(0xFF232C44),
+        MacroPalette.navigationInk,
+        MacroPalette.navigationBadge,
         listOf(ActionKind.SELECT_TAB, ActionKind.NEXT_TAB, ActionKind.PREVIOUS_TAB, ActionKind.OPEN_WINDOW),
     ),
     FLOW(
         Res.string.macro_group_flow,
-        Color(0xFFCFCFCF),
-        Color(0xFF333333),
+        MacroPalette.flowInk,
+        MacroPalette.flowBadge,
         listOf(
             ActionKind.WAIT, ActionKind.WAIT_UNTIL, ActionKind.WAIT_MEDIA, ActionKind.WAIT_OPERATOR,
             ActionKind.REPEAT, ActionKind.MACRO, ActionKind.MACRO_BACKGROUND, ActionKind.STOP_OTHERS,
@@ -165,8 +167,8 @@ enum class MacroActionGroup(
     ),
     INTEGRATIONS(
         Res.string.macro_group_integrations,
-        Color(0xFFF0B46A),
-        Color(0xFF3A2A1A),
+        MacroPalette.integrationsInk,
+        MacroPalette.integrationsBadge,
         listOf(
             ActionKind.OBS_SCENE, ActionKind.OBS_STREAM, ActionKind.OBS_RECORD, ActionKind.ATEM_CUT,
             ActionKind.ATEM_AUTO, ActionKind.ATEM_PREVIEW, ActionKind.ATEM_TRANSITION, ActionKind.ATEM_AUX,
@@ -190,6 +192,6 @@ enum class MacroActionGroup(
 /** [group]'s text color on the page: the design's on a dark theme, darkened enough to read on a light one. */
 @Composable
 internal fun groupInk(group: MacroActionGroup): Color =
-    if (elevationPalette().isDark) group.color else lerp(group.color, Color.Black, LIGHT_THEME_DARKEN)
+    if (elevationPalette().isDark) group.color else lerp(group.color, AppTheme.colors.projector, LIGHT_THEME_DARKEN)
 
 private const val LIGHT_THEME_DARKEN = 0.5f

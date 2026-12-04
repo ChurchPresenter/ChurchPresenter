@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,6 +48,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.semantics.Role
 import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.sharedui.composables.searchBarCard
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The smart search box, its scope and mode selectors, and the search button.
@@ -194,18 +194,18 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
     val (label, container, content) = when (searchMode) {
         BibleSearchMode.AUTO -> Triple(
             Res.string.bible_search_mode_auto,
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.onPrimary
+            AppTheme.colors.primary,
+            AppTheme.colors.onPrimary
         )
         BibleSearchMode.REFERENCE -> Triple(
             Res.string.customize_group_reference,
-            MaterialTheme.colorScheme.secondary,
-            MaterialTheme.colorScheme.onSecondary
+            AppTheme.colors.secondary,
+            AppTheme.colors.onSecondary
         )
         BibleSearchMode.TEXT -> Triple(
             Res.string.bible_search_mode_text,
-            MaterialTheme.colorScheme.tertiary,
-            MaterialTheme.colorScheme.onTertiary
+            AppTheme.colors.tertiary,
+            AppTheme.colors.onTertiary
         )
     }
     Tooltip(text = stringResource(Res.string.bible_search_mode_tooltip)) {
@@ -221,8 +221,8 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
         ) {
             Text(
                 text = stringResource(label),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 11.sp,
+                style = AppTheme.typography.captionSmall.copy(
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.05.sp
                 ),

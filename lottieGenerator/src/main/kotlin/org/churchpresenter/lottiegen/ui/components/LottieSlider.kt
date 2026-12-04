@@ -30,12 +30,12 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.flatDisabled
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
 import kotlin.math.roundToInt
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The house slider, in the app's elevated look: a sunken rounded track with the accent gradient
@@ -63,7 +63,7 @@ fun LottieSlider(
 ) {
     val density = LocalDensity.current
     val palette = elevationPalette()
-    val defaultFill = Brush.horizontalGradient(listOf(MaterialTheme.colorScheme.primary, palette.accent.top))
+    val defaultFill = Brush.horizontalGradient(listOf(AppTheme.colors.primary, palette.accent.top))
     var widthPx by remember { mutableStateOf(0) }
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()

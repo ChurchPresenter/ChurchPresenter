@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +38,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_SIZE = DpSize(440.dp, 190.dp)
 
@@ -69,7 +69,7 @@ fun showAlreadyRunningDialog(
 /** The dialog's body: the app's icon, what happened, and the one button. */
 @Composable
 internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.padding(24.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Icon(
@@ -82,14 +82,14 @@ internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = stringResource(Res.string.already_running_title),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = AppTheme.typography.title,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = AppTheme.colors.onBackground,
                     )
                     Text(
                         text = stringResource(Res.string.already_running_message),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }

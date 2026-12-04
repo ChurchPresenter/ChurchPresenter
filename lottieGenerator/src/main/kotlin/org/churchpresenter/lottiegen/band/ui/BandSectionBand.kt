@@ -10,13 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.band.BandColorRole
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 private const val MAX_ALPHA_PCT = 100f
 private const val MAX_BORDER_PX = 20f
@@ -34,7 +34,7 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
             Caption(Strings.bandColors, Modifier.weight(1f))
             Text(
                 cfg.roles().joinToString(" · ") { roleLabel(it) },
-                fontSize = 9.5.sp, color = Tokens.HintText, maxLines = 1,
+                fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText, maxLines = 1,
             )
         }
         cfg.roles().forEach { role -> ColorRoleRow(viewModel, role, pickImage) }

@@ -33,6 +33,7 @@ import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import org.churchpresenter.theme.components.SegmentTrackItem
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 private const val MAX_ALPHA_PCT = 100f
 private const val MIN_PREVIEW_SIZE = 12f
@@ -100,7 +101,8 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     EnumDropdown(
         Strings.textShaping, cfg.textShaping, TextShaping.entries, { Strings.bandEnumLabel("shaping", it.key) },
     ) { v -> viewModel.updateConfig { it.copy(textShaping = v) } }
-    Text(Strings.textShapingHint, fontSize = 10.sp, lineHeight = 14.sp, color = Tokens.HintText)
+    Text(Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
+        color = Tokens.HintText)
     Hairline()
     var lang by remember { mutableStateOf(0) }
     // As many tabs as the layout has cells for -- one for [SlotLayout.SINGLE], up to four for a
@@ -220,7 +222,8 @@ private fun TextStyleRow(label: String, color: String, onColor: (String) -> Unit
 private fun LangTab(label: String, selected: Boolean, onClick: () -> Unit) {
     SegmentTrackItem(selected = selected, onClick = onClick, modifier = Modifier.height(22.dp)) {
         Text(
-            label, fontSize = 10.5.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            label, fontSize = AppTheme.typography.overline.fontSize,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = LocalContentColor.current,
             modifier = Modifier.padding(horizontal = 10.dp),
         )

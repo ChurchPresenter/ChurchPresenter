@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +53,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** Keeps the clear groups (`docs/SHOW_CONTROL.md`, Clear groups): named sets of layers cleared together. */
 @Composable
@@ -95,9 +95,9 @@ internal fun ClearGroupsDialogContent(
 ) {
     var editing by remember { mutableStateOf<ClearGroup?>(null) }
     val labels = CLEARABLE_LAYERS.associate { it.name to stringResource(it.clearLabel) }
-    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
         Column(modifier = Modifier.padding(24.dp)) {
-            Text(stringResource(Res.string.clear_groups_title), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(Res.string.clear_groups_title), style = AppTheme.typography.headline)
             Spacer(Modifier.padding(top = 12.dp))
             HorizontalDivider()
             Column(
@@ -105,7 +105,7 @@ internal fun ClearGroupsDialogContent(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (groups.isEmpty() && editing == null) {
-                    Text(stringResource(Res.string.clear_groups_empty), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(Res.string.clear_groups_empty), style = AppTheme.typography.body)
                 }
                 groups.forEach { group ->
                     ClearGroupRow(group, editing?.id == group.id, { onClearGroup(group) }) { editing = group }
@@ -169,7 +169,7 @@ private fun ClearGroupEditor(draft: ClearGroup, offered: List<Layer>, onChange: 
             label = stringResource(Res.string.clear_groups_name),
             modifier = Modifier.fillMaxWidth().testTag(CLEAR_GROUP_NAME_TAG),
         )
-        Text(stringResource(Res.string.clear_groups_layers), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(Res.string.clear_groups_layers), style = AppTheme.typography.label)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             offered.forEach { layer ->
                 val selected = layer.name in draft.layers

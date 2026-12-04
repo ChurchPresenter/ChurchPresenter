@@ -44,7 +44,6 @@ import androidx.compose.material.icons.filled.Monitor
 import androidx.compose.material.icons.outlined.DisplaySettings
 import androidx.compose.material.icons.outlined.SwitchAccount
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -97,6 +96,7 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.dialogs.LiveActionButton
 import org.churchpresenter.dialogs.LiveTool
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A Companion surface drawn in one of the main screen's sidebars: the connection it shows and where.
@@ -345,9 +345,9 @@ internal fun SidebarButtons(
             buttonSize = 36.dp,
             modifier = Modifier.guideTarget(GuideTargets.TOGGLE_OUTPUTS),
             iconTint = if (presenterManager.showPresenterWindow.value)
-                MaterialTheme.colorScheme.primary
+                AppTheme.colors.primary
             else
-                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                AppTheme.colors.onSurface.copy(alpha = 0.38f)
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_close),
@@ -355,7 +355,7 @@ internal fun SidebarButtons(
             onClick = onClearDisplay,
             buttonSize = 36.dp,
             modifier = Modifier.guideTarget(GuideTargets.CLEAR_OUTPUT),
-            iconTint = MaterialTheme.colorScheme.error
+            iconTint = AppTheme.colors.error
         )
         PreviewSettingsButton(appSettings.projectionSettings, onEditPreviewLayout) { updated ->
             onSettingsChange { s -> s.copy(projectionSettings = updated) }
@@ -523,7 +523,7 @@ private fun ClearTextButton(presenterManager: PresenterManager) {
         style = ToolbarKeyStyle.PANEL_TOGGLE,
         open = cleared,
         buttonSize = 40.dp,
-        tint = if (cleared) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+        tint = if (cleared) AppTheme.colors.primary else AppTheme.colors.onSurface,
     )
 }
 

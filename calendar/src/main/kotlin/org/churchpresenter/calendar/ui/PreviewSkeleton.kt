@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
 
 private const val SKELETON_COUNT = 5
 private const val SKELETON_ALPHA_LOW = 0.08f
@@ -55,6 +55,6 @@ internal fun SkeletonBox(modifier: Modifier) {
     Box(
         modifier
             .clip(AppShape(5.dp))
-            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha)),
+            .background(AppTheme.colors.onSurfaceVariant.copy(alpha = alpha)),
     )
 }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,6 +30,7 @@ import org.churchpresenter.strings.generated.resources.stt_tab_shows_hint
 import org.churchpresenter.strings.generated.resources.stt_tab_translation_in_progress
 import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The STT tab's own preview, as its settings dialog edits it ([STTTabView]): what it shows, how many
@@ -44,9 +44,9 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             stringResource(Res.string.stt_tab_section),
-            style = MaterialTheme.typography.titleSmall,
+            style = AppTheme.typography.subtitle,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Choice(
@@ -92,10 +92,10 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
         }
         Text(
             stringResource(Res.string.stt_tab_shows_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
     }
 }
 

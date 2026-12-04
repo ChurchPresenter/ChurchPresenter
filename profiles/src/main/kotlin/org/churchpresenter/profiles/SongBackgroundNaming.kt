@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -55,6 +54,7 @@ import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 /** The name over the preview: the file, the swatch, or the fact that nothing is overridden. */
 @Composable
@@ -123,7 +123,7 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
             if (background.opacity < SONG_BACKGROUND_FULL_OPACITY) blurred.alpha(background.opacity / PERCENT)
             else blurred
         when {
-            !background.isCustom -> Box(shaped.background(Color.Black))
+            !background.isCustom -> Box(shaped.background(AppTheme.colors.projector))
             background.type == SongBackgroundType.GRADIENT -> Box(
                 shaped.background(
                     Brush.verticalGradient(
@@ -142,12 +142,12 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
             // every quick-tray button and every settings strip at once, so a live preview would
             // hold the device open for as long as any of them is on screen.
             background.type == SongBackgroundType.VIDEO ||
-                background.type == SongBackgroundType.CAMERA -> Box(shaped.background(Color.Black))
+                background.type == SongBackgroundType.CAMERA -> Box(shaped.background(AppTheme.colors.projector))
             else -> Box(shaped.background(parseHexColor(background.color)))
         }
         // The wash the comment above promises, which was never actually drawn.
         if (background.dim > 0) {
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim / PERCENT)))
+            Box(Modifier.fillMaxSize().background(AppTheme.colors.projector.copy(alpha = background.dim / PERCENT)))
         }
     }
 }
@@ -163,7 +163,7 @@ private fun ImageFill(path: String, modifier: Modifier) {
     }
     val shot = bitmap
     if (shot == null) {
-        Box(modifier.background(Color.Black))
+        Box(modifier.background(AppTheme.colors.projector))
     } else {
         Image(bitmap = shot, contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
     }
@@ -177,7 +177,7 @@ private fun VideoStillFill(path: String, width: Int, height: Int, modifier: Modi
     }
     val shot = bitmap
     if (shot == null) {
-        Box(modifier.background(Color.Black))
+        Box(modifier.background(AppTheme.colors.projector))
     } else {
         Image(
             bitmap = shot,
@@ -199,7 +199,7 @@ fun SongBackgroundVideoBadge(background: SongBackground, modifier: Modifier = Mo
         modifier = modifier
             .testTag(SONG_BACKGROUND_VIDEO_BADGE_TAG)
             .clip(AppShape(3.dp))
-            .background(Color.Black.copy(alpha = VIDEO_BADGE_SCRIM_ALPHA))
+            .background(AppTheme.colors.projector.copy(alpha = VIDEO_BADGE_SCRIM_ALPHA))
             .padding(horizontal = 2.dp, vertical = 1.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -207,7 +207,7 @@ fun SongBackgroundVideoBadge(background: SongBackground, modifier: Modifier = Mo
             imageVector = Icons.Default.Movie,
             contentDescription = null,
             modifier = Modifier.size(10.dp),
-            tint = Color.White.copy(alpha = VIDEO_BADGE_INK_ALPHA),
+            tint = AppTheme.colors.shine.copy(alpha = VIDEO_BADGE_INK_ALPHA),
         )
     }
 }

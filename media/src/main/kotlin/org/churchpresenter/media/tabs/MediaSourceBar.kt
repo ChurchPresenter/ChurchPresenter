@@ -35,7 +35,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as lazyItems
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.media.MediaOutput
@@ -80,6 +79,7 @@ import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /** The top card: the source bar, the recent files, and the playback controls. */
 @Composable
@@ -118,7 +118,7 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
             onValueChange = { selectedSourceType = it },
             buttonWidth = 90.dp,
             buttonHeight = 32.dp,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize
+            fontSize = AppTheme.typography.captionSmall.fontSize
         )
 
         when (selectedSourceType) {
@@ -189,10 +189,10 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
     Text(
         text = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL) viewModel.mediaTitle
                else stringResource(Res.string.media_no_source),
-        style = MaterialTheme.typography.bodySmall,
+        style = AppTheme.typography.caption,
         color = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL)
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                    AppTheme.colors.onSurface.copy(alpha = 0.75f)
+                else AppTheme.colors.onSurface.copy(alpha = 0.4f),
         modifier = modifier,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
@@ -229,8 +229,8 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
         if (viewModel.isLoaded) {
             Text(
                 text = stringResource(Res.string.media_now_playing),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = AppTheme.colors.primary
             )
         }
         if (onSavePreset != null) {
@@ -283,8 +283,8 @@ private fun MediaTabScope.SetAsBackgroundButton(
             tooltipText = stringResource(Res.string.set_as_background),
             painter = painterResource(IconRes.drawable.ic_layer_image),
             enabled = canBeBackground,
-            containerColor = MaterialTheme.colorScheme.tertiary,
-            contentColor = MaterialTheme.colorScheme.onTertiary,
+            containerColor = AppTheme.colors.tertiary,
+            contentColor = AppTheme.colors.onTertiary,
             modifier = Modifier.testTag(MEDIA_SET_AS_BACKGROUND_TAG),
         )
         ContextMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -319,8 +319,8 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
         ) {
             Text(
                 stringResource(Res.string.recent),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(

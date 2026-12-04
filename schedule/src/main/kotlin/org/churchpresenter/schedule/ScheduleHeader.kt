@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.automirrored.filled.List
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -61,6 +60,7 @@ import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.raised
 import org.churchpresenter.sharedui.composables.bibleListCardFill
 import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.theme.AppTheme
 
 private const val MENU_OFFSET_DP = 8
 private const val TOOLTIP_GAP_DP = 4
@@ -117,18 +117,18 @@ internal fun ScheduleHeader(
         ) {
             Text(
                 text = stringResource(Res.string.schedule),
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = AppTheme.colors.onSurface
             )
 
             if (ScheduleToolbarButton.ITEM_COUNT.shownIn(hiddenButtons)) {
                 // The count sits in a sunken pill: it is a readout, not something to press.
                 Text(
                     text = stringResource(Res.string.schedule_item_count, itemCount),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier
                         .sunken(CircleShape, elevationPalette())
@@ -199,7 +199,7 @@ internal fun PillGroup(content: @Composable () -> Unit) {
 internal fun PillDivider() {
     VerticalDivider(
         modifier = Modifier.height(14.dp).padding(horizontal = 2.dp),
-        color = MaterialTheme.colorScheme.outlineVariant,
+        color = AppTheme.colors.outlineVariant,
         thickness = 1.dp
     )
 }
@@ -234,14 +234,14 @@ internal fun ScheduleRowActionButton(
         },
         tooltip = {
             Panel(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp
             ) {
                 Text(
                     text = text,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }
@@ -263,12 +263,12 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val shape = AppShape(8.dp)
-    val borderColor = if (hovered) MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                       else MaterialTheme.colorScheme.outlineVariant
-    val contentColor = if (hovered) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceVariant
+    val borderColor = if (hovered) AppTheme.colors.primary.copy(alpha = 0.7f)
+                       else AppTheme.colors.outlineVariant
+    val contentColor = if (hovered) AppTheme.colors.primary
+                        else AppTheme.colors.onSurfaceVariant
     // The same fill as the cards around it; the accent wash on hover sits over it.
-    val hoverWash = if (hovered) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f) else Color.Transparent
+    val hoverWash = if (hovered) AppTheme.colors.primary.copy(alpha = 0.08f) else Color.Transparent
     val strokeWidthPx = with(LocalDensity.current) { 1.dp.toPx() }
     val cornerRadiusPx = with(LocalDensity.current) { 8.dp.toPx() }
 
@@ -305,7 +305,7 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
         Text(
             text = stringResource(Res.string.schedule_add_files),
             color = contentColor,
-            style = MaterialTheme.typography.labelMedium,
+            style = AppTheme.typography.captionStrong,
             fontWeight = FontWeight.SemiBold
         )
     }

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
@@ -35,6 +34,7 @@ import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 /** A schedule label's two colours: the band it is drawn on, and the text on that band. */
 @Serializable
@@ -60,7 +60,7 @@ fun LabelColors.matches(other: LabelColors): Boolean =
  */
 @Composable
 fun themeLabelPresets(): List<LabelColors> {
-    val current = MaterialTheme.colorScheme
+    val current = AppTheme.colors
     val palettes = ThemeMode.entries
         .filter { it != ThemeMode.SYSTEM && it != ThemeMode.CUSTOM }
         .map { colorSchemeFor(it) }
@@ -173,8 +173,8 @@ private fun LabelColorColumn(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = title,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             colors.forEachIndexed { index, pair ->
@@ -184,14 +184,14 @@ private fun LabelColorColumn(
                         .size(width = 34.dp, height = 24.dp)
                         .clip(AppShape(5.dp))
                         .background(background)
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(5.dp))
+                        .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp))
                         .testTag("${tagPrefix}_$index")
                         .clickable { onPick(pair) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = "Aa",
-                        style = MaterialTheme.typography.labelSmall,
+                        style = AppTheme.typography.captionSmall,
                         // What the label will actually look like, contrast fix included: the row
                         // itself renders through ensureContrast, so a swatch showing the raw pair
                         // would promise something the schedule does not draw.

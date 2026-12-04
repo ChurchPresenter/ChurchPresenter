@@ -22,7 +22,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.RemoveCircle
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -75,6 +74,7 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 internal const val TOAST_AUTO_DISMISS_MS = 10_000L
 
@@ -154,7 +154,7 @@ private fun RemoteActivityToast(
             .fillMaxWidth(),
         shape = AppShape(12.dp),
         shadowElevation = 8.dp,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        color = AppTheme.colors.surfaceContainerHigh
     ) {
         // Single compact row: icon | labels | spacer | buttons
         Row(
@@ -165,7 +165,7 @@ private fun RemoteActivityToast(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(Modifier.width(8.dp))
@@ -175,16 +175,16 @@ private fun RemoteActivityToast(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = actionLabel,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = AppTheme.typography.captionSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.65f)
                     )
                     if (clientDisplay.isNotBlank()) {
                         Spacer(Modifier.width(4.dp))
                         Text(
                             text = stringResource(Res.string.remote_activity_by, clientDisplay),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -193,9 +193,9 @@ private fun RemoteActivityToast(
                         Spacer(Modifier.width(4.dp))
                         Text(
                             text = stringResource(Res.string.instance_link_follower_badge),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = AppTheme.typography.captionSmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = AppTheme.colors.primary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -204,18 +204,18 @@ private fun RemoteActivityToast(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = "+$remaining more",
-                            style = MaterialTheme.typography.labelSmall,
+                            style = AppTheme.typography.captionSmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = AppTheme.colors.primary
                         )
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = bodyTitle,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
@@ -223,8 +223,8 @@ private fun RemoteActivityToast(
                     if (notification.detail.isNotBlank()) {
                         Text(
                             text = " · ${notification.detail}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)

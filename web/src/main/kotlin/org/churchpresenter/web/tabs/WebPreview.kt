@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,6 +47,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.runtime.State
 import org.cef.browser.CefBrowser
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.theme.AppTheme
 
 /** The output picker and the preview: the live mirror, the embedded browser, or a hint. */
 @Composable
@@ -79,8 +79,8 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
                 .size(w, h)
                 .border(
                     width = if (isLive) 2.dp else 1.dp,
-                    color = if (isLive) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.outline,
+                    color = if (isLive) AppTheme.colors.primary
+                            else AppTheme.colors.outline,
                     shape = AppShape(4.dp)
                 )
         ) {
@@ -99,13 +99,13 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surface),
+                        .background(AppTheme.colors.surface),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = stringResource(Res.string.web_preview_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
             }
@@ -207,7 +207,7 @@ private fun WebSnapshotWaiting() {
         showHint = true
     }
     Box(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
+        Modifier.fillMaxSize().background(AppTheme.colors.surface),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -217,15 +217,15 @@ private fun WebSnapshotWaiting() {
                 if (System.getProperty("os.name", "").lowercase().contains("mac")) {
                     Text(
                         stringResource(Res.string.web_snapshot_screen_recording_hint),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                         textAlign = TextAlign.Center
                     )
                 } else {
                     Text(
                         stringResource(Res.string.web_snapshot_waiting),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
                     )
                 }
             }

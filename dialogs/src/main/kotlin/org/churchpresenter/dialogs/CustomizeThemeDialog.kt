@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -102,6 +101,7 @@ import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.strings.generated.resources.color_field_recent
 import org.churchpresenter.strings.generated.resources.color_field_invalid
+import org.churchpresenter.theme.AppTheme
 
 private val PREVIEW_COLUMN_WIDTH = 320.dp
 private val SECTION_GAP = 8.dp
@@ -188,7 +188,7 @@ internal fun CustomizeThemeContent(
     var draft by remember { mutableStateOf(initial) }
     val defaultFontLabel = stringResource(Res.string.customize_theme_font_default)
 
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceVariant) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surfaceVariant) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp),
@@ -397,8 +397,8 @@ private fun MoreColorsGrid(
         }
         Text(
             stringResource(Res.string.customize_theme_more_colors_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -522,8 +522,8 @@ private fun TextSection(
             }
             Text(
                 stringResource(Res.string.customize_theme_text_size_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -531,5 +531,5 @@ private fun TextSection(
 
 @Composable
 private fun FieldLabel(label: String) {
-    Text(label, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+    Text(label, style = AppTheme.typography.body, maxLines = 1)
 }

@@ -24,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -45,6 +44,7 @@ import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_one
 import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_other
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
+import org.churchpresenter.theme.AppTheme
 
 private const val CLOCK_TICK_MS = 30_000L
 
@@ -137,7 +137,7 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
                 lastSaved != null -> stringResource(Res.string.bible_editor_all_saved, stamp(lastSaved.time, now))
                 else -> stringResource(Res.string.bible_editor_no_changes)
             },
-            Modifier.weight(1f), fontSize = 12.5.sp, color = colors.dim,
+            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
         )
         EditorButton(
             stringResource(Res.string.bible_editor_discard), onClick = {
@@ -166,6 +166,6 @@ private fun Divider() {
 @Composable
 private fun Notice(text: String) {
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        Text(text, color = editorColors().dim, fontSize = 13.sp)
+        Text(text, color = editorColors().dim, fontSize = AppTheme.typography.label.fontSize)
     }
 }

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -22,6 +21,7 @@ import org.churchpresenter.strings.generated.resources.schedule_left_off
 import org.churchpresenter.strings.generated.resources.schedule_live_badge
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /*
  * Which Schedule row is on screen (#1049). The row last put live from here keeps a LIVE mark while
@@ -47,10 +47,10 @@ private const val LIVE_BADGE_TINT = 0.16f
 
 @Composable
 internal fun ScheduleRowLiveBadge() {
-    val tone = MaterialTheme.colorScheme.error
+    val tone = AppTheme.colors.error
     Text(
         text = stringResource(Res.string.schedule_live_badge),
-        style = MaterialTheme.typography.labelSmall,
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.Bold,
         color = tone,
         maxLines = 1,
@@ -75,7 +75,7 @@ private const val LEFT_OFF_ALPHA = 0.5f
  */
 @Composable
 internal fun ScheduleLeftOffBar() {
-    val tone = MaterialTheme.colorScheme.error.copy(alpha = LEFT_OFF_ALPHA)
+    val tone = AppTheme.colors.error.copy(alpha = LEFT_OFF_ALPHA)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -86,7 +86,7 @@ internal fun ScheduleLeftOffBar() {
     ) {
         Text(
             text = stringResource(Res.string.schedule_left_off),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
             color = tone,
             maxLines = 1,

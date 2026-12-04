@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +48,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -100,6 +98,7 @@ import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 private const val HALF_WIDTH = 0.5f
 private const val THUMB_ASPECT_W = 4f
@@ -199,12 +198,12 @@ internal fun StockMediaBrowserDialogContent(
     /** How the signup address is copied, for the same reason [openUrl] is a parameter. */
     copyText: (String) -> Unit = { SystemClipboard.copy(it) }
 ) {
-        Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
             Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
                 Text(
                     text = stringResource(titleRes),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    style = AppTheme.typography.headline,
+                    color = AppTheme.colors.onSurface
                 )
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider()
@@ -292,8 +291,8 @@ private fun StockSourcePane(
             Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(
                     text = stringResource(Res.string.stock_photo_key_required_hint, sourceLabel),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 )
             }
         } else {
@@ -327,7 +326,7 @@ private fun StockSourcePane(
                         Text(
                             text = stringResource(Res.string.stock_photo_no_results),
                             modifier = Modifier.align(Alignment.Center),
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
                         )
                     }
                     else -> {
@@ -378,8 +377,8 @@ private fun StockPaneErrors(viewModel: StockMediaViewModel) {
     viewModel.searchError?.let { error ->
         Text(
             text = stringResource(searchErrorStringRes(error)),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -391,8 +390,8 @@ private fun StockPaneErrors(viewModel: StockMediaViewModel) {
         }
         Text(
             text = stringResource(res),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -426,7 +425,7 @@ private fun StockMediaThumbnail(
         modifier = Modifier
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
             .clip(AppShape(6.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
     ) {
         val loadedBitmap = bitmap
         if (loadedBitmap != null) {
@@ -444,7 +443,7 @@ private fun StockMediaThumbnail(
             Icon(
                 imageVector = Icons.Default.PlayArrow,
                 contentDescription = null,
-                tint = Color.White,
+                tint = AppTheme.colors.onScreen,
                 modifier = Modifier.align(Alignment.Center).size(32.dp)
             )
         }

@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.presenter.ABOVE_BAND_OVERLAP_FRACTION
@@ -31,6 +30,7 @@ import org.churchpresenter.strings.generated.resources.profile_preview_note_abov
 import org.churchpresenter.strings.generated.resources.profile_preview_note_camera
 import org.churchpresenter.strings.generated.resources.profile_preview_note_matches
 import org.churchpresenter.strings.generated.resources.profile_preview_note_video
+import org.churchpresenter.theme.AppTheme
 
 /**
  * What the preview draws behind the text: the real background, nothing, or a checkerboard in its
@@ -58,13 +58,12 @@ private val PREVIEW_CHECKER_SQUARE = 14.dp
  * The preview checkerboard's two greys: mid-tones, whatever the app's theme, so white text and black
  * text both read against it -- the theme's own light surfaces all but hid white verse text.
  */
-private val PREVIEW_CHECKER_LIGHT = Color(0xFF8C8C8C)
-private val PREVIEW_CHECKER_DARK = Color(0xFF6B6B6B)
 
 /** The checkerboard [PreviewBackgroundMode.CHECKER] puts in place of a background. */
 @Composable
 internal fun PreviewCheckerboard(modifier: Modifier) {
-    CheckerboardFill(modifier, square = PREVIEW_CHECKER_SQUARE, colors = PREVIEW_CHECKER_LIGHT to PREVIEW_CHECKER_DARK)
+    CheckerboardFill(modifier, square = PREVIEW_CHECKER_SQUARE,
+        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark)
 }
 
 /**

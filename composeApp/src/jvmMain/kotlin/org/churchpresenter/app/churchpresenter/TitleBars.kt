@@ -1,6 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
@@ -15,6 +14,7 @@ import java.awt.Window
 import java.awt.event.HierarchyEvent
 import javax.swing.SwingUtilities
 import java.awt.Color as AwtColor
+import org.churchpresenter.theme.AppTheme
 
 /** What the windows' title bars are painted with: the theme's surface, its text, and which it is. */
 internal data class TitleBarStyle(val dark: Boolean, val caption: AwtColor, val text: AwtColor)
@@ -38,7 +38,7 @@ private fun Color.awt(): AwtColor = AwtColor(toArgb(), true)
 internal fun ThemedTitleBars(
     onStyle: (TitleBarStyle) -> Unit = { SwingUtilities.invokeLater { AppTitleBars.update(it) } },
 ) {
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val style = titleBarStyle(colors.surface, colors.onSurface)
     SideEffect { onStyle(style) }
 }

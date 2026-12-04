@@ -27,7 +27,6 @@ import org.churchpresenter.settings.activeLayout
 import org.churchpresenter.settings.updateLayout
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -66,6 +65,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.media.viewmodel.formatMediaTime
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A scaled-down preview of whatever is currently live on the presenter windows.
@@ -129,7 +129,7 @@ fun LivePreviewPanel(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         stringResource(Res.string.preview_layout_edit),
-                        style = MaterialTheme.typography.titleSmall,
+                        style = AppTheme.typography.subtitle,
                         modifier = Modifier.weight(1f),
                     )
                     StandardButton(

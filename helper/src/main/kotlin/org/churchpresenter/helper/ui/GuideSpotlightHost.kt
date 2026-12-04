@@ -19,7 +19,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -54,8 +53,8 @@ import org.churchpresenter.sharedui.guide.GuideTargetRegistry
 import org.churchpresenter.sharedui.guide.LocalGuideRingColor
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.churchpresenter.sharedui.guide.LocalGuideTargetRegistry
-import org.churchpresenter.theme.semantic
 import kotlin.math.max
+import org.churchpresenter.theme.AppTheme
 
 private val SPARK_DIM = Color(0x26FFECBA)
 private val SPARK = Color(0xFFFFF8E0)
@@ -161,7 +160,7 @@ private suspend fun PointerInputScope.watchRingPresses(
  * ring never reads as keyboard focus and still sits in the operator's theme.
  */
 @Composable
-internal fun spotlightGold(): Color = MaterialTheme.semantic.favorite
+internal fun spotlightGold(): Color = AppTheme.colors.star
 
 @Composable
 private fun BoxScope.SpotlightRing(registry: GuideTargetRegistry, origin: Offset) {

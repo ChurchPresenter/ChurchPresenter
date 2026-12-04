@@ -35,6 +35,7 @@ import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
+import org.churchpresenter.theme.AppTheme
 
 private const val BOLD_WEIGHT = 700
 private const val NORMAL_WEIGHT = 400
@@ -101,7 +102,8 @@ private fun TextShapingRow(viewModel: LottieGenState) {
         onSelect = { mode -> viewModel.updateConfig { it.copy(textShaping = mode.key) } },
         modifier = Modifier.fillMaxWidth(),
     )
-    Text(Strings.textShapingHint, fontSize = 10.sp, lineHeight = 14.sp, color = Tokens.UnitText)
+    Text(Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
+        color = Tokens.UnitText)
 }
 
 /** The family, the base size, and the two line sizes. */
@@ -271,7 +273,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
                 Text(
                     theme.name,
                     modifier = Modifier.weight(1f),
-                    fontSize = 12.sp,
+                    fontSize = AppTheme.typography.caption.fontSize,
                     color = Tokens.LabelText,
                     maxLines = 1,
                 )

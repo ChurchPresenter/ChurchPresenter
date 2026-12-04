@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -53,6 +52,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.json.JSONObject
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.AppTheme
 
 private val VERSION_POPOVER_WIDTH = 240.dp
 private const val FIRST_ROW_TINT = 0.14f
@@ -96,8 +96,8 @@ internal fun DetectedVersion(label: String) {
         val shape = AppShape(6.dp)
         Text(
             text = versions.first().name + if (others > 0) " +$others" else "",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             modifier = Modifier
                 .keyboardFocusRing(shape)
@@ -131,10 +131,10 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
     Panel(
         modifier = Modifier.focusRequester(focus).focusable(),
         shape = AppShape(12.dp),
-        color = MaterialTheme.colorScheme.surface,
+        color = AppTheme.colors.surface,
         tonalElevation = 6.dp,
         shadowElevation = 16.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
     ) {
         Column(modifier = Modifier.width(VERSION_POPOVER_WIDTH)) {
             Row(
@@ -146,27 +146,27 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
                     painter = painterResource(IconRes.drawable.ic_storage_bible),
                     contentDescription = null,
                     modifier = Modifier.size(13.dp),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = AppTheme.colors.primary,
                 )
                 Text(
                     text = stringResource(Res.string.bible_stt_detected_version_title),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.onSurface,
                     modifier = Modifier.weight(1f),
                 )
                 CrossRefActionButton(
                     painter = painterResource(IconRes.drawable.ic_close),
                     tooltipText = stringResource(Res.string.close),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = AppTheme.colors.onSurfaceVariant,
                     onClick = onClose,
                 )
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Column(modifier = Modifier.padding(4.dp)) {
                 versions.forEachIndexed { index, version -> DetectedVersionRow(index + 1, version) }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)) {
                 listOf(
                     Res.string.bible_stt_detected_version_tooltip,
@@ -174,8 +174,8 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
                 ).forEach { line ->
                     Text(
                         text = stringResource(line),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                     )
                 }
             }
@@ -189,7 +189,7 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(
-                if (first) MaterialTheme.colorScheme.primary.copy(alpha = FIRST_ROW_TINT) else Color.Transparent,
+                if (first) AppTheme.colors.primary.copy(alpha = FIRST_ROW_TINT) else Color.Transparent,
                 AppShape(6.dp),
             )
             .padding(horizontal = 6.dp, vertical = 5.dp),
@@ -198,21 +198,21 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
     ) {
         Text(
             text = rank.toString(),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Text(
             text = version.name,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             fontWeight = FontWeight.SemiBold,
-            color = if (first) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            color = if (first) AppTheme.colors.primary else AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )
         version.share?.let {
             Text(
                 text = if (it < 1) "<1%" else "$it%",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }

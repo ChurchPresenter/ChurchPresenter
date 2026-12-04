@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +36,7 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private val RECENT_CHIP_HEIGHT = 30.dp
 
@@ -71,7 +71,7 @@ fun RecentChip(
     ) {
         Text(
             text = name,
-            style = MaterialTheme.typography.labelMedium.copy(
+            style = AppTheme.typography.captionStrong.copy(
                 fontWeight = if (isActive) FontWeight.Bold else FontWeight.SemiBold
             ),
             color = fill.ink,
@@ -111,14 +111,14 @@ private fun RecentChipTooltip(name: String, content: @Composable () -> Unit) {
     ConditionalTooltipArea(
         tooltip = {
             Panel(
-                color = MaterialTheme.colorScheme.inverseSurface,
-                shape = MaterialTheme.shapes.extraSmall,
+                color = AppTheme.colors.inverseSurface,
+                shape = AppTheme.shapes.xs,
                 tonalElevation = 4.dp,
             ) {
                 Text(
                     text = name,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.inverseOnSurface,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }

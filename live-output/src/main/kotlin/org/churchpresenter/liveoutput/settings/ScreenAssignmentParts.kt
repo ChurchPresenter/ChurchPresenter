@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,6 +45,7 @@ import org.churchpresenter.settings.isScreenUnused
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Where a key can go: nowhere, any display but the primary, or a DeckLink port. A monitor marked
@@ -152,13 +152,13 @@ internal fun ScreenAssignmentInfoRow(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = stringResource(Res.string.detected_screens, detectedScreens),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurface
             )
             Text(
                 text = stringResource(Res.string.presenter_windows_count, presenterWindowCount),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.primary
             )
         }
         // Dev-only: simulate several independent output windows on a single-monitor machine.
@@ -204,8 +204,8 @@ internal fun ScreenAssignmentColumnHeaders(
         ) {
             Text(
                 text = stringResource(Res.string.projection_target_display),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -216,8 +216,8 @@ internal fun ScreenAssignmentColumnHeaders(
         ) {
             Text(
                 text = stringResource(Res.string.key_output),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -228,8 +228,8 @@ internal fun ScreenAssignmentColumnHeaders(
         ) {
             Text(
                 text = stringResource(Res.string.output_profile_picker_tooltip),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -244,8 +244,8 @@ internal fun ScreenAssignmentColumnHeaders(
             ) {
                 Text(
                     text = stringResource(Res.string.ndi_resolution),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.primary,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )

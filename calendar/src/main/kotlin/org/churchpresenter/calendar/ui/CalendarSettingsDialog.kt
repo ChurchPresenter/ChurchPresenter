@@ -15,12 +15,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.ui.text.font.FontFamily
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -77,6 +75,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 private val DIALOG_WIDTH = 640.dp
 private val BODY_HEIGHT = 340.dp
@@ -315,7 +314,7 @@ private fun SectionRow(
     onRemove: () -> Unit,
     onInsert: () -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     var name by remember(section.name) { mutableStateOf(section.name) }
 
     Column {
@@ -384,7 +383,7 @@ private fun SectionRow(
 /** The section's color in words, as a control that opens the picker. */
 @Composable
 private fun HexReadout(hex: String, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val shape = AppShape(7.dp)
     Box(
         Modifier
@@ -397,9 +396,9 @@ private fun HexReadout(hex: String, onClick: () -> Unit) {
     ) {
         Text(
             text = hex.uppercase(),
-            style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.caption.copy(
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontFamily = AppTheme.typography.code.fontFamily,
             ),
             color = scheme.onSurfaceVariant,
             maxLines = 1,
@@ -452,7 +451,8 @@ private fun AddSectionRow(existing: List<SectionStyle>, onAdd: (String, String) 
 private fun NoteLine(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 16.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
+            lineHeight = 16.sp),
+        color = AppTheme.colors.onSurfaceVariant,
     )
 }

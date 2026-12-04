@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -67,6 +66,7 @@ import org.churchpresenter.sharedui.utils.rememberScreenDevices
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** A 16:9 output, for a preview with no output to measure. */
 private const val DEFAULT_PREVIEW_ASPECT_RATIO = 16f / 9f
@@ -194,7 +194,7 @@ internal fun WebEngineUnavailable(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
+            .background(AppTheme.colors.surface)
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -203,7 +203,7 @@ internal fun WebEngineUnavailable(
             imageVector = Icons.Outlined.Warning,
             contentDescription = null,
             modifier = Modifier.size(48.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            tint = AppTheme.colors.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -216,8 +216,8 @@ internal fun WebEngineUnavailable(
                     else -> Res.string.web_engine_unavailable_title
                 }
             ),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = AppTheme.typography.title,
+            color = AppTheme.colors.onSurface,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -229,8 +229,8 @@ internal fun WebEngineUnavailable(
                 missingLibrary != null -> stringResource(Res.string.web_engine_unavailable_library_body, missingLibrary)
                 else -> stringResource(Res.string.web_engine_unavailable_body)
             },
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 420.dp)
         )
@@ -244,30 +244,30 @@ internal fun WebTabScope.NavButtons() {
         onClick = { goBack() },
         tooltipText = stringResource(Res.string.web_back),
         painter = painterResource(IconRes.drawable.ic_arrow_left),
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        containerColor = AppTheme.colors.surfaceVariant,
+        contentColor = AppTheme.colors.onSurfaceVariant
     )
     ActionIconButton(
         onClick = { goForward() },
         tooltipText = stringResource(Res.string.web_forward),
         painter = painterResource(IconRes.drawable.ic_arrow_right),
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        containerColor = AppTheme.colors.surfaceVariant,
+        contentColor = AppTheme.colors.onSurfaceVariant
     )
     ActionIconButton(
         onClick = { refresh() },
         tooltipText = stringResource(Res.string.web_refresh),
         painter = painterResource(IconRes.drawable.ic_refresh),
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        containerColor = AppTheme.colors.surfaceVariant,
+        contentColor = AppTheme.colors.onSurfaceVariant
     )
     ActionIconButton(
         // Chromium's cache can be large: it is deleted off the event thread.
         onClick = { scope.launch(Dispatchers.IO) { clearWebCache() } },
         tooltipText = stringResource(Res.string.web_clear_cache),
         painter = painterResource(IconRes.drawable.ic_clear_cache),
-        containerColor = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer
+        containerColor = AppTheme.colors.errorContainer,
+        contentColor = AppTheme.colors.onErrorContainer
     )
 
     // Zoom out
@@ -275,33 +275,33 @@ internal fun WebTabScope.NavButtons() {
         onClick = { stepZoom(zoomIn = false) },
         tooltipText = stringResource(Res.string.web_zoom_out),
         painter = painterResource(IconRes.drawable.ic_arrow_down),
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        containerColor = AppTheme.colors.surfaceVariant,
+        contentColor = AppTheme.colors.onSurfaceVariant
     )
     // Zoom percentage
     Text(
         text = "${(Math.pow(ZOOM_FACTOR, zoomLevel) * PERCENT_SCALE).toInt()}%",
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurfaceVariant
     )
     // Zoom in
     ActionIconButton(
         onClick = { stepZoom(zoomIn = true) },
         tooltipText = stringResource(Res.string.web_zoom_in),
         painter = painterResource(IconRes.drawable.ic_arrow_up),
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        containerColor = AppTheme.colors.surfaceVariant,
+        contentColor = AppTheme.colors.onSurfaceVariant
     )
     // Mobile / Desktop toggle
     Panel(
         shape = AppShape(4.dp),
-        color = if (isMobileView) MaterialTheme.colorScheme.tertiaryContainer
-                else MaterialTheme.colorScheme.surfaceVariant,
+        color = if (isMobileView) AppTheme.colors.tertiaryContainer
+                else AppTheme.colors.surfaceVariant,
         modifier = Modifier.clickable { onMobileToggle(!isMobileView) }
     ) {
         Text(
             text = stringResource(if (isMobileView) Res.string.mobile_view else Res.string.desktop_view),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
         )
     }

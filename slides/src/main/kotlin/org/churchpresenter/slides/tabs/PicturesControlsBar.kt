@@ -37,7 +37,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -84,6 +83,7 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.AppTheme
 
 /** Transport, the counter, loop, scale, and the interval, transition and animation settings. */
 @Composable
@@ -107,7 +107,7 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
         PicturesScaleButton()
 
         // Divider
-        Box(modifier = Modifier.width(1.dp).height(30.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(modifier = Modifier.width(1.dp).height(30.dp).background(AppTheme.colors.outlineVariant))
 
         // Settings display boxes
         if (appSettings != null) {
@@ -185,8 +185,8 @@ private fun PicturesTabScope.PicturesImageCounter(viewModel: PicturesViewModel) 
                     hiddenCount,
                 )
             },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.widthIn(min = 60.dp)
         )
     }
@@ -254,11 +254,11 @@ private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewMode
     ) {
         Text(
             text = stringResource(Res.string.auto_scroll_interval).removeSuffix(":").uppercase(),
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -266,12 +266,12 @@ private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewMode
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "${appSettings.pictureSettings.autoScrollInterval.toInt()} ${stringResource(Res.string.unit_s)}",
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 13.sp,
+                style = AppTheme.typography.caption.copy(
+                    fontSize = AppTheme.typography.label.fontSize,
                     lineHeight = 14.sp,
                     fontWeight = FontWeight.Medium
                 ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1
             )
         }
@@ -309,11 +309,11 @@ private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewMo
     ) {
         Text(
             text = stringResource(Res.string.transition_duration).removeSuffix(":").uppercase(),
-            fontSize = 10.sp,
+            fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -322,12 +322,12 @@ private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewMo
             Text(
                 text = "${appSettings.pictureSettings.transitionDuration.toInt()} " +
                     stringResource(Res.string.unit_ms),
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 13.sp,
+                style = AppTheme.typography.caption.copy(
+                    fontSize = AppTheme.typography.label.fontSize,
                     lineHeight = 14.sp,
                     fontWeight = FontWeight.Medium
                 ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1
             )
         }

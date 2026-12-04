@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -96,6 +95,7 @@ import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -158,8 +158,8 @@ internal fun NdiOutputsCard(
     SettingsSection(title = stringResource(Res.string.ndi_outputs)) {
         Text(
             text = stringResource(Res.string.ndi_outputs_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -196,8 +196,8 @@ internal fun NdiOutputsCard(
         // Required by the NDI licence terms wherever NDI is offered, alongside the About box line.
         Text(
             text = stringResource(Res.string.ndi_trademark),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -274,8 +274,8 @@ private fun NdiRuntimeRow(
         }
         Text(
             text = stringResource(Res.string.ndi_runtime_path_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -286,27 +286,27 @@ private fun NdiRuntimeMessage(status: NdiRuntimeStatus) {
     when (status) {
         is NdiRuntimeStatus.Ready -> Text(
             text = stringResource(Res.string.ndi_runtime_ready, status.version),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
         )
         is NdiRuntimeStatus.LoadFailed -> Text(
             text = stringResource(Res.string.ndi_runtime_load_failed, status.path),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
         NdiRuntimeStatus.UnsupportedCpu -> Text(
             text = stringResource(Res.string.ndi_runtime_unsupported_cpu),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.error,
         )
         NdiRuntimeStatus.NotInstalled -> {
             Text(
                 text = stringResource(Res.string.ndi_runtime_missing_title),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
             )
             Text(
                 text = stringResource(Res.string.ndi_runtime_missing_help),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -404,8 +404,8 @@ private fun NdiOutputRow(
                     } else {
                         stringResource(Res.string.ndi_no_receivers)
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
             // Flashes this output's name into the feed itself, the way the Browser Source card
@@ -468,8 +468,8 @@ private fun NdiOutputRow(
                     ) {
                         Text(
                             text = stringResource(Res.string.output_profile_picker_tooltip),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.primary,
                         )
                     }
                     OutputProfilePicker(
@@ -530,8 +530,8 @@ private fun NdiModePicker(
         Box(modifier = Modifier.fillMaxWidth().height(labelHeight), contentAlignment = Alignment.BottomCenter) {
             Text(
                 text = stringResource(Res.string.ndi_mode),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -583,8 +583,8 @@ internal fun LabeledDropdownCell(
         Box(modifier = Modifier.fillMaxWidth().height(labelHeight), contentAlignment = Alignment.BottomCenter) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )

@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import kotlin.math.abs
 import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.theme.AppTheme
 
 /** The outline around a swatch is a hint, not a frame. */
 private const val SWATCH_BORDER_ALPHA = 0.5f
@@ -130,7 +130,7 @@ fun ColorPickerDialog(
     Dialog(onDismissRequest = onDismiss) {
         Panel(
             shape = AppShape(16.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             modifier = Modifier.width(300.dp),
         ) {
@@ -140,8 +140,8 @@ fun ColorPickerDialog(
             ) {
                 Text(
                     text = Strings.chooseColor,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    style = AppTheme.typography.title,
+                    color = AppTheme.colors.onSurface,
                 )
 
                 SvPanel(
@@ -225,7 +225,7 @@ private fun HexRow(
                 .background(currentColor)
                 .border(
                     1.dp,
-                    MaterialTheme.colorScheme.outline.copy(alpha = SWATCH_BORDER_ALPHA),
+                    AppTheme.colors.outline.copy(alpha = SWATCH_BORDER_ALPHA),
                     AppShape(8.dp),
                 ),
         )
@@ -246,8 +246,8 @@ private fun RecentColorsRow(onPick: (Color) -> Unit) {
     if (RecentColors.colors.isEmpty()) return
     Text(
         Strings.recent,
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         RecentColors.colors.forEach { recentHex ->
@@ -258,7 +258,7 @@ private fun RecentColorsRow(onPick: (Color) -> Unit) {
                     .background(recentColor, AppShape(4.dp))
                     .border(
                         1.dp,
-                        MaterialTheme.colorScheme.outline.copy(alpha = RECENT_BORDER_ALPHA),
+                        AppTheme.colors.outline.copy(alpha = RECENT_BORDER_ALPHA),
                         AppShape(4.dp),
                     )
                     .clickable { onPick(recentColor) }

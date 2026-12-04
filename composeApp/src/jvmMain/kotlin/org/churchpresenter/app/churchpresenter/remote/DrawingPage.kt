@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.server.DrawingFrame
 import org.jetbrains.skia.Image
+import org.churchpresenter.theme.FallbackColors
 
 /*
  * A page drawn on a phone or tablet's canvas, as the app puts it on the outputs. The server holds the
@@ -27,7 +28,7 @@ internal fun decodeDrawingPage(frame: DrawingFrame): DrawingPage? = runCatching 
 
 /** The page's `#RRGGBB` background, or black — every other output's empty screen — when there is none. */
 internal fun paperColour(hex: String?): Color {
-    val rgb = hex?.removePrefix("#")?.takeIf { it.length == RGB_DIGITS }?.toLongOrNull(HEX) ?: return Color.Black
+    val rgb = hex?.removePrefix("#")?.takeIf { it.length == RGB_DIGITS }?.toLongOrNull(HEX) ?: return FallbackColors.ink
     return Color(OPAQUE or rgb)
 }
 

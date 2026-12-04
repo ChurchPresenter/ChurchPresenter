@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,14 +31,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.settings.PreviewArea
 import org.churchpresenter.settings.SPLIT_ACROSS
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 
 internal val ROW_HEIGHT = 32.dp
-private val ROW_SHAPE = RoundedCornerShape(8.dp)
+private val ROW_SHAPE = DefaultAppShapes.m
 private val TEMPLATE_HEIGHT = 40.dp
 private const val HOVER_WASH = 0.06f
 private const val TEMPLATE_FILL = 0.6f
@@ -55,10 +54,10 @@ private val PICTURE_OUTPUTS = List(8) { "area$it" }
 internal fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
-        fontSize = 10.5.sp,
+        fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.11.em,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier.padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 4.dp),
     )
@@ -74,7 +73,7 @@ internal fun TemplateButton(
     val interaction = remember { MutableInteractionSource() }
     val over by interaction.collectIsHoveredAsState()
     LaunchedEffect(over) { onHover(over) }
-    val colors = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val fill = if (over) {
         colors.primary.copy(alpha = TEMPLATE_HOVER_FILL)
     } else {
@@ -105,7 +104,7 @@ internal fun TemplateButton(
 @Composable
 internal fun LayoutPicture(area: PreviewArea, cell: Color, modifier: Modifier = Modifier) {
     if (area.isLeaf) {
-        Box(modifier.padding(0.5.dp).clip(RoundedCornerShape(2.dp)).background(cell))
+        Box(modifier.padding(0.5.dp).clip(AppTheme.shapes.xs).background(cell))
         return
     }
     fun share(index: Int) = area.ratios.getOrElse(index) { 1f / area.children.size }.coerceAtLeast(MIN_SHARE)
@@ -136,7 +135,7 @@ internal fun MenuRow(onClick: () -> Unit, modifier: Modifier = Modifier, content
             .height(ROW_HEIGHT)
             .keyboardFocusRing(ROW_SHAPE)
             .clip(ROW_SHAPE)
-            .background(if (over) MaterialTheme.colorScheme.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
+            .background(if (over) AppTheme.colors.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
             .hoverable(interaction)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(start = 8.dp, end = 2.dp),
@@ -154,7 +153,7 @@ internal fun SwitchRow(label: String, checked: Boolean, tag: String, onChange: (
             .height(ROW_HEIGHT)
             .keyboardFocusRing(ROW_SHAPE)
             .clip(ROW_SHAPE)
-            .background(if (over) MaterialTheme.colorScheme.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
+            .background(if (over) AppTheme.colors.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
             .toggleRow(checked, onChange, interaction)
             .padding(horizontal = 8.dp)
             .testTag(tag),
@@ -163,9 +162,9 @@ internal fun SwitchRow(label: String, checked: Boolean, tag: String, onChange: (
     ) {
         Text(
             label,
-            fontSize = 13.5.sp,
+            fontSize = AppTheme.typography.body.fontSize,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )
         SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)

@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.SwapHoriz
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -50,8 +49,8 @@ import org.churchpresenter.strings.generated.resources.expand_preview
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 // The line above each preview: the output's name and mode, the fold caret and the profile picker.
 
@@ -93,12 +92,12 @@ internal fun PreviewHeader(
             contentDescription = if (expanded) stringResource(Res.string.collapse_preview)
                                  else stringResource(Res.string.expand_preview),
             modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = AppTheme.colors.onSurfaceVariant,
         )
         Text(
             text = modeLabel,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 9.sp,
+            color = AppTheme.colors.onSurfaceVariant,
+            fontSize = AppTheme.typography.micro.fontSize,
         )
         // Quick-swap: which Output Profile this output follows, right where the operator is
         // already watching it live. Only shown once a profile exists to swap to -- an empty menu
@@ -116,8 +115,8 @@ internal fun PreviewHeader(
             Spacer(Modifier.weight(1f))
             Text(
                 text = outputLabel,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                fontSize = 9.sp,
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
+                fontSize = AppTheme.typography.micro.fontSize,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -166,13 +165,13 @@ internal fun BoxScope.PreviewProfileLabel(
             .padding(start = LABEL_INSET, bottom = LABEL_INSET, end = LABEL_LOCK_ROOM)
             .height(LABEL_HEIGHT)
             .clip(shape)
-            .background(LABEL_FILL)
+            .background(AppTheme.colors.projector.copy(alpha = 0.28f))
             .padding(horizontal = 7.dp),
     ) {
         Text(
             text = name,
-            color = LABEL_INK,
-            fontSize = 11.sp,
+            color = AppTheme.colors.shine.copy(alpha = 0.6f),
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -206,10 +205,10 @@ private fun ProfileMenu(
         Column {
             Text(
                 text = heading,
-                fontSize = 10.sp,
+                fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
             )
@@ -221,7 +220,7 @@ private fun ProfileMenu(
             profiles.forEach { profile ->
                 ProfileMenuItem(
                     name = profile.name.ifBlank { profile.id },
-                    dot = MaterialTheme.semantic.success,
+                    dot = AppTheme.colors.success,
                     selected = profile.id == activeProfileId,
                 ) { onDismiss(); onPick(profile.id) }
             }
@@ -245,7 +244,7 @@ private fun ProfileMenuItem(
             .height(MENU_ITEM_HEIGHT)
             .keyboardFocusRing(shape, inset = true)
             .clip(shape)
-            .then(if (selected) Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest) else Modifier)
+            .then(if (selected) Modifier.background(AppTheme.colors.surfaceContainerHighest) else Modifier)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp),
     ) {
@@ -253,8 +252,8 @@ private fun ProfileMenuItem(
         Spacer(Modifier.width(8.dp))
         Text(
             text = name,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 13.sp,
+            color = AppTheme.colors.onSurface,
+            fontSize = AppTheme.typography.label.fontSize,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -266,7 +265,7 @@ private fun ProfileMenuItem(
                 imageVector = Icons.Default.Check,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = AppTheme.colors.primary,
             )
         }
     }
@@ -287,10 +286,10 @@ private fun profileChoice(profiles: List<OutputProfile>, activeProfileId: String
 }
 
 @Composable
-private fun ProfileChoice.dot(): Color = if (real) MaterialTheme.semantic.success else unusedDot()
+private fun ProfileChoice.dot(): Color = if (real) AppTheme.colors.success else unusedDot()
 
 @Composable
-private fun unusedDot(): Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+private fun unusedDot(): Color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
 
 @Composable
 private fun ProfileDot(color: Color) {
@@ -311,8 +310,6 @@ private val LABEL_LOCK_ROOM = 34.dp
 
 // The label sits on the output's own picture, which is dark whatever the app's theme, so it is
 // drawn light-on-dark, see-through, like the other badges over the picture.
-private val LABEL_FILL = Color.Black.copy(alpha = 0.28f)
-private val LABEL_INK = Color.White.copy(alpha = 0.6f)
 
 private val MENU_MIN_WIDTH = 236.dp
 private val MENU_MAX_WIDTH = 420.dp

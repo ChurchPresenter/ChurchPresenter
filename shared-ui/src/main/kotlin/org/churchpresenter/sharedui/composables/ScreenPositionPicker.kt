@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,6 +44,7 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val GRID_COLUMNS = 3
 private const val SCREEN_ASPECT = 16f / 9f
@@ -108,15 +108,15 @@ fun ScreenPositionPicker(
         ) {
             Text(
                 text = stringResource(Res.string.position_showing_at),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
             )
             Text(
                 text = positions.firstOrNull { it.first == selected }?.second ?: selected,
-                style = MaterialTheme.typography.labelLarge,
+                style = AppTheme.typography.label,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -137,7 +137,7 @@ private fun PositionCell(
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val dotWidth by animateDpAsState(if (isSelected) MARKER_WIDTH else DOT_WIDTH)
-    val dotColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = DOT_ALPHA)
+    val dotColor = AppTheme.colors.onSurfaceVariant.copy(alpha = DOT_ALPHA)
     TooltipArea(
         tooltip = { ControlTooltip(name) },
         modifier = modifier,

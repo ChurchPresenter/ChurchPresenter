@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.songlibrary.generated.resources.song_count
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ViewColumn
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -26,7 +25,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongField
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.songlibrary.DEFAULT_HIDDEN_COLUMNS
 import org.churchpresenter.songlibrary.SongLibraryState
@@ -73,12 +71,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
+import org.churchpresenter.theme.AppTheme
 
 // The frame around the table: the header and its filters, the selection bar, the footer.
 
 @Composable
 internal fun LibraryHeader(state: SongLibraryState, io: CoroutineDispatcher, onNewBook: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column {
         Row(
             Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp),
@@ -124,7 +123,7 @@ private fun subhead(state: SongLibraryState): String =
 
 @Composable
 internal fun BulkBar(state: SongLibraryState, onBatchEdit: () -> Unit, onDelete: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column {
         Row(
             Modifier.fillMaxWidth()
@@ -164,7 +163,7 @@ internal fun BulkBar(state: SongLibraryState, onBatchEdit: () -> Unit, onDelete:
 
 @Composable
 internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onClose: (() -> Unit)?) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     Column {
         Hairline()
         Row(
@@ -182,11 +181,11 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
-                    Box(Modifier.size(6.dp).clip(CircleShape).background(MaterialTheme.semantic.warning))
+                    Box(Modifier.size(6.dp).clip(CircleShape).background(AppTheme.colors.warning))
                     Text(
                         stringResource(Res.string.unsaved_changes, state.changedCount),
                         style = LibraryType.button,
-                        color = MaterialTheme.semantic.warning,
+                        color = AppTheme.colors.warning,
                     )
                 }
             }

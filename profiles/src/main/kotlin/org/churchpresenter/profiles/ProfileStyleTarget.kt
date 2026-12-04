@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -20,12 +19,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_only_target
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** A corner of half the height: the chip is a pill. */
 private const val TARGET_PILL_PERCENT = 50
@@ -65,7 +63,7 @@ internal fun TargetChip(paths: List<String>) {
         modifier = Modifier
             .height(22.dp)
             .clip(AppShape(TARGET_PILL_PERCENT))
-            .background(MaterialTheme.semantic.targetContainer)
+            .background(AppTheme.colors.targetContainer)
             .clickable { target.onClear(own) }
             .padding(start = 8.dp, end = 6.dp)
             .testTag(TARGET_CHIP_TAG),
@@ -74,15 +72,15 @@ internal fun TargetChip(paths: List<String>) {
     ) {
         Text(
             stringResource(Res.string.profile_only_target, target.label),
-            fontSize = 11.sp,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.semantic.onTargetContainer,
+            color = AppTheme.colors.onTargetContainer,
             maxLines = 1,
         )
         Icon(
             Icons.Filled.Close,
             contentDescription = null,
-            tint = MaterialTheme.semantic.onTargetContainer,
+            tint = AppTheme.colors.onTargetContainer,
             modifier = Modifier.size(12.dp),
         )
     }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -45,6 +44,7 @@ import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A development build: the app provides it from its `BuildConfig`, which this module cannot read.
@@ -249,12 +249,12 @@ internal fun PreviewOutputWarning(text: String, modifier: Modifier = Modifier) {
             painter = painterResource(IconRes.drawable.ic_warning),
             contentDescription = null,
             modifier = Modifier.size(11.dp),
-            tint = MaterialTheme.colorScheme.error,
+            tint = AppTheme.colors.error,
         )
         Text(
             text = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.error,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.error,
         )
     }
 }

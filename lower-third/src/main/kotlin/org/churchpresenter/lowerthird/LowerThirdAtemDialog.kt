@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,7 +51,7 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.atem.formatAtemFps
 import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.semantic
+import org.churchpresenter.theme.AppTheme
 
 /** The Send to ATEM dialog: mode, slot, clip capacity, and preparation and upload progress. */
 @Composable
@@ -69,7 +68,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Mode selection
-                Text(stringResource(Res.string.atem_upload_mode), style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(Res.string.atem_upload_mode), style = AppTheme.typography.captionStrong)
                 AtemUploadModeRow()
 
                 AtemFrameWarnings()
@@ -95,8 +94,8 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                         }
                         Text(
                             "ATEM: ${parts.joinToString(", ")}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
                         )
                     }
                     if (atemClipTooLong) {
@@ -106,8 +105,8 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                                 Res.string.atem_clip_too_long,
                                 atemClipFramesNeeded, atemSlot + 1, atemSlotCapacity, maxSecs
                             ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.error
+                            style = AppTheme.typography.captionSmall,
+                            color = AppTheme.colors.error
                         )
                     }
                 }
@@ -176,8 +175,8 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
                     Res.string.atem_aspect_mismatch,
                     "$cw×$ch", "${s.renderWidth}×${s.renderHeight}"
                 ),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.semantic.warning
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.warning
             )
         }
         val fitScale = minOf(s.renderWidth.toFloat() / cw, s.renderHeight.toFloat() / ch)
@@ -189,8 +188,8 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
                     String.format(java.util.Locale.US, "%.1f", fitScale),
                     "${s.renderWidth}×${s.renderHeight}"
                 ),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.semantic.warning
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.warning
             )
         }
     }
@@ -201,7 +200,7 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
 private fun LowerThirdTabScope.AtemSlotPicker() {
     // Slot — dropdown when slots are loaded, text field fallback
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(Res.string.atem_slot), style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(Res.string.atem_slot), style = AppTheme.typography.captionStrong)
         when {
             atemSlotsLoading -> {
                 Row(
@@ -209,7 +208,7 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     ProgressSpinner(size = ProgressSpinnerSize.Inline)
-                    Text(stringResource(Res.string.atem_loading_slots), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(Res.string.atem_loading_slots), style = AppTheme.typography.caption)
                 }
             }
             atemSlots.isNotEmpty() -> {
@@ -233,8 +232,8 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                 if (slotsErr != null) {
                     Text(
                         stringResource(Res.string.atem_slots_error, slotsErr),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.error
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.error
                     )
                 }
             }
@@ -248,18 +247,18 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
     val p = atemProgress
     when {
         p != null -> {
-            Text(stringResource(Res.string.atem_uploading), style = MaterialTheme.typography.labelSmall)
+            Text(stringResource(Res.string.atem_uploading), style = AppTheme.typography.captionSmall)
             LinearProgress(progress = p, modifier = Modifier.fillMaxWidth())
         }
         atemPrepareProgress < 1f -> {
-            Text(stringResource(Res.string.atem_preparing), style = MaterialTheme.typography.labelSmall)
+            Text(stringResource(Res.string.atem_preparing), style = AppTheme.typography.captionSmall)
             LinearProgress(progress = atemPrepareProgress, modifier = Modifier.fillMaxWidth())
         }
         else -> {
             Text(
                 stringResource(Res.string.atem_ready),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.semantic.success
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.success
             )
         }
     }
@@ -267,8 +266,8 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
     if (e != null) {
         Text(
             stringResource(Res.string.atem_upload_error, e),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.error
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.error
         )
     }
 }

@@ -17,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -77,6 +76,7 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_title_edi
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 /** The playlists screens can play, and the Add menu that makes them. */
 @Composable
@@ -90,16 +90,16 @@ internal fun SignageFolderPanel(state: SignageFolderState, actions: FolderAction
         state.copying.forEach { name ->
             Text(
                 stringResource(Res.string.signage_copying, name),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp),
             )
         }
         state.copyFailed?.let { name ->
             Text(
                 stringResource(Res.string.signage_copy_failed, name),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error,
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp),
             )
         }
@@ -121,8 +121,8 @@ private fun PlaylistList(state: SignageFolderState, actions: FolderActions, modi
         if (message != null) {
             Text(
                 message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(16.dp),
             )
             return@Column
@@ -290,8 +290,8 @@ private fun PlaylistText(playlist: PlaylistSummary, modifier: Modifier) {
         PlaylistName(playlist.name, beside = playlist.detail.takeIf { folder && !playlist.missing })
         Text(
             meta,
-            style = MaterialTheme.typography.bodySmall,
-            color = with(MaterialTheme.colorScheme) { if (playlist.missing) error else onSurfaceVariant },
+            style = AppTheme.typography.caption,
+            color = with(AppTheme.colors) { if (playlist.missing) error else onSurfaceVariant },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -304,7 +304,7 @@ private fun PlaylistName(name: String, beside: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             name,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -314,8 +314,8 @@ private fun PlaylistName(name: String, beside: String? = null) {
             Spacer(Modifier.width(8.dp))
             Text(
                 beside,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.outline,
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.outline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -360,8 +360,8 @@ private fun SlideshowText(
         PlaylistName(playlist.name)
         Text(
             line,
-            style = MaterialTheme.typography.bodySmall,
-            color = with(MaterialTheme.colorScheme) { if (failure != null && !picking) error else onSurfaceVariant },
+            style = AppTheme.typography.caption,
+            color = with(AppTheme.colors) { if (failure != null && !picking) error else onSurfaceVariant },
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )

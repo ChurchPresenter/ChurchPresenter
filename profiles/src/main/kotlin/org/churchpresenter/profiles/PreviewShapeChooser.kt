@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UnfoldMore
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +43,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 /** The value the Custom entry stands for among the preset names. */
 private const val CUSTOM = "CUSTOM"
@@ -184,7 +184,7 @@ private fun CustomShapeRow(
             onValueChange = onModeChange,
             buttonWidth = MODE_SEGMENT_WIDTH,
             buttonHeight = SHAPE_SEGMENT_HEIGHT,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
         )
         when (mode) {
             CustomShapeMode.RATIO -> {
@@ -206,7 +206,7 @@ private fun CustomShapeRow(
                     range = PREVIEW_RATIO_RANGE,
                     width = FIELD_WIDTH,
                 )
-                Text(":", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(":", color = AppTheme.colors.onSurfaceVariant)
                 NumberControl(
                     label = stringResource(Res.string.output_profile_shape_height),
                     value = ratio.second,
@@ -227,7 +227,7 @@ private fun CustomShapeRow(
                     range = PREVIEW_SIDE_RANGE,
                     width = FIELD_WIDTH,
                 )
-                Text("×", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("×", color = AppTheme.colors.onSurfaceVariant)
                 NumberControl(
                     label = stringResource(Res.string.output_profile_shape_height),
                     value = profile.previewHeight,

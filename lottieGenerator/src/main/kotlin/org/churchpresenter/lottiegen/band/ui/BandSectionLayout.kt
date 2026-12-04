@@ -14,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.band.BandTextAlign
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.band.ReferencePlacement
@@ -22,6 +21,7 @@ import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.raisedKey
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.AppTheme
 
 private const val PERCENT = 100
 private const val MIN_REFERENCE_FRACTION = 0.1f
@@ -131,7 +131,7 @@ private fun LinkToggle(linked: Boolean, onChange: (Boolean) -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            Strings.bandTextAreaLink, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+            Strings.bandTextAreaLink, fontSize = AppTheme.typography.overline.fontSize, fontWeight = FontWeight.Bold,
             color = fill.ink,
         )
     }

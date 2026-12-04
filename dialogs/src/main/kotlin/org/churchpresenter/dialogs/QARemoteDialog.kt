@@ -25,7 +25,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -86,6 +85,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun QARemoteDialog(
@@ -194,7 +194,7 @@ internal fun QARemoteContent(
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = AppTheme.colors.background
     ) {
         Column(
             modifier = Modifier
@@ -205,8 +205,8 @@ internal fun QARemoteContent(
         ) {
             Text(
                 text = stringResource(Res.string.qa_remote_dialog_description),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
 
@@ -231,15 +231,15 @@ internal fun QARemoteContent(
                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             stringResource(Res.string.qa_public_access),
-                            style = MaterialTheme.typography.titleSmall,
+                            style = AppTheme.typography.subtitle,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = AppTheme.colors.onSurface
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             stringResource(Res.string.qa_public_access_description),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
                         Spacer(Modifier.height(8.dp))
@@ -266,7 +266,7 @@ internal fun QARemoteContent(
                 }
 
                 Spacer(Modifier.height(16.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 Spacer(Modifier.height(12.dp))
                 // What the QR code's link page says -- one message for the install. How a question
                 // and its QR code look on each output is styled per profile, on the Profiles tab.
@@ -278,8 +278,8 @@ internal fun QARemoteContent(
                 Spacer(Modifier.height(12.dp))
                 Text(
                     stringResource(Res.string.qa_server_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
             }
@@ -338,8 +338,8 @@ private fun QaTunnelControls(
         is TunnelStatus.Error -> {
             Text(
                 tunnelStatus.message,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
+                color = AppTheme.colors.error,
+                style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
@@ -365,16 +365,16 @@ private fun QaQrColumn(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             title,
-            style = MaterialTheme.typography.titleSmall,
+            style = AppTheme.typography.subtitle,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = AppTheme.colors.onSurface
         )
         if (description != null) {
             Spacer(Modifier.height(4.dp))
             Text(
                 description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
         }
@@ -387,8 +387,8 @@ private fun QaQrColumn(
         SelectionContainer {
             Text(
                 shownUrl,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center
             )
         }
@@ -412,8 +412,8 @@ private fun QrMessageField(
 Column(modifier = modifier) {
     Text(
         stringResource(Res.string.qa_qr_message_label),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurface
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurface
     )
     Spacer(Modifier.height(4.dp))
     TextField(
@@ -450,8 +450,8 @@ private fun QaPublicToggle(
 ) {
 Text(
     stringResource(Res.string.qa_qr_code_shows),
-    style = MaterialTheme.typography.labelSmall,
-    color = MaterialTheme.colorScheme.onSurfaceVariant
+    style = AppTheme.typography.captionSmall,
+    color = AppTheme.colors.onSurfaceVariant
 )
 Spacer(Modifier.height(4.dp))
 
@@ -520,8 +520,8 @@ private fun QaAdminPasswordField(
     Column(modifier = modifier) {
         Text(
             stringResource(Res.string.qa_admin_password_label),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurface
         )
         Spacer(Modifier.height(4.dp))
         TextField(
@@ -547,8 +547,8 @@ private fun QaAdminPasswordField(
         Spacer(Modifier.height(4.dp))
         Text(
             stringResource(Res.string.qa_admin_password_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant
         )
     }
 }

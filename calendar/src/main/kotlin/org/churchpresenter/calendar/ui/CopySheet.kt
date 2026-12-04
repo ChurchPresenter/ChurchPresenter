@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.calendar.generated.resources.Res
@@ -84,6 +82,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_remove
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.theme.AppTheme
 
 private val SHEET_WIDTH = 450.dp
 private val PREVIEW_MAX = 130.dp
@@ -141,8 +140,8 @@ fun CopySheet(
                         },
                         shortDate(date),
                     ),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.5.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -241,8 +240,8 @@ private fun CountStepper(count: Int, onChange: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(Res.string.calendar_copy_how_many),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
         IconButton(
@@ -279,7 +278,7 @@ private fun CountStepper(count: Int, onChange: (Int) -> Unit) {
  */
 @Composable
 private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (LocalDate) -> Boolean) {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     val heading = if (dates.size == 1) {
         stringResource(Res.string.calendar_copy_creates_one)
     } else {
@@ -311,14 +310,15 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                 ) {
                     Text(
                         text = (index + 1).toString(),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                        style = AppTheme.typography.captionSmall
+                                .copy(fontSize = AppTheme.typography.micro.fontSize),
                         fontWeight = FontWeight.Bold,
                         color = scheme.onSurfaceVariant.copy(alpha = CARD_BORDER),
                         modifier = Modifier.width(PREVIEW_INDEX),
                     )
                     Text(
                         text = day.format(LONG_DATE.withLocale(Locale.getDefault())),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.5.sp),
+                        style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
                         color = scheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -327,7 +327,8 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                     if (clash) {
                         Text(
                             text = stringResource(Res.string.calendar_copy_clash),
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                            style = AppTheme.typography.captionSmall
+                                .copy(fontSize = AppTheme.typography.micro.fontSize),
                             fontWeight = FontWeight.Bold,
                             color = scheme.tertiary,
                             modifier = Modifier

@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,6 +50,7 @@ import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.settings.QuickBackground
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.theme.AppTheme
 
 internal const val QUICK_BACKGROUND_TRAY_TAG = "quick_background_tray"
 internal const val QUICK_BACKGROUND_HEADER_TAG = "quick_background_header"
@@ -138,16 +138,16 @@ private fun TrayHeader(
                 imageVector = Icons.Default.KeyboardArrowDown,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = AppTheme.colors.onSurfaceVariant,
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                fontSize = 9.5.sp,
+                fontSize = AppTheme.typography.micro.fontSize,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.9.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         if (!expanded) {
@@ -177,7 +177,7 @@ private fun TrayHeader(
                         imageVector = Icons.Default.Refresh,
                         contentDescription = resetLabel,
                         modifier = Modifier.size(13.dp),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = AppTheme.colors.primary,
                     )
                 }
             }
@@ -231,10 +231,10 @@ private fun TrayHint() {
     if (first == null || last == null || first == last) return
     Text(
         text = stringResource(Res.string.quick_background_hint, first.label(), last.label()),
-        fontSize = 9.5.sp,
+        fontSize = AppTheme.typography.micro.fontSize,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
     )
 }
 
@@ -259,8 +259,8 @@ private fun QuickBackgroundTile(
                     .clickable(onClick = onPick)
                     .border(
                         width = 2.dp,
-                        color = if (active) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.outlineVariant,
+                        color = if (active) AppTheme.colors.primary
+                        else AppTheme.colors.outlineVariant,
                         shape = AppShape(7.dp),
                     ),
             ) {
@@ -270,12 +270,12 @@ private fun QuickBackgroundTile(
             }
             Text(
                 text = name,
-                fontSize = 9.5.sp,
+                fontSize = AppTheme.typography.micro.fontSize,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (active) MaterialTheme.colorScheme.onSurface
-                else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (active) AppTheme.colors.onSurface
+                else AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -292,7 +292,7 @@ private fun MiniSwatch(entry: QuickBackground, slot: Int, active: Boolean, onPic
                 .clickable(onClick = onPick)
                 .border(
                     width = 1.5.dp,
-                    color = if (active) MaterialTheme.colorScheme.primary else Color.Transparent,
+                    color = if (active) AppTheme.colors.primary else Color.Transparent,
                     shape = AppShape(4.dp),
                 ),
         ) {
@@ -313,14 +313,14 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .clip(AppShape(3.dp))
-            .background(Color.Black.copy(alpha = SLOT_SCRIM_ALPHA))
+            .background(AppTheme.colors.scrim.copy(alpha = SLOT_SCRIM_ALPHA))
             .padding(horizontal = 3.dp, vertical = 1.dp),
     ) {
         Text(
             text = slot.toString(),
-            fontSize = 8.sp,
+            fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.Bold,
-            color = Color.White.copy(alpha = SLOT_INK_ALPHA),
+            color = AppTheme.colors.shine.copy(alpha = SLOT_INK_ALPHA),
         )
     }
 }
@@ -338,14 +338,14 @@ private fun slotTooltip(entry: QuickBackground, slot: Int): String {
 private fun TrayTooltip(text: String) {
     Box(
         modifier = Modifier
-            .clip(MaterialTheme.shapes.extraSmall)
-            .background(MaterialTheme.colorScheme.inverseSurface)
+            .clip(AppTheme.shapes.xs)
+            .background(AppTheme.colors.inverseSurface)
             .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
         Text(
             text = text,
-            color = MaterialTheme.colorScheme.inverseOnSurface,
-            style = MaterialTheme.typography.bodySmall,
+            color = AppTheme.colors.inverseOnSurface,
+            style = AppTheme.typography.caption,
         )
     }
 }

@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -51,6 +50,7 @@ import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.dictionary.data.InterlinearWord
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val DEFINITION_PREVIEW_CHARS = 200
 
@@ -89,9 +89,9 @@ internal fun InScriptureSection(
     ) {
         Text(
             text = stringResource(Res.string.dictionary_in_scripture_header),
-            style = MaterialTheme.typography.labelLarge,
+            style = AppTheme.typography.label,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         if (!isInterlinearLoading && cardAvailableBooks.size > 1) {
             Row(
@@ -127,21 +127,21 @@ internal fun InScriptureSection(
             ProgressSpinner(size = ProgressSpinnerSize.Small)
             Text(
                 text = stringResource(Res.string.dictionary_in_scripture_loading),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     } else if (interlinearVerses.isEmpty()) {
         Text(
             text = stringResource(Res.string.dictionary_in_scripture_none),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     } else {
         Text(
             text = stringResource(Res.string.dictionary_in_scripture_count, totalInterlinearCount),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -192,7 +192,7 @@ private fun InterlinearVerseRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                color = AppTheme.colors.surfaceVariant.copy(alpha = 0.4f),
                 shape = AppShape(8.dp),
             )
             .padding(12.dp),
@@ -202,9 +202,9 @@ private fun InterlinearVerseRow(
             Tooltip(text = goToVerseStr) {
                 Text(
                     text = refLabel,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                     textDecoration = TextDecoration.Underline,
                     modifier = Modifier.clickable {
                         onVerseClick(interlinearVerse.bookId, interlinearVerse.chapter, interlinearVerse.verseNumber)
@@ -214,16 +214,16 @@ private fun InterlinearVerseRow(
         } else {
             Text(
                 text = refLabel,
-                style = MaterialTheme.typography.labelSmall,
+                style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         if (verseText != null) {
             Text(
                 text = verseText,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurface,
                 lineHeight = 18.sp,
             )
         }
@@ -266,8 +266,8 @@ private fun InterlinearWordChip(
         TooltipArea(
             tooltip = {
                 Panel(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.small,
+                    color = AppTheme.colors.inverseSurface,
+                    shape = AppTheme.shapes.m,
                     tonalElevation = 4.dp,
                 ) {
                     Column(
@@ -277,28 +277,28 @@ private fun InterlinearWordChip(
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
                                 text = entry.number,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.6f),
+                                style = AppTheme.typography.captionSmall,
+                                color = AppTheme.colors.inverseOnSurface.copy(alpha = 0.6f),
                             )
                             Text(
                                 text = entry.word,
-                                style = MaterialTheme.typography.labelSmall,
+                                style = AppTheme.typography.captionSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.inverseOnSurface,
+                                color = AppTheme.colors.inverseOnSurface,
                             )
                             Text(
                                 text = entry.transliteration,
-                                style = MaterialTheme.typography.labelSmall,
+                                style = AppTheme.typography.captionSmall,
                                 fontStyle = FontStyle.Italic,
-                                color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.8f),
+                                color = AppTheme.colors.inverseOnSurface.copy(alpha = 0.8f),
                             )
                         }
                         Text(
                             text = entry.definition.take(DEFINITION_PREVIEW_CHARS).let {
                                 if (entry.definition.length > DEFINITION_PREVIEW_CHARS) "$it…" else it
                             },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.inverseOnSurface,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.inverseOnSurface,
                         )
                     }
                 }

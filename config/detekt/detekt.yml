@@ -198,3 +198,59 @@ live-safe:
     includes:
       - '**/src/main/**'
       - '**/src/jvmMain/**'
+
+# Looks come from the theme: ThemeTokensOnly fails on a Material import, or a color, corner shape,
+# text size or font family literal, in main code. What is excluded below is excluded on purpose.
+theme-tokens:
+  active: true
+  ThemeTokensOnly:
+    active: true
+    includes:
+      - '**/src/main/**'
+      - '**/src/jvmMain/**'
+    excludes:
+      # The theme and the components are where the tokens and Material are allowed to be.
+      - '**/theme/src/**'
+      - '**/composables/src/**'
+      # What the outputs draw: it must not follow the operator's theme.
+      - '**/presenter/src/**'
+      - '**/canvas-engine/src/**'
+      - '**/slides-engine/src/**'
+      - '**/media-engine/src/**'
+      - '**/web-engine/src/**'
+      - '**/presentation-engine/src/**'
+      - '**/output-guard/src/**'
+      - '**/liveoutput/HeldOutputFrame.kt'
+      - '**/liveoutput/LiveDrawing.kt'
+      - '**/liveoutput/OffscreenOutputContent.kt'
+      - '**/liveoutput/PresenterOutputContent.kt'
+      - '**/liveoutput/PresenterScreen.kt'
+      - '**/liveoutput/PropsContent.kt'
+      - '**/liveoutput/StageMonitorScreen.kt'
+      - '**/liveoutput/StageZoneContent.kt'
+      - '**/liveoutput/StageZoneStyle.kt'
+      # A tool's own theme.
+      - '**/crossword/ui/CrossTheme.kt'
+      - '**/lottiegen/ui/LottieGenTokens.kt'
+      - '**/lottiegen/ui/SchemePalette.kt'
+      # Colors shown or computed as colors: pickers, contrast, previews of output text.
+      - '**/ColorPickerDialog.kt'
+      - '**/lottiegen/ui/components/ColorPickerRow.kt'
+      - '**/sharedui/composables/ColorPickerField.kt'
+      - '**/sharedui/composables/TextBackdropChip.kt'
+      - '**/sharedui/utils/Utils.kt'
+      # Color-coded data in the lower third generator.
+      - '**/lottiegen/band/ui/BandSectionMotion.kt'
+      - '**/lottiegen/editor/ui/EditorPreview.kt'
+      - '**/lottiegen/editor/ui/TestMatrixView.kt'
+      - '**/lottiegen/editor/ui/TimelinePanel.kt'
+      # Artwork.
+      - '**/helper/ui/LampMascot.kt'
+      - '**/helper/ui/WickIntro.kt'
+      - '**/helper/ui/WickLauncher.kt'
+      - '**/helper/ui/GuideSpotlightHost.kt'
+      - '**/churchpresenter/SplashWindow.kt'
+      - '**/dialogs/KonamiEasterEggDialog.kt'
+      # Material still used for want of a component: IconButtonDefaults.
+      - '**/canvas/CanvasCenterPanel.kt'
+      - '**/sharedui/composables/TooltipIconButton.kt'

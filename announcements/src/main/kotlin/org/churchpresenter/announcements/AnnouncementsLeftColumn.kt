@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -58,6 +57,7 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.theme.AppTheme
 
 /*
  * The Announcements tab's left column: the text card, with its actions, input and formatting, and
@@ -97,7 +97,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
         AnnouncementsFormattingBar(viewModel)
         AnimatedVisibility(visible = viewModel.shadow) {
             Column {
-                Row(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(
+                Row(modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(
                     horizontal = 16.dp,
                     vertical = 6.dp,
                 )) {
@@ -143,14 +143,14 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                     ) else stringResource(Res.string.tooltip_send_to_stage_monitor),
                     icon = if (isSentToStageMonitor) Icons.Default.CastConnected else Icons.Default.Cast,
                     containerColor = if (isSentToStageMonitor) {
-                        MaterialTheme.colorScheme.secondaryContainer
+                        AppTheme.colors.secondaryContainer
                     } else {
-                        MaterialTheme.colorScheme.surfaceVariant
+                        AppTheme.colors.surfaceVariant
                     },
                     contentColor = if (isSentToStageMonitor) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
+                        AppTheme.colors.onSecondaryContainer
                     } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                        AppTheme.colors.onSurfaceVariant
                     }
                 )
             }
