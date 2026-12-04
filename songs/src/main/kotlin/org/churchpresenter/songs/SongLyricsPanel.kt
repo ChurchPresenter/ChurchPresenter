@@ -58,7 +58,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -118,6 +117,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The lyrics panel down the right of the Songs tab.
@@ -222,8 +222,8 @@ internal fun RowScope.SongLyricsPanel(
         if (isLineModeHint && lineNavHintStr.isNotEmpty()) {
             Text(
                 text = lineNavHintStr,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp)
             )
         }
@@ -352,8 +352,8 @@ private fun LyricsActionBar(
                 onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
                 tooltipText = editSongStr,
                 painter = painterResource(IconRes.drawable.ic_edit),
-                containerColor = MaterialTheme.colorScheme.tertiary,
-                contentColor = MaterialTheme.colorScheme.onTertiary,
+                containerColor = AppTheme.colors.tertiary,
+                contentColor = AppTheme.colors.onTertiary,
                 modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
             )
         }
@@ -363,8 +363,8 @@ private fun LyricsActionBar(
             onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
             tooltipText = newSongStr,
             painter = painterResource(IconRes.drawable.ic_add),
-            containerColor = MaterialTheme.colorScheme.tertiary,
-            contentColor = MaterialTheme.colorScheme.onTertiary,
+            containerColor = AppTheme.colors.tertiary,
+            contentColor = AppTheme.colors.onTertiary,
             modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
         )
 
@@ -534,8 +534,8 @@ private fun LyricsList(
                 item {
                     Text(
                         text = stringResource(Res.string.no_lyrics_available),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
             }
@@ -571,7 +571,7 @@ private fun TitleSlideEntry(
 
     val (hover, hovered) = rememberRowHover()
     val colors = bibleRowColors(live.titleSlideSelected, hovered)
-    val contentColor = if (live.titleSlideSelected) colors.ink else MaterialTheme.colorScheme.onSurface
+    val contentColor = if (live.titleSlideSelected) colors.ink else AppTheme.colors.onSurface
 
     Column(
         modifier = Modifier
@@ -600,14 +600,14 @@ private fun TitleSlideEntry(
         )
         Text(
             text = titleLine,
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.body,
             fontWeight = FontWeight.Bold,
             color = contentColor
         )
         if (creditLine.isNotBlank()) {
             Text(
                 text = creditLine,
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = contentColor.copy(alpha = 0.7f),
                 modifier = Modifier.padding(top = 2.dp)
             )
@@ -662,7 +662,7 @@ private fun LyricSectionEntry(
     ) {
         // A section the song's order leaves out stays in the list, faded, so it can still be
         // clicked onto the screen when the pastor calls for it after all.
-        val baseColor = if (isSelected) colors.ink else MaterialTheme.colorScheme.onSurface
+        val baseColor = if (isSelected) colors.ink else AppTheme.colors.onSurface
         val textColor = when {
             !section.skipped -> baseColor
             isSelected -> baseColor.copy(alpha = SKIPPED_SELECTED_ALPHA)

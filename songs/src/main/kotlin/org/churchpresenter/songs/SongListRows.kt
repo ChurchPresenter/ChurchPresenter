@@ -45,7 +45,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -99,7 +98,6 @@ import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -113,6 +111,7 @@ import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.theme.AppTheme
 
 /** The song rows, their scroll-to-selection, and both scrollbars. */
 @Composable
@@ -126,8 +125,8 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         stringResource(Res.string.songs_indexing),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.onSurfaceVariant
                     )
                 }
             }
@@ -244,7 +243,7 @@ private fun SongListScope.SongRow(index: Int, song: SongItem) {
                 }
             },
     ) {
-    val textColor = if (isRowSelected) rowColors.ink else MaterialTheme.colorScheme.onSurface
+    val textColor = if (isRowSelected) rowColors.ink else AppTheme.colors.onSurface
     Row(verticalAlignment = Alignment.CenterVertically) {
         // All columns in visibleCols order — data cols use per-cell initialPassClickable,
         // action cols are inline so reordering them is reflected in both header and rows
@@ -311,7 +310,7 @@ private fun SongListScope.SongDataCell(
             } else {
                 AnnotatedString(cellText)
             },
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             textAlign = if (colId == SongColumnId.PLAY_COUNT) TextAlign.End
                         else TextAlign.Start,
             modifier = Modifier
@@ -333,15 +332,15 @@ private fun SongCellTooltip(text: String, content: @Composable () -> Unit) {
         tooltip = {
             if (text.isNotEmpty()) {
                 Panel(
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    shape = MaterialTheme.shapes.extraSmall,
+                    color = AppTheme.colors.inverseSurface,
+                    shape = AppTheme.shapes.xs,
                     tonalElevation = 4.dp
                 ) {
                     Text(
                         text,
-                        color = MaterialTheme.colorScheme.inverseOnSurface,
+                        color = AppTheme.colors.inverseOnSurface,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodySmall
+                        style = AppTheme.typography.caption
                     )
                 }
             }
@@ -423,7 +422,7 @@ private fun SongListScope.SongRowContextMenu(
     contextMenuOffset: DpOffset,
 ) {
     var showContextMenu by showContextMenuState
-    val scheme = MaterialTheme.colorScheme
+    val scheme = AppTheme.colors
     ContextMenu(
         expanded = showContextMenu,
         onDismissRequest = { showContextMenu = false },
@@ -433,7 +432,7 @@ private fun SongListScope.SongRowContextMenu(
                 badge = song.number.trimStart('0').ifEmpty { song.number }.take(SONG_MENU_BADGE_CHARS),
                 title = song.title,
                 subtitle = listOf(song.songbook, song.number).filter { it.isNotBlank() }.joinToString(" · "),
-                accent = MaterialTheme.semantic.contentSongs,
+                accent = AppTheme.colors.song,
             )
         },
     ) {
@@ -455,7 +454,7 @@ private fun SongListScope.SongRowContextMenu(
             ContextMenuItem(
                 label = stringResource(Res.string.add_to_schedule),
                 icon = painterResource(IconRes.drawable.ic_playlist_add),
-                accent = MaterialTheme.semantic.success,
+                accent = AppTheme.colors.success,
                 shortcut = contextMenuShortcut(ShortcutAction.ADD_TO_SCHEDULE),
                 onClick = {
                     onAddToSchedule(song.number.toIntOrNull() ?: 0, song.title, song.songbook, song.songId)
@@ -467,7 +466,7 @@ private fun SongListScope.SongRowContextMenu(
         ContextMenuItem(
             label = stringResource(if (isFav) Res.string.remove_from_favorites else Res.string.add_to_favorites),
             icon = painterResource(if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star),
-            accent = MaterialTheme.semantic.favorite,
+            accent = AppTheme.colors.star,
             onClick = {
                 onToggleFavorite(song.songId)
                 showContextMenu = false
@@ -527,14 +526,14 @@ private fun titleOffset(visibleCols: List<String>, actionCols: Set<String>, widt
 @Composable
 private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
     val (container, onContainer) = when (match.kind) {
-        SongMatchKind.TITLE -> MaterialTheme.colorScheme.secondaryContainer to
-            MaterialTheme.colorScheme.onSecondaryContainer
-        SongMatchKind.VERSE -> MaterialTheme.colorScheme.tertiaryContainer to
-            MaterialTheme.colorScheme.onTertiaryContainer
-        SongMatchKind.CHORUS -> MaterialTheme.colorScheme.primaryContainer to
-            MaterialTheme.colorScheme.onPrimaryContainer
-        SongMatchKind.OTHER_SECTION, SongMatchKind.LYRICS -> MaterialTheme.colorScheme.surfaceVariant to
-            MaterialTheme.colorScheme.onSurfaceVariant
+        SongMatchKind.TITLE -> AppTheme.colors.secondaryContainer to
+            AppTheme.colors.onSecondaryContainer
+        SongMatchKind.VERSE -> AppTheme.colors.tertiaryContainer to
+            AppTheme.colors.onTertiaryContainer
+        SongMatchKind.CHORUS -> AppTheme.colors.primaryContainer to
+            AppTheme.colors.onPrimaryContainer
+        SongMatchKind.OTHER_SECTION, SongMatchKind.LYRICS -> AppTheme.colors.surfaceVariant to
+            AppTheme.colors.onSurfaceVariant
     }
     val name = when (match.kind) {
         SongMatchKind.TITLE -> stringResource(Res.string.title)
@@ -558,16 +557,16 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(name, style = MaterialTheme.typography.labelSmall, color = onContainer, maxLines = 1)
+            Text(name, style = AppTheme.typography.captionSmall, color = onContainer, maxLines = 1)
             if (language != null) {
                 Text(
                     language,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = AppTheme.typography.captionSmall,
                     color = onContainer,
                     maxLines = 1,
                     modifier = Modifier
                         .clip(AppShape(4.dp))
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = SONG_LIST_LANGUAGE_TAG_ALPHA))
+                        .background(AppTheme.colors.surface.copy(alpha = SONG_LIST_LANGUAGE_TAG_ALPHA))
                         .padding(horizontal = 4.dp),
                 )
             }
@@ -575,8 +574,8 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
         if (match.snippet != null) {
             Text(
                 highlightedText(match.snippet, query),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

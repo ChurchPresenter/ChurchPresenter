@@ -15,17 +15,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.songchords.ChordTransposer
@@ -47,6 +44,7 @@ import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Any chord at all, built from a root and a type — for the chords a key's seven do not cover.
@@ -75,7 +73,7 @@ internal fun ChordPicker(songKey: String, flats: Boolean, onInsertChord: (String
         Icon(
             painter = painterResource(if (open) IconRes.drawable.ic_arrow_up else IconRes.drawable.ic_arrow_down),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.size(12.dp),
         )
     }
@@ -138,24 +136,24 @@ internal fun qualityLabel(quality: String, major: String): String =
 /** One chord on a chip: tinted when it is in the song, or when it is the picker's selection. */
 @Composable
 internal fun ChordChip(text: String, highlighted: Boolean, onClick: () -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
+    val primary = AppTheme.colors.primary
     Text(
         text = text,
-        fontFamily = FontFamily.Monospace,
-        fontSize = 12.5.sp,
+        fontFamily = AppTheme.typography.code.fontFamily,
+        fontSize = AppTheme.typography.caption.fontSize,
         fontWeight = FontWeight.Bold,
-        color = if (highlighted) primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = if (highlighted) primary else AppTheme.colors.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier
             .widthIn(min = 38.dp)
             .height(27.dp)
             .background(
-                if (highlighted) primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                if (highlighted) primary.copy(alpha = 0.14f) else AppTheme.colors.surfaceContainerHigh,
                 AppShape(7.dp),
             )
             .border(
                 1.dp,
-                if (highlighted) primary.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant,
+                if (highlighted) primary.copy(alpha = 0.5f) else AppTheme.colors.outlineVariant,
                 AppShape(7.dp),
             )
             .clickable(onClick = onClick)

@@ -7,7 +7,6 @@ import org.churchpresenter.settings.SongColumnId
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,7 +28,6 @@ import org.churchpresenter.sharedui.composables.ToggleMenuItem
 import org.churchpresenter.sharedui.composables.ToolbarKey
 import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
 import org.churchpresenter.strings.generated.resources.song_columns_show_in_list
-import org.churchpresenter.theme.semantic
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -41,6 +39,7 @@ import org.churchpresenter.strings.generated.resources.song_columns
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCardFill
+import org.churchpresenter.theme.AppTheme
 
 /** The floating column filter button, on the right. */
 @Composable
@@ -151,18 +150,18 @@ private fun songColumnPainter(colId: String): Painter = when (colId) {
 /** Each column takes its own hue, so the list is easy to scan. */
 @Composable
 private fun songColumnAccent(colId: String): Color {
-    val semantic = MaterialTheme.semantic
+    val colors = AppTheme.colors
     return when (colId) {
-        SongColumnId.NUMBER, SongColumnId.TITLE -> semantic.contentBible
-        SongColumnId.SONGBOOK -> semantic.contentPictures
-        SongColumnId.TUNE -> semantic.contentSongs
-        SongColumnId.PLAY_COUNT -> semantic.contentLowerThird
-        SongColumnId.AUTHOR -> semantic.contentCalendar
-        SongColumnId.COMPOSER -> semantic.contentPresentation
-        SongColumnId.ORDER -> semantic.contentSongs
-        SongColumnId.ALIAS -> semantic.contentBible
-        SongColumnId.ADD_TO_SCHEDULE -> semantic.success
-        SongColumnId.FAVORITES -> semantic.favorite
-        else -> MaterialTheme.colorScheme.primary
+        SongColumnId.NUMBER, SongColumnId.TITLE -> colors.bible
+        SongColumnId.SONGBOOK -> colors.pictures
+        SongColumnId.TUNE -> colors.song
+        SongColumnId.PLAY_COUNT -> colors.lowerThird
+        SongColumnId.AUTHOR -> colors.calendar
+        SongColumnId.COMPOSER -> colors.presentation
+        SongColumnId.ORDER -> colors.song
+        SongColumnId.ALIAS -> colors.bible
+        SongColumnId.ADD_TO_SCHEDULE -> colors.success
+        SongColumnId.FAVORITES -> colors.star
+        else -> colors.primary
     }
 }

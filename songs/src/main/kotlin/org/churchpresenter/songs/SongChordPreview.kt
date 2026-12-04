@@ -28,7 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -40,7 +39,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -69,6 +67,7 @@ import androidx.compose.runtime.getValue
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A section of the song as the preview draws it: a label, and its lines already split into runs.
@@ -243,9 +242,9 @@ fun SongChordPreview(
     val used = content.used
     val palette = remember(songKey) { ChordTransposer.diatonicChords(songKey) }
 
-    Column(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+    Column(modifier = modifier.background(AppTheme.colors.surfaceContainerLow)) {
         PreviewHeader(showChords, transposed, onTransposeUp, onTransposeDown, onTransposeReset)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
 
         // The song itself.
         val songScroll = rememberScrollState()
@@ -278,7 +277,7 @@ fun SongChordPreview(
 
         // The chords of the chosen key, and any other chord, to insert from.
         if (showChords && palette.isNotEmpty()) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -301,13 +300,13 @@ fun SongChordPreview(
                         up = StepAction(IconRes.drawable.ic_add, stringResource(Res.string.song_key_up), onKeyUp),
                     )
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant,
+                        color = AppTheme.colors.outlineVariant,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
                         text = stringResource(Res.string.song_chords_used, used.size),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = AppTheme.typography.captionSmall,
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
                 FlowRow(
@@ -349,10 +348,10 @@ private fun PreviewHeader(
                     Res.string.song_transpose_reset,
                     if (transposed > 0) "+$transposed" else "$transposed",
                 ),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(7.dp))
+                    .border(1.dp, AppTheme.colors.outlineVariant, AppShape(7.dp))
                     .clickable(onClick = onTransposeReset)
                     .padding(horizontal = 10.dp, vertical = 5.dp),
             )
@@ -376,7 +375,7 @@ private class StepAction(val icon: DrawableResource, val tooltip: String, val on
 /** A labelled pair of steps, with the [value] they move between when there is one to show. */
 @Composable
 private fun Stepper(label: String, value: String?, down: StepAction, up: StepAction) {
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = AppTheme.colors.primary
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -389,7 +388,7 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
         if (value != null) {
             Text(
                 text = value,
-                fontSize = 13.sp,
+                fontSize = AppTheme.typography.label.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = accent,
                 textAlign = TextAlign.Center,
@@ -408,14 +407,14 @@ internal fun TooltipWrapper(tooltip: String, content: @Composable () -> Unit) {
     ConditionalTooltipArea(
         tooltip = {
             Panel(
-                color = MaterialTheme.colorScheme.inverseSurface,
+                color = AppTheme.colors.inverseSurface,
                 shape = AppShape(6.dp),
                 shadowElevation = 4.dp,
             ) {
                 Text(
                     text = tooltip,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.inverseOnSurface,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
