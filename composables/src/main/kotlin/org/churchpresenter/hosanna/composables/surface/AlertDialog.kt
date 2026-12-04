@@ -29,6 +29,7 @@ import org.churchpresenter.theme.elevationShadow
  * @param dismissButton the button that backs out, before [confirmButton].
  * @param title the heading.
  * @param text the body under the heading.
+ * @param icon a picture above the heading, which centers both.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -39,6 +40,7 @@ fun AlertDialog(
     dismissButton: (@Composable () -> Unit)? = null,
     title: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null,
+    icon: (@Composable () -> Unit)? = null,
 ) {
     val colors = AppTheme.colors
     val type = AppTheme.typography
@@ -53,9 +55,16 @@ fun AlertDialog(
             contentColor = colors.onSurface,
         ) {
             Column(Modifier.padding(AlertDialogDefaults.Padding)) {
+                val centered = Modifier.align(Alignment.CenterHorizontally)
+                if (icon != null) {
+                    CompositionLocalProvider(LocalContentColor provides colors.secondary) {
+                        Box(centered.padding(bottom = AlertDialogDefaults.Gap)) { icon() }
+                    }
+                }
                 if (title != null) {
                     CompositionLocalProvider(LocalTextStyle provides type.headline) {
-                        Box(Modifier.padding(bottom = AlertDialogDefaults.Gap)) { title() }
+                        val place = if (icon != null) centered else Modifier
+                        Box(place.padding(bottom = AlertDialogDefaults.Gap)) { title() }
                     }
                 }
                 if (text != null) {
