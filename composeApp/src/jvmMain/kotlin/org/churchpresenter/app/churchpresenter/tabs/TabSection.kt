@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -36,6 +35,7 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.models.labelRes
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun TabSection(
@@ -65,13 +65,13 @@ fun TabSection(
                     labelMargin = labelMargin,
                     onClick = { onTabSelected.invoke(index) },
                     modifier = Modifier.guideTarget(GuideTargets.mainTab(tab)),
-                    textStyle = MaterialTheme.typography.titleSmall.copy(
+                    textStyle = AppTheme.typography.subtitle.copy(
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                     ),
                     color = if (selected)
-                        MaterialTheme.colorScheme.onSurface
+                        AppTheme.colors.onSurface
                     else
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
+                        AppTheme.colors.onSurface.copy(alpha = 0.52f),
                 )
             }
         }

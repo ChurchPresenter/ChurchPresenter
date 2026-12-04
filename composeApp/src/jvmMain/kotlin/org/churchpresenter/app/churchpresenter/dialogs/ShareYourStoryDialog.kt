@@ -27,7 +27,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -70,8 +69,6 @@ import org.churchpresenter.strings.generated.resources.story_prompt_share
 import org.churchpresenter.strings.generated.resources.story_prompt_window_title
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.isDarkScheme
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -79,6 +76,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 private val STORY_IMAGE_COLUMN_WIDTH = 250.dp
 private const val STORY_MONITOR_NECK_FRACTION = 0.14f
@@ -124,7 +122,7 @@ private val LightStoryPanel = StoryPanelPalette(
 
 @Composable
 private fun storyPanelPalette(): StoryPanelPalette =
-    if (isDarkScheme(MaterialTheme.colorScheme)) DarkStoryPanel else LightStoryPanel
+    if (AppTheme.colors.isDark) DarkStoryPanel else LightStoryPanel
 
 @Composable
 fun ShareYourStoryDialog(
@@ -157,7 +155,7 @@ internal fun ShareYourStoryContent(
     onShare: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 StoryIllustrationColumn()
@@ -206,7 +204,7 @@ private fun StoryIllustrationColumn() {
                 text = stringResource(Res.string.story_prompt_quote),
                 fontFamily = quoteFont,
                 fontStyle = FontStyle.Italic,
-                fontSize = 19.sp,
+                fontSize = AppTheme.typography.headline.fontSize,
                 lineHeight = 25.sp,
                 color = palette.quote,
             )
@@ -228,7 +226,7 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
                 .border(1.dp, palette.bezelBorder, AppShape(10.dp))
                 .padding(5.dp)
         ) {
-            val screenshot = if (isDarkScheme(MaterialTheme.colorScheme)) {
+            val screenshot = if (AppTheme.colors.isDark) {
                 IconRes.drawable.share_story_screenshot_dark
             } else {
                 IconRes.drawable.share_story_screenshot_light
@@ -271,9 +269,9 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
 
             Text(
                 text = stringResource(Res.string.story_prompt_heading),
-                style = MaterialTheme.typography.headlineSmall,
+                style = AppTheme.typography.headline,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -292,9 +290,9 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = stringResource(Res.string.story_prompt_body_4),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.onSurface,
             )
         }
         if (scroll.maxValue > 0 && scroll.maxValue != Int.MAX_VALUE) {
@@ -312,21 +310,21 @@ private fun StoryBadge() {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .clip(AppShape(percent = 50))
-            .background(MaterialTheme.semantic.successContainer)
+            .background(AppTheme.colors.successContainer)
             .padding(horizontal = 12.dp, vertical = 5.dp),
     ) {
         Box(
             modifier = Modifier
                 .size(6.dp)
-                .background(MaterialTheme.semantic.success, AppShape(percent = 50))
+                .background(AppTheme.colors.success, AppShape(percent = 50))
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(Res.string.story_prompt_badge).uppercase(),
-            style = MaterialTheme.typography.labelSmall,
+            style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.9.sp,
-            color = MaterialTheme.semantic.onSuccessContainer,
+            color = AppTheme.colors.onSuccessContainer,
         )
     }
 }
@@ -343,7 +341,7 @@ private fun StoryExamples() {
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShape(10.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
         examples.forEach { example ->
@@ -351,14 +349,14 @@ private fun StoryExamples() {
                 Icon(
                     painter = painterResource(IconRes.drawable.ic_check),
                     contentDescription = null,
-                    tint = MaterialTheme.semantic.success,
+                    tint = AppTheme.colors.success,
                     modifier = Modifier.size(14.dp).padding(top = 2.dp),
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = example,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -369,8 +367,8 @@ private fun StoryExamples() {
 private fun StoryParagraph(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = AppTheme.typography.body,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 }
 
@@ -380,7 +378,7 @@ private fun StoryFooter(onShare: () -> Unit, onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant)
             .padding(horizontal = 24.dp, vertical = 12.dp),
     ) {
         StandardButton(
@@ -403,8 +401,8 @@ private fun StoryFooter(onShare: () -> Unit, onDismiss: () -> Unit) {
 
         Text(
             text = stringResource(Res.string.story_prompt_reassurance),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.End,
         )
     }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -26,6 +25,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.theme.ThemeMode
 import java.awt.Window as AwtWindow
+import org.churchpresenter.theme.AppTheme
 
 /**
  * The main window's content: the Schedule, the tabs and the live preview, and everything that wires
@@ -153,7 +153,7 @@ fun MainDesktop(
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
+                .background(AppTheme.colors.background)
                 // Focus rings appear once Tab is used anywhere in the window, from any control.
                 .noteTabNavigation(LocalFocusVisibility.current)
                 .focusRequester(mainFocusRequester)

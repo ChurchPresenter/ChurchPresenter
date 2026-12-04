@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Wallpaper
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +47,7 @@ import org.churchpresenter.app.churchpresenter.tabs.getStringName
 import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 private const val CONTENT_CROSSFADE_MS = 120
 private val TOOLBAR_KEY_SIZE = 40.dp
@@ -93,7 +93,7 @@ internal fun MainTabArea(
         TabBar(tabBar, actions)
         HorizontalDivider(
             modifier = Modifier.padding(horizontal = TAB_BAR_CORNER_RADIUS),
-            color = MaterialTheme.colorScheme.outlineVariant,
+            color = AppTheme.colors.outlineVariant,
             thickness = 1.dp,
         )
         AnimatedContent(
@@ -115,7 +115,7 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .clip(TAB_BAR_SHAPE)
-            .background(MaterialTheme.colorScheme.surface),
+            .background(AppTheme.colors.surface),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TabSection(

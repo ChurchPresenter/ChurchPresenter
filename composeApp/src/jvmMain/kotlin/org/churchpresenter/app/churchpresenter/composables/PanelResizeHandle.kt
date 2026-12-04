@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +28,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import java.awt.Cursor
+import org.churchpresenter.theme.AppTheme
 
 private const val GRIP_ALPHA = 0.16f
 private const val HOVER_ALPHA = 0.05f
@@ -89,7 +89,7 @@ internal fun PanelResizeHandle(
             .fillMaxHeight()
             .padding(vertical = 8.dp)
             .background(
-                if (hovered && !collapsed) MaterialTheme.colorScheme.onSurface.copy(alpha = HOVER_ALPHA)
+                if (hovered && !collapsed) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
                 else Color.Transparent,
                 AppShape(6.dp),
             )
@@ -115,8 +115,8 @@ internal fun PanelResizeHandle(
         contentAlignment = Alignment.Center
     ) {
         if (!collapsed) {
-            val gripColor = if (dragging) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurface.copy(alpha = GRIP_ALPHA)
+            val gripColor = if (dragging) AppTheme.colors.primary
+            else AppTheme.colors.onSurface.copy(alpha = GRIP_ALPHA)
             Grip(gripColor, Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
             Grip(gripColor, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
         }

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -70,6 +69,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.AppTheme
 
 // The splash looks the same whatever the theme: the launcher shows a picture of it
 // (appResources/common/splash.png) before any setting has been read, and this takes its place.
@@ -81,7 +82,7 @@ private val CARD_BOTTOM_RIGHT = Color(0xC8161E3E)
 private val CARD_EDGE = Color(0x32FFFFFF)
 private val NAME_COLOR = Color.White
 private val MESSAGE_COLOR = Color(0xCDFFFFFF)
-private val CARD_SHAPE = RoundedCornerShape(12.dp)
+private val CARD_SHAPE = DefaultAppShapes.l
 
 private const val MESSAGE_MS = 3_000L
 
@@ -218,7 +219,7 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
             Text(
                 text = message,
                 color = MESSAGE_COLOR,
-                fontSize = 12.sp,
+                fontSize = AppTheme.typography.caption.fontSize,
                 lineHeight = 18.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
