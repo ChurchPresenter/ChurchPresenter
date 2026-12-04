@@ -96,6 +96,7 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val chorus get() = semantic.chordChorus
     val bridge get() = semantic.chordBridge
     val intro get() = semantic.chordIntro
+    val tag get() = semantic.chordTag
     val voice get() = semantic.chordVoice
     val otherSection get() = semantic.chordOther
 
