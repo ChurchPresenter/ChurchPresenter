@@ -1,5 +1,9 @@
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -11,14 +15,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -197,7 +197,6 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
 }
 
 /** The slot: a dropdown when the slots are loaded, a text field otherwise. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LowerThirdTabScope.AtemSlotPicker() {
     // Slot — dropdown when slots are loaded, text field fallback
@@ -209,7 +208,7 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                    ProgressSpinner(size = ProgressSpinnerSize.Inline)
                     Text(stringResource(Res.string.atem_loading_slots), style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -250,11 +249,11 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
     when {
         p != null -> {
             Text(stringResource(Res.string.atem_uploading), style = MaterialTheme.typography.labelSmall)
-            LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
+            LinearProgress(progress = p, modifier = Modifier.fillMaxWidth())
         }
         atemPrepareProgress < 1f -> {
             Text(stringResource(Res.string.atem_preparing), style = MaterialTheme.typography.labelSmall)
-            LinearProgressIndicator(progress = { atemPrepareProgress }, modifier = Modifier.fillMaxWidth())
+            LinearProgress(progress = atemPrepareProgress, modifier = Modifier.fillMaxWidth())
         }
         else -> {
             Text(
