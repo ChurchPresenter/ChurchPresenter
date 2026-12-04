@@ -97,6 +97,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param name the field's name for screen readers, for a field with no visible [label].
  * @param compact the shorter field with narrower sides, for a value edited inside a dense row; a multiline
  * one starts a line tall and grows.
+ * @param inputModifier applied to the editable text itself, for a test tag or a key handler.
  */
 @Composable
 fun TextField(
@@ -124,6 +125,7 @@ fun TextField(
     fillHeight: Boolean = false,
     name: String? = null,
     compact: Boolean = false,
+    inputModifier: Modifier = Modifier,
 ) {
     TextFieldFrame(
         text = value,
@@ -132,7 +134,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact, inputModifier,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -183,6 +185,7 @@ fun TextField(
     fillHeight: Boolean = false,
     name: String? = null,
     compact: Boolean = false,
+    inputModifier: Modifier = Modifier,
 ) {
     TextFieldFrame(
         text = value.text,
@@ -191,7 +194,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact, inputModifier,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -240,7 +243,7 @@ internal fun TextFieldFrame(
     Column(modifier) {
         val area = if (look.fillHeight) Modifier.weight(1f) else Modifier
         Box(area.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
-            val fieldModifier = Modifier
+            val fieldModifier = look.inputModifier
                 .fillMaxWidth()
                 .then(look.name?.let { name -> Modifier.semantics { contentDescription = name } } ?: Modifier)
                 .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)

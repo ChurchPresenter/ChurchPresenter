@@ -1,5 +1,7 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -84,6 +86,7 @@ internal fun showKeyCap(shortcut: String?, query: String, focused: Boolean): Boo
  * @param onSearch called on Enter.
  * @param onMoveDown called on ↓, to move into the results.
  * @param enabled whether the field can be used.
+ * @param inputModifier applied to the editable text itself, for a test tag or a key handler.
  */
 @Composable
 fun SearchField(
@@ -102,6 +105,7 @@ fun SearchField(
     onSearch: () -> Unit = {},
     onMoveDown: () -> Unit = {},
     enabled: Boolean = true,
+    inputModifier: Modifier = Modifier,
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val focused by interactionSource.collectIsFocusedAsState()
@@ -138,8 +142,10 @@ fun SearchField(
             BasicTextField(
                 value = query,
                 onValueChange = onQueryChange,
-                modifier = Modifier
+                modifier = inputModifier
                     .fillMaxWidth()
+                    // The placeholder goes once something is typed; the field's name must not.
+                    .semantics { contentDescription = placeholder }
                     .focusRequester(requester)
                     .onPreviewKeyEvent { event ->
                         when (searchKey(event, query)) {

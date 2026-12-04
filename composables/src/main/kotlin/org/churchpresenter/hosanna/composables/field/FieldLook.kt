@@ -32,6 +32,7 @@ internal class FieldLook(
     val fillHeight: Boolean = false,
     val name: String? = null,
     val compact: Boolean = false,
+    val inputModifier: Modifier = Modifier,
 )
 
 /** The field's height and the space inside its edge. */
