@@ -42,11 +42,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf

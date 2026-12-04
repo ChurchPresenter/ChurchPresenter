@@ -1,5 +1,7 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
@@ -15,10 +17,9 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -295,7 +296,7 @@ internal fun SongsStorageDetail(directory: String, scan: SongScan, actionStart: 
                     }
                 }
                 if (copyingSamples) {
-                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                    ProgressSpinner(size = ProgressSpinnerSize.Small)
                 }
             }
         },
@@ -370,7 +371,7 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (converting) {
-            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+            ProgressSpinner(size = ProgressSpinnerSize.Small)
         } else {
             StandardButton(
                 text = stringResource(Res.string.convert),
