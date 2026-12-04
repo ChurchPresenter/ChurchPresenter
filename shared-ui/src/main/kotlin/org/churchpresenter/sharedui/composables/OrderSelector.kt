@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
@@ -24,7 +26,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -261,15 +262,13 @@ private fun OrderPanel(
             }
             rename?.onAdd?.let { onAdd ->
                 Spacer(Modifier.height(4.dp))
-                TextButton(onClick = onAdd, modifier = Modifier.fillMaxWidth()) {
-                    Icon(
-                        painterResource(IconRes.drawable.ic_add),
-                        contentDescription = null,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(rename.addLabel, style = MaterialTheme.typography.labelMedium)
-                }
+                StandardButton(
+                    text = rename.addLabel,
+                    onClick = onAdd,
+                    modifier = Modifier.fillMaxWidth(),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    icon = painterResource(IconRes.drawable.ic_add),
+                )
             }
         }
 
