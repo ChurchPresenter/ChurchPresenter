@@ -1,5 +1,7 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,14 +13,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -42,7 +41,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -298,6 +296,8 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
     }
 }
 
+private val GO_TO_WIDTH = 56.dp
+
 /** The "Go to" box: a number typed and Enter goes there; arrows step; Escape lets go. */
 @Composable
 private fun GoToField(state: BibleEditorState, onDone: () -> Unit) {
@@ -312,20 +312,17 @@ private fun GoToField(state: BibleEditorState, onDone: () -> Unit) {
         }
         draft = null
     }
-    BasicTextField(
+    TextField(
         value = draft ?: state.chapter.toString(),
         onValueChange = { typed -> draft = typed.filter(Char::isDigit).take(MAX_CHAPTER_DIGITS) },
-        singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        textStyle = TextStyle(
-            color = colors.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
-        ),
-        cursorBrush = SolidColor(colors.accent),
+        textStyle = AppTheme.typography.label.copy(textAlign = TextAlign.Center),
+        name = label,
         modifier = Modifier
-            .width(48.dp).heightIn(min = 28.dp)
+            .width(GO_TO_WIDTH)
             .onFocusChanged {
-                if (focused && !it.isFocused) commit()
-                focused = it.isFocused
+                if (focused && !it.hasFocus) commit()
+                focused = it.hasFocus
             }
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -336,14 +333,6 @@ private fun GoToField(state: BibleEditorState, onDone: () -> Unit) {
                     Key.DirectionDown -> { draft = null; state.goToChapter(state.chapter - 1); true }
                     else -> false
                 }
-            }
-            .semantics { contentDescription = label },
-        decorationBox = { inner ->
-            Box(
-                Modifier.height(28.dp).clip(RoundedCornerShape(7.dp)).background(colors.well)
-                    .border(1.dp, if (focused) colors.accent else colors.line, RoundedCornerShape(7.dp)),
-                contentAlignment = Alignment.Center,
-            ) { inner() }
-        },
+            },
     )
 }
