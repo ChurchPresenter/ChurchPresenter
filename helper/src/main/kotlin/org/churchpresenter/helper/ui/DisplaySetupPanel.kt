@@ -1,5 +1,6 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,11 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -100,13 +99,14 @@ internal fun DisplaySetupPanel(state: HelperState, screens: List<HelperScreen>, 
 
 @Composable
 private fun ScreenCard(screen: HelperScreen, onClick: () -> Unit) {
-    OutlinedCard(
+    Panel(
         onClick = onClick,
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth().testTag("helper.screen.${screen.index}"),
         border = if (screen.isAudience) {
             BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
         } else {
-            CardDefaults.outlinedCardBorder()
+            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         },
     ) {
         Row(

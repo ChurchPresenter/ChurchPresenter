@@ -2,7 +2,7 @@ package org.churchpresenter.helper.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.layout.size
@@ -19,7 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 
 /**
  * A suggestion or a tip: something Wick brings up on its own, so it is set apart from its replies — a
