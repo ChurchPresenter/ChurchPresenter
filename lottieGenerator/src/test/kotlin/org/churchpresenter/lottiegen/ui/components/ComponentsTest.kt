@@ -138,7 +138,7 @@ class ComponentsTest {
                 LottieTextField("bad", {}, label = "Broken", isError = true, singleLine = false)
                 LottieTextField(
                     text, { text = it; edits++ }, singleLine = false,
-                    placeholder = { Text("type here") }, trailingIcon = { Text("end") },
+                    placeholder = "type here", trailingIcon = { Text("end") },
                 )
             }
         }

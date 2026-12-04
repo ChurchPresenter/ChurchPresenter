@@ -82,15 +82,13 @@ internal fun CanvasSection(viewModel: LottieGenState) {
                 value = cfg.canvasW,
                 onCommit = { w -> viewModel.updateConfig { c -> c.copy(canvasW = w) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_W_PX,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
             LottieIntField(
                 label = Strings.height,
                 value = cfg.canvasH,
                 onCommit = { h -> viewModel.updateConfig { c -> c.copy(canvasH = h) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_H_PX,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
         }
         SliderWithLabel(
             Strings.scale, cfg.scaleFactor,
@@ -315,15 +313,13 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 value = cfg.animDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(animDuration = s) } },
                 range = MIN_ANIM_SECONDS..MAX_ANIM_SECONDS,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
             LottieFloatField(
                 label = Strings.holdDuration,
                 value = cfg.holdDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(holdDuration = s) } },
                 range = 0f..MAX_HOLD_SECONDS,
-                modifier = Modifier.weight(1f), fillWidth = true
-            )
+                modifier = Modifier.weight(1f),)
         }
     }
 }

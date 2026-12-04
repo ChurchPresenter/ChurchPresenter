@@ -2,6 +2,8 @@
 
 package org.churchpresenter.lottiegen.ui.components
 
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,7 +12,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
@@ -74,38 +75,38 @@ class LottieNumberFieldTest {
             }
             input().performTextReplacement("")
             settle()
-            input().assertTextEquals("")
+            input().assertShows("")
             assertEquals(1280, width)
 
             input().performTextReplacement("1")
             settle()
-            input().assertTextEquals("1")
+            input().assertShows("1")
             assertEquals(1280, width)
 
             input().performTextReplacement("1920")
             settle()
-            input().assertTextEquals("1920")
+            input().assertShows("1920")
             assertEquals(1920, width)
 
             input().performTextReplacement("99999")
             settle()
-            input().assertTextEquals("99999")
+            input().assertShows("99999")
             input().performImeAction()
             settle()
             assertEquals(7680, width)
-            input().assertTextEquals("7680")
+            input().assertShows("7680")
         }
 
     @Test
     fun `Enter on text that is not a number puts the last value back`() = runDesktopComposeUiTest(600, 300) {
         var seconds by mutableStateOf(2f)
         showDark(400.dp, 200.dp) { LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f) }
-        input().assertTextEquals("2")
+        input().assertShows("2")
         input().performTextReplacement("")
         input().performImeAction()
         settle()
         assertEquals(2f, seconds)
-        input().assertTextEquals("2")
+        input().assertShows("2")
     }
 
     @Test
@@ -115,12 +116,12 @@ class LottieNumberFieldTest {
             showDark(400.dp, 200.dp) { LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f) }
             input().performTextReplacement("3,")
             settle()
-            input().assertTextEquals("3,")
+            input().assertShows("3,")
             assertEquals(3f, seconds)
             input().performTextReplacement("3,5")
             settle()
             assertEquals(3.5f, seconds)
-            input().assertTextEquals("3,5")
+            input().assertShows("3,5")
         }
 
     @Test
@@ -129,7 +130,7 @@ class LottieNumberFieldTest {
         showDark(400.dp, 200.dp) { LottieIntField("W", width, { width = it }, 100..7680) }
         width = 1920
         settle()
-        input().assertTextEquals("1920")
+        input().assertShows("1920")
     }
 
     @Test
@@ -148,6 +149,10 @@ class LottieNumberFieldTest {
         other.requestFocus()
         settle()
         assertEquals(100, width)
-        input().assertTextEquals("100")
+        input().assertShows("100")
     }
+
+    /** The value in the box, apart from the caption the same node carries. */
+    private fun SemanticsNodeInteraction.assertShows(value: String) =
+        assertEquals(value, fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
 }

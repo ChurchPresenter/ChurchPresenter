@@ -173,8 +173,7 @@ fun ControlPanel(
                         onValueChange = { batchImportText = it },
                         modifier = Modifier.fillMaxWidth().height(200.dp),
                         singleLine = false,
-                        fillWidth = true,
-                        placeholder = { Text(Strings.batchImportPlaceholder, fontSize = 12.sp) }
+                        placeholder = Strings.batchImportPlaceholder
                     )
                 }
             },

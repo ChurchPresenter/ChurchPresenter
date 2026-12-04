@@ -60,7 +60,7 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             trailingIcon = if (cfg.hideName && cfg.nameText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideName)) }
             } else null,
-            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)), fillWidth = true, singleLine = true
+            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)), singleLine = true,
         )
         LottieTextField(
             value = cfg.infoText,
@@ -69,7 +69,7 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             trailingIcon = if (cfg.hideInfo && cfg.infoText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideInfo)) }
             } else null,
-            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)), fillWidth = true, singleLine = true
+            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)), singleLine = true,
         )
         LottieTextField(
             value = cfg.detailText,
@@ -78,7 +78,7 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             trailingIcon = if (cfg.hideDetail && cfg.detailText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideDetail)) }
             } else null,
-            modifier = Modifier.fillMaxWidth(), fillWidth = true, singleLine = true
+            modifier = Modifier.fillMaxWidth(), singleLine = true,
         )
     }
 }
@@ -179,8 +179,7 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.baseSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(baseSize = s) } },
             range = MIN_BASE_SIZE..MAX_BASE_SIZE,
-            modifier = Modifier.weight(1f), fillWidth = true
-        )
+            modifier = Modifier.weight(1f),)
     }
     FieldRow {
         LottieFloatField(
@@ -188,15 +187,13 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.nameSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(nameSize = s) } },
             range = MIN_TEXT_EM..MAX_TEXT_EM,
-            modifier = Modifier.weight(1f), fillWidth = true
-        )
+            modifier = Modifier.weight(1f),)
         LottieFloatField(
             label = Strings.infoSize,
             value = cfg.infoSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(infoSize = s) } },
             range = MIN_TEXT_EM..MAX_TEXT_EM,
-            modifier = Modifier.weight(1f), fillWidth = true
-        )
+            modifier = Modifier.weight(1f),)
     }
     FieldRow {
         LottieFloatField(
@@ -204,8 +201,7 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.detailSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(detailSize = s) } },
             range = MIN_TEXT_EM..MAX_TEXT_EM,
-            modifier = Modifier.weight(1f), fillWidth = true
-        )
+            modifier = Modifier.weight(1f),)
         Box(Modifier.weight(1f))
     }
 }

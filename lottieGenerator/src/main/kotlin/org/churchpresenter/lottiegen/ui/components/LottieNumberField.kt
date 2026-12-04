@@ -27,7 +27,6 @@ fun LottieNumberField(
     max: Double,
     modifier: Modifier = Modifier,
     whole: Boolean = false,
-    fillWidth: Boolean = false,
 ) {
     val current by rememberUpdatedState(value)
     val commit by rememberUpdatedState(onCommit)
@@ -58,7 +57,6 @@ fun LottieNumberField(
             focused = it.hasFocus
             if (left) finish()
         },
-        fillWidth = fillWidth,
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { finish() }),
@@ -73,7 +71,6 @@ fun LottieIntField(
     onCommit: (Int) -> Unit,
     range: IntRange,
     modifier: Modifier = Modifier,
-    fillWidth: Boolean = false,
 ) {
     LottieNumberField(
         label = label,
@@ -83,7 +80,6 @@ fun LottieIntField(
         max = range.last.toDouble(),
         modifier = modifier,
         whole = true,
-        fillWidth = fillWidth,
     )
 }
 
@@ -95,7 +91,6 @@ fun LottieFloatField(
     onCommit: (Float) -> Unit,
     range: ClosedFloatingPointRange<Float>,
     modifier: Modifier = Modifier,
-    fillWidth: Boolean = false,
 ) {
     LottieNumberField(
         label = label,
@@ -104,6 +99,5 @@ fun LottieFloatField(
         min = range.start.toString().toDouble(),
         max = range.endInclusive.toString().toDouble(),
         modifier = modifier,
-        fillWidth = fillWidth,
     )
 }

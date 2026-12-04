@@ -236,7 +236,6 @@ private fun HexRow(
             isError = hexError,
             singleLine = true,
             modifier = Modifier.weight(1f),
-            fillWidth = true,
         )
     }
 }
