@@ -36,24 +36,38 @@ class DocumentTextExtractorTest {
         temp.deleteRecursively()
     }
 
-    private fun pdf(vararg lines: String): File {
-        val file = File(temp, "doc.pdf")
+    private fun pdf(vararg lines: String): File = pdfPages(lines.toList()).let { pages ->
+        File(temp, "doc.pdf").also { pages.renameTo(it) }
+    }
+
+    private fun pdfPages(vararg pages: List<String>): File {
+        val file = File(temp, "pages.pdf")
         PDDocument().use { doc ->
-            val page = PDPage()
-            doc.addPage(page)
-            PDPageContentStream(doc, page).use { stream ->
-                stream.beginText()
-                stream.setFont(PDType1Font.HELVETICA, 12f)
-                stream.newLineAtOffset(50f, 700f)
-                lines.forEach { line ->
-                    stream.showText(line)
-                    stream.newLineAtOffset(0f, -16f)
-                }
-                stream.endText()
-            }
+            pages.forEach { lines -> addPage(doc, lines) }
             doc.save(file)
         }
         return file
+    }
+
+    private fun addPage(doc: PDDocument, lines: List<String>) {
+        val page = PDPage()
+        doc.addPage(page)
+        PDPageContentStream(doc, page).use { stream ->
+            stream.beginText()
+            stream.setFont(PDType1Font.HELVETICA, 12f)
+            stream.newLineAtOffset(50f, 700f)
+            lines.forEach { line ->
+                stream.showText(line)
+                stream.newLineAtOffset(0f, -16f)
+            }
+            stream.endText()
+        }
+    }
+
+    private fun extractedLines(file: File): List<String> {
+        val result = DocumentTextExtractor.extract(file)
+        assertTrue(result.success, result.errorMessage)
+        return result.text.lines().map { it.trim() }.filter { it.isNotEmpty() }
     }
 
     private fun docx(vararg paragraphs: String): File {
@@ -276,5 +290,69 @@ class DocumentTextExtractorTest {
         val (message, songs) = MarkdownToSongConverter.preview(file)
         assertTrue(songs.isEmpty())
         assertTrue(message.isNotBlank(), "the failure reason takes the place of the preview text")
+    }
+
+    // ── Page headers and footers ─────────────────────────────────────────────
+
+    @Test
+    fun `a Word file-name footer on every page is dropped and the title is the first real line`() {
+        val file = pdfPages(
+            listOf("Song.docx / 1", "BLESSED ASSURANCE", "Blessed assurance Jesus is mine"),
+            listOf("Song.docx / 2", "Perfect submission all is at rest"),
+        )
+        val lines = extractedLines(file)
+        assertTrue(lines.none { it.startsWith("Song.docx") }, "got: $lines")
+
+        val text = DocumentTextExtractor.extract(file).text
+        val song = MarkdownToSongConverter.parseMarkdown(text, file.name).single()
+        assertEquals("BLESSED ASSURANCE", song.title)
+    }
+
+    @Test
+    fun `a running header whose number changes from page to page is dropped`() {
+        val lines = extractedLines(
+            pdfPages(
+                listOf("Hymns 2024 - 1", "Amazing grace", "how sweet the sound"),
+                listOf("Hymns 2024 - 2", "Twas grace that taught", "my heart to fear"),
+            )
+        )
+        assertEquals(
+            listOf("Amazing grace", "how sweet the sound", "Twas grace that taught", "my heart to fear"),
+            lines,
+        )
+    }
+
+    @Test
+    fun `section labels heading each page are kept`() {
+        val lines = extractedLines(
+            pdfPages(
+                listOf("Verse 1", "Amazing grace", "how sweet the sound"),
+                listOf("Verse 2", "Twas grace that taught", "my heart to fear"),
+            )
+        )
+        assertTrue("Verse 1" in lines && "Verse 2" in lines, "got: $lines")
+    }
+
+    @Test
+    fun `a chorus ending every page word for word is kept`() {
+        val lines = extractedLines(
+            pdfPages(
+                listOf("Amazing grace", "This is my story"),
+                listOf("Twas grace that taught", "This is my story"),
+            )
+        )
+        assertEquals(2, lines.count { it == "This is my story" }, "got: $lines")
+    }
+
+    @Test
+    fun `a line that is only a page number is dropped`() {
+        val lines = extractedLines(
+            pdfPages(
+                listOf("Amazing grace", "how sweet the sound", "Page 1 of 2"),
+                listOf("Twas grace that taught", "my heart to fear", "2"),
+            )
+        )
+        assertTrue(lines.none { it == "2" || it.startsWith("Page") }, "got: $lines")
+        assertEquals(4, lines.size, "got: $lines")
     }
 }

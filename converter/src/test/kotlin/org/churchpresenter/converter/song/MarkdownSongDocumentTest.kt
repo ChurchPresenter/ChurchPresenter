@@ -314,4 +314,51 @@ class MarkdownSongDocumentTest {
         assertTrue(songs.isEmpty())
         assertTrue(message.isNotBlank())
     }
+
+    // ── Credit lines ─────────────────────────────────────────────────────────
+
+    @Test
+    fun `words by A, tune by B names the author and the composer`() {
+        val song = parse(
+            """
+            Blessed Assurance
+
+            Blessed assurance Jesus is mine
+            O what a foretaste of glory divine
+
+            Words by Fanny Crosby, tune by Phoebe Knapp
+            """
+        ).single()
+        assertEquals("Fanny Crosby", song.author)
+        assertEquals("Phoebe Knapp", song.composer)
+        assertTrue(song.sections.flatMap { it.lines }.none { it.contains("Crosby") })
+    }
+
+    @Test
+    fun `music by X names the composer without the by`() {
+        val song = parse(
+            """
+            Amazing Grace
+
+            Amazing grace how sweet the sound
+
+            Music by William Walker
+            """
+        ).single()
+        assertEquals("William Walker", song.composer)
+    }
+
+    @Test
+    fun `a lyric opening with Tune is still sung`() {
+        val song = parse(
+            """
+            Come Thou Fount
+
+            Come thou fount of every blessing
+            Tune my heart to sing thy grace
+            """
+        ).single()
+        assertEquals("", song.composer)
+        assertTrue("Tune my heart to sing thy grace" in song.sections.flatMap { it.lines })
+    }
 }
