@@ -1,5 +1,7 @@
 package org.churchpresenter.crosswordtab
 
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +13,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,7 +44,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 internal fun LoadingNotice() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            CircularProgressIndicator()
+            ProgressSpinner(size = ProgressSpinnerSize.Regular)
             Spacer(Modifier.height(8.dp))
             Text(stringResource(Res.string.crossword_loading))
         }
