@@ -47,6 +47,20 @@ class BibleEditorScreenshotTest {
     @Test
     fun `a chapter with a missing verse and its history`() = shoot("chapter")
 
+    /** A damaged row for the missing verse, and one that duplicates a verse the chapter already has. */
+    @Test
+    fun `a chapter with damaged rows`() =
+        shoot("damaged_rows", Shot(rst = EditorFixture.rstDamaged(), history = emptyList())) {
+            press("Next issue")
+        }
+
+    @Test
+    fun `a damaged row taken out`() =
+        shoot("damaged_row_removed", Shot(rst = EditorFixture.rstDamaged(), history = emptyList())) {
+            press("Next issue")
+            click("Remove row")
+        }
+
     @Test
     fun `a complete chapter with nothing changed and History closed`() =
         shoot("chapter_complete", Shot(history = emptyList(), openMatthew17 = false)) { press("Close history") }

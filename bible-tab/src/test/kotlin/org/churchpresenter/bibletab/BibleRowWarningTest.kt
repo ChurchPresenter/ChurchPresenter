@@ -100,4 +100,19 @@ class BibleRowWarningTest {
         assertEquals(50, warning.verses.size)
         assertEquals("1 1:1", warning.verses.first())
     }
+
+    @Test
+    fun `fix now asks the app to open the verse fixer on that Bible's file`() =
+        bibleTab(content = damaged, offerFix = true) { _, reports ->
+            onNodeWithText("Fix now").performClick()
+            waitForIdle()
+            assertEquals(1, reports.fixedPaths.size)
+            assertTrue(reports.fixedPaths.single().endsWith("test.spb"))
+        }
+
+    @Test
+    fun `without the app's help the banner has no fix button`() = bibleTab(content = damaged) { _, _ ->
+        assertTrue(isShown(title))
+        assertTrue(!isShown("Fix now"))
+    }
 }

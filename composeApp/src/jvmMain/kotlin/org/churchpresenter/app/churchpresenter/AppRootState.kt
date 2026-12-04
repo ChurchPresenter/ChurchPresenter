@@ -239,7 +239,7 @@ internal class AppRootState(
     var showInstanceLinkDialog by mutableStateOf(false)
     var showKeyboardShortcutsDialog by mutableStateOf(false)
 
-    // The Macro Builder (dev mode only): open, and whether it opened on a new macro.
+    // The Macro Builder: open, and whether it opened on a new macro.
     var showMacroBuilder by mutableStateOf(false)
     var macroBuilderStartsNew by mutableStateOf(false)
 
@@ -294,6 +294,9 @@ internal class AppRootState(
     var showLottieGenWindow by mutableStateOf(false)
     var showStyleEditorWindow by mutableStateOf(false)
     var showBibleEditorWindow by mutableStateOf(false)
+
+    /** The Bible the editor opens on when it was opened from a damaged-verses banner; null opens it as usual. */
+    var bibleEditorFirst by mutableStateOf<File?>(null)
     var showLogRetentionDialog by mutableStateOf(false)
 
     /** Goes up each time the Bible editor saves, for the Bible tab to load the corrections. */

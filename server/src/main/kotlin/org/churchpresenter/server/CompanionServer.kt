@@ -48,6 +48,7 @@ import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.MessageTemplate
+import org.churchpresenter.settings.WallCommand
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.PropDefinition
@@ -463,6 +464,12 @@ class CompanionServer(
 
     /** Emitted when a remote client puts a message up: POST /api/message or WS "message". */
     val onMessage = MutableSharedFlow<RemoteMessage>(
+        extraBufferCapacity = 4,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+
+    /** Emitted when a remote client drives a video wall: POST /api/wall. */
+    val onWall = MutableSharedFlow<WallCommand>(
         extraBufferCapacity = 4,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     )

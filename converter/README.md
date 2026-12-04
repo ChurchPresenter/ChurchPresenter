@@ -109,7 +109,7 @@ Built with Kotlin Multiplatform and Compose Desktop.
 
 ## Download
 
-The converter ships inside ChurchPresenter: open it from the app's Help menu. It is not released
+The converter ships inside ChurchPresenter: open it from the app's Tools menu. It is not released
 separately.
 
 ## Build from Source
@@ -124,7 +124,7 @@ build, so every command below is run from the repository root with that repo's w
 ### Run
 
 ```bash
-./gradlew :converter:run     # the converter on its own; the app opens it from its Help menu
+./gradlew :converter:run     # the converter on its own; the app opens it from its Tools menu
 ./gradlew :converter:test
 ```
 

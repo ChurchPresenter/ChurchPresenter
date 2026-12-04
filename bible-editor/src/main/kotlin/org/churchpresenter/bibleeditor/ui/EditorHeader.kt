@@ -29,15 +29,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
+import org.churchpresenter.bibleeditor.IssueStep
+import org.churchpresenter.bibleeditor.goToIssue
+import org.churchpresenter.bibleeditor.openIssues
 import org.churchpresenter.bibleeditor.openMissing
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.icons.generated.resources.ic_arrow_down
+import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_book_flag
 import org.churchpresenter.strings.generated.resources.bible_editor_changes_one
 import org.churchpresenter.strings.generated.resources.bible_editor_changes_other
 import org.churchpresenter.strings.generated.resources.bible_editor_history
+import org.churchpresenter.strings.generated.resources.bible_editor_next_issue
+import org.churchpresenter.strings.generated.resources.bible_editor_previous_issue
 import org.churchpresenter.strings.generated.resources.bible_editor_title
 import org.churchpresenter.strings.generated.resources.bible_editor_validate
 import org.jetbrains.compose.resources.painterResource
@@ -73,7 +80,34 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
                 null
             },
         )
+        IssueButtons(state)
         HistoryToggle(state)
+    }
+}
+
+/**
+ * Previous and Next issue, the chapter stepper's twin: jump to the verse still missing before or after
+ * this one without opening the Validate dialog. Greyed while the Bible has no open issue.
+ */
+@Composable
+private fun IssueButtons(state: BibleEditorState) {
+    val colors = editorColors()
+    val any = state.openIssues.isNotEmpty()
+    Row(
+        Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        EditorIconButton(
+            painterResource(IconRes.drawable.ic_arrow_up), stringResource(Res.string.bible_editor_previous_issue),
+            onClick = { state.goToIssue(IssueStep.PREVIOUS) }, size = 28.dp, iconSize = 12.dp,
+            enabled = any,
+        )
+        EditorIconButton(
+            painterResource(IconRes.drawable.ic_arrow_down), stringResource(Res.string.bible_editor_next_issue),
+            onClick = { state.goToIssue(IssueStep.NEXT) }, size = 28.dp, iconSize = 12.dp,
+            enabled = any,
+        )
     }
 }
 
@@ -127,7 +161,7 @@ private fun BiblePicker(state: BibleEditorState) {
         entries = entries,
         selectedKey = state.selected?.key,
         onSelect = { key -> state.shelf.firstOrNull { it.key == key }?.let(state::selectBible) },
-        modifier = Modifier.widthIn(min = 250.dp, max = 320.dp),
+        modifier = Modifier.widthIn(min = 200.dp, max = 250.dp),
     )
 }
 
@@ -144,6 +178,6 @@ private fun BookPicker(state: BibleEditorState) {
         entries = entries,
         selectedKey = state.bookIndex.toString(),
         onSelect = { key -> state.selectBook(key.toInt()) },
-        modifier = Modifier.width(220.dp),
+        modifier = Modifier.width(190.dp),
     )
 }

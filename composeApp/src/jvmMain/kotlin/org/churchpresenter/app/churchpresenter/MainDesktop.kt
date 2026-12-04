@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
@@ -71,6 +72,7 @@ fun MainDesktop(
     onShowSettings: () -> Unit = {},
     onShowBackgroundSettings: () -> Unit = {},
     onShowBibleSettings: () -> Unit = {},
+    onFixDamagedVerses: (File) -> Unit = {},
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = {},
     theme: ThemeMode = ThemeMode.SYSTEM,
     qaManager: QAManager? = null,
@@ -84,7 +86,7 @@ fun MainDesktop(
     val state = rememberMainDesktopState {
         CrashReporter.didCrashLastRun && appSettings.analyticsReportingEnabled
     }
-    val vms = rememberMainDesktopViewModels(appSettings, publish, link, live.devMode)
+    val vms = rememberMainDesktopViewModels(appSettings, publish, link)
     val hasCompanionTabConnections = appSettings.companionSatelliteConnections
         .any { it.showInTab && it.host.isNotBlank() }
     val visibleTabs = remember(appSettings.hiddenTabs, state.showCrosswordTab, hasCompanionTabConnections) {
@@ -108,7 +110,8 @@ fun MainDesktop(
     val scope = remember(
         hostWindow, appSettings, livePreviewAppSettings, activeQuickBackground, onQuickBackgroundPicked,
         presenterManager, statisticsManager, verseSequenceLog, live, service, publish, flows, link, web, onShowSettings,
-        onShowBackgroundSettings, onShowBibleSettings, onSettingsChange, theme, qaManager, onOpenLottieGen, sttManager,
+        onShowBackgroundSettings, onShowBibleSettings, onFixDamagedVerses, onSettingsChange, theme, qaManager,
+        onOpenLottieGen, sttManager,
         dialogDismissSignal,
         companionSatelliteViewModel, onRequestDeveloperMenuUnlock, signage, owned
     ) {
@@ -130,6 +133,7 @@ fun MainDesktop(
             onShowSettings = onShowSettings,
             onShowBackgroundSettings = onShowBackgroundSettings,
             onShowBibleSettings = onShowBibleSettings,
+            onFixDamagedVerses = onFixDamagedVerses,
             onSettingsChange = onSettingsChange,
             theme = theme,
             qaManager = qaManager,

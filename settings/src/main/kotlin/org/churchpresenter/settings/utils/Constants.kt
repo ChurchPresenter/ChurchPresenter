@@ -318,6 +318,7 @@ object Constants {
     const val ENDPOINT_CLEAR_GROUPS       = "/api/clear-groups"
     const val ENDPOINT_TAKE               = "/api/take"
     const val ENDPOINT_MESSAGE            = "/api/message"
+    const val ENDPOINT_WALL               = "/api/wall"
     const val ENDPOINT_PROPS              = "/api/props"
     const val ENDPOINT_MACROS             = "/api/macros"
     const val ENDPOINT_MACRO              = "/api/macro"

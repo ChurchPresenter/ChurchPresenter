@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import java.io.File
 import org.churchpresenter.bibletab.BibleTab
 import org.churchpresenter.bibletab.BibleVerseStatistics
 import org.churchpresenter.app.churchpresenter.tabs.recordBibleWentLive
@@ -30,6 +31,7 @@ internal fun MainDesktopScope.BibleTabPane() {
         appSettings = appSettings,
         onSettingsChange = onSettingsChange,
         onOpenBibleSettings = onShowBibleSettings,
+        onFixDamagedVerses = { path -> onFixDamagedVerses(File(path)) },
         onAddToSchedule = { bookName, chapter, verseNumber, verseText, verseRange, bookId ->
             currentScheduleActions.addBibleVerse(bookName, chapter, verseNumber, verseText, verseRange, bookId)
         },

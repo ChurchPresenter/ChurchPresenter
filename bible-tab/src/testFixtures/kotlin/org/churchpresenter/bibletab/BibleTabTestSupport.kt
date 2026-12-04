@@ -106,6 +106,9 @@ class BibleReports {
     val presenting = mutableListOf<Presenting>()
     var settingsChanges = 0
 
+    /** The paths the damaged-verses banner's Fix now asked the app to open the verse fixer on. */
+    val fixedPaths = mutableListOf<String>()
+
     /**
      * The settings the tab's most recent change would produce.
      *
@@ -170,6 +173,8 @@ fun bibleTab(
     statistics: BibleVerseStatistics? = null,
     /** The app's went-live hook, for its telemetry. */
     onVerseWentLive: () -> Unit = {},
+    /** Whether the tab is given the app's way to open the verse fixer, which puts Fix now on the banner. */
+    offerFix: Boolean = false,
     /**
      * Passed as the tab's [VerseSequenceLog] when non-null.
      *
@@ -261,6 +266,7 @@ fun bibleTab(
                             viewModel = vm,
                             appSettings = appSettings,
                             onOpenBibleSettings = onOpenBibleSettings,
+                            onFixDamagedVerses = if (offerFix) ({ path -> reports.fixedPaths += path }) else null,
                             onSettingsChange = { transform ->
                                 reports.settingsChanges++
                                 val updated = transform(appSettings)

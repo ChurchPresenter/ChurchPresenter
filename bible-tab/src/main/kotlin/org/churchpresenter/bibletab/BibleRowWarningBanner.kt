@@ -3,6 +3,7 @@ package org.churchpresenter.bibletab
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -21,6 +22,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_row_warning_detail
+import org.churchpresenter.strings.generated.resources.bible_row_warning_fix
 import org.churchpresenter.strings.generated.resources.bible_row_warning_hide
 import org.churchpresenter.strings.generated.resources.bible_row_warning_hide_verses
 import org.churchpresenter.strings.generated.resources.bible_row_warning_more
@@ -46,6 +48,8 @@ internal fun BibleRowWarningBanner(
     onHide: () -> Unit,
     onNeverRemind: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens the verse fixer on a damaged Bible; null leaves the button out. */
+    onFix: ((BibleRowWarning) -> Unit)? = null,
 ) {
     var showVerses by remember { mutableStateOf(false) }
     Surface(
@@ -69,7 +73,7 @@ internal fun BibleRowWarningBanner(
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                 )
-                warnings.forEach { warning -> WarningDetail(warning, showVerses) }
+                warnings.forEach { warning -> WarningDetail(warning, showVerses, onFix) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StandardButton(
                         text = stringResource(
@@ -96,12 +100,21 @@ internal fun BibleRowWarningBanner(
 }
 
 @Composable
-private fun WarningDetail(warning: BibleRowWarning, showVerses: Boolean) {
+private fun WarningDetail(warning: BibleRowWarning, showVerses: Boolean, onFix: ((BibleRowWarning) -> Unit)?) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            text = stringResource(Res.string.bible_row_warning_detail, warning.fileName, warning.report.total),
-            style = MaterialTheme.typography.bodySmall,
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(Res.string.bible_row_warning_detail, warning.fileName, warning.report.total),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            if (onFix != null) {
+                StandardButton(
+                    text = stringResource(Res.string.bible_row_warning_fix),
+                    onClick = { onFix(warning) },
+                    hierarchy = ButtonHierarchy.Secondary,
+                )
+            }
+        }
         if (showVerses) {
             val more = warning.moreCount
             val tail = if (more > 0) ", " + stringResource(Res.string.bible_row_warning_more, more) else ""

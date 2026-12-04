@@ -264,13 +264,15 @@ internal fun MainWindowScope.MoreToolWindows() {
             theme = theme,
             onClose = { showMemoryMonitorWindow = false }
         )
-        // Developer menu only, so dev mode going off closes it rather than leaving it working unseen.
-        if (showBibleEditorWindow && devMode) {
+        if (showBibleEditorWindow) {
             BibleEditorWindow(
                 theme = theme,
                 bibleFolder = appSettings.bibleSettings.storageDirectory,
-                preferred = appSettings.bibleSettings.stackFiles(),
-                onClose = { showBibleEditorWindow = false },
+                preferred = listOfNotNull(bibleEditorFirst) + appSettings.bibleSettings.stackFiles(),
+                onClose = {
+                    showBibleEditorWindow = false
+                    bibleEditorFirst = null
+                },
                 onSaved = { bibleEditsRevision++ },
             )
         }

@@ -97,11 +97,11 @@ documents itself in its own `AGENT.md`.
 | [`bible-formats/`](./bible-formats) | Getting a Bible onto disk: the eBible, Zefania and Beblia catalogues the download browser lists, and the converters that turn USFX and Zefania XML into `.spb`. |
 | [`bible-engine/`](./bible-engine) | The Bible Lookup Engine: speech-to-reference detection. |
 | [`song-chords/`](./song-chords) | The grammar songs are written in: chords, section headings, transposition, and turning a pasted chord sheet into inline `[G]lyric` markup. Depends on nothing, so the app and the converter share one rule. |
-| [`songlibrary/`](./songlibrary) | The Song Library Manager: every song in the library folder in one editable grid, opened from the Help menu. |
-| [`calendar/`](./calendar) | The Calendar Manager: every planned service on a month grid, each with a run of show that loads into the Schedule, opened from the Help menu. Pairs phones through an end-to-end encrypted relay. |
+| [`songlibrary/`](./songlibrary) | The Song Library Manager: every song in the library folder in one editable grid, opened from the Tools menu. |
+| [`calendar/`](./calendar) | The Calendar Manager: every planned service on a month grid, each with a run of show that loads into the Schedule, opened from the Tools menu. Pairs phones through an end-to-end encrypted relay. |
 | [`presentation-engine/`](./presentation-engine) | PPTX/PPT/Keynote/PDF parsing, timing and animation, entirely in-JVM. |
 | [`lottieGenerator/`](./lottieGenerator) | A standalone Compose Desktop app that generates animated lower thirds as Lottie JSON, also opened from the Lower Third settings. |
-| [`converter/`](./converter) | A song/Bible format converter, opened from the Help menu. `./gradlew :converter:run` starts it alone. |
+| [`converter/`](./converter) | A song/Bible format converter, opened from the Tools menu. `./gradlew :converter:run` starts it alone. |
 | [`crossword/`](./crossword) | The crossword authoring tool. Not compiled into the app: a build-time task copies its encoded puzzles into the app's resources. `./gradlew :crossword:run` opens it. |
 | [`planning-center/`](./planning-center) | The Planning Center Online client: the OAuth conversation, the Services API calls that read a service plan, and the loopback listener that catches the consent redirect. Each church brings its own free PCO Developer credentials; nothing is written back. |
 | [`companion-satellite/`](./companion-satellite) | A pure-Kotlin Bitfocus Companion Satellite protocol client. |

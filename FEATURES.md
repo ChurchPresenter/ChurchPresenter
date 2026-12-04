@@ -251,7 +251,7 @@
 - `dialogs/AddLabelDialog.kt`
 
 ## Calendar & Planning
-- **Calendar Manager** — every planned service on a month grid, each with its own run of show, opened from the Help menu. Build a service from songs, scripture, media and cues, time each row, save services as templates, and load one into the Schedule when it is time.
+- **Calendar Manager** — every planned service on a month grid, each with its own run of show, opened from the Tools menu. Build a service from songs, scripture, media and cues, time each row, save services as templates, and load one into the Schedule when it is time.
 - **Automated runs** — a row can start on its own, run for a set time and repeat; cues blank the outputs or go live at a time relative to the service start.
 - **Services on the band's phones** — pair a phone with a QR code and it sees the planned services, their runs of show and the songbooks, synced end-to-end encrypted through a relay.
 - **Print it** — export a service's run of show as a PDF.

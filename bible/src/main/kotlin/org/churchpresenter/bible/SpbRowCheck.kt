@@ -84,3 +84,43 @@ fun checkSpbRows(lines: Sequence<String>): SpbRowReport {
     lines.forEach(checker::check)
     return checker.report()
 }
+
+/**
+ * One damaged row as the file has it, in full: where it says it belongs ([book], [chapter], [verse],
+ * the display columns) and the words it carries, which [SpbRowIssue] leaves out.
+ *
+ * Unlike the report's examples this is every such row, so an editor can offer each one.
+ */
+data class DamagedRow(
+    val lineNumber: Int,
+    val verseId: String,
+    val book: Int,
+    val chapter: Int,
+    val verse: Int,
+    val text: String,
+)
+
+private val DAMAGED_ROW_REGEX = Regex("""^(B(\d+)C(\d+)V(\d+))\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+(.*))?$""")
+private const val DAMAGED_ID_GROUP = 1
+private const val DAMAGED_FIRST_CODE = 2
+private const val DAMAGED_LAST_CODE = 4
+private const val DAMAGED_BOOK = 5
+private const val DAMAGED_CHAPTER = 6
+private const val DAMAGED_VERSE = 7
+private const val DAMAGED_TEXT = 8
+
+/** Every row of [lines] whose id is malformed, with its words; the full list [checkSpbRows] counts. */
+fun readDamagedRows(lines: Sequence<String>): List<DamagedRow> =
+    lines.withIndex().mapNotNull { (index, line) ->
+        val m = DAMAGED_ROW_REGEX.find(line.trimEnd()) ?: return@mapNotNull null
+        val wellFormed = (DAMAGED_FIRST_CODE..DAMAGED_LAST_CODE).all { m.groupValues[it].length == ID_DIGITS }
+        if (wellFormed) return@mapNotNull null
+        DamagedRow(
+            lineNumber = index + 1,
+            verseId = m.groupValues[DAMAGED_ID_GROUP],
+            book = m.groupValues[DAMAGED_BOOK].toIntOrNull() ?: 0,
+            chapter = m.groupValues[DAMAGED_CHAPTER].toIntOrNull() ?: 0,
+            verse = m.groupValues[DAMAGED_VERSE].toIntOrNull() ?: 0,
+            text = m.groupValues[DAMAGED_TEXT].trim(),
+        )
+    }.toList()

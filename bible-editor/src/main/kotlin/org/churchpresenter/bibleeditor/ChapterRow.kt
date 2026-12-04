@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleeditor
 
+import org.churchpresenter.bible.DamagedRow
 import org.churchpresenter.bibleedits.EditEntry
 import org.churchpresenter.bibleedits.VerseAddress
 import org.churchpresenter.bibleedits.VerseChange
@@ -8,8 +9,22 @@ import org.churchpresenter.bibleedits.VerseChange
 sealed interface ChapterRow {
     val verse: Int
 
+    /** What a list keeps this row by: a verse number alone is not enough, a damaged row shares its verse's. */
+    val key: String
+
     /** [joinedTo] is the chapter's last verse when this gap comes after it: often where its words are. */
-    data class Gap(override val verse: Int, val joinedTo: Int? = null) : ChapterRow
+    data class Gap(override val verse: Int, val joinedTo: Int? = null) : ChapterRow {
+        override val key: String get() = "v$verse"
+    }
+
+    /**
+     * A row of the file whose id is damaged, shown where it says it belongs. [existing] is what the
+     * chapter reads at that verse now -- null when nothing is there -- and [dismissed] says it was taken out.
+     */
+    data class Damaged(val row: DamagedRow, val existing: String?, val dismissed: Boolean) : ChapterRow {
+        override val verse: Int get() = row.verse
+        override val key: String get() = "d${row.lineNumber}"
+    }
 
     data class Verse(
         override val verse: Int,
@@ -19,6 +34,7 @@ sealed interface ChapterRow {
         val change: VerseChange?,
         val last: EditEntry?,
     ) : ChapterRow {
+        override val key: String get() = "v$verse"
         val removed: Boolean get() = change?.removed == true
         val added: Boolean get() = change?.added == true
         val edited: Boolean get() = change != null && !added && !removed && change.text != null
@@ -35,18 +51,24 @@ fun BibleEditorState.chapterRows(): List<ChapterRow> {
     val addedHere = changes.keys
         .filter { it.bible == key && it.book == bookId && it.chapter == chapter }
         .map { it.verse }
-    val count = maxOf(verses.keys.maxOrNull() ?: 0, missingHere.maxOrNull() ?: 0, addedHere.maxOrNull() ?: 0)
+    val damagedHere = damagedInChapter()
+    val count = maxOf(
+        verses.keys.maxOrNull() ?: 0, missingHere.maxOrNull() ?: 0, addedHere.maxOrNull() ?: 0,
+        damagedHere.maxOfOrNull { it.verse } ?: 0,
+    )
     val pastEnd = missingPastEnd()
     val lastVerse = verses.keys.maxOrNull()
-    return (1..count).map { n ->
+    return (1..count).flatMap { n ->
         val address = VerseAddress(key, bookId, chapter, n)
         val change = changes[address]
         val base = verses[n]
-        if (base == null && change?.added != true) {
+        val row = if (base == null && change?.added != true) {
             ChapterRow.Gap(n, joinedTo = lastVerse.takeIf { n in pastEnd })
         } else {
             ChapterRow.Verse(n, change?.text ?: base.orEmpty(), base, change, history.lastFor(address))
         }
+        val now = (row as? ChapterRow.Verse)?.takeUnless { it.removed }?.text
+        listOf(row) + damagedHere.filter { it.verse == n }.map { ChapterRow.Damaged(it, now, isDismissed(it)) }
     }
 }
 

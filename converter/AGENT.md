@@ -7,7 +7,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 A song/Bible **format converter**: it reads other presentation software's libraries and writes
 ChurchPresenter's own `.sps` songs and `.spb` Bibles. It ships inside the app, as the window the
-Help menu opens. It is not released on its own; `./gradlew :converter:run` starts it alone for
+Tools menu opens. It is not released on its own; `./gradlew :converter:run` starts it alone for
 development.
 
 A real Gradle module of this build: `include(":converter")` in `settings.gradle.kts`, and
