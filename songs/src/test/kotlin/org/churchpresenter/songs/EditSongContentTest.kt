@@ -2,6 +2,8 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.test.performSemanticsAction
 import org.churchpresenter.core.models.songs.SongBackground
 import kotlin.test.assertTrue
@@ -63,7 +65,7 @@ class EditSongContentTest {
     /**
      * Ordinals among the editor's text inputs, in composition order.
      *
-     * The songbook is absent on purpose: it is a read-only dropdown anchor rather than a typed field,
+     * The songbook is absent on purpose: it is a dropdown rather than a typed field,
      * so it publishes no set-text action and is reached through [songbook] instead.
      */
     private object Field {
@@ -105,14 +107,9 @@ class EditSongContentTest {
         const val CAPO_CAPTION = "CAPO"
     }
 
-    /**
-     * The songbook control: the one field carrying a value that refuses typed text, because it is a
-     * dropdown anchor. Matching on that pair reaches it without depending on where it sits.
-     */
-    private val readOnlyField = SemanticsMatcher("a field with a value but no set-text action") {
-        it.config.getOrNull(SemanticsProperties.EditableText) != null &&
-            it.config.getOrNull(SemanticsActions.SetText) == null
-    }
+    /** The songbook control: the dropdown captioned SONG BOOK. */
+    private val songbookField =
+        SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList) and hasText("SONG BOOK")
 
     private class Saved {
         var song: SongItem? = null
@@ -183,7 +180,7 @@ class EditSongContentTest {
     private fun ComposeUiTest.fieldCount(): Int =
         onAllNodes(hasSetTextAction()).fetchSemanticsNodes(atLeastOneRootRequired = false).size
 
-    private fun ComposeUiTest.songbook(): SemanticsNodeInteraction = onNode(readOnlyField)
+    private fun ComposeUiTest.songbook(): SemanticsNodeInteraction = onNode(songbookField)
 
     private fun ComposeUiTest.titleText(): String =
         field(Field.TITLE).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text ?: ""
