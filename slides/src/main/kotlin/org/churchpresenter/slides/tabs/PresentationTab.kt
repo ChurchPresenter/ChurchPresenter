@@ -6,7 +6,7 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.composables.handleGoLiveKey
 import org.churchpresenter.slides.PresentationSlidesLoaded
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material3.Surface
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,9 +24,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.material3.Icon
+import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -259,7 +259,7 @@ fun PresentationTab(
  *  this only explains why to the operator. Resets per deck load via the caller's `remember` key. */
 @Composable
 internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(
+    Panel(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         color = MaterialTheme.colorScheme.tertiaryContainer,
         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
