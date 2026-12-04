@@ -1,5 +1,7 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconToggleButton
@@ -48,8 +50,6 @@ import org.churchpresenter.strings.generated.resources.macro_builder_icon_count
 import org.churchpresenter.strings.generated.resources.macro_builder_no_icon
 import org.churchpresenter.strings.generated.resources.macro_builder_search_icons
 import org.churchpresenter.strings.generated.resources.search_clear
-import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.components.KeyButton
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -63,24 +63,22 @@ internal fun MacroIconPicker(icon: String, color: Color, onPick: (String) -> Uni
     val noIcon = stringResource(Res.string.macro_builder_no_icon)
     val choose = stringResource(Res.string.macro_builder_choose_icon)
     Box {
-        KeyButton(
-            shape = AppShape(7.dp),
+        StandardButton(
+            text = if (vector != null) iconLabel(icon) else noIcon,
             onClick = { open = true },
             modifier = Modifier.semantics { contentDescription = choose },
-        ) {
-            Icon(
-                vector ?: Icons.Outlined.Block,
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.size(20.dp),
-            )
-            Text(
-                if (vector != null) iconLabel(icon) else noIcon,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(horizontal = 6.dp),
-            )
-            Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
-        }
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            trailingIcon = rememberVectorPainter(Icons.Outlined.ExpandMore),
+            leading = {
+                Icon(
+                    vector ?: Icons.Outlined.Block,
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.size(20.dp),
+                )
+            },
+        )
         Menu(
             expanded = open,
             onDismiss = { open = false },
