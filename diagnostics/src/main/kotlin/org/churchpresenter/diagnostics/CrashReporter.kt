@@ -64,8 +64,8 @@ private const val METAL_GRAPHICS_CONFIG = "sun.java2d.metal.MTLGraphicsConfig"
 
 private const val METAL_SURFACE_DATA = "sun.java2d.metal.MTLSurfaceData"
 
-/** Ktor's selector manager, which closes its NIO selector from the CIO engine's own coroutine. */
-private const val KTOR_SELECTOR_MANAGER = "io.ktor.network.selector.ActorSelectorManager"
+/** An NIO selector's close, which on Windows wakes the selector through a loopback connection. */
+private const val SELECTOR_CLOSE = "java.nio.channels.spi.AbstractSelector"
 
 private const val DISPLAYS_CONTEXT = "displays"
 
@@ -896,12 +896,14 @@ object CrashReporter {
      * display-changed callback. Only that window's minimum size goes unrefreshed, and the next
      * display change refreshes it (Sentry CHURCH-PRESENTER-DESKTOP-1HB).
      *
-     * The fifth is a Ktor CIO client closing on Windows when software on the PC (an antivirus or
-     * firewall) has cut the selector's internal loopback connection: `WEPollSelectorImpl.wakeup`
-     * fails its write and the JDK wraps the `IOException` in an `InternalError`. It is thrown in the
-     * CIO engine's own coroutine, which takes no exception handler of ours, so `HttpClient.close()`
-     * cannot catch it. Only that selector's close is cut short, on a pooled worker that carries on;
-     * it was seen when the app's clients closed as it quit (Sentry CHURCH-PRESENTER-DESKTOP-1PC).
+     * The fifth is an HTTP client's NIO selector closing on Windows when software on the PC (an
+     * antivirus or firewall) has cut the selector's internal loopback connection:
+     * `WEPollSelectorImpl.wakeup` fails its write and the JDK wraps the `IOException` in an
+     * `InternalError`. Two clients hit it as the app quit: Ktor CIO, in the engine's own coroutine,
+     * which takes no exception handler of ours (Sentry CHURCH-PRESENTER-DESKTOP-1PC), and the JDK's
+     * `java.net.http.HttpClient`, on its selector thread as that thread ends (1PB). Neither throw
+     * passes through code of ours that could catch it. Only that selector's close is cut short, and
+     * the thread was a pooled worker or one already on its way out.
      *
      * Widen this only for something with the same two properties: a named platform condition, and
      * a thread that demonstrably survives it.
@@ -918,7 +920,7 @@ object CrashReporter {
             (throwable is InternalError && throwable.thrownFrom { it.startsWith(WINDOWS_SHELL_FOLDER) }) ||
             (throwable is NullPointerException && throwable.thrownFrom { it.startsWith(FILE_CHOOSER_PANE) }) ||
             (throwable is ArithmeticException && throwable.thrownFrom { it == METAL_GRAPHICS_CONFIG }) ||
-            (throwable is InternalError && throwable.thrownFrom { it.startsWith(KTOR_SELECTOR_MANAGER) })
+            (throwable is InternalError && throwable.thrownFrom { it == SELECTOR_CLOSE })
 
     /**
      * The JDK's macOS Metal pipeline refusing a window's back buffer: `MTLLayer.replaceSurfaceData`
