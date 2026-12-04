@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -35,9 +34,9 @@ import org.churchpresenter.strings.generated.resources.remote_client_permissions
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_count
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_note
 import org.churchpresenter.theme.components.toggleRow
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /** The permissions that refuse something when switched off; the toasts are not one of them. */
 private val GATES = DevicePermission.entries - DevicePermission.SHOW_TOASTS
@@ -47,18 +46,18 @@ private val GATES = DevicePermission.entries - DevicePermission.SHOW_TOASTS
 internal fun PermissionsSummary(permissions: DevicePermissions) {
     val allowed = GATES.count(permissions::allows)
     if (allowed == GATES.size) {
-        Pill(stringResource(Res.string.remote_client_permissions_all), MaterialTheme.semantic.success, round = false)
+        Pill(stringResource(Res.string.remote_client_permissions_all), AppTheme.colors.success, round = false)
     } else {
         Pill(
             stringResource(Res.string.remote_client_permissions_count, allowed, GATES.size),
-            MaterialTheme.semantic.warning,
+            AppTheme.colors.warning,
             round = false,
         )
     }
     if (!permissions.allows(DevicePermission.SHOW_TOASTS)) {
         Pill(
             stringResource(Res.string.remote_client_no_toasts),
-            MaterialTheme.colorScheme.onSurfaceVariant,
+            AppTheme.colors.onSurfaceVariant,
             round = false,
         )
     }
@@ -101,7 +100,7 @@ private fun PermissionSwitch(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+            Text(title, style = AppTheme.typography.caption, fontWeight = FontWeight.SemiBold)
             DimText(description, small = true)
         }
         SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)

@@ -8,12 +8,10 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -27,6 +25,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 /** An address of this server in a monospace well, with Copy and QR beside it. */
 @Composable
@@ -42,7 +41,7 @@ internal fun AddressRow(
         SelectionContainer(modifier = Modifier.weight(1f)) {
             Text(
                 text = url,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                style = AppTheme.typography.body.copy(fontFamily = AppTheme.typography.code.fontFamily),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier

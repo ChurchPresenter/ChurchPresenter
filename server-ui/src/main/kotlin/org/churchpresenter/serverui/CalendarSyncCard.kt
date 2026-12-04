@@ -18,7 +18,6 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
@@ -32,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -66,7 +64,6 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
 import org.churchpresenter.strings.generated.resources.calendar_sync_card_title
 import org.churchpresenter.strings.generated.resources.calendar_sync_unpair_available_on
 import org.churchpresenter.theme.AppShape
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import java.net.InetAddress
 import java.time.Instant
@@ -78,6 +75,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.theme.AppTheme
 
 /** The card that enrolls phones to this computer's calendar and says how the sync is doing. */
 @Composable
@@ -180,8 +178,8 @@ internal fun CalendarSyncCardContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer, AppShape(12.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, AppShape(12.dp))
+            .background(AppTheme.colors.surfaceContainer, AppShape(12.dp))
+            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(12.dp))
             .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = if (current.enabled) 18.dp else 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -248,12 +246,12 @@ private fun CardHeader(
     onEnabledChange: (Boolean) -> Unit,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        IconChip(Icons.Outlined.CalendarMonth, MaterialTheme.semantic.info, size = 40.dp, iconSize = 20.dp)
+        IconChip(Icons.Outlined.CalendarMonth, AppTheme.colors.info, size = 40.dp, iconSize = 20.dp)
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     stringResource(Res.string.calendar_sync_card_title),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = AppTheme.typography.title,
                     fontWeight = FontWeight.Bold,
                 )
                 StatusPill(enabled, status, clock)
@@ -266,8 +264,8 @@ private fun CardHeader(
                         Res.string.calendar_sync_description
                     },
                 ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         val switchName = stringResource(Res.string.calendar_sync_enable)
@@ -295,7 +293,7 @@ private fun PhonesCard(
     SubCard {
         SubCardHeader(
             icon = Icons.Outlined.PhoneIphone,
-            tint = MaterialTheme.semantic.success,
+            tint = AppTheme.colors.success,
             title = stringResource(Res.string.calendar_sync_phones),
             count = devices.size,
             hint = stringResource(Res.string.calendar_sync_phones_hint),
@@ -324,9 +322,9 @@ private fun PhonesCard(
                         .ifBlank { device.id }
                     ListRow(
                         dot = if (device.lastSeen.isBlank()) {
-                            MaterialTheme.colorScheme.outline
+                            AppTheme.colors.outline
                         } else {
-                            MaterialTheme.semantic.success
+                            AppTheme.colors.success
                         },
                         title = shown,
                         subtitle = if (device.lastSeen.isBlank()) "" else clock.format(device.lastSeen),
@@ -336,8 +334,8 @@ private fun PhonesCard(
         }
         Text(
             text = stringResource(Res.string.calendar_sync_devices_hint),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -385,8 +383,8 @@ private fun ColumnScope.CardFooter(
             .format(nextRotation.atZone(zone))
         Text(
             text = stringResource(Res.string.calendar_sync_unpair_available_on, date),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.End),
         )
     }
@@ -403,14 +401,14 @@ private fun DetailLine(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(
             label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
             modifier = Modifier.width(64.dp),
         )
         Text(
             value,
-            style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

@@ -17,7 +17,6 @@ import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +33,7 @@ import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.AppTheme
 
 private const val INSTANCE_LINK_TOAST_AUTO_DISMISS_MS = 6_000L
 
@@ -61,7 +61,7 @@ fun InstanceLinkToastHost(
                         .widthIn(max = 560.dp),
                     shape = AppShape(12.dp),
                     shadowElevation = 8.dp,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    color = AppTheme.colors.surfaceContainerHigh
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -70,8 +70,8 @@ fun InstanceLinkToastHost(
                         Icon(
                             Icons.Filled.Warning,
                             contentDescription = null,
-                            tint = if (current.soft) MaterialTheme.colorScheme.tertiary
-                            else MaterialTheme.colorScheme.error
+                            tint = if (current.soft) AppTheme.colors.tertiary
+                            else AppTheme.colors.error
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
@@ -84,8 +84,8 @@ fun InstanceLinkToastHost(
                                     current.reason ?: "unknown"
                                 )
                             },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurface,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)

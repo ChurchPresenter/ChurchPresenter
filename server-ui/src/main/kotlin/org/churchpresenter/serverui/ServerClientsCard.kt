@@ -22,7 +22,6 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Tune
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -39,7 +38,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,10 +70,10 @@ import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientManager: RemoteClientManager) {
@@ -85,23 +83,23 @@ internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientMan
     val blocked = remoteClientManager.blockedClients.toList().sorted()
     ServerSettingsCard(
         icon = Icons.Outlined.PhoneIphone,
-        tint = MaterialTheme.semantic.success,
+        tint = AppTheme.colors.success,
         title = stringResource(Res.string.remote_clients_title),
         description = stringResource(Res.string.remote_clients_description),
     ) {
         if (followers.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.instance_link_followers_connected_count, followers.size),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.primary,
                 modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp),
             )
         }
         Row(modifier = Modifier.padding(horizontal = 12.dp).padding(top = 4.dp)) {
             CardTab(
                 icon = Icons.Outlined.Check,
-                iconTint = MaterialTheme.semantic.success,
+                iconTint = AppTheme.colors.success,
                 label = stringResource(Res.string.remote_clients_tab_allowed),
                 count = allowed.size,
                 selected = !showBlocked,
@@ -109,14 +107,14 @@ internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientMan
             )
             CardTab(
                 icon = Icons.Outlined.Block,
-                iconTint = MaterialTheme.colorScheme.error,
+                iconTint = AppTheme.colors.error,
                 label = stringResource(Res.string.remote_clients_tab_blocked),
                 count = blocked.size,
                 selected = showBlocked,
                 onSelect = { showBlocked = true },
             )
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         CardBlock {
             if (showBlocked) {
                 ClientList(
@@ -195,8 +193,8 @@ private fun ClientRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow, shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
+            .background(AppTheme.colors.surfaceContainerLow, shape)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape),
     ) {
         ClientRowLine(
             clientId = clientId,
@@ -210,7 +208,7 @@ private fun ClientRow(
             onTogglePermissions = { showPermissions = !showPermissions },
         )
         if (permissions != null && showPermissions) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant)
             ClientPermissionsPanel(permissions, onPermissionChange)
         }
     }
@@ -241,7 +239,7 @@ private fun ClientRowLine(
     ) {
         IconChip(
             Icons.Outlined.PhoneIphone,
-            if (blocked) MaterialTheme.colorScheme.error else MaterialTheme.semantic.success,
+            if (blocked) AppTheme.colors.error else AppTheme.colors.success,
             size = 30.dp,
             iconSize = 15.dp,
         )
@@ -252,7 +250,7 @@ private fun ClientRowLine(
                 modifier = Modifier.weight(1f),
                 placeholder = stringResource(Res.string.client_label_placeholder),
             )
-            RowIconButton(Icons.Filled.Check, stringResource(Res.string.save), MaterialTheme.colorScheme.primary) {
+            RowIconButton(Icons.Filled.Check, stringResource(Res.string.save), AppTheme.colors.primary) {
                 onSetLabel(editText)
                 editing = false
             }
@@ -270,9 +268,9 @@ private fun ClientRowLine(
             if (permissions != null) {
                 PermissionsSummary(permissions)
                 val tint = if (showPermissions) {
-                    MaterialTheme.colorScheme.primary
+                    AppTheme.colors.primary
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    AppTheme.colors.onSurfaceVariant
                 }
                 RowIconButton(Icons.Outlined.Tune, stringResource(Res.string.remote_client_permissions), tint) {
                     onTogglePermissions()
@@ -292,7 +290,7 @@ private fun ClientRowLine(
 private fun RowIconButton(
     icon: ImageVector,
     name: String,
-    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    tint: Color = AppTheme.colors.onSurfaceVariant,
     onClick: () -> Unit,
 ) {
     TooltipIconButton(
@@ -307,7 +305,7 @@ private fun RowIconButton(
 
 @Composable
 internal fun ConnectionQrDialog(serverUrl: String, apiKey: String?, onDismiss: () -> Unit) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val isDark = AppTheme.colors.background.luminance() < 0.5f
     val mainWindowState = LocalMainWindowState.current
     DialogWindow(
         onCloseRequest = onDismiss,
@@ -339,7 +337,7 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = AppTheme.colors.background
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -357,15 +355,15 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceVariant, AppShape(4.dp))
+                    .background(AppTheme.colors.surfaceVariant, AppShape(4.dp))
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 SelectionContainer {
                     Text(
                         text = qrContent,
-                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                        color = MaterialTheme.colorScheme.onSurface
+                        style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                        color = AppTheme.colors.onSurface
                     )
                 }
             }
@@ -386,12 +384,12 @@ private fun ClientIdentity(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = label.ifBlank { stringResource(Res.string.remote_clients_unnamed) },
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
                 color = if (label.isBlank()) {
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    AppTheme.colors.onSurfaceVariant
                 } else {
-                    MaterialTheme.colorScheme.onSurface
+                    AppTheme.colors.onSurface
                 },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -400,16 +398,16 @@ private fun ClientIdentity(
             if (isInstanceLinkFollower) {
                 Pill(
                     stringResource(Res.string.instance_link_follower_badge),
-                    MaterialTheme.colorScheme.primary,
+                    AppTheme.colors.primary,
                     round = false,
                 )
             }
         }
         Text(
             text = clientId,
-            style = MaterialTheme.typography.labelSmall,
-            fontFamily = FontFamily.Monospace,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.captionSmall,
+            fontFamily = AppTheme.typography.code.fontFamily,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

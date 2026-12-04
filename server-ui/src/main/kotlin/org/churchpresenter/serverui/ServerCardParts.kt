@@ -21,7 +21,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -35,13 +34,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppTheme
 
 // The Server page's cards: one shell -- a tinted chip, the title, a line under it and the header's
 // own controls -- and the rows the cards are built from.
@@ -65,8 +64,8 @@ internal fun ServerSettingsCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer, shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
+            .background(AppTheme.colors.surfaceContainer, shape)
+            .border(1.dp, AppTheme.colors.outlineVariant, shape),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp, top = 14.dp, bottom = 12.dp),
@@ -79,14 +78,14 @@ internal fun ServerSettingsCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(title, style = AppTheme.typography.title, fontWeight = FontWeight.Bold)
                     titleExtra()
                 }
                 DimText(description)
             }
             actions()
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
         content()
     }
 }
@@ -111,7 +110,7 @@ internal fun ColumnScope.SwitchBlock(
     modifier: Modifier = Modifier,
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    HorizontalDivider(color = AppTheme.colors.outlineVariant)
     CardBlock(modifier) {
         val interaction = remember { MutableInteractionSource() }
         Row(
@@ -120,7 +119,7 @@ internal fun ColumnScope.SwitchBlock(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
                 DimText(description)
             }
             SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)
@@ -133,12 +132,12 @@ internal fun ColumnScope.SwitchBlock(
 @Composable
 internal fun FieldLabel(text: String, note: String = "") {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text, style = AppTheme.typography.captionStrong, color = AppTheme.colors.onSurfaceVariant)
         if (note.isNotEmpty()) {
             Text(
                 "· $note",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = FAINT_ALPHA),
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = FAINT_ALPHA),
             )
         }
     }
@@ -161,11 +160,11 @@ internal fun SplitKey(
         modifier = Modifier
             .height(28.dp)
             .clip(shape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
+            .border(1.dp, AppTheme.colors.outlineVariant, shape),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SplitHalf(first, onFirst)
-        Box(Modifier.width(1.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
+        Box(Modifier.width(1.dp).fillMaxHeight().background(AppTheme.colors.outlineVariant))
         SplitHalf(second, onSecond, Modifier.semantics { contentDescription = secondName })
     }
 }
@@ -191,8 +190,8 @@ internal fun CardTab(
     selected: Boolean,
     onSelect: () -> Unit,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val ink = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+    val primary = AppTheme.colors.primary
+    val ink = if (selected) AppTheme.colors.onSurface else AppTheme.colors.onSurfaceVariant
     // As wide as its own label: the underline fills the tab, not the row.
     Column(
         modifier = Modifier
@@ -206,14 +205,14 @@ internal fun CardTab(
             horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(14.dp))
-            Text(label, style = MaterialTheme.typography.labelLarge, color = ink)
+            Text(label, style = AppTheme.typography.label, color = ink)
             Box(
                 modifier = Modifier
                     .background(
                         if (selected) {
                             primary.copy(alpha = COUNT_ALPHA)
                         } else {
-                            MaterialTheme.colorScheme.surfaceContainerHighest
+                            AppTheme.colors.surfaceContainerHighest
                         },
                         CircleShape,
                     )
@@ -221,9 +220,9 @@ internal fun CardTab(
             ) {
                 Text(
                     count.toString(),
-                    fontSize = 11.sp,
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     fontWeight = FontWeight.Bold,
-                    color = if (selected) primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (selected) primary else AppTheme.colors.onSurfaceVariant,
                 )
             }
         }

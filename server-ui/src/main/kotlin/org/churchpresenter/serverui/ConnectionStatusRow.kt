@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,8 +18,8 @@ import org.churchpresenter.strings.generated.resources.instance_link_status_conn
 import org.churchpresenter.strings.generated.resources.instance_link_status_disconnected
 import org.churchpresenter.strings.generated.resources.instance_link_status_error
 import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 /**
  * Colored dot + label showing an [InstanceLinkStatus]. Used both inside [org.churchpresenter.app.churchpresenter.dialogs.InstanceLinkDialog]
@@ -39,11 +38,11 @@ fun ConnectionStatusRow(
     modifier: Modifier = Modifier
 ) {
     val (color, defaultLabelRes) = when (status) {
-        InstanceLinkStatus.CONNECTED -> MaterialTheme.semantic.success to Res.string.instance_link_status_connected
-        InstanceLinkStatus.CONNECTING -> MaterialTheme.semantic.warning to Res.string.instance_link_status_connecting
-        InstanceLinkStatus.ERROR -> MaterialTheme.colorScheme.error to Res.string.instance_link_status_error
+        InstanceLinkStatus.CONNECTED -> AppTheme.colors.success to Res.string.instance_link_status_connected
+        InstanceLinkStatus.CONNECTING -> AppTheme.colors.warning to Res.string.instance_link_status_connecting
+        InstanceLinkStatus.ERROR -> AppTheme.colors.error to Res.string.instance_link_status_error
         InstanceLinkStatus.DISCONNECTED ->
-            MaterialTheme.colorScheme.onSurfaceVariant to Res.string.instance_link_status_disconnected
+            AppTheme.colors.onSurfaceVariant to Res.string.instance_link_status_disconnected
     }
     val label = when {
         status == InstanceLinkStatus.CONNECTED && connectedLabel != null -> connectedLabel
@@ -63,8 +62,8 @@ fun ConnectionStatusRow(
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface
+            style = AppTheme.typography.body,
+            color = AppTheme.colors.onSurface
         )
     }
 }

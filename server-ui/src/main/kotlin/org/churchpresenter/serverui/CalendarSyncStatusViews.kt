@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
@@ -14,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.server.CalendarSyncStatus
 import org.churchpresenter.strings.generated.resources.Res
@@ -36,22 +34,22 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_status_unau
 import org.churchpresenter.strings.generated.resources.calendar_sync_status_unpaired
 import org.churchpresenter.strings.generated.resources.calendar_sync_status_unresolved
 import org.churchpresenter.strings.generated.resources.media_subtitles_off
-import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun StatusPill(enabled: Boolean, status: CalendarSyncStatus, clock: LocalTimeText) {
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val muted = AppTheme.colors.onSurfaceVariant
     when {
         !enabled || status == CalendarSyncStatus.Off ->
             Pill(stringResource(Res.string.calendar_sync_pill_off), muted, dot = true)
         status == CalendarSyncStatus.Unpaired ->
             Pill(stringResource(Res.string.calendar_sync_pill_unpaired), muted, dot = true)
         status == CalendarSyncStatus.Syncing ->
-            Pill(stringResource(Res.string.calendar_sync_status_syncing), MaterialTheme.semantic.info, dot = true)
+            Pill(stringResource(Res.string.calendar_sync_status_syncing), AppTheme.colors.info, dot = true)
         status is CalendarSyncStatus.Synced ->
-            Pill(syncedText(status, clock), MaterialTheme.semantic.success, dot = true)
-        else -> Pill(stringResource(Res.string.calendar_sync_pill_offline), MaterialTheme.colorScheme.error, dot = true)
+            Pill(syncedText(status, clock), AppTheme.colors.success, dot = true)
+        else -> Pill(stringResource(Res.string.calendar_sync_pill_offline), AppTheme.colors.error, dot = true)
     }
 }
 
@@ -75,7 +73,7 @@ internal fun calendarSyncStatusText(status: CalendarSyncStatus, clock: LocalTime
  */
 @Composable
 internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
-    val error = MaterialTheme.colorScheme.error
+    val error = AppTheme.colors.error
     when (status) {
         is CalendarSyncStatus.Failed -> {
             var details by remember { mutableStateOf(false) }
@@ -87,8 +85,8 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             stringResource(Res.string.calendar_sync_error_body),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurfaceVariant,
                             modifier = Modifier.weight(1f, fill = false),
                         )
                         Text(
@@ -99,8 +97,8 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                                     Res.string.calendar_sync_details
                                 },
                             ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.primary,
                             modifier = Modifier.clickable { details = !details },
                         )
                     }
@@ -111,8 +109,9 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                         CodeBox(modifier = Modifier.padding(start = 37.dp)) {
                             Text(
                                 status.message,
-                                style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = AppTheme.typography.captionSmall
+                                    .copy(fontFamily = AppTheme.typography.code.fontFamily),
+                                color = AppTheme.colors.onSurfaceVariant,
                             )
                         }
                     }
@@ -128,15 +127,15 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
             )
         is CalendarSyncStatus.Synced -> if (status.outcome.unresolvedRows > 0) {
             Banner(
-                tint = MaterialTheme.semantic.warning,
+                tint = AppTheme.colors.warning,
                 icon = Icons.Outlined.WarningAmber,
                 title = stringResource(Res.string.calendar_sync_status_unresolved, status.outcome.unresolvedRows),
             )
         }
         CalendarSyncStatus.Unpaired -> Text(
             text = stringResource(Res.string.calendar_sync_status_unpaired),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         else -> Unit
     }
