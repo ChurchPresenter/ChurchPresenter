@@ -21,10 +21,10 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -337,7 +337,7 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
     val qrContent = connectionQrContent(parsedHost, parsedPort, apiKey)
     val qrBitmap = remember(qrContent) { connectionQrBitmap(qrContent) }
 
-    Surface(
+    Panel(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {

@@ -3,7 +3,7 @@ package org.churchpresenter.serverui
 import org.churchpresenter.strings.generated.resources.instance_link_layer_props
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag

@@ -1,7 +1,7 @@
 package org.churchpresenter.serverui
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.churchpresenter.hosanna.composables.button.StandardButton
