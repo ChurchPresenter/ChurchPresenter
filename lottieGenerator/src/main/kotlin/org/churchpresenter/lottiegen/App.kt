@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.LottieGenTheme
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
@@ -73,7 +73,7 @@ fun App(
     // When embedded in ChurchPresenter, the parent already provides a MaterialTheme
     // via AppThemeWrapper. When standalone, we need our own.
     val content: @Composable () -> Unit = {
-        Surface(modifier = Modifier.fillMaxSize(), color = Tokens.AppBg) {
+        Panel(modifier = Modifier.fillMaxSize(), color = Tokens.AppBg) {
             var controlPanelWidth by remember { mutableStateOf(436f) }
             val density = LocalDensity.current
 

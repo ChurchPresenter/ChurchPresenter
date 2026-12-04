@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -82,7 +82,7 @@ fun BibleLottieGenApp(
     val viewModel = remember(scope) { BibleLottieGenViewModel(scope, outputDir, onFileSaved, seed) }
 
     val content: @Composable () -> Unit = {
-        Surface(modifier = Modifier.fillMaxSize(), color = Tokens.AppBg) {
+        Panel(modifier = Modifier.fillMaxSize(), color = Tokens.AppBg) {
             var controlPanelWidth by remember { mutableStateOf(DEFAULT_PANEL_WIDTH) }
             val density = LocalDensity.current
             Row(modifier = Modifier.fillMaxSize()) {

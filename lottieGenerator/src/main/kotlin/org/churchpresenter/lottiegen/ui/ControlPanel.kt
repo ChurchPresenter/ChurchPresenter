@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -155,7 +155,6 @@ fun ControlPanel(
     if (showBatchImport) {
         AlertDialog(
             onDismissRequest = { showBatchImport = false; batchImportText = "" },
-            containerColor = Tokens.CardBg,
             title = { Text(
                 Strings.batchImportTitle,
                 fontSize = 15.sp,
