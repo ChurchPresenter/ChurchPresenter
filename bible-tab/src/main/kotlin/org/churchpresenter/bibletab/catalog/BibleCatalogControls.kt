@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab.catalog
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.layout.Box
@@ -29,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -165,29 +165,9 @@ internal fun LanguageDropdown(
         value = selectedLabel,
         options = options,
         onValueChange = { label -> onLanguageChange(languageLabels[label]) },
-        leadingIcon = {
-            Icon(
-                Icons.Default.Language,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        },
-
-        horizontalPadding = 11.dp,
+        leadingIcon = rememberVectorPainter(Icons.Default.Language),
         menuWidth = 340.dp,
-        fillWidth = true,
-
         onClear = { onLanguageChange(null) }.takeIf { selectedLanguage != null },
-        itemContent = { option ->
-            Text(
-                text = option,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        },
-        clearOnFocus = true,
         modifier = Modifier.width(220.dp)
     )
 }
