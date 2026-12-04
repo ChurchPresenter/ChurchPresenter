@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -44,7 +43,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
@@ -69,6 +67,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.keyboardFocusRing
 
+private val ORDER_MENU_MAX_HEIGHT = 560.dp
 private const val EXPANDED_ROTATION = 180f
 
 private val TRANSLATION_ORDER_ROW_HEIGHT = 46.dp
@@ -193,13 +192,11 @@ fun OrderSelector(
             )
         }
 
-        DropdownMenu(
+        Menu(
             expanded = expanded,
-            onDismissRequest = { expanded = false },
-            containerColor = MaterialTheme.colorScheme.surface,
-            shape = AppShape(13.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            offset = DpOffset(0.dp, 8.dp),
+            onDismiss = { expanded = false },
+            alignEnd = true,
+            maxHeight = ORDER_MENU_MAX_HEIGHT,
         ) {
             OrderPanel(
                 entries = entries,
