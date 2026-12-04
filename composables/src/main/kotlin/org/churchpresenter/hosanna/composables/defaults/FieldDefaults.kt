@@ -14,6 +14,8 @@ import org.churchpresenter.theme.AppRadius
 internal object FieldDefaults {
     val LabeledHeight: Dp = 44.dp
     val CompactHeight: Dp = 36.dp
+    val InlineHeight: Dp = 28.dp
+    val InlinePadding: Dp = 8.dp
     val MultilineMinHeight: Dp = 72.dp
     val MultilineMaxHeight: Dp = 200.dp
     val HorizontalPadding: Dp = 12.dp

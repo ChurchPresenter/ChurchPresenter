@@ -98,6 +98,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
  * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor.
  * @param name the field's name for screen readers, for a field with no visible [label].
+ * @param compact the shorter field with narrower sides, for a value edited inside a dense row.
  */
 @Composable
 fun TextField(
@@ -124,6 +125,7 @@ fun TextField(
     textStyle: TextStyle? = null,
     fillHeight: Boolean = false,
     name: String? = null,
+    compact: Boolean = false,
 ) {
     TextFieldFrame(
         text = value,
@@ -132,7 +134,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -182,6 +184,7 @@ fun TextField(
     textStyle: TextStyle? = null,
     fillHeight: Boolean = false,
     name: String? = null,
+    compact: Boolean = false,
 ) {
     TextFieldFrame(
         text = value.text,
@@ -190,7 +193,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name,
+            maxLength, enabled, readOnly, trailing, textStyle, fillHeight, name, compact,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -230,6 +233,7 @@ internal class FieldLook(
     val textStyle: TextStyle? = null,
     val fillHeight: Boolean = false,
     val name: String? = null,
+    val compact: Boolean = false,
 )
 
 @Composable
@@ -272,9 +276,15 @@ internal fun TextFieldFrame(
                         Modifier.border(FieldDefaults.Border, border, shape)
                     },
                 )
-                .then(if (look.fillHeight) Modifier.fillMaxHeight() else fieldHeight(multiline, look.label != null))
+                .then(
+                    when {
+                        look.fillHeight -> Modifier.fillMaxHeight()
+                        look.compact && !multiline -> Modifier.height(FieldDefaults.InlineHeight)
+                        else -> fieldHeight(multiline, look.label != null)
+                    },
+                )
                 .padding(
-                    horizontal = FieldDefaults.HorizontalPadding,
+                    horizontal = if (look.compact) FieldDefaults.InlinePadding else FieldDefaults.HorizontalPadding,
                     vertical = if (multiline) FieldDefaults.MultilineVerticalPadding else 0.dp,
                 )
             editor(
@@ -302,7 +312,7 @@ internal fun TextFieldFrame(
                                 BasicText(
                                     look.placeholder,
                                     style = typography.body.copy(color = colors.icon),
-                                    maxLines = 1,
+                                    maxLines = if (multiline) Int.MAX_VALUE else 1,
                                 )
                             }
                             inner()
