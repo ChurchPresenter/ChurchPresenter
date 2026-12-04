@@ -94,6 +94,7 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param keyboardActions passed to the text input.
  * @param visualTransformation changes how the text is drawn, such as hiding a password.
  * @param trailing an optional control after the text, such as a copy or show button.
+ * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
  */
 @Composable
 fun TextField(
@@ -117,6 +118,7 @@ fun TextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailing: (@Composable () -> Unit)? = null,
+    textStyle: TextStyle? = null,
 ) {
     TextFieldFrame(
         text = value,
@@ -125,7 +127,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing,
+            maxLength, enabled, readOnly, trailing, textStyle,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -172,6 +174,7 @@ fun TextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailing: (@Composable () -> Unit)? = null,
+    textStyle: TextStyle? = null,
 ) {
     TextFieldFrame(
         text = value.text,
@@ -180,7 +183,7 @@ fun TextField(
         interactionSource = interactionSource,
         look = FieldLook(
             label, placeholder, multiline, leadingIcon, suffix, clearContentDescription, helper, error, invalid,
-            maxLength, enabled, readOnly, trailing,
+            maxLength, enabled, readOnly, trailing, textStyle,
         ),
     ) { fieldModifier, textStyle, cursor, decoration ->
         BasicTextField(
@@ -217,6 +220,7 @@ internal class FieldLook(
     val enabled: Boolean = true,
     val readOnly: Boolean = false,
     val trailing: (@Composable () -> Unit)? = null,
+    val textStyle: TextStyle? = null,
 )
 
 @Composable
@@ -264,7 +268,7 @@ internal fun TextFieldFrame(
                 )
             editor(
                 fieldModifier,
-                typography.body.copy(color = colors.value),
+                (look.textStyle ?: typography.body).copy(color = colors.value),
                 SolidColor(colors.caret),
             ) { inner ->
                 Row(
