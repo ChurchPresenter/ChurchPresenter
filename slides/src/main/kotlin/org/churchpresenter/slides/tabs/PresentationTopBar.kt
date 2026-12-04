@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as lazyItems
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -74,6 +73,7 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.theme.AppTheme
 
 /* The Presentation tab's top bar: the file bar, the recent files, and the playback controls. */
 
@@ -102,8 +102,8 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
         Text(
             text = viewModel.selectedPresentationDisplayName
                 ?: stringResource(Res.string.no_file_selected_presentation),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -118,8 +118,8 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
                     viewModel.slideFiles.size,
                     viewModel.totalSlides,
                 ),
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.primary
+                style = AppTheme.typography.captionStrong.copy(fontWeight = FontWeight.SemiBold),
+                color = AppTheme.colors.primary
             )
         }
         PresentationOutputButtons(viewModel)
@@ -249,8 +249,8 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
         ) {
             Text(
                 text = stringResource(Res.string.recent),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(
@@ -297,8 +297,8 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
         onClick = { showRemoteDialog = true },
         tooltipText = stringResource(Res.string.tooltip_presentation_remote),
         icon = Icons.Default.SettingsRemote,
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+        containerColor = AppTheme.colors.secondaryContainer,
+        contentColor = AppTheme.colors.onSecondaryContainer
     )
     if (presenterManager != null) {
         ActionIconButton(
@@ -313,14 +313,14 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
             ),
             icon = if (presentationFrozen) Icons.Default.VisibilityOff else Icons.Default.Visibility,
             containerColor = if (presentationFrozen) {
-                MaterialTheme.colorScheme.errorContainer
+                AppTheme.colors.errorContainer
             } else {
-                MaterialTheme.colorScheme.secondaryContainer
+                AppTheme.colors.secondaryContainer
             },
             contentColor = if (presentationFrozen) {
-                MaterialTheme.colorScheme.onErrorContainer
+                AppTheme.colors.onErrorContainer
             } else {
-                MaterialTheme.colorScheme.onSecondaryContainer
+                AppTheme.colors.onSecondaryContainer
             }
         )
     }
@@ -329,8 +329,8 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
         enabled = viewModel.slideFiles.isNotEmpty(),
         tooltipText = stringResource(Res.string.presentation_clear),
         painter = painterResource(IconRes.drawable.ic_stop),
-        containerColor = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer
+        containerColor = AppTheme.colors.errorContainer,
+        contentColor = AppTheme.colors.onErrorContainer
     )
 }
 
