@@ -1,5 +1,6 @@
 package org.churchpresenter.hosanna.composables.model
 
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.painter.Painter
 
@@ -41,10 +42,12 @@ enum class TextStyleToggle { Bold, Italic, Underline, Strikethrough }
  * @property icon an optional icon before the label.
  * @property iconOnly shows only the icon.
  * @property enabled whether the segment can be picked.
+ * @property modifier applied to this segment, such as a guide target or a test tag.
  */
 class SegmentedOption(
     val label: String,
     val icon: Painter? = null,
     val iconOnly: Boolean = false,
     val enabled: Boolean = true,
+    val modifier: Modifier = Modifier,
 )
