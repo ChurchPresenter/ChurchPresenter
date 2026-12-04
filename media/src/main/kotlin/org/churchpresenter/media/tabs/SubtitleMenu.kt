@@ -1,19 +1,17 @@
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.field.MenuDivider
+import org.churchpresenter.hosanna.composables.field.MenuHeader
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -86,11 +84,11 @@ internal fun SubtitleMenuItems(
     // nested popup per row cannot be driven by a test or reliably dismissed.
     var routingOpen by remember { mutableIntStateOf(-1) }
 
-    DropdownMenuItem(
-        text = { Text(stringResource(Res.string.media_subtitles_off)) },
+    MenuItem(
+        label = stringResource(Res.string.media_subtitles_off),
         onClick = actions.onTurnOff,
-        trailingIcon = { if (!state.subtitlesVisible) CheckMark() },
         modifier = Modifier.testTag(SUBTITLE_OFF_TAG),
+        selected = !state.subtitlesVisible,
     )
 
     state.sidecars.forEachIndexed { index, track ->
@@ -113,24 +111,18 @@ internal fun SubtitleMenuItems(
 
     val embedded = state.embeddedTracks
     if (embedded.isNotEmpty()) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
-            Text(
-                text = stringResource(Res.string.media_subtitles_embedded),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        MenuDivider()
+        MenuHeader(stringResource(Res.string.media_subtitles_embedded))
         embedded.forEach { embeddedTrack ->
-            DropdownMenuItem(
-                text = { Text(embeddedTrack.name) },
+            MenuItem(
+                label = embeddedTrack.name,
                 onClick = { actions.onSelectEmbedded(embeddedTrack.id) },
-                trailingIcon = { if (state.selectedEmbeddedTrack == embeddedTrack.id) CheckMark() },
+                selected = state.selectedEmbeddedTrack == embeddedTrack.id,
             )
         }
     }
 
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    MenuDivider()
     MenuItem(
         label = loadFileLabel,
         onClick = onLoadFile,
@@ -158,52 +150,47 @@ private fun SidecarRow(
     onToggleRouting: () -> Unit,
 ) {
     val routable = profiles.size > 1
-    DropdownMenuItem(
-        text = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = track.name,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                // One output means there is nothing to route between, so the handle would open a
-                // list with a single always-on entry -- which is what "Show on" with a lone tick
-                // beside it looked like.
-                if (routable) {
-                    Spacer(Modifier.width(12.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .testTag(subtitleShowOnTag(index))
-                            .clickable(onClick = onToggleRouting)
-                            .padding(horizontal = 4.dp),
-                    ) {
-                        Text(
-                            text = routingSummary(track, profiles),
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            color = if (routingOpen) MaterialTheme.colorScheme.primary
-                                    else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.widthIn(max = ROUTING_SUMMARY_MAX),
-                        )
-                        Icon(
-                            if (routingOpen) Icons.Filled.KeyboardArrowDown
-                            else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = stringResource(Res.string.media_subtitles_show_on),
-                            modifier = Modifier.size(CHEVRON_SIZE),
-                            tint = if (routingOpen) MaterialTheme.colorScheme.primary
-                                   else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        },
+    MenuItem(
+        label = track.name,
         onClick = onToggle,
-        leadingIcon = { if (track.enabled) CheckMark() else Spacer(Modifier.size(CHECK_SIZE)) },
         modifier = Modifier.testTag(subtitleTrackTag(index)),
+        leading = { if (track.enabled) CheckMark() else Spacer(Modifier.size(CHECK_SIZE)) },
+        // One output means there is nothing to route between, so the handle would open a list with a
+        // single always-on entry -- which is what "Show on" with a lone tick beside it looked like.
+        trailing = if (routable) {
+            { RoutingHandle(index, routingSummary(track, profiles), routingOpen, onToggleRouting) }
+        } else {
+            null
+        },
     )
+}
+
+/** Where a track goes, and the handle that opens its routing. */
+@Composable
+private fun RoutingHandle(index: Int, summary: String, open: Boolean, onToggle: () -> Unit) {
+    val ink = if (open) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .testTag(subtitleShowOnTag(index))
+            .clickable(onClick = onToggle)
+            .padding(horizontal = 4.dp),
+    ) {
+        Text(
+            text = summary,
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            color = ink,
+            modifier = Modifier.widthIn(max = ROUTING_SUMMARY_MAX),
+        )
+        Icon(
+            if (open) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = stringResource(Res.string.media_subtitles_show_on),
+            modifier = Modifier.size(CHEVRON_SIZE),
+            tint = ink,
+        )
+    }
 }
 
 /** The outputs one track is drawn on: all of them, or a named set. */
@@ -213,23 +200,23 @@ private fun RoutingRows(
     profiles: List<OutputProfile>,
     onOutputs: (Set<String>) -> Unit,
 ) {
-    DropdownMenuItem(
-        text = { Text(stringResource(Res.string.media_subtitles_all_outputs)) },
+    MenuItem(
+        label = stringResource(Res.string.media_subtitles_all_outputs),
         onClick = { onOutputs(emptySet()) },
-        trailingIcon = { if (track.outputs.isEmpty()) CheckMark() },
         modifier = Modifier.padding(start = ROUTE_INDENT).testTag(SUBTITLE_ROUTE_ALL_TAG),
+        selected = track.outputs.isEmpty(),
     )
     profiles.forEach { profile ->
         val on = profile.id in track.outputs
-        DropdownMenuItem(
-            text = { Text(profile.name) },
+        MenuItem(
+            label = profile.name,
             onClick = {
                 // Empty means every output, so unticking the last named one falls back to that
                 // rather than leaving a track routed nowhere and silently invisible.
                 onOutputs(if (on) track.outputs - profile.id else track.outputs + profile.id)
             },
-            trailingIcon = { if (on) CheckMark() },
             modifier = Modifier.padding(start = ROUTE_INDENT).testTag(subtitleRouteTag(profile.id)),
+            selected = on,
         )
     }
 }
