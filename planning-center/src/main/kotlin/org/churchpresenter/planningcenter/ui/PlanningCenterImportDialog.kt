@@ -25,7 +25,6 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +57,7 @@ import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.settings.PlanningCenterSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.theme.AppTheme
 
 /** The small window that connects to Planning Center before anything can be imported. */
 @Composable
@@ -275,19 +275,19 @@ internal fun PlanningCenterConnectDialogContent(
     onDismiss: () -> Unit,
     onConnectClick: () -> Unit
 ) {
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Column {
                 Text(
                     stringResource(Res.string.planning_center_description),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = AppTheme.typography.body
                 )
                 Spacer(Modifier.height(12.dp))
                 connectionError?.let {
                     Text(
                         stringResource(Res.string.atem_status_error, it),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall
+                        color = AppTheme.colors.error,
+                        style = AppTheme.typography.caption
                     )
                 }
             }
@@ -334,10 +334,10 @@ internal fun PlanningCenterImportDialogContent(
     val scope = rememberCoroutineScope()
     // Header rows import with no color-picker step, so they need a default — sourced from the
     // current theme (matching AddLabelDialog's own picker) instead of a hardcoded hex pair.
-    val defaultHeaderTextColor = cpColorToHex(MaterialTheme.colorScheme.onPrimary)
-    val defaultHeaderBackgroundColor = cpColorToHex(MaterialTheme.colorScheme.primary)
+    val defaultHeaderTextColor = cpColorToHex(AppTheme.colors.onPrimary)
+    val defaultHeaderBackgroundColor = cpColorToHex(AppTheme.colors.primary)
 
-    Panel(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
             PcoImportHeader(viewModel, settings, onDisconnect)
 
@@ -346,8 +346,8 @@ internal fun PlanningCenterImportDialogContent(
             viewModel.errorMessage?.let { err ->
                 Text(
                     stringResource(err),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = AppTheme.colors.error,
+                    style = AppTheme.typography.caption,
                 )
                 Spacer(Modifier.height(8.dp))
             }
@@ -357,8 +357,8 @@ internal fun PlanningCenterImportDialogContent(
             } else if (viewModel.plans.isEmpty()) {
                 Text(
                     stringResource(Res.string.planning_center_import_no_plans),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 )
             }
 
