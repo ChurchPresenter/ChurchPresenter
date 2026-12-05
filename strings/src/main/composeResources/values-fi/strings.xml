@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">Näytä QR näytöllä</string>
     <string name="qa_admin_panel">Ylläpitopaneeli</string>
     <string name="qa_server_hint">Käynnistä companion-palvelin ottaaksesi kysymykset käyttöön</string>
-    <string name="qa_cooldown_label">Tauko kysymysten välillä (s)</string>
+    <string name="qa_cooldown_label">Tauko (s)</string>
     <string name="qa_qr_message_label">QR-koodin viesti</string>
     <string name="qa_qr_message_default">Skannaa esittääksesi kysymyksen</string>
     <string name="qa_qr_message_reset">Palauta oletus</string>

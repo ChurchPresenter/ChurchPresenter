@@ -1352,7 +1352,7 @@
     <string name="qa_show_qr">Afficher le QR à l'écran</string>
     <string name="qa_admin_panel">Panneau d'administration</string>
     <string name="qa_server_hint">Démarrez le serveur compagnon pour activer Q&amp;R</string>
-    <string name="qa_cooldown_label">Délai entre les questions (secondes)</string>
+    <string name="qa_cooldown_label">Délai (s)</string>
     <string name="qa_approve">Approuver</string>
     <string name="qa_deny">Refuser</string>
     <string name="qa_mark_done">Marquer comme terminée</string>

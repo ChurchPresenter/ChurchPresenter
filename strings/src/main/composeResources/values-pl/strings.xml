@@ -1299,7 +1299,7 @@
     <string name="qa_show_qr">Pokaż QR na wyświetlaczu</string>
     <string name="qa_admin_panel">Panel administratora</string>
     <string name="qa_server_hint">Uruchom serwer companion, aby włączyć Q&amp;A</string>
-    <string name="qa_cooldown_label">Przerwa między pytaniami (sekundy)</string>
+    <string name="qa_cooldown_label">Przerwa (s)</string>
     <string name="qa_qr_message_label">QR Code Message</string>
     <string name="qa_qr_message_reset">Reset to default</string>
     <string name="qa_admin_uses_api_key">Dostęp administratora korzysta z klucza API Twojego serwera (Ustawienia serwera).</string>

@@ -1621,7 +1621,7 @@
     <string name="qa_show_qr">แสดงคิวอาร์โค้ดบนจอ</string>
     <string name="qa_admin_panel">แผงผู้ดูแล</string>
     <string name="qa_server_hint">เปิดเซิร์ฟเวอร์ companion เพื่อใช้ถาม-ตอบ</string>
-    <string name="qa_cooldown_label">ระยะห่างระหว่างคำถาม (วิ)</string>
+    <string name="qa_cooldown_label">ระยะห่าง (วิ)</string>
     <string name="qa_qr_message_label">ข้อความบนคิวอาร์โค้ด</string>
     <string name="qa_qr_message_default">สแกนเพื่อถามคำถาม</string>
     <string name="qa_qr_message_reset">คืนค่าเริ่มต้น</string>

@@ -1300,7 +1300,7 @@
     <string name="qa_show_qr">QR auf Anzeige zeigen</string>
     <string name="qa_admin_panel">Admin-Bereich</string>
     <string name="qa_server_hint">Starten Sie den Companion-Server, um Q&amp;A zu aktivieren</string>
-    <string name="qa_cooldown_label">Wartezeit zwischen Fragen (Sekunden)</string>
+    <string name="qa_cooldown_label">Wartezeit (Sek.)</string>
     <string name="qa_qr_message_label">QR Code Message</string>
     <string name="qa_qr_message_reset">Reset to default</string>
     <string name="qa_admin_uses_api_key">Der Admin-Zugriff verwendet den API-Schlüssel Ihres Servers (Servereinstellungen).</string>

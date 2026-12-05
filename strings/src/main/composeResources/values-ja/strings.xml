@@ -1621,7 +1621,7 @@
     <string name="qa_show_qr">画面に QR を表示</string>
     <string name="qa_admin_panel">管理パネル</string>
     <string name="qa_server_hint">Q&amp;A を使うには companion サーバーを起動してください</string>
-    <string name="qa_cooldown_label">質問の間隔（秒）</string>
+    <string name="qa_cooldown_label">間隔（秒）</string>
     <string name="qa_qr_message_label">QR コードのメッセージ</string>
     <string name="qa_qr_message_default">スキャンして質問する</string>
     <string name="qa_qr_message_reset">初期値に戻す</string>

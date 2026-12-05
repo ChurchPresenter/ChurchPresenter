@@ -1621,7 +1621,7 @@
     <string name="qa_show_qr">Tunjukkan QR pada Paparan</string>
     <string name="qa_admin_panel">Panel Admin</string>
     <string name="qa_server_hint">Mulakan pelayan companion untuk mengaktifkan Q&amp;A</string>
-    <string name="qa_cooldown_label">Sela antara soalan (sec)</string>
+    <string name="qa_cooldown_label">Sela (saat)</string>
     <string name="qa_qr_message_label">Mesej Kod QR</string>
     <string name="qa_qr_message_default">Imbas untuk bertanya</string>
     <string name="qa_qr_message_reset">Set semula kepada lalai</string>

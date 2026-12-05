@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">Ipakita ang QR sa Display</string>
     <string name="qa_admin_panel">Admin Panel</string>
     <string name="qa_server_hint">Simulan ang companion server para ma-enable ang Q&amp;A</string>
-    <string name="qa_cooldown_label">Cooldown sa pagitan ng mga tanong (seg)</string>
+    <string name="qa_cooldown_label">Cooldown (seg)</string>
     <string name="qa_qr_message_label">Mensahe sa QR Code</string>
     <string name="qa_qr_message_default">I-scan para magtanong</string>
     <string name="qa_qr_message_reset">Ibalik sa default</string>

@@ -2115,7 +2115,7 @@
     <string name="qa_show_qr">Faʻaʻite i te QR i nia i te écran</string>
     <string name="qa_admin_panel">Paepae faʻatere</string>
     <string name="qa_server_hint">A haʻamata i te serveur Companion no te faʻaohipa i te Ui &amp; Pahono</string>
-    <string name="qa_cooldown_label">Taime i rotopū i te mau uiraʻa (tetoni)</string>
+    <string name="qa_cooldown_label">Taime (tetoni)</string>
     <string name="qa_qr_message_label">Poroʻi o te QR code</string>
     <string name="qa_qr_message_default">A scanner no te ui i te hoʻe uiraʻa</string>
     <string name="qa_qr_message_reset">Faʻahoʻi i te mea mātāmua</string>

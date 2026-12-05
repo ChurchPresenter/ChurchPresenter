@@ -1437,7 +1437,7 @@
     <string name="qa_show_qr">Näita QR-i kuval</string>
     <string name="qa_admin_panel">Administraatoripaneel</string>
     <string name="qa_server_hint">K&amp;V lubamiseks käivita kaasserver</string>
-    <string name="qa_cooldown_label">Ooteaeg küsimuste vahel (sek)</string>
+    <string name="qa_cooldown_label">Ooteaeg (sek)</string>
     <string name="qa_qr_message_label">QR-koodi sõnum</string>
     <string name="qa_qr_message_default">Skanni, et esitada küsimus</string>
     <string name="qa_qr_message_reset">Lähtesta vaikeväärtusele</string>
