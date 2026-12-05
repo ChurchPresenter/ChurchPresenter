@@ -53,8 +53,6 @@ import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
 import org.churchpresenter.strings.generated.resources.canvas_text_curve
 import org.churchpresenter.strings.generated.resources.canvas_font
-import org.churchpresenter.strings.generated.resources.canvas_align_horizontal
-import org.churchpresenter.strings.generated.resources.canvas_align_vertical
 import org.churchpresenter.strings.generated.resources.canvas_render_width
 import org.churchpresenter.strings.generated.resources.canvas_render_height
 import org.churchpresenter.strings.generated.resources.canvas_fps
@@ -83,11 +81,9 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
-import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -326,39 +322,12 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
 /** Where a text source sits in its box, across and down. */
 @Composable
 private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSource) -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Column {
-            Text(
-                stringResource(Res.string.canvas_align_horizontal),
-                style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
-            )
-            HorizontalAlignmentButtons(
-                selectedAlignment = source.horizontalAlignment,
-                onAlignmentChange = { onUpdate(source.copy(horizontalAlignment = it)) },
-                leftValue = "left",
-                centerValue = "center",
-                rightValue = "right"
-            )
-        }
-        Column {
-            Text(
-                stringResource(Res.string.canvas_align_vertical),
-                style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
-            )
-            VerticalAlignmentButtons(
-                selectedAlignment = source.verticalAlignment,
-                onAlignmentChange = { onUpdate(source.copy(verticalAlignment = it)) },
-                topValue = "top",
-                middleValue = "center",
-                bottomValue = "bottom"
-            )
-        }
-    }
+    CanvasAlignmentButtons(
+        horizontal = source.horizontalAlignment,
+        vertical = source.verticalAlignment,
+        onHorizontal = { onUpdate(source.copy(horizontalAlignment = it)) },
+        onVertical = { onUpdate(source.copy(verticalAlignment = it)) },
+    )
 }
 
 @Composable
