@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.foundation.layout.Column
 import org.churchpresenter.strings.generated.resources.slide_transition_short
 import org.churchpresenter.strings.generated.resources.slide_interval_short
 import org.churchpresenter.hosanna.composables.model.NumberRange
@@ -193,15 +194,17 @@ private fun PresentationTabScope.PresentationTransport(viewModel: PresentationVi
 
 @Composable
 private fun PresentationTabScope.PresentationSlideCounter(viewModel: PresentationViewModel) {
-    if (viewModel.slideFiles.isNotEmpty()) {
-        val hiddenCount = viewModel.hiddenSlides.count { it in viewModel.slideFiles.indices }
+    if (viewModel.slideFiles.isEmpty()) return
+    val hiddenCount = viewModel.hiddenSlides.count { it in viewModel.slideFiles.indices }
+    // Build progress of the live animated slide, only when it has builds.
+    val liveFrame = presenterManager?.presentationFrame?.value
+    val builds = liveFrame?.takeIf { it.stepCount > 0 && it.slideIndex == viewModel.selectedSlideIndex }
+    // The build count sits under the slide count, its line always kept: coming and going with the
+    // slide, it would otherwise change the bar's width and make the whole row jump or wrap.
+    Column(modifier = Modifier.widthIn(min = 60.dp)) {
         Text(
             text = if (hiddenCount == 0) {
-                stringResource(
-                    Res.string.slide_counter,
-                    viewModel.selectedSlideIndex + 1,
-                    viewModel.slideFiles.size,
-                )
+                stringResource(Res.string.slide_counter, viewModel.selectedSlideIndex + 1, viewModel.slideFiles.size)
             } else {
                 stringResource(
                     Res.string.slide_counter_with_hidden,
@@ -212,22 +215,16 @@ private fun PresentationTabScope.PresentationSlideCounter(viewModel: Presentatio
             },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.widthIn(min = 60.dp)
+            maxLines = 1,
         )
-        // Build progress of the live animated slide (only shown when it has builds).
-        val liveFrame = presenterManager?.presentationFrame?.value
-        if (liveFrame != null && liveFrame.stepCount > 0 && liveFrame.slideIndex == viewModel.selectedSlideIndex) {
-            Text(
-                text = stringResource(
-                    Res.string.presentation_builds_counter,
-                    liveFrame.completedSteps,
-                    liveFrame.stepCount,
-                ),
-                style = AppTheme.typography.caption,
-                color = AppTheme.colors.primary.copy(alpha = 0.8f),
-                modifier = Modifier.widthIn(min = 60.dp)
-            )
-        }
+        Text(
+            text = builds?.let {
+                stringResource(Res.string.presentation_builds_counter, it.completedSteps, it.stepCount)
+            }.orEmpty(),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.primary.copy(alpha = 0.8f),
+            maxLines = 1,
+        )
     }
 }
 
