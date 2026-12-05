@@ -141,6 +141,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
             source.fillColor,
             source.fillOpacity,
             stringResource(Res.string.canvas_shape_fill_color),
+            allowNone = true,
         ) { hex, alpha ->
             onUpdate(source.copy(fillColor = hex, fillOpacity = alpha))
         }

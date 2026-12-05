@@ -148,7 +148,8 @@ internal fun CanvasColorField(
 
 /**
  * A color stored as `#RRGGBB` text beside its own [opacity], from 0 to 1: one field picks both, the
- * opacity on the color's own slider. [onChange] gets the color and the opacity together.
+ * opacity on the color's own slider. [onChange] gets the color and the opacity together; with
+ * [allowNone], None is an opacity of 0.
  */
 @Composable
 internal fun CanvasColorOpacityField(
@@ -156,15 +157,22 @@ internal fun CanvasColorOpacityField(
     opacity: Float,
     label: String,
     modifier: Modifier = Modifier,
+    allowNone: Boolean = false,
     onChange: (color: String, opacity: Float) -> Unit,
 ) {
+    val shown = cpTryParseHex(color)?.copy(alpha = opacity.coerceIn(0f, 1f))
     ColorField(
-        color = cpTryParseHex(color)?.copy(alpha = opacity.coerceIn(0f, 1f)),
-        onColorChange = { picked -> picked?.let { onChange(canvasHex(it.copy(alpha = 1f)), it.alpha) } },
+        // Fully see-through is None when None is offered: nothing is drawn either way.
+        color = shown?.takeUnless { allowNone && it.alpha == 0f },
+        onColorChange = { picked ->
+            // None keeps the color and drops the opacity, so picking it again brings the same color back.
+            if (picked == null) onChange(color, 0f) else onChange(canvasHex(picked.copy(alpha = 1f)), picked.alpha)
+        },
         label = label,
         labels = colorFieldLabels(),
         modifier = modifier,
         allowOpacity = true,
+        allowNone = allowNone,
     )
 }
 
