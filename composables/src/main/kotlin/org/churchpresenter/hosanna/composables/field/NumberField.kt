@@ -127,6 +127,7 @@ fun NumberField(
                     value, onValueChange, range, live = true, interactionSource, enabled,
                     AppTheme.typography.bodyStrong.tabular().copy(color = colors.value),
                     colors.caret,
+                    name = label,
                 ) { outOfRange = it }
             }
             if (enabled) {
@@ -227,6 +228,7 @@ private fun NumberInput(
     style: TextStyle,
     caret: Color,
     modifier: Modifier = Modifier,
+    name: String = "",
     onOutOfRange: (Boolean) -> Unit,
 ) {
     val focused by interactionSource.collectIsFocusedAsState()
@@ -267,6 +269,7 @@ private fun NumberInput(
             if (live && parsed != null && inRange(parsed, range)) report(parsed)
         },
         modifier = modifier
+            .then(if (name.isEmpty()) Modifier else Modifier.semantics { contentDescription = name })
             .onFocusChanged {
                 if (it.isFocused) focusedOnce = true else if (focusedOnce) commit()
             }
