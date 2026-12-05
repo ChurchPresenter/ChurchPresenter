@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -117,6 +118,31 @@ class FontStylingButtonsTest {
         onNodeWithContentDescription("Italic").performClick()
         waitForIdle()
         assertEquals(listOf(TextStyleToggle.Underline, TextStyleToggle.Italic), toggled)
+    }
+
+    @Test
+    fun `shadow is a style of its own, shown by default`() = runComposeUiTest {
+        val toggled = mutableListOf<TextStyleToggle>()
+        setContent {
+            HosannaSurface {
+                TextStyleToggles(mapOf(TextStyleToggle.Shadow to ToggleableState.On), { toggled += it }, { it.name })
+            }
+        }
+        onNodeWithContentDescription("Shadow").assert(checkbox).assert(toggleState(ToggleableState.On)).performClick()
+        waitForIdle()
+        assertEquals(listOf(TextStyleToggle.Shadow), toggled)
+    }
+
+    @Test
+    fun `a style's name shows as its tooltip when the keyboard reaches it`() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        setContent { HosannaSurface { TextStyleToggles(emptyMap(), {}, { it.name }) } }
+        mainClock.advanceTimeBy(100)
+        onNodeWithText("Bold").assertDoesNotExist()
+        onNodeWithContentDescription("Bold").requestFocus()
+        mainClock.advanceTimeBy(50)
+        waitForIdle()
+        onNodeWithText("Bold").assertExists()
     }
 
     @Test

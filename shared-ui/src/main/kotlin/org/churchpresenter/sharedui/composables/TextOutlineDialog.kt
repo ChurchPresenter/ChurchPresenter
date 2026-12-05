@@ -99,7 +99,7 @@ fun TextOutlineDialog(
                         horizontalArrangement = Arrangement.spacedBy(7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        ColorPickerField(
+                        HexColorField(
                             label = stringResource(Res.string.color).removeSuffix(":"),
                             color = draft.color,
                             onColorChange = { draft = draft.copy(color = it) },

@@ -1,15 +1,12 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.sharedui.composables.HexColorField
+
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.gestures.Orientation
@@ -33,8 +30,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.shadow_opacity
+import org.churchpresenter.strings.generated.resources.shadow_size
+import org.churchpresenter.strings.generated.resources.color
+import org.churchpresenter.strings.generated.resources.tooltip_shadow
+import org.churchpresenter.strings.generated.resources.tooltip_underline
+import org.churchpresenter.strings.generated.resources.tooltip_italic
+import org.churchpresenter.strings.generated.resources.tooltip_bold
+import org.churchpresenter.strings.generated.resources.align_right
+import org.churchpresenter.strings.generated.resources.align_center
+import org.churchpresenter.strings.generated.resources.align_left
 import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
-import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.strings.generated.resources.tooltip_go_live
 import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
 import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
@@ -42,22 +48,28 @@ import org.churchpresenter.strings.generated.resources.announcement_text_hint
 import org.churchpresenter.strings.generated.resources.font_size
 import org.churchpresenter.strings.generated.resources.font_type
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.CastConnected
 import org.churchpresenter.strings.generated.resources.text_color
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.sharedui.composables.ShadowDetailRow
-import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
-import org.churchpresenter.sharedui.composables.TextStyleButtons
+import org.churchpresenter.hosanna.composables.button.TextAlignmentButtons
+import org.churchpresenter.hosanna.composables.model.TextAlignment
+import org.churchpresenter.hosanna.composables.button.TextStyleToggles
+import org.churchpresenter.hosanna.composables.model.TextStyleToggle
+import androidx.compose.ui.state.ToggleableState
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.IconButton
 
 /*
  * The Announcements tab's left column: the text card, with its actions, input and formatting, and
@@ -96,28 +108,53 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
         AnnouncementsTextInput(viewModel)
         AnnouncementsFormattingBar(viewModel)
         AnimatedVisibility(visible = viewModel.shadow) {
-            Column {
-                Row(modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(
-                    horizontal = 16.dp,
-                    vertical = 6.dp,
-                )) {
-                    ShadowDetailRow(
-                        shadowColor = appSettings.announcementsSettings.shadowColor,
-                        shadowSize = appSettings.announcementsSettings.shadowSize,
-                        shadowOpacity = appSettings.announcementsSettings.shadowOpacity,
-                        onColorChange = { c -> onSettingsChange { s -> s.copy(
-                            announcementsSettings = s.announcementsSettings.copy(shadowColor = c),
-                        ) } },
-                        onSizeChange = { v -> onSettingsChange { s -> s.copy(
-                            announcementsSettings = s.announcementsSettings.copy(shadowSize = v),
-                        ) } },
-                        onOpacityChange = { v -> onSettingsChange { s -> s.copy(
-                            announcementsSettings = s.announcementsSettings.copy(shadowOpacity = v),
-                        ) } }
-                    )
-                }
-            }
+            AnnouncementShadowRow(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+            )
         }
+    }
+}
+
+/** The shadow's color, size and opacity, shown while the shadow is on. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AnnouncementsTabScope.AnnouncementShadowRow(modifier: Modifier) {
+    val settings = appSettings.announcementsSettings
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        HexColorField(
+            label = stringResource(Res.string.color).removeSuffix(":"),
+            color = settings.shadowColor,
+            onColorChange = { c ->
+                onSettingsChange { s ->
+                    s.copy(announcementsSettings = s.announcementsSettings.copy(shadowColor = c))
+                }
+            },
+        )
+        NumberSettingsTextField(
+            label = stringResource(Res.string.shadow_size),
+            initialText = settings.shadowSize,
+            range = SHADOW_SIZE_RANGE,
+            onValueChange = { v ->
+                onSettingsChange { s ->
+                    s.copy(announcementsSettings = s.announcementsSettings.copy(shadowSize = v))
+                }
+            },
+        )
+        NumberSettingsTextField(
+            label = stringResource(Res.string.shadow_opacity),
+            initialText = settings.shadowOpacity,
+            range = SHADOW_OPACITY_RANGE,
+            onValueChange = { v ->
+                onSettingsChange { s ->
+                    s.copy(announcementsSettings = s.announcementsSettings.copy(shadowOpacity = v))
+                }
+            },
+        )
     }
 }
 
@@ -134,29 +171,20 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
     ) {
         if (output != null) {
             if (canSendToStageMonitor) {
-                ActionIconButton(
-                modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_TO_STAGE),
-                    onClick = { toggleStageMonitor(viewModel, viewModel.text, stopTicker = true) },
+                StageMonitorToggle(
+                    sent = isSentToStageMonitor,
+                    label = stringResource(
+                        if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
+                        else Res.string.tooltip_send_to_stage_monitor,
+                    ),
+                    onToggle = { toggleStageMonitor(viewModel, viewModel.text, stopTicker = true) },
+                    modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_TO_STAGE),
                     enabled = viewModel.text.isNotBlank() || isSentToStageMonitor,
-                    tooltipText = if (isSentToStageMonitor) stringResource(
-                        Res.string.tooltip_hide_from_stage_monitor,
-                    ) else stringResource(Res.string.tooltip_send_to_stage_monitor),
-                    icon = if (isSentToStageMonitor) Icons.Default.CastConnected else Icons.Default.Cast,
-                    containerColor = if (isSentToStageMonitor) {
-                        AppTheme.colors.secondaryContainer
-                    } else {
-                        AppTheme.colors.surfaceVariant
-                    },
-                    contentColor = if (isSentToStageMonitor) {
-                        AppTheme.colors.onSecondaryContainer
-                    } else {
-                        AppTheme.colors.onSurfaceVariant
-                    }
                 )
             }
         }
         if (onSavePreset != null) {
-            SavePresetButton(
+            SavePresetIconButton(
                 onClick = {
                     // A saved announcement is the text and its look; the timer fields
                     // belong to a timer preset, not to this one.
@@ -172,11 +200,14 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                     )
                 },
                 enabled = viewModel.text.isNotBlank(),
-                tooltipText = stringResource(Res.string.save_preset)
             )
         }
         if (onAddToSchedule != null) {
-            AddToScheduleButton(
+            val addLabel = stringResource(Res.string.tooltip_add_to_schedule)
+            Tooltip(text = addLabel) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
                 onClick = { onAddToSchedule.invoke(viewModel.buildSettings().copy(
                     timerHours = 0,
                     timerMinutes = 0,
@@ -186,17 +217,23 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                     timerMode = Constants.TIMER_MODE_DURATION,
                 )) },
                 enabled = viewModel.text.isNotBlank(),
-                tooltipText = stringResource(Res.string.tooltip_add_to_schedule),
                 modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
             )
+            }
         }
         if (output != null) {
-            GoLiveButton(
-                modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_GO_LIVE),
-                onClick = { viewModel.goLive(output, onSettingsChange) },
-                enabled = viewModel.text.isNotBlank(),
-                tooltipText = stringResource(Res.string.tooltip_go_live)
-            )
+            Tooltip(text = stringResource(Res.string.tooltip_go_live)) {
+                IconButton(
+                    icon = Icons.Default.Tv,
+                    contentDescription = stringResource(Res.string.tooltip_go_live),
+                    onClick = { viewModel.goLive(output, onSettingsChange) },
+                    modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_GO_LIVE),
+                    enabled = viewModel.text.isNotBlank(),
+                    hierarchy = ButtonHierarchy.Primary,
+                )
+            }
         }
     }
 }
@@ -236,48 +273,66 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
         verticalArrangement = Arrangement.spacedBy(6.dp),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        ColorPickerField(
+        HexColorField(
             label = stringResource(Res.string.text_color),
             color = viewModel.textColor,
             onColorChange = { viewModel.textColor = it; viewModel.saveToSettings(onSettingsChange) },
-            modifier = Modifier.width(120.dp),
         )
-        TextStyleButtons(
-            bold = viewModel.bold,
-            italic = viewModel.italic,
-            underline = viewModel.underline,
-            shadow = viewModel.shadow,
-            onBoldChange = { viewModel.bold = it; viewModel.saveToSettings(onSettingsChange) },
-            onItalicChange = {
-                viewModel.italic = it
+        val styleNames = mapOf(
+            TextStyleToggle.Bold to stringResource(Res.string.tooltip_bold),
+            TextStyleToggle.Italic to stringResource(Res.string.tooltip_italic),
+            TextStyleToggle.Underline to stringResource(Res.string.tooltip_underline),
+            TextStyleToggle.Shadow to stringResource(Res.string.tooltip_shadow),
+        )
+        TextStyleToggles(
+            states = mapOf(
+                TextStyleToggle.Bold to ToggleableState(viewModel.bold),
+                TextStyleToggle.Italic to ToggleableState(viewModel.italic),
+                TextStyleToggle.Underline to ToggleableState(viewModel.underline),
+                TextStyleToggle.Shadow to ToggleableState(viewModel.shadow),
+            ),
+            onToggle = { style ->
+                when (style) {
+                    TextStyleToggle.Bold -> viewModel.bold = !viewModel.bold
+                    TextStyleToggle.Italic -> viewModel.italic = !viewModel.italic
+                    TextStyleToggle.Shadow -> viewModel.shadow = !viewModel.shadow
+                    else -> viewModel.underline = !viewModel.underline
+                }
                 viewModel.saveToSettings(onSettingsChange)
             },
-            onUnderlineChange = {
-                viewModel.underline = it
-                viewModel.saveToSettings(onSettingsChange)
-            },
-            onShadowChange = {
-                viewModel.shadow = it
-                viewModel.saveToSettings(onSettingsChange)
-            },
-            backdrop = viewModel.backdrop,
-            onBackdropChange = { updated ->
-                viewModel.backdrop = updated
-                viewModel.saveToSettings(onSettingsChange)
-            },
+            contentDescription = { styleNames[it].orEmpty() },
+            shown = ANNOUNCEMENT_TEXT_STYLES,
+        )
+        AnnouncementOutlineToggle(
             outline = viewModel.outline,
             onOutlineChange = { updated ->
                 viewModel.outline = updated
                 viewModel.saveToSettings(onSettingsChange)
             },
         )
-        HorizontalAlignmentButtons(
-            selectedAlignment = viewModel.horizontalAlignment,
-            onAlignmentChange = {
-                viewModel.horizontalAlignment = it
+        AnnouncementBackingToggle(
+            backdrop = viewModel.backdrop,
+            onBackdropChange = { updated ->
+                viewModel.backdrop = updated
                 viewModel.saveToSettings(onSettingsChange)
             },
-            leftValue = Constants.LEFT, centerValue = Constants.CENTER, rightValue = Constants.RIGHT
+        )
+        val alignmentNames = mapOf(
+            TextAlignment.Left to stringResource(Res.string.align_left),
+            TextAlignment.Center to stringResource(Res.string.align_center),
+            TextAlignment.Right to stringResource(Res.string.align_right),
+        )
+        TextAlignmentButtons(
+            horizontal = ANNOUNCEMENT_ALIGNMENTS.entries.firstOrNull { it.value == viewModel.horizontalAlignment }?.key,
+            vertical = null,
+            onAlignmentChange = { picked ->
+                ANNOUNCEMENT_ALIGNMENTS[picked]?.let {
+                    viewModel.horizontalAlignment = it
+                    viewModel.saveToSettings(onSettingsChange)
+                }
+            },
+            contentDescription = { alignmentNames[it].orEmpty() },
+            shown = ANNOUNCEMENT_ALIGNMENTS.keys,
         )
         FontSettingsDropdown(
             label = stringResource(Res.string.font_type),
@@ -310,3 +365,19 @@ private fun AnnouncementsTabScope.AnnouncementsSettingsCard(viewModel: Announcem
         SettingsScrollbar(settingsScroll)
     }
 }
+
+/** The alignments an announcement offers, and the setting each one saves: no justify, no vertical. */
+private val ANNOUNCEMENT_ALIGNMENTS = mapOf(
+    TextAlignment.Left to Constants.LEFT,
+    TextAlignment.Center to Constants.CENTER,
+    TextAlignment.Right to Constants.RIGHT,
+)
+
+/** What the shadow's size and opacity fields accept, as the shared shadow row did. */
+private val SHADOW_SIZE_RANGE = 10..500
+private val SHADOW_OPACITY_RANGE = 10..100
+
+/** The styles an announcement's text can switch: no strikethrough. */
+private val ANNOUNCEMENT_TEXT_STYLES = setOf(
+    TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline, TextStyleToggle.Shadow,
+)

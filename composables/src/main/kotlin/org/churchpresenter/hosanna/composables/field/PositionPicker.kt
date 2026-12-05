@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -82,7 +83,14 @@ fun PositionPicker(
     val shape = AppTheme.shapes.m
     val ink = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PositionPickerDefaults.LabelGap)) {
-        BasicText(label, style = typography.subtitle.copy(color = ink))
+        // The chosen spot's name sits beside the label, so the grid reads as the label's value.
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(PositionPickerDefaults.LabelGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicText(label, style = typography.subtitle.copy(color = ink))
+            BasicText(positionName(position), style = typography.body.copy(color = colors.onSurfaceVariant))
+        }
         Box(
             modifier = Modifier
                 .size(metrics.width, metrics.height)
@@ -126,7 +134,6 @@ fun PositionPicker(
                 }
             }
         }
-        BasicText(positionName(position), style = typography.bodyStrong.copy(color = ink))
     }
 }
 
@@ -168,6 +175,8 @@ private fun PositionCell(
     }
     Box(
         modifier = modifier
+            // The grid is the one Tab stop and the arrows move within it, so a cell takes no focus.
+            .focusProperties { canFocus = false }
             .selectable(selected, source, null, enabled, Role.RadioButton, onClick)
             .semantics { contentDescription = name }
             .padding(metrics.inset)

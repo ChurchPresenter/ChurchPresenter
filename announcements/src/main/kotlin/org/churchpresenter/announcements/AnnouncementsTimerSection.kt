@@ -1,15 +1,10 @@
 package org.churchpresenter.announcements
 
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,18 +23,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
-import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.strings.generated.resources.tooltip_go_live
 import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
 import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.CastConnected
 import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
@@ -62,9 +53,14 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.bibleInsetFill
 import org.churchpresenter.core.models.schedule.formatTimer
 import org.churchpresenter.theme.AppTheme
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.IconButton
 
 /* The Announcements tab's timer: its mode, its display, its steppers, its controls. */
 
@@ -72,10 +68,7 @@ import org.churchpresenter.theme.AppTheme
 internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: AnnouncementsViewModel) {
     // ── TIMER section ──────────────────────────────────────
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(bibleInsetFill(), AppTheme.shapes.section)
-            .padding(12.dp),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         val timerLabel = stringResource(Res.string.timer_title)
@@ -124,19 +117,20 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
             textAlign = TextAlign.Center
         )
 
-        val amPmSuffix =
-            if (use24Hour) "" else " " + stringResource(if (targetIsPm) Res.string.timer_pm else Res.string.timer_am)
-        Text(
-            text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
-                displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
-            ),
-            style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.primary,
-            modifier = Modifier.fillMaxWidth().graphicsLayer {
-                alpha = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK) 1f else 0f
-            },
-            textAlign = TextAlign.Center
-        )
+        // The target only means something in Specific Time; the other modes give it no space.
+        if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK) {
+            val amPm = stringResource(if (targetIsPm) Res.string.timer_pm else Res.string.timer_am)
+            val amPmSuffix = if (use24Hour) "" else " $amPm"
+            Text(
+                text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
+                    displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
+                ),
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.primary,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
+        }
 
         // Steppers
         val sepColor = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
@@ -337,36 +331,31 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
         // stops any other timer/clock ticker AND the announcement text (mutually
         // exclusive, see isTimerRunning/announcementTextIsLive above) since they
         // all share the same announcementText slot.
-        ActionIconButton(
-            onClick = {
-                viewModel.saveToSettings(onSettingsChange)
-                viewModel.startPauseTimer(output)
-            },
-            enabled = viewModel.timerMode != Constants.TIMER_MODE_DURATION || total > 0 || isTimerRunning,
-            tooltipText = if (isTimerRunning) pauseLabel else startLabel,
-            painter = painterResource(if (isTimerRunning) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
-            containerColor = if (isTimerRunning) {
-                AppTheme.colors.secondaryContainer
-            } else {
-                AppTheme.colors.primaryContainer
-            },
-            contentColor = if (isTimerRunning) {
-                AppTheme.colors.onSecondaryContainer
-            } else {
-                AppTheme.colors.onPrimaryContainer
-            }
-        )
+        Tooltip(text = if (isTimerRunning) pauseLabel else startLabel) {
+            IconButton(
+                icon = painterResource(if (isTimerRunning) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
+                contentDescription = if (isTimerRunning) pauseLabel else startLabel,
+                onClick = {
+                    viewModel.saveToSettings(onSettingsChange)
+                    viewModel.startPauseTimer(output)
+                },
+                enabled = viewModel.timerMode != Constants.TIMER_MODE_DURATION || total > 0 || isTimerRunning,
+                hierarchy = if (isTimerRunning) ButtonHierarchy.Secondary else ButtonHierarchy.Primary,
+                intent = if (isTimerRunning) ButtonIntent.Neutral else ButtonIntent.Default,
+            )
+        }
         // Reset only makes sense for Timer/Duration, which count down/up from a
         // starting point. Specific Time and the live Clock always track the wall
         // clock automatically — there's nothing to reset back to.
         if (viewModel.isDurationOrCountUp) {
-            ActionIconButton(
-                onClick = { viewModel.resetTimer(output) },
-                tooltipText = resetLabel,
-                painter = painterResource(IconRes.drawable.ic_refresh),
-                containerColor = AppTheme.colors.surfaceVariant,
-                contentColor = AppTheme.colors.onSurfaceVariant
-            )
+            Tooltip(text = resetLabel) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_refresh),
+                    contentDescription = resetLabel,
+                    onClick = { viewModel.resetTimer(output) },
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
         // Stage Monitor already shows its own always-on clock, so the plain
         // "Clock" timer mode has nothing extra to send there.
@@ -381,9 +370,14 @@ private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: Announcemen
     if (output != null &&
         canSendToStageMonitor &&
         viewModel.timerMode != Constants.TIMER_MODE_CLOCK_DISPLAY) {
-        ActionIconButton(
-                modifier = Modifier.guideTarget(GuideTargets.TIMER_TO_STAGE),
-            onClick = {
+        StageMonitorToggle(
+            sent = isSentToStageMonitor,
+            label = stringResource(
+                if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
+                else Res.string.tooltip_send_to_stage_monitor,
+            ),
+            modifier = Modifier.guideTarget(GuideTargets.TIMER_TO_STAGE),
+            onToggle = {
                 // Sending is the only thing (besides Go Live) allowed to mark the
                 // ticker live — the play/pause button above stays preview-only.
                 if (!isSentToStageMonitor) {
@@ -401,20 +395,6 @@ private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: Announcemen
                 val liveText = formatTimer(viewModel.timerDisplayValue)
                 toggleStageMonitor(viewModel, liveText)
             },
-            tooltipText = if (isSentToStageMonitor) stringResource(
-                Res.string.tooltip_hide_from_stage_monitor,
-            ) else stringResource(Res.string.tooltip_send_to_stage_monitor),
-            icon = if (isSentToStageMonitor) Icons.Default.CastConnected else Icons.Default.Cast,
-            containerColor = if (isSentToStageMonitor) {
-                AppTheme.colors.secondaryContainer
-            } else {
-                AppTheme.colors.surfaceVariant
-            },
-            contentColor = if (isSentToStageMonitor) {
-                AppTheme.colors.onSecondaryContainer
-            } else {
-                AppTheme.colors.onSurfaceVariant
-            }
         )
     }
 }
@@ -423,29 +403,37 @@ private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: Announcemen
 @Composable
 private fun AnnouncementsTabScope.TimerScheduleButtons(viewModel: AnnouncementsViewModel) {
     if (onSavePreset != null) {
-        SavePresetButton(
+        SavePresetIconButton(
             onClick = { onSavePreset.invoke(viewModel.buildSettings()) },
             enabled = viewModel.text.isNotBlank() ||
                 viewModel.timerMode != Constants.TIMER_MODE_DURATION ||
                 viewModel.timerHours > 0 ||
                 viewModel.timerMinutes > 0 ||
                 viewModel.timerSeconds > 0,
-            tooltipText = stringResource(Res.string.save_preset)
         )
     }
     if (onAddToSchedule != null) {
-        AddToScheduleButton(
+        Tooltip(text = stringResource(Res.string.tooltip_add_to_schedule)) {
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_playlist_add),
+            contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
             onClick = { onAddToSchedule.invoke(viewModel.buildSettings()) },
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Neutral,
             enabled = viewModel.text.isNotBlank() ||
                 viewModel.timerMode != Constants.TIMER_MODE_DURATION ||
                 viewModel.timerHours > 0 ||
                 viewModel.timerMinutes > 0 ||
                 viewModel.timerSeconds > 0,
-            tooltipText = stringResource(Res.string.tooltip_add_to_schedule)
         )
+        }
     }
     if (output != null) {
-        GoLiveButton(
+        Tooltip(text = stringResource(Res.string.tooltip_go_live)) {
+        IconButton(
+            icon = Icons.Default.Tv,
+            contentDescription = stringResource(Res.string.tooltip_go_live),
+            hierarchy = ButtonHierarchy.Primary,
             modifier = Modifier.guideTarget(GuideTargets.TIMER_GO_LIVE),
             onClick = {
                 // Also (re)starts Specific Time / Clock Display's ticker if it
@@ -472,8 +460,8 @@ private fun AnnouncementsTabScope.TimerScheduleButtons(viewModel: AnnouncementsV
                 output.setAnnouncementText(liveText)
                 output.setPresentingMode(Presenting.ANNOUNCEMENTS)
             },
-            tooltipText = stringResource(Res.string.tooltip_go_live)
         )
+        }
     }
 }
 

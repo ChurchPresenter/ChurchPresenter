@@ -322,7 +322,7 @@ private fun emptyTrailingSlots(count: Int): Int =
 private fun FillFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit) {
     FieldGroup(stringResource(TextBackdropMode.FILL.label)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            ColorPickerField(
+            HexColorField(
                 label = stringResource(Res.string.backdrop_fill_color),
                 color = backdrop.lineBackgroundColor,
                 onColorChange = { onChange(backdrop.copy(lineBackgroundColor = it)) },
@@ -381,7 +381,7 @@ internal const val BACKDROP_UNIFORM_WIDTH_TAG = "backdrop_uniform_width"
 private fun BorderFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit) {
     FieldGroup(stringResource(TextBackdropMode.BORDER.label)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            ColorPickerField(
+            HexColorField(
                 label = stringResource(Res.string.backdrop_border_color),
                 color = backdrop.borderColor,
                 onColorChange = { onChange(backdrop.copy(borderColor = it)) },
