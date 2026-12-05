@@ -45,11 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 
-private val PanelShape = AppShape(12.dp)
-private val GroupChipShape = AppShape(7.dp)
+private val PanelShape = DefaultAppShapes.panel
+private val GroupChipShape = DefaultAppShapes.tile
 
 private const val CHIP_ALPHA_DARK = 0.22f
 private const val CHIP_ALPHA_LIGHT = 0.13f

@@ -40,7 +40,7 @@ import org.churchpresenter.strings.generated.resources.update_dialog_released
 import org.churchpresenter.strings.generated.resources.update_dialog_size_mb
 import org.churchpresenter.strings.generated.resources.update_dialog_up_to_date_title
 import org.churchpresenter.strings.generated.resources.update_dialog_whats_new
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
 import java.time.ZoneOffset
@@ -51,8 +51,8 @@ import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.theme.AppTheme
 
-private val HeroTileShape = AppShape(18.dp)
-private val PillShape = AppShape(999.dp)
+private val HeroTileShape = DefaultAppShapes.hero
+private val PillShape = DefaultAppShapes.full
 
 private const val BYTES_PER_MB = 1_000_000L
 private const val TILE_GRADIENT_DARKEN = 0.72f
@@ -214,7 +214,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
                 color = AppTheme.colors.outline,
             )
             Row(
-                modifier = Modifier.clip(AppShape(6.dp)).clickable { onOpenUrl(info.releaseUrl) }
+                modifier = Modifier.clip(AppTheme.shapes.chip).clickable { onOpenUrl(info.releaseUrl) }
                     .padding(horizontal = 4.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
