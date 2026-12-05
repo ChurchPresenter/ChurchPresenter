@@ -1,9 +1,12 @@
 package org.churchpresenter.announcements
 
+import org.churchpresenter.sharedui.composables.HexColorField
+
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.sharedui.composables.SlimSlider
+import org.churchpresenter.hosanna.composables.selection.Slider
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -345,7 +348,7 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         // Background color; at no opacity the text sits on nothing.
-        AnnouncementColorField(
+        HexColorField(
             label = stringResource(Res.string.canvas_text_bg_color),
             color = viewModel.backgroundColor,
             onColorChange = {
@@ -417,26 +420,31 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                 viewModel.saveToSettings(onSettingsChange)
             }
             } // end inner Row (animation, loop count, show for)
-            SectionLabel(stringResource(Res.string.announcement_animation_speed))
+            val speedLabel = stringResource(Res.string.announcement_animation_speed)
+            SectionLabel(speedLabel)
             // Seconds across the screen (or up, for a still or fading one): longer, and slower, to
             // the right, spaced so each bit of travel changes the speed by about the same amount.
             val seconds = announcementSecondsMs(viewModel.durationMs)
-            SlimSlider(
-                value = announcementSliderPosition(seconds),
+            Slider(
+                value = announcementSliderPosition(seconds).toDouble(),
                 onValueChange = { v ->
-                    val picked = announcementSecondsAt(v)
+                    val picked = announcementSecondsAt(v.toFloat())
                     if (picked != viewModel.animationDuration) {
                         viewModel.animationDuration = picked
                         viewModel.saveToSettings(onSettingsChange)
                     }
                 },
-                valueRange = 0f..1f,
-                trailingLabel = "${"%.1f".format(seconds / ANNOUNCEMENT_MILLIS_PER_SECOND_F)}s",
+                contentDescription = speedLabel,
+                range = ANNOUNCEMENT_SPEED_RANGE,
+                valueText = "${"%.1f".format(seconds / ANNOUNCEMENT_MILLIS_PER_SECOND_F)}s",
                 modifier = Modifier.fillMaxWidth().testTag(ANNOUNCEMENT_SPEED_TAG)
             )
         }
     }
 }
+
+/** The Speed slider's travel, 0 to 1, fine enough that every speed it maps to can be reached. */
+private val ANNOUNCEMENT_SPEED_RANGE = NumberRange(0.0, 1.0, step = 0.001, decimals = 3)
 
 /** The Speed slider. */
 const val ANNOUNCEMENT_SPEED_TAG = "announcement_speed"
