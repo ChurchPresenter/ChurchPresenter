@@ -68,7 +68,6 @@ import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.transparent_default
 import org.churchpresenter.strings.generated.resources.position_on_screen
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.SlideAcross
 import org.churchpresenter.sharedui.utils.ANNOUNCEMENT_FADE_MS
@@ -385,7 +384,7 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
                 }
             } else {
                 val colorField: @Composable (Modifier) -> Unit = { fieldModifier ->
-                    ColorPickerField(
+                    AnnouncementColorField(
                         label = stringResource(Res.string.canvas_text_bg_color),
                         color = viewModel.backgroundColor,
                         onColorChange = {

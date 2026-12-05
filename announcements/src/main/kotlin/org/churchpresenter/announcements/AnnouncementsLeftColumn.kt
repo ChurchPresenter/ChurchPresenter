@@ -45,7 +45,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CastConnected
 import org.churchpresenter.strings.generated.resources.text_color
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.ShadowDetailRow
@@ -236,11 +235,10 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
         verticalArrangement = Arrangement.spacedBy(6.dp),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        ColorPickerField(
+        AnnouncementColorField(
             label = stringResource(Res.string.text_color),
             color = viewModel.textColor,
             onColorChange = { viewModel.textColor = it; viewModel.saveToSettings(onSettingsChange) },
-            modifier = Modifier.width(120.dp),
         )
         TextStyleButtons(
             bold = viewModel.bold,

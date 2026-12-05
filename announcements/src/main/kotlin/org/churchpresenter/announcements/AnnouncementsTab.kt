@@ -290,7 +290,7 @@ internal fun AmPmToggle(isPm: Boolean, onToggle: () -> Unit) {
         StandardButton(
             text = stringResource(if (isPm) Res.string.timer_pm else Res.string.timer_am),
             onClick = onToggle,
-            modifier = Modifier.size(40.dp, ANNOUNCEMENT_WELL_HEIGHT),
+            modifier = Modifier.height(ANNOUNCEMENT_WELL_HEIGHT),
             hierarchy = ButtonHierarchy.Secondary,
         )
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
