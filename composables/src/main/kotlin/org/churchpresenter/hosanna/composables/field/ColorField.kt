@@ -87,7 +87,7 @@ internal fun isNoneText(text: String, none: String): Boolean =
  *
  * @param color the color, or null when none is set.
  * @param onColorChange called with the new color, or null when cleared.
- * @param label the field's label.
+ * @param label the field's label; empty for a field whose label sits beside it, which drops the label line.
  * @param labels the picker's texts.
  * @param modifier applied to the outermost layout.
  * @param interactionSource drives the hover, pressed and focus looks; pass one to watch or freeze them.
@@ -140,7 +140,7 @@ fun ColorField(
                     .hoverable(interactionSource, enabled)
                     .background(container, shape)
                     .border(FieldDefaults.Border, border, shape)
-                    .height(FieldDefaults.LabeledHeight)
+                    .height(if (label.isEmpty()) FieldDefaults.CompactHeight else FieldDefaults.LabeledHeight)
                     .padding(start = FieldDefaults.HorizontalPadding, end = TimeFieldDefaults.EndPadding),
                 horizontalArrangement = Arrangement.spacedBy(FieldDefaults.IconGap),
                 verticalAlignment = Alignment.CenterVertically,
@@ -241,8 +241,10 @@ private fun ColorValue(
     val typography = AppTheme.typography
     var focusedOnce by remember { mutableStateOf(false) }
     Column(modifier) {
-        BasicText(label.asOverline(), style = typography.overline.copy(color = colors.label))
-        Spacer(Modifier.height(FieldDefaults.LabelGap))
+        if (label.isNotEmpty()) {
+            BasicText(label.asOverline(), style = typography.overline.copy(color = colors.label))
+            Spacer(Modifier.height(FieldDefaults.LabelGap))
+        }
         Row(
             horizontalArrangement = Arrangement.spacedBy(FieldDefaults.SupportingIconGap),
             verticalAlignment = Alignment.CenterVertically,
