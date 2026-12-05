@@ -1,11 +1,11 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,7 +60,7 @@ internal fun InsertBlank(onInsert: (String) -> Unit) {
                 modifier = Modifier
                     .clip(AppTheme.shapes.s)
                     .background(AppTheme.colors.primary.copy(alpha = BLANK_FILL_ALPHA))
-                    .clickable(role = Role.Button) { onInsert(blank) }
+                    .chipClick(role = Role.Button) { onInsert(blank) }
                     .padding(horizontal = 8.dp, vertical = 3.dp)
                     .testTag(messageBlankTag(blank)),
             )
