@@ -1,5 +1,6 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -10,7 +11,6 @@ import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -300,7 +300,7 @@ private fun DictionaryEntryRow(
             // A click selects the entry and leaves the keyboard with the tab, where Enter goes live;
             // a focused row would take that Enter as another click instead.
             .focusProperties { canFocus = false }
-            .clickable(interactionSource = hover, indication = null, onClick = onClick)
+            .rowClick(interactionSource = hover, wash = false, onClick = onClick)
             .padding(horizontal = rowPad(10.dp), vertical = rowPad(8.dp)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

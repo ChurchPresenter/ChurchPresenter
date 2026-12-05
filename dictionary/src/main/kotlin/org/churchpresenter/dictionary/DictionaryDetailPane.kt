@@ -1,9 +1,9 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -223,9 +223,9 @@ private fun DictionaryDetailActionRow(
                     .height(32.dp)
                     .keyboardFocusRing(AppTheme.shapes.control)
                     .sunken(AppTheme.shapes.control, elevationPalette())
-                    .clickable(
+                    .buttonClick(
                         interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
+                        wash = false,
                         onClick = onToggleDictLanguage,
                     )
                     .padding(horizontal = 10.dp),

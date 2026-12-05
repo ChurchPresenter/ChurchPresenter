@@ -1,5 +1,6 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -9,7 +10,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -205,7 +205,7 @@ private fun InterlinearVerseRow(
                     fontWeight = FontWeight.SemiBold,
                     color = AppTheme.colors.primary,
                     textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable {
+                    modifier = Modifier.linkClick {
                         onVerseClick(interlinearVerse.bookId, interlinearVerse.chapter, interlinearVerse.verseNumber)
                     },
                 )
