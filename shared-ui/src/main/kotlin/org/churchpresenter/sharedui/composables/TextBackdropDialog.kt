@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -208,7 +209,7 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
                         elevationPalette(),
                     )
                     .then(if (selected) Modifier.border(1.dp, accent, shape) else Modifier)
-                    .clickable { onModeChange(mode) }
+                    .rowClick { onModeChange(mode) }
                     .padding(vertical = MODE_BUTTON_PADDING),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,

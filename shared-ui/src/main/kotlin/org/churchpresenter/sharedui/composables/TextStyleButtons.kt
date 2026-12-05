@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -327,7 +327,7 @@ private fun StyleSegment(
                 .semantics { contentDescription = tooltip }
                 .raised(shape, fill, palette, pressed = pressed, hovered = hovered, lift = 2.dp)
                 .hoverable(interaction)
-                .clickable(interactionSource = interaction, indication = null) { onClick() },
+                .tabClick(interactionSource = interaction, wash = false) { onClick() },
             contentAlignment = Alignment.Center,
         ) {
             content(fill.ink)

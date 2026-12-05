@@ -1,10 +1,10 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -63,7 +63,7 @@ fun RecentChip(
         modifier = Modifier
             .height(height)
             .raised(shape, fill, palette, pressed = pressed, hovered = hovered, lift = 2.dp)
-            .clickable(interactionSource = interaction, indication = null, onClick = onOpen)
+            .chipClick(interactionSource = interaction, wash = false, onClick = onOpen)
             .padding(start = 12.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)

@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -8,7 +9,6 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -256,7 +256,7 @@ private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Uni
             .clip(ValueChipShape)
             .background(if (selected) scheme.primary.copy(alpha = chipAlpha) else Color.Transparent)
             .border(BorderStroke(1.dp, if (selected) scheme.primary else scheme.outlineVariant), ValueChipShape)
-            .clickable(onClick = onClick),
+            .chipClick(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(

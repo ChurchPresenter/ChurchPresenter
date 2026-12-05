@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -106,9 +106,9 @@ fun ToolbarKey(
             modifier = modifier
                 .size(buttonSize)
                 .keyboardFocusRing(shape)
-                .clickable(
+                .iconClick(
                     interactionSource = interaction,
-                    indication = null,
+                    wash = false,
                     enabled = enabled,
                     role = Role.Button,
                     onClick = onClick,

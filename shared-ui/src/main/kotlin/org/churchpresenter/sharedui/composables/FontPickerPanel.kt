@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -130,9 +130,9 @@ internal fun FontFamilyRow(
             .height(30.dp)
             .hoverable(interaction)
             .background(rowBackground(selected, highlighted), AppTheme.shapes.chip)
-            .clickable(
+            .rowClick(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = null,
+                wash = false,
                 onClick = onPick,
             )
             .padding(horizontal = 7.dp),

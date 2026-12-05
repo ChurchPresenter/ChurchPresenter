@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -57,7 +57,7 @@ fun PaneTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onC
                 if (selected) AppTheme.colors.primary else Color.Transparent,
                 AppTheme.shapes.tile,
             )
-            .clickable(onClick = onClick)
+            .tabClick(onClick = onClick)
             .padding(horizontal = 13.dp, vertical = 5.dp),
     )
 }

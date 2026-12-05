@@ -1,10 +1,10 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -118,7 +118,7 @@ private fun ContentChip(label: String, current: Boolean, modifier: Modifier, onC
             .clip(shape)
             .background(AppTheme.colors.secondaryContainer)
             .semantics { selected = current }
-            .clickable(role = Role.Button, onClick = onClick)
+            .chipClick(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {

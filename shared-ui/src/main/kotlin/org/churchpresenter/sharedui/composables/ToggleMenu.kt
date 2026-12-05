@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
@@ -138,10 +138,10 @@ fun ToggleMenuItem(
                 if (hovered && toggleEnabled) scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA) else Color.Transparent
             )
             .hoverable(interaction, enabled = toggleEnabled)
-            .toggleable(
+            .menuItemToggle(
                 value = checked,
                 interactionSource = interaction,
-                indication = null,
+                wash = false,
                 enabled = toggleEnabled,
                 role = Role.Checkbox,
                 onValueChange = onCheckedChange,

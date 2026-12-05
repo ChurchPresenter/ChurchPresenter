@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -179,10 +179,10 @@ private fun IconChoiceTrack(
                             }
                         )
                         .hoverable(interaction)
-                        .selectable(
+                        .tabSelect(
                             selected = isSelected,
                             interactionSource = interaction,
-                            indication = null,
+                            wash = false,
                             role = Role.Button,
                             onClick = { onSelect(choice.value) },
                         ),

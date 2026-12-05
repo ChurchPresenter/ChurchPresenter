@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.hosanna.composables.text.LocalTextStyle
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -10,7 +11,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -199,10 +199,10 @@ private fun <T> Segment(
                 }
             )
             .hoverable(interaction)
-            .selectable(
+            .tabSelect(
                 selected = isSelected,
                 interactionSource = interaction,
-                indication = null,
+                wash = false,
                 role = Role.RadioButton,
                 onClick = onClick
             )

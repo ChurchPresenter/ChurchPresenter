@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -384,9 +384,9 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
             modifier = Modifier
                 .height(24.dp)
                 .background(AppTheme.colors.primaryContainer, AppTheme.shapes.chip)
-                .clickable(
+                .rowClick(
                     interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
+                    wash = false,
                     onClick = onClearSearch,
                 )
                 .padding(horizontal = 11.dp),
