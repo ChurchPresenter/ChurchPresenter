@@ -161,34 +161,32 @@ internal fun DuplicateFinderState.DuplicateCompareWindow() {
         resizable = true,
         state = rememberDialogState(size = DpSize(900.dp, 700.dp))
     ) {
-        ConverterTheme {
-            Panel(modifier = Modifier.fillMaxSize()) {
-                Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-                    // Top bar: file selectors + delete buttons
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it },
-                            Modifier.weight(1f))
-                        CompareFileColumn(cg, Strings.right, compareRight, compareLeft, { compareRight = it },
-                            Modifier.weight(1f))
-                    }
+        Panel(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+                // Top bar: file selectors + delete buttons
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it },
+                        Modifier.weight(1f))
+                    CompareFileColumn(cg, Strings.right, compareRight, compareLeft, { compareRight = it },
+                        Modifier.weight(1f))
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                // Section summary
+                val leftSong = cg.songs.getOrNull(compareLeft)
+                val rightSong = cg.songs.getOrNull(compareRight)
+                if (leftSong != null && rightSong != null) {
+                    CompareSectionSummary(leftSong, rightSong)
 
                     Spacer(Modifier.height(8.dp))
-
-                    // Section summary
-                    val leftSong = cg.songs.getOrNull(compareLeft)
-                    val rightSong = cg.songs.getOrNull(compareRight)
-                    if (leftSong != null && rightSong != null) {
-                        CompareSectionSummary(leftSong, rightSong)
-
-                        Spacer(Modifier.height(8.dp))
-                        HorizontalDivider()
-                        Spacer(Modifier.height(4.dp))
-                        CompareDiff(leftSong, rightSong, Modifier.weight(1f))
-                    }
+                    HorizontalDivider()
+                    Spacer(Modifier.height(4.dp))
+                    CompareDiff(leftSong, rightSong, Modifier.weight(1f))
                 }
             }
         }

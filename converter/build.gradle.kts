@@ -40,6 +40,8 @@ dependencies {
     testImplementation(libs.compose.uiTestJunit4)
 }
 
+val THEME_TOKENS_TASK = "detektThemeTokens"
+
 detekt {
     // Whole source set in, `ui/**` back out again below.
     //
@@ -57,7 +59,7 @@ tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
     // The one carve-out: `ui/**` is Compose desktop written before this gate existed, and it is the
     // same shape `:composeApp` keeps in a baseline rather than gating. This module has no baseline,
     // so it is excluded here instead. Everything that parses a file is analysed, and is clean.
-    exclude("**/ui/**")
+    if (name != THEME_TOKENS_TASK) exclude("**/ui/**")
     reports {
         html.required.set(true)
         xml.required.set(false)
@@ -66,6 +68,18 @@ tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
         md.required.set(false)
     }
 }
+
+// The carve-out above is from the general gate, not from the theme: ui/** still has to take its
+// looks from :theme, so it gets a pass of its own that runs that one rule.
+val themeTokens = tasks.register<io.gitlab.arturbosch.detekt.Detekt>(THEME_TOKENS_TASK) {
+    description = "Runs ThemeTokensOnly over ui/**."
+    setSource(files("src/main/kotlin"))
+    include("**/ui/**")
+    config.setFrom(rootProject.file("config/detekt/theme-tokens-only.yml"))
+    buildUponDefaultConfig = false
+}
+
+tasks.named("detekt") { dependsOn(themeTokens) }
 
 // The converter ships inside the app, opened from its Help menu, and is not released on its own.
 // This is what `./gradlew :converter:run` starts it alone with, and what packages it by hand.

@@ -385,138 +385,136 @@ fun BulkRenameTab() {
             resizable = true,
             state = rememberDialogState(size = DpSize(900.dp, 700.dp))
         ) {
-            ConverterTheme {
-                Panel(modifier = Modifier.fillMaxSize()) {
-                    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-                        // File selectors + delete checkboxes
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            // Left
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(Strings.left, style = AppTheme.typography.captionSmall,
-                                    color = AppTheme.colors.onSurfaceVariant)
-                                Dropdown(
-                                    entries = cFiles.mapIndexed { idx, f ->
-                                        MenuEntry.Item(idx.toString(), "${f.parentFile.name}/${f.name}",
-                                            enabled = idx != renameCompareRight)
-                                    },
-                                    selectedKey = renameCompareLeft.takeIf { it in cFiles.indices }?.toString(),
-                                    onSelect = { renameCompareLeft = it.toInt() },
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                val leftFileR = cFiles.getOrNull(renameCompareLeft)
-                                val leftPath = leftFileR?.canonicalPath
-                                if (leftPath != null) {
-                                    val leftMarked = leftPath in renameMarkedForDelete
-                                    Row(verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.padding(top = 4.dp)) {
-                                        Checkbox(
-                                            checked = leftMarked,
-                                            onCheckedChange = { renameMarkedForDelete = if (leftMarked) renameMarkedForDelete - leftPath else renameMarkedForDelete + leftPath },
-                                            label = Strings.markForDeletion,
-                                            compact = true,
-                                        )
-                                        Spacer(Modifier.weight(1f))
-                                        StandardButton(
-                                            text = Strings.open,
-                                            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
-                                            onClick = { Desktop.getDesktop().open(leftFileR) },
-                                            hierarchy = ButtonHierarchy.Tertiary,
-                                            intent = ButtonIntent.Neutral,
-                                        )
-                                    }
-                                }
-                            }
-                            // Right
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(Strings.right, style = AppTheme.typography.captionSmall,
-                                    color = AppTheme.colors.onSurfaceVariant)
-                                Dropdown(
-                                    entries = cFiles.mapIndexed { idx, f ->
-                                        MenuEntry.Item(idx.toString(), "${f.parentFile.name}/${f.name}",
-                                            enabled = idx != renameCompareLeft)
-                                    },
-                                    selectedKey = renameCompareRight.takeIf { it in cFiles.indices }?.toString(),
-                                    onSelect = { renameCompareRight = it.toInt() },
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                val rightFileR = cFiles.getOrNull(renameCompareRight)
-                                val rightPath = rightFileR?.canonicalPath
-                                if (rightPath != null) {
-                                    val rightMarked = rightPath in renameMarkedForDelete
-                                    Row(verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.padding(top = 4.dp)) {
-                                        Checkbox(
-                                            checked = rightMarked,
-                                            onCheckedChange = { renameMarkedForDelete = if (rightMarked) renameMarkedForDelete - rightPath else renameMarkedForDelete + rightPath },
-                                            label = Strings.markForDeletion,
-                                            compact = true,
-                                        )
-                                        Spacer(Modifier.weight(1f))
-                                        StandardButton(
-                                            text = Strings.open,
-                                            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
-                                            onClick = { Desktop.getDesktop().open(rightFileR) },
-                                            hierarchy = ButtonHierarchy.Tertiary,
-                                            intent = ButtonIntent.Neutral,
-                                        )
-                                    }
+            Panel(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+                    // File selectors + delete checkboxes
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        // Left
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(Strings.left, style = AppTheme.typography.captionSmall,
+                                color = AppTheme.colors.onSurfaceVariant)
+                            Dropdown(
+                                entries = cFiles.mapIndexed { idx, f ->
+                                    MenuEntry.Item(idx.toString(), "${f.parentFile.name}/${f.name}",
+                                        enabled = idx != renameCompareRight)
+                                },
+                                selectedKey = renameCompareLeft.takeIf { it in cFiles.indices }?.toString(),
+                                onSelect = { renameCompareLeft = it.toInt() },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            val leftFileR = cFiles.getOrNull(renameCompareLeft)
+                            val leftPath = leftFileR?.canonicalPath
+                            if (leftPath != null) {
+                                val leftMarked = leftPath in renameMarkedForDelete
+                                Row(verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(top = 4.dp)) {
+                                    Checkbox(
+                                        checked = leftMarked,
+                                        onCheckedChange = { renameMarkedForDelete = if (leftMarked) renameMarkedForDelete - leftPath else renameMarkedForDelete + leftPath },
+                                        label = Strings.markForDeletion,
+                                        compact = true,
+                                    )
+                                    Spacer(Modifier.weight(1f))
+                                    StandardButton(
+                                        text = Strings.open,
+                                        icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
+                                        onClick = { Desktop.getDesktop().open(leftFileR) },
+                                        hierarchy = ButtonHierarchy.Tertiary,
+                                        intent = ButtonIntent.Neutral,
+                                    )
                                 }
                             }
                         }
+                        // Right
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(Strings.right, style = AppTheme.typography.captionSmall,
+                                color = AppTheme.colors.onSurfaceVariant)
+                            Dropdown(
+                                entries = cFiles.mapIndexed { idx, f ->
+                                    MenuEntry.Item(idx.toString(), "${f.parentFile.name}/${f.name}",
+                                        enabled = idx != renameCompareLeft)
+                                },
+                                selectedKey = renameCompareRight.takeIf { it in cFiles.indices }?.toString(),
+                                onSelect = { renameCompareRight = it.toInt() },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            val rightFileR = cFiles.getOrNull(renameCompareRight)
+                            val rightPath = rightFileR?.canonicalPath
+                            if (rightPath != null) {
+                                val rightMarked = rightPath in renameMarkedForDelete
+                                Row(verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(top = 4.dp)) {
+                                    Checkbox(
+                                        checked = rightMarked,
+                                        onCheckedChange = { renameMarkedForDelete = if (rightMarked) renameMarkedForDelete - rightPath else renameMarkedForDelete + rightPath },
+                                        label = Strings.markForDeletion,
+                                        compact = true,
+                                    )
+                                    Spacer(Modifier.weight(1f))
+                                    StandardButton(
+                                        text = Strings.open,
+                                        icon = rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew),
+                                        onClick = { Desktop.getDesktop().open(rightFileR) },
+                                        hierarchy = ButtonHierarchy.Tertiary,
+                                        intent = ButtonIntent.Neutral,
+                                    )
+                                }
+                            }
+                        }
+                    }
 
-                        Spacer(Modifier.height(8.dp))
-                        HorizontalDivider()
-                        Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(8.dp))
+                    HorizontalDivider()
+                    Spacer(Modifier.height(4.dp))
 
-                        // Side-by-side diff
-                        val leftContent = cSongs.getOrNull(renameCompareLeft) ?: ""
-                        val rightContent = cSongs.getOrNull(renameCompareRight) ?: ""
-                        val diffRows = computeSideBySide(leftContent.lines(), rightContent.lines())
-                        val diffScrollV = rememberScrollState()
-                        val monoStyle = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily)
-                        val addBg = AppTheme.colors.diffAddedFill
-                        val delBg = AppTheme.colors.diffRemovedFill
-                        val emptyBg = AppTheme.colors.surfaceContainerLow
-                        val gutterColor = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
-                        val dividerColor = AppTheme.colors.outlineVariant
+                    // Side-by-side diff
+                    val leftContent = cSongs.getOrNull(renameCompareLeft) ?: ""
+                    val rightContent = cSongs.getOrNull(renameCompareRight) ?: ""
+                    val diffRows = computeSideBySide(leftContent.lines(), rightContent.lines())
+                    val diffScrollV = rememberScrollState()
+                    val monoStyle = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily)
+                    val addBg = AppTheme.colors.diffAddedFill
+                    val delBg = AppTheme.colors.diffRemovedFill
+                    val emptyBg = AppTheme.colors.surfaceContainerLow
+                    val gutterColor = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
+                    val dividerColor = AppTheme.colors.outlineVariant
 
-                        Box(
-                            modifier = Modifier.weight(1f).fillMaxWidth()
-                                .clip(AppTheme.shapes.chip)
-                                .border(1.dp, dividerColor, AppTheme.shapes.chip)
-                                .background(AppTheme.colors.surfaceContainerLowest)
-                        ) {
-                            Column(modifier = Modifier.verticalScroll(diffScrollV)) {
-                                diffRows.forEach { row ->
-                                    Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-                                        val leftBgC = when {
-                                            row.leftText == null -> emptyBg
-                                            row.leftType == DiffType.DEL -> delBg
-                                            else -> Color.Transparent
-                                        }
-                                        val leftColor = if (row.leftType == DiffType.DEL) AppTheme.colors.diffRemovedInk else AppTheme.colors.onSurface
-                                        Row(modifier = Modifier.weight(1f).fillMaxHeight().background(leftBgC)
-                                            .padding(horizontal = 4.dp, vertical = 1.dp)) {
-                                            Text(row.leftNum?.toString()?.padStart(4) ?: "    ", style = monoStyle,
-                                                color = gutterColor, modifier = Modifier.width(36.dp))
-                                            Text(row.leftText ?: "", style = monoStyle, color = leftColor,
-                                                softWrap = false)
-                                        }
-                                        Box(Modifier.width(1.dp).fillMaxHeight().background(dividerColor))
-                                        val rightBgC = when {
-                                            row.rightText == null -> emptyBg
-                                            row.rightType == DiffType.ADD -> addBg
-                                            else -> Color.Transparent
-                                        }
-                                        val rightColor = if (row.rightType == DiffType.ADD) AppTheme.colors.diffAddedInk else AppTheme.colors.onSurface
-                                        Row(modifier = Modifier.weight(1f).fillMaxHeight().background(rightBgC)
-                                            .padding(horizontal = 4.dp, vertical = 1.dp)) {
-                                            Text(row.rightNum?.toString()?.padStart(4) ?: "    ", style = monoStyle,
-                                                color = gutterColor, modifier = Modifier.width(36.dp))
-                                            Text(row.rightText ?: "", style = monoStyle, color = rightColor,
-                                                softWrap = false)
-                                        }
+                    Box(
+                        modifier = Modifier.weight(1f).fillMaxWidth()
+                            .clip(AppTheme.shapes.chip)
+                            .border(1.dp, dividerColor, AppTheme.shapes.chip)
+                            .background(AppTheme.colors.surfaceContainerLowest)
+                    ) {
+                        Column(modifier = Modifier.verticalScroll(diffScrollV)) {
+                            diffRows.forEach { row ->
+                                Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                                    val leftBgC = when {
+                                        row.leftText == null -> emptyBg
+                                        row.leftType == DiffType.DEL -> delBg
+                                        else -> Color.Transparent
+                                    }
+                                    val leftColor = if (row.leftType == DiffType.DEL) AppTheme.colors.diffRemovedInk else AppTheme.colors.onSurface
+                                    Row(modifier = Modifier.weight(1f).fillMaxHeight().background(leftBgC)
+                                        .padding(horizontal = 4.dp, vertical = 1.dp)) {
+                                        Text(row.leftNum?.toString()?.padStart(4) ?: "    ", style = monoStyle,
+                                            color = gutterColor, modifier = Modifier.width(36.dp))
+                                        Text(row.leftText ?: "", style = monoStyle, color = leftColor,
+                                            softWrap = false)
+                                    }
+                                    Box(Modifier.width(1.dp).fillMaxHeight().background(dividerColor))
+                                    val rightBgC = when {
+                                        row.rightText == null -> emptyBg
+                                        row.rightType == DiffType.ADD -> addBg
+                                        else -> Color.Transparent
+                                    }
+                                    val rightColor = if (row.rightType == DiffType.ADD) AppTheme.colors.diffAddedInk else AppTheme.colors.onSurface
+                                    Row(modifier = Modifier.weight(1f).fillMaxHeight().background(rightBgC)
+                                        .padding(horizontal = 4.dp, vertical = 1.dp)) {
+                                        Text(row.rightNum?.toString()?.padStart(4) ?: "    ", style = monoStyle,
+                                            color = gutterColor, modifier = Modifier.width(36.dp))
+                                        Text(row.rightText ?: "", style = monoStyle, color = rightColor,
+                                            softWrap = false)
                                     }
                                 }
                             }
