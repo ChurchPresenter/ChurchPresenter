@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -294,7 +293,7 @@ internal fun WebTabScope.NavButtons() {
     )
     // Mobile / Desktop toggle
     Panel(
-        shape = AppShape(4.dp),
+        shape = AppTheme.shapes.tag,
         color = if (isMobileView) AppTheme.colors.tertiaryContainer
                 else AppTheme.colors.surfaceVariant,
         modifier = Modifier.clickable { onMobileToggle(!isMobileView) }

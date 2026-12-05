@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -81,7 +80,7 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
                     width = if (isLive) 2.dp else 1.dp,
                     color = if (isLive) AppTheme.colors.primary
                             else AppTheme.colors.outline,
-                    shape = AppShape(4.dp)
+                    shape = AppTheme.shapes.tag
                 )
         ) {
             if (isLive && !useInteractivePreview) {

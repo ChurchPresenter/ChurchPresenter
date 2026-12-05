@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -223,7 +222,7 @@ private fun WebTabScope.WebBookmarksBar() {
             .horizontalScroll(rememberScrollState())
             .background(
                 AppTheme.colors.surfaceVariant.copy(alpha = 0.3f),
-                AppShape(4.dp),
+                AppTheme.shapes.tag,
             )
             .padding(horizontal = 4.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -231,7 +230,7 @@ private fun WebTabScope.WebBookmarksBar() {
     ) {
         bookmarks.forEach { bookmark ->
             Panel(
-                shape = AppShape(4.dp),
+                shape = AppTheme.shapes.tag,
                 color = if (liveUrl == bookmark.url) AppTheme.colors.primaryContainer
                 else AppTheme.colors.surface,
                 modifier = Modifier.clickable { openBookmark(bookmark) }
@@ -268,7 +267,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Panel(
-            shape = AppShape(4.dp),
+            shape = AppTheme.shapes.tag,
             color = AppTheme.colors.error
         ) {
             Text(
@@ -287,7 +286,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
         )
         // Toggle between screenshot mirror and interactive preview
         Panel(
-            shape = AppShape(4.dp),
+            shape = AppTheme.shapes.tag,
             color = if (useInteractivePreview) AppTheme.colors.tertiaryContainer
                     else AppTheme.colors.surfaceVariant,
             modifier = Modifier.clickable { toggleInteractivePreview() }
