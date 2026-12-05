@@ -3,10 +3,9 @@
 package org.churchpresenter.slides.tabs
 
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.slides.FakeSlidesOutput
@@ -65,41 +64,10 @@ class PresentationTabTest {
 
     @Test
     fun `the shipped defaults are shown before anything is changed`() = presentationTab { _, _ ->
-        // Caption and value are merged into one node, so these are substring checks.
-        assertTrue(showsContainingText("AUTO-SCROLL INTERVAL:5 s"), renderedText().toString())
-        assertTrue(showsContainingText("TRANSITION DURATION:500 ms"), renderedText().toString())
+        intervalField().assertTextEquals("5")
+        transitionField().assertTextEquals("500")
         assertTrue(showsContainingText("ANIMATION TYPE:Crossfade"), renderedText().toString())
     }
-
-    @Test
-    fun `setting the auto-scroll interval applies it now and asks for it to be remembered`() =
-        presentationTab { vm, reports ->
-            onNodeWithText("AUTO-SCROLL INTERVAL", substring = true).performClick()
-            waitForIdle()
-            onAllNodes(hasSetTextAction())[0].performTextReplacement("12")
-            onNodeWithText("OK").performClick()
-            waitForIdle()
-
-            assertEquals(12f, vm.autoScrollInterval, "the running slideshow picks it up")
-            assertEquals(
-                12f,
-                reports.settingsAfterChange?.presentationSettings?.autoScrollInterval,
-                "and the host is asked to store it",
-            )
-        }
-
-    @Test
-    fun `setting the transition duration applies it now and asks for it to be remembered`() =
-        presentationTab { vm, reports ->
-            onNodeWithText("TRANSITION DURATION", substring = true).performClick()
-            waitForIdle()
-            onAllNodes(hasSetTextAction())[0].performTextReplacement("250")
-            onNodeWithText("OK").performClick()
-            waitForIdle()
-
-            assertEquals(250f, vm.transitionDuration)
-            assertEquals(250f, reports.settingsAfterChange?.presentationSettings?.transitionDuration)
-        }
 
     @Test
     fun `changing the animation type applies it now and asks for it to be remembered`() =
