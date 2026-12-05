@@ -121,11 +121,13 @@ internal fun ChipFrame(
     val pressed by interactionSource.collectIsPressedAsState()
     val focused by interactionSource.collectIsFocusedAsState()
     val colors = AppTheme.colors.chipColors(color, selected, buttonState(enabled, false, hovered, pressed, focused))
+    val pressedSinceFocus by rememberPressedSinceFocus(interactionSource)
+    val ring = colors.ring.takeUnless { pressedSinceFocus }
     val container by animateColorAsState(colors.container, tween(ChipDefaults.TRANSITION_MILLIS, easing = EaseOut))
     val shape = RoundedCornerShape(ChipDefaults.Radius)
     Row(
         modifier = modifier
-            .then(colors.ring?.let { Modifier.focusRing(it, ChipDefaults.Radius) } ?: Modifier)
+            .then(ring?.let { Modifier.focusRing(it, ChipDefaults.Radius) } ?: Modifier)
             .height(ChipDefaults.metrics(size).height)
             .background(container, shape)
             .border(ChipDefaults.Edge, colors.edge, shape)
