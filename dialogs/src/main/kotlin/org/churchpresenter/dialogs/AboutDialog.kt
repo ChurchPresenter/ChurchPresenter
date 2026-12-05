@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -250,7 +249,7 @@ private fun AppIconTile() {
     Box(
         modifier = Modifier
             .size(72.dp)
-            .clip(AppShape(18.dp))
+            .clip(AppTheme.shapes.hero)
             .background(
                 Brush.linearGradient(
                     listOf(

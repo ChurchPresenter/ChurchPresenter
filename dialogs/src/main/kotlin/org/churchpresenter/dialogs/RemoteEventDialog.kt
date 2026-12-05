@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -437,7 +436,7 @@ private fun RemoteEventHeader(
         Box(
             modifier = Modifier
                 .size(38.dp)
-                .clip(AppShape(10.dp))
+                .clip(AppTheme.shapes.card)
                 .background(typeAccent.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center
         ) {

@@ -39,8 +39,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.LiveToolPalette
 import org.churchpresenter.theme.LiveToolTint
 import org.churchpresenter.theme.LiveToolTints
-import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.shape.CornerSize
 
 /** The live tools, each with its own hue so Message, Props and Macros read as different things. */
 enum class LiveTool(private val tints: LiveToolTints) {
@@ -71,7 +69,7 @@ fun LiveToolChip(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .clip(AppShape(CornerSize(size * CHIP_ROUNDING)))
+            .clip(AppTheme.shapes.liveTool(size))
             .background(if (onAir) AppTheme.colors.error.copy(alpha = ON_AIR_CHIP_ALPHA) else tint.chip),
     ) {
         Image(
@@ -168,8 +166,6 @@ fun LiveActionButton(
     )
 }
 
-/** Rounded share of a chip's size its corners take, as in the design (26dp → 8dp). */
-private const val CHIP_ROUNDING = 0.31f
 private const val ON_AIR_CHIP_ALPHA = 0.16f
 
 /** Padding the body of a live tool dialog takes at its sides. */
