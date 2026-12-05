@@ -199,7 +199,7 @@ private fun WebTabScope.WebActionButtons(hasSecondaryDisplay: Boolean, hasWebCap
         Tooltip(text = addName) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_playlist_add),
-                contentDescription = addName,
+                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
                 onClick = { addToSchedule() },
                 modifier = Modifier.guideTarget(GuideTargets.WEB_ADD_TO_SCHEDULE),
                 enabled = urlInput.isNotBlank(),
@@ -214,7 +214,7 @@ private fun WebTabScope.WebActionButtons(hasSecondaryDisplay: Boolean, hasWebCap
     Tooltip(text = goLiveName, shortcut = goLiveKey) {
         IconButton(
             icon = Icons.Default.Tv,
-            contentDescription = goLiveName,
+            contentDescription = stringResource(Res.string.web_go_live),
             onClick = { goLive() },
             modifier = Modifier.guideTarget(GuideTargets.WEB_GO_LIVE),
             enabled = urlInput.isNotBlank() && hasSecondaryDisplay && hasWebCapableOutput,
