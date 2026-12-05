@@ -1,8 +1,8 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -101,7 +101,7 @@ internal fun DetectedVersion(label: String) {
             modifier = Modifier
                 .keyboardFocusRing(shape)
                 .clip(shape)
-                .clickable(role = Role.Button) { open = !open }
+                .chipClick(role = Role.Button) { open = !open }
                 .padding(horizontal = 4.dp),
         )
         if (open) {

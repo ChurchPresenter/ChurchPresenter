@@ -1,5 +1,7 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -7,7 +9,6 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,7 +62,7 @@ private fun SearchSubmitButton(onSubmit: () -> Unit) {
     Box(
         modifier = Modifier.size(42.dp)
             .raisedHover(AppTheme.shapes.card, elevationPalette().accent, elevationPalette())
-            .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
+            .iconClick(wash = false, interactionSource = remember { MutableInteractionSource() }) {
                 onSubmit()
             },
         contentAlignment = Alignment.Center
@@ -215,7 +216,7 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
         Box(
             modifier = modifier
                 .raisedHover(AppTheme.shapes.control, fill, palette, pressed = pressed, lift = 2.dp)
-                .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onCycle),
+                .chipClick(interactionSource = interaction, wash = false, role = Role.Button, onClick = onCycle),
             contentAlignment = Alignment.Center
         ) {
             Text(
