@@ -79,7 +79,7 @@ class AppPreviewDictionaryScreenshotTest {
         val deadline = System.currentTimeMillis() + RENDER_TIMEOUT_MS
         var seen: String? = null
         // The entries are parsed off the event thread, so waitForIdle can return before the row exists.
-        waitUntil(RENDER_TIMEOUT_MS) {
+        waitUntil(timeoutMillis = RENDER_TIMEOUT_MS) {
             onAllNodes(hasText("chêçêd", substring = true)).fetchSemanticsNodes().isNotEmpty()
         }
         onAllNodes(hasText("chêçêd", substring = true))[0].performClick()
