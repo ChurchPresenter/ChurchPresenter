@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.MusicNote
@@ -128,7 +127,7 @@ internal fun SongsStep(onOpenSettings: () -> Unit, onOpenConverter: () -> Unit) 
  */
 @Composable
 private fun ConverterCallout(onOpenConverter: () -> Unit) {
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -190,7 +189,7 @@ private fun ScreenAssignmentHint() {
         trailing = {
             Box(
                 modifier = Modifier
-                    .clip(AppShape(6.dp))
+                    .clip(AppTheme.shapes.chip)
                     .background(AppTheme.colors.primary)
                     .padding(horizontal = 10.dp, vertical = 3.dp),
             ) {
@@ -243,8 +242,8 @@ private fun MockColumn(label: String, value: String) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(AppShape(5.dp))
-                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp))
+                .clip(AppTheme.shapes.swatch)
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
                 .padding(horizontal = 7.dp, vertical = 4.dp),
         ) {
             Text(

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.OndemandVideo
@@ -106,7 +105,7 @@ internal fun VlcStep(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(10.dp))
+            .clip(AppTheme.shapes.card)
             .background(
                 if (vlcOk) AppTheme.colors.successContainer
                 else AppTheme.colors.errorContainer

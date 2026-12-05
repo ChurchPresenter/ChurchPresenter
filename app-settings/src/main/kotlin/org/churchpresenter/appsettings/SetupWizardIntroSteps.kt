@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Check
@@ -134,7 +133,7 @@ internal fun LanguageStep(selectedLanguage: Language, onLanguageSelected: (Langu
 /** A rounded selectable pill: filled with the accent when selected, subtle outline otherwise. */
 @Composable
 private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = AppShape(9.dp)
+    val shape = AppTheme.shapes.row
     Box(
         modifier = Modifier
             .clip(shape)
@@ -244,7 +243,7 @@ private fun ThemeSwatchCard(
     modifier: Modifier = Modifier,
 ) {
     val scheme = remember(mode) { colorSchemeFor(mode) }
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Column(
         modifier = modifier
             .clip(shape)
@@ -314,7 +313,7 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .clip(AppShape(14.dp))
+                .clip(AppTheme.shapes.feature)
                 .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
@@ -363,7 +362,7 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
 
 @Composable
 private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: Int, onClick: () -> Unit) {
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -378,7 +377,7 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(AppShape(9.dp))
+                .clip(AppTheme.shapes.row)
                 .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {

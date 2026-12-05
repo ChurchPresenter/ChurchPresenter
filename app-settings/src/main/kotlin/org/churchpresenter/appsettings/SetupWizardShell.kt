@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -57,7 +57,7 @@ import org.churchpresenter.theme.AppTheme
  */
 
 private val WIZARD_RAIL_WIDTH = 268.dp
-private val RAIL_ROW_SHAPE = AppShape(9.dp)
+private val RAIL_ROW_SHAPE = DefaultAppShapes.row
 private val PANEL_FOOTER_HEIGHT = 72.dp
 private val STEP_MARKER_SIZE = 26.dp
 private const val PENDING_ALPHA = 0.45f
@@ -279,7 +279,7 @@ internal fun WizardPanelHeader(
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .clip(AppShape(14.dp))
+                .clip(AppTheme.shapes.feature)
                 .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
@@ -306,7 +306,7 @@ internal fun WizardPanelHeader(
         if (instructionCount != null) {
             Box(
                 modifier = Modifier
-                    .clip(AppShape(6.dp))
+                    .clip(AppTheme.shapes.chip)
                     .background(AppTheme.colors.primary.copy(alpha = 0.16f))
                     .padding(horizontal = 9.dp, vertical = 4.dp),
             ) {
@@ -376,8 +376,8 @@ internal fun WizardMockPanel(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(9.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(9.dp))
+            .clip(AppTheme.shapes.row)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.row)
             .background(AppTheme.colors.surfaceContainer),
     ) {
         Row(

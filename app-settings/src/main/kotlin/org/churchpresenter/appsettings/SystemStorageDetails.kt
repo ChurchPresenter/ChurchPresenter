@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -344,7 +343,7 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(7.dp))
+            .clip(AppTheme.shapes.tile)
             .background(AppTheme.colors.warningContainer)
             .padding(horizontal = 9.dp, vertical = 5.dp),
         horizontalArrangement = Arrangement.spacedBy(9.dp),

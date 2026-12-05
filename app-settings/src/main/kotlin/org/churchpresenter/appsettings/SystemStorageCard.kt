@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -437,7 +436,7 @@ private fun StorageRow(
             Box(
                 modifier = Modifier
                     .size(28.dp)
-                    .clip(AppShape(8.dp))
+                    .clip(AppTheme.shapes.control)
                     .background(folder.tint.copy(alpha = ICON_TILE_ALPHA)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -506,9 +505,9 @@ private fun StoragePathField(path: String, status: DirStatus, modifier: Modifier
     Row(
         modifier = modifier
             .height(CONTROL_HEIGHT)
-            .clip(AppShape(8.dp))
+            .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.surfaceContainerLowest)
-            .border(1.dp, borderColor, AppShape(8.dp))
+            .border(1.dp, borderColor, AppTheme.shapes.control)
             .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
