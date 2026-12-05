@@ -155,7 +155,8 @@ private fun QATabScope.DisplayButtons() {
     Tooltip(text = remoteName) {
         IconButton(
             icon = Icons.Default.SettingsRemote,
-            contentDescription = remoteName,
+            // Written out, not remoteName: Wick's catalog reads a tagged control's label from its own call.
+            contentDescription = stringResource(Res.string.tooltip_qa_remote),
             onClick = { showRemoteDialog = true },
             modifier = Modifier.guideTarget(GuideTargets.QA_REMOTE),
         )
