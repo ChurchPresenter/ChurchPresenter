@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -353,7 +354,8 @@ private fun LyricsActionBar(
                 hint = stringResource(Res.string.song_language_panel_hint),
                 onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
             ),
-            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp),
+            // As tall as the 34dp buttons beside it.
+            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
         )
 
         if (currentSong != null) {
