@@ -28,6 +28,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -146,6 +149,7 @@ internal fun QuestionRow(
                 SubmitterText(question, Modifier.weight(1f))
             } else {
                 Spacer(Modifier.width(12.dp))
+                EditField(state, Modifier.weight(1f).padding(end = 8.dp))
             }
 
             if (!isHistory) {
@@ -155,10 +159,6 @@ internal fun QuestionRow(
                     DeleteControl(state, onDelete)
                 }
             }
-        }
-
-        if (state.editing) {
-            EditField(state)
         }
     }
 }
@@ -313,11 +313,13 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
 
 /** The question's text, being edited in place. */
 @Composable
-private fun EditField(state: QuestionRowState) {
+private fun EditField(state: QuestionRowState, modifier: Modifier) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
     TextField(
         value = state.editText,
         onValueChange = { state.editText = it },
-        modifier = Modifier.fillMaxWidth().padding(start = 50.dp, top = 4.dp).tabMovesFocus(),
+        modifier = modifier.focusRequester(focus).tabMovesFocus(),
         placeholder = stringResource(Res.string.qa_edit_question_hint),
         multiline = true,
         compact = true,
