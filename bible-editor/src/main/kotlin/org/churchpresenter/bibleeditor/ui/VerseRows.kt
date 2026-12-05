@@ -1,10 +1,10 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -265,7 +265,7 @@ private fun VerseTag(row: ChapterRow.Verse, now: Long, onClick: () -> Unit) {
     val tip = stringResource(Res.string.bible_editor_see_history)
     Row(
         Modifier.padding(top = 6.dp).clip(AppTheme.shapes.xs)
-            .clickable(role = Role.Button, onClickLabel = tip, onClick = onClick),
+            .buttonClick(role = Role.Button, onClickLabel = tip, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {

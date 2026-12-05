@@ -1,7 +1,9 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -13,7 +15,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -131,7 +132,7 @@ internal fun EditorButton(
             .background(fill)
             .background(if (hovered && enabled && tone != ButtonTone.QUIET) colors.hover else Color.Transparent)
             .hoverable(interaction)
-            .clickable(enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null) {
+            .buttonClick(enabled = enabled, role = Role.Button, interactionSource = interaction, wash = false) {
                 onClick()
             }
             .padding(contentPadding),
@@ -171,8 +172,8 @@ internal fun EditorIconButton(
             .clip(shape)
             .background(if (hovered) colors.hover else Color.Transparent)
             .hoverable(interaction, enabled)
-            .clickable(
-                enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null,
+            .iconClick(
+                enabled = enabled, role = Role.Button, interactionSource = interaction, wash = false,
                 onClick = onClick,
             )
             .semantics { contentDescription = description },
@@ -227,7 +228,7 @@ internal fun SegmentTrack(
                     .height(28.dp)
                     .clip(shape)
                     .background(if (on) colors.raise else Color.Transparent)
-                    .selectable(selected = on, role = Role.Tab) { onSelect(index) },
+                    .tabSelect(selected = on, role = Role.Tab) { onSelect(index) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

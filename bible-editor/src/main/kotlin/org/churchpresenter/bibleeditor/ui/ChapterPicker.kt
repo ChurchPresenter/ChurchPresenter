@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.VerticalScrollbar
@@ -124,7 +125,7 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
     Row(
         Modifier.keyboardFocusRing(shape).height(28.dp).clip(shape)
             .background(if (open) colors.hover else Color.Transparent)
-            .clickable(role = Role.Button, onClick = onClick)
+            .buttonClick(role = Role.Button, onClick = onClick)
             .padding(start = 10.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),

@@ -1,10 +1,10 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.bibleedits.EditEntry
 import org.churchpresenter.bibleedits.kind
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -171,7 +171,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
             }
             Text(
                 "$place$bibleTag",
-                Modifier.clip(AppTheme.shapes.xs).clickable(
+                Modifier.clip(AppTheme.shapes.xs).rowClick(
                     role = Role.Button, onClickLabel = stringResource(Res.string.bible_editor_go_to_verse),
                 ) { state.goTo(entry.bible, entry.book, entry.chapter, entry.verse.takeIf { it > 0 }) },
                 fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold, color = colors.ink,
