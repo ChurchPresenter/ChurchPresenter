@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.top
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -192,14 +192,14 @@ internal fun TopItemsChart(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(6.dp)
-                            .clip(AppShape(3.dp))
+                            .clip(AppTheme.shapes.badge)
                             .background(trackColor)
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(fraction = value.toFloat() / maxValue)
-                                .clip(AppShape(3.dp))
+                                .clip(AppTheme.shapes.badge)
                                 .background(barBrush)
                         )
                     }
@@ -226,7 +226,7 @@ private fun ActivityBarChart(
     val labelColor = AppTheme.colors.onSurfaceVariant
     val songsLabel = stringResource(Res.string.obs_mode_songs)
     val versesLabel = stringResource(Res.string.ccli_legend_bible)
-    val barCorner = AppShape(topStart = 4.dp, topEnd = 4.dp)
+    val barCorner = AppTheme.shapes.tag.top()
     // Lighter at the top, fading down to the series color.
     val songBrush = Brush.verticalGradient(listOf(lerp(songColor, AppTheme.colors.shine, 0.3f), songColor))
     val verseBrush = Brush.verticalGradient(listOf(lerp(verseColor, AppTheme.colors.shine, 0.3f), verseColor))
@@ -323,8 +323,8 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
     Column(
         modifier = Modifier
             .weight(1f)
-            .background(color.copy(alpha = 0.10f), AppShape(10.dp))
-            .border(1.dp, color.copy(alpha = 0.35f), AppShape(10.dp))
+            .background(color.copy(alpha = 0.10f), AppTheme.shapes.card)
+            .border(1.dp, color.copy(alpha = 0.35f), AppTheme.shapes.card)
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Text(
@@ -346,7 +346,7 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
 
 @Composable
 private fun LegendDot(color: Color) {
-    Box(modifier = Modifier.size(10.dp).background(color, AppShape(2.dp)))
+    Box(modifier = Modifier.size(10.dp).background(color, AppTheme.shapes.mark))
 }
 
 private const val AXIS_TICK_COUNT = 4
