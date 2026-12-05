@@ -6,6 +6,8 @@
 
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -353,7 +355,7 @@ private fun SongListScope.SongSearchBar() {
             modifier = Modifier
                 .size(42.dp)
                 .raisedHover(AppTheme.shapes.control, elevationPalette().accent, elevationPalette())
-                .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
+                .iconClick(wash = false, interactionSource = remember { MutableInteractionSource() }) {
                     val now = System.currentTimeMillis()
                     if (now - rebuildClickTime > SONG_LIST_REBUILD_CLICK_WINDOW_MS) rebuildClickCount = 0
                     rebuildClickCount++
@@ -517,7 +519,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable {
+            .rowClick {
                 onSelectSongByDetails(
                     song.number.toIntOrNull() ?: 0,
                     song.title,

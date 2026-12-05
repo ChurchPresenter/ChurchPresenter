@@ -1,5 +1,6 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -98,7 +99,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
             modifier = Modifier.size(22.dp, 20.dp)
                 .keyboardFocusRing(TagShape)
                 .clip(TagShape)
-                .clickable(onClick = onEdit),
+                .iconClick(onClick = onEdit),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

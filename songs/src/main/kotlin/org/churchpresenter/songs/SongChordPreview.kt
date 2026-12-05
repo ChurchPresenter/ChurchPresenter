@@ -1,5 +1,7 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.presenter.ChordLine
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -11,7 +13,6 @@ import org.churchpresenter.sharedui.composables.ZoneLabel
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -351,7 +352,7 @@ private fun PreviewHeader(
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)
-                    .clickable(onClick = onTransposeReset)
+                    .linkClick(onClick = onTransposeReset)
                     .padding(horizontal = 10.dp, vertical = 5.dp),
             )
         }
@@ -429,7 +430,7 @@ private fun StepButton(action: StepAction, accent: Color) {
             modifier = Modifier
                 .size(width = 22.dp, height = 20.dp)
                 .background(accent.copy(alpha = 0.16f), AppTheme.shapes.swatch)
-                .clickable(onClick = action.onClick),
+                .iconClick(onClick = action.onClick),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

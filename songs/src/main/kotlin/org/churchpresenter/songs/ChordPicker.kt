@@ -1,5 +1,6 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.sharedui.composables.ZoneLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -155,7 +156,7 @@ internal fun ChordChip(text: String, highlighted: Boolean, onClick: () -> Unit) 
                 if (highlighted) primary.copy(alpha = 0.5f) else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.tile,
             )
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 5.dp),
     )
 }
