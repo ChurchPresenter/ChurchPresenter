@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.lottiegen.band.ownColorField
 import org.churchpresenter.lottiegen.ui.components.colorHex
 import org.churchpresenter.lottiegen.ui.components.hexColor
 import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
@@ -143,7 +144,10 @@ internal fun InlineSlider(
 /** A colour control: the host's own field when the generator is inside the app, [OwnColorField] otherwise. */
 @Composable
 internal fun HexField(label: String, color: String, onColorChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    LocalBandColorField.current(label, color, onColorChange, modifier.width(HEX_FIELD_WIDTH))
+    val field = LocalBandColorField.current
+    // The generator's own field carries a swatch and a picker button as well as the hex, so it needs more room.
+    val width = if (field === ownColorField) OWN_COLOR_FIELD_WIDTH else HEX_FIELD_WIDTH
+    field(label, color, onColorChange, modifier.width(width))
 }
 
 /** The generator's own color field, for the standalone window, where no host lends one. */
@@ -159,6 +163,7 @@ internal fun OwnColorField(label: String, color: String, onColorChange: (String)
 }
 
 internal val HEX_FIELD_WIDTH = 128.dp
+private val OWN_COLOR_FIELD_WIDTH = 168.dp
 
 /** A check with its label, the full width of the pane. */
 @Composable

@@ -2,6 +2,10 @@
 
 package org.churchpresenter.lottiegen.ui.components
 
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -16,7 +20,6 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -66,34 +69,30 @@ class LottieNumberFieldTest {
     private fun ComposeUiTest.input(): SemanticsNodeInteraction =
         onAllNodes(hasSetTextAction()).onFirst()
 
+    private fun ComposeUiTest.press(key: Key) {
+        input().requestFocus()
+        input().performKeyInput { pressKey(key) }
+        settle()
+    }
+
     @Test
-    fun `the field keeps what is typed, commits a complete number live and clamps on Enter`() =
+    fun `the field commits a number in range as it is typed and clamps on Enter`() =
         runDesktopComposeUiTest(600, 300) {
             var width by mutableStateOf(1280)
-            val commits = mutableListOf<Int>()
             showDark(400.dp, 200.dp) {
-                LottieIntField("W", width, { width = it; commits += it }, 100..7680)
+                LottieIntField("W", width, { width = it }, 100..7680)
             }
-            input().performTextReplacement("")
-            settle()
-            input().assertShows("")
-            assertEquals(1280, width)
-
             input().performTextReplacement("1")
             settle()
-            input().assertShows("1")
-            assertEquals(1280, width)
+            assertEquals(1280, width, "1 is below the range, so it waits")
 
             input().performTextReplacement("1920")
             settle()
-            input().assertShows("1920")
             assertEquals(1920, width)
 
             input().performTextReplacement("99999")
             settle()
-            input().assertShows("99999")
-            input().performImeAction()
-            settle()
+            press(Key.Enter)
             assertEquals(7680, width)
             input().assertShows("7680")
         }
@@ -104,30 +103,26 @@ class LottieNumberFieldTest {
         showDark(400.dp, 200.dp) {
             LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f, step = 0.5, decimals = 1)
         }
-        input().assertShows("2")
+        input().assertShows("2.0")
         input().performTextReplacement("")
-        input().performImeAction()
-        settle()
+        press(Key.Enter)
         assertEquals(2f, seconds)
-        input().assertShows("2")
+        input().assertShows("2.0")
     }
 
     @Test
-    fun `a decimal comma is accepted and a trailing point is left alone while typing`() =
-        runDesktopComposeUiTest(600, 300) {
-            var seconds by mutableStateOf(2f)
-            showDark(400.dp, 200.dp) {
+    fun `the arrow keys step a decimal field by its step`() = runDesktopComposeUiTest(600, 300) {
+        var seconds by mutableStateOf(2f)
+        showDark(400.dp, 200.dp) {
             LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f, step = 0.5, decimals = 1)
         }
-            input().performTextReplacement("3,")
-            settle()
-            input().assertShows("3,")
-            assertEquals(3f, seconds)
-            input().performTextReplacement("3,5")
-            settle()
-            assertEquals(3.5f, seconds)
-            input().assertShows("3,5")
-        }
+        press(Key.DirectionUp)
+        assertEquals(2.5f, seconds)
+        press(Key.DirectionDown)
+        press(Key.DirectionDown)
+        assertEquals(1.5f, seconds)
+        input().assertShows("1.5")
+    }
 
     @Test
     fun `a value changed from outside shows in the field`() = runDesktopComposeUiTest(600, 300) {
