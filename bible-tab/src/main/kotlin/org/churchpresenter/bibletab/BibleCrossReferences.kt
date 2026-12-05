@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -233,7 +232,7 @@ internal fun CrossRefActionButton(
     Tooltip(text = tooltipText) {
         Box(
             modifier = Modifier.size(22.dp)
-                .clip(AppShape(6.dp))
+                .clip(AppTheme.shapes.chip)
                 .initialPassClickable(onClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -391,7 +390,7 @@ internal fun CrossReferencePopover(
         properties = PopupProperties(focusable = true),
     ) {
         Panel(
-            shape = AppShape(12.dp),
+            shape = AppTheme.shapes.panel,
             color = AppTheme.colors.surface,
             tonalElevation = 6.dp,
             shadowElevation = 16.dp,
@@ -473,12 +472,12 @@ internal fun CrossRefChip(
                 .height(19.dp)
                 .background(
                     if (active) AppTheme.colors.primaryContainer else Color.Transparent,
-                    AppShape(10.dp),
+                    AppTheme.shapes.card,
                 )
                 .border(
                     1.dp,
                     if (active) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
-                    AppShape(10.dp),
+                    AppTheme.shapes.card,
                 )
                 .initialPassClickable(onClick)
                 .padding(horizontal = 6.dp),

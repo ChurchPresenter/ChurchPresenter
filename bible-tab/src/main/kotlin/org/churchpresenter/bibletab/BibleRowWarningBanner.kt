@@ -28,7 +28,6 @@ import org.churchpresenter.strings.generated.resources.bible_row_warning_more
 import org.churchpresenter.strings.generated.resources.bible_row_warning_never
 import org.churchpresenter.strings.generated.resources.bible_row_warning_show
 import org.churchpresenter.strings.generated.resources.bible_row_warning_title
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -56,7 +55,7 @@ internal fun BibleRowWarningBanner(
         modifier = modifier,
         color = AppTheme.colors.tertiaryContainer,
         contentColor = AppTheme.colors.onTertiaryContainer,
-        shape = AppShape(8.dp),
+        shape = AppTheme.shapes.control,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

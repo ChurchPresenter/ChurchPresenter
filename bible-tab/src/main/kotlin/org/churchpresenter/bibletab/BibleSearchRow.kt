@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -61,7 +60,7 @@ import org.churchpresenter.theme.AppTheme
 private fun SearchSubmitButton(onSubmit: () -> Unit) {
     Box(
         modifier = Modifier.size(42.dp)
-            .raisedHover(AppShape(10.dp), elevationPalette().accent, elevationPalette())
+            .raisedHover(AppTheme.shapes.card, elevationPalette().accent, elevationPalette())
             .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
                 onSubmit()
             },
@@ -215,7 +214,7 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
         val pressed by interaction.collectIsPressedAsState()
         Box(
             modifier = modifier
-                .raisedHover(AppShape(8.dp), fill, palette, pressed = pressed, lift = 2.dp)
+                .raisedHover(AppTheme.shapes.control, fill, palette, pressed = pressed, lift = 2.dp)
                 .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onCycle),
             contentAlignment = Alignment.Center
         ) {
