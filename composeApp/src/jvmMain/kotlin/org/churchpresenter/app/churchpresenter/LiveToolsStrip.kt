@@ -1,8 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -105,7 +105,7 @@ internal fun LiveToolButton(
                 .clip(BUTTON_SHAPE)
                 .background(background)
                 .hoverable(interaction)
-                .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+                .buttonClick(interactionSource = interaction, wash = false, role = Role.Button, onClick = onClick)
                 .semantics {
                     contentDescription = label
                     if (selected != null) this.selected = on
