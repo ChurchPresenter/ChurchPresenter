@@ -4,13 +4,9 @@ package org.churchpresenter.canvas
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.utils.Utils
 import kotlin.test.Test
@@ -20,14 +16,10 @@ import kotlin.test.assertTrue
 /**
  * The Text source: the text itself, its font, size, colour, alignment, spacing, curve and background.
  *
- * Two things here are not like the rest of the panel. The **transparent-background checkbox** is not
- * a boolean in the model at all — it is derived from whether `backgroundColor` reads `#00000000`, and
- * ticking it writes that sentinel while unticking writes opaque black. So both the flag's effect on
- * the model *and* the colour field it hides are asserted together; neither alone would catch the
- * sentinel being written in the wrong case. The **alignment buttons** carry no text, no content
- * description and no selected-state semantics — the panel signals the current choice with colour
- * only — so what each one stores is asserted from the model, and the button is located by its ordinal
- * in the group (right, centre, left; bottom, middle, top — each group is laid out in that order).
+ * The background's None is not a value of its own in the model: it is the `#00000000` sentinel, so
+ * choosing None writes that sentinel and a stored sentinel reads as None. The alignment buttons are
+ * located by the name a screen reader hears ("Align Left"), and what each stores is asserted from the
+ * model.
  *
  * Known gap: the "Edit in larger window" link opens a `DialogWindow`, a real AWT window, which throws
  * `HeadlessException` under the suite's headless JVM. The link is asserted to be on screen; it is
@@ -45,12 +37,12 @@ class SourcePropertiesTextTest {
 
     /** Ordinals within the panel's six alignment buttons, in the order the group lays them out. */
     private object Align {
-        const val RIGHT = 0
-        const val CENTER = 1
-        const val LEFT = 2
-        const val BOTTOM = 3
-        const val MIDDLE = 4
-        const val TOP = 5
+        const val RIGHT = "Align Right"
+        const val CENTER = "Align Center"
+        const val LEFT = "Align Left"
+        const val BOTTOM = "Align Bottom"
+        const val MIDDLE = "Align Middle"
+        const val TOP = "Align Top"
         const val COUNT = 6
     }
 
@@ -59,23 +51,22 @@ class SourcePropertiesTextTest {
     @Test
     fun `the section is headed and every control captioned`() = sourcePanel(Fixture.text()) { _ ->
         listOf(
-            "TEXT", "Edit in larger window", "Letter Spacing", "Curve", "FONT", "FONT SIZE",
-            "Horizontal", "Vertical", "FONT COLOR", "Transparent background",
+            "TEXT", "Edit in larger window", "Letter Spacing", "Curve", "FONT SIZE", "BACKGROUND",
         ).forEach { caption ->
             onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the text panel")
         }
+        assertEquals(2, countOf("FONT"), "the font dropdown and the font colour are both captioned FONT")
         // The section heading and this source's own default content are both the word "Text".
         assertEquals(2, countOf(Label.TEXT), "the section must be headed, above a box holding \"Text\"")
     }
 
     @Test
-    fun `the text panel adds four fields and one checkbox to the header`() = sourcePanel(Fixture.text()) { _ ->
-        // A transparent background — the default — hides the background colour field, so this is the
-        // panel at its smallest: the text box, the two sliders' inputs and the font size.
-        textFields().assertCountEquals(10)
-        checkboxes().assertCountEquals(1)
+    fun `the text panel adds six fields and no checkbox to the header`() = sourcePanel(Fixture.text()) { _ ->
+        // The text box, the two sliders' inputs, the font size, and the font and background colours.
+        textFields().assertCountEquals(12)
+        checkboxes().assertCountEquals(0)
         // The four style buttons are checkboxes, so this counts the alignment ones.
-        roleButtons().assertCountEquals(Align.COUNT)
+        alignButtons().assertCountEquals(Align.COUNT)
         listOf("Bold", "Italic", "Underline", "Strikethrough").forEach {
             assertEquals(1, countNamed(it), "\"$it\" must be the text panel's own style button")
         }
@@ -182,40 +173,35 @@ class SourcePropertiesTextTest {
     // ── Background ────────────────────────────────────────────────────────────
 
     @Test
-    fun `a transparent background is what the box shows out of the box`() = sourcePanel(Fixture.text()) { _ ->
-        checkboxes()[0].assertIsOn()
-        assertEquals(0, countOf("BG COLOR"), "and no background colour field is offered")
+    fun `no background is what the box shows out of the box`() = sourcePanel(Fixture.text()) { _ ->
+        assertFieldShows("None", "the background field")
     }
 
     @Test
-    fun `unticking transparency writes opaque black and reveals the colour field`() =
+    fun `picking a background colour replaces the sentinel`() =
         sourcePanel(Fixture.text()) { get ->
-            toggleCheckbox(0)
+            recolor(fromHex = "None", toHex = "#000000")
 
             assertEquals(
                 "#000000", (get() as SceneSource.TextSource).backgroundColor,
-                "unticking the box replaces the transparent sentinel with opaque black",
+                "a colour replaces the transparent sentinel",
             )
-            checkboxes()[0].assertIsOff()
-            onNodeWithText("BG COLOR").assertExists("and the background colour field appears with it")
         }
 
     @Test
-    fun `ticking transparency writes the sentinel and hides the colour field again`() {
+    fun `choosing None writes the sentinel`() {
         sourcePanel(Fixture.text().copy(backgroundColor = "#123456")) { get ->
-            checkboxes()[0].assertIsOff()
-            toggleCheckbox(0)
+            clearColor(fromHex = "#123456")
 
             assertEquals("#00000000", (get() as SceneSource.TextSource).backgroundColor)
-            checkboxes()[0].assertIsOn()
-            assertEquals(0, countOf("BG COLOR"), "the background colour field goes with it")
+            assertFieldShows("None", "the background field")
         }
     }
 
     @Test
     fun `the sentinel is recognised whatever case it was stored in`() {
         sourcePanel(Fixture.text().copy(backgroundColor = "#00000000".lowercase())) { _ ->
-            checkboxes()[0].assertIsOn()
+            assertFieldShows("None", "the background field")
         }
     }
 
@@ -235,12 +221,12 @@ class SourcePropertiesTextTest {
     @Test
     fun `the panel offers three horizontal and three vertical alignment buttons`() =
         sourcePanel(Fixture.text()) { _ ->
-            roleButtons().assertCountEquals(Align.COUNT)
+            alignButtons().assertCountEquals(Align.COUNT)
         }
 
     @Test
     fun `aligning left stores left`() = sourcePanel(Fixture.text()) { get ->
-        roleButtons()[Align.LEFT].performScrollTo().performClick()
+        clickAlign(Align.LEFT)
         waitForIdle()
 
         assertEquals("left", (get() as SceneSource.TextSource).horizontalAlignment)
@@ -249,7 +235,7 @@ class SourcePropertiesTextTest {
 
     @Test
     fun `aligning right stores right`() = sourcePanel(Fixture.text()) { get ->
-        roleButtons()[Align.RIGHT].performScrollTo().performClick()
+        clickAlign(Align.RIGHT)
         waitForIdle()
 
         assertEquals("right", (get() as SceneSource.TextSource).horizontalAlignment)
@@ -258,7 +244,7 @@ class SourcePropertiesTextTest {
     @Test
     fun `aligning centre stores center`() {
         sourcePanel(Fixture.text().copy(horizontalAlignment = "left")) { get ->
-            roleButtons()[Align.CENTER].performScrollTo().performClick()
+            clickAlign(Align.CENTER)
             waitForIdle()
 
             assertEquals("center", (get() as SceneSource.TextSource).horizontalAlignment)
@@ -267,7 +253,7 @@ class SourcePropertiesTextTest {
 
     @Test
     fun `aligning to the top stores top`() = sourcePanel(Fixture.text()) { get ->
-        roleButtons()[Align.TOP].performScrollTo().performClick()
+        clickAlign(Align.TOP)
         waitForIdle()
 
         assertEquals("top", (get() as SceneSource.TextSource).verticalAlignment)
@@ -276,7 +262,7 @@ class SourcePropertiesTextTest {
 
     @Test
     fun `aligning to the bottom stores bottom`() = sourcePanel(Fixture.text()) { get ->
-        roleButtons()[Align.BOTTOM].performScrollTo().performClick()
+        clickAlign(Align.BOTTOM)
         waitForIdle()
 
         assertEquals("bottom", (get() as SceneSource.TextSource).verticalAlignment)
@@ -285,7 +271,7 @@ class SourcePropertiesTextTest {
     @Test
     fun `aligning to the middle stores center`() {
         sourcePanel(Fixture.text().copy(verticalAlignment = "top")) { get ->
-            roleButtons()[Align.MIDDLE].performScrollTo().performClick()
+            clickAlign(Align.MIDDLE)
             waitForIdle()
 
             assertEquals("center", (get() as SceneSource.TextSource).verticalAlignment)

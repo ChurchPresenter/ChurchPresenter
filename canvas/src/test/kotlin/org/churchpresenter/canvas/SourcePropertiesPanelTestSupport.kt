@@ -40,6 +40,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
@@ -242,7 +243,7 @@ internal fun ComposeUiTest.fieldShowing(value: String): SemanticsNodeInteraction
     onNode(hasSetTextAction() and hasText(value))
 
 /** The style faces, which are toggles too but not the panel's checkboxes. */
-private val STYLE_FACES = listOf("Bold", "Italic", "Underline", "Strikethrough", "Shadow")
+private val STYLE_FACES = listOf("Bold", "Italic", "Underline", "Strikethrough", "Shadow", "Outline")
 
 /** Every checkbox on the panel, in composition order — not the B/I/U/S faces. */
 internal fun ComposeUiTest.checkboxes(): SemanticsNodeInteractionCollection =
@@ -257,7 +258,24 @@ internal fun ComposeUiTest.checkboxes(): SemanticsNodeInteractionCollection =
  * content description of their own, so this is the only handle on them.
  */
 internal fun ComposeUiTest.roleButtons(): SemanticsNodeInteractionCollection =
-    onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+    onAllNodes(
+        FIELD_CHROME.fold(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)) { matcher, name ->
+            matcher and !hasContentDescription(name, substring = true)
+        },
+    )
+
+/** The buttons a field carries inside itself: a number field's arrows, a colour field's swatch and palette. */
+private val FIELD_CHROME = listOf("Increase ", "Decrease ", "Choose Color", "Outline options")
+
+/** The six alignment segments, Left to Right then Top to Bottom. */
+internal fun ComposeUiTest.alignButtons(): SemanticsNodeInteractionCollection =
+    onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+
+/** Clicks the alignment segment named [name], e.g. "Align Left". */
+internal fun ComposeUiTest.clickAlign(name: String) {
+    onNodeWithContentDescription(name).performScrollTo().performClick()
+    waitForIdle()
+}
 
 /** A labelled button, e.g. `button("Insert Verse")`. */
 internal fun ComposeUiTest.button(label: String): SemanticsNodeInteraction =
@@ -291,12 +309,9 @@ internal fun ComposeUiTest.commitField(ordinal: Int, to: String) {
     val field = textFields()[ordinal].performScrollTo()
     field.performTextReplacement(to)
     // A kit number field commits on Enter; the other fields on their Done action.
+    field.performKeyInput { pressKey(Key.Enter) }
     val ime = field.fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction)
-    if (ime == null || ime == ImeAction.Default) {
-        field.performKeyInput { pressKey(Key.Enter) }
-    } else {
-        field.performImeAction()
-    }
+    if (ime != null && ime != ImeAction.Default) field.performImeAction()
     waitForIdle()
 }
 
@@ -320,6 +335,19 @@ internal fun ComposeUiTest.clickStyleButton(name: String, index: Int = 0) {
 /** How many controls are named [name] — the style faces, which carry a name rather than text. */
 internal fun ComposeUiTest.countNamed(name: String): Int =
     onAllNodesWithContentDescription(name).fetchSemanticsNodes(atLeastOneRootRequired = false).size
+
+/**
+ * Clears the colour field showing [fromHex] to None. The field takes None when it loses focus, so
+ * focus is moved to the Name field afterwards.
+ */
+internal fun ComposeUiTest.clearColor(fromHex: String) {
+    onAllNodes(hasSetTextAction() and hasText(fromHex, ignoreCase = true))[0]
+        .performScrollTo()
+        .performTextReplacement("None")
+    waitForIdle()
+    textFields()[0].requestFocus()
+    waitForIdle()
+}
 
 /** Clicks the checkbox at [ordinal], scrolling it into view first. */
 internal fun ComposeUiTest.toggleCheckbox(ordinal: Int) {

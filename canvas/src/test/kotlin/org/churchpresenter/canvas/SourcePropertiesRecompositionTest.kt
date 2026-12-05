@@ -2,9 +2,11 @@
 
 package org.churchpresenter.canvas
 
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onNodeWithText
@@ -77,17 +79,17 @@ class SourcePropertiesRecompositionTest {
 
     @Test
     fun `a half-typed position survives a redraw uncommitted`() {
-        // The float fields hold what is typed locally until Done or focus loss. A redraw in between
-        // must not throw that away — nor commit it early.
+        // A position past the canvas's reach is held as typed until Enter or focus loss. A redraw in
+        // between must not throw that away — nor commit it early.
         redrawablePanel(Fixture.text()) { get, redraw ->
-            typeField(1, "0.42")
+            typeField(1, "99999")
 
             redraw()
 
-            assertFieldShows("0.42", "the X field, still holding what was typed")
+            assertFieldShows("99999", "the X field, still holding what was typed")
             assertEquals(
                 SourceTransform(), get().transform,
-                "and still uncommitted — a redraw is not a Done",
+                "and still uncommitted — a redraw is not an Enter",
             )
         }
     }
@@ -95,13 +97,13 @@ class SourcePropertiesRecompositionTest {
     @Test
     fun `a half-typed position can still be committed after a redraw`() {
         redrawablePanel(Fixture.text()) { get, redraw ->
-            typeField(1, "0.42")
+            typeField(1, "99999")
             redraw()
 
-            textFields()[1].performImeAction()
+            textFields()[1].performKeyInput { pressKey(Key.Enter) }
             waitForIdle()
 
-            assertEquals(0.42f, get().transform.x, "the value typed before the redraw is what commits")
+            assertEquals(10f, get().transform.x, "the value typed before the redraw commits, held to ten canvases")
         }
     }
 

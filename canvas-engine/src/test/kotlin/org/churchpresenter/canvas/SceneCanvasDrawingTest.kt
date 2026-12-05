@@ -171,7 +171,9 @@ class SceneCanvasDrawingTest {
 
         val shape = drawn.single()
         assertEquals("#FF0000", shape.strokeColor)
-        assertEquals("#8000FF00", shape.fillColor)
+        // A see-through toolbar colour is split into the colour and its opacity, as the shape stores them.
+        assertEquals("#00FF00", shape.fillColor)
+        assertEquals(128 / 255f, shape.fillOpacity, 0.001f)
         assertEquals(7.5f, shape.strokeWidth)
     }
 

@@ -23,10 +23,10 @@ import kotlin.test.assertTrue
  */
 class SourcePropertiesColorTest {
 
-    /** With the gradient on, the two `PropertySliderWithInput`s add fields after the header's six. */
+    /** With the gradient on: the header's six, the two colours' hex, then the angle and position inputs. */
     private object Field {
-        const val ANGLE = 6
-        const val POSITION = 7
+        const val ANGLE = 8
+        const val POSITION = 9
     }
 
     private fun gradient() = Fixture.color().copy(isGradient = true)
@@ -38,29 +38,27 @@ class SourcePropertiesColorTest {
         onNodeWithText(Label.COLOR).assertIsDisplayed()
         onNodeWithText("COLOR 1").assertIsDisplayed()
         onNodeWithText("Gradient").assertIsDisplayed()
-        onNodeWithText("Color 1 Opacity").assertIsDisplayed()
     }
 
     @Test
     fun `a flat colour shows its hex and full opacity`() = sourcePanel(Fixture.color()) { _ ->
         onNodeWithText("#000000").assertExists("the colour field reads out its stored hex")
-        // Both the header's opacity and this panel's own start at 100%.
-        assertEquals(2, countOf("100%"), "the colour's opacity slider reads out its stored value")
+        // A solid colour shows no opacity of its own; only the header's opacity reads 100%.
+        assertEquals(1, countOf("100%"), "the colour field adds no read-out at full strength")
     }
 
     @Test
     fun `a flat colour offers no gradient control at all`() = sourcePanel(Fixture.color()) { _ ->
-        listOf("Color 2", "COLOR 2", "Color 2 Opacity", "Angle", "Position").forEach { caption ->
+        listOf("COLOR 2", "Angle", "Position").forEach { caption ->
             assertEquals(0, countOf(caption), "\"$caption\" belongs to the gradient, which is off")
         }
         checkboxes().assertCountEquals(1)
-        textFields().assertCountEquals(6) // the header's six, and nothing more
+        textFields().assertCountEquals(7) // the header's six, and the colour's hex
     }
 
     @Test
     fun `a gradient captions all four of its own controls`() = sourcePanel(gradient()) { _ ->
         onNodeWithText("COLOR 2").assertIsDisplayed()
-        onNodeWithText("Color 2 Opacity").assertExists()
         onNodeWithText("Angle").assertExists()
         onNodeWithText("Position").assertExists()
         onNodeWithText("#FFFFFF").assertExists("the second colour reads out its stored hex")
@@ -103,7 +101,7 @@ class SourcePropertiesColorTest {
         assertEquals(false, (get() as SceneSource.ColorSource).isGradient)
         assertEquals(0, countOf("COLOR 2"), "the second colour goes with it")
         assertEquals(0, countOf("Angle"))
-        textFields().assertCountEquals(6)
+        textFields().assertCountEquals(7)
     }
 
     // ── Colours ───────────────────────────────────────────────────────────────
@@ -124,34 +122,37 @@ class SourcePropertiesColorTest {
         assertEquals("#000000", source.color, "and the first is untouched")
     }
 
-    // ── Opacity sliders ───────────────────────────────────────────────────────
+    // ── Opacity, carried by each colour ───────────────────────────────────────
 
     @Test
-    fun `dragging the first opacity slider to its near end makes the colour invisible`() =
+    fun `a fully see-through first colour stores no opacity`() =
         sourcePanel(Fixture.color()) { get ->
-            tapSliderUnder("Color 1 Opacity", fraction = 0f)
+            recolor(fromHex = "#000000", toHex = "#00000000")
 
-            assertEquals(0f, (get() as SceneSource.ColorSource).sourceOpacity)
-            onNodeWithText("0%").assertExists("the read-out follows the slider")
+            val source = get() as SceneSource.ColorSource
+            assertEquals(0f, source.sourceOpacity)
+            assertEquals("#000000", source.color, "the colour itself is kept without its opacity")
+            onNodeWithText("0%").assertExists("the field reads out the opacity beside the hex")
         }
 
     @Test
-    fun `dragging the first opacity slider to its far end makes the colour solid`() {
+    fun `a solid first colour stores full opacity`() {
         sourcePanel(Fixture.color().copy(sourceOpacity = 0.3f)) { get ->
-            tapSliderUnder("Color 1 Opacity", fraction = 1f)
+            onNodeWithText("30%").assertExists("a see-through colour reads out its opacity")
+            recolor(fromHex = "#000000", toHex = "#000000FF")
 
             assertEquals(1f, (get() as SceneSource.ColorSource).sourceOpacity)
-            assertEquals(2, countOf("100%"), "the colour's read-out joins the header's opacity at 100%")
+            assertEquals(0, countOf("30%"), "and the read-out goes")
         }
     }
 
     @Test
-    fun `the second opacity slider drives the gradient's own colour`() {
+    fun `the second colour carries the gradient's own opacity`() {
         sourcePanel(gradient().copy(gradientColor2Opacity = 0.9f)) { get ->
-            tapSliderUnder("Color 2 Opacity", fraction = 0f)
+            recolor(fromHex = "#FFFFFF", toHex = "#FFFFFF00")
 
             val source = get() as SceneSource.ColorSource
-            assertEquals(0f, source.gradientColor2Opacity, "the second slider writes the second opacity")
+            assertEquals(0f, source.gradientColor2Opacity, "the second colour writes the second opacity")
             assertEquals(1f, source.sourceOpacity, "and leaves the first alone")
         }
     }
@@ -174,10 +175,13 @@ class SourcePropertiesColorTest {
     }
 
     @Test
-    fun `a negative angle is clamped to zero`() = sourcePanel(gradient()) { get ->
+    fun `an angle takes no minus sign`() = sourcePanel(gradient()) { get ->
         commitField(Field.ANGLE, "-45")
 
-        assertEquals(0f, (get() as SceneSource.ColorSource).gradientAngle, "the range starts at 0°")
+        assertEquals(
+            45f, (get() as SceneSource.ColorSource).gradientAngle,
+            "the range starts at 0°, so the minus is refused",
+        )
     }
 
     @Test
@@ -219,10 +223,10 @@ class SourcePropertiesColorTest {
     }
 
     @Test
-    fun `a negative position is clamped to the start`() = sourcePanel(gradient()) { get ->
+    fun `a position takes no minus sign`() = sourcePanel(gradient()) { get ->
         commitField(Field.POSITION, "-20")
 
-        assertEquals(0f, (get() as SceneSource.ColorSource).gradientPosition)
+        assertEquals(0.2f, (get() as SceneSource.ColorSource).gradientPosition, "the minus is refused")
     }
 
     @Test
