@@ -95,7 +95,7 @@ internal fun CustomColorSwatch(selected: Boolean, label: String, onClick: () -> 
 /** How big a color swatch is. */
 internal val SWATCH = 22.dp
 
-private const val SMALL_KEY_RADIUS = 7
+private val SMALL_KEY_RADIUS = 7.dp
 
 // The hues of a color wheel, shown as colors.
 @Suppress("ThemeTokensOnly")
