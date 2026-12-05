@@ -108,10 +108,8 @@ internal fun QATabScope.TopBar() {
         Spacer(Modifier.width(16.dp))
         DisplayButtons()
 
-        Spacer(Modifier.width(16.dp))
-
-        // Clear all questions
-        ClearAllButton()
+        // Clear all questions; with none to clear, the toggles end at the edge, over History.
+        if (questions.isNotEmpty()) ClearAllButton()
     }
 }
 
@@ -193,15 +191,13 @@ private fun QATabScope.DisplayButtons() {
 
 @Composable
 private fun QATabScope.ClearAllButton() {
-    if (questions.isNotEmpty()) {
-        StandardButton(
-            text = stringResource(Res.string.qa_clear_all_questions),
-            onClick = { showClearConfirm = true },
-            icon = painterResource(IconRes.drawable.ic_delete),
-            hierarchy = ButtonHierarchy.Secondary,
-            intent = ButtonIntent.Critical,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.qa_clear_all_questions),
+        onClick = { showClearConfirm = true },
+        icon = painterResource(IconRes.drawable.ic_delete),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Critical,
+    )
 }
 
 /** Which questions are listed and in what order, and the way into the history. */
