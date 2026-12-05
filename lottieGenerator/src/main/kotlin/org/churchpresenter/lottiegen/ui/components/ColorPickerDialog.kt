@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -129,7 +128,7 @@ fun ColorPickerDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Panel(
-            shape = AppShape(16.dp),
+            shape = AppTheme.shapes.dialog,
             color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             modifier = Modifier.width(300.dp),
@@ -156,7 +155,7 @@ fun ColorPickerDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(AppShape(8.dp)),
+                        .clip(AppTheme.shapes.control),
                 )
 
                 HueBar(
@@ -168,7 +167,7 @@ fun ColorPickerDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(24.dp)
-                        .clip(AppShape(12.dp)),
+                        .clip(AppTheme.shapes.panel),
                 )
 
                 HexRow(
@@ -221,12 +220,12 @@ private fun HexRow(
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(AppShape(8.dp))
+                .clip(AppTheme.shapes.control)
                 .background(currentColor)
                 .border(
                     1.dp,
                     AppTheme.colors.outline.copy(alpha = SWATCH_BORDER_ALPHA),
-                    AppShape(8.dp),
+                    AppTheme.shapes.control,
                 ),
         )
         LottieTextField(
@@ -255,11 +254,11 @@ private fun RecentColorsRow(onPick: (Color) -> Unit) {
             Box(
                 modifier = Modifier
                     .size(24.dp)
-                    .background(recentColor, AppShape(4.dp))
+                    .background(recentColor, AppTheme.shapes.tag)
                     .border(
                         1.dp,
                         AppTheme.colors.outline.copy(alpha = RECENT_BORDER_ALPHA),
-                        AppShape(4.dp),
+                        AppTheme.shapes.tag,
                     )
                     .clickable { onPick(recentColor) }
             )

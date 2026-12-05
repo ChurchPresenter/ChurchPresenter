@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -143,7 +142,6 @@ fun PreviewPanel(
     canvasH: Int = 0,
     durationSeconds: Float = 0f,
     /** The canvas card's corner. A full-band template wants 0 so its own corners are what shows. */
-    canvasCornerRadius: Dp = PREVIEW_CANVAS_RADIUS,
     /** Regions to outline over the composition; none by default. */
     guides: List<PreviewGuide> = emptyList(),
     /** The stretch of the timeline, as fractions, the outlines are shown for. */
@@ -161,7 +159,6 @@ fun PreviewPanel(
             isPlaying = isPlaying,
             seekValue = seekValue,
             onProgress = { seekValue = it },
-            cornerRadius = canvasCornerRadius,
             guides = guides,
             guideWindow = guideWindow,
             modifier = Modifier.fillMaxWidth().weight(1f).padding(26.dp),
@@ -245,7 +242,6 @@ private fun PreviewCanvas(
     seekValue: Float,
     onProgress: (Float) -> Unit,
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = PREVIEW_CANVAS_RADIUS,
     guides: List<PreviewGuide> = emptyList(),
     guideWindow: ClosedFloatingPointRange<Float> = 0f..1f,
 ) {
@@ -254,8 +250,8 @@ private fun PreviewCanvas(
             modifier = Modifier
                 .aspectRatio(aspectRatio)
                 .fillMaxSize()
-                .clip(AppShape(cornerRadius))
-                .border(1.dp, Tokens.CardBorder, AppShape(cornerRadius)),
+                .clip(AppTheme.shapes.panel)
+                .border(1.dp, Tokens.CardBorder, AppTheme.shapes.panel),
             contentAlignment = Alignment.Center
         ) {
             CheckerBoard(Modifier.fillMaxSize())
@@ -332,5 +328,3 @@ private fun TransportBar(
         )
     }
 }
-
-private val PREVIEW_CANVAS_RADIUS = 12.dp
