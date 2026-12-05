@@ -7,7 +7,11 @@ import androidx.compose.ui.geometry.Offset
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongColumnId
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.click
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -25,6 +29,17 @@ class SongTableHeaderMenuTest {
     private fun ComposeUiTest.escapeTopPopup() {
         onAllNodes(isRoot())[0].performMouseInput { click(Offset(2f, bottom - 2f)) }
         waitForIdle()
+    }
+
+    @Test
+    fun `the columns button keeps its size and hands focus back to the tab`() = songsTab { _, _ ->
+        val button = onNodeWithContentDescription("Filter columns")
+        button.assertWidthIsEqualTo(36.dp).assertHeightIsEqualTo(36.dp)
+        button.performClick()
+        waitForIdle()
+
+        button.assertIsNotFocused()
+        assertEquals(2, roots(), "the menu opened")
     }
 
     @Test
