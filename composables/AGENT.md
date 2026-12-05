@@ -59,6 +59,11 @@ Code is split by role, and every family puts its pieces in the same places. Pack
 | `model/` | Public types and pure logic: enums and option classes (`ButtonHierarchy`, `ChipColor`, `MenuEntry`, `ScreenPosition`…), the caller-supplied text bundles in `Labels.kt`, and the `…Model.kt` / `…Key.kt` files of plain functions (parsing, stepping, formatting, key mapping) |
 | `defaults/` | Every `internal object <Name>Defaults` and its metrics class — sizes and timings, never public: callers choose a hierarchy or intent, never a height |
 
+`interaction/` holds the click modifiers (`rowClick`, `chipClick`, `iconClick`, `linkClick`,
+`buttonClick`, `menuItemClick`, `toggleRow`, `tabClick`/`tabSelect`) for content a component cannot
+hold. Feature code uses these rather than `clickable`, so how each kind answers the pointer is
+decided here.
+
 Tests mirror it: `src/test/kotlin/.../composables/<family>/` holds `<Name>Test` and
 `<Name>ScreenshotTest`; `model/` and `foundation/` hold the tests of those folders; `testing/` is the
 shared kit: `hosannaComponent` and `hosannaPopup` (light and dark in `ChurchPresenterTheme`, `PinnedFonts`,
