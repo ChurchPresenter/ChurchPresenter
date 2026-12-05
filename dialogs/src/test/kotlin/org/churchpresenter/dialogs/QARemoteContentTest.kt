@@ -298,6 +298,17 @@ class QARemoteContentTest {
         assertEquals(45, h.settings.rateLimitCooldownSeconds)
     }
 
+    @Test
+    fun `the cooldown arrows step it a second at a time`() = qaRemote { h ->
+        onNodeWithContentDescription("Increase Cooldown (sec)").performClick()
+        waitForIdle()
+        assertEquals(31, h.settings.rateLimitCooldownSeconds)
+        onNodeWithContentDescription("Decrease Cooldown (sec)").performClick()
+        onNodeWithContentDescription("Decrease Cooldown (sec)").performClick()
+        waitForIdle()
+        assertEquals(29, h.settings.rateLimitCooldownSeconds)
+    }
+
     // ── The QR message field ────────────────────────────────────────────────────
 
     @Test

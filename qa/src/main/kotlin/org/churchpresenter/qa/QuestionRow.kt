@@ -114,7 +114,9 @@ internal fun QuestionRow(
             .clip(BibleListRowShape)
             .background(bgColor)
             .hoverable(hover)
-            .padding(horizontal = rowPad(12.dp), vertical = rowPad(8.dp))
+            // The end stops 6dp short of the list's own 6dp, so the last action button's edge lines up
+            // with the History button above it, 12dp from the panel's edge.
+            .padding(start = rowPad(12.dp), end = 6.dp, top = rowPad(8.dp), bottom = rowPad(8.dp))
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))

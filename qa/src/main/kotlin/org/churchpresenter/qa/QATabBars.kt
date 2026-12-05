@@ -163,8 +163,6 @@ private fun QATabScope.DisplayButtons() {
         )
     }
 
-    Spacer(Modifier.width(8.dp))
-
     val qrName = stringResource(if (showQROnDisplay) Res.string.qa_hide_qr else Res.string.qa_show_qr)
     Tooltip(text = qrName) {
         IconToggleButton(
@@ -175,8 +173,6 @@ private fun QATabScope.DisplayButtons() {
             enabled = !(showQROnDisplay && isQALocked),
         )
     }
-
-    Spacer(Modifier.width(8.dp))
 
     val votingName = stringResource(
         if (qaSettings.votingEnabled) Res.string.qa_voting_enabled else Res.string.qa_voting_disabled
