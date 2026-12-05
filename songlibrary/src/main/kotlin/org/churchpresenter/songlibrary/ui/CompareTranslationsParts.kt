@@ -44,7 +44,6 @@ import org.churchpresenter.songlibrary.generated.resources.compare_summary_probl
 import org.churchpresenter.songlibrary.generated.resources.done
 import org.churchpresenter.songlibrary.generated.resources.no_song_book
 import org.churchpresenter.songlibrary.generated.resources.save_changes
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -228,7 +227,7 @@ private fun LegendRow(status: SectionStatus, label: String) {
 private fun LanguageTag(language: CompareLanguage) {
     Box(
         Modifier.height(20.dp)
-            .clip(AppShape(5.dp))
+            .clip(AppTheme.shapes.swatch)
             .background(language.accent.copy(alpha = TAG_ALPHA))
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,

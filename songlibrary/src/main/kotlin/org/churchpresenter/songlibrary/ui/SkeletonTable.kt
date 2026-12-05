@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
@@ -127,7 +126,7 @@ private fun SkeletonBar(barWidth: Dp, sweep: SkeletonSweep, xOffset: Dp) {
     Box(
         Modifier.width(barWidth)
             .height(SKELETON_BAR_HEIGHT)
-            .clip(AppShape(3.dp))
+            .clip(AppTheme.shapes.badge)
             // Read in the draw phase, not composition: `sweep.progress.value` changes every frame,
             // and read up in the composable it would recompose eighty cells sixty times a second.
             .drawBehind {

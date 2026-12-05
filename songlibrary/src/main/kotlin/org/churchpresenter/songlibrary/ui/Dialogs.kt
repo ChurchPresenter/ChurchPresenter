@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -94,9 +93,9 @@ fun LibraryDialog(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             Modifier.width(width)
-                .clip(AppShape(LibraryMetrics.panelRadius))
+                .clip(AppTheme.shapes.feature)
                 .background(scheme.surfaceContainer)
-                .border(1.dp, scheme.outlineVariant, AppShape(LibraryMetrics.panelRadius)),
+                .border(1.dp, scheme.outlineVariant, AppTheme.shapes.feature),
         ) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
@@ -105,7 +104,7 @@ fun LibraryDialog(
             ) {
                 Box(
                     Modifier.size(30.dp)
-                        .clip(AppShape(8.dp))
+                        .clip(AppTheme.shapes.control)
                         .background(scheme.primary.copy(alpha = ACCENT_SURFACE_ALPHA)),
                     contentAlignment = Alignment.Center,
                 ) {

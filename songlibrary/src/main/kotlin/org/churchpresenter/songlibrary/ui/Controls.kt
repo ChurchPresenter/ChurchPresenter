@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -79,9 +78,9 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
     ) {
         Box(Modifier.padding(top = 5.dp).width(width).heightIn(max = maxHeight)) {
             Column(
-                Modifier.clip(AppShape(10.dp))
+                Modifier.clip(AppTheme.shapes.card)
                     .background(scheme.surfaceContainerHigh)
-                    .border(1.dp, scheme.outlineVariant, AppShape(10.dp))
+                    .border(1.dp, scheme.outlineVariant, AppTheme.shapes.card)
                     .padding(4.dp)
                     .verticalScroll(scroll),
             ) {

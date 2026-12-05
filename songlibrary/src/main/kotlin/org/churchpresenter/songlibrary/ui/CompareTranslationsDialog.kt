@@ -63,7 +63,6 @@ import org.churchpresenter.songlibrary.generated.resources.compare_note_slides
 import org.churchpresenter.songlibrary.generated.resources.compare_placeholder
 import org.churchpresenter.songlibrary.generated.resources.compare_section_n
 import org.churchpresenter.songlibrary.generated.resources.compare_window_title
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -223,7 +222,7 @@ private fun CompareCards(
                     item {
                         Box(
                             Modifier.fillMaxWidth()
-                                .clip(AppShape(12.dp))
+                                .clip(AppTheme.shapes.panel)
                                 .background(scheme.surfaceContainer)
                                 .padding(vertical = 28.dp),
                             contentAlignment = Alignment.Center,
@@ -290,7 +289,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
     val status = row.status
     val tint = statusColor(status)
     val referenceCell = row.cells.first { it.language == reference }
-    val shape = AppShape(12.dp)
+    val shape = AppTheme.shapes.panel
     val border = if (status == SectionStatus.OK) scheme.outlineVariant else tint.copy(alpha = CARD_BORDER_ALPHA)
     Column(Modifier.fillMaxWidth().clip(shape).background(scheme.surfaceContainer).border(1.dp, border, shape)) {
         Row(
@@ -301,7 +300,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
             Text(row.label, style = LibraryType.bodyStrong, color = scheme.onSurface, maxLines = 1)
             Box(
                 Modifier.height(22.dp)
-                    .clip(AppShape(6.dp))
+                    .clip(AppTheme.shapes.chip)
                     .background(tint.copy(alpha = TAG_ALPHA))
                     .padding(horizontal = 8.dp),
                 contentAlignment = Alignment.Center,
@@ -343,7 +342,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
 @Composable
 private fun SectionEditor(cell: CompareCell, section: String, lines: Int, onChange: (String) -> Unit) {
     val scheme = AppTheme.colors
-    val shape = AppShape(9.dp)
+    val shape = AppTheme.shapes.row
     val border = when (cell.status) {
         SectionStatus.OK -> scheme.outlineVariant
         else -> statusColor(cell.status).copy(alpha = CARD_BORDER_ALPHA)
