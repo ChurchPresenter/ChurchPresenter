@@ -1,5 +1,9 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.foundation.background
@@ -25,8 +29,6 @@ import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
-import org.churchpresenter.sharedui.composables.ToolbarKey
-import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
 import org.churchpresenter.strings.generated.resources.song_columns_show_in_list
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -51,15 +53,19 @@ internal fun SongListScope.SongColumnsButton(
 ) {
     // Floating column filter button — right side
     Box(modifier = modifier.background(bibleListCardFill())) {
-        // Styled as the schedule's options button and the tab bar's: all three open a toggle menu.
-        ToolbarKey(
-            painter = rememberVectorPainter(Icons.Default.Tune),
-            text = stringResource(Res.string.song_columns),
-            onClick = { onExpandedChange(true) },
-            style = ToolbarKeyStyle.PANEL_TOGGLE,
-            open = expanded,
-            buttonSize = 36.dp,
-        )
+        val columnsStr = stringResource(Res.string.song_columns)
+        Tooltip(text = columnsStr) {
+            IconButton(
+                icon = rememberVectorPainter(Icons.Default.Tune),
+                contentDescription = columnsStr,
+                // Focus goes back to the tab, as the search's clear button does: left on this
+                // button, it would keep its focus tint and read as still pressed.
+                onClick = { onExpandedChange(true); tabFocusRequester.requestFocus() },
+                // Kept at the 36dp the toolbar key had.
+                modifier = Modifier.size(36.dp),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        }
         ContextMenu(
             expanded = expanded,
             onDismissRequest = { onExpandedChange(false) },

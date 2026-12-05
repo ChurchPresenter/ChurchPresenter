@@ -1,10 +1,11 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+
 import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -44,8 +44,7 @@ import org.churchpresenter.theme.AppTheme
 
 private val ToggleItemShape = DefaultAppShapes.control
 private val ToggleChipShape = DefaultAppShapes.chip
-private val ToggleBoxShape = DefaultAppShapes.swatch
-private val ShowAllShape = DefaultAppShapes.chip
+private val SHOW_ALL_HEIGHT = 24.dp
 
 /** An item that is off keeps its place but steps back: dimmed icon, quieter label. */
 private const val OFF_ICON_ALPHA = 0.45f
@@ -84,23 +83,12 @@ fun ToggleMenuHeader(title: String, shown: Int, total: Int, onShowAll: () -> Uni
             maxLines = 1,
         )
         if (shown < total) {
-            val interaction = remember { MutableInteractionSource() }
-            val hovered by interaction.collectIsHoveredAsState()
-            Text(
-                stringResource(Res.string.toggle_menu_show_all),
-                modifier = Modifier
-                    .clip(ShowAllShape)
-                    .background(
-                        if (hovered) AppTheme.colors.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
-                        else Color.Transparent
-                    )
-                    .hoverable(interaction)
-                    .clickable(interactionSource = interaction, indication = null, onClick = onShowAll)
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.primary,
-                maxLines = 1,
+            StandardButton(
+                text = stringResource(Res.string.toggle_menu_show_all),
+                onClick = onShowAll,
+                // Kept about the size of the link it replaced, inside the 32dp header line.
+                modifier = Modifier.height(SHOW_ALL_HEIGHT),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     }
@@ -171,7 +159,7 @@ fun ToggleMenuItem(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        if (locked) ToggleMenuLock() else ToggleMenuCheck(checked)
+        if (locked) ToggleMenuLock() else ToggleMenuCheck(checked, interaction, toggleEnabled)
     }
 }
 
@@ -193,26 +181,7 @@ private fun ToggleMenuLock() {
 }
 
 @Composable
-private fun ToggleMenuCheck(checked: Boolean) {
-    val scheme = AppTheme.colors
-    Box(
-        modifier = Modifier
-            .size(18.dp)
-            .clip(ToggleBoxShape)
-            .background(if (checked) scheme.primary else Color.Transparent)
-            .border(
-                BorderStroke(1.5.dp, if (checked) scheme.primary else scheme.outline),
-                ToggleBoxShape,
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (checked) {
-            Icon(
-                Icons.Default.Check,
-                contentDescription = null,
-                modifier = Modifier.size(13.dp),
-                tint = scheme.onPrimary,
-            )
-        }
-    }
+private fun ToggleMenuCheck(checked: Boolean, interaction: MutableInteractionSource, enabled: Boolean) {
+    // The row owns the press; the box only lights with the row's hover and press.
+    CheckboxControl(checked = checked, onCheckedChange = null, interactionSource = interaction, enabled = enabled)
 }

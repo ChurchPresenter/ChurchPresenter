@@ -1,7 +1,9 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.model.ChipSize
+
 import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -63,8 +65,6 @@ import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
 import org.churchpresenter.strings.generated.resources.song_language_names_where
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raisedHover
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -312,16 +312,7 @@ private fun HoverLabel(text: String, content: @Composable () -> Unit) {
 /** A section marker offered for insertion. */
 @Composable
 private fun InsertChip(label: String, onClick: () -> Unit) {
-    val palette = elevationPalette()
-    Text(
-        text = label,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        color = palette.key.ink,
-        modifier = Modifier
-            .raisedHover(AppTheme.shapes.chip, palette.key, palette, lift = 2.dp)
-            .chipClick(onClick = onClick)
-            .padding(horizontal = 9.dp, vertical = 4.dp),
-    )
+    ActionChip(label = label, onClick = onClick, size = ChipSize.Small)
 }
 
 /** Reminds the writer of the three things brackets can mean, in the colours the editor uses. */
