@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -244,7 +245,7 @@ private fun ProfileMenuItem(
             .keyboardFocusRing(shape, inset = true)
             .clip(shape)
             .then(if (selected) Modifier.background(AppTheme.colors.surfaceContainerHighest) else Modifier)
-            .clickable(onClick = onClick)
+            .menuItemClick(onClick = onClick)
             .padding(horizontal = 8.dp),
     ) {
         ProfileDot(dot)

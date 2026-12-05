@@ -1,10 +1,10 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -55,7 +55,7 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
             color = if (steps == 0) ink.copy(alpha = 0.6f) else ink,
             fontSize = AppTheme.typography.micro.fontSize,
             modifier = Modifier
-                .clickable(enabled = steps != 0) { onStep(null) }
+                .linkClick(enabled = steps != 0) { onStep(null) }
                 .padding(horizontal = 3.dp, vertical = 2.dp),
         )
         IconButton(
