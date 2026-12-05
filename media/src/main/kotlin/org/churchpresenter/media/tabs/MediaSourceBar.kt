@@ -65,7 +65,8 @@ import org.churchpresenter.strings.generated.resources.recent
 import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.composables.SavePresetButton
 import org.churchpresenter.sharedui.composables.GoLiveButton
-import org.churchpresenter.sharedui.composables.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
@@ -112,13 +113,11 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
         // heightIn box, so the controls sat high in the bar instead of centred in it.
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
     ) {
+        val sourceOptions = remember(sourceTypeItems) { sourceTypeItems.map { SegmentedOption(it.label) } }
         SegmentedButton(
-            items = sourceTypeItems,
-            selectedValue = selectedSourceType,
-            onValueChange = { selectedSourceType = it },
-            buttonWidth = 90.dp,
-            buttonHeight = 32.dp,
-            fontSize = AppTheme.typography.captionSmall.fontSize
+            options = sourceOptions,
+            selectedIndex = sourceTypeItems.indexOfFirst { it.value == selectedSourceType }.coerceAtLeast(0),
+            onSelectionChange = { selectedSourceType = sourceTypeItems[it].value },
         )
 
         when (selectedSourceType) {
