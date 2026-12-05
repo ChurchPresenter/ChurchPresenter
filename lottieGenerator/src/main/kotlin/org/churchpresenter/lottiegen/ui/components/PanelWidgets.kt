@@ -5,17 +5,12 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Warning
 import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.RaisedFill
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
 
 /** Hover tooltip wrapper for control-panel widgets. */
@@ -39,35 +34,5 @@ fun HiddenFieldWarning(tooltip: String) {
                 modifier = Modifier.size(16.dp)
             )
         }
-    }
-}
-
-/** The small ✕ used to remove a saved preset or color theme -- a destructive key. */
-@Composable
-fun DeleteIconButton(onClick: () -> Unit, contentDescription: String = "Delete") {
-    SmallIconButton(Icons.Default.Close, onClick, contentDescription, elevationPalette().danger)
-}
-
-/** The small pencil that opens a row's fuller controls. */
-@Composable
-fun EditIconButton(onClick: () -> Unit, contentDescription: String = "Edit") {
-    SmallIconButton(Icons.Default.Edit, onClick, contentDescription, elevationPalette().key)
-}
-
-/** A 24dp raised key around one icon, the shape the ✕ and the pencil share. */
-@Composable
-private fun SmallIconButton(icon: ImageVector, onClick: () -> Unit, contentDescription: String, fill: RaisedFill) {
-    Box(
-        modifier = Modifier
-            .size(24.dp)
-            .raisedKey(AppTheme.shapes.chip, fill, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            icon,
-            contentDescription = contentDescription,
-            tint = fill.ink,
-            modifier = Modifier.size(13.dp)
-        )
     }
 }

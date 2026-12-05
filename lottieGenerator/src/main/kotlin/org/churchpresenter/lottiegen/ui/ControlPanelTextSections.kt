@@ -1,4 +1,8 @@
 package org.churchpresenter.lottiegen.ui
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -31,7 +35,6 @@ import org.churchpresenter.lottiegen.lottie.rememberSystemFonts
 import org.churchpresenter.lottiegen.model.LottieFont
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.ColorPickerRow
-import org.churchpresenter.lottiegen.ui.components.DeleteIconButton
 import org.churchpresenter.lottiegen.ui.components.HiddenFieldWarning
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
@@ -309,7 +312,13 @@ internal fun ColorsSection(viewModel: LottieGenState) {
                     color = Tokens.LabelText,
                     maxLines = 1,
                 )
-                DeleteIconButton({ viewModel.deleteColorTheme(i) })
+                IconButton(
+                    icon = Icons.Default.Close,
+                    contentDescription = Strings.editorDelete,
+                    onClick = { viewModel.deleteColorTheme(i) },
+                    size = IconButtonSize.Small,
+                    intent = ButtonIntent.Critical,
+                )
             }
         }
     }

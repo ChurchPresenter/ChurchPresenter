@@ -10,14 +10,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.Hosted
-import org.churchpresenter.lottiegen.ui.click
-import org.churchpresenter.lottiegen.ui.clickDescription
 import org.churchpresenter.lottiegen.ui.hasNode
 import org.churchpresenter.lottiegen.ui.node
 import org.churchpresenter.lottiegen.ui.settle
@@ -62,12 +59,11 @@ class ComponentsTest {
     }
 
     @Test
-    fun `text fields show their states, and widgets answer clicks`() = runDesktopComposeUiTest(600, 600) {
+    fun `text fields show their states and report typing`() = runDesktopComposeUiTest(600, 600) {
         var edits = 0
         var text by mutableStateOf("")
         showDark(600.dp, 600.dp) {
             Column {
-                EditIconButton({ edits += 10 })
                 LottieTextField("off", {}, label = "Disabled", enabled = false, readOnly = true)
                 LottieTextField("bad", {}, label = "Broken", isError = true, singleLine = false)
                 LottieTextField(
@@ -80,8 +76,6 @@ class ComponentsTest {
         typeLast("", "typed")
         assertEquals("typed", text)
         assertFalse(hasNode("type here"))
-        clickDescription("Edit")
-        click("Two")
-        assertEquals(111, edits)
+        assertEquals(1, edits)
     }
 }

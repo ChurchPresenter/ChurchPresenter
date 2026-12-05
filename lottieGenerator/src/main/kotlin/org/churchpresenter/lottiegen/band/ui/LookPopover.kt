@@ -1,9 +1,10 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -120,10 +121,13 @@ internal fun LookPopover(
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
                 if (image != null) {
-                    Icon(
-                        Icons.Default.Close, contentDescription = Strings.bandImageClear, tint = Tokens.LabelText,
-                        modifier = Modifier.size(20.dp).clip(AppTheme.shapes.chip)
-                            .iconClick { viewModel.clearBandImage(role) }.padding(5.dp),
+                    IconButton(
+                        icon = Icons.Default.Close,
+                        contentDescription = Strings.bandImageClear,
+                        onClick = { viewModel.clearBandImage(role) },
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
                     )
                 }
             }
@@ -158,19 +162,21 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
         image.scalePercent == DEFAULT_SCALE_PERCENT && image.rotationDegrees == 0
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         Caption(Strings.bandLookPosition, Modifier.weight(1f))
-        Icon(
-            Icons.Default.RestartAlt, contentDescription = Strings.bandLookReset,
-            tint = if (isDefault) Tokens.HintText else Tokens.LabelText,
-            modifier = Modifier.size(18.dp).clip(AppTheme.shapes.chip)
-                .iconClick(enabled = !isDefault) {
-                    update {
-                        it.copy(
-                            offsetXPercent = 0, offsetYPercent = 0,
-                            scalePercent = DEFAULT_SCALE_PERCENT, rotationDegrees = 0,
-                        )
-                    }
+        IconButton(
+            icon = Icons.Default.RestartAlt,
+            contentDescription = Strings.bandLookReset,
+            onClick = {
+                update {
+                    it.copy(
+                        offsetXPercent = 0, offsetYPercent = 0,
+                        scalePercent = DEFAULT_SCALE_PERCENT, rotationDegrees = 0,
+                    )
                 }
-                .padding(2.dp),
+            },
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+            enabled = !isDefault,
         )
     }
     InlineSlider(
