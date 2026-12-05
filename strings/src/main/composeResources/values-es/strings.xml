@@ -502,6 +502,8 @@
     <string name="value_dialog_out_of_range">Introduce un número de %1$d a %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Cuánto tiempo permanece cada diapositiva antes de avanzar.</string>
     <string name="transition_duration_hint">Cuánto dura la transición entre diapositivas.</string>
+    <string name="slide_interval_short">Intervalo (s)</string>
+    <string name="slide_transition_short">Transición (ms)</string>
     <string name="animation_type">Tipo de animación:</string>
     <string name="animation_crossfade">Fundido cruzado</string>
     <string name="animation_fade">Fundido</string>

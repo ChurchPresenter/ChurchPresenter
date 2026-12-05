@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">Ievadiet skaitli no %1$d līdz %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Cik ilgi katrs slaids paliek, pirms pāriet uz nākamo.</string>
     <string name="transition_duration_hint">Cik ilgi ilgst pāreja starp slaidiem.</string>
+    <string name="slide_interval_short">Intervāls (s)</string>
+    <string name="slide_transition_short">Pāreja (ms)</string>
     <string name="animation_type">Animācijas veids:</string>
     <string name="animation_crossfade">Pārplūšana</string>
     <string name="animation_fade">Izgaišana</string>

@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">Masukkan angka dari %1$d sampai %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Berapa lama setiap slide ditampilkan sebelum berpindah.</string>
     <string name="transition_duration_hint">Berapa lama transisi antar slide berlangsung.</string>
+    <string name="slide_interval_short">Jeda (dtk)</string>
+    <string name="slide_transition_short">Transisi (ms)</string>
     <string name="animation_type">Jenis Animasi:</string>
     <string name="animation_crossfade">Crossfade</string>
     <string name="animation_fade">Pudar</string>

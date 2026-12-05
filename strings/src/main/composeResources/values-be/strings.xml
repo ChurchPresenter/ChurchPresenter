@@ -377,6 +377,8 @@
     <string name="value_dialog_out_of_range">Увядзіце лік ад %1$d да %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Колькі часу кожны слайд застаецца перад пераходам.</string>
     <string name="transition_duration_hint">Колькі часу доўжыцца пераход паміж слайдамі.</string>
+    <string name="slide_interval_short">Інтэрвал (с)</string>
+    <string name="slide_transition_short">Пераход (мс)</string>
     <string name="animation_type">Тып анімацыі:</string>
     <string name="animation_crossfade">Плаўны пераход</string>
     <string name="animation_fade">Згасанне</string>

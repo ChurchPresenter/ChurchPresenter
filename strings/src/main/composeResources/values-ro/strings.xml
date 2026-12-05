@@ -531,6 +531,8 @@
     <string name="value_dialog_out_of_range">Introdu un număr de la %1$d la %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Cât timp rămâne fiecare diapozitiv înainte de a trece mai departe.</string>
     <string name="transition_duration_hint">Cât durează tranziția dintre diapozitive.</string>
+    <string name="slide_interval_short">Interval (s)</string>
+    <string name="slide_transition_short">Tranziție (ms)</string>
     <string name="animation_type">Tip Animație:</string>
     <string name="animation_crossfade">Crossfade</string>
     <string name="animation_fade">Estompare</string>
