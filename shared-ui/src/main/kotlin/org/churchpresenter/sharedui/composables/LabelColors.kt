@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
@@ -182,9 +181,9 @@ private fun LabelColorColumn(
                 Box(
                     modifier = Modifier
                         .size(width = 34.dp, height = 24.dp)
-                        .clip(AppShape(5.dp))
+                        .clip(AppTheme.shapes.swatch)
                         .background(background)
-                        .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp))
+                        .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
                         .testTag("${tagPrefix}_$index")
                         .clickable { onPick(pair) },
                     contentAlignment = Alignment.Center,

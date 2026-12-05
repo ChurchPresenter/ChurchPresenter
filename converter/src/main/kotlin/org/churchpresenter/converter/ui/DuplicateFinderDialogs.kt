@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
@@ -162,34 +161,32 @@ internal fun DuplicateFinderState.DuplicateCompareWindow() {
         resizable = true,
         state = rememberDialogState(size = DpSize(900.dp, 700.dp))
     ) {
-        ConverterTheme {
-            Panel(modifier = Modifier.fillMaxSize()) {
-                Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-                    // Top bar: file selectors + delete buttons
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it },
-                            Modifier.weight(1f))
-                        CompareFileColumn(cg, Strings.right, compareRight, compareLeft, { compareRight = it },
-                            Modifier.weight(1f))
-                    }
+        Panel(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+                // Top bar: file selectors + delete buttons
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it },
+                        Modifier.weight(1f))
+                    CompareFileColumn(cg, Strings.right, compareRight, compareLeft, { compareRight = it },
+                        Modifier.weight(1f))
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                // Section summary
+                val leftSong = cg.songs.getOrNull(compareLeft)
+                val rightSong = cg.songs.getOrNull(compareRight)
+                if (leftSong != null && rightSong != null) {
+                    CompareSectionSummary(leftSong, rightSong)
 
                     Spacer(Modifier.height(8.dp))
-
-                    // Section summary
-                    val leftSong = cg.songs.getOrNull(compareLeft)
-                    val rightSong = cg.songs.getOrNull(compareRight)
-                    if (leftSong != null && rightSong != null) {
-                        CompareSectionSummary(leftSong, rightSong)
-
-                        Spacer(Modifier.height(8.dp))
-                        HorizontalDivider()
-                        Spacer(Modifier.height(4.dp))
-                        CompareDiff(leftSong, rightSong, Modifier.weight(1f))
-                    }
+                    HorizontalDivider()
+                    Spacer(Modifier.height(4.dp))
+                    CompareDiff(leftSong, rightSong, Modifier.weight(1f))
                 }
             }
         }
@@ -283,8 +280,8 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
 
     Box(
         modifier = modifier.fillMaxWidth()
-            .clip(AppShape(6.dp))
-            .border(1.dp, dividerColor, AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
+            .border(1.dp, dividerColor, AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceContainerLowest)
     ) {
         Column(modifier = Modifier.verticalScroll(diffScrollV)) {

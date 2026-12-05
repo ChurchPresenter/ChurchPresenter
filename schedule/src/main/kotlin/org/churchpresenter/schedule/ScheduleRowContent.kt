@@ -18,7 +18,6 @@ import androidx.compose.runtime.collectAsState
 import org.churchpresenter.strings.generated.resources.schedule_cue_fired
 import org.churchpresenter.strings.generated.resources.schedule_cue_skipped
 import androidx.compose.foundation.background
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -153,7 +152,7 @@ private fun PlanDriftBadge(drift: PlanDrift) {
         maxLines = 1,
         softWrap = false,
         modifier = Modifier
-            .clip(AppShape(4.dp))
+            .clip(AppTheme.shapes.tag)
             .background(tone.copy(alpha = DRIFT_TINT))
             .padding(horizontal = 5.dp, vertical = 1.dp),
     )
@@ -327,7 +326,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
             Box(
                 modifier = Modifier
-                    .background(chipBg, AppShape(4.dp))
+                    .background(chipBg, AppTheme.shapes.tag)
                     .padding(horizontal = 6.dp, vertical = 1.dp)
             ) {
                 Text(

@@ -1,5 +1,6 @@
 package org.churchpresenter.songlibrary.ui
 
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -79,9 +79,9 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
     ) {
         Box(Modifier.padding(top = 5.dp).width(width).heightIn(max = maxHeight)) {
             Column(
-                Modifier.clip(AppShape(10.dp))
+                Modifier.clip(AppTheme.shapes.card)
                     .background(scheme.surfaceContainerHigh)
-                    .border(1.dp, scheme.outlineVariant, AppShape(10.dp))
+                    .border(1.dp, scheme.outlineVariant, AppTheme.shapes.card)
                     .padding(4.dp)
                     .verticalScroll(scroll),
             ) {
@@ -123,21 +123,35 @@ internal const val SKELETON_HIGHLIGHT_ALPHA = 0.20f
 /** The type scale of the design: small, tight, and even down the table. */
 object LibraryType {
     val title: TextStyle
-        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.reading.fontSize,
-            fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp)
+        @Composable @ReadOnlyComposable get() = style(
+            AppTheme.typography.reading.fontSize, FontWeight.ExtraBold, tracking = (-0.3).sp,
+        )
     val body: TextStyle
-        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.caption.fontSize)
+        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.caption.fontSize)
     val bodyStrong: TextStyle
-        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold)
+        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
     val small: TextStyle
-        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.captionSmall.fontSize)
+        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.captionSmall.fontSize)
     val button: TextStyle
-        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold)
+        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
     val columnHead: TextStyle
-        @Composable @ReadOnlyComposable get() = TextStyle(fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.9.sp)
+        @Composable @ReadOnlyComposable get() = style(
+            AppTheme.typography.micro.fontSize, FontWeight.ExtraBold, tracking = 0.9.sp,
+        )
+
+    /** [size] in the theme's font; what is left out is inherited from where the text is drawn. */
+    @Composable
+    @ReadOnlyComposable
+    private fun style(
+        size: TextUnit,
+        weight: FontWeight? = null,
+        tracking: TextUnit = TextUnit.Unspecified,
+    ) = TextStyle(
+        fontFamily = AppTheme.typography.body.fontFamily,
+        fontSize = size,
+        fontWeight = weight,
+        letterSpacing = tracking,
+    )
 }
 
 /** Corner radii, control heights and the row height the whole table is built on. */

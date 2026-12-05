@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -60,7 +59,7 @@ fun TextOutlineDialog(
     var draft by remember { mutableStateOf(outline) }
     Dialog(onDismissRequest = onDismiss) {
         Panel(
-            shape = AppShape(12.dp),
+            shape = AppTheme.shapes.panel,
             color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             modifier = Modifier.width(DIALOG_WIDTH),

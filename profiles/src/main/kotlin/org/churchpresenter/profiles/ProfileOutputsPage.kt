@@ -47,7 +47,6 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.isScreenUnused
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -226,7 +225,7 @@ private fun OutputTileCard(
     val scheme = AppTheme.colors
     val palette = profilesPalette()
     val mine = tile.profileId == profile.id && !tile.notUsed
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Row(
         modifier = modifier
             .clip(shape)

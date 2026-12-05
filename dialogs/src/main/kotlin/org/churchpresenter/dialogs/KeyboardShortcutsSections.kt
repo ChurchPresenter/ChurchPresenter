@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -211,7 +210,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
                     .weight(1f)
                     .height(42.dp)
                     .sunken(
-                        AppShape(8.dp),
+                        AppTheme.shapes.control,
                         elevationPalette(),
                         rim = AppTheme.colors.primary,
                     )

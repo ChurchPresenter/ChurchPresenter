@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,7 +64,7 @@ internal fun AnimatedEqualizer() {
                 modifier = Modifier
                     .width(3.dp)
                     .fillMaxHeight(heightFraction.value)
-                    .background(Color(AUDIO_LEVEL_COLOR), AppShape(1.dp))
+                    .background(Color(AUDIO_LEVEL_COLOR), AppTheme.shapes.hairline)
             )
         }
     }

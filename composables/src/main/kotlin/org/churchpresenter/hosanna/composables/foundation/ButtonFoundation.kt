@@ -48,6 +48,7 @@ import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ButtonFoundationDefaults
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.theme.elevationShadow
 
 internal enum class SegmentRole { Radio, Action, Toggle }
@@ -70,6 +71,15 @@ internal fun buttonState(enabled: Boolean, loading: Boolean, hovered: Boolean, p
         hovered -> ButtonState.Hovered
         else -> ButtonState.Rest
     }
+
+internal fun ThemeColors.ink(tone: IconTone): Color = when (tone) {
+    IconTone.Plain -> onSurface
+    IconTone.Quiet -> onSurfaceVariant
+    IconTone.Dimmed -> onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
+    IconTone.Accent -> primary
+    IconTone.Critical -> error
+    IconTone.Success -> success
+}
 
 internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIntent): Pair<Color, Color> =
     when (hierarchy) {
@@ -100,8 +110,9 @@ internal fun ThemeColors.buttonColors(
     hierarchy: ButtonHierarchy,
     intent: ButtonIntent,
     state: ButtonState,
+    ink: Color? = null,
 ): ButtonColors {
-    val (container, content) = restColors(hierarchy, intent)
+    val (container, content) = ink?.let { Color.Transparent to it } ?: restColors(hierarchy, intent)
     fun layer(alpha: Float) = content.copy(alpha = alpha).compositeOver(container)
     return when (state) {
         ButtonState.Rest, ButtonState.Loading -> ButtonColors(container, content, null)
@@ -143,6 +154,8 @@ internal data class ButtonLook(
     val height: Dp,
     val cornerRadius: Dp?,
     val floating: Boolean = false,
+    /** A flat button's own content color, in place of the one [intent] picks. */
+    val ink: Color? = null,
 )
 
 @Composable
@@ -159,8 +172,9 @@ internal fun ButtonFrame(
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
     val focused by interactionSource.collectIsFocusedAsState()
-    val state = buttonState(enabled, loading, hovered, pressed, focused)
-    val colors = AppTheme.colors.buttonColors(look.hierarchy, look.intent, state)
+    // A flat button rings only for the keyboard, with the app's own ring, which its caller applies.
+    val state = buttonState(enabled, loading, hovered, pressed, focused && look.ink == null)
+    val colors = AppTheme.colors.buttonColors(look.hierarchy, look.intent, state, look.ink)
     val container by animateColorAsState(
         colors.container,
         tween(ButtonFoundationDefaults.TRANSITION_MILLIS, easing = EaseOut),

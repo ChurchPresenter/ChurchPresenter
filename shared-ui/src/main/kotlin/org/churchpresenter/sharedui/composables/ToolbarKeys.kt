@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -35,7 +34,6 @@ import org.churchpresenter.theme.AppTheme
 
 private const val DISABLED_INK_ALPHA = 0.35f
 private val KEY_INSET = 2.dp
-private val KEY_RADIUS = 8.dp
 private val OPEN_DOT = 4.dp
 private val OPEN_DOT_INSET = 3.dp
 
@@ -89,7 +87,7 @@ fun ToolbarKey(
         },
     ) {
         val palette = elevationPalette()
-        val shape = AppShape(KEY_RADIUS)
+        val shape = AppTheme.shapes.control
         val interaction = remember { MutableInteractionSource() }
         val hovered by interaction.collectIsHoveredAsState()
         val pressed by interaction.collectIsPressedAsState()
@@ -108,9 +106,9 @@ fun ToolbarKey(
             modifier = modifier
                 .size(buttonSize)
                 .keyboardFocusRing(shape)
-                .clickable(
+                .iconClick(
                     interactionSource = interaction,
-                    indication = null,
+                    wash = false,
                     enabled = enabled,
                     role = Role.Button,
                     onClick = onClick,

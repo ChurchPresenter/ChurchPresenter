@@ -1,8 +1,8 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Repeat
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -171,7 +170,7 @@ private fun ServiceChip(
     val ink = fill.ink
     val meta = fill.ink.copy(alpha = META_ALPHA)
     val border = fill.ink.copy(alpha = DIVIDER_ALPHA)
-    val shape = AppShape(CalendarMetrics.chipRadius)
+    val shape = AppTheme.shapes.row
 
     Row(
         modifier = Modifier
@@ -183,13 +182,13 @@ private fun ServiceChip(
             horizontalArrangement = Arrangement.spacedBy(9.dp),
             modifier = Modifier
                 .fillMaxHeight()
-                .clickable(onClick = onClick)
+                .chipClick(onClick = onClick)
                 .padding(start = 11.dp, end = 8.dp),
         ) {
             Box(
                 Modifier
                     .size(width = CalendarMetrics.accentBarWidth, height = CalendarMetrics.chipAccentHeight)
-                    .clip(AppShape(2.dp))
+                    .clip(AppTheme.shapes.mark)
                     .background(kindColor(kind))
             )
             Column {

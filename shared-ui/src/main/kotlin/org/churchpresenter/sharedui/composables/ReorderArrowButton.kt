@@ -1,12 +1,11 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -29,17 +28,17 @@ fun ReorderArrowButton(
             .size(width = 22.dp, height = 16.dp)
             .background(
                 AppTheme.colors.surfaceVariant.copy(alpha = if (enabled) 1f else 0.4f),
-                AppShape(5.dp),
+                AppTheme.shapes.swatch,
             )
             .border(
                 1.dp,
                 AppTheme.colors.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f),
-                AppShape(5.dp),
+                AppTheme.shapes.swatch,
             )
             .then(
                 if (enabled) {
-                    Modifier.clickable(
-                        indication = null,
+                    Modifier.iconClick(
+                        wash = false,
                         interactionSource = remember { MutableInteractionSource() },
                         onClick = onClick,
                     )

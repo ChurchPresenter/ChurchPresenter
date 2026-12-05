@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -61,8 +61,8 @@ fun DropdownSelector(
     Box(
         modifier = sizeModifier
             .then(if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA))
-            .keyboardFocusRing(AppShape(8.dp))
-            .dropdownField(AppShape(8.dp), open = expanded)
+            .keyboardFocusRing(DefaultAppShapes.control)
+            .dropdownField(DefaultAppShapes.control, open = expanded)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -180,8 +180,8 @@ fun DropdownSelector(
         Row(
             modifier = Modifier
                 .heightIn(min = 42.dp)
-                .keyboardFocusRing(AppShape(8.dp))
-                .dropdownField(AppShape(8.dp), open = expanded.value)
+                .keyboardFocusRing(DefaultAppShapes.control)
+                .dropdownField(DefaultAppShapes.control, open = expanded.value)
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
                     expanded.value = true
                 }

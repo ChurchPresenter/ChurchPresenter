@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -76,8 +75,8 @@ fun EditorPreview(
                 modifier = Modifier
                     .aspectRatio(aspectRatio)
                     .fillMaxSize()
-                    .clip(AppShape(4.dp))
-                    .border(1.dp, PREVIEW_BORDER, AppShape(4.dp))
+                    .clip(AppTheme.shapes.tag)
+                    .border(1.dp, PREVIEW_BORDER, AppTheme.shapes.tag)
                     .background(PREVIEW_BACKDROP),
                 contentAlignment = Alignment.Center
             ) {

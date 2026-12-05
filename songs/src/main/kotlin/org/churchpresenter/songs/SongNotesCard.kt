@@ -1,5 +1,6 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,7 +32,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_notes_edit
 import org.churchpresenter.strings.generated.resources.song_notes_tag
 import org.churchpresenter.strings.generated.resources.song_section_cue
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -52,8 +53,8 @@ private const val NOTES_FILL_ALPHA = 0.08f
 private const val NOTES_RING_ALPHA = 0.2f
 private const val NOTES_TAG_ALPHA = 0.16f
 private const val NOTES_EDIT_ALPHA = 0.7f
-private val NotesShape = AppShape(10.dp)
-private val TagShape = AppShape(5.dp)
+private val NotesShape = DefaultAppShapes.card
+private val TagShape = DefaultAppShapes.swatch
 
 /**
  * The open song's notes, above its lyrics: one line until clicked, then all of them, with a pencil
@@ -98,7 +99,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
             modifier = Modifier.size(22.dp, 20.dp)
                 .keyboardFocusRing(TagShape)
                 .clip(TagShape)
-                .clickable(onClick = onEdit),
+                .iconClick(onClick = onEdit),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

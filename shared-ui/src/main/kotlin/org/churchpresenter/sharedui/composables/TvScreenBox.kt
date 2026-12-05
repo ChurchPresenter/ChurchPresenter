@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,13 +29,10 @@ private const val DARK_SURFACE_LUMINANCE = 0.5f
 
 /** Gap between the bezel's outer edge and the screen, on every side. */
 private val BEZEL_PADDING = 6.dp
-private val BEZEL_RADIUS = 10.dp
-private val SCREEN_RADIUS = 4.dp
 private val NECK_WIDTH = 16.dp
 private val NECK_HEIGHT = 10.dp
 private val BASE_WIDTH = 56.dp
 private val BASE_HEIGHT = 6.dp
-private val BASE_RADIUS = 3.dp
 
 /**
  * How much wider the whole mockup is than the screen inside it: [BEZEL_PADDING] on each side.
@@ -111,8 +107,8 @@ fun TvScreenBox(
                 // Weight only in the fill-the-height mode: with a ratio the bezel takes its height
                 // from the screen inside it, so the column has to wrap rather than divide.
                 .then(if (screenAspectRatio == null) Modifier.weight(1f) else Modifier)
-                .background(bezelColor, AppShape(BEZEL_RADIUS))
-                .border(1.dp, AppTheme.colors.outline, AppShape(BEZEL_RADIUS))
+                .background(bezelColor, AppTheme.shapes.card)
+                .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.card)
                 .padding(BEZEL_PADDING)
         ) {
             Box(
@@ -122,8 +118,8 @@ fun TvScreenBox(
                         if (screenAspectRatio == null) Modifier.fillMaxHeight()
                         else Modifier.aspectRatio(screenAspectRatio)
                     )
-                    .background(screenColor, AppShape(SCREEN_RADIUS))
-                    .border(1.dp, AppTheme.colors.projector.copy(alpha = 0.4f), AppShape(SCREEN_RADIUS)),
+                    .background(screenColor, AppTheme.shapes.tag)
+                    .border(1.dp, AppTheme.colors.projector.copy(alpha = 0.4f), AppTheme.shapes.tag),
                 contentAlignment = Alignment.Center,
                 content = content
             )
@@ -138,7 +134,7 @@ fun TvScreenBox(
             modifier = Modifier
                 .width(BASE_WIDTH)
                 .height(BASE_HEIGHT)
-                .background(bezelColor, AppShape(BASE_RADIUS))
+                .background(bezelColor, AppTheme.shapes.badge)
         )
     }
 }

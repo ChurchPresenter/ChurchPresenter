@@ -25,7 +25,6 @@ import org.churchpresenter.settings.OutputStyleScope
 import org.churchpresenter.settings.StageMonitorLayout
 import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.AppTheme
 
 /**
@@ -249,8 +248,8 @@ private fun StageFrame(output: PreviewOutputSize, content: @Composable () -> Uni
             .fillMaxWidth()
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
-            .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
+            .background(Color(PREVIEW_BACKGROUND), AppTheme.shapes.chip)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip),
         content = { content() },
     )
 }
@@ -263,8 +262,8 @@ private fun StageLayoutStage(layout: StageMonitorLayout, output: PreviewOutputSi
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(output.aspectRatio)
-            .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp))
+            .background(Color(PREVIEW_BACKGROUND), AppTheme.shapes.chip)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip)
             .padding(6.dp),
     ) {
         LayoutMiniature(layout, Modifier.fillMaxSize())

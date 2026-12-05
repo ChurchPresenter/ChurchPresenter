@@ -30,7 +30,6 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -300,8 +299,8 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 modifier = Modifier
                     .aspectRatio(previewOutput.size.aspectRatio)
                     .testTag(LOWER_THIRD_PREVIEW_TAG)
-                    .background(AppTheme.colors.projector, AppShape(8.dp))
-                    .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
+                    .background(AppTheme.colors.projector, AppTheme.shapes.control)
+                    .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control),
                 contentAlignment = Alignment.Center
             ) {
                 if (canPlay) {

@@ -66,7 +66,7 @@ import org.churchpresenter.strings.generated.resources.song_order_remove
 import org.churchpresenter.strings.generated.resources.song_order_repeat
 import org.churchpresenter.strings.generated.resources.song_order_slides
 import org.churchpresenter.strings.generated.resources.song_order_unused
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -83,7 +83,7 @@ private val SECTION_MENU_WIDTH = 320.dp
 internal val ORDER_COLUMN_WIDTH = 176.dp
 private val CHIP_HEIGHT = 30.dp
 private val CHIP_GAP = 5.dp
-private val ChipShape = AppShape(6.dp)
+private val ChipShape = DefaultAppShapes.chip
 private const val DEFAULT_ORDER_ALPHA = 0.6f
 private const val DRAGGED_ALPHA = 0.5f
 private const val REPEAT_ALPHA = 0.7f
@@ -324,7 +324,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                             fontSize = AppTheme.typography.captionSmall.fontSize,
                             fontWeight = FontWeight.Bold,
                             color = ink,
-                            modifier = Modifier.background(ink.copy(alpha = 0.16f), AppShape(4.dp))
+                            modifier = Modifier.background(ink.copy(alpha = 0.16f), AppTheme.shapes.tag)
                                 .padding(horizontal = 5.dp, vertical = 3.dp),
                         )
                     },

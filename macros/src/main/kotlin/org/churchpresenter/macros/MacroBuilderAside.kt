@@ -67,7 +67,6 @@ import org.churchpresenter.strings.generated.resources.macro_builder_library
 import org.churchpresenter.strings.generated.resources.macro_builder_no_fields
 import org.churchpresenter.strings.generated.resources.macro_builder_pick_step
 import org.churchpresenter.strings.generated.resources.macro_builder_step_header
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -224,7 +223,7 @@ private fun FoldHeader(
     letterSpacing: TextUnit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = AppShape(5.dp)
+    val shape = AppTheme.shapes.swatch
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),

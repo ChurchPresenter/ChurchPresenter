@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -285,7 +284,7 @@ private fun FontPickerPanel(
                 }
             },
         color = AppTheme.colors.surface,
-        shape = AppShape(9.dp),
+        shape = AppTheme.shapes.row,
         border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
         shadowElevation = 12.dp,
     ) {
@@ -384,10 +383,10 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
         Box(
             modifier = Modifier
                 .height(24.dp)
-                .background(AppTheme.colors.primaryContainer, AppShape(6.dp))
-                .clickable(
+                .background(AppTheme.colors.primaryContainer, AppTheme.shapes.chip)
+                .rowClick(
                     interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
+                    wash = false,
                     onClick = onClearSearch,
                 )
                 .padding(horizontal = 11.dp),

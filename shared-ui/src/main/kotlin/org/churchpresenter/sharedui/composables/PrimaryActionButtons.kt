@@ -1,15 +1,14 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
@@ -89,7 +88,7 @@ fun ActionIconButton(
         }
     ) {
         val palette = elevationPalette()
-        val shape = AppShape(8.dp)
+        val shape = AppTheme.shapes.control
         val interaction = remember { MutableInteractionSource() }
         val hovered by interaction.collectIsHoveredAsState()
         val pressed by interaction.collectIsPressedAsState()
@@ -104,9 +103,9 @@ fun ActionIconButton(
                         Modifier.clip(shape).background(disabledContainerColor)
                     }
                 )
-                .clickable(
+                .iconClick(
                     interactionSource = interaction,
-                    indication = null,
+                    wash = false,
                     enabled = enabled,
                     role = Role.Button,
                     onClick = onClick

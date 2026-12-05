@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
@@ -361,7 +360,7 @@ private fun EmptyState(state: SongLibraryState) {
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Box(
-            Modifier.size(44.dp).clip(AppShape(12.dp)).background(scheme.surfaceContainer),
+            Modifier.size(44.dp).clip(AppTheme.shapes.panel).background(scheme.surfaceContainer),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

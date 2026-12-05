@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -57,7 +57,7 @@ private const val MAX_SCALE_PERCENT = 400f
 private const val MAX_ROTATION_DEGREES = 180f
 private const val DEFAULT_SCALE_PERCENT = 100
 private val POPOVER_WIDTH = 296.dp
-private val POPOVER_SHAPE = AppShape(11.dp)
+private val POPOVER_SHAPE = DefaultAppShapes.section
 private const val POPOVER_OFFSET_PX = 34
 
 /**
@@ -120,8 +120,8 @@ internal fun LookPopover(
                 if (image != null) {
                     Icon(
                         Icons.Default.Close, contentDescription = Strings.bandImageClear, tint = Tokens.LabelText,
-                        modifier = Modifier.size(20.dp).clip(AppShape(6.dp))
-                            .clickable { viewModel.clearBandImage(role) }.padding(5.dp),
+                        modifier = Modifier.size(20.dp).clip(AppTheme.shapes.chip)
+                            .iconClick { viewModel.clearBandImage(role) }.padding(5.dp),
                     )
                 }
             }
@@ -141,7 +141,7 @@ internal fun LookPopover(
                 Box(
                     modifier = Modifier
                         .height(33.dp)
-                        .raisedKey(AppShape(17.dp), okFill, onClick = onDismiss)
+                        .raisedKey(AppTheme.shapes.popover, okFill, onClick = onDismiss)
                         .padding(horizontal = 24.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -169,8 +169,8 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
         Icon(
             Icons.Default.RestartAlt, contentDescription = Strings.bandLookReset,
             tint = if (isDefault) Tokens.HintText else Tokens.LabelText,
-            modifier = Modifier.size(18.dp).clip(AppShape(6.dp))
-                .clickable(enabled = !isDefault) {
+            modifier = Modifier.size(18.dp).clip(AppTheme.shapes.chip)
+                .iconClick(enabled = !isDefault) {
                     update {
                         it.copy(
                             offsetXPercent = 0, offsetYPercent = 0,
@@ -222,7 +222,7 @@ private fun PictureButton(onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .height(30.dp)
-            .raisedKey(AppShape(8.dp), fill, onClick = onClick)
+            .raisedKey(AppTheme.shapes.control, fill, onClick = onClick)
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {

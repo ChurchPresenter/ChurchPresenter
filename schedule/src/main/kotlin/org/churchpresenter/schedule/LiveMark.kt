@@ -19,7 +19,6 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.schedule_left_off
 import org.churchpresenter.strings.generated.resources.schedule_live_badge
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -57,7 +56,7 @@ internal fun ScheduleRowLiveBadge() {
         softWrap = false,
         modifier = Modifier
             .testTag(SCHEDULE_ROW_LIVE_BADGE_TAG)
-            .clip(AppShape(4.dp))
+            .clip(AppTheme.shapes.tag)
             .background(tone.copy(alpha = LIVE_BADGE_TINT))
             .padding(horizontal = 5.dp, vertical = 1.dp),
     )
@@ -96,7 +95,7 @@ internal fun ScheduleLeftOffBar() {
             modifier = Modifier
                 .weight(1f)
                 .height(2.dp)
-                .background(tone, AppShape(1.dp))
+                .background(tone, AppTheme.shapes.hairline)
         )
     }
 }

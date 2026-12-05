@@ -2,6 +2,7 @@
 
 package org.churchpresenter.presenter
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -103,10 +104,10 @@ class WallSurfaceTest {
         }
     }
 
-    private fun androidx.compose.ui.test.ComposeUiTest.onAllContent(): Int =
+    private fun ComposeUiTest.onAllContent(): Int =
         onAllNodesWithTagCount("content")
 
-    private fun androidx.compose.ui.test.ComposeUiTest.onAllNodesWithTagCount(tag: String): Int =
+    private fun ComposeUiTest.onAllNodesWithTagCount(tag: String): Int =
         onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().size
 
     @Test

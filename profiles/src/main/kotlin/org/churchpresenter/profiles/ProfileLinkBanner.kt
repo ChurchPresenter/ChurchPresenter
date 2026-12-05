@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Link
@@ -43,32 +43,11 @@ import org.churchpresenter.strings.generated.resources.profile_names_and
 import org.churchpresenter.strings.generated.resources.profile_only_changes
 import org.churchpresenter.strings.generated.resources.profile_undo
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ProfileSection
 import org.churchpresenter.settings.followsInSection
 import org.churchpresenter.settings.sectionsFollowing
 import org.churchpresenter.settings.overrideCount
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-
-/** A corner of half the height: the chip is a pill. */
-private const val CHIP_PILL_PERCENT = 50
-
-/**
- * What the Profiles tab can do to the selected profile's link, and what it has just done: the
- * profile it was unlinked from a moment ago, with the way back.
- */
-internal class ProfileLinkActions(
-    val onUnlink: () -> Unit,
-    val onLink: (masterId: String, keepOwnValues: Boolean) -> Unit,
-    /** Points a linked profile's section at another master: null for its main master, or [OWN_SECTION]. */
-    val onSectionMaster: (section: ProfileSection, masterId: String?) -> Unit,
-    val onCreateLinked: () -> Unit,
-    val onSelectProfile: (String) -> Unit,
-    /** The master the profile was unlinked from just now, or null. */
-    val unlinkedFrom: String? = null,
-    val onUndoUnlink: () -> Unit = {},
-)
 
 /** The start of the header's second line: linked to whom, master of how many, or standalone. */
 @Composable
@@ -91,7 +70,7 @@ internal fun ChangesChip(count: Int, modifier: Modifier = Modifier, short: Boole
     Row(
         modifier = modifier
             .height(18.dp)
-            .clip(AppShape(CHIP_PILL_PERCENT))
+            .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.overrideContainer)
             .padding(horizontal = 7.dp)
             .testTag(CHANGES_CHIP_TAG),
@@ -187,7 +166,7 @@ private fun joinLabels(names: List<String>): String {
 @Composable
 private fun BannerBox(modifier: Modifier, content: @Composable RowScope.() -> Unit) {
     val palette = profilesPalette()
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -222,8 +201,8 @@ private fun RowScope.BannerText(lead: String, rest: String) {
 private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
-            .clip(AppShape(8.dp))
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .clip(AppTheme.shapes.control)
+            .toggleRow(value = checked, role = Role.Switch, onValueChange = onChange)
             .padding(horizontal = 4.dp, vertical = 2.dp)
             .testTag(ONLY_CHANGES_TAG),
         verticalAlignment = Alignment.CenterVertically,

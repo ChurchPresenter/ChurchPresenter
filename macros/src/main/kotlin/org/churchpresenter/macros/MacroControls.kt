@@ -1,5 +1,6 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ColumnScope
@@ -37,7 +38,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
@@ -67,9 +67,9 @@ internal fun SmallKey(
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         modifier = modifier
             .height(height)
-            .raised(AppShape(SMALL_KEY_RADIUS), key, palette, pressed = pressed, hovered = hovered, lift = 1.dp)
+            .raised(AppTheme.shapes.tile, key, palette, pressed = pressed, hovered = hovered, lift = 1.dp)
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .buttonClick(interactionSource = interaction, wash = false, role = Role.Button, onClick = onClick)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
             .padding(horizontal = 10.dp),
     ) {
@@ -94,8 +94,6 @@ internal fun CustomColorSwatch(selected: Boolean, label: String, onClick: () -> 
 
 /** How big a color swatch is. */
 internal val SWATCH = 22.dp
-
-private const val SMALL_KEY_RADIUS = 7
 
 // The hues of a color wheel, shown as colors.
 @Suppress("ThemeTokensOnly")

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -227,7 +226,7 @@ private fun PresetsTab(presets: List<ItemPreset>, onRemove: (String) -> Unit) {
                 Box(
                     Modifier
                         .size(CalendarMetrics.rowIcon)
-                        .clip(AppShape(6.dp))
+                        .clip(AppTheme.shapes.chip)
                         .background(look.color.copy(alpha = WHEN_TINT)),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -322,9 +321,9 @@ private fun SectionRow(
             Box(
                 Modifier
                     .size(SWATCH_BUTTON)
-                    .clip(AppShape(7.dp))
+                    .clip(AppTheme.shapes.tile)
                     .background(parseHex(section.colorHex))
-                    .border(1.dp, scheme.outlineVariant, AppShape(7.dp))
+                    .border(1.dp, scheme.outlineVariant, AppTheme.shapes.tile)
                     .clickable(onClick = onPickColor)
             )
             TextField(
@@ -365,12 +364,12 @@ private fun SectionRow(
                     Box(
                         Modifier
                             .size(22.dp)
-                            .clip(AppShape(6.dp))
+                            .clip(AppTheme.shapes.chip)
                             .background(parseHex(swatch))
                             .border(
                                 width = 2.dp,
                                 color = if (on) scheme.onSurface else scheme.outlineVariant,
-                                shape = AppShape(6.dp),
+                                shape = AppTheme.shapes.chip,
                             )
                             .clickable { onColor(swatch) }
                     )
@@ -384,7 +383,7 @@ private fun SectionRow(
 @Composable
 private fun HexReadout(hex: String, onClick: () -> Unit) {
     val scheme = AppTheme.colors
-    val shape = AppShape(7.dp)
+    val shape = AppTheme.shapes.tile
     Box(
         Modifier
             .width(HEX_FIELD)

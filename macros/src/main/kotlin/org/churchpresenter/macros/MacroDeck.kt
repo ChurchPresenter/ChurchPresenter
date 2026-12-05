@@ -50,7 +50,7 @@ import org.churchpresenter.strings.generated.resources.macros_deck_stop
 import org.churchpresenter.strings.generated.resources.macros_deck_waiting
 import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_run
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.top
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
@@ -100,7 +100,7 @@ class MacroDeckActions(
  */
 @Composable
 fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modifier = Modifier) {
-    val shape = AppShape(topStart = STRIP_RADIUS, topEnd = STRIP_RADIUS)
+    val shape = AppTheme.shapes.card.top()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -262,7 +262,6 @@ private fun BuilderKey(onClick: () -> Unit) {
 }
 
 private val STRIP_HEIGHT = 64.dp
-private val STRIP_RADIUS = 10.dp
 private val STATUS_MAX_WIDTH = 260.dp
 
 /** What [action] does, as one line: `Show lower third: Guest Speaker`. */

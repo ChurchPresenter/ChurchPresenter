@@ -1,5 +1,7 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.Image
@@ -18,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Check
@@ -134,7 +135,7 @@ internal fun LanguageStep(selectedLanguage: Language, onLanguageSelected: (Langu
 /** A rounded selectable pill: filled with the accent when selected, subtle outline otherwise. */
 @Composable
 private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = AppShape(9.dp)
+    val shape = AppTheme.shapes.row
     Box(
         modifier = Modifier
             .clip(shape)
@@ -147,7 +148,7 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
                 color = if (selected) Color.Transparent else AppTheme.colors.outlineVariant,
                 shape = shape
             )
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 9.dp)
     ) {
         Text(
@@ -244,7 +245,7 @@ private fun ThemeSwatchCard(
     modifier: Modifier = Modifier,
 ) {
     val scheme = remember(mode) { colorSchemeFor(mode) }
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Column(
         modifier = modifier
             .clip(shape)
@@ -314,7 +315,7 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .clip(AppShape(14.dp))
+                .clip(AppTheme.shapes.feature)
                 .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
@@ -363,14 +364,14 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
 
 @Composable
 private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: Int, onClick: () -> Unit) {
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .background(AppTheme.colors.surfaceContainer)
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -378,7 +379,7 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(AppShape(9.dp))
+                .clip(AppTheme.shapes.row)
                 .background(AppTheme.colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {

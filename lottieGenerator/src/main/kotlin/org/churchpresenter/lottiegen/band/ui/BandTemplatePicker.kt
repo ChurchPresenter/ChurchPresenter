@@ -1,9 +1,9 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,7 +40,7 @@ import org.churchpresenter.theme.AppTheme
 
 private val THUMB_WIDTH = 104.dp
 private val THUMB_MIN_HEIGHT = 20.dp
-private val THUMB_SHAPE = AppShape(4.dp)
+private val THUMB_SHAPE = DefaultAppShapes.tag
 private val TEMPLATE_ROW_PADDING = 6.dp
 
 /**
@@ -102,7 +102,7 @@ private fun TemplateRow(
             .height(thumbHeight + TEMPLATE_ROW_PADDING * 2)
             .clip(FIELD_SHAPE)
             .background(menuRowBackground(selected))
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(horizontal = 7.dp, vertical = TEMPLATE_ROW_PADDING),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
@@ -129,7 +129,7 @@ private fun CountBadge(text: String) {
         text, fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold, color = Tokens.Accent,
             maxLines = 1,
         modifier = Modifier
-            .clip(AppShape(5.dp))
+            .clip(AppTheme.shapes.swatch)
             .background(Tokens.LogoChipBg)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )

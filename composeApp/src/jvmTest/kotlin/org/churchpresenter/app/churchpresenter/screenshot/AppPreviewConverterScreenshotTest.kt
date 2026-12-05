@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.converter.ui.App
-import org.churchpresenter.converter.ui.ConverterTheme
+import org.churchpresenter.theme.ConverterTheme
 import java.io.File
 import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT

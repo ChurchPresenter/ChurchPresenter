@@ -1,5 +1,6 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -10,7 +11,6 @@ import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,7 +31,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -301,14 +300,14 @@ private fun DictionaryEntryRow(
             // A click selects the entry and leaves the keyboard with the tab, where Enter goes live;
             // a focused row would take that Enter as another click instead.
             .focusProperties { canFocus = false }
-            .clickable(interactionSource = hover, indication = null, onClick = onClick)
+            .rowClick(interactionSource = hover, wash = false, onClick = onClick)
             .padding(horizontal = rowPad(10.dp), vertical = rowPad(8.dp)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Number badge
         Panel(
-            shape = AppShape(4.dp),
+            shape = AppTheme.shapes.tag,
             color = numberColor.copy(alpha = 0.12f),
             modifier = Modifier.widthIn(min = 44.dp),
         ) {

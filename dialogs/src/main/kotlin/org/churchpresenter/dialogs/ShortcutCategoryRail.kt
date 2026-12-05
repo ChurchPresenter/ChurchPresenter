@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -114,7 +113,7 @@ private fun ShortcutCategoryItem(
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(colors.error, AppShape(3.dp))
+                        .background(colors.error, AppTheme.shapes.badge)
                 )
             }
             Text(

@@ -1,11 +1,13 @@
 package org.churchpresenter.sharedui.composables
 
+import androidx.compose.foundation.shape.CornerSize
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -72,7 +74,7 @@ internal fun TextBackdropChip(
         mode == TextBackdropMode.OFF -> emptyInk
         else -> Color.White
     }
-    val shape = AppShape(3.dp)
+    val shape = AppTheme.shapes.badge
     Box(
         modifier = modifier
             // A backing is drawn over a photo or a video, never over the settings panel, so the
@@ -89,7 +91,7 @@ internal fun TextBackdropChip(
         contentAlignment = Alignment.Center,
     ) {
         if (label == null) {
-            Box(Modifier.width(CHIP_BAR_WIDTH).height(CHIP_BAR_HEIGHT).background(ink, AppShape(2.dp)))
+            Box(Modifier.width(CHIP_BAR_WIDTH).height(CHIP_BAR_HEIGHT).background(ink, AppTheme.shapes.mark))
         } else {
             ChipLabel(label, ink, fontSize)
         }
@@ -142,9 +144,9 @@ internal fun BackdropTooltip(text: String) = ControlTooltip(text)
 
 /** Square where it meets its neighbour, rounded where it does not, so a strip reads as one shape. */
 internal fun segmentShape(index: Int, count: Int): RoundedCornerShape {
-    val rounded = 8.dp
-    val square = 0.dp
-    return AppShape(
+    val rounded = DefaultAppShapes.control.topStart
+    val square = CornerSize(0.dp)
+    return RoundedCornerShape(
         topStart = if (index == 0) rounded else square,
         bottomStart = if (index == 0) rounded else square,
         topEnd = if (index == count - 1) rounded else square,

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Copyright
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
@@ -205,7 +204,7 @@ private fun LicenceTerms(module: BibleModule) {
             modifier = Modifier
                 .width(3.dp)
                 .fillMaxHeight()
-                .background(AppTheme.colors.primary, AppShape(2.dp))
+                .background(AppTheme.colors.primary, AppTheme.shapes.mark)
         )
         Spacer(Modifier.width(10.dp))
         Column {

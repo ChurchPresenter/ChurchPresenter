@@ -2,6 +2,7 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -21,7 +22,7 @@ class SongLyricsPanelStatesTest {
         waitForIdle()
     }
 
-    private fun ComposeUiTest.has(matcher: androidx.compose.ui.test.SemanticsMatcher): Boolean =
+    private fun ComposeUiTest.has(matcher: SemanticsMatcher): Boolean =
         onAllNodes(matcher).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
     private val searchHint = "Searching —"

@@ -18,7 +18,7 @@ import org.jetbrains.kotlin.psi.KtValueArgument
 
 /**
  * A look written into feature code instead of read from the theme: a Material import, a color,
- * corner shape, text size or font family literal. Everything the app draws itself with comes from
+ * corner shape, corner radius, text size or font family literal. Everything the app draws itself with comes from
  * `AppTheme` and `:composables`, so that changing one token restyles the whole app.
  *
  * It reads names, not types. Where a literal is right -- `:theme`, `:composables`, what the outputs
@@ -53,7 +53,10 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
     override fun visitCallExpression(expression: KtCallExpression) {
         super.visitCallExpression(expression)
         when (expression.calleeExpression?.text) {
-            "RoundedCornerShape" -> smell(expression, "Take the shape from AppTheme.shapes or AppShape.")
+            "RoundedCornerShape", "AppShape" -> smell(expression, "Name a shape of AppTheme.shapes.")
+            "CornerRadius" -> if (expression.valueArguments.any { DP_LITERAL.containsMatchIn(it.asElement().text) }) {
+                smell(expression, "`${expression.text}` is a radius literal. Read it from AppRadius.")
+            }
             "Color" -> if (expression.valueArguments.any { isNumber(it.getArgumentExpression()?.text) }) {
                 smell(expression, "`${expression.text}` is a color literal. Read it from AppTheme.colors.")
             }
@@ -93,6 +96,7 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
 
     private companion object {
         val NEUTRAL_COLORS = setOf("Transparent", "Unspecified")
+        val DP_LITERAL = Regex("""(?<![\w.])\d+(\.\d+)?f?\.dp\b""")
         val SP_LITERAL = Regex("""(?<![\w.])\d+(\.\d+)?f?\.sp\b""")
     }
 }

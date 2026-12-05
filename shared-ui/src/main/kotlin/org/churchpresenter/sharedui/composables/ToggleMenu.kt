@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
@@ -38,14 +38,14 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.toggle_menu_always
 import org.churchpresenter.strings.generated.resources.toggle_menu_count
 import org.churchpresenter.strings.generated.resources.toggle_menu_show_all
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
-private val ToggleItemShape = AppShape(8.dp)
-private val ToggleChipShape = AppShape(6.dp)
-private val ToggleBoxShape = AppShape(5.dp)
-private val ShowAllShape = AppShape(6.dp)
+private val ToggleItemShape = DefaultAppShapes.control
+private val ToggleChipShape = DefaultAppShapes.chip
+private val ToggleBoxShape = DefaultAppShapes.swatch
+private val ShowAllShape = DefaultAppShapes.chip
 
 /** An item that is off keeps its place but steps back: dimmed icon, quieter label. */
 private const val OFF_ICON_ALPHA = 0.45f
@@ -138,10 +138,10 @@ fun ToggleMenuItem(
                 if (hovered && toggleEnabled) scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA) else Color.Transparent
             )
             .hoverable(interaction, enabled = toggleEnabled)
-            .toggleable(
+            .menuItemToggle(
                 value = checked,
                 interactionSource = interaction,
-                indication = null,
+                wash = false,
                 enabled = toggleEnabled,
                 role = Role.Checkbox,
                 onValueChange = onCheckedChange,

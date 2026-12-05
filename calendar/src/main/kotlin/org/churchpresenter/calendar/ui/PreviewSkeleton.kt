@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -54,7 +53,7 @@ internal fun SkeletonBox(modifier: Modifier) {
     )
     Box(
         modifier
-            .clip(AppShape(5.dp))
+            .clip(AppTheme.shapes.swatch)
             .background(AppTheme.colors.onSurfaceVariant.copy(alpha = alpha)),
     )
 }

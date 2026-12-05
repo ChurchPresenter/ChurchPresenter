@@ -2,6 +2,7 @@
 
 package org.churchpresenter.lottiegen.editor.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -64,7 +65,7 @@ class ElementInspectorTest {
         ),
     )
 
-    private fun inspector(state: FakeEditorState): @androidx.compose.runtime.Composable () -> Unit = {
+    private fun inspector(state: FakeEditorState): @Composable () -> Unit = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             ElementListPanel(state)
             ElementInspector(state)

@@ -1,5 +1,7 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -7,7 +9,6 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -61,8 +61,8 @@ import org.churchpresenter.theme.AppTheme
 private fun SearchSubmitButton(onSubmit: () -> Unit) {
     Box(
         modifier = Modifier.size(42.dp)
-            .raisedHover(AppShape(10.dp), elevationPalette().accent, elevationPalette())
-            .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
+            .raisedHover(AppTheme.shapes.card, elevationPalette().accent, elevationPalette())
+            .iconClick(wash = false, interactionSource = remember { MutableInteractionSource() }) {
                 onSubmit()
             },
         contentAlignment = Alignment.Center
@@ -215,8 +215,8 @@ private fun SearchModeChip(searchMode: BibleSearchMode, onCycle: () -> Unit, mod
         val pressed by interaction.collectIsPressedAsState()
         Box(
             modifier = modifier
-                .raisedHover(AppShape(8.dp), fill, palette, pressed = pressed, lift = 2.dp)
-                .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onCycle),
+                .raisedHover(AppTheme.shapes.control, fill, palette, pressed = pressed, lift = 2.dp)
+                .chipClick(interactionSource = interaction, wash = false, role = Role.Button, onClick = onCycle),
             contentAlignment = Alignment.Center
         ) {
             Text(

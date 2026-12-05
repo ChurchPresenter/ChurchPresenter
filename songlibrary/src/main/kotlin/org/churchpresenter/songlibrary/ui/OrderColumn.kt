@@ -25,7 +25,6 @@ import org.churchpresenter.songchords.SongSectionWords
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.column_order
 import org.churchpresenter.songlibrary.generated.resources.order_as_written
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.theme.AppTheme
@@ -92,7 +91,7 @@ private fun OrderChips(order: List<String>) {
                 color = ink,
                 maxLines = 1,
                 softWrap = false,
-                modifier = Modifier.background(ink.copy(alpha = CHIP_FILL_ALPHA), AppShape(3.dp))
+                modifier = Modifier.background(ink.copy(alpha = CHIP_FILL_ALPHA), AppTheme.shapes.badge)
                     .padding(horizontal = 4.dp, vertical = 1.dp),
             )
         }

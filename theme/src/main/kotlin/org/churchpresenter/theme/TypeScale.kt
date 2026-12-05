@@ -37,6 +37,9 @@ data class TypeScale(
     val reading: TextStyle,
 )
 
+/** The face scripture is edited in: a serif, as a printed Bible is set. */
+val ScriptureFontFamily: FontFamily = FontFamily.Serif
+
 /**
  * The scale's sizes that a parameter can default to without reading the theme in composition; the
  * sizes are the same in every theme, which changes only the font. `@Stable`, as `.sp` itself is, so

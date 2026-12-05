@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -34,7 +34,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -60,7 +59,7 @@ internal fun ServerSettingsCard(
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = AppShape(12.dp)
+    val shape = AppTheme.shapes.panel
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -155,7 +154,7 @@ internal fun SplitKey(
     secondName: String,
     onSecond: () -> Unit,
 ) {
-    val shape = AppShape(8.dp)
+    val shape = AppTheme.shapes.control
     Row(
         modifier = Modifier
             .height(28.dp)
@@ -196,8 +195,8 @@ internal fun CardTab(
     Column(
         modifier = Modifier
             .width(IntrinsicSize.Max)
-            .keyboardFocusRing(AppShape(6.dp))
-            .selectable(selected = selected, role = Role.Tab, onClick = onSelect),
+            .keyboardFocusRing(AppTheme.shapes.chip)
+            .tabSelect(selected = selected, role = Role.Tab, onClick = onSelect),
     ) {
         Row(
             modifier = Modifier.height(38.dp).padding(horizontal = 12.dp),

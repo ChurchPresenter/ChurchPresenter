@@ -1,12 +1,13 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,7 +63,6 @@ import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
 import org.churchpresenter.strings.generated.resources.song_language_names_where
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
 import org.jetbrains.compose.resources.stringResource
@@ -263,7 +263,7 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
         Row(
             modifier = Modifier
                 .guideTarget(GuideTargets.SONG_CHORDS_SWITCH)
-                .clickable(onClick = onToggle)
+                .toggleRowClick(onClick = onToggle)
                 .padding(start = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -294,7 +294,7 @@ private fun HoverLabel(text: String, content: @Composable () -> Unit) {
         tooltip = {
             Panel(
                 color = AppTheme.colors.inverseSurface,
-                shape = AppShape(6.dp),
+                shape = AppTheme.shapes.chip,
                 shadowElevation = 4.dp,
             ) {
                 Text(
@@ -318,8 +318,8 @@ private fun InsertChip(label: String, onClick: () -> Unit) {
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = palette.key.ink,
         modifier = Modifier
-            .raisedHover(AppShape(6.dp), palette.key, palette, lift = 2.dp)
-            .clickable(onClick = onClick)
+            .raisedHover(AppTheme.shapes.chip, palette.key, palette, lift = 2.dp)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 4.dp),
     )
 }
@@ -362,7 +362,7 @@ private fun LegendChip(text: String, ink: Color) {
         fontSize = AppTheme.typography.overline.fontSize,
         color = ink,
         modifier = Modifier
-            .background(ink.copy(alpha = 0.14f), AppShape(5.dp))
+            .background(ink.copy(alpha = 0.14f), AppTheme.shapes.swatch)
             .padding(horizontal = 7.dp, vertical = 2.dp),
     )
 }

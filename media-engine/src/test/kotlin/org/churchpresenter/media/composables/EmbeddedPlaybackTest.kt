@@ -2,6 +2,7 @@
 
 package org.churchpresenter.media.composables
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -43,8 +44,8 @@ class EmbeddedPlaybackTest {
 
     private fun events(
         vm: MediaViewModel,
-        firstFrame: androidx.compose.runtime.MutableState<Boolean> = mutableStateOf(false),
-        timer: androidx.compose.runtime.MutableState<javax.swing.Timer?> = mutableStateOf(null),
+        firstFrame: MutableState<Boolean> = mutableStateOf(false),
+        timer: MutableState<javax.swing.Timer?> = mutableStateOf(null),
         gate: PlayerReleaseGate = PlayerReleaseGate(),
     ) = embeddedPlayerEvents(vm, firstFrame, gate, timer)
 

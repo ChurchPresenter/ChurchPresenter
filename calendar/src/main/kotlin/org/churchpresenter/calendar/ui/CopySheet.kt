@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import org.churchpresenter.hosanna.composables.text.Text
@@ -304,7 +303,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(AppShape(6.dp))
+                        .clip(AppTheme.shapes.chip)
                         .background(if (clash) scheme.tertiary.copy(alpha = CLASH_TINT) else Color.Transparent)
                         .padding(horizontal = 6.dp, vertical = 5.dp),
                 ) {
@@ -332,7 +331,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                             fontWeight = FontWeight.Bold,
                             color = scheme.tertiary,
                             modifier = Modifier
-                                .clip(AppShape(4.dp))
+                                .clip(AppTheme.shapes.tag)
                                 .background(scheme.tertiary.copy(alpha = CLASH_TINT))
                                 .padding(horizontal = 5.dp, vertical = 1.5.dp),
                         )

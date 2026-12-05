@@ -2,6 +2,7 @@
 
 package org.churchpresenter.profiles.screenshot
 
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -91,7 +92,7 @@ class BackgroundMediaDialogsScreenshotTest {
         mode: ThemeMode,
         file: File,
         drive: ComposeUiTest.() -> Unit,
-        content: @androidx.compose.runtime.Composable () -> Unit,
+        content: @Composable () -> Unit,
     ) = runComposeUiTest {
         setContent {
             PinnedFonts {

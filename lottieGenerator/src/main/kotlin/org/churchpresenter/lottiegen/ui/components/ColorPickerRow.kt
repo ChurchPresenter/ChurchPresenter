@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -93,9 +92,9 @@ fun ColorPickerRow(
             Box(
                 modifier = Modifier
                     .size(14.dp)
-                    .clip(AppShape(4.dp))
+                    .clip(AppTheme.shapes.tag)
                     .background(parseHexColor(color, FULLY_OPAQUE_PERCENT))
-                    .border(1.dp, Tokens.BorderHover, AppShape(4.dp))
+                    .border(1.dp, Tokens.BorderHover, AppTheme.shapes.tag)
             )
             Text(
                 color.uppercase(),

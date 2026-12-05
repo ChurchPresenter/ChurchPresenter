@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.presenter.textOnly
 import org.churchpresenter.presenter.wholeOutputRegion
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -147,8 +146,8 @@ internal fun BiblePreviewPanel(
         modifier = modifier
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
-            .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
+            .background(Color(PREVIEW_BACKGROUND), AppTheme.shapes.chip)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip),
     ) {
         background()
         if (selectedVerses.isEmpty()) {

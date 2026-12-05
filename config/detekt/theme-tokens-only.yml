@@ -1,0 +1,9 @@
+# For sources the main gate leaves out but whose looks must still come from the theme: only
+# ThemeTokensOnly runs. Nothing is excluded here; a file that needs a literal belongs in :theme.
+build:
+  maxIssues: 0
+
+theme-tokens:
+  active: true
+  ThemeTokensOnly:
+    active: true

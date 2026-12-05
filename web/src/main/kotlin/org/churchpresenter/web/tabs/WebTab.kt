@@ -1,12 +1,12 @@
 package org.churchpresenter.web.tabs
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -294,10 +293,10 @@ internal fun WebTabScope.NavButtons() {
     )
     // Mobile / Desktop toggle
     Panel(
-        shape = AppShape(4.dp),
+        shape = AppTheme.shapes.tag,
         color = if (isMobileView) AppTheme.colors.tertiaryContainer
                 else AppTheme.colors.surfaceVariant,
-        modifier = Modifier.clickable { onMobileToggle(!isMobileView) }
+        modifier = Modifier.chipClick { onMobileToggle(!isMobileView) }
     ) {
         Text(
             text = stringResource(if (isMobileView) Res.string.mobile_view else Res.string.desktop_view),

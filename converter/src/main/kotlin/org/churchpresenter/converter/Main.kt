@@ -5,7 +5,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import org.churchpresenter.converter.ui.App
-import org.churchpresenter.converter.ui.ConverterTheme
+import org.churchpresenter.theme.ConverterTheme
 import org.churchpresenter.converter.ui.Strings
 
 fun main() = application {

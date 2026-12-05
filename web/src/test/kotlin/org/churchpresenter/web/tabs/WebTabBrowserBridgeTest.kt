@@ -2,6 +2,7 @@
 
 package org.churchpresenter.web.tabs
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.hasSetTextAction
@@ -195,7 +196,7 @@ class WebTabBrowserBridgeTest {
     // ── Navigation while live ───────────────────────────────────────────────────
 
     /** Live, mirroring, with [browser] as the live window's browser. */
-    private fun androidx.compose.ui.test.ComposeUiTest.liveWith(presenter: FakeWebOutput, browser: CefBrowser) {
+    private fun ComposeUiTest.liveWith(presenter: FakeWebOutput, browser: CefBrowser) {
         presenter.setPresentingMode(Presenting.WEBSITE)
         presenter.setLiveBrowser(browser)
         waitForIdle()

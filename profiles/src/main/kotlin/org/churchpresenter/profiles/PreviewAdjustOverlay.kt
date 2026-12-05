@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -40,7 +41,6 @@ import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.sharedui.presenter.textBoxArea
 import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.settings.ContentRegion
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -112,7 +112,7 @@ internal fun PreviewAdjustOverlay(model: AdjustModel, stageWidth: Dp, output: Ou
             Modifier
                 .offset(frame.left, frame.top)
                 .size(frame.width, frame.height)
-                .dashedBorder(AppTheme.colors.adjustHandle, 2.dp),
+                .dashedBorder(AppTheme.colors.adjustHandle, DefaultAppShapes.mark),
         )
         // Under every handle: a block is large, and the bars at its edges must still be caught.
         if (targets != null) BlockOutlines(targets, blockFrames, scale)
@@ -236,7 +236,7 @@ private fun MarginBar(
         Modifier
             .offset(x, y)
             .size(w, h)
-            .background(AppTheme.colors.adjustHandle, AppShape(3.dp))
+            .background(AppTheme.colors.adjustHandle, AppTheme.shapes.badge)
             .adjustDrag(scale, onStart, onDrag)
             .testTag(adjustMarginTag(edge.name.lowercase())),
     )
@@ -259,7 +259,7 @@ private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
         color = if (accent) semantic.onAdjustAccent else semantic.onAdjustHandle,
         modifier = Modifier
             .offset(x, y)
-            .background(if (accent) semantic.adjustAccent else semantic.adjustHandle, AppShape(4.dp))
+            .background(if (accent) semantic.adjustAccent else semantic.adjustHandle, AppTheme.shapes.tag)
             .padding(horizontal = 4.dp, vertical = 1.dp),
     )
 }

@@ -1,7 +1,7 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -32,7 +32,6 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.detected_files_less
 import org.churchpresenter.strings.generated.resources.detected_files_more
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -131,14 +130,14 @@ private fun MoreToggle(hidden: Int, onExpand: () -> Unit) {
 /** Opens or closes a folded list: the word and its arrow in the accent, so it reads as a control. */
 @Composable
 internal fun MoreLessToggle(text: String, expanded: Boolean, onClick: () -> Unit) {
-    val shape = AppShape(6.dp)
+    val shape = AppTheme.shapes.chip
     ToggleFace(
         text,
         expanded,
         Modifier
             .keyboardFocusRing(shape)
             .clip(shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .linkClick(role = Role.Button, onClick = onClick)
             .testTag(CHIPS_TOGGLE_TAG),
     )
 }
@@ -175,7 +174,7 @@ internal fun DetectedChip(text: String, modifier: Modifier = Modifier) {
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceContainerHighest)
             .padding(horizontal = 8.dp, vertical = 3.dp),
     )

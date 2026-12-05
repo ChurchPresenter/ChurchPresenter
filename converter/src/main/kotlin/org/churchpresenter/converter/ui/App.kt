@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
@@ -43,7 +43,7 @@ import javax.swing.filechooser.FileFilter
 import javax.swing.filechooser.FileNameExtensionFilter
 import org.churchpresenter.theme.AppTheme
 
-internal val ButtonShape = AppShape(6.dp)
+internal val ButtonShape = DefaultAppShapes.chip
 
 /** Cards and forms stop widening past this — on a wide window a full-bleed row reads as empty band. */
 internal val CONTENT_MAX_WIDTH = 820.dp
@@ -162,7 +162,6 @@ internal fun LogLine(msg: String) {
 // Preview builders
 // =============================================================================
 
-
 /** Words the converter layer's structured preview data, which carries no strings of its own. */
 private fun describePreview(info: SongPreviewInfo): String {
     val parts = mutableListOf<String>()
@@ -201,7 +200,6 @@ internal fun buildSpsPreview(spsFile: File, outputDir: File): SpsPreviewData {
         SpsPreviewData("", 0, "", false, emptyList(), error = e.message)
     }
 }
-
 
 internal fun buildBiblePreview(files: List<File>, outputDir: File?): List<PreviewItem> {
     return files.map { file ->
@@ -344,7 +342,6 @@ private fun findFilesRecursive(dir: File, extension: String): List<File> =
         .filter { it.isFile && it.extension.equals(extension, ignoreCase = true) }
         .sortedBy { it.absolutePath }
         .toList()
-
 
 /**
  * The file picker for one song format.

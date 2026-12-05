@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -33,9 +33,9 @@ import androidx.compose.ui.unit.dp
 import java.awt.Cursor
 import org.churchpresenter.theme.AppTheme
 
-internal val BibleListCardShape = AppShape(14.dp)
-val BibleListRowShape = AppShape(9.dp)
-val BibleVerseRowShape = AppShape(10.dp)
+internal val BibleListCardShape = DefaultAppShapes.feature
+val BibleListRowShape = DefaultAppShapes.row
+val BibleVerseRowShape = DefaultAppShapes.card
 
 private const val SELECTED_ALPHA_DARK = 0.18f
 private const val SELECTED_ALPHA_LIGHT = 0.10f
@@ -141,7 +141,7 @@ fun DragHandle(
             .then(if (horizontal) Modifier.width(8.dp).fillMaxHeight() else Modifier.height(8.dp).fillMaxWidth())
             .background(
                 if (hovered && !dragging) scheme.onSurface.copy(alpha = ROW_HOVER_ALPHA) else Color.Transparent,
-                AppShape(6.dp),
+                AppTheme.shapes.chip,
             )
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon(Cursor(if (horizontal) Cursor.E_RESIZE_CURSOR else Cursor.N_RESIZE_CURSOR)))
@@ -158,7 +158,7 @@ fun DragHandle(
                 .then(if (horizontal) Modifier.width(3.dp).height(40.dp) else Modifier.width(40.dp).height(3.dp))
                 .background(
                     if (dragging) scheme.primary else scheme.onSurface.copy(alpha = GRIP_ALPHA),
-                    AppShape(3.dp),
+                    AppTheme.shapes.badge,
                 )
         )
     }

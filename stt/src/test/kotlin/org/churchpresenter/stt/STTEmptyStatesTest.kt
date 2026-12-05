@@ -2,6 +2,7 @@
 
 package org.churchpresenter.stt
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -15,7 +16,7 @@ import kotlin.test.assertTrue
 
 class STTEmptyStatesTest {
 
-    private fun androidx.compose.ui.test.ComposeUiTest.textButtonShown(label: String) =
+    private fun ComposeUiTest.textButtonShown(label: String) =
         onAllNodes(hasText(label)).fetchSemanticsNodes(false).isNotEmpty()
 
     @Test

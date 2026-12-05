@@ -19,7 +19,9 @@ fi
 # Count Material 2 imports (androidx.compose.material.icons.* is Material 3's icon library and
 # is explicitly allowed — see DEVELOPMENT_GUIDE.md's "Use Material 3 icons" rule — so it's excluded
 # here rather than being flagged as a false Material 2 violation)
-MATERIAL2=$(grep -r 'import androidx.compose.material\.[^3]' --include='*.kt' composeApp/src/ 2>/dev/null | grep -v 'import androidx\.compose\.material\.icons' | wc -l | tr -d ' ')
+# Anchored to the start of the line, as an import is written: the indented imports inside a test's
+# sample source are text, not imports.
+MATERIAL2=$(grep -rE '^import androidx\.compose\.material\.[^3]' --include='*.kt' composeApp/src/ 2>/dev/null | grep -v 'import androidx\.compose\.material\.icons' | wc -l | tr -d ' ')
 echo "🎨 Material 2 imports: $MATERIAL2"
 if [ "$MATERIAL2" -gt 0 ]; then
     echo "   ❌ FAIL - Should be 0"
@@ -48,6 +50,8 @@ fi
 #   ...Api::class,              an opt-in annotation's marker arguments when it is wrapped over
 #                               several lines -- an `Api` class literal alone on its line, which
 #                               grep sees apart from the @OptIn that opened it
+#   "androidx. ...              a package path written as a string, such as a lint rule's test sample
+#
 #   * / // / /*                 KDoc links like [androidx.compose.ui.test.ComposeUiTest], which need
 #                               the full path precisely when the type is NOT imported
 #
@@ -58,6 +62,7 @@ QUALIFIED=$(grep -rE 'androidx\.compose\.[a-z]*\.[a-zA-Z]*\.[A-Z]' --include='*.
     | grep -vE '@file:OptIn|@OptIn' \
     | grep -vE '^\S*:\s*[A-Za-z0-9_.]+Api::class,?\s*$' \
     | grep -vE '^\S*:\s*(\*|//|/\*)' \
+    | grep -v '"androidx\.' \
     | wc -l | tr -d ' ')
 echo "📝 Fully qualified type names: $QUALIFIED"
 if [ "$QUALIFIED" -gt 0 ]; then
@@ -80,7 +85,7 @@ MOD_DIRTY=0
 for MOD in $MODULES; do
     [ -d "$MOD/src" ] || continue
     M_WILD=$(grep -rE '^import .*\.\*$' --include='*.kt' "$MOD/src" 2>/dev/null | wc -l | tr -d ' ')
-    M_M2=$(grep -r 'import androidx\.compose\.material\.' --include='*.kt' "$MOD/src" 2>/dev/null \
+    M_M2=$(grep -rE '^import androidx\.compose\.material\.' --include='*.kt' "$MOD/src" 2>/dev/null \
         | grep -v 'import androidx\.compose\.material\.icons' | wc -l | tr -d ' ')
     M_PRINT=$(grep -rE '\b(println|print)\(' --include='*.kt' "$MOD/src/main" 2>/dev/null \
         | grep -v 'System\.err\.println' \
@@ -90,6 +95,7 @@ for MOD in $MODULES; do
         | grep -vE '@file:OptIn|@OptIn' \
         | grep -vE '^\S*:\s*[A-Za-z0-9_.]+Api::class,?\s*$' \
         | grep -vE '^\S*:\s*(\*|//|/\*)' \
+        | grep -v '"androidx\.' \
         | wc -l | tr -d ' ')
     MOD_CRITICAL=$((MOD_CRITICAL + M_WILD + M_M2))
     MOD_WARNINGS=$((MOD_WARNINGS + M_PRINT + M_FQN))
@@ -107,19 +113,26 @@ echo "Building project to check for warnings..."
 echo ""
 
 # Build and check for unused code. `compileKotlin` with no project path compiles every JVM module;
-# stderr is captured too, which is where the compiler's warnings go.
-./gradlew compileKotlinJvm compileKotlin --no-daemon > /tmp/build_output.txt 2>&1
+# stderr is captured too, which is where the compiler's warnings go. Everything is recompiled: an
+# up-to-date or cached task prints no warnings, so without that the counts below read 0.
+BUILD_OUTPUT=$(mktemp)
+trap 'rm -f "$BUILD_OUTPUT"' EXIT
+if ! ./gradlew compileKotlinJvm compileKotlin --no-daemon --rerun-tasks --no-build-cache > "$BUILD_OUTPUT" 2>&1; then
+    echo "❌ The build failed, so unused code could not be counted."
+    tail -20 "$BUILD_OUTPUT"
+    exit 1
+fi
 
-UNUSED_IMPORTS=$(grep 'Unused import' /tmp/build_output.txt | wc -l | tr -d ' ')
+UNUSED_IMPORTS=$(grep 'Unused import' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
 echo "📥 Unused imports: $UNUSED_IMPORTS"
 
-UNUSED_PARAMS=$(grep 'Parameter.*never used' /tmp/build_output.txt | wc -l | tr -d ' ')
+UNUSED_PARAMS=$(grep 'Parameter.*never used' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
 echo "🔧 Unused parameters: $UNUSED_PARAMS"
 
-UNUSED_FUNCS=$(grep 'Function.*never used' /tmp/build_output.txt | wc -l | tr -d ' ')
+UNUSED_FUNCS=$(grep 'Function.*never used' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
 echo "⚙️  Unused functions: $UNUSED_FUNCS"
 
-UNUSED_PROPS=$(grep 'Property.*never used' /tmp/build_output.txt | wc -l | tr -d ' ')
+UNUSED_PROPS=$(grep 'Property.*never used' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
 echo "💾 Unused properties: $UNUSED_PROPS"
 
 echo ""

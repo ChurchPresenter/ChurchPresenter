@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -283,9 +282,9 @@ private fun PreviewFrame(background: Color? = null, content: @Composable () -> U
     Box(
         Modifier
             .size(VIDEO_WIDTH, VIDEO_HEIGHT)
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(background ?: scheme.surfaceVariant)
-            .border(1.dp, scheme.outlineVariant, AppShape(6.dp)),
+            .border(1.dp, scheme.outlineVariant, AppTheme.shapes.chip),
         contentAlignment = Alignment.Center,
     ) {
         content()
@@ -305,8 +304,8 @@ private fun ThumbnailStrip(thumbs: List<ImageBitmap>) {
                 modifier = Modifier
                     .width(THUMB_WIDTH)
                     .height(THUMB_HEIGHT)
-                    .clip(AppShape(5.dp))
-                    .border(1.dp, scheme.outlineVariant, AppShape(5.dp)),
+                    .clip(AppTheme.shapes.swatch)
+                    .border(1.dp, scheme.outlineVariant, AppTheme.shapes.swatch),
             )
         }
     }

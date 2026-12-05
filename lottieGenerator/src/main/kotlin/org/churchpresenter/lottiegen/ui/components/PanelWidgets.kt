@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.ui.components
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -70,9 +69,9 @@ fun LottieCheckbox(
     modifier: Modifier = Modifier
 ) {
     val palette = elevationPalette()
-    val boxShape = AppShape(5.dp)
+    val boxShape = AppTheme.shapes.swatch
     Row(
-        modifier = modifier.clickable { onCheckedChange(!checked) },
+        modifier = modifier.toggleRowClick { onCheckedChange(!checked) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
     ) {
@@ -117,7 +116,7 @@ fun SegmentedButtons(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    SegmentTrack(modifier = modifier.fillMaxWidth(), shape = AppShape(9.dp)) {
+    SegmentTrack(modifier = modifier.fillMaxWidth(), shape = AppTheme.shapes.row) {
         labels.forEachIndexed { i, label ->
             val active = i == selectedIndex
             SegmentTrackItem(
@@ -165,7 +164,7 @@ fun SubtleButton(
     compact: Boolean = false
 ) {
     val fill = elevationPalette().key
-    val shape = if (compact) AppShape(7.dp) else Tokens.ButtonShape
+    val shape = if (compact) AppTheme.shapes.tile else Tokens.ButtonShape
 
     Box(
         modifier = modifier
@@ -202,7 +201,7 @@ private fun SmallIconButton(icon: ImageVector, onClick: () -> Unit, contentDescr
     Box(
         modifier = Modifier
             .size(24.dp)
-            .raisedKey(AppShape(6.dp), fill, onClick = onClick),
+            .raisedKey(AppTheme.shapes.chip, fill, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

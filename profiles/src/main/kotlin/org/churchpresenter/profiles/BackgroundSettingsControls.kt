@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -201,7 +200,7 @@ internal fun BackgroundTypeRow(
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
-                .sunken(AppShape(8.dp), elevationPalette())
+                .sunken(AppTheme.shapes.control, elevationPalette())
                 .padding(2.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -307,13 +306,13 @@ internal fun BackgroundColorPicker(caption: String, color: String, onColorChange
                     Modifier
                         .weight(1f)
                         .height(SWATCH_HEIGHT)
-                        .clip(AppShape(6.dp))
+                        .clip(AppTheme.shapes.chip)
                         .background(parseHexColor(hex))
                         .border(
                             2.dp,
                             if (selected) AppTheme.colors.primary
                             else AppTheme.colors.outlineVariant,
-                            AppShape(6.dp)
+                            AppTheme.shapes.chip
                         )
                         .clickable { onColorChange(hex) }
                 )

@@ -6,6 +6,8 @@
 
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -25,7 +27,6 @@ import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.churchpresenter.settings.SongColumnId
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
@@ -353,8 +354,8 @@ private fun SongListScope.SongSearchBar() {
         Box(
             modifier = Modifier
                 .size(42.dp)
-                .raisedHover(AppShape(8.dp), elevationPalette().accent, elevationPalette())
-                .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
+                .raisedHover(AppTheme.shapes.control, elevationPalette().accent, elevationPalette())
+                .iconClick(wash = false, interactionSource = remember { MutableInteractionSource() }) {
                     val now = System.currentTimeMillis()
                     if (now - rebuildClickTime > SONG_LIST_REBUILD_CLICK_WINDOW_MS) rebuildClickCount = 0
                     rebuildClickCount++
@@ -518,7 +519,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable {
+            .rowClick {
                 onSelectSongByDetails(
                     song.number.toIntOrNull() ?: 0,
                     song.title,

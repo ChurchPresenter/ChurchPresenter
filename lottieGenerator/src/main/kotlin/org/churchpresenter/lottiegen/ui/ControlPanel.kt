@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
@@ -79,7 +78,7 @@ private fun PanelHeader() {
         Box(
             modifier = Modifier
                 .size(26.dp)
-                .clip(AppShape(7.dp))
+                .clip(AppTheme.shapes.tile)
                 .background(Tokens.LogoChipBg),
             contentAlignment = Alignment.Center
         ) {
@@ -87,14 +86,14 @@ private fun PanelHeader() {
             Box(
                 modifier = Modifier
                     .size(width = 14.dp, height = 11.dp)
-                    .border(1.3.dp, Tokens.LogoIcon, AppShape(2.dp)),
+                    .border(1.3.dp, Tokens.LogoIcon, AppTheme.shapes.mark),
                 contentAlignment = Alignment.BottomStart
             ) {
                 Box(
                     modifier = Modifier
                         .padding(start = 2.dp, bottom = 1.5.dp)
                         .size(width = 8.dp, height = 2.6.dp)
-                        .clip(AppShape(1.dp))
+                        .clip(AppTheme.shapes.hairline)
                         .background(Tokens.LogoIcon)
                 )
             }

@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.animation.core.animateFloatAsState
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -349,7 +348,7 @@ private fun RowScope.UsageBadgeCell(
         Box(
             modifier = Modifier
                 .widthIn(min = 24.dp)
-                .clip(AppShape(5.dp))
+                .clip(AppTheme.shapes.swatch)
                 .background(bg)
                 .padding(horizontal = 6.dp, vertical = 2.dp),
             contentAlignment = Alignment.Center

@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -198,7 +197,7 @@ private fun StoryIllustrationColumn() {
                 modifier = Modifier
                     .width(30.dp)
                     .height(2.dp)
-                    .background(palette.accent, AppShape(2.dp))
+                    .background(palette.accent, AppTheme.shapes.mark)
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -225,9 +224,9 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(18.dp, AppShape(10.dp))
-                .background(palette.bezel, AppShape(10.dp))
-                .border(1.dp, palette.bezelBorder, AppShape(10.dp))
+                .shadow(18.dp, AppTheme.shapes.card)
+                .background(palette.bezel, AppTheme.shapes.card)
+                .border(1.dp, palette.bezelBorder, AppTheme.shapes.card)
                 .padding(5.dp)
         ) {
             val screenshot = if (AppTheme.colors.isDark) {
@@ -239,7 +238,7 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
                 painter = painterResource(screenshot),
                 contentDescription = stringResource(Res.string.story_prompt_screenshot),
                 contentScale = ContentScale.FillWidth,
-                modifier = Modifier.fillMaxWidth().clip(AppShape(6.dp)),
+                modifier = Modifier.fillMaxWidth().clip(AppTheme.shapes.chip),
             )
         }
         Box(
@@ -252,7 +251,7 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
             modifier = Modifier
                 .fillMaxWidth(STORY_MONITOR_BASE_FRACTION)
                 .height(5.dp)
-                .background(palette.standTop, AppShape(3.dp))
+                .background(palette.standTop, AppTheme.shapes.badge)
         )
     }
 }
@@ -313,14 +312,14 @@ private fun StoryBadge() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(AppShape(percent = 50))
+            .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.successContainer)
             .padding(horizontal = 12.dp, vertical = 5.dp),
     ) {
         Box(
             modifier = Modifier
                 .size(6.dp)
-                .background(AppTheme.colors.success, AppShape(percent = 50))
+                .background(AppTheme.colors.success, AppTheme.shapes.full)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
@@ -344,7 +343,7 @@ private fun StoryExamples() {
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(10.dp))
+            .clip(AppTheme.shapes.card)
             .background(AppTheme.colors.surfaceVariant)
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {

@@ -38,7 +38,6 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -114,8 +113,8 @@ internal fun ProfilePreviewColumn(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(output.aspectRatio)
-                                .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-                                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
+                                .background(Color(PREVIEW_BACKGROUND), AppTheme.shapes.chip)
+                                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip),
                         )
                     } else {
                         CustomizeStagePanel(
@@ -148,7 +147,7 @@ internal fun ProfilePreviewColumn(
 @Composable
 internal fun PreviewSideCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val palette = profilesPalette()
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Column(
         modifier = modifier
             .fillMaxWidth()

@@ -1,8 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -36,14 +36,14 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 
 private val ContextMenuWidth = 264.dp
 private val ContextMenuMaxHeight = 640.dp
-private val ContextMenuItemShape = AppShape(9.dp)
-private val ContextMenuChipShape = AppShape(7.dp)
-private val ContextMenuBadgeShape = AppShape(8.dp)
+private val ContextMenuItemShape = DefaultAppShapes.row
+private val ContextMenuChipShape = DefaultAppShapes.tile
+private val ContextMenuBadgeShape = DefaultAppShapes.control
 
 private const val CHIP_ALPHA_DARK = 0.22f
 private const val CHIP_ALPHA_LIGHT = 0.13f
@@ -152,7 +152,7 @@ fun ContextMenuItem(
             .clip(ContextMenuItemShape)
             .background(if (hovered) hoverColor else Color.Transparent)
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .menuItemClick(interactionSource = interaction, wash = false, onClick = onClick)
             .padding(start = 6.dp, end = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(11.dp),
         verticalAlignment = Alignment.CenterVertically,

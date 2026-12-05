@@ -1,5 +1,7 @@
 package org.churchpresenter.theme.components
 
+import androidx.compose.ui.graphics.Color
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -9,7 +11,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -31,7 +33,6 @@ import org.churchpresenter.theme.keyboardFocusRing
 
 private val ICON_BUTTON_SIZE = 40.dp
 private val ICON_KEY_INSET = 3.dp
-private val ICON_KEY_RADIUS = 8.dp
 
 /**
  * `IconButton` in the elevated look: a flat icon at rest that rises into a raised key under the
@@ -42,7 +43,7 @@ fun KeyIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(ICON_KEY_RADIUS),
+    shape: Shape = DefaultAppShapes.control,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable () -> Unit,
@@ -87,6 +88,13 @@ fun KeyIconButton(
     }
 }
 
+/** The colors of a [KeyIconButton] that is one of a set of tools: filled while it is the [selected] one. */
+@Composable
+fun keyToolColors(selected: Boolean): IconButtonColors = IconButtonDefaults.iconButtonColors(
+    containerColor = if (selected) AppTheme.colors.primaryContainer else Color.Transparent,
+    contentColor = if (selected) AppTheme.colors.onPrimaryContainer else AppTheme.colors.onSurface,
+)
+
 /**
  * `FilledIconButton` / `OutlinedIconButton` in the elevated look: a raised key in the container
  * color when there is one, the neutral key when it is transparent but outlined, and a flat
@@ -97,7 +105,7 @@ fun RaisedIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(ICON_KEY_RADIUS),
+    shape: Shape = DefaultAppShapes.control,
     colors: IconButtonColors = IconButtonDefaults.filledIconButtonColors(),
     border: BorderStroke? = null,
     interactionSource: MutableInteractionSource? = null,

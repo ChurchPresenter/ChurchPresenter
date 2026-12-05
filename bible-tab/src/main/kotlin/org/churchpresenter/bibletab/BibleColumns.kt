@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -9,7 +10,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -92,7 +91,7 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
         modifier = modifier,
         color = AppTheme.colors.errorContainer,
         contentColor = AppTheme.colors.onErrorContainer,
-        shape = AppShape(8.dp),
+        shape = AppTheme.shapes.control,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -212,7 +211,7 @@ internal fun LiveChapterPanel(
                         .hoverable(hover)
                         .then(
                             if (onVerseClicked != null && verseNum != null)
-                                Modifier.clickable(interactionSource = hover, indication = null) {
+                                Modifier.rowClick(interactionSource = hover, wash = false) {
                                     onVerseClicked(verseNum)
                                 }
                             else Modifier
@@ -318,7 +317,7 @@ internal fun BibleBrowserColumn(
                         .clip(BibleListRowShape)
                         .background(colors.background)
                         .hoverable(hover)
-                        .clickable(interactionSource = hover, indication = null) {
+                        .rowClick(interactionSource = hover, wash = false) {
                             clickedIndex = index
                             onItemSelected(index)
                         }

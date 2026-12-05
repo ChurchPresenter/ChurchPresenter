@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.position_showing_at
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.components.ControlTooltip
 import org.churchpresenter.theme.elevationPalette
@@ -82,7 +81,7 @@ fun ScreenPositionPicker(
             modifier = Modifier
                 .width(SCREEN_WIDTH)
                 .aspectRatio(SCREEN_ASPECT)
-                .sunken(AppShape(10.dp), palette)
+                .sunken(AppTheme.shapes.card, palette)
                 .padding(SCREEN_PADDING),
             verticalArrangement = Arrangement.spacedBy(CELL_GAP),
         ) {
@@ -133,7 +132,7 @@ private fun PositionCell(
     modifier: Modifier,
 ) {
     val palette = elevationPalette()
-    val shape = AppShape(6.dp)
+    val shape = AppTheme.shapes.chip
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val dotWidth by animateDpAsState(if (isSelected) MARKER_WIDTH else DOT_WIDTH)
@@ -159,10 +158,10 @@ private fun PositionCell(
                     }
                 )
                 .hoverable(interaction)
-                .selectable(
+                .tabSelect(
                     selected = isSelected,
                     interactionSource = interaction,
-                    indication = null,
+                    wash = false,
                     role = Role.RadioButton,
                     onClick = onClick,
                 )

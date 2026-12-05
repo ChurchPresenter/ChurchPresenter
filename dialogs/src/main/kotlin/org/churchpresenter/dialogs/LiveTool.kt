@@ -1,5 +1,7 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
@@ -39,8 +41,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.LiveToolPalette
 import org.churchpresenter.theme.LiveToolTint
 import org.churchpresenter.theme.LiveToolTints
-import org.churchpresenter.theme.AppShape
-import androidx.compose.foundation.shape.CornerSize
 
 /** The live tools, each with its own hue so Message, Props and Macros read as different things. */
 enum class LiveTool(private val tints: LiveToolTints) {
@@ -71,7 +71,7 @@ fun LiveToolChip(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .clip(AppShape(CornerSize(size * CHIP_ROUNDING)))
+            .clip(AppTheme.shapes.liveTool(size))
             .background(if (onAir) AppTheme.colors.error.copy(alpha = ON_AIR_CHIP_ALPHA) else tint.chip),
     ) {
         Image(
@@ -101,9 +101,8 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.close),
             onClick = onClose,
-            iconSize = 15.dp,
-            buttonSize = 30.dp,
-            iconTint = AppTheme.colors.onSurfaceVariant,
+            size = FlatIconButtonSize.Panel,
+            tone = IconTone.Quiet,
         )
     }
 }
@@ -168,8 +167,6 @@ fun LiveActionButton(
     )
 }
 
-/** Rounded share of a chip's size its corners take, as in the design (26dp → 8dp). */
-private const val CHIP_ROUNDING = 0.31f
 private const val ON_AIR_CHIP_ALPHA = 0.16f
 
 /** Padding the body of a live tool dialog takes at its sides. */

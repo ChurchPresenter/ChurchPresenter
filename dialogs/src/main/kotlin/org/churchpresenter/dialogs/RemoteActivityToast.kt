@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.RemoveCircle
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -152,7 +151,7 @@ private fun RemoteActivityToast(
             .padding(bottom = 48.dp, start = 16.dp, end = 16.dp)
             .widthIn(max = 680.dp)
             .fillMaxWidth(),
-        shape = AppShape(12.dp),
+        shape = AppTheme.shapes.panel,
         shadowElevation = 8.dp,
         color = AppTheme.colors.surfaceContainerHigh
     ) {

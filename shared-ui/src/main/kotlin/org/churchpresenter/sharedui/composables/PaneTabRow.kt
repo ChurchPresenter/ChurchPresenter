@@ -1,12 +1,11 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +30,7 @@ fun PaneTabRow(
 ) {
     Row(
         modifier = modifier
-            .sunken(AppShape(9.dp), elevationPalette())
+            .sunken(AppTheme.shapes.row, elevationPalette())
             .padding(2.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -56,9 +55,9 @@ fun PaneTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onC
         modifier = modifier
             .background(
                 if (selected) AppTheme.colors.primary else Color.Transparent,
-                AppShape(7.dp),
+                AppTheme.shapes.tile,
             )
-            .clickable(onClick = onClick)
+            .tabClick(onClick = onClick)
             .padding(horizontal = 13.dp, vertical = 5.dp),
     )
 }

@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -12,8 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,8 +69,7 @@ fun HorizontalAlignmentButtons(
     leftValue: String,
     centerValue: String,
     rightValue: String,
-    buttonSize: Dp = 28.dp,
-    cornerRadius: Dp = 4.dp
+    buttonSize: Dp = 28.dp
 ) {
     val right = stringResource(Res.string.align_right)
     val center = stringResource(Res.string.align_center)
@@ -85,7 +83,6 @@ fun HorizontalAlignmentButtons(
         selected = selectedAlignment,
         onSelect = onAlignmentChange,
         buttonSize = buttonSize,
-        cornerRadius = cornerRadius,
     )
 }
 
@@ -99,8 +96,7 @@ fun VerticalAlignmentButtons(
     topValue: String,
     middleValue: String,
     bottomValue: String,
-    buttonSize: Dp = 28.dp,
-    cornerRadius: Dp = 4.dp
+    buttonSize: Dp = 28.dp
 ) {
     val bottom = stringResource(Res.string.align_bottom)
     val middle = stringResource(Res.string.align_middle)
@@ -129,7 +125,6 @@ fun VerticalAlignmentButtons(
         selected = selectedAlignment,
         onSelect = onAlignmentChange,
         buttonSize = buttonSize,
-        cornerRadius = cornerRadius,
     )
 }
 
@@ -144,16 +139,14 @@ private fun IconChoiceTrack(
     selected: String,
     onSelect: (String) -> Unit,
     buttonSize: Dp,
-    cornerRadius: Dp,
 ) {
     val palette = elevationPalette()
     val iconSize = (buttonSize.value * ICON_FRACTION).dp.coerceIn(14.dp, 20.dp)
     val segmentWidth = buttonSize - (TRACK_INSET * 2 + TRACK_INSET * (choices.size - 1)) / choices.size
     val segmentHeight = buttonSize - TRACK_INSET * 2
-    val trackRadius = maxOf(cornerRadius, 6.dp)
-    val segmentShape = AppShape(trackRadius - TRACK_INSET)
+    val segmentShape = AppTheme.shapes.tag
     Row(
-        modifier = Modifier.sunken(AppShape(trackRadius), palette).padding(TRACK_INSET),
+        modifier = Modifier.sunken(AppTheme.shapes.chip, palette).padding(TRACK_INSET),
         horizontalArrangement = Arrangement.spacedBy(TRACK_INSET),
     ) {
         choices.forEach { choice ->
@@ -186,10 +179,10 @@ private fun IconChoiceTrack(
                             }
                         )
                         .hoverable(interaction)
-                        .selectable(
+                        .tabSelect(
                             selected = isSelected,
                             interactionSource = interaction,
-                            indication = null,
+                            wash = false,
                             role = Role.Button,
                             onClick = { onSelect(choice.value) },
                         ),

@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -58,7 +57,7 @@ internal fun StepDots(step: Int) {
             Box(
                 Modifier.size(width = 18.dp, height = 5.dp).background(
                     if (dot <= step) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
-                    AppShape(3.dp),
+                    AppTheme.shapes.badge,
                 ),
             )
         }

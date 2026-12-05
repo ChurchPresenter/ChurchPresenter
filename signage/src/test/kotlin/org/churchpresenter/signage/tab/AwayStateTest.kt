@@ -2,6 +2,8 @@
 
 package org.churchpresenter.signage.tab
 
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -46,7 +48,7 @@ class AwayStateTest {
         setContent {
             ChurchPresenterTheme(ThemeMode.LIGHT) {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    androidx.compose.foundation.layout.Column {
+                    Column {
                         rows.forEach { (row, state) -> Text(awayLine(row, state, now)) }
                     }
                 }
@@ -70,7 +72,7 @@ class AwayStateTest {
         row(screen(null), 0) to AwayState.WAITING,
     )
 
-    private fun card(row: ScreenRowState, block: androidx.compose.ui.test.ComposeUiTest.() -> Unit) = runComposeUiTest {
+    private fun card(row: ScreenRowState, block: ComposeUiTest.() -> Unit) = runComposeUiTest {
         setContent {
             ChurchPresenterTheme(ThemeMode.LIGHT) {
                 Surface(color = MaterialTheme.colorScheme.background) {

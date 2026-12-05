@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.settings.activeLayout
 import org.churchpresenter.settings.updateLayout
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -307,8 +306,8 @@ internal fun SingleDisplayPreview(
                 .fillMaxWidth()
                 .aspectRatio(outputSize.aspectRatio)
                 .hoverable(pictureHover)
-                .clip(AppShape(6.dp))
-                .border(if (busRole != null) BUS_BORDER_WIDTH else 1.dp, borderColor, AppShape(6.dp))
+                .clip(AppTheme.shapes.chip)
+                .border(if (busRole != null) BUS_BORDER_WIDTH else 1.dp, borderColor, AppTheme.shapes.chip)
                 // Live is the red frame alone; this says so to a test.
                 .then(if (isLive) Modifier.testTag(LIVE_TILE_TAG) else Modifier)
         ) {

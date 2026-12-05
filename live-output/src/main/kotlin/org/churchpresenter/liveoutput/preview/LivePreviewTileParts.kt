@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
@@ -247,7 +246,7 @@ internal fun BoxScope.PreviewBadges(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp + bottomInset)
-                .background(Color(LIVE_BADGE_COLOR), AppShape(3.dp))
+                .background(Color(LIVE_BADGE_COLOR), AppTheme.shapes.badge)
                 .padding(horizontal = 5.dp, vertical = 2.dp)
         )
     }
@@ -269,7 +268,7 @@ internal fun BoxScope.PreviewBadges(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = 4.dp, bottom = bottomInset + if (rawAssignment.hasKeyOutput) 24.dp else 4.dp)
-                    .background(Color(LOCK_BADGE_COLOR), AppShape(3.dp))
+                    .background(Color(LOCK_BADGE_COLOR), AppTheme.shapes.badge)
                     .padding(horizontal = 5.dp, vertical = 2.dp)
             )
         }
@@ -298,7 +297,7 @@ internal fun BoxScope.PreviewBadges(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(4.dp)
-                .background(AppTheme.colors.projector.copy(alpha = 0.5f), AppShape(3.dp))
+                .background(AppTheme.colors.projector.copy(alpha = 0.5f), AppTheme.shapes.badge)
                 .padding(horizontal = 5.dp, vertical = 2.dp)
         )
     }
@@ -309,7 +308,7 @@ internal fun BoxScope.PreviewBadges(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 6.dp)
-                .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppShape(4.dp))
+                .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
             AnimatedEqualizer()

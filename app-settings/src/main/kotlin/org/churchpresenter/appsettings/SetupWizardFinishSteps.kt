@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
@@ -57,7 +56,7 @@ import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun InfoCard(title: String, body: String) {
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -124,7 +123,7 @@ internal fun ReadyStep(selectedLanguage: Language, theme: ThemeMode, summary: Se
  */
 @Composable
 private fun SummaryRow(label: String, value: String, satisfied: Boolean = true) {
-    val shape = AppShape(9.dp)
+    val shape = AppTheme.shapes.row
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -233,7 +232,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(8.dp))
+            .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -243,7 +242,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
             val active = tab == highlightedTab
             Box(
                 modifier = Modifier
-                    .clip(AppShape(6.dp))
+                    .clip(AppTheme.shapes.chip)
                     .background(if (active) AppTheme.colors.primary else Color.Transparent)
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
@@ -273,7 +272,7 @@ internal fun TipBox(text: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(8.dp))
+            .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.secondaryContainer)
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {

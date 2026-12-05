@@ -2,6 +2,7 @@
 
 package org.churchpresenter.bibletab
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -26,7 +27,7 @@ class BibleRowWarningTest {
     private val title = "Some verses are missing from this Bible"
     private val focusLost = "Keyboard focus lost"
 
-    private fun androidx.compose.ui.test.ComposeUiTest.isShown(text: String, substring: Boolean = false) =
+    private fun ComposeUiTest.isShown(text: String, substring: Boolean = false) =
         onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
 
     @Test

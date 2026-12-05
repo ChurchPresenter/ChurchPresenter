@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.automirrored.filled.EventNote
@@ -328,8 +327,8 @@ private fun DateField(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(DATE_FIELD_HEIGHT)
-                .clip(AppShape(DATE_FIELD_RADIUS))
-                .sunken(AppShape(DATE_FIELD_RADIUS), elevationPalette())
+                .clip(AppTheme.shapes.tile)
+                .sunken(AppTheme.shapes.tile, elevationPalette())
                 .clickable { open = true }
                 .padding(horizontal = 10.dp),
         ) {
@@ -372,7 +371,6 @@ private fun fullDate(date: LocalDate): String =
     date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(Locale.getDefault()))
 
 private val DATE_FIELD_HEIGHT = 30.dp
-private val DATE_FIELD_RADIUS = 7.dp
 private val DATE_PICKER_WIDTH = 280.dp
 private val DATE_PICKER_HEIGHT = 300.dp
 

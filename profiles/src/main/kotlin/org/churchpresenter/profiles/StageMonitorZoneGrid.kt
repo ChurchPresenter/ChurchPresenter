@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -347,7 +346,7 @@ private fun ResizeDivider(
                     width = if (horizontal) SIZE_GRIP_THICKNESS else SIZE_GRIP_LENGTH,
                     height = if (horizontal) SIZE_GRIP_LENGTH else SIZE_GRIP_THICKNESS
                 )
-                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppShape(2.dp))
+                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppTheme.shapes.mark)
         )
     }
 }
@@ -358,7 +357,7 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
     Column(
         modifier = modifier
             .height(42.dp)
-            .sunken(AppShape(6.dp), elevationPalette())
+            .sunken(AppTheme.shapes.chip, elevationPalette())
             // One item, caption and value together — the number fields beside it read that way too.
             .semantics(mergeDescendants = true) {}
             .padding(horizontal = 11.dp),
@@ -405,7 +404,7 @@ private fun ZoneLabelCell(
     modifier: Modifier = Modifier,
 ) {
     val accent = AppTheme.colors.primary
-    val shape = AppShape(3.dp)
+    val shape = AppTheme.shapes.badge
     // Content on a lit screen — a translucent panel over the black, not an opaque tile. The one
     // that is selected is lifted to the accent, since the fields below it are pointed at it.
     Box(

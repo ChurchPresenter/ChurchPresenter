@@ -1,10 +1,10 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenInFull
 import org.churchpresenter.hosanna.composables.text.Text
@@ -217,7 +217,7 @@ internal fun AdjustSwitch(
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(
             modifier = Modifier
-                .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+                .toggleRow(value = checked, role = Role.Switch, onValueChange = onChange)
                 .testTag(ADJUST_SWITCH_TAG),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),

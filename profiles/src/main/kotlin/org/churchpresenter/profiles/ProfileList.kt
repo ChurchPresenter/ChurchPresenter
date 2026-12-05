@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -8,7 +9,6 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.ContextMenuItem
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -86,7 +86,6 @@ import kotlin.math.roundToInt
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -350,7 +349,7 @@ private fun ProfileListRow(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .clip(AppShape(9.dp))
+                .clip(AppTheme.shapes.row)
                 .background(background)
                 .hoverable(interaction)
                 .onPreviewKeyEvent { event ->
@@ -362,7 +361,7 @@ private fun ProfileListRow(
                         else -> false
                     }
                 }
-                .clickable(onClick = onSelect)
+                .rowClick(onClick = onSelect)
                 .testTag(profileRowTag(profile.id))
                 .padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,

@@ -6,10 +6,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * How rounded the app's corners are, as a fraction of the radius each call site is written with.
- *
- * Every [AppShape] taking a [Dp] is scaled by this, so the whole app's roundness is this one number.
- * Percent corners are not: they are pills and circles, and stay fully round.
+ * What the app's own surfaces draw of the radius they are written with. It is not a setting: how
+ * rounded the app is, is [ROUNDNESS].
  *
  * The corners are plain circular ones, not squircles. A squircle was tried: every one is an arbitrary
  * path, which Skia fills, clips and shadows without the fast path it has for a rounded rectangle, and
@@ -18,9 +16,9 @@ import androidx.compose.ui.unit.dp
  */
 const val CORNER_SCALE = 0.6f
 
-/** The app's corner: [size] × [CORNER_SCALE]. Use it wherever a rounded corner is wanted. */
+/** [size] × [CORNER_SCALE] × [ROUNDNESS]. Feature code names a role of `AppTheme.shapes` instead. */
 @Suppress("FunctionNaming") // Stands in for a constructor, as Compose's own RoundedCornerShape(...) does.
-fun AppShape(size: Dp): RoundedCornerShape = RoundedCornerShape(size * CORNER_SCALE)
+fun AppShape(size: Dp): RoundedCornerShape = RoundedCornerShape(size * CORNER_SCALE * ROUNDNESS)
 
 /** [AppShape] with a radius per corner, each × [CORNER_SCALE]. Omitted corners are square. */
 @Suppress("FunctionNaming") // Stands in for a constructor, as Compose's own RoundedCornerShape(...) does.
@@ -30,10 +28,10 @@ fun AppShape(
     bottomEnd: Dp = 0.dp,
     bottomStart: Dp = 0.dp,
 ): RoundedCornerShape = RoundedCornerShape(
-    topStart = topStart * CORNER_SCALE,
-    topEnd = topEnd * CORNER_SCALE,
-    bottomEnd = bottomEnd * CORNER_SCALE,
-    bottomStart = bottomStart * CORNER_SCALE,
+    topStart = topStart * CORNER_SCALE * ROUNDNESS,
+    topEnd = topEnd * CORNER_SCALE * ROUNDNESS,
+    bottomEnd = bottomEnd * CORNER_SCALE * ROUNDNESS,
+    bottomStart = bottomStart * CORNER_SCALE * ROUNDNESS,
 )
 
 /** [AppShape] with every corner [percent] of the shorter side -- not scaled, so 50 is still a pill. */

@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.guide
 
+import org.churchpresenter.theme.AppRadius
 import androidx.compose.ui.relocation.bringIntoView
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
@@ -70,7 +71,7 @@ private class GuideTargetNode(var target: GuideTarget) :
         drawContent()
         val color = currentValueOf(LocalGuideRingColor)
         if (color.isUnspecified || currentValueOf(LocalGuideSession)?.activeTarget != target) return
-        val corner = CornerRadius(HIGHLIGHT_CORNER.toPx())
+        val corner = CornerRadius(AppRadius.S.toPx())
         drawRoundRect(color.copy(alpha = HIGHLIGHT_FILL_ALPHA), cornerRadius = corner)
         drawRoundRect(color, cornerRadius = corner, style = Stroke(HIGHLIGHT_STROKE.toPx()))
     }
@@ -94,6 +95,5 @@ private class GuideTargetNode(var target: GuideTarget) :
     }
 }
 
-private val HIGHLIGHT_CORNER = 6.dp
 private val HIGHLIGHT_STROKE = 2.dp
 private const val HIGHLIGHT_FILL_ALPHA = 0.16f

@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import org.churchpresenter.calendar.generated.resources.calendar_preview_toggle
@@ -357,7 +356,7 @@ internal fun ResultRow(
         supporting = subtitle.ifBlank { null },
         leading = {
             Box(
-                Modifier.size(RESULT_ICON).clip(AppShape(7.dp)).background(tint.copy(alpha = 0.16f)),
+                Modifier.size(RESULT_ICON).clip(AppTheme.shapes.tile).background(tint.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(tint))

@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.hosanna.composables.text.LocalTextStyle
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -10,7 +11,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -55,7 +54,6 @@ private val TRACK_INSET = 3.dp
 private val SEGMENT_GAP = 9.dp
 private val DIVIDER_WIDTH = 1.dp
 private const val DIVIDER_HEIGHT_FRACTION = 0.5f
-private val TRACK_RADIUS = 10.dp
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -127,7 +125,7 @@ private fun <T> SegmentedButtonGrid(
     // -- so every call site keeps its layout; the track's inset comes out of the segments.
     val segmentWidth = buttonWidth - (TRACK_INSET * 2 + SEGMENT_GAP * (columns - 1)) / columns
     val segmentHeight = buttonHeight - TRACK_INSET * 2
-    val trackShape = AppShape(TRACK_RADIUS)
+    val trackShape = AppTheme.shapes.card
     val style = SegmentStyle(fontSize, contentPadding, maxLines)
     Column(
         modifier = modifier,
@@ -178,7 +176,7 @@ private fun <T> Segment(
     style: SegmentStyle,
     onClick: () -> Unit,
 ) {
-    val segmentShape = AppShape(TRACK_RADIUS - TRACK_INSET)
+    val segmentShape = AppTheme.shapes.tile
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val ink = when {
@@ -201,10 +199,10 @@ private fun <T> Segment(
                 }
             )
             .hoverable(interaction)
-            .selectable(
+            .tabSelect(
                 selected = isSelected,
                 interactionSource = interaction,
-                indication = null,
+                wash = false,
                 role = Role.RadioButton,
                 onClick = onClick
             )

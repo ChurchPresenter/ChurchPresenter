@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
@@ -326,8 +327,7 @@ private fun ServerPortField(
                     painter = rememberVectorPainter(Icons.Outlined.Refresh),
                     text = stringResource(Res.string.server_restart),
                     onClick = onRestart,
-                    iconSize = 16.dp,
-                    buttonSize = 32.dp,
+                    size = FlatIconButtonSize.Row,
                 )
             }
         }
@@ -379,8 +379,6 @@ internal fun ServerUrlRow(
                     painter = rememberVectorPainter(Icons.Outlined.SwapHoriz),
                     text = stringResource(Res.string.server_url_next_address),
                     onClick = { onHostPicked(nextHostOverride(addresses, shownHost)) },
-                    iconSize = 18.dp,
-                    buttonSize = 36.dp,
                 )
             }
         }

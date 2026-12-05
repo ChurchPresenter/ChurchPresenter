@@ -1,8 +1,8 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -60,7 +60,7 @@ internal fun SettingsSwitchRow(
         advanced = advanced,
         leading = leading,
         paths = paths,
-        modifier = modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        modifier = modifier.toggleRow(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
     ) {
         extra()
         SwitchControl(checked = checked, onCheckedChange = null)

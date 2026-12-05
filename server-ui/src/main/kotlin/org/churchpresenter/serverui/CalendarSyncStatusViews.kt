@@ -1,6 +1,6 @@
 package org.churchpresenter.serverui
 
-import androidx.compose.foundation.clickable
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -99,7 +99,7 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                             ),
                             style = AppTheme.typography.caption,
                             color = AppTheme.colors.primary,
-                            modifier = Modifier.clickable { details = !details },
+                            modifier = Modifier.linkClick { details = !details },
                         )
                     }
                 },

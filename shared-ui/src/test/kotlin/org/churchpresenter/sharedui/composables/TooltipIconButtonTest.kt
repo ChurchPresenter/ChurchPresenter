@@ -1,7 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import androidx.compose.foundation.layout.offset
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -91,43 +92,25 @@ class TooltipIconButtonTest {
     }
 
     @Test
-    fun `buttonSize controls the rendered button's size`() = runComposeUiTest {
+    fun `size controls the rendered button's side`() = runComposeUiTest {
         setContent {
             MaterialTheme {
                 TooltipIconButton(
                     painter = ColorPainter(Color.Red),
                     text = "Delete",
                     onClick = { },
-                    buttonSize = 80.dp,
+                    size = FlatIconButtonSize.Header,
                     modifier = Modifier.testTag("btn"),
                 )
             }
         }
         val size = onNodeWithTag("btn").fetchSemanticsNode().size
-        assertEquals(80, size.width, "the button must be laid out at the requested buttonSize")
-        assertEquals(80, size.height, "the button must be laid out at the requested buttonSize")
+        assertEquals(28, size.width, "the button must be laid out at the requested size")
+        assertEquals(28, size.height, "the button must be laid out at the requested size")
     }
 
     @Test
-    fun `iconSize controls the rendered icon's size`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                TooltipIconButton(
-                    painter = ColorPainter(Color.Red),
-                    text = "Delete",
-                    onClick = { },
-                    iconSize = 40.dp,
-                    buttonSize = 60.dp,
-                )
-            }
-        }
-        val size = onNodeWithContentDescription("Delete", useUnmergedTree = true).fetchSemanticsNode().size
-        assertEquals(40, size.width, "the icon image must be laid out at the requested iconSize")
-        assertEquals(40, size.height, "the icon image must be laid out at the requested iconSize")
-    }
-
-    @Test
-    fun `a custom iconTint and colors do not stop the button from rendering and working`() = runComposeUiTest {
+    fun `a tone does not stop the button from rendering and working`() = runComposeUiTest {
         var clicked = false
         setContent {
             MaterialTheme {
@@ -135,14 +118,13 @@ class TooltipIconButtonTest {
                     painter = ColorPainter(Color.Red),
                     text = "Delete",
                     onClick = { clicked = true },
-                    iconTint = Color.Blue,
-                    colors = IconButtonDefaults.iconButtonColors(containerColor = Color.Green),
+                    tone = IconTone.Critical,
                 )
             }
         }
         onNodeWithContentDescription("Delete").assertExists()
         onNode(hasClickAction()).performClick()
-        assertTrue(clicked, "a custom iconTint/colors must not interfere with clicking")
+        assertTrue(clicked, "a tone must not interfere with clicking")
     }
 
     @Test

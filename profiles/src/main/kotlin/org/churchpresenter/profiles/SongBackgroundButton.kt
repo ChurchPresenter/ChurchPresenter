@@ -5,10 +5,10 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -94,13 +93,13 @@ fun SongBackgroundButton(
             modifier = Modifier
                 .testTag(SONG_BACKGROUND_BUTTON_TAG)
                 .height(28.dp)
-                .clip(AppShape(8.dp))
+                .clip(AppTheme.shapes.control)
                 .background(
                     if (expanded || custom) AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
                     else AppTheme.colors.surfaceContainerHigh
                 )
-                .border(1.dp, tint, AppShape(8.dp))
-                .clickable { onExpandedChange(!expanded) }
+                .border(1.dp, tint, AppTheme.shapes.control)
+                .chipClick { onExpandedChange(!expanded) }
                 .padding(start = 5.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -208,8 +207,8 @@ private fun SongBackgroundPanelFooter(onCancel: () -> Unit, onSave: () -> Unit) 
 private fun BackgroundChipSwatch(background: SongBackground) {
     Box(
         modifier = Modifier.size(width = 26.dp, height = 18.dp)
-            .clip(AppShape(5.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp)),
+            .clip(AppTheme.shapes.swatch)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch),
     ) {
         SongBackgroundFill(background, Modifier.fillMaxSize())
         if (!background.isCustom) {

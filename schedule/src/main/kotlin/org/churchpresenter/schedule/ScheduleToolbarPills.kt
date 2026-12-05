@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.strings.generated.resources.add_label
 import org.churchpresenter.strings.generated.resources.menu_clear_schedule
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudDownload
@@ -75,7 +74,7 @@ internal fun ScheduleZoomPill(
 ) {
     Row(
         modifier = Modifier
-            .sunken(AppShape(10.dp), elevationPalette())
+            .sunken(AppTheme.shapes.card, elevationPalette())
             .padding(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,7 +74,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(bibleInsetFill(), AppShape(11.dp))
+            .background(bibleInsetFill(), AppTheme.shapes.section)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {

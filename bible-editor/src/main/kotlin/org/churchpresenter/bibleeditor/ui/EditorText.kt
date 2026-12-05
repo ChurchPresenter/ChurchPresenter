@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleeditor.ui
 
+import org.churchpresenter.theme.ScriptureFontFamily
 import org.churchpresenter.bibleedits.EditKind
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -37,8 +38,8 @@ import org.churchpresenter.theme.AppTheme
 private const val MINUTE_MS = 60_000L
 private const val HOUR_MS = 3_600_000L
 
-/** The verse text's face: a serif, as a printed Bible is set. A screenshot pins it to a bundled face. */
-val LocalScriptureFont = staticCompositionLocalOf<FontFamily> { FontFamily.Serif }
+/** The verse text's face, the theme's [ScriptureFontFamily]. A screenshot pins it to a bundled face. */
+val LocalScriptureFont = staticCompositionLocalOf { ScriptureFontFamily }
 
 internal val ScriptureFamily: FontFamily
     @Composable get() = LocalScriptureFont.current

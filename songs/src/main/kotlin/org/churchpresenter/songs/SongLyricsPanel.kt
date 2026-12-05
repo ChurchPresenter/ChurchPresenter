@@ -35,7 +35,7 @@ import org.churchpresenter.strings.generated.resources.move_language_down
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -734,4 +734,4 @@ private fun LyricSectionEntry(
     }
 }
 
-private val LyricSectionShape = AppShape(11.dp)
+private val LyricSectionShape = DefaultAppShapes.section

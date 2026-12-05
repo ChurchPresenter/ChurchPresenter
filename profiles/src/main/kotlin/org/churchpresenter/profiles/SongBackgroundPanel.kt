@@ -4,12 +4,12 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -200,7 +199,7 @@ internal fun SongBackgroundPanel(
             .fillMaxHeight()
             // A click inside the panel must not reach the dismiss handler outside it.
             .pointerInput(Unit) { detectTapGestures { } },
-        shape = AppShape(13.dp),
+        shape = AppTheme.shapes.well,
         color = AppTheme.colors.surfaceContainer,
         border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
         shadowElevation = 16.dp,
@@ -326,7 +325,7 @@ private fun PanelHeader(
         }
         Spacer(Modifier.weight(1f))
         Box(
-            modifier = Modifier.size(24.dp).clip(AppShape(6.dp)).clickable(onClick = onDismiss),
+            modifier = Modifier.size(24.dp).clip(AppTheme.shapes.chip).iconClick(onClick = onDismiss),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -60,7 +60,7 @@ fun RaisedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(BUTTON_RADIUS),
+    shape: Shape = DefaultAppShapes.card,
     colors: ButtonColors = ButtonDefaults.buttonColors(),
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
@@ -93,7 +93,7 @@ fun KeyButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(BUTTON_RADIUS),
+    shape: Shape = DefaultAppShapes.card,
     colors: ButtonColors = ButtonDefaults.outlinedButtonColors(),
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
@@ -132,7 +132,7 @@ fun GhostButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(BUTTON_RADIUS),
+    shape: Shape = DefaultAppShapes.card,
     colors: ButtonColors = ButtonDefaults.textButtonColors(),
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
@@ -344,7 +344,6 @@ private const val KNOB_PRESS_SCALE = 0.94f
 private const val TRACK_HOVER_BRIGHTEN = 0.12f
 private const val GHOST_PRESS_ALPHA = 0.6f
 private const val GHOST_HOVER_ALPHA = 0.08f
-private val BUTTON_RADIUS = 10.dp
 private val SWITCH_WIDTH = 44.dp
 private val SWITCH_HEIGHT = 24.dp
 private val SWITCH_INSET = 3.dp

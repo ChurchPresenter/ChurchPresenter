@@ -1,13 +1,12 @@
 package org.churchpresenter.companionsurface
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -35,14 +34,14 @@ fun CompanionConnectionChipRow(
                 modifier = Modifier
                     .background(
                         if (isSelected) AppTheme.colors.surfaceVariant else Color.Transparent,
-                        AppShape(6.dp)
+                        AppTheme.shapes.chip
                     )
                     .border(
                         1.dp,
                         if (isSelected) AppTheme.colors.outline else AppTheme.colors.outlineVariant,
-                        AppShape(6.dp)
+                        AppTheme.shapes.chip
                     )
-                    .clickable { onSelect(connection.id) }
+                    .chipClick { onSelect(connection.id) }
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             ) {
                 Text(

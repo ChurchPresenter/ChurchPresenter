@@ -1,8 +1,10 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.theme.AppRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.text.style.TextDecoration
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
@@ -56,9 +58,9 @@ import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.theme.AppTheme
 
-internal val CardShape = AppShape(10.dp)
-internal val FieldShape = AppShape(8.dp)
-private val TileShape = AppShape(7.dp)
+internal val CardShape = DefaultAppShapes.card
+internal val FieldShape = DefaultAppShapes.control
+private val TileShape = DefaultAppShapes.tile
 
 /** A file (or folder) shown inside [SelectedFilesCard]. */
 data class SelectedEntry(val name: String, val meta: String)
@@ -116,7 +118,7 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
                 if (selected) AppTheme.colors.primary else Color.Transparent,
                 FieldShape
             )
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -161,7 +163,7 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
                 Box(
                     modifier = Modifier
                         .height(40.dp)
-                        .clickable { onSelect(index) }
+                        .tabClick { onSelect(index) }
                         // Drawn, not laid out: an indicator child with fillMaxWidth() would expand
                         // to the row's constraints and stretch this tab across the whole window,
                         // pushing the other tabs off-screen.
@@ -229,7 +231,7 @@ fun RequestFormatNote() {
 @Composable
 fun ExtensionBadge(text: String, emphasized: Boolean = false) {
     Panel(
-        shape = AppShape(5.dp),
+        shape = AppTheme.shapes.swatch,
         color = if (emphasized) AppTheme.colors.primaryContainer
         else AppTheme.colors.surfaceContainerHigh,
         border = null
@@ -312,7 +314,7 @@ fun FileDropZone(
             .fillMaxWidth()
             .clip(CardShape)
             .background(AppTheme.colors.surfaceContainerLow)
-            .dashedOutline(AppTheme.colors.outlineVariant, 10.dp)
+            .dashedOutline(AppTheme.colors.outlineVariant, AppRadius.FileDropOutline)
             .padding(vertical = 24.dp, horizontal = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -591,9 +593,9 @@ fun EmptyStatePanel(icon: ImageVector, message: String, modifier: Modifier = Mod
             Box(
                 modifier = Modifier
                     .size(46.dp)
-                    .clip(AppShape(13.dp))
+                    .clip(AppTheme.shapes.well)
                     .background(AppTheme.colors.surfaceContainerHigh)
-                    .border(1.dp, AppTheme.colors.outlineVariant, AppShape(13.dp)),
+                    .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.well),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(

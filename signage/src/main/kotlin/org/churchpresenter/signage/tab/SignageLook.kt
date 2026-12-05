@@ -35,8 +35,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.composables.ZoneLabel
 import org.churchpresenter.theme.AppTheme
-import androidx.compose.foundation.shape.CornerSize
-import org.churchpresenter.theme.AppShape
 
 /**
  * The colour a kind of playlist is told apart by: a soft tile and the icon on it. The hue says which
@@ -82,7 +80,7 @@ internal fun tintOf(kind: TileKind): KindTint =
 @Composable
 internal fun KindTile(kind: TileKind, size: Dp = 34.dp, tint: KindTint = tintOf(kind)) {
     Box(
-        modifier = Modifier.size(size).background(tint.tile, AppShape(CornerSize(size * TILE_RADIUS))),
+        modifier = Modifier.size(size).background(tint.tile, AppTheme.shapes.kindTile(size)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(iconOf(kind), contentDescription = null, tint = tint.icon, modifier = Modifier.size(size * ICON_SHARE))
@@ -193,7 +191,6 @@ internal fun TintedBanner(
     }
 }
 
-private const val TILE_RADIUS = 0.27f
 private const val ICON_SHARE = 0.5f
 private const val SOFT_ALPHA = 0.14f
 private const val TAG_ALPHA = 0.07f

@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tunnel_unprotected_warning
 import org.jetbrains.compose.resources.stringResource
@@ -40,7 +39,7 @@ internal fun TunnelUnprotectedWarning(apiKeyEnabled: Boolean, apiKey: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
-            .background(colors.warningContainer, AppShape(6.dp))
+            .background(colors.warningContainer, AppTheme.shapes.chip)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),

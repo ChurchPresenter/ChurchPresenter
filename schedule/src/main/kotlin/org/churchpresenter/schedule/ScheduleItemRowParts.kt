@@ -9,7 +9,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,7 +83,7 @@ internal fun ScheduleRowDragHandle(
                         modifier = Modifier
                             .testTag(SCHEDULE_ROW_TYPE_CHIP_TAG)
                             .size(26.dp)
-                            .background(chipBg, AppShape(7.dp)),
+                            .background(chipBg, AppTheme.shapes.tile),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -132,9 +131,9 @@ private fun ScheduleRowThumbnail(
         modifier = Modifier
             .testTag(SCHEDULE_ROW_THUMBNAIL_TAG)
             .size(width, width / THUMBNAIL_ASPECT)
-            .clip(AppShape(5.dp))
+            .clip(AppTheme.shapes.swatch)
             .background(AppTheme.colors.projector)
-            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppShape(5.dp))
+            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppTheme.shapes.swatch)
     ) {
         Image(
             bitmap = thumbnail,
@@ -147,7 +146,7 @@ private fun ScheduleRowThumbnail(
                 .align(Alignment.BottomEnd)
                 .padding(2.dp)
                 .size(THUMBNAIL_BADGE_SIZE)
-                .background(chipBg, AppShape(4.dp)),
+                .background(chipBg, AppTheme.shapes.tag),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -261,7 +260,7 @@ internal fun BoxScope.ScheduleRowAccent(leftAccent: Color) {
                 .width(ACCENT_WIDTH)
                 .fillMaxHeight()
                 .testTag(SCHEDULE_ROW_ACCENT_TAG)
-                .background(leftAccent, AppShape(2.dp))
+                .background(leftAccent, AppTheme.shapes.mark)
         )
     }
 }

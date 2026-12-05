@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -49,7 +48,7 @@ private fun SectionTick() {
         modifier = Modifier
             .width(3.dp)
             .height(14.dp)
-            .clip(AppShape(2.dp))
+            .clip(AppTheme.shapes.mark)
             .background(Tokens.Tick)
     )
 }

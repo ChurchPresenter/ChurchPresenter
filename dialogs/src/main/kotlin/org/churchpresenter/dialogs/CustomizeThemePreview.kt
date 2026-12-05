@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -57,7 +56,7 @@ internal fun ThemePreviewCard() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(scheme.surfaceContainer, AppShape(8.dp))
+                .background(scheme.surfaceContainer, AppTheme.shapes.control)
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
         ) {
@@ -122,7 +121,7 @@ private fun PreviewRow(text: String, selected: Boolean) {
             .fillMaxWidth()
             .background(
                 if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh,
-                AppShape(6.dp),
+                AppTheme.shapes.chip,
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {

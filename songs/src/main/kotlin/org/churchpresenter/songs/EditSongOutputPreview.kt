@@ -47,7 +47,7 @@ import org.churchpresenter.strings.generated.resources.song_chunk_verse
 import org.churchpresenter.strings.generated.resources.song_output_full_screen
 import org.churchpresenter.strings.generated.resources.song_output_lower_third
 import org.churchpresenter.strings.generated.resources.song_output_nothing
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -56,7 +56,7 @@ internal const val OUTPUT_PREVIEW_FULL_TAG = "song_editor_output_full"
 internal const val OUTPUT_PREVIEW_BAND_TAG = "song_editor_output_band"
 
 /** The plate a preview sits on — what an output with nothing behind its words shows. */
-private val PreviewShape = AppShape(6.dp)
+private val PreviewShape = DefaultAppShapes.chip
 
 /** How much of a lower-third output the band preview shows, past the band's own height. */
 private const val BAND_CROP_MARGIN = 0.12f

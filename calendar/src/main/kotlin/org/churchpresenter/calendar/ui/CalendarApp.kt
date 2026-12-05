@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.graphics.vector.ImageVector
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.Icons
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -532,7 +531,7 @@ private fun Header(
         Box(
             Modifier
                 .size(HEADER_BADGE)
-                .clip(AppShape(9.dp))
+                .clip(AppTheme.shapes.row)
                 .background(scheme.primary.copy(alpha = BADGE_TINT)),
             contentAlignment = Alignment.Center,
         ) {

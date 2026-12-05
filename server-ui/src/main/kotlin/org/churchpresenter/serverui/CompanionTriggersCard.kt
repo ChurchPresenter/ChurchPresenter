@@ -63,7 +63,6 @@ import org.churchpresenter.strings.generated.resources.companion_lt_takedown_des
 import org.churchpresenter.strings.generated.resources.companion_lt_triggers
 import org.churchpresenter.strings.generated.resources.companion_lt_triggers_desc
 import org.churchpresenter.strings.generated.resources.tooltip_clear_display
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -187,7 +186,7 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
             .hoverable(interaction)
             .background(
                 if (hovered) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA) else Color.Transparent,
-                AppShape(9.dp),
+                AppTheme.shapes.row,
             )
             .padding(start = 8.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -260,7 +259,7 @@ private fun VariantTag(variant: String) {
         fontWeight = FontWeight.Bold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
-            .background(AppTheme.colors.surfaceContainerHighest, AppShape(5.dp))
+            .background(AppTheme.colors.surfaceContainerHighest, AppTheme.shapes.swatch)
             .padding(horizontal = 6.dp, vertical = 1.dp),
     )
 }

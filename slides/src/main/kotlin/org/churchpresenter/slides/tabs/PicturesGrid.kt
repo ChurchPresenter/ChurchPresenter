@@ -34,7 +34,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.lazy.grid.items
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -155,9 +154,9 @@ private fun PicturesTabScope.PictureThumbnail(
         Column(
             modifier = modifier
                 .alpha(if (isDraggingThis) PICTURES_DRAGGED_ITEM_ALPHA else 1f)
-                .hoverLift(AppShape(8.dp))
-                .border(2.dp, borderColor, AppShape(8.dp))
-                .clip(AppShape(8.dp))
+                .hoverLift(AppTheme.shapes.control)
+                .border(2.dp, borderColor, AppTheme.shapes.control)
+                .clip(AppTheme.shapes.control)
                 .then(reorderDrag(viewModel, imageFile, drag))
                 // A plain drag carries the picture out as a file, which the schedule takes as one
                 // row; Shift+drag is still the reorder above, which takes the press first.
@@ -437,8 +436,8 @@ private fun PicturesTabScope.PictureDragPreview(viewModel: PicturesViewModel, dr
                                 scaleY = PICTURES_DRAGGED_ITEM_SCALE
                                 shadowElevation = PICTURES_DRAGGED_ITEM_ELEVATION
                             }
-                            .background(AppTheme.colors.surface, AppShape(8.dp))
-                            .border(2.dp, AppTheme.colors.primary, AppShape(8.dp))
+                            .background(AppTheme.colors.surface, AppTheme.shapes.control)
+                            .border(2.dp, AppTheme.colors.primary, AppTheme.shapes.control)
                     ) {
                         Image(
                             bitmap = bitmap,

@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -130,10 +129,10 @@ internal fun FontFamilyRow(
             .fillMaxWidth()
             .height(30.dp)
             .hoverable(interaction)
-            .background(rowBackground(selected, highlighted), AppShape(6.dp))
-            .clickable(
+            .background(rowBackground(selected, highlighted), AppTheme.shapes.chip)
+            .rowClick(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = null,
+                wash = false,
                 onClick = onPick,
             )
             .padding(horizontal = 7.dp),
@@ -238,8 +237,8 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(AppTheme.colors.projector, AppShape(6.dp))
-                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp))
+                .background(AppTheme.colors.projector, AppTheme.shapes.chip)
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip)
                 .padding(horizontal = 11.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -273,8 +272,8 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(semantic.warningContainer, AppShape(6.dp))
-            .border(1.dp, semantic.warning.copy(alpha = 0.4f), AppShape(6.dp))
+            .background(semantic.warningContainer, AppTheme.shapes.chip)
+            .border(1.dp, semantic.warning.copy(alpha = 0.4f), AppTheme.shapes.chip)
             .padding(horizontal = 9.dp, vertical = 7.dp),
         verticalAlignment = Alignment.Top,
     ) {

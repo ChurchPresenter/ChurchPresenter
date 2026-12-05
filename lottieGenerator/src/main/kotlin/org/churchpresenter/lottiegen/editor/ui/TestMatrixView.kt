@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -87,8 +86,8 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(aspect)
-                .clip(AppShape(4.dp))
-                .border(1.dp, CellBorderColor, AppShape(4.dp))
+                .clip(AppTheme.shapes.tag)
+                .border(1.dp, CellBorderColor, AppTheme.shapes.tag)
                 .background(CellBackgroundColor)
         ) {
             val composition by rememberLottieComposition(cell.json) {

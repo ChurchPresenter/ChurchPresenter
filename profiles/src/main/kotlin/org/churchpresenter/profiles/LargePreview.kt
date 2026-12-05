@@ -36,7 +36,6 @@ import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -92,7 +91,7 @@ internal fun LargePreview(
                 modifier = Modifier
                     .widthIn(max = TOOLBAR_WIDTH)
                     .fillMaxWidth()
-                    .background(profilesPalette().rail, AppShape(10.dp))
+                    .background(profilesPalette().rail, AppTheme.shapes.card)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {

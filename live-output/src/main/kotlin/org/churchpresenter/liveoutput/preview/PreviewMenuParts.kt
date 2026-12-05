@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -137,7 +138,7 @@ internal fun MenuRow(onClick: () -> Unit, modifier: Modifier = Modifier, content
             .clip(ROW_SHAPE)
             .background(if (over) AppTheme.colors.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .menuItemClick(interactionSource = interaction, wash = false, onClick = onClick)
             .padding(start = 8.dp, end = 2.dp),
         content = content,
     )

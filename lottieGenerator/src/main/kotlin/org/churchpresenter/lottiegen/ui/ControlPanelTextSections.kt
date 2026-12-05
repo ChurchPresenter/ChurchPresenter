@@ -1,4 +1,5 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -6,7 +7,6 @@ import java.text.MessageFormat
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.GuidedControl
 import org.churchpresenter.lottiegen.NoControlTag
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -266,7 +266,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
 
         viewModel.colorThemes.forEachIndexed { i, theme ->
             Row(
-                modifier = Modifier.fillMaxWidth().clickable { viewModel.loadColorTheme(i) },
+                modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadColorTheme(i) },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {

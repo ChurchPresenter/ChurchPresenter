@@ -1,10 +1,10 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -292,7 +292,7 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
         text = stringResource(Res.string.canvas_expand_text_field),
         style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.primary,
-        modifier = Modifier.clickable { showTextDialog = true }.padding(vertical = 2.dp)
+        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = 2.dp)
     )
     if (showTextDialog) {
         DialogWindow(

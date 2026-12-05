@@ -1,5 +1,6 @@
 package org.churchpresenter.dictionary
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -9,7 +10,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -193,7 +192,7 @@ private fun InterlinearVerseRow(
             .fillMaxWidth()
             .background(
                 color = AppTheme.colors.surfaceVariant.copy(alpha = 0.4f),
-                shape = AppShape(8.dp),
+                shape = AppTheme.shapes.control,
             )
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -206,7 +205,7 @@ private fun InterlinearVerseRow(
                     fontWeight = FontWeight.SemiBold,
                     color = AppTheme.colors.primary,
                     textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable {
+                    modifier = Modifier.linkClick {
                         onVerseClick(interlinearVerse.bookId, interlinearVerse.chapter, interlinearVerse.verseNumber)
                     },
                 )

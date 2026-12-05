@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -117,7 +116,7 @@ internal fun LayoutMiniature(
                         modifier = Modifier
                             .weight(cell.weight)
                             .fillMaxSize()
-                            .clip(AppShape(2.dp))
+                            .clip(AppTheme.shapes.mark)
                             .background(zoneColor),
                     )
                 }

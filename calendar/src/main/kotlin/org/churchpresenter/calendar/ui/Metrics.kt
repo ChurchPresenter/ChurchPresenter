@@ -1,6 +1,6 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
@@ -41,11 +41,11 @@ object CalendarMetrics {
     val rowTimeColumnWide = 58.dp
     val durationFieldWidth = 72.dp
 
-    val dayCellRadius = AppShape(7.dp)
-    val rowRadius = AppShape(9.dp)
+    val dayCellRadius = DefaultAppShapes.tile
+    val rowRadius = DefaultAppShapes.row
     val chipRadius = 9.dp
-    val smallRadius = AppShape(5.dp)
-    val buttonRadius = AppShape(8.dp)
+    val smallRadius = DefaultAppShapes.swatch
+    val buttonRadius = DefaultAppShapes.control
 
     val dayDot = 4.dp
     val legendDot = 7.dp
@@ -62,8 +62,8 @@ object CalendarMetrics {
 
 /** The dialogs' own sizes -- the header, the tab strip, the row card and their buttons. */
 object SheetMetrics {
-    val radius = AppShape(13.dp)
-    val cardRadius = AppShape(9.dp)
+    val radius = DefaultAppShapes.well
+    val cardRadius = DefaultAppShapes.row
     val headerIcon = 28.dp
     val closeButton = 26.dp
     val tabHeight = 27.dp

@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -176,7 +175,7 @@ internal fun MarginGuide(
 internal fun PreviewBadge(label: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .background(AppTheme.colors.projector.copy(alpha = BADGE_ALPHA), AppShape(4.dp))
+            .background(AppTheme.colors.projector.copy(alpha = BADGE_ALPHA), AppTheme.shapes.tag)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(

@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,7 +68,7 @@ import org.churchpresenter.strings.generated.resources.book_names_overrides
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.save
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -75,7 +76,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 
-private val DIALOG_SHAPE = AppShape(12.dp)
+private val DIALOG_SHAPE = DefaultAppShapes.panel
 private const val BANNER_FILL_ALPHA = 0.08f
 private const val BANNER_RIM_ALPHA = 0.28f
 
@@ -182,8 +183,7 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.close),
             onClick = onClose,
-            iconSize = 14.dp,
-            buttonSize = 28.dp,
+            size = FlatIconButtonSize.Header,
         )
     }
 }
@@ -203,7 +203,7 @@ private fun SourceBanner(module: ModuleBookNames) {
         BookNamesRead.NONE -> stringResource(Res.string.book_names_no_file_text)
         BookNamesRead.FAILED -> stringResource(Res.string.book_names_failed_text)
     }
-    val shape = AppShape(8.dp)
+    val shape = AppTheme.shapes.control
     Row(
         modifier = Modifier
             .padding(start = 18.dp, end = 18.dp, bottom = 12.dp)

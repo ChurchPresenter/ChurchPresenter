@@ -2,6 +2,7 @@
 
 package org.churchpresenter.bibleeditor.ui
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.DAMAGED_11
@@ -13,7 +14,7 @@ import kotlin.test.assertTrue
 /** The cards for damaged rows, and the header's Previous and Next issue buttons. */
 class DamagedRowsUiTest {
 
-    private fun open(body: androidx.compose.ui.test.ComposeUiTest.() -> Unit) =
+    private fun open(body: ComposeUiTest.() -> Unit) =
         withEditor(rst = EditorFixture.rstDamaged(), openMatthew17 = true) { _, _ -> body() }
 
     @Test

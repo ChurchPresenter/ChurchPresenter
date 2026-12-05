@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -278,7 +277,7 @@ private fun SectionHeading(title: String, subtitle: String) {
         Box(
             modifier = Modifier
                 .size(width = 3.dp, height = 15.dp)
-                .background(AppTheme.colors.primary, AppShape(2.dp))
+                .background(AppTheme.colors.primary, AppTheme.shapes.mark)
         )
         Text(
             text = title,

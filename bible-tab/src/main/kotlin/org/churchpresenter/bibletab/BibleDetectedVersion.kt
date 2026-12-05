@@ -1,8 +1,8 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,7 +46,6 @@ import org.churchpresenter.strings.generated.resources.bible_cross_references_di
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_title
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_tooltip
 import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -93,7 +92,7 @@ internal fun DetectedVersion(label: String) {
     var open by remember { mutableStateOf(false) }
     Spacer(Modifier.width(6.dp))
     Box {
-        val shape = AppShape(6.dp)
+        val shape = AppTheme.shapes.chip
         Text(
             text = versions.first().name + if (others > 0) " +$others" else "",
             style = AppTheme.typography.captionSmall,
@@ -102,7 +101,7 @@ internal fun DetectedVersion(label: String) {
             modifier = Modifier
                 .keyboardFocusRing(shape)
                 .clip(shape)
-                .clickable(role = Role.Button) { open = !open }
+                .chipClick(role = Role.Button) { open = !open }
                 .padding(horizontal = 4.dp),
         )
         if (open) {
@@ -130,7 +129,7 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
     LaunchedEffect(Unit) { focus.requestFocus() }
     Panel(
         modifier = Modifier.focusRequester(focus).focusable(),
-        shape = AppShape(12.dp),
+        shape = AppTheme.shapes.panel,
         color = AppTheme.colors.surface,
         tonalElevation = 6.dp,
         shadowElevation = 16.dp,
@@ -190,7 +189,7 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
         modifier = Modifier.fillMaxWidth()
             .background(
                 if (first) AppTheme.colors.primary.copy(alpha = FIRST_ROW_TINT) else Color.Transparent,
-                AppShape(6.dp),
+                AppTheme.shapes.chip,
             )
             .padding(horizontal = 6.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,

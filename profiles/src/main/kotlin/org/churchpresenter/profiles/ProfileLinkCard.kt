@@ -1,7 +1,8 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,7 +46,6 @@ import org.churchpresenter.settings.changesFrom
 import org.churchpresenter.settings.valueAt
 import org.churchpresenter.settings.withDefaultAt
 import org.churchpresenter.settings.withValueAt
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -77,8 +77,8 @@ internal fun LinkContextCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(AppShape(6.dp))
-                            .clickable { actions.onSelectProfile(follower.id) }
+                            .clip(AppTheme.shapes.chip)
+                            .rowClick { actions.onSelectProfile(follower.id) }
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -277,7 +277,7 @@ private fun ChangeRow(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .then(if (page != null) Modifier.clickable { onOpenPage(page) } else Modifier),
+                    .then(if (page != null) Modifier.linkClick { onOpenPage(page) } else Modifier),
             )
             sourceValue?.let { names.value(it, on, off) }
                 ?.takeIf { it.isNotBlank() }

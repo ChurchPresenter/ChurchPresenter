@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
@@ -21,7 +22,6 @@ import org.churchpresenter.icons.generated.resources.ic_folder
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -113,8 +112,8 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                         val openFill = if (viewModel.selectedPresentation == f) palette.selected else palette.key
                         Row(
                             modifier = Modifier
-                                .raisedHover(AppShape(8.dp), openFill, palette, lift = 2.dp)
-                                .clickable { viewModel.selectPresentation(f) }
+                                .raisedHover(AppTheme.shapes.control, openFill, palette, lift = 2.dp)
+                                .rowClick { viewModel.selectPresentation(f) }
                                 .padding(horizontal = 10.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)

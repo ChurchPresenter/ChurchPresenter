@@ -51,7 +51,6 @@ import org.churchpresenter.strings.generated.resources.row_actions_title
 import org.churchpresenter.strings.generated.resources.tooltip_move_down
 import org.churchpresenter.strings.generated.resources.tooltip_move_up
 import org.churchpresenter.strings.generated.resources.tooltip_remove
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -201,7 +200,7 @@ private fun RowActionCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(rowActionCardTag(index))
-            .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppShape(8.dp))
+            .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.control)
             .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {

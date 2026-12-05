@@ -21,9 +21,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyIconButton
-import androidx.compose.material3.IconButtonDefaults
+import org.churchpresenter.theme.components.keyToolColors
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -32,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -152,12 +150,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
                 KeyIconButton(
                     onClick = { activeTool = tool.id },
                     modifier = Modifier.size(32.dp),
-                    colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = if (isActive) AppTheme.colors.primaryContainer
-                        else Color.Transparent,
-                        contentColor = if (isActive) AppTheme.colors.onPrimaryContainer
-                        else AppTheme.colors.onSurface
-                    )
+                    colors = keyToolColors(selected = isActive),
                 ) {
                     // Geometric glyphs, not `painterResource` icons, and kept that
                     // way deliberately: AGENT.md's "no text as icons" rule is about
@@ -257,7 +250,7 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(AppTheme.colors.errorContainer, AppShape(4.dp))
+                .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -300,7 +293,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp)
-                .background(AppTheme.colors.errorContainer, AppShape(4.dp))
+                .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween

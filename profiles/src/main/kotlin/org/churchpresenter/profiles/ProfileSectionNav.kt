@@ -1,10 +1,10 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +33,6 @@ import org.churchpresenter.strings.generated.resources.profile_nav_no_matches
 import org.churchpresenter.strings.generated.resources.profile_search_settings
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -118,9 +117,9 @@ private fun NavItem(
         modifier = Modifier
             .fillMaxWidth()
             .height(34.dp)
-            .clip(AppShape(8.dp))
+            .clip(AppTheme.shapes.control)
             .background(if (selected) scheme.primaryContainer else scheme.primaryContainer.copy(alpha = 0f))
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .testTag(page.navTag())
             .then(page.guideTarget()?.let { Modifier.guideTarget(it) } ?: Modifier)
             .padding(horizontal = 10.dp),

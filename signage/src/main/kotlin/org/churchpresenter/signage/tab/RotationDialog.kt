@@ -1,5 +1,6 @@
 package org.churchpresenter.signage.tab
 
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -257,7 +258,7 @@ private fun AddStepButton(enabled: Boolean, onClick: () -> Unit) {
             .drawBehind {
                 drawRoundRect(
                     colour.copy(alpha = DASH_ALPHA),
-                    cornerRadius = CornerRadius(11.dp.toPx()),
+                    cornerRadius = CornerRadius(AppRadius.AddStepOutline.toPx()),
                     style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH, DASH))),
                 )
             }

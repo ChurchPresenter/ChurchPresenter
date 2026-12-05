@@ -20,7 +20,7 @@ internal object NavigationDefaults {
     val PillPadding: Dp = 8.dp
     val PillRadius: Dp = AppRadius.M
     val Indicator: Dp = 3.dp
-    val IndicatorRadius: Dp = 3.dp
+    val IndicatorRadius: Dp = AppRadius.TabIndicator
     val Badge: Dp = 18.dp
     val SmallBadge: Dp = 16.dp
     val BadgeGap: Dp = 6.dp

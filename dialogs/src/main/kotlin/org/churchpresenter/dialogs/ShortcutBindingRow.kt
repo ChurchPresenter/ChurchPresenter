@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -72,9 +72,9 @@ private const val CAP_GROUP_SEPARATOR = "/"
 /** Wide enough that a lone letter cap is still a square-ish key rather than a sliver. */
 private val CAP_MIN_WIDTH = 24.dp
 
-private val ROW_SHAPE = AppShape(9.dp)
-private val CAP_SHAPE = AppShape(5.dp)
-private val CHIP_SHAPE = AppShape(7.dp)
+private val ROW_SHAPE = DefaultAppShapes.row
+private val CAP_SHAPE = DefaultAppShapes.swatch
+private val CHIP_SHAPE = DefaultAppShapes.tile
 
 /** One row of the list, whether it holds a rebindable action or a pointer gesture. */
 private val ROW_MIN_HEIGHT = 44.dp

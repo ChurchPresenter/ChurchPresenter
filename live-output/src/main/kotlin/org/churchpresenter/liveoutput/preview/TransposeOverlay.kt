@@ -1,10 +1,10 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -21,7 +21,6 @@ import org.churchpresenter.icons.generated.resources.ic_remove
 import org.churchpresenter.strings.generated.resources.preview_transpose
 import org.churchpresenter.strings.generated.resources.song_transpose_down
 import org.churchpresenter.strings.generated.resources.song_transpose_up
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
@@ -39,7 +38,7 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
     val ink = AppTheme.colors.shine
     Row(
         modifier = modifier
-            .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppShape(4.dp))
+            .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
             .padding(horizontal = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(1.dp),
@@ -56,7 +55,7 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
             color = if (steps == 0) ink.copy(alpha = 0.6f) else ink,
             fontSize = AppTheme.typography.micro.fontSize,
             modifier = Modifier
-                .clickable(enabled = steps != 0) { onStep(null) }
+                .linkClick(enabled = steps != 0) { onStep(null) }
                 .padding(horizontal = 3.dp, vertical = 2.dp),
         )
         IconButton(

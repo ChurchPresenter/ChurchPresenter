@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -83,7 +82,7 @@ internal fun ModuleRow(
         modifier = Modifier
             .fillMaxWidth()
             .hoverable(interactionSource)
-            .background(rowBackground, AppShape(6.dp))
+            .background(rowBackground, AppTheme.shapes.chip)
             .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

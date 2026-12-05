@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -63,8 +62,8 @@ fun MediaSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .background(AppTheme.colors.surface, AppShape(10.dp))
-            .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppShape(10.dp))
+            .background(AppTheme.colors.surface, AppTheme.shapes.card)
+            .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -236,7 +235,7 @@ private fun SectionHeader(text: String) {
                 modifier = Modifier
                     .width(3.dp)
                     .height(18.dp)
-                    .background(AppTheme.colors.primary, AppShape(2.dp))
+                    .background(AppTheme.colors.primary, AppTheme.shapes.mark)
             )
             Text(
                 text = text,

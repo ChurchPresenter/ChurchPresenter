@@ -2,6 +2,7 @@
 
 package org.churchpresenter.media.composables
 
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -88,7 +89,7 @@ class SoftwarePlaybackTest {
     @Test
     fun `nothing loaded clears the shared frame and opens nothing`() = runComposeUiTest {
         val player = Player()
-        SharedVideoOutput.frame.value = androidx.compose.ui.graphics.ImageBitmap(1, 1)
+        SharedVideoOutput.frame.value = ImageBitmap(1, 1)
         setContent { SoftwarePlayback(MediaViewModel(), player.mp, mutableStateOf(false), audioEnabled = false) }
         waitForIdle()
         assertNull(SharedVideoOutput.frame.value)

@@ -2,6 +2,7 @@
 
 package org.churchpresenter.profiles
 
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
@@ -38,7 +39,7 @@ class SongBackgroundNamingTest {
     private fun color(hex: String) = SongBackground(type = SongBackgroundType.COLOR, color = hex)
 
     /** Reads a `@Composable` String function back out of a composition. */
-    private fun readComposed(block: @androidx.compose.runtime.Composable () -> String): String {
+    private fun readComposed(block: @Composable () -> String): String {
         var result = ""
         runComposeUiTest {
             setContent { MaterialTheme { result = block() } }

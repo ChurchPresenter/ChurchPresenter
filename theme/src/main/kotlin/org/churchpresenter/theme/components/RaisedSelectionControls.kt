@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
@@ -63,9 +63,7 @@ private val BOX_SIZE = 18.dp
 
 /** Material draws its checkbox and radio 18dp inside a 20dp box; this is the difference. */
 private val CONTROL_PADDING = 1.dp
-private val BOX_RADIUS = 5.dp
 private val RADIO_DOT = 7.dp
-private val CHIP_RADIUS = 8.dp
 private val CHIP_HEIGHT = 32.dp
 private val SEGMENT_INSET = 3.dp
 
@@ -97,7 +95,7 @@ fun RaisedCheckbox(
     val interaction = interactionSource ?: remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val hoverRim = MaterialTheme.colorScheme.primary.copy(alpha = HOVER_RIM_ALPHA)
-    val shape = AppShape(BOX_RADIUS)
+    val shape = DefaultAppShapes.swatch
     val fill = checkedFill(colors.checkedBoxColor, colors.checkedCheckmarkColor)
     val toggle = if (onCheckedChange != null) {
         Modifier.toggleable(
@@ -242,7 +240,7 @@ fun RaisedFilterChip(
     enabled: Boolean = true,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
-    shape: Shape = AppShape(CHIP_RADIUS),
+    shape: Shape = DefaultAppShapes.control,
     selectedContainerColor: Color = Color.Unspecified,
     selectedLabelColor: Color = Color.Unspecified,
     interactionSource: MutableInteractionSource? = null,
@@ -276,7 +274,7 @@ fun RaisedChip(
     enabled: Boolean = true,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
-    shape: Shape = AppShape(CHIP_RADIUS),
+    shape: Shape = DefaultAppShapes.control,
     interactionSource: MutableInteractionSource? = null,
 ) {
     val palette = elevationPalette()
@@ -320,7 +318,7 @@ fun RaisedChip(
 @Composable
 fun SegmentTrack(
     modifier: Modifier = Modifier,
-    shape: Shape = AppShape(10.dp),
+    shape: Shape = DefaultAppShapes.card,
     content: @Composable RowScope.() -> Unit,
 ) {
     Row(
@@ -340,7 +338,7 @@ fun SegmentTrackItem(
     content: @Composable () -> Unit,
 ) {
     val palette = elevationPalette()
-    val shape = AppShape(7.dp)
+    val shape = DefaultAppShapes.tile
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val ink = when {

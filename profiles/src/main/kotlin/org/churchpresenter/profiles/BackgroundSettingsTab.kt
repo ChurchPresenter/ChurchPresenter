@@ -1,8 +1,9 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -203,7 +203,7 @@ private fun BackgroundScopeRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(9.dp))
+            .clip(AppTheme.shapes.row)
             .background(
                 if (selected) AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
                 else Color.Transparent
@@ -211,9 +211,9 @@ private fun BackgroundScopeRow(
             .border(
                 1.dp,
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
-                AppShape(9.dp)
+                AppTheme.shapes.row
             )
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -221,11 +221,11 @@ private fun BackgroundScopeRow(
         Box(
             modifier = Modifier
                 .size(width = SCOPE_CHIP_WIDTH, height = SCOPE_CHIP_HEIGHT)
-                .clip(AppShape(5.dp))
+                .clip(AppTheme.shapes.swatch)
                 // Black under the fill, so the part of the screen this surface does not paint
                 // reads as unpainted output rather than as the rail showing through.
                 .background(AppTheme.colors.projector)
-                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(5.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
         ) {
             BackgroundCoverageFill(
                 config = backgrounds.resolvedConfigFor(scope),
@@ -336,7 +336,7 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .height(27.dp)
-            .clip(AppShape(8.dp))
+            .clip(AppTheme.shapes.control)
             .background(
                 if (inheriting) AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
                 else Color.Transparent
@@ -345,9 +345,9 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
                 1.dp,
                 if (inheriting) AppTheme.colors.primary
                 else AppTheme.colors.outlineVariant,
-                AppShape(8.dp)
+                AppTheme.shapes.control
             )
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 11.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -407,7 +407,7 @@ private fun BackgroundStagePreview(
                 // Clipped to TvScreenBox's own screen corner radius. Without it a picture's square
                 // corners poke past the rounded border, and a blurred one — overscanned 8% the way
                 // the presenter overscans it — spills out over the bezel entirely.
-                modifier = Modifier.fillMaxSize().clip(AppShape(TV_SCREEN_RADIUS)),
+                modifier = Modifier.fillMaxSize().clip(AppTheme.shapes.tag),
                 blurRadius = backgroundBlurRadius(config.blur, width)
             )
             if (config.backgroundType != Constants.BACKGROUND_LOTTIE) Text(
@@ -445,7 +445,7 @@ private fun BackgroundStagePreview(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(7.dp)
-                    .clip(AppShape(5.dp))
+                    .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.projector.copy(alpha = STAGE_BADGE_SCRIM_ALPHA))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
@@ -552,8 +552,6 @@ private val SAMPLE_FULL_SCREEN_SIZE = 70.sp
 @Suppress("ThemeTokensOnly")
 private val SAMPLE_LOWER_THIRD_SIZE = 28.sp
 
-/** [TvScreenBox] rounds its screen by this much; a fill drawn in it has to be cut to the same. */
-private val TV_SCREEN_RADIUS = 4.dp
 private const val STAGE_BADGE_ALPHA = 0.9f
 private const val STAGE_BADGE_SCRIM_ALPHA = 0.55f
 

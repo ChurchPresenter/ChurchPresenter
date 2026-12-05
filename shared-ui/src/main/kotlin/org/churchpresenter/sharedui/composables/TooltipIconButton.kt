@@ -1,49 +1,28 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
-import androidx.compose.material3.IconButtonColors
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
 
-private val ICON_KEY_RADIUS = 8.dp
-private val ICON_KEY_INSET = 2.dp
-
 /**
- * Reusable IconButton with tooltip that appears on hover, hidden when partially off-screen.
+ * [FlatIconButton] with its name as a tooltip on hover, hidden when the button is partly off-screen.
  *
- * Flat until hovered, when it rises into a raised key; it presses in on click.
- *
- * [iconTint] defaults to [colors]' content colour — so an icon is drawn in the theme's content
- * colour, and dimmed by the *disabled* one when `enabled` is false.
- * Every drawable in `:icons` bakes `android:fillColor="#FF000000"`, so an
- * untinted `Image` painted a hard black glyph regardless of theme or state: invisible against the
- * dark theme, and a disabled button that looked exactly as live as an enabled one.
+ * @param painter the icon.
+ * @param text the button's name: its tooltip and what a screen reader says.
+ * @param onClick called when the button is pressed.
+ * @param modifier applied to the button.
+ * @param enabled whether the button can be pressed.
+ * @param size the button's side.
+ * @param tone the color the icon is drawn in.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -53,10 +32,8 @@ fun TooltipIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    iconSize: Dp = 20.dp,
-    buttonSize: Dp = 36.dp,
-    iconTint: Color? = null,
-    colors: IconButtonColors = IconButtonDefaults.iconButtonColors()
+    size: FlatIconButtonSize = FlatIconButtonSize.Toolbar,
+    tone: IconTone = IconTone.Plain,
 ) {
     ConditionalTooltipArea(
         tooltip = {
@@ -74,39 +51,14 @@ fun TooltipIconButton(
             }
         }
     ) {
-        val palette = elevationPalette()
-        val shape = AppShape(ICON_KEY_RADIUS)
-        val interaction = remember { MutableInteractionSource() }
-        val hovered by interaction.collectIsHoveredAsState()
-        val pressed by interaction.collectIsPressedAsState()
-        val ink = if (enabled) colors.contentColor else colors.disabledContentColor
-        Box(
-            modifier = modifier
-                .size(buttonSize)
-                .keyboardFocusRing(shape)
-                .clickable(
-                    interactionSource = interaction,
-                    indication = null,
-                    enabled = enabled,
-                    role = Role.Button,
-                    onClick = onClick
-                )
-                .padding(ICON_KEY_INSET)
-                .then(
-                    if (enabled && (hovered || pressed)) {
-                        Modifier.raised(shape, palette.key, palette, pressed = pressed, hovered = hovered, lift = 2.dp)
-                    } else {
-                        Modifier.clip(shape)
-                    }
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(
-                painter = painter,
-                contentDescription = text,
-                modifier = Modifier.size(iconSize),
-                colorFilter = ColorFilter.tint(iconTint ?: ink)
-            )
-        }
+        FlatIconButton(
+            icon = painter,
+            contentDescription = text,
+            onClick = onClick,
+            modifier = modifier,
+            size = size,
+            tone = tone,
+            enabled = enabled,
+        )
     }
 }
