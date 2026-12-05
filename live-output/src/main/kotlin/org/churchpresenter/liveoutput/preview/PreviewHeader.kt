@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -81,7 +80,7 @@ internal fun PreviewHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(3.dp))
+            .clip(AppTheme.shapes.badge)
             .then(if (collapsible) Modifier.clickable(onClick = onToggle) else Modifier)
             .padding(top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -157,7 +156,7 @@ internal fun BoxScope.PreviewProfileLabel(
 ) {
     val choice = profileChoice(profiles, activeProfileId)
     val name = choice.name ?: return
-    val shape = AppShape(5.dp)
+    val shape = AppTheme.shapes.swatch
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -236,7 +235,7 @@ private fun ProfileMenuItem(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val shape = AppShape(6.dp)
+    val shape = AppTheme.shapes.chip
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier

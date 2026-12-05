@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.core.models.scene.Scene
@@ -579,7 +578,7 @@ private fun AudioDeviceRow(
                 .fillMaxWidth()
                 .background(
                     AppTheme.colors.errorContainer.copy(alpha = 0.3f),
-                    AppShape(4.dp)
+                    AppTheme.shapes.tag
                 )
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
