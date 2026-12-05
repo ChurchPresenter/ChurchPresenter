@@ -62,7 +62,6 @@ import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
 import org.churchpresenter.strings.generated.resources.song_language_names_where
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raisedHover
 import org.jetbrains.compose.resources.stringResource
@@ -294,7 +293,7 @@ private fun HoverLabel(text: String, content: @Composable () -> Unit) {
         tooltip = {
             Panel(
                 color = AppTheme.colors.inverseSurface,
-                shape = AppShape(6.dp),
+                shape = AppTheme.shapes.chip,
                 shadowElevation = 4.dp,
             ) {
                 Text(
@@ -318,7 +317,7 @@ private fun InsertChip(label: String, onClick: () -> Unit) {
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = palette.key.ink,
         modifier = Modifier
-            .raisedHover(AppShape(6.dp), palette.key, palette, lift = 2.dp)
+            .raisedHover(AppTheme.shapes.chip, palette.key, palette, lift = 2.dp)
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 4.dp),
     )
@@ -362,7 +361,7 @@ private fun LegendChip(text: String, ink: Color) {
         fontSize = AppTheme.typography.overline.fontSize,
         color = ink,
         modifier = Modifier
-            .background(ink.copy(alpha = 0.14f), AppShape(5.dp))
+            .background(ink.copy(alpha = 0.14f), AppTheme.shapes.swatch)
             .padding(horizontal = 7.dp, vertical = 2.dp),
     )
 }

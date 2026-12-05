@@ -23,7 +23,6 @@ import androidx.compose.foundation.HorizontalScrollbar
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import org.churchpresenter.settings.SongColumnId
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.hoverable
@@ -551,7 +550,7 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
     ) {
         Row(
             modifier = Modifier
-                .clip(AppShape(6.dp))
+                .clip(AppTheme.shapes.chip)
                 .background(container)
                 .padding(horizontal = 6.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -565,7 +564,7 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
                     color = onContainer,
                     maxLines = 1,
                     modifier = Modifier
-                        .clip(AppShape(4.dp))
+                        .clip(AppTheme.shapes.tag)
                         .background(AppTheme.colors.surface.copy(alpha = SONG_LIST_LANGUAGE_TAG_ALPHA))
                         .padding(horizontal = 4.dp),
                 )

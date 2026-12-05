@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
@@ -351,7 +350,7 @@ private fun PreviewHeader(
                 style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
-                    .border(1.dp, AppTheme.colors.outlineVariant, AppShape(7.dp))
+                    .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)
                     .clickable(onClick = onTransposeReset)
                     .padding(horizontal = 10.dp, vertical = 5.dp),
             )
@@ -380,8 +379,8 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         modifier = Modifier
-            .background(accent.copy(alpha = 0.10f), AppShape(8.dp))
-            .border(1.dp, accent.copy(alpha = 0.35f), AppShape(8.dp))
+            .background(accent.copy(alpha = 0.10f), AppTheme.shapes.control)
+            .border(1.dp, accent.copy(alpha = 0.35f), AppTheme.shapes.control)
             .padding(start = 10.dp, end = 4.dp, top = 3.dp, bottom = 3.dp),
     ) {
         ZoneLabel(label, color = accent.copy(alpha = 0.85f))
@@ -408,7 +407,7 @@ internal fun TooltipWrapper(tooltip: String, content: @Composable () -> Unit) {
         tooltip = {
             Panel(
                 color = AppTheme.colors.inverseSurface,
-                shape = AppShape(6.dp),
+                shape = AppTheme.shapes.chip,
                 shadowElevation = 4.dp,
             ) {
                 Text(
@@ -429,7 +428,7 @@ private fun StepButton(action: StepAction, accent: Color) {
         Box(
             modifier = Modifier
                 .size(width = 22.dp, height = 20.dp)
-                .background(accent.copy(alpha = 0.16f), AppShape(5.dp))
+                .background(accent.copy(alpha = 0.16f), AppTheme.shapes.swatch)
                 .clickable(onClick = action.onClick),
             contentAlignment = Alignment.Center,
         ) {

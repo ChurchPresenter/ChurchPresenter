@@ -25,7 +25,6 @@ import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.churchpresenter.settings.SongColumnId
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
@@ -353,7 +352,7 @@ private fun SongListScope.SongSearchBar() {
         Box(
             modifier = Modifier
                 .size(42.dp)
-                .raisedHover(AppShape(8.dp), elevationPalette().accent, elevationPalette())
+                .raisedHover(AppTheme.shapes.control, elevationPalette().accent, elevationPalette())
                 .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
                     val now = System.currentTimeMillis()
                     if (now - rebuildClickTime > SONG_LIST_REBUILD_CLICK_WINDOW_MS) rebuildClickCount = 0

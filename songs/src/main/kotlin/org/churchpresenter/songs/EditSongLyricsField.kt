@@ -51,10 +51,10 @@ import org.churchpresenter.sharedui.composables.SectionInk
 import org.churchpresenter.sharedui.composables.SongSectionKind
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.songchords.ChordSheetImporter
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 
-private val LyricsFieldShape = AppShape(10.dp)
+private val LyricsFieldShape = DefaultAppShapes.card
 
 /**
  * How the lyrics box answers a request to scroll something into view. From the press that focuses

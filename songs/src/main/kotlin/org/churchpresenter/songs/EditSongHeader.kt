@@ -49,10 +49,10 @@ import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_tempo
 import org.churchpresenter.strings.generated.resources.tune
 import org.churchpresenter.strings.generated.resources.unit_bpm
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
-internal val EditSongCardShape = AppShape(9.dp)
+internal val EditSongCardShape = DefaultAppShapes.row
 
 /**
  * The editor's metadata: two dense rows of labelled cards -- the titles and song book, then the

@@ -42,7 +42,7 @@ import org.churchpresenter.strings.generated.resources.song_look_title
 import org.churchpresenter.strings.generated.resources.song_look_use_profile
 import org.churchpresenter.strings.generated.resources.song_look_voice2
 import org.churchpresenter.strings.generated.resources.song_look_voice3
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -54,7 +54,7 @@ internal const val SONG_LOOK_SIZE_TAG = "song_look_size"
 internal const val SONG_LOOK_RESET_TAG = "song_look_reset_"
 
 private const val SIZE_STEP = 10
-private val CardShape = AppShape(9.dp)
+private val CardShape = DefaultAppShapes.row
 private val LABEL_WIDTH = 96.dp
 private val FIELD_WIDTH = 190.dp
 private val FIELD_HEIGHT = 30.dp

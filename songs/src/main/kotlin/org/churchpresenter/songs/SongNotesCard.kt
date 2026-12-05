@@ -31,7 +31,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_notes_edit
 import org.churchpresenter.strings.generated.resources.song_notes_tag
 import org.churchpresenter.strings.generated.resources.song_section_cue
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -52,8 +52,8 @@ private const val NOTES_FILL_ALPHA = 0.08f
 private const val NOTES_RING_ALPHA = 0.2f
 private const val NOTES_TAG_ALPHA = 0.16f
 private const val NOTES_EDIT_ALPHA = 0.7f
-private val NotesShape = AppShape(10.dp)
-private val TagShape = AppShape(5.dp)
+private val NotesShape = DefaultAppShapes.card
+private val TagShape = DefaultAppShapes.swatch
 
 /**
  * The open song's notes, above its lyrics: one line until clicked, then all of them, with a pencil
