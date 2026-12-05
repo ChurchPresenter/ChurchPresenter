@@ -1,5 +1,7 @@
 package org.churchpresenter.theme.components
 
+import androidx.compose.ui.graphics.Color
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -85,6 +87,13 @@ fun KeyIconButton(
         CompositionLocalProvider(LocalContentColor provides ink, content = content)
     }
 }
+
+/** The colors of a [KeyIconButton] that is one of a set of tools: filled while it is the [selected] one. */
+@Composable
+fun keyToolColors(selected: Boolean): IconButtonColors = IconButtonDefaults.iconButtonColors(
+    containerColor = if (selected) AppTheme.colors.primaryContainer else Color.Transparent,
+    contentColor = if (selected) AppTheme.colors.onPrimaryContainer else AppTheme.colors.onSurface,
+)
 
 /**
  * `FilledIconButton` / `OutlinedIconButton` in the elevated look: a raised key in the container
