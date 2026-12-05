@@ -22,7 +22,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -179,7 +178,7 @@ private fun CompanionButtonCell(
     Box(
         modifier = Modifier
             .aspectRatio(1f)
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(backgroundColor)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
