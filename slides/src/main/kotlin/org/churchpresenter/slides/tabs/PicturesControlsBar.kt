@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -247,7 +246,7 @@ private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewMode
         modifier = Modifier
             .height(42.dp)
             .width(PICTURES_SETTING_BOX_WIDTH)
-            .sunken(AppShape(8.dp), elevationPalette())
+            .sunken(AppTheme.shapes.control, elevationPalette())
             .clickable { editingInterval = true }
             .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
         verticalArrangement = Arrangement.Center
@@ -302,7 +301,7 @@ private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewMo
         modifier = Modifier
             .height(42.dp)
             .width(PICTURES_SETTING_BOX_WIDTH)
-            .sunken(AppShape(8.dp), elevationPalette())
+            .sunken(AppTheme.shapes.control, elevationPalette())
             .clickable { editingTransition = true }
             .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
         verticalArrangement = Arrangement.Center

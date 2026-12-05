@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -113,7 +112,7 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                         val openFill = if (viewModel.selectedPresentation == f) palette.selected else palette.key
                         Row(
                             modifier = Modifier
-                                .raisedHover(AppShape(8.dp), openFill, palette, lift = 2.dp)
+                                .raisedHover(AppTheme.shapes.control, openFill, palette, lift = 2.dp)
                                 .clickable { viewModel.selectPresentation(f) }
                                 .padding(horizontal = 10.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,

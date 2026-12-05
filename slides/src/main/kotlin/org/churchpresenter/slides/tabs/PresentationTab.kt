@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -298,9 +297,9 @@ internal fun SlideThumbnail(
     val borderColor = if (isSelected) AppTheme.colors.secondary else AppTheme.colors.outlineVariant
     Column(
         modifier = Modifier
-            .hoverLift(AppShape(8.dp))
-            .clip(AppShape(8.dp))
-            .border(2.dp, borderColor, AppShape(8.dp))
+            .hoverLift(AppTheme.shapes.control)
+            .clip(AppTheme.shapes.control)
+            .border(2.dp, borderColor, AppTheme.shapes.control)
             .combinedClickable(onClick = onClick, onDoubleClick = onDoubleClick)
     ) {
         Box(
@@ -326,7 +325,7 @@ internal fun SlideThumbnail(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(4.dp)
-                        .background(AppTheme.colors.primary.copy(alpha = 0.85f), AppShape(4.dp))
+                        .background(AppTheme.colors.primary.copy(alpha = 0.85f), AppTheme.shapes.tag)
                         .padding(horizontal = 5.dp, vertical = 1.dp)
                 )
             }
