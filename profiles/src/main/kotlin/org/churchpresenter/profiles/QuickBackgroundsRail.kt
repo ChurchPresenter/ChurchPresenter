@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -263,7 +264,7 @@ private fun QuickBackgroundStripTile(
                         .size(15.dp)
                         .clip(CircleShape)
                         .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
-                        .clickable(onClick = onRemove),
+                        .iconClick(onClick = onRemove),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(

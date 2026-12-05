@@ -1,9 +1,9 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -75,7 +75,7 @@ internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .clip(AppTheme.shapes.chip)
-            .clickable(onClick = onClick)
+            .linkClick(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 2.dp)
             .testTag(REVERT_LINK_TAG),
         verticalAlignment = Alignment.CenterVertically,

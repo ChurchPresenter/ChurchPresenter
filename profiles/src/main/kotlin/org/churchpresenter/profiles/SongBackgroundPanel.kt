@@ -4,12 +4,12 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -325,7 +325,7 @@ private fun PanelHeader(
         }
         Spacer(Modifier.weight(1f))
         Box(
-            modifier = Modifier.size(24.dp).clip(AppTheme.shapes.chip).clickable(onClick = onDismiss),
+            modifier = Modifier.size(24.dp).clip(AppTheme.shapes.chip).iconClick(onClick = onDismiss),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

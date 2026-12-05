@@ -1,7 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
@@ -34,7 +34,7 @@ internal fun TargetChip(paths: List<String>) {
             .height(22.dp)
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.targetContainer)
-            .clickable { target.onClear(own) }
+            .chipClick { target.onClear(own) }
             .padding(start = 8.dp, end = 6.dp)
             .testTag(TARGET_CHIP_TAG),
         verticalAlignment = Alignment.CenterVertically,

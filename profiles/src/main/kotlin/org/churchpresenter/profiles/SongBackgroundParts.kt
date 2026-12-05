@@ -4,6 +4,9 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -81,7 +84,7 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
             .alpha(if (enabled) 1f else DISABLED_SEGMENT_ALPHA)
             .clip(AppTheme.shapes.chip)
             .background(if (selected) AppTheme.colors.primary else Color.Transparent)
-            .clickable(enabled = enabled, onClick = onClick)
+            .tabClick(enabled = enabled, onClick = onClick)
             .padding(horizontal = 11.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -115,7 +118,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.tile,
             )
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 9.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -146,7 +149,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.chip,
             )
-            .clickable(onClick = onClick),
+            .buttonClick(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(

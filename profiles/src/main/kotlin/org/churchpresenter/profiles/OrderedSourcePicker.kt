@@ -1,9 +1,9 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -230,7 +230,7 @@ private fun AddTranslationRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onAdd)
+            .rowClick(onClick = onAdd)
             .padding(horizontal = 14.dp, vertical = 7.dp)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,

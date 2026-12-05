@@ -5,6 +5,7 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
@@ -121,7 +122,7 @@ internal fun SongBackgroundLookColumn(
                     modifier = Modifier.fillMaxWidth().height(27.dp)
                         .clip(AppTheme.shapes.tile)
                         .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.tile)
-                        .clickable(onClick = onApplyToSongbook),
+                        .buttonClick(onClick = onApplyToSongbook),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

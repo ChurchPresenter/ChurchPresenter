@@ -1,8 +1,8 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -288,7 +288,7 @@ internal fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Mo
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = AppTheme.colors.primary,
         textDecoration = TextDecoration.Underline,
-        modifier = modifier.clip(AppTheme.shapes.tag).clickable(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
+        modifier = modifier.clip(AppTheme.shapes.tag).linkClick(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
     )
 }
 

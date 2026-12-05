@@ -1,8 +1,8 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -190,7 +190,7 @@ private fun AssignOutputChip(onClick: () -> Unit) {
             .height(22.dp)
             .dashedBorder(AppTheme.colors.outline, DefaultAppShapes.section)
             .clip(AppTheme.shapes.full)
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .testTag(ASSIGN_OUTPUT_TAG)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Link
@@ -202,7 +202,7 @@ private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .clip(AppTheme.shapes.control)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .toggleRow(value = checked, role = Role.Switch, onValueChange = onChange)
             .padding(horizontal = 4.dp, vertical = 2.dp)
             .testTag(ONLY_CHANGES_TAG),
         verticalAlignment = Alignment.CenterVertically,

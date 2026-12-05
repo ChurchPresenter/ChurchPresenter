@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.ui.graphics.RectangleShape
 import org.churchpresenter.theme.bottom
 import org.churchpresenter.theme.top
@@ -11,7 +13,6 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -288,7 +289,7 @@ internal fun GroupCaptionAction(
     Row(
         modifier = modifier
             .clip(AppTheme.shapes.chip)
-            .clickable(onClick = onClick)
+            .linkClick(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -420,7 +421,7 @@ internal fun SettingsSwitchRow(
         advanced = advanced,
         leading = leading,
         paths = paths,
-        modifier = modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        modifier = modifier.toggleRow(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
     ) {
         extra()
         SwitchControl(checked = checked, onCheckedChange = null)

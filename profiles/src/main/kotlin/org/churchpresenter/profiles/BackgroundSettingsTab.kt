@@ -1,8 +1,9 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -212,7 +213,7 @@ private fun BackgroundScopeRow(
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.row
             )
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -346,7 +347,7 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
                 else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.control
             )
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 11.dp),
         contentAlignment = Alignment.Center
     ) {

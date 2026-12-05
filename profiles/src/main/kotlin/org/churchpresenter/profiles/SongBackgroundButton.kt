@@ -5,10 +5,10 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
@@ -99,7 +99,7 @@ fun SongBackgroundButton(
                     else AppTheme.colors.surfaceContainerHigh
                 )
                 .border(1.dp, tint, AppTheme.shapes.control)
-                .clickable { onExpandedChange(!expanded) }
+                .chipClick { onExpandedChange(!expanded) }
                 .padding(start = 5.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.dp),
