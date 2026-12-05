@@ -1,7 +1,7 @@
 package org.churchpresenter.updater
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -214,7 +214,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
                 color = AppTheme.colors.outline,
             )
             Row(
-                modifier = Modifier.clip(AppTheme.shapes.chip).clickable { onOpenUrl(info.releaseUrl) }
+                modifier = Modifier.clip(AppTheme.shapes.chip).linkClick { onOpenUrl(info.releaseUrl) }
                     .padding(horizontal = 4.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
