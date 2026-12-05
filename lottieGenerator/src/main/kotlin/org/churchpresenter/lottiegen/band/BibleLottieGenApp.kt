@@ -46,7 +46,7 @@ typealias BandColorField =
 /** The colour field the band generator draws; the host's, once it has lent one. */
 val LocalBandColorField = staticCompositionLocalOf<BandColorField> { ownColorField }
 
-private val ownColorField: BandColorField = { label, color, onColorChange, modifier ->
+internal val ownColorField: BandColorField = { label, color, onColorChange, modifier ->
     OwnColorField(label, color, onColorChange, modifier)
 }
 

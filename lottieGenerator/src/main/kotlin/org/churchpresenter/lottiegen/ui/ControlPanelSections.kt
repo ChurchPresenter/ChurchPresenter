@@ -1,4 +1,16 @@
 package org.churchpresenter.lottiegen.ui
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.lottiegen.model.canvasPresetIndex
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -37,17 +49,12 @@ import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.model.CANVAS_PRESETS
 import org.churchpresenter.lottiegen.model.StyleCatalog
 import org.churchpresenter.lottiegen.model.TIMING_PRESETS
-import org.churchpresenter.lottiegen.ui.components.AccentButton
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
-import org.churchpresenter.lottiegen.ui.components.DeleteIconButton
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
-import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
-import org.churchpresenter.lottiegen.ui.components.SegmentedButtons
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
-import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import javax.swing.SwingUtilities
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
@@ -57,16 +64,15 @@ internal fun CanvasSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
     // ═══ Canvas ═══
     CollapsibleSection(Strings.sectionCanvas, hint = "${cfg.canvasW} × ${cfg.canvasH}") {
-        val canvasIndex = CANVAS_PRESETS.indexOfFirst {
-            it.width == cfg.canvasW && it.height == cfg.canvasH
-        }
-        SegmentedButtons(
-            labels = CANVAS_PRESETS.map { it.label },
+        val canvasIndex = canvasPresetIndex(cfg.canvasW, cfg.canvasH)
+        SegmentedButton(
+            options = CANVAS_PRESETS.map { SegmentedOption(it.label) },
             selectedIndex = canvasIndex,
-            onSelect = { i ->
+            onSelectionChange = { i ->
                 val p = CANVAS_PRESETS[i]
                 viewModel.updateConfig { it.copy(canvasW = p.width, canvasH = p.height) }
-            }
+            },
+            fillWidth = true,
         )
         FieldRow {
             LottieIntField(
@@ -192,20 +198,45 @@ internal fun ShapeSection(viewModel: LottieGenState) {
         )
         Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             FieldRow {
-                LottieCheckbox(Strings.showBackground, cfg.bgEnabled,
-                    { viewModel.updateConfig { c -> c.copy(bgEnabled = it) } }, Modifier.weight(1f))
-                LottieCheckbox(Strings.shadow, cfg.shadowEnabled,
-                    { viewModel.updateConfig { c -> c.copy(shadowEnabled = it) } }, Modifier.weight(1f))
+                Checkbox(
+                    checked = cfg.bgEnabled,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(bgEnabled = it) } },
+                    label = Strings.showBackground,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
+                Checkbox(
+                    checked = cfg.shadowEnabled,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(shadowEnabled = it) } },
+                    label = Strings.shadow,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
             }
             FieldRow {
-                LottieCheckbox(Strings.hideName, cfg.hideName,
-                    { viewModel.updateConfig { c -> c.copy(hideName = it) } }, Modifier.weight(1f))
-                LottieCheckbox(Strings.hideInfo, cfg.hideInfo,
-                    { viewModel.updateConfig { c -> c.copy(hideInfo = it) } }, Modifier.weight(1f))
+                Checkbox(
+                    checked = cfg.hideName,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(hideName = it) } },
+                    label = Strings.hideName,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
+                Checkbox(
+                    checked = cfg.hideInfo,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(hideInfo = it) } },
+                    label = Strings.hideInfo,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
             }
             FieldRow {
-                LottieCheckbox(Strings.hideDetail, cfg.hideDetail,
-                    { viewModel.updateConfig { c -> c.copy(hideDetail = it) } }, Modifier.weight(1f))
+                Checkbox(
+                    checked = cfg.hideDetail,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(hideDetail = it) } },
+                    label = Strings.hideDetail,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
                 Box(Modifier.weight(1f))
             }
         }
@@ -221,8 +252,12 @@ internal fun LogoSection(viewModel: LottieGenState) {
         Strings.sectionLogo,
         hint = if (cfg.logoEnabled) cfg.logoSelect.ifEmpty { Strings.logoNone } else Strings.logoNone
     ) {
-        LottieCheckbox(Strings.showLogo, cfg.logoEnabled,
-            { viewModel.updateConfig { c -> c.copy(logoEnabled = it) } })
+        Checkbox(
+            checked = cfg.logoEnabled,
+            onCheckedChange = { viewModel.updateConfig { c -> c.copy(logoEnabled = it) } },
+            label = Strings.showLogo,
+            compact = true,
+        )
 
         Dropdown(
             entries = listOf(MenuEntry.Item(LOGO_NONE_KEY, Strings.logoNone)) +
@@ -263,13 +298,14 @@ internal fun TimingSection(viewModel: LottieGenState) {
         val timingIndex = TIMING_PRESETS.indexOfFirst {
             it.animDuration == cfg.animDuration && it.holdDuration == cfg.holdDuration
         }
-        SegmentedButtons(
-            labels = TIMING_PRESETS.map { it.label },
+        SegmentedButton(
+            options = TIMING_PRESETS.map { SegmentedOption(it.label) },
             selectedIndex = timingIndex,
-            onSelect = { i ->
+            onSelectionChange = { i ->
                 val p = TIMING_PRESETS[i]
                 viewModel.updateConfig { it.copy(animDuration = p.animDuration, holdDuration = p.holdDuration) }
-            }
+            },
+            fillWidth = true,
         )
         FieldRow {
             LottieFloatField(
@@ -277,12 +313,16 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 value = cfg.animDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(animDuration = s) } },
                 range = MIN_ANIM_SECONDS..MAX_ANIM_SECONDS,
+                step = SECONDS_STEP,
+                decimals = 1,
                 modifier = Modifier.weight(1f),)
             LottieFloatField(
                 label = Strings.holdDuration,
                 value = cfg.holdDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(holdDuration = s) } },
                 range = 0f..MAX_HOLD_SECONDS,
+                step = SECONDS_STEP,
+                decimals = 1,
                 modifier = Modifier.weight(1f),)
         }
     }
@@ -322,20 +362,26 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (viewModel.hasOutputDir) {
-            AccentButton(
+            StandardButton(
                 Strings.saveLowerThird,
                 { viewModel.saveLowerThird() },
                 Modifier.weight(1f).then(controlTag(GuidedControl.SAVE)),
             )
         } else {
-            AccentButton(
+            StandardButton(
                 Strings.downloadJson,
                 {
                     SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.downloadJson(it) } }
                 },
                 Modifier.weight(1f)
             )
-            SubtleButton(Strings.saveToLibrary, { viewModel.savePreset() }, Modifier.weight(1f))
+            StandardButton(
+                Strings.saveToLibrary,
+                { viewModel.savePreset() },
+                Modifier.weight(1f),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -348,21 +394,36 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
     SectionCard(
         Strings.sectionLibrary,
         modifier = Modifier.padding(top = 3.dp),
-        trailing = { SubtleButton(Strings.batchImport, onBatchImport, compact = true) }
+        trailing = {
+            // Borderless: a filled button would fill the header from edge to edge.
+            StandardButton(
+                Strings.batchImport,
+                onBatchImport,
+                Modifier.focusProperties { canFocus = false },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        }
     ) {
         if (viewModel.presets.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SubtleButton(Strings.applyStyleToAll, { viewModel.applyStyleToAll() }, compact = true)
+                StandardButton(
+                    Strings.applyStyleToAll,
+                    { viewModel.applyStyleToAll() },
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
                 if (viewModel.hasOutputDir) {
-                    SubtleButton(
+                    StandardButton(
                         Strings.saveAllLowerThirds,
                         { viewModel.batchDownloadAll(null) },
-                        compact = true,
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
                 } else {
-                    SubtleButton(Strings.saveAllLowerThirds, {
+                    StandardButton(Strings.saveAllLowerThirds, {
                         SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
-                    }, compact = true)
+                    }, hierarchy = ButtonHierarchy.Secondary, intent = ButtonIntent.Neutral,
+                    )
                 }
             }
         }
@@ -389,9 +450,18 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                             maxLines = 1
                         )
                     }
-                    DeleteIconButton({ viewModel.deletePreset(i) })
+                    IconButton(
+                        icon = Icons.Default.Close,
+                        contentDescription = Strings.editorDelete,
+                        onClick = { viewModel.deletePreset(i) },
+                        size = IconButtonSize.Small,
+                        intent = ButtonIntent.Critical,
+                    )
                 }
             }
         }
     }
 }
+
+/** How far an arrow moves a duration, in seconds. */
+private const val SECONDS_STEP = 0.5

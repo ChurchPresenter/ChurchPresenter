@@ -1,46 +1,35 @@
 package org.churchpresenter.lottiegen.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.lottiegen.ui.Strings
+import kotlin.math.roundToInt
 
-/** Alpha arrives from the UI as a percentage; Compose wants one 0..255 channel. */
+/** Alpha travels through the generator as a percentage. */
 private const val FULLY_OPAQUE_PERCENT = 100
+private const val HEX_LENGTH = 6
+private const val HEX_RADIX = 16
 private const val CHANNEL_MAX = 255
 
 /**
- * One colour channel: a name, a chip showing the swatch and hex (click to open the picker),
- * an inline opacity slider, and the numeric alpha. With [showAlpha] off the slider is left out
- * and [trailing] — a button that opens the fuller controls, say — takes its place.
+ * One color channel: the app's color field, whose picker also holds the opacity when [showAlpha]
+ * is on. [trailing] — a button that opens fuller controls, say — sits after it.
  *
- * Hex is edited inside [ColorPickerDialog], which carries its own validated hex field — the
- * chip here is a launcher, not an input.
+ * @param label the color's name.
+ * @param color the color as `#RRGGBB`.
+ * @param alpha its opacity, 0 to 100.
+ * @param onColorChange called with the new `#RRGGBB`.
+ * @param onAlphaChange called with the new opacity, 0 to 100.
+ * @param modifier applied to the row.
  */
 @Composable
 fun ColorPickerRow(
@@ -49,94 +38,59 @@ fun ColorPickerRow(
     alpha: Int,
     onColorChange: (String) -> Unit,
     onAlphaChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
     showAlpha: Boolean = true,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    var showDialog by remember { mutableStateOf(false) }
-
-    if (showDialog) {
-        ColorPickerDialog(
-            initialHex = color,
-            onDismiss = { showDialog = false },
-            onColorSelected = { hex ->
-                onColorChange(hex)
-                showDialog = false
-            }
-        )
-    }
-
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(
-            label,
-            modifier = Modifier.width(78.dp),
-            fontSize = AppTheme.typography.caption.fontSize,
-            color = Tokens.LabelText,
-            maxLines = 1
+        ColorField(
+            color = hexColor(color, if (showAlpha) alpha else FULLY_OPAQUE_PERCENT),
+            onColorChange = { picked ->
+                picked ?: return@ColorField
+                val hex = colorHex(picked)
+                if (!hex.equals(color, ignoreCase = true)) onColorChange(hex)
+                val pct = (picked.alpha * FULLY_OPAQUE_PERCENT).roundToInt()
+                if (showAlpha && pct != alpha) onAlphaChange(pct)
+            },
+            label = label,
+            labels = colorFieldLabels(),
+            allowOpacity = showAlpha,
+            modifier = Modifier.weight(1f).padding(vertical = 2.dp),
         )
-
-        // Swatch + hex chip — opens the picker.
-        Row(
-            modifier = Modifier
-                .height(28.dp)
-                // The app's sunken color field -- the same well as its other inputs.
-                .sunken(Tokens.ChipShape, elevationPalette())
-                .clickable { showDialog = true }
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(14.dp)
-                    .clip(AppTheme.shapes.tag)
-                    .background(parseHexColor(color, FULLY_OPAQUE_PERCENT))
-                    .border(1.dp, Tokens.BorderHover, AppTheme.shapes.tag)
-            )
-            Text(
-                color.uppercase(),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontFamily = AppTheme.typography.code.fontFamily,
-                letterSpacing = 0.23.sp,
-                color = Tokens.HexText,
-                maxLines = 1
-            )
-        }
-
-        if (showAlpha) {
-            LottieSlider(
-                value = alpha.toFloat(),
-                onValueChange = { onAlphaChange(it.toInt()) },
-                valueRange = 0f..100f,
-                modifier = Modifier.weight(1f)
-            )
-
-            Text(
-                "$alpha",
-                modifier = Modifier.width(26.dp),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = Tokens.ValueText,
-                textAlign = TextAlign.End,
-                maxLines = 1
-            )
-        } else {
-            Spacer(Modifier.weight(1f))
-        }
         trailing?.invoke()
     }
 }
 
-private fun parseHexColor(hex: String, alpha: Int): Color {
-    return try {
-        val clean = hex.removePrefix("#")
-        val r = clean.substring(0, 2).toInt(16)
-        val g = clean.substring(2, 4).toInt(16)
-        val b = clean.substring(4, 6).toInt(16)
-        Color(r, g, b, (alpha * CHANNEL_MAX / FULLY_OPAQUE_PERCENT))
-    } catch (_: Exception) {
-        Color.White
-    }
+/** The picker's texts, from the generator's own strings. */
+internal fun colorFieldLabels() = ColorFieldLabels(
+    pick = Strings.chooseColor,
+    none = Strings.colorFieldNone,
+    opacity = Strings.editorPropOpacity,
+    theme = Strings.colorFieldTheme,
+    recent = Strings.colorFieldRecent,
+    invalid = Strings.colorFieldInvalid,
+)
+
+/** `#RRGGBB` (hash optional) at [alphaPercent] opacity; null when it is not six hex digits. */
+internal fun hexColor(hex: String, alphaPercent: Int = FULLY_OPAQUE_PERCENT): Color? {
+    val digits = hex.trim().removePrefix("#")
+    if (digits.length != HEX_LENGTH) return null
+    val rgb = digits.toIntOrNull(HEX_RADIX) ?: return null
+    return Color(
+        red = (rgb shr 16) and CHANNEL_MAX,
+        green = (rgb shr 8) and CHANNEL_MAX,
+        blue = rgb and CHANNEL_MAX,
+        alpha = alphaPercent.coerceIn(0, FULLY_OPAQUE_PERCENT) * CHANNEL_MAX / FULLY_OPAQUE_PERCENT,
+    )
 }
+
+/** A color as `#RRGGBB`, upper-cased, its alpha dropped. */
+internal fun colorHex(color: Color): String = "#%02X%02X%02X".format(
+    (color.red * CHANNEL_MAX).roundToInt(),
+    (color.green * CHANNEL_MAX).roundToInt(),
+    (color.blue * CHANNEL_MAX).roundToInt(),
+)

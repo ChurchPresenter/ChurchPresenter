@@ -1,6 +1,10 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -8,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -118,10 +121,13 @@ internal fun LookPopover(
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
                 if (image != null) {
-                    Icon(
-                        Icons.Default.Close, contentDescription = Strings.bandImageClear, tint = Tokens.LabelText,
-                        modifier = Modifier.size(20.dp).clip(AppTheme.shapes.chip)
-                            .iconClick { viewModel.clearBandImage(role) }.padding(5.dp),
+                    IconButton(
+                        icon = Icons.Default.Close,
+                        contentDescription = Strings.bandImageClear,
+                        onClick = { viewModel.clearBandImage(role) },
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
                     )
                 }
             }
@@ -137,17 +143,7 @@ internal fun LookPopover(
                 PictureTransformSliders(viewModel, role, image)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                val okFill = elevationPalette().accent
-                Box(
-                    modifier = Modifier
-                        .height(33.dp)
-                        .raisedKey(AppTheme.shapes.popover, okFill, onClick = onDismiss)
-                        .padding(horizontal = 24.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(Strings.ok, fontSize = AppTheme.typography.body.fontSize, fontWeight = FontWeight.Bold,
-                        color = okFill.ink)
-                }
+                StandardButton(Strings.ok, onDismiss)
             }
         }
     }
@@ -166,19 +162,21 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
         image.scalePercent == DEFAULT_SCALE_PERCENT && image.rotationDegrees == 0
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         Caption(Strings.bandLookPosition, Modifier.weight(1f))
-        Icon(
-            Icons.Default.RestartAlt, contentDescription = Strings.bandLookReset,
-            tint = if (isDefault) Tokens.HintText else Tokens.LabelText,
-            modifier = Modifier.size(18.dp).clip(AppTheme.shapes.chip)
-                .iconClick(enabled = !isDefault) {
-                    update {
-                        it.copy(
-                            offsetXPercent = 0, offsetYPercent = 0,
-                            scalePercent = DEFAULT_SCALE_PERCENT, rotationDegrees = 0,
-                        )
-                    }
+        IconButton(
+            icon = Icons.Default.RestartAlt,
+            contentDescription = Strings.bandLookReset,
+            onClick = {
+                update {
+                    it.copy(
+                        offsetXPercent = 0, offsetYPercent = 0,
+                        scalePercent = DEFAULT_SCALE_PERCENT, rotationDegrees = 0,
+                    )
                 }
-                .padding(2.dp),
+            },
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
+            enabled = !isDefault,
         )
     }
     InlineSlider(
@@ -218,17 +216,12 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
 /** The button that opens the picture chooser — the host's when it lends one, Swing's otherwise. */
 @Composable
 private fun PictureButton(onClick: () -> Unit) {
-    val fill = elevationPalette().key
-    Box(
-        modifier = Modifier
-            .height(30.dp)
-            .raisedKey(AppTheme.shapes.control, fill, onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(Strings.bandImageChoose, fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold, color = fill.ink)
-    }
+    StandardButton(
+        Strings.bandImageChoose,
+        onClick,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** [pickers]' picture chooser, on the event thread, for the standalone window that has no host to lend one. */

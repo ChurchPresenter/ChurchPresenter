@@ -324,7 +324,14 @@ fun LottieGenWindow(
     /** The window it opens in -- see [ToolWindowFrame]. */
     frame: ToolWindowFrame = appToolWindowFrame,
 ) {
-    frame(ToolWindowSpec(stringResource(Res.string.lottie_gen_window_title), DpSize(1200.dp, 800.dp), onClose)) {
+    frame(
+        ToolWindowSpec(
+            stringResource(Res.string.lottie_gen_window_title),
+            DpSize(1200.dp, 800.dp),
+            onClose,
+            maximized = true,
+        ),
+    ) {
         AppWindowRoot(theme = theme) {
             // embedded = true regardless of outputDir: opened from the Help menu there is no output
             // folder, but the generator is still inside the app's theme and must follow it.

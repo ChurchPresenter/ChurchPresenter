@@ -111,33 +111,12 @@ class EditorPanelsTest {
     }
 
     @Test
-    fun `each colour role's alpha slider writes its own channel`() = runDesktopComposeUiTest(900, 1600) {
+    fun `each colour role's field writes its own colour and opacity`() = runDesktopComposeUiTest(900, 1600) {
         val state = FakeEditorState()
         showDark { TestConfigPanel(state) }
         click(Strings.editorTestConfig)
-        for (role in ColorRole.entries) {
-            node(EditorLabels.role(role)).performTouchInput {
-                val touch = this
-                touch.click(Offset(width + 300.dp.toPx(), height / 2f))
-            }
-            waitForIdle()
-        }
-        val c = state.testConfig
-        val alphas = listOf(
-            c.nameColorAlpha, c.infoColorAlpha, c.detailColorAlpha,
-            c.accentColorAlpha, c.bgColorAlpha, c.borderColorAlpha,
-        )
-        assertTrue(alphas.all { it < 100 }, "alphas $alphas")
-    }
-
-    @Test
-    fun `a colour row opens the picker and its hex lands in the config`() = runDesktopComposeUiTest(900, 1600) {
-        val state = FakeEditorState()
-        showDark { TestConfigPanel(state) }
-        click(Strings.editorTestConfig)
-        val roles = ColorRole.entries
         val hexes = listOf("#112233", "#223344", "#334455", "#445566", "#556677", "#667788")
-        roles.forEachIndexed { i, role ->
+        ColorRole.entries.forEachIndexed { i, role ->
             val current = when (role) {
                 ColorRole.NAME -> state.testConfig.nameColor
                 ColorRole.INFO -> state.testConfig.infoColor
@@ -146,13 +125,16 @@ class EditorPanelsTest {
                 ColorRole.BG -> state.testConfig.bgColor
                 ColorRole.BORDER -> state.testConfig.borderColor
             }
-            click(current.uppercase())
-            assertTrue(hasNode(Strings.chooseColor))
-            typeLast(current.uppercase(), hexes[i])
-            click(Strings.ok)
+            // Eight digits carry the opacity: 80 is half.
+            type(current.uppercase(), hexes[i] + "80")
         }
         val c = state.testConfig
         assertEquals(hexes, listOf(c.nameColor, c.infoColor, c.detailColor, c.accentColor, c.bgColor, c.borderColor))
+        val alphas = listOf(
+            c.nameColorAlpha, c.infoColorAlpha, c.detailColorAlpha,
+            c.accentColorAlpha, c.bgColorAlpha, c.borderColorAlpha,
+        )
+        assertEquals(List(hexes.size) { 50 }, alphas)
     }
 
     @Test

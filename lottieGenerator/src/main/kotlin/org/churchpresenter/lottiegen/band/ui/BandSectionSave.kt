@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,7 +48,7 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
             "${cfg.previewFontFamily} · ${cfg.previewTextSizePx}/${cfg.previewReferenceSizePx}${Strings.bandUnitPx}",
         )
     }
-    AccentAction(
+    StandardButton(
         if (viewModel.isSaved) Strings.bandSaved else Strings.bandSave,
         onClick = { viewModel.save() },
         modifier = Modifier.fillMaxWidth(),

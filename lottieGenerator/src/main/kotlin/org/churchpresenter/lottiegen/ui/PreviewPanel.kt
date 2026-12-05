@@ -1,5 +1,10 @@
 package org.churchpresenter.lottiegen.ui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.CircularButton
 import org.churchpresenter.lottiegen.render.rememberTextGrouping
 import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
 import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
@@ -19,12 +24,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,15 +46,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
-import org.churchpresenter.lottiegen.ui.components.raisedKey
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
 
 /** Dotted outlines over the composition: where the host's text will go, so the margins can be judged. */
@@ -109,28 +109,17 @@ private fun CheckerBoard(modifier: Modifier = Modifier) {
     }
 }
 
-/** Round accent play/pause button on the transport. */
+/** The transport's play/pause: the app's large round primary button, as on its own tabs. */
 @Composable
-internal fun PlayButton(
-    isPlaying: Boolean,
-    onClick: () -> Unit,
-    size: Dp = 36.dp,
-    iconSize: Dp = 17.dp,
-) {
-    val fill = elevationPalette().accent
-    Box(
-        modifier = Modifier
-            .size(size)
-            .raisedKey(CircleShape, fill, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-            contentDescription = if (isPlaying) "Pause" else "Play",
-            tint = fill.ink,
-            modifier = Modifier.size(iconSize)
-        )
-    }
+internal fun PlayButton(isPlaying: Boolean, onClick: () -> Unit) {
+    CircularButton(
+        icon = rememberVectorPainter(if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow),
+        contentDescription = if (isPlaying) Strings.previewPause else Strings.previewPlay,
+        onClick = onClick,
+        size = IconButtonSize.Large,
+        hierarchy = ButtonHierarchy.Primary,
+        intent = ButtonIntent.Default,
+    )
 }
 
 @Composable
@@ -313,18 +302,9 @@ private fun TransportBar(
             value = seekValue,
             onValueChange = onSeek,
             valueRange = 0f..1f,
+            contentDescription = Strings.previewSeek,
             modifier = Modifier.weight(1f),
-            trackHeight = 6.dp,
-            knobSize = 15.dp
-        )
-        Text(
-            "%.0f%%".format(seekValue * PERCENT_SCALE),
-            modifier = Modifier.widthIn(min = 42.dp),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            color = Tokens.HexText,
-            textAlign = TextAlign.End,
-            maxLines = 1
+            valueText = "%.0f%%".format(seekValue * PERCENT_SCALE),
         )
     }
 }
