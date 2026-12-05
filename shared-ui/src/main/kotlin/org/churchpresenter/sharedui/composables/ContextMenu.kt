@@ -90,7 +90,8 @@ fun ContextMenu(
 @Composable
 fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Color) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 10.dp),
+        // Starts where the items' icon boxes do (their 6dp), so the badge sits in line with them.
+        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 10.dp, top = 2.dp, bottom = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
