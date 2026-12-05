@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.scene.ClockModes
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.canvas_source_text
 import org.churchpresenter.strings.generated.resources.canvas_color_2
 import org.churchpresenter.strings.generated.resources.canvas_gradient
 import org.churchpresenter.strings.generated.resources.canvas_source_shape
@@ -46,8 +48,6 @@ import org.churchpresenter.strings.generated.resources.timer_minutes
 import org.churchpresenter.strings.generated.resources.timer_seconds
 import org.churchpresenter.strings.generated.resources.timer_target_time
 import org.churchpresenter.strings.generated.resources.timer_expired_text_label
-import org.churchpresenter.strings.generated.resources.text_color
-import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
 import org.churchpresenter.strings.generated.resources.canvas_text_curve
 import org.churchpresenter.strings.generated.resources.canvas_qr_type
@@ -261,25 +261,19 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
         MIN_FONT_SIZE..MAX_FONT_SIZE,
         Modifier.fillMaxWidth()
     ) { onUpdate(source.copy(fontSize = it)) }
-    Row(
+    CanvasColorField(
+        color = source.fontColor,
+        onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        CanvasColorField(
-            color = source.fontColor,
-            onColorChange = { onUpdate(source.copy(fontColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.text_color)
-        )
-        CanvasColorField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_text_bg_color),
-            allowNone = true
-        )
-    }
+        label = stringResource(Res.string.canvas_source_text)
+    )
+    CanvasColorField(
+        color = source.backgroundColor,
+        onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.background),
+        allowNone = true
+    )
     when (source.mode) {
         ClockModes.COUNTDOWN -> ClockCountdownControls(source, onUpdate)
         ClockModes.COUNT_UP -> ClockCountUpControls(source)

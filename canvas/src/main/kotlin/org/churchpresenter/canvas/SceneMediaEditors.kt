@@ -31,10 +31,9 @@ import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_bg_color
+import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.strings.generated.resources.canvas_color_1
 import org.churchpresenter.strings.generated.resources.canvas_color_2
-import org.churchpresenter.strings.generated.resources.canvas_font_color
 import org.churchpresenter.strings.generated.resources.canvas_gradient
 import org.churchpresenter.strings.generated.resources.canvas_angle
 import org.churchpresenter.strings.generated.resources.canvas_source_browser
@@ -95,7 +94,6 @@ import org.churchpresenter.theme.AppTheme
 private const val MAX_TEXT_CURVE = 200f
 
 /** The font name needs the room; its size is three digits. */
-private const val FONT_NAME_WEIGHT = 2f
 
 /** Tracking, as a percentage of the font size: tight enough to touch, wide enough to space out. */
 private const val MIN_LETTER_SPACING = -20f
@@ -218,7 +216,7 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
             fonts = availableFonts,
             fillWidth = true,
             onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(FONT_NAME_WEIGHT)
+            modifier = Modifier.weight(1f)
         )
         PropertyIntField(
             stringResource(Res.string.canvas_clock_font_size),
@@ -246,7 +244,7 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
-        label = stringResource(Res.string.canvas_font_color)
+        label = stringResource(Res.string.canvas_font)
     )
     // One field for the background: None leaves it out, and a color may be see-through.
     CanvasColorField(
@@ -255,7 +253,7 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
             val none = hex == Constants.COLOR_VALUE_TRANSPARENT
             onUpdate(source.copy(backgroundColor = if (none) NO_BACKGROUND else hex))
         },
-        label = stringResource(Res.string.canvas_bg_color),
+        label = stringResource(Res.string.background),
         allowNone = true,
         allowOpacity = true,
     )

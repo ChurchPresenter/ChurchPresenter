@@ -21,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_font_color
+import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.strings.generated.resources.canvas_source_bible
 import org.churchpresenter.strings.generated.resources.canvas_bible_version
 import org.churchpresenter.strings.generated.resources.canvas_bible_verse_text
@@ -30,12 +30,10 @@ import org.churchpresenter.strings.generated.resources.canvas_bible_insert
 import org.churchpresenter.strings.generated.resources.canvas_bible_start_verse
 import org.churchpresenter.strings.generated.resources.canvas_bible_end_verse
 import org.churchpresenter.strings.generated.resources.canvas_bible_ref_font_size
-import org.churchpresenter.strings.generated.resources.canvas_bible_ref_color
 import org.churchpresenter.strings.generated.resources.bible_no_primary_title
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
-import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
 import org.churchpresenter.strings.generated.resources.canvas_text_curve
 import org.churchpresenter.strings.generated.resources.canvas_font
@@ -306,25 +304,19 @@ private fun BibleVerseStyle(
         stringResource(Res.string.canvas_text_curve),
         source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
     ) { v -> onUpdate(source.copy(curve = v)) }
-    Row(
+    CanvasColorField(
+        color = source.fontColor,
+        onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        CanvasColorField(
-            color = source.fontColor,
-            onColorChange = { onUpdate(source.copy(fontColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_font_color)
-        )
-        CanvasColorField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_text_bg_color),
-            allowNone = true
-        )
-    }
+        label = stringResource(Res.string.canvas_font)
+    )
+    CanvasColorField(
+        color = source.backgroundColor,
+        onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.background),
+        allowNone = true
+    )
     // The same four faces the Bible settings tab offers, and no shadow button: a canvas source
     // has no shadow to turn on.
     TextStyleButtons(
@@ -362,7 +354,7 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
         color = source.referenceFontColor,
         onColorChange = { onUpdate(source.copy(referenceFontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_bible_ref_color)
+        label = stringResource(Res.string.canvas_bible_reference)
     )
     TextStyleButtons(
         bold = source.referenceBold,

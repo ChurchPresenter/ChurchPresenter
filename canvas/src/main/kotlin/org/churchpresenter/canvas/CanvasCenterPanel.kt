@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -112,20 +114,24 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CanvasTabScope.CanvasToolbar(currentScene: Scene) {
     // Top toolbar
-    Row(
+    // Wraps rather than squeezes: on a narrow canvas the colors or the scene actions take a second line.
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         CanvasDrawingTools()
+        if (activeTool != "select") CanvasDrawingColors()
         CanvasSceneActions(currentScene)
     }
 }
 
-/** The drawing tools, and the stroke and fill colours while one other than Select is picked. */
+/** The drawing tools: Select and the shapes it can draw. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CanvasTabScope.CanvasDrawingTools() {
@@ -177,26 +183,31 @@ private fun CanvasTabScope.CanvasDrawingTools() {
                 }
             }
         }
+    }
+}
 
-        // Drawing color/stroke controls when a drawing tool is active
-        if (activeTool != "select") {
-            VerticalDivider(
-                modifier = Modifier.height(24.dp).padding(horizontal = 4.dp),
-                color = AppTheme.colors.outlineVariant
-            )
-            CanvasColorField(
-                color = drawingStrokeColor,
-                onColorChange = { drawingStrokeColor = it },
-                modifier = Modifier.width(DRAWING_COLOR_WIDTH),
-            )
-            Spacer(Modifier.width(4.dp))
-            CanvasColorField(
-                color = drawingFillColor,
-                onColorChange = { drawingFillColor = it },
-                modifier = Modifier.width(DRAWING_COLOR_WIDTH),
-                allowNone = true,
-            )
-        }
+/** The stroke and fill colors a drawing tool draws with. */
+@Composable
+private fun CanvasTabScope.CanvasDrawingColors() {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        VerticalDivider(
+            modifier = Modifier.height(24.dp).padding(horizontal = 4.dp),
+            color = AppTheme.colors.outlineVariant
+        )
+        CanvasColorField(
+            color = drawingStrokeColor,
+            onColorChange = { drawingStrokeColor = it },
+            modifier = Modifier.width(DRAWING_COLOR_WIDTH),
+        )
+        CanvasColorField(
+            color = drawingFillColor,
+            onColorChange = { drawingFillColor = it },
+            modifier = Modifier.width(DRAWING_COLOR_WIDTH),
+            allowNone = true,
+        )
     }
 }
 
@@ -444,4 +455,4 @@ internal fun CanvasTabScope.goLive(scene: Scene) {
 }
 
 /** Room for a toolbar color field's swatch and its `#RRGGBB`. */
-private val DRAWING_COLOR_WIDTH = 130.dp
+private val DRAWING_COLOR_WIDTH = 150.dp
