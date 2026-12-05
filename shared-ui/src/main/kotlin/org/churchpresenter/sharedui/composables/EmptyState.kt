@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -42,7 +43,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import java.awt.datatransfer.DataFlavor
@@ -51,17 +51,13 @@ import java.io.File
 import org.churchpresenter.theme.AppTheme
 
 private val TILE_SIZE = 56.dp
-private val TILE_RADIUS = 16.dp
 private val TILE_ICON_SIZE = 26.dp
 private val COMPACT_TILE_SIZE = 40.dp
-private val COMPACT_TILE_RADIUS = 12.dp
 private val COMPACT_TILE_ICON_SIZE = 20.dp
 private val CHIP_HEIGHT = 22.dp
-private val CHIP_RADIUS = 6.dp
 private val CONTENT_MAX_WIDTH = 400.dp
 private val BODY_MAX_WIDTH = 340.dp
 private val DROP_INSET = 10.dp
-private val DROP_RADIUS = 12.dp
 private val DROP_STROKE = 2.dp
 private const val DROP_BORDER_ALPHA = 0.7f
 private const val DROP_FILL_ALPHA = 0.06f
@@ -131,7 +127,7 @@ fun EmptyStateContent(
                         neutral -> colors.surfaceVariant
                         else -> colors.primaryContainer
                     },
-                    AppShape(if (compact) COMPACT_TILE_RADIUS else TILE_RADIUS),
+                    if (compact) AppTheme.shapes.panel else AppTheme.shapes.dialog,
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -219,7 +215,7 @@ fun FormatChips(formats: List<String>) {
         formats.forEach { format ->
             Box(
                 modifier = Modifier.height(CHIP_HEIGHT)
-                    .background(colors.surfaceVariant, AppShape(CHIP_RADIUS))
+                    .background(colors.surfaceVariant, AppTheme.shapes.chip)
                     .padding(horizontal = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -242,7 +238,7 @@ private fun DrawScope.drawDropOutline(primary: Color) {
     val inset = DROP_INSET.toPx()
     val size = Size(size.width - inset * 2, size.height - inset * 2)
     if (size.width <= 0f || size.height <= 0f) return
-    val radius = CornerRadius(DROP_RADIUS.toPx())
+    val radius = CornerRadius(AppRadius.L.toPx())
     drawRoundRect(primary.copy(alpha = DROP_FILL_ALPHA), Offset(inset, inset), size, radius)
     drawRoundRect(
         primary.copy(alpha = DROP_BORDER_ALPHA), Offset(inset, inset), size, radius,

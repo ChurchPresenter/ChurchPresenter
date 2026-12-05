@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +54,7 @@ fun RecentChip(
 ) {
     val palette = elevationPalette()
     val fill = if (isActive) palette.selected else palette.key
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val pressed by interaction.collectIsPressedAsState()

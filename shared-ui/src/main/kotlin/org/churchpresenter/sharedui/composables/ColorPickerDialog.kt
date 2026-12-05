@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -106,7 +105,7 @@ fun ColorPickerDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Panel(
-            shape = AppShape(16.dp),
+            shape = AppTheme.shapes.dialog,
             color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             // No fixed heightIn cap: this Dialog is a Compose overlay layer bounded by whatever
@@ -147,7 +146,7 @@ fun ColorPickerDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(AppShape(8.dp))
+                        .clip(AppTheme.shapes.control)
                         .testTag("colorPickerSvPanel"),
                 )
 
@@ -161,7 +160,7 @@ fun ColorPickerDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(24.dp)
-                        .clip(AppShape(12.dp))
+                        .clip(AppTheme.shapes.panel)
                         .testTag("colorPickerHueBar"),
                 )
 
@@ -235,12 +234,12 @@ private fun HexRow(currentColor: Color, hexText: String, hexError: Boolean, onHe
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(AppShape(8.dp))
+                .clip(AppTheme.shapes.control)
                 .background(currentColor)
                 .border(
                     1.dp,
                     AppTheme.colors.outline.copy(alpha = 0.5f),
-                    AppShape(8.dp),
+                    AppTheme.shapes.control,
                 ),
         )
         TextField(
@@ -271,8 +270,8 @@ private fun RecentColorSwatches(onPick: (Color) -> Unit) {
                 Box(
                     modifier = Modifier
                         .size(24.dp)
-                        .background(recentColor, AppShape(4.dp))
-                        .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppShape(4.dp))
+                        .background(recentColor, AppTheme.shapes.tag)
+                        .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppTheme.shapes.tag)
                         .testTag("recentColor_$recentHex")
                         .clickable { onPick(recentColor) }
                 )

@@ -9,7 +9,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import org.churchpresenter.hosanna.composables.surface.Panel
@@ -31,7 +30,6 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
 
-private val ICON_KEY_RADIUS = 8.dp
 private val ICON_KEY_INSET = 2.dp
 
 /**
@@ -75,7 +73,7 @@ fun TooltipIconButton(
         }
     ) {
         val palette = elevationPalette()
-        val shape = AppShape(ICON_KEY_RADIUS)
+        val shape = AppTheme.shapes.control
         val interaction = remember { MutableInteractionSource() }
         val hovered by interaction.collectIsHoveredAsState()
         val pressed by interaction.collectIsPressedAsState()

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -73,10 +72,10 @@ fun ColorPickerField(
     Column(
         modifier = modifier
             .heightIn(min = 42.dp)
-            .keyboardFocusRing(AppShape(8.dp))
+            .keyboardFocusRing(AppTheme.shapes.control)
             // The same sunken well as every field it sits beside in a settings form.
-            .sunken(AppShape(8.dp), elevationPalette())
-            .hoverTint(AppShape(8.dp))
+            .sunken(AppTheme.shapes.control, elevationPalette())
+            .hoverTint(AppTheme.shapes.control)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
@@ -106,8 +105,8 @@ fun ColorPickerField(
             Box(
                 modifier = Modifier
                     .size(SWATCH_SIZE)
-                    .clip(AppShape(4.dp))
-                    .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppShape(4.dp))
+                    .clip(AppTheme.shapes.tag)
+                    .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppTheme.shapes.tag)
             ) {
                 Canvas(modifier = Modifier.matchParentSize()) {
                     val sq = size.width / CHECKER_CELLS

@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
 
@@ -30,7 +29,7 @@ internal class OrderRowEye(val shown: OrderShown, val canHide: Boolean)
 @Composable
 internal fun OrderShownToggle(entry: OrderEntry, eye: OrderRowEye) {
     val enabled = !entry.shown || eye.canHide
-    val shape = AppShape(6.dp)
+    val shape = AppTheme.shapes.chip
     val tint = if (entry.shown) AppTheme.colors.primary else AppTheme.colors.onSurfaceVariant
     Box(
         modifier = Modifier

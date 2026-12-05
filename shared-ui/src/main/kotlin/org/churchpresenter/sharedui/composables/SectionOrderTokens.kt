@@ -14,7 +14,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.core.models.songs.sectionOrderLabel
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.AppTheme
 
 /** How many sections a song list's Order cell shows before it says how many more there are. */
@@ -47,7 +46,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
                 color = ink,
                 maxLines = 1,
                 softWrap = false,
-                modifier = Modifier.background(ink.copy(alpha = TOKEN_FILL_ALPHA), AppShape(3.dp))
+                modifier = Modifier.background(ink.copy(alpha = TOKEN_FILL_ALPHA), AppTheme.shapes.badge)
                     .padding(horizontal = 4.dp, vertical = 1.dp),
             )
         }

@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.position_showing_at
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.components.ControlTooltip
 import org.churchpresenter.theme.elevationPalette
@@ -82,7 +81,7 @@ fun ScreenPositionPicker(
             modifier = Modifier
                 .width(SCREEN_WIDTH)
                 .aspectRatio(SCREEN_ASPECT)
-                .sunken(AppShape(10.dp), palette)
+                .sunken(AppTheme.shapes.card, palette)
                 .padding(SCREEN_PADDING),
             verticalArrangement = Arrangement.spacedBy(CELL_GAP),
         ) {
@@ -133,7 +132,7 @@ private fun PositionCell(
     modifier: Modifier,
 ) {
     val palette = elevationPalette()
-    val shape = AppShape(6.dp)
+    val shape = AppTheme.shapes.chip
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val dotWidth by animateDpAsState(if (isSelected) MARKER_WIDTH else DOT_WIDTH)

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -285,7 +284,7 @@ private fun FontPickerPanel(
                 }
             },
         color = AppTheme.colors.surface,
-        shape = AppShape(9.dp),
+        shape = AppTheme.shapes.row,
         border = BorderStroke(1.dp, AppTheme.colors.outlineVariant),
         shadowElevation = 12.dp,
     ) {
@@ -384,7 +383,7 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
         Box(
             modifier = Modifier
                 .height(24.dp)
-                .background(AppTheme.colors.primaryContainer, AppShape(6.dp))
+                .background(AppTheme.colors.primaryContainer, AppTheme.shapes.chip)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

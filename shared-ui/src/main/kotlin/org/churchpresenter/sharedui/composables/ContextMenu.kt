@@ -36,14 +36,14 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 
 private val ContextMenuWidth = 264.dp
 private val ContextMenuMaxHeight = 640.dp
-private val ContextMenuItemShape = AppShape(9.dp)
-private val ContextMenuChipShape = AppShape(7.dp)
-private val ContextMenuBadgeShape = AppShape(8.dp)
+private val ContextMenuItemShape = DefaultAppShapes.row
+private val ContextMenuChipShape = DefaultAppShapes.tile
+private val ContextMenuBadgeShape = DefaultAppShapes.control
 
 private const val CHIP_ALPHA_DARK = 0.22f
 private const val CHIP_ALPHA_LIGHT = 0.13f

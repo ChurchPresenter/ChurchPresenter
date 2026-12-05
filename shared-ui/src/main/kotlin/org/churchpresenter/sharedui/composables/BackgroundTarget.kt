@@ -35,7 +35,6 @@ import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.set_as_background
 import org.churchpresenter.strings.generated.resources.set_as_background_all_outputs
 import org.churchpresenter.strings.generated.resources.songs
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -110,7 +109,7 @@ private fun BackgroundTargetRow(
 
 @Composable
 private fun ContentChip(label: String, current: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val shape = AppShape(6.dp)
+    val shape = AppTheme.shapes.chip
     Box(
         modifier = modifier
             .keyboardFocusRing(shape)

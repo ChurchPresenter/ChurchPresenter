@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.songchords.SongSectionWordGroup
 import org.churchpresenter.songchords.SongSectionWords
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.AppTheme
 
 /** How a section reads in the preview — the colour tells verses from choruses at a glance. */
@@ -84,7 +83,7 @@ fun SectionLabelRow(
             text = label,
             color = ink,
             modifier = Modifier
-                .background(ink.copy(alpha = 0.16f), AppShape(6.dp))
+                .background(ink.copy(alpha = 0.16f), AppTheme.shapes.chip)
                 .padding(horizontal = 9.dp, vertical = 3.dp),
         )
         // Which slide of the section this is, shown only when there is more than one — otherwise

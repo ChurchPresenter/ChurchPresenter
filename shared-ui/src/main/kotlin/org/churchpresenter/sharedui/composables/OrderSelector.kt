@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -157,7 +156,7 @@ fun OrderSelector(
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier
-                            .background(AppTheme.colors.surface, AppShape(5.dp))
+                            .background(AppTheme.colors.surface, AppTheme.shapes.swatch)
                             .padding(horizontal = 6.dp),
                     )
                 }
@@ -324,12 +323,12 @@ private fun OrderRow(
                 } else {
                     Color.Transparent
                 },
-                AppShape(9.dp),
+                AppTheme.shapes.row,
             )
             .border(
                 1.dp,
                 if (isPrimary) AppTheme.colors.primary.copy(alpha = 0.35f) else Color.Transparent,
-                AppShape(9.dp),
+                AppTheme.shapes.row,
             )
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -409,7 +408,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
                 } else {
                     AppTheme.colors.surfaceVariant
                 },
-                AppShape(7.dp),
+                AppTheme.shapes.tile,
             ),
         contentAlignment = Alignment.Center,
     ) {

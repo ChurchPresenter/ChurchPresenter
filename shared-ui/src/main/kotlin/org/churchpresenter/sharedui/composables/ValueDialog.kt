@@ -56,13 +56,13 @@ import org.churchpresenter.strings.generated.resources.value_dialog_decrease
 import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.strings.generated.resources.value_dialog_keys_hint
 import org.churchpresenter.strings.generated.resources.value_dialog_out_of_range
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 
-private val ValueDialogShape = AppShape(18.dp)
-private val ValueChipShape = AppShape(9.dp)
+private val ValueDialogShape = DefaultAppShapes.hero
+private val ValueChipShape = DefaultAppShapes.row
 private const val VALUE_MAX_DIGITS = 5
 private const val VALUE_CHIP_ALPHA_DARK = 0.22f
 private const val VALUE_CHIP_ALPHA_LIGHT = 0.13f
@@ -186,7 +186,7 @@ private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent
     val chipAlpha = if (AppTheme.colors.isDark) VALUE_CHIP_ALPHA_DARK else VALUE_CHIP_ALPHA_LIGHT
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
         Box(
-            modifier = Modifier.size(34.dp).clip(AppShape(10.dp)).background(accent.copy(alpha = chipAlpha)),
+            modifier = Modifier.size(34.dp).clip(AppTheme.shapes.card).background(accent.copy(alpha = chipAlpha)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = accent)

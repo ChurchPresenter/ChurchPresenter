@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
@@ -114,7 +113,7 @@ fun TextBackdropDialog(
     val mode = draft.mode
     Dialog(onDismissRequest = onDismiss) {
         Panel(
-            shape = AppShape(12.dp),
+            shape = AppTheme.shapes.panel,
             color = AppTheme.colors.surface,
             tonalElevation = 8.dp,
             modifier = Modifier.width(DIALOG_WIDTH),
@@ -278,7 +277,7 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
                             .fillMaxWidth()
                             .height(PRESET_HEIGHT)
                             .raisedHover(
-                                AppShape(7.dp),
+                                AppTheme.shapes.tile,
                                 elevationPalette().key,
                                 elevationPalette(),
                                 lift = 2.dp,
@@ -434,7 +433,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
                 modifier = Modifier
                     .width(4.dp)
                     .height(11.dp)
-                    .background(AppTheme.colors.primary, AppShape(2.dp))
+                    .background(AppTheme.colors.primary, AppTheme.shapes.mark)
             )
             SectionLabel(title)
         }
