@@ -1,5 +1,6 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -10,7 +11,6 @@ import org.churchpresenter.icons.generated.resources.ic_delete
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -142,7 +142,7 @@ private fun StepRow(
                     if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                     shape,
                 )
-                .clickable(role = Role.Button) { model.step = index }
+                .rowClick(role = Role.Button) { model.step = index }
                 .onKeyEvent { event ->
                     val by = altArrowStep(event)
                     if (by != 0) model.moveStep(index, index + by)

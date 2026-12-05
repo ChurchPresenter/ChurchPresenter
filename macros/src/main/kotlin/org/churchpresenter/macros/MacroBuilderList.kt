@@ -1,9 +1,9 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -216,7 +216,7 @@ private fun MacroListRow(row: ListRow, actions: RowActions, index: Int, reorder:
                         Modifier.reorderDrag(reorder, index) { _, to -> currentMove?.invoke(to) }
                     },
                 )
-                .clickable(role = Role.Tab, onClick = actions.onPick)
+                .rowClick(role = Role.Tab, onClick = actions.onPick)
                 .padding(start = 4.dp, end = 10.dp),
         ) {
             MacroListRowContent(row, vector)

@@ -1,5 +1,6 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ColumnScope
@@ -68,7 +69,7 @@ internal fun SmallKey(
             .height(height)
             .raised(AppTheme.shapes.tile, key, palette, pressed = pressed, hovered = hovered, lift = 1.dp)
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .buttonClick(interactionSource = interaction, wash = false, role = Role.Button, onClick = onClick)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
             .padding(horizontal = 10.dp),
     ) {
