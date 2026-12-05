@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.onClick
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Dashboard
@@ -244,7 +243,7 @@ private fun AttentionChip(count: Int) {
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
                 .height(HEADER_ACTION_HEIGHT)
-                .clip(AppShape(CalendarMetrics.chipRadius))
+                .clip(AppTheme.shapes.row)
                 .background(danger.bottom)
                 .padding(horizontal = 7.dp),
         ) {

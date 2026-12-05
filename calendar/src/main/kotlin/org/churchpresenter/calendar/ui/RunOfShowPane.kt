@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.itemsIndexed
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -308,7 +307,7 @@ private fun RunRow(
         Box(
             Modifier
                 .size(CalendarMetrics.rowIcon)
-                .clip(AppShape(6.dp))
+                .clip(AppTheme.shapes.chip)
                 .background(look.color.copy(alpha = BADGE_ALPHA)),
             contentAlignment = Alignment.Center,
         ) {
@@ -523,7 +522,7 @@ private fun SectionRow(
         Box(
             Modifier
                 .size(width = CalendarMetrics.accentBarWidth, height = CalendarMetrics.sectionBarHeight)
-                .clip(AppShape(2.dp))
+                .clip(AppTheme.shapes.mark)
                 .background(color)
         )
         Text(
@@ -659,9 +658,9 @@ fun NoServicesPane(
         Box(
             Modifier
                 .size(42.dp)
-                .clip(AppShape(12.dp))
+                .clip(AppTheme.shapes.panel)
                 .background(scheme.surfaceVariant.copy(alpha = ROW_ALPHA))
-                .border(1.dp, scheme.outlineVariant, AppShape(12.dp)),
+                .border(1.dp, scheme.outlineVariant, AppTheme.shapes.panel),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

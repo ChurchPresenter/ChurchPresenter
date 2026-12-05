@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -131,7 +130,7 @@ private fun CueBadge(action: String, ink: Float) {
         fontWeight = FontWeight.ExtraBold,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier
-            .clip(AppShape(4.dp))
+            .clip(AppTheme.shapes.tag)
             .background(scheme.tertiary.copy(alpha = CHIP_TINT))
             .padding(horizontal = 5.dp, vertical = 1.5.dp),
     )
@@ -196,7 +195,7 @@ internal fun CueRow(
         Box(
             Modifier
                 .size(CUE_ICON)
-                .clip(AppShape(5.dp))
+                .clip(AppTheme.shapes.swatch)
                 .background(scheme.tertiary.copy(alpha = CHIP_TINT)),
             contentAlignment = Alignment.Center,
         ) {

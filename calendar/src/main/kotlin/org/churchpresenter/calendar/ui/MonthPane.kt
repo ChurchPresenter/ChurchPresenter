@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.vector.ImageVector
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -258,7 +257,7 @@ private fun DayCell(
                     .align(Alignment.BottomCenter)
                     .padding(bottom = CELL_GAP)
                     .size(width = CalendarMetrics.todayBarWidth, height = CalendarMetrics.todayBarHeight)
-                    .clip(AppShape(1.dp))
+                    .clip(AppTheme.shapes.hairline)
                     .background(if (isSelected) scheme.onPrimaryContainer else scheme.primary)
             )
         }

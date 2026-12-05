@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.calendar.generated.resources.calendar_close
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.Panel
@@ -85,7 +84,7 @@ fun SheetScaffold(
                     Box(
                         Modifier
                             .size(SheetMetrics.headerIcon)
-                            .clip(AppShape(8.dp))
+                            .clip(AppTheme.shapes.control)
                             .background(scheme.primary.copy(alpha = ICON_TINT)),
                         contentAlignment = Alignment.Center,
                     ) {

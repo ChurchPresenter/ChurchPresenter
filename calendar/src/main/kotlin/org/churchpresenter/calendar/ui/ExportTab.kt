@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Image
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -100,7 +99,7 @@ internal fun ExportTab(
                 Box(
                     Modifier
                         .size(12.dp)
-                        .clip(AppShape(3.dp))
+                        .clip(AppTheme.shapes.badge)
                         .background(parseHex(section.colorHex))
                 )
                 Switch(
@@ -123,9 +122,9 @@ private fun LogoRow(path: String, onChoose: () -> Unit, onRemove: () -> Unit) {
         Box(
             Modifier
                 .size(LOGO_PREVIEW)
-                .clip(AppShape(7.dp))
+                .clip(AppTheme.shapes.tile)
                 .background(scheme.surface)
-                .border(1.dp, scheme.outlineVariant, AppShape(7.dp)),
+                .border(1.dp, scheme.outlineVariant, AppTheme.shapes.tile),
             contentAlignment = Alignment.Center,
         ) {
             if (preview != null) {
