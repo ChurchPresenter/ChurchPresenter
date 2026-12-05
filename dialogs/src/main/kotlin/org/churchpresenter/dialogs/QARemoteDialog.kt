@@ -46,6 +46,12 @@ import org.churchpresenter.strings.generated.resources.qa_hide_password
 import org.churchpresenter.strings.generated.resources.qa_show_password
 import org.churchpresenter.strings.generated.resources.qa_copy_url
 import org.churchpresenter.strings.generated.resources.qa_cooldown_label
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import kotlin.math.roundToInt
 import org.churchpresenter.strings.generated.resources.qa_disable_public_access
 import org.churchpresenter.strings.generated.resources.qa_downloading_tunnel
 import org.churchpresenter.strings.generated.resources.qa_enable_public_access
@@ -64,7 +70,6 @@ import org.churchpresenter.strings.generated.resources.qa_server_hint
 import org.churchpresenter.strings.generated.resources.qa_starting_tunnel
 import org.churchpresenter.strings.generated.resources.qa_submit_questions
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.QASettings
 import androidx.compose.foundation.text.KeyboardOptions
@@ -556,15 +561,22 @@ private fun QaAdminPasswordField(
 /** How long, in seconds, one phone waits between questions. */
 @Composable
 private fun QaCooldownField(qaSettings: QASettings, onSettingsChange: ((AppSettings) -> AppSettings) -> Unit) {
-    NumberSettingsTextField(
-        label = stringResource(Res.string.qa_cooldown_label),
-        initialText = qaSettings.rateLimitCooldownSeconds,
-        range = 0..600,
-        onValueChange = {
+    val label = stringResource(Res.string.qa_cooldown_label)
+    NumberField(
+        value = qaSettings.rateLimitCooldownSeconds.toDouble(),
+        onValueChange = { seconds ->
             onSettingsChange { s ->
-                s.copy(qaSettings = s.qaSettings.copy(rateLimitCooldownSeconds = it))
+                s.copy(qaSettings = s.qaSettings.copy(rateLimitCooldownSeconds = seconds.roundToInt()))
             }
         },
-        modifier = Modifier.fillMaxWidth()
+        label = label,
+        range = COOLDOWN_RANGE,
+        actions = NumberFieldActions(
+            increase = stringResource(Res.string.timer_step_increase, label),
+            decrease = stringResource(Res.string.timer_step_decrease, label),
+        ),
+        modifier = Modifier.fillMaxWidth(),
     )
 }
+
+private val COOLDOWN_RANGE = NumberRange(0.0, 600.0)

@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.foundation.buttonState
 import org.churchpresenter.hosanna.composables.foundation.listRowColors
 import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.theme.elevationShadow
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A list row with one to three lines, optional leading and trailing parts, and actions that show on hover.
@@ -80,7 +80,7 @@ fun ListRow(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.listRowColors(selected, liveTag != null, marker = false, state = state)
     val height = when {

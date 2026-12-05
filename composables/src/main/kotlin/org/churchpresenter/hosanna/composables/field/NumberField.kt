@@ -86,7 +86,7 @@ import org.jetbrains.compose.resources.painterResource
  *
  * @param value the number.
  * @param onValueChange called with the new number, kept inside [range].
- * @param label the field's label.
+ * @param label the field's label; empty for a field whose label sits beside it, which drops the label line.
  * @param range the allowed values, the step and the decimals shown.
  * @param actions the arrows' screen-reader names.
  * @param modifier applied to the outermost layout.
@@ -116,13 +116,15 @@ fun NumberField(
             modifier = Modifier
                 .fillMaxWidth()
                 .numberFrame(colors, shape, interactionSource, enabled)
-                .height(FieldDefaults.LabeledHeight)
+                .height(if (label.isEmpty()) FieldDefaults.CompactHeight else FieldDefaults.LabeledHeight)
                 .padding(start = FieldDefaults.HorizontalPadding, end = NumberFieldDefaults.ArrowInset),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                BasicText(label.asOverline(), style = AppTheme.typography.overline.copy(color = colors.label))
-                Spacer(Modifier.height(FieldDefaults.LabelGap))
+                if (label.isNotEmpty()) {
+                    BasicText(label.asOverline(), style = AppTheme.typography.overline.copy(color = colors.label))
+                    Spacer(Modifier.height(FieldDefaults.LabelGap))
+                }
                 NumberInput(
                     value, onValueChange, range, live = true, interactionSource, enabled,
                     AppTheme.typography.bodyStrong.tabular().copy(color = colors.value),

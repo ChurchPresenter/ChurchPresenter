@@ -149,6 +149,7 @@ fun FilterChip(
  * @param size the chip's height.
  * @param color the accent it is tinted with.
  * @param enabled whether it can be pressed or removed.
+ * @param selected marks the chip that is current, such as the one in use; it takes the selected look.
  */
 @Composable
 fun InputChip(
@@ -164,6 +165,7 @@ fun InputChip(
     size: ChipSize = ChipSize.Default,
     color: ChipColor = ChipColor.Neutral,
     enabled: Boolean = true,
+    selected: Boolean = false,
 ) {
     val removeKeys = Modifier.onKeyEvent { event -> (enabled && isRemoveKey(event)).also { if (it) onRemove() } }
     val click = if (onClick != null) {
@@ -176,7 +178,7 @@ fun InputChip(
         interactionSource = interactionSource,
         size = size,
         color = color,
-        selected = false,
+        selected = selected,
         enabled = enabled,
         click = removeKeys.then(click),
         padding = chipPadding(size, leading = dragHandle || icon != null, end = false),

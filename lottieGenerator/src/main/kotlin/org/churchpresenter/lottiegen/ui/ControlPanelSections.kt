@@ -1,5 +1,4 @@
 package org.churchpresenter.lottiegen.ui
-import androidx.compose.ui.focus.focusProperties
 import org.churchpresenter.lottiegen.model.canvasPresetIndex
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -399,7 +398,6 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
             StandardButton(
                 Strings.batchImport,
                 onBatchImport,
-                Modifier.focusProperties { canFocus = false },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }

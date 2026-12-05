@@ -1621,7 +1621,7 @@
     <string name="qa_show_qr">ສະແດງ QR ເທິງໜ້າຈໍ</string>
     <string name="qa_admin_panel">ແຜງຄຸ້ມຄອງ</string>
     <string name="qa_server_hint">ເປີດເຊີບເວີ companion ເພື່ອໃຊ້ຖາມ-ຕອບ</string>
-    <string name="qa_cooldown_label">ໄລຍະຫ່າງລະຫວ່າງຄຳຖາມ (ວິ)</string>
+    <string name="qa_cooldown_label">ໄລຍະຫ່າງ (ວິ)</string>
     <string name="qa_qr_message_label">ຂໍ້ຄວາມຂອງລະຫັດ QR</string>
     <string name="qa_qr_message_default">ສະແກນເພື່ອຖາມຄຳຖາມ</string>
     <string name="qa_qr_message_reset">ກັບຄືນຄ່າເລີ່ມຕົ້ນ</string>

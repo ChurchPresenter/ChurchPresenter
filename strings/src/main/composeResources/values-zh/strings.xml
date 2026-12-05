@@ -1621,7 +1621,7 @@
     <string name="qa_show_qr">在屏幕上显示二维码</string>
     <string name="qa_admin_panel">管理面板</string>
     <string name="qa_server_hint">启动 companion 服务器以使用问答</string>
-    <string name="qa_cooldown_label">提问间隔（秒）</string>
+    <string name="qa_cooldown_label">间隔（秒）</string>
     <string name="qa_qr_message_label">二维码提示语</string>
     <string name="qa_qr_message_default">扫码提问</string>
     <string name="qa_qr_message_reset">恢复默认</string>

@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">Onyesha QR kwenye skrini</string>
     <string name="qa_admin_panel">Kidirisha cha msimamizi</string>
     <string name="qa_server_hint">Anzisha seva ya companion ili kuwasha maswali</string>
-    <string name="qa_cooldown_label">Pumziko kati ya maswali (sek)</string>
+    <string name="qa_cooldown_label">Pumziko (sek)</string>
     <string name="qa_qr_message_label">Ujumbe wa msimbo wa QR</string>
     <string name="qa_qr_message_default">Changanua ili kuuliza swali</string>
     <string name="qa_qr_message_reset">Rudisha chaguo-msingi</string>

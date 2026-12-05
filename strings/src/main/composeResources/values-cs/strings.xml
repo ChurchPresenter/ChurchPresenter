@@ -1323,7 +1323,7 @@
     <string name="qa_show_qr">Zobrazit QR na displeji</string>
     <string name="qa_admin_panel">Administrační panel</string>
     <string name="qa_server_hint">Spusťte companion server pro aktivaci Q&amp;A</string>
-    <string name="qa_cooldown_label">Prodleva mezi otázkami (sekundy)</string>
+    <string name="qa_cooldown_label">Prodleva (s)</string>
     <string name="qa_qr_message_label">Zpráva QR kódu</string>
     <string name="qa_qr_message_default">Naskenujte pro zadání otázky</string>
     <string name="qa_qr_message_reset">Obnovit výchozí</string>

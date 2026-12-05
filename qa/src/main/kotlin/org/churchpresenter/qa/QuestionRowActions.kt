@@ -24,7 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
-import org.churchpresenter.sharedui.composables.GoLiveButton
+import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.delete_saved_string
@@ -56,7 +56,7 @@ internal fun StatusActions(
             DenyButton(strDeny, onDeny)
         }
         QuestionStatus.APPROVED -> {
-            if (!isDisplayed) GoLiveButton(onClick = onDisplay, tooltipText = stringResource(Res.string.go_live))
+            if (!isDisplayed) QAGoLiveButton(stringResource(Res.string.go_live), onDisplay)
             val strDone = stringResource(if (isDisplayed) Res.string.qa_done_clear else Res.string.qa_mark_done)
             QAIconButton(tooltip = strDone, icon = Icons.Default.Done, onClick = onMarkDone)
             DenyButton(strDeny, onDeny)
@@ -98,7 +98,7 @@ private fun ConfirmGoLive(
 ) = with(state) {
     val strGoLive = stringResource(Res.string.go_live)
     if (!confirmGoLive) {
-        GoLiveButton(onClick = { confirmGoLive = true }, tooltipText = strGoLive, dimmed = dimmed)
+        QAGoLiveButton(strGoLive, { confirmGoLive = true }, dimmed = dimmed)
         return@with
     }
     val strCancel = stringResource(Res.string.cancel)
@@ -108,14 +108,11 @@ private fun ConfirmGoLive(
         color = promptColor,
         modifier = Modifier.padding(end = 4.dp)
     )
-    GoLiveButton(
-        onClick = {
-            confirmGoLive = false
-            actions.onApprove()
-            actions.onDisplay()
-        },
-        tooltipText = stringResource(Res.string.qa_confirm_go_live)
-    )
+    QAGoLiveButton(stringResource(Res.string.qa_confirm_go_live), {
+        confirmGoLive = false
+        actions.onApprove()
+        actions.onDisplay()
+    })
     QAIconButton(tooltip = strCancel, icon = Icons.Default.Close, onClick = { confirmGoLive = false })
 }
 
@@ -141,6 +138,19 @@ internal fun DeleteControl(state: QuestionRowState, onDelete: () -> Unit) = with
         intent = ButtonIntent.Critical,
     )
     QAIconButton(tooltip = strCancel, icon = Icons.Default.Close, onClick = { confirmDelete = false })
+}
+
+/** Go Live for one question; [dimmed] for one that was denied, which is offered less loudly. */
+@Composable
+private fun QAGoLiveButton(name: String, onClick: () -> Unit, dimmed: Boolean = false) {
+    Tooltip(text = name) {
+        IconButton(
+            icon = Icons.Default.Tv,
+            contentDescription = name,
+            onClick = onClick,
+            hierarchy = if (dimmed) ButtonHierarchy.Secondary else ButtonHierarchy.Primary,
+        )
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)

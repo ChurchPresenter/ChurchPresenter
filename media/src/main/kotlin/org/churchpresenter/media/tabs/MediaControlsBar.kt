@@ -7,7 +7,6 @@ package org.churchpresenter.media.tabs
 
 import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.strings.generated.resources.canvas_video_volume
-import androidx.compose.ui.focus.focusProperties
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.button.CircularToggleButton
 import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
@@ -122,14 +121,12 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
 private fun MediaTabScope.MediaTransport(
     viewModel: MediaViewModel,
 ) {
-    // Rewind, Stop and forward are mouse only, as on the other tabs: no focus ring after a click.
     CircularButtonGroup {
         Tooltip(text = stringResource(Res.string.media_seek_backward)) {
             CircularButton(
                 icon = painterResource(IconRes.drawable.ic_fast_rewind),
                 contentDescription = stringResource(Res.string.media_seek_backward),
                 onClick = { viewModel.position.seekBackward() },
-                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.isLoaded,
             )
         }
@@ -139,7 +136,6 @@ private fun MediaTabScope.MediaTransport(
                 icon = painterResource(IconRes.drawable.ic_stop),
                 contentDescription = stringResource(Res.string.stop),
                 onClick = { viewModel.stop() },
-                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.isLoaded,
             )
         }
@@ -148,7 +144,6 @@ private fun MediaTabScope.MediaTransport(
                 icon = painterResource(IconRes.drawable.ic_fast_forward),
                 contentDescription = stringResource(Res.string.media_seek_forward),
                 onClick = { viewModel.position.seekForward() },
-                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.isLoaded,
             )
         }
