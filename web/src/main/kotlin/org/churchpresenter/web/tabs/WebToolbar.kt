@@ -1,5 +1,9 @@
 package org.churchpresenter.web.tabs
 
+import org.churchpresenter.strings.generated.resources.remove
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -7,7 +11,6 @@ import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -233,7 +236,7 @@ private fun WebTabScope.WebBookmarksBar() {
                 shape = AppTheme.shapes.tag,
                 color = if (liveUrl == bookmark.url) AppTheme.colors.primaryContainer
                 else AppTheme.colors.surface,
-                modifier = Modifier.clickable { openBookmark(bookmark) }
+                modifier = Modifier.chipClick { openBookmark(bookmark) }
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -247,11 +250,11 @@ private fun WebTabScope.WebBookmarksBar() {
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.widthIn(max = 160.dp)
                     )
-                    Text(
-                        text = "\u2715",
-                        style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
-                        modifier = Modifier.clickable { removeBookmark(bookmark) }
+                    Icon(
+                        painter = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.remove),
+                        tint = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+                        modifier = Modifier.iconClick { removeBookmark(bookmark) }.size(10.dp)
                     )
                 }
             }
@@ -289,7 +292,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
             shape = AppTheme.shapes.tag,
             color = if (useInteractivePreview) AppTheme.colors.tertiaryContainer
                     else AppTheme.colors.surfaceVariant,
-            modifier = Modifier.clickable { toggleInteractivePreview() }
+            modifier = Modifier.chipClick { toggleInteractivePreview() }
         ) {
             Text(
                 text = stringResource(

@@ -2,6 +2,7 @@
 
 package org.churchpresenter.web.tabs
 
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
@@ -139,7 +140,7 @@ class WebTabTest {
     fun `removing a bookmark chip reports the remaining list`() = webTab(
         settings = { it.copy(webBookmarks = listOf(WebBookmark(url = "https://a.example", title = "A Site"))) },
     ) { _, reports ->
-        onNodeWithText("✕").performClick()
+        onNodeWithContentDescription("Remove").performClick()
 
         assertEquals(1, reports.settingsChanges)
         assertEquals(emptyList(), reports.settingsAfterChange?.webBookmarks)

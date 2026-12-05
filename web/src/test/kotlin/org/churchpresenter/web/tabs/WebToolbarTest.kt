@@ -2,13 +2,13 @@
 
 package org.churchpresenter.web.tabs
 
+import androidx.compose.ui.test.hasContentDescription
 import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.SlideLook
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -211,7 +211,7 @@ class WebToolbarTest {
             )
         },
     ) { _, reports ->
-        onAllNodes(hasText("✕"))[0].performClick()
+        onAllNodes(hasContentDescription("Remove"))[0].performClick()
 
         assertEquals(listOf("https://b.example"), reports.settingsAfterChange?.webBookmarks?.map { it.url })
     }

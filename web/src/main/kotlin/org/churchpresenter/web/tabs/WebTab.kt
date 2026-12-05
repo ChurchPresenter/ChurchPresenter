@@ -1,12 +1,12 @@
 package org.churchpresenter.web.tabs
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -296,7 +296,7 @@ internal fun WebTabScope.NavButtons() {
         shape = AppTheme.shapes.tag,
         color = if (isMobileView) AppTheme.colors.tertiaryContainer
                 else AppTheme.colors.surfaceVariant,
-        modifier = Modifier.clickable { onMobileToggle(!isMobileView) }
+        modifier = Modifier.chipClick { onMobileToggle(!isMobileView) }
     ) {
         Text(
             text = stringResource(if (isMobileView) Res.string.mobile_view else Res.string.desktop_view),
