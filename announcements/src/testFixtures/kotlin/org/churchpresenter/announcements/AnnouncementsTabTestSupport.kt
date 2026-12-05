@@ -165,7 +165,6 @@ object AnnouncementLabel {
     const val EXPIRED_HINT = "Enter message to show when done…"
     const val SEND_TO_STAGE_MONITOR = "Send to Stage Monitor"
     const val HIDE_FROM_STAGE_MONITOR = "Hide Announcement"
-    const val TRANSPARENT = "Transparent (Default)"
 }
 
 // ── Driving the tab ─────────────────────────────────────────────────────────────────────────────

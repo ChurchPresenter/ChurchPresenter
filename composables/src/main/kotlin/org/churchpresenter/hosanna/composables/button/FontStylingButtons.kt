@@ -47,6 +47,7 @@ import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_format_bold
 import org.churchpresenter.icons.generated.resources.ic_format_italic
+import org.churchpresenter.icons.generated.resources.ic_format_shadow
 import org.churchpresenter.icons.generated.resources.ic_format_strikethrough
 import org.churchpresenter.icons.generated.resources.ic_format_underline
 import org.jetbrains.compose.resources.DrawableResource
@@ -58,10 +59,11 @@ internal fun TextStyleToggle.icon(): DrawableResource = when (this) {
     TextStyleToggle.Italic -> Res.drawable.ic_format_italic
     TextStyleToggle.Underline -> Res.drawable.ic_format_underline
     TextStyleToggle.Strikethrough -> Res.drawable.ic_format_strikethrough
+    TextStyleToggle.Shadow -> Res.drawable.ic_format_shadow
 }
 
 /**
- * Bold, italic, underline and strikethrough toggles in one group. A style can be mixed across a selection.
+ * Bold, italic, underline, strikethrough and shadow toggles in one group. A style can be mixed across a selection.
  *
  * @param states each style's state: on, off or mixed.
  * @param onToggle called with the style pressed.

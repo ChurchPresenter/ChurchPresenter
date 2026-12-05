@@ -61,8 +61,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.DragHandle
 
 internal val ANNOUNCEMENT_STEP_KEY_HEIGHT = 20.dp
-internal val ANNOUNCEMENT_TRANSPARENT_KEY_PADDING = 14.dp
-internal val ANNOUNCEMENT_MIN_BACKGROUND_FIELD_WIDTH = 150.dp
 
 /** The preview, fitted to the output's shape inside the right panel. */
 internal const val ANNOUNCEMENTS_PREVIEW_TAG = "announcements_preview"
@@ -290,7 +288,7 @@ internal fun AmPmToggle(isPm: Boolean, onToggle: () -> Unit) {
         StandardButton(
             text = stringResource(if (isPm) Res.string.timer_pm else Res.string.timer_am),
             onClick = onToggle,
-            modifier = Modifier.size(40.dp, ANNOUNCEMENT_WELL_HEIGHT),
+            modifier = Modifier.height(ANNOUNCEMENT_WELL_HEIGHT),
             hierarchy = ButtonHierarchy.Secondary,
         )
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))

@@ -6,6 +6,8 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextReplacement
 import kotlin.test.assertSame
 import kotlin.test.assertNotNull
 import androidx.compose.ui.test.click
@@ -13,20 +15,16 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.sharedui.testing.showsContainingText
@@ -40,44 +38,18 @@ class AnnouncementsTabAppearanceTest {
     // ── Background ──────────────────────────────────────────────────────────────
 
     @Test
-    fun `an explicitly transparent background offers to give it a real color`() =
-        announcementsTab(initial = AnnouncementsSettings(backgroundColor = "transparent")) { _, reports ->
-            assertTrue(showsContainingText(AnnouncementLabel.TRANSPARENT))
+    fun `an explicitly transparent background shows as no opacity`() =
+        announcementsTab(initial = AnnouncementsSettings(backgroundColor = "transparent")) { _, _ ->
+            onNodeWithText("0%").assertExists()
+        }
 
-            onNodeWithText(AnnouncementLabel.TRANSPARENT).performClick()
+    @Test
+    fun `a see-through background keeps its opacity when recolored`() =
+        announcementsTab(initial = AnnouncementsSettings(backgroundColor = "#80112233")) { _, reports ->
+            onNode(hasSetTextAction() and hasText("#112233")).performTextReplacement("#445566")
             waitForIdle()
 
-            assertEquals("#000000", reports.settings?.backgroundColor, "clicking it gives a real starting color")
-        }
-
-    private fun leftPanel(widthDp: Int): (AppSettings) -> AppSettings = { s ->
-        s.copy(
-            maximizedLayout = s.maximizedLayout.copy(announcementsLeftPanelWidthDp = widthDp),
-            windowedLayout = s.windowedLayout.copy(announcementsLeftPanelWidthDp = widthDp),
-        )
-    }
-
-    private fun ComposeUiTest.transparentButtonBesideField(): Boolean {
-        val field = onNodeWithText("BACKGROUND COLOR", substring = true).fetchSemanticsNode().boundsInRoot
-        val button = onNodeWithText(AnnouncementLabel.TRANSPARENT).fetchSemanticsNode().boundsInRoot
-        return button.center.y in field.top..field.bottom && button.left > field.left
-    }
-
-    @Test
-    fun `the transparent button sits beside the colour when there is room`() =
-        announcementsTab(settings = leftPanel(400)) { _, _ ->
-            assertTrue(transparentButtonBesideField())
-        }
-
-    @Test
-    fun `the transparent button moves under the colour when the panel is too narrow for both`() =
-        // The colour sits beside the position grid under the preview, so it is the whole tab that
-        // has to be narrow to squeeze it.
-        announcementsTab(width = NARROW_TAB) { _, _ ->
-            assertFalse(transparentButtonBesideField())
-            val field = onNodeWithText("BACKGROUND COLOR", substring = true).fetchSemanticsNode().boundsInRoot
-            val button = onNodeWithText(AnnouncementLabel.TRANSPARENT).fetchSemanticsNode().boundsInRoot
-            assertTrue(button.top >= field.bottom, "under it: $field vs $button")
+            assertEquals("#80445566", reports.settings?.backgroundColor)
         }
 
     // ── Animation type ────────────────────────────────────────────────────────────
@@ -305,6 +277,3 @@ class AnnouncementsTabAppearanceTest {
 
 /** A Fade a few frames long: the fade branch still runs, without rendering seconds of it per click. */
 private const val SHORT_FADE_MS = 50
-
-/** Narrow enough that the background colour, beside the position grid, has no room for its button. */
-private val NARROW_TAB = 640.dp

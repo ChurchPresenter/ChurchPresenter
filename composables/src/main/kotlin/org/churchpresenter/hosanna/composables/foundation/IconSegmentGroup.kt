@@ -28,7 +28,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.foundation.interaction.FocusInteraction
 import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -152,17 +155,20 @@ internal fun IconSegmentGroup(
             .then(if (role == SegmentRole.Radio) Modifier.selectableGroup() else Modifier),
     ) {
         options.forEachIndexed { index, option ->
-            IconSegment(
-                value = values[index],
-                role = role,
-                onClick = option.onClick,
-                contentDescription = option.contentDescription,
-                interactionSource = option.interactionSource,
-                metrics = metrics,
-                enabled = enabledFlags[index],
-                focusable = index == focusIndex,
-                requester = requesters[index],
-            ) { colors -> SegmentGlyph(painterResource(option.icon), colors.content, metrics.icon) }
+            // An icon alone does not say what it does: its name shows on hover.
+            Tooltip(text = option.contentDescription) {
+                IconSegment(
+                    value = values[index],
+                    role = role,
+                    onClick = option.onClick,
+                    contentDescription = option.contentDescription,
+                    interactionSource = option.interactionSource,
+                    metrics = metrics,
+                    enabled = enabledFlags[index],
+                    focusable = index == focusIndex,
+                    requester = requesters[index],
+                ) { colors -> SegmentGlyph(painterResource(option.icon), colors.content, metrics.icon) }
+            }
         }
     }
 }
@@ -186,6 +192,18 @@ internal fun IconSegment(
     val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.iconSegmentColors(value, state)
+    // Focus that a press brought shows no ring: a click on Bold is not a keyboard visit. The ring
+    // stays for a segment reached with Tab, until it is pressed.
+    var pressedSinceFocus by remember { mutableStateOf(false) }
+    LaunchedEffect(interactionSource) {
+        interactionSource.interactions.collect {
+            when (it) {
+                is PressInteraction.Press -> pressedSinceFocus = true
+                is FocusInteraction.Unfocus -> pressedSinceFocus = false
+            }
+        }
+    }
+    val ring = colors.ring.takeUnless { pressedSinceFocus }
     val container = remember(value) { Animatable(colors.container) }
     LaunchedEffect(colors.container) {
         container.animateTo(colors.container, tween(ButtonFoundationDefaults.TRANSITION_MILLIS, easing = EaseOut))
@@ -207,7 +225,7 @@ internal fun IconSegment(
             .focusRequester(requester)
             .focusProperties { canFocus = focusable }
             .elevationShadow(segmentLevel(value == ToggleableState.On, state), shape, AppTheme.elevation)
-            .then(colors.ring?.let { Modifier.focusRing(it, IconSegmentDefaults.SegmentRadius) } ?: Modifier)
+            .then(ring?.let { Modifier.focusRing(it, IconSegmentDefaults.SegmentRadius) } ?: Modifier)
             .size(width, metrics.height)
             .background(container.value, shape)
             .then(click)
