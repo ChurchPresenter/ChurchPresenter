@@ -2,6 +2,10 @@
 
 package org.churchpresenter.lottiegen.ui
 
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -26,7 +30,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -84,7 +87,8 @@ internal fun ComposeUiTest.typeAndEnter(current: String, value: String) {
         .indexOfFirst { node -> node.config.getOrNull(SemanticsProperties.EditableText)?.text == current }
     val field = onAllNodes(hasSetTextAction())[index]
     field.performTextReplacement(value)
-    field.performImeAction()
+    field.requestFocus()
+    field.performKeyInput { pressKey(Key.Enter) }
     settle()
 }
 

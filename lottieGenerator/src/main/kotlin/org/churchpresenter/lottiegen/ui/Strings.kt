@@ -109,6 +109,15 @@ object Strings {
     // Status messages
     val generating: String get() = bundle.getString("generating")
     val previewLabel: String get() = bundle.getString("preview_label")
+    val previewSeek: String get() = bundle.getString("preview_seek")
+    val previewPlay: String get() = bundle.getString("preview_play")
+    val previewPause: String get() = bundle.getString("preview_pause")
+    val numberIncrease: String get() = bundle.getString("number_increase")
+    val numberDecrease: String get() = bundle.getString("number_decrease")
+    val colorFieldNone: String get() = bundle.getString("color_field_none")
+    val colorFieldTheme: String get() = bundle.getString("color_field_theme")
+    val colorFieldRecent: String get() = bundle.getString("color_field_recent")
+    val colorFieldInvalid: String get() = bundle.getString("color_field_invalid")
     val noPresets: String get() = bundle.getString("no_presets")
 
     // Animation style names

@@ -1,5 +1,11 @@
 package org.churchpresenter.lottiegen.ui.components
 
+import kotlin.math.roundToInt
+import java.text.MessageFormat
+import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -63,7 +69,21 @@ fun LottieNumberField(
     )
 }
 
-/** [LottieNumberField] over an [Int] setting. */
+/** The screen-reader names of a number field's arrows, named after the field's [label]. */
+private fun stepActions(label: String) = NumberFieldActions(
+    increase = MessageFormat.format(Strings.numberIncrease, label),
+    decrease = MessageFormat.format(Strings.numberDecrease, label),
+)
+
+/**
+ * The app's number field, with step arrows, over an [Int] setting.
+ *
+ * @param label the field's label.
+ * @param value the setting.
+ * @param onCommit called with each new value inside [range].
+ * @param range the allowed values.
+ * @param modifier applied to the field.
+ */
 @Composable
 fun LottieIntField(
     label: String,
@@ -72,32 +92,49 @@ fun LottieIntField(
     range: IntRange,
     modifier: Modifier = Modifier,
 ) {
-    LottieNumberField(
-        label = label,
+    NumberField(
         value = value.toDouble(),
-        onCommit = { onCommit(it.toInt()) },
-        min = range.first.toDouble(),
-        max = range.last.toDouble(),
+        onValueChange = { onCommit(it.roundToInt()) },
+        label = label,
+        range = NumberRange(range.first.toDouble(), range.last.toDouble()),
+        actions = stepActions(label),
         modifier = modifier,
-        whole = true,
     )
 }
 
-/** [LottieNumberField] over a [Float] setting; the float's own digits, not its widened double's. */
+/**
+ * The app's number field, with step arrows, over a [Float] setting; the float's own digits, not
+ * its widened double's.
+ *
+ * @param label the field's label.
+ * @param value the setting.
+ * @param onCommit called with each new value inside [range].
+ * @param range the allowed values.
+ * @param step how far an arrow moves it.
+ * @param decimals the digits shown after the decimal mark.
+ * @param modifier applied to the field.
+ */
 @Composable
 fun LottieFloatField(
     label: String,
     value: Float,
     onCommit: (Float) -> Unit,
     range: ClosedFloatingPointRange<Float>,
+    step: Double,
+    decimals: Int,
     modifier: Modifier = Modifier,
 ) {
-    LottieNumberField(
-        label = label,
+    NumberField(
         value = value.toString().toDouble(),
-        onCommit = { onCommit(it.toFloat()) },
-        min = range.start.toString().toDouble(),
-        max = range.endInclusive.toString().toDouble(),
+        onValueChange = { onCommit(it.toFloat()) },
+        label = label,
+        range = NumberRange(
+            range.start.toString().toDouble(),
+            range.endInclusive.toString().toDouble(),
+            step = step,
+            decimals = decimals,
+        ),
+        actions = stepActions(label),
         modifier = modifier,
     )
 }

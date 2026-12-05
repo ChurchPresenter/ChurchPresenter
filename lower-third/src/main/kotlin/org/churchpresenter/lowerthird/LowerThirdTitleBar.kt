@@ -2,13 +2,18 @@
 
 package org.churchpresenter.lowerthird
 
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.hosanna.composables.feedback.Tooltip as KitTooltip
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -249,25 +254,34 @@ private fun LowerThirdTabScope.LowerThirdPlayButton() {
 
 @Composable
 private fun LowerThirdTabScope.LowerThirdScheduleAndLive() {
-    // Add to Schedule
-    AddToScheduleButton(
-        onClick = {
-            val file = selectedFile ?: return@AddToScheduleButton
-            onAddToSchedule(file.nameWithoutExtension, file.nameWithoutExtension, false, 0L)
-        },
-        enabled = selectedFile != null,
-        tooltipText = stringResource(Res.string.add_to_schedule),
-        modifier = Modifier.guideTarget(GuideTargets.LOWER_THIRD_ADD_TO_SCHEDULE),
-    )
+    val addScheduleStr = stringResource(Res.string.add_to_schedule)
+    Tooltip(addScheduleStr) {
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_playlist_add),
+            contentDescription = addScheduleStr,
+            onClick = {
+                val file = selectedFile ?: return@IconButton
+                onAddToSchedule(file.nameWithoutExtension, file.nameWithoutExtension, false, 0L)
+            },
+            modifier = Modifier.guideTarget(GuideTargets.LOWER_THIRD_ADD_TO_SCHEDULE),
+            enabled = selectedFile != null,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Neutral,
+        )
+    }
 
-    // Go Live
-    GoLiveButton(
-        modifier = Modifier.guideTarget(GuideTargets.LOWER_THIRD_GO_LIVE),
-        onClick = ::goLive,
-        enabled = canPlay,
-        tooltipText = stringResource(Res.string.go_live),
-        showsShortcut = true,
-    )
+    val goLiveStr = stringResource(Res.string.go_live)
+    val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
+    KitTooltip(text = goLiveStr, shortcut = goLiveKey) {
+        IconButton(
+            icon = Icons.Default.Tv,
+            contentDescription = goLiveStr,
+            onClick = ::goLive,
+            modifier = Modifier.guideTarget(GuideTargets.LOWER_THIRD_GO_LIVE),
+            enabled = canPlay,
+            hierarchy = ButtonHierarchy.Primary,
+        )
+    }
 }
 
 /** Puts the selected preset on air: keyed onto the ATEM when set up to, else onto the outputs. */

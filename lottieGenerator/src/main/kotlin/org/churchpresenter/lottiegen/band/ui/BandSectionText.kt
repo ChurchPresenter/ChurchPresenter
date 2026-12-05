@@ -1,12 +1,13 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,10 +30,6 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.components.TextStyleToggleButton
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
 
 private const val MAX_ALPHA_PCT = 100f
@@ -112,14 +109,12 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     if (lang >= slotCount) lang = 0
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Caption(Strings.bandSampleText, Modifier.weight(1f))
-        Row(
-            Modifier.sunken(FIELD_SHAPE, elevationPalette()).padding(2.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            for (i in 0 until slotCount) {
-                LangTab(Strings.bandLabel("preview_text_${i + 1}", kind), selected = lang == i) { lang = i }
-            }
-        }
+        SegmentedButton(
+            options = List(slotCount) { i -> SegmentedOption(Strings.bandLabel("preview_text_${i + 1}", kind)) },
+            selectedIndex = lang,
+            onSelectionChange = { lang = it },
+            size = SegmentedButtonSize.Small,
+        )
     }
     val text = previewTextOf(cfg, lang)
     val reference = previewReferenceOf(cfg, lang)
@@ -213,19 +208,8 @@ private fun TextStyleRow(label: String, color: String, onColor: (String) -> Unit
                 format = { it.toInt().toString() },
                 unit = Strings.bandUnitPx,
                 labelWidth = 0.dp,
+                contentDescription = label,
             )
         }
-    }
-}
-
-@Composable
-private fun LangTab(label: String, selected: Boolean, onClick: () -> Unit) {
-    SegmentTrackItem(selected = selected, onClick = onClick, modifier = Modifier.height(22.dp)) {
-        Text(
-            label, fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = LocalContentColor.current,
-            modifier = Modifier.padding(horizontal = 10.dp),
-        )
     }
 }

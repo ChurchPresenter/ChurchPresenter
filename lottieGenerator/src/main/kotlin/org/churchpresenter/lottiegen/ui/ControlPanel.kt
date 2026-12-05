@@ -1,5 +1,11 @@
 package org.churchpresenter.lottiegen.ui
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.NoControlTag
@@ -34,9 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.band.BandFontPicker
-import org.churchpresenter.lottiegen.ui.components.AccentButton
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
-import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import org.churchpresenter.theme.AppTheme
 
 /** The ranges every numeric field in this panel is clamped to. */
@@ -130,25 +134,30 @@ fun ControlPanel(
         PanelHeader()
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.CardBorder))
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .verticalScroll(scrollState)
-                .padding(start = 13.dp, end = 13.dp, top = 10.dp, bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
-        ) {
-            CanvasSection(viewModel)
-            StyleLayoutSection(viewModel)
-            TextSection(viewModel, controlTag)
-            TextStyleSection(viewModel, fontPicker)
-            ColorsSection(viewModel)
-            ShapeSection(viewModel)
-            LogoSection(viewModel)
-            TimingSection(viewModel)
-            PositionSection(viewModel)
-            ActionsSection(viewModel, controlTag)
-            LibrarySection(viewModel, onBatchImport = { showBatchImport = true })
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+                    .padding(start = 13.dp, end = 13.dp + PANEL_SCROLLBAR_GUTTER, top = 10.dp, bottom = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                CanvasSection(viewModel)
+                StyleLayoutSection(viewModel)
+                TextSection(viewModel, controlTag)
+                TextStyleSection(viewModel, fontPicker)
+                ColorsSection(viewModel)
+                ShapeSection(viewModel)
+                LogoSection(viewModel)
+                TimingSection(viewModel)
+                PositionSection(viewModel)
+                ActionsSection(viewModel, controlTag)
+                LibrarySection(viewModel, onBatchImport = { showBatchImport = true })
+            }
+            VerticalScrollbar(
+                adapter = rememberScrollbarAdapter(scrollState),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 2.dp),
+            )
         }
     }
 
@@ -176,7 +185,7 @@ fun ControlPanel(
                 }
             },
             confirmButton = {
-                AccentButton(Strings.batchImportBtn, {
+                StandardButton(Strings.batchImportBtn, {
                     val (added, updated) = viewModel.batchImportPresets(batchImportText)
                     viewModel.updateStatusText(Strings.batchImportedStatus(added, updated))
                     showBatchImport = false
@@ -184,8 +193,16 @@ fun ControlPanel(
                 })
             },
             dismissButton = {
-                SubtleButton(Strings.cancelBtn, { showBatchImport = false; batchImportText = "" })
+                StandardButton(
+                    Strings.cancelBtn,
+                    { showBatchImport = false; batchImportText = "" },
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         )
     }
 }
+
+/** Room at the panel's right edge for its scroll bar, so the cards never sit under it. */
+private val PANEL_SCROLLBAR_GUTTER = 8.dp

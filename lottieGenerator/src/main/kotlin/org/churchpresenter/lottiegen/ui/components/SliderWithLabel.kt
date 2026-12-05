@@ -58,7 +58,8 @@ fun SliderWithLabel(
             value = value,
             onValueChange = onValueChange,
             valueRange = valueRange,
-            steps = steps
+            contentDescription = label,
+            steps = steps,
         )
     }
 }

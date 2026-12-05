@@ -2,6 +2,7 @@
 
 package org.churchpresenter.lottiegen.ui
 
+import java.util.Locale
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.clickable
@@ -22,7 +23,6 @@ import org.churchpresenter.lottiegen.model.StyleCatalog
 import org.churchpresenter.lottiegen.model.TIMING_PRESETS
 import org.churchpresenter.lottiegen.ui.components.FakePickers
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
-import org.churchpresenter.lottiegen.ui.components.NumberInput
 import java.io.File
 import javax.swing.SwingUtilities
 import kotlin.test.Test
@@ -42,7 +42,8 @@ class ControlPanelTest {
         ).forEach { click(it) }
     }
 
-    private fun shown(value: Float) = NumberInput.format(value.toString().toDouble())
+    /** A float setting as its number field shows it, with [decimals] digits after the point. */
+    private fun shown(value: Float, decimals: Int) = "%.${decimals}f".format(Locale.US, value)
 
     @Test
     fun `canvas, timing and text fields write the config`() = runDesktopComposeUiTest(1400, 2600) {
@@ -57,17 +58,17 @@ class ControlPanelTest {
         assertTrue(state.config.canvasH < 1080)
         click(TIMING_PRESETS[0].label)
         assertEquals(2f, state.config.animDuration)
-        typeAndEnter("2", "100")
+        typeAndEnter("2.0", "100")
         assertEquals(20f, state.config.animDuration)
-        type(shown(state.config.holdDuration), "7")
+        type(shown(state.config.holdDuration, 1), "7")
         assertEquals(7f, state.config.holdDuration)
         type("Church Presenter", "Ann")
         type("Software Engineer", "Elder")
         assertEquals("Ann" to "Elder", state.config.nameText to state.config.infoText)
         type(state.config.baseSize.toString(), "30")
-        type(shown(state.config.nameSize), "2")
-        type(shown(state.config.infoSize), "1.5")
-        type(shown(state.config.detailSize), "1.25")
+        type(shown(state.config.nameSize, 2), "2")
+        type(shown(state.config.infoSize, 2), "1.5")
+        type(shown(state.config.detailSize, 2), "1.25")
         assertEquals(30, state.config.baseSize)
         assertEquals(
             listOf(2f, 1.5f, 1.25f),
