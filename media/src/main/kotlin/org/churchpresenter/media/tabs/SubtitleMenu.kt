@@ -1,9 +1,9 @@
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.field.MenuDivider
 import org.churchpresenter.hosanna.composables.field.MenuHeader
 import org.churchpresenter.hosanna.composables.field.MenuItem
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -173,7 +173,7 @@ private fun RoutingHandle(index: Int, summary: String, open: Boolean, onToggle: 
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .testTag(subtitleShowOnTag(index))
-            .clickable(onClick = onToggle)
+            .buttonClick(onClick = onToggle)
             .padding(horizontal = 4.dp),
     ) {
         Text(
