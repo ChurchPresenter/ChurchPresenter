@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
@@ -222,8 +221,8 @@ private fun DictionaryDetailActionRow(
             Box(
                 modifier = Modifier
                     .height(32.dp)
-                    .keyboardFocusRing(AppShape(8.dp))
-                    .sunken(AppShape(8.dp), elevationPalette())
+                    .keyboardFocusRing(AppTheme.shapes.control)
+                    .sunken(AppTheme.shapes.control, elevationPalette())
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -283,7 +282,7 @@ private fun StrongsEntrySummary(
             color = numberColor,
         )
         Panel(
-            shape = AppShape(4.dp),
+            shape = AppTheme.shapes.tag,
             color = numberColor.copy(alpha = 0.12f),
         ) {
             Text(

@@ -31,7 +31,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -308,7 +307,7 @@ private fun DictionaryEntryRow(
     ) {
         // Number badge
         Panel(
-            shape = AppShape(4.dp),
+            shape = AppTheme.shapes.tag,
             color = numberColor.copy(alpha = 0.12f),
             modifier = Modifier.widthIn(min = 44.dp),
         ) {

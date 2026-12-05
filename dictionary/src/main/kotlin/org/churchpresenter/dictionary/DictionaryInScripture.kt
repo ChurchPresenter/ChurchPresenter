@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -193,7 +192,7 @@ private fun InterlinearVerseRow(
             .fillMaxWidth()
             .background(
                 color = AppTheme.colors.surfaceVariant.copy(alpha = 0.4f),
-                shape = AppShape(8.dp),
+                shape = AppTheme.shapes.control,
             )
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
