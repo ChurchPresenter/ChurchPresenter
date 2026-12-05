@@ -78,7 +78,6 @@ import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -233,21 +232,24 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
             label = stringResource(Res.string.canvas_clock_show_seconds),
         )
     }
-    TextStyleButtons(
-        bold = source.bold,
-        italic = source.italic,
-        underline = source.underline,
-        shadow = false,
-        onBoldChange = { onUpdate(source.copy(bold = it)) },
-        onItalicChange = { onUpdate(source.copy(italic = it)) },
-        onUnderlineChange = { onUpdate(source.copy(underline = it)) },
-        onShadowChange = {},
-        strikethrough = source.strikethrough,
-        onStrikethroughChange = { onUpdate(source.copy(strikethrough = it)) },
-        showShadow = false,
-        outline = source.outline,
-        onOutlineChange = { onUpdate(source.copy(outline = it)) },
+    val style = CanvasTextStyle(
+        source.bold,
+        source.italic,
+        source.underline,
+        source.strikethrough,
+        source.outline,
     )
+    CanvasTextStyleButtons(style) {
+        onUpdate(
+            source.copy(
+                bold = it.bold,
+                italic = it.italic,
+                underline = it.underline,
+                strikethrough = it.strikethrough,
+                outline = it.outline,
+            )
+        )
+    }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
         source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"

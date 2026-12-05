@@ -49,7 +49,6 @@ import androidx.compose.runtime.produceState
 import java.io.File
 import org.churchpresenter.bible.readTranslationTitle
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.previewLinesFrom
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
@@ -319,21 +318,24 @@ private fun BibleVerseStyle(
     )
     // The same four faces the Bible settings tab offers, and no shadow button: a canvas source
     // has no shadow to turn on.
-    TextStyleButtons(
-        bold = source.bold,
-        italic = source.italic,
-        underline = source.underline,
-        shadow = false,
-        onBoldChange = { onUpdate(source.copy(bold = it)) },
-        onItalicChange = { onUpdate(source.copy(italic = it)) },
-        onUnderlineChange = { onUpdate(source.copy(underline = it)) },
-        onShadowChange = {},
-        strikethrough = source.strikethrough,
-        onStrikethroughChange = { onUpdate(source.copy(strikethrough = it)) },
-        showShadow = false,
-        outline = source.outline,
-        onOutlineChange = { onUpdate(source.copy(outline = it)) },
+    val style = CanvasTextStyle(
+        source.bold,
+        source.italic,
+        source.underline,
+        source.strikethrough,
+        source.outline,
     )
+    CanvasTextStyleButtons(style) {
+        onUpdate(
+            source.copy(
+                bold = it.bold,
+                italic = it.italic,
+                underline = it.underline,
+                strikethrough = it.strikethrough,
+                outline = it.outline,
+            )
+        )
+    }
 }
 
 /** The reference line's face: size, colour and style. */
@@ -356,19 +358,22 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.canvas_bible_reference)
     )
-    TextStyleButtons(
-        bold = source.referenceBold,
-        italic = source.referenceItalic,
-        underline = source.referenceUnderline,
-        shadow = false,
-        onBoldChange = { onUpdate(source.copy(referenceBold = it)) },
-        onItalicChange = { onUpdate(source.copy(referenceItalic = it)) },
-        onUnderlineChange = { onUpdate(source.copy(referenceUnderline = it)) },
-        onShadowChange = {},
-        strikethrough = source.referenceStrikethrough,
-        onStrikethroughChange = { onUpdate(source.copy(referenceStrikethrough = it)) },
-        showShadow = false,
-        outline = source.referenceOutline,
-        onOutlineChange = { onUpdate(source.copy(referenceOutline = it)) },
+    val style = CanvasTextStyle(
+        source.referenceBold,
+        source.referenceItalic,
+        source.referenceUnderline,
+        source.referenceStrikethrough,
+        source.referenceOutline,
     )
+    CanvasTextStyleButtons(style) {
+        onUpdate(
+            source.copy(
+                referenceBold = it.bold,
+                referenceItalic = it.italic,
+                referenceUnderline = it.underline,
+                referenceStrikethrough = it.strikethrough,
+                referenceOutline = it.outline,
+            )
+        )
+    }
 }
