@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.theme.AppRadius
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.FlowRowScope
@@ -51,7 +52,7 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
             .drawBehind {
                 drawRoundRect(
                     color = dash,
-                    cornerRadius = CornerRadius(DEV_BOX_RADIUS.toPx()),
+                    cornerRadius = CornerRadius(AppRadius.DevBoxOutline.toPx()),
                     style = Stroke(
                         width = 1.dp.toPx(),
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_ON, DASH_OFF)),
@@ -81,7 +82,6 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
     }
 }
 
-private val DEV_BOX_RADIUS = 14.dp
 private const val DASH_ON = 5f
 private const val DASH_OFF = 4f
 

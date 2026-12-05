@@ -44,7 +44,8 @@ import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
 import org.churchpresenter.app.churchpresenter.tabs.TabSection
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.app.churchpresenter.tabs.getStringName
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.bottom
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
@@ -55,7 +56,7 @@ private val TAB_MENU_WIDTH = 220.dp
 
 /** The tab bar's bottom corners, matching the cards below it; the divider under it stops where they start. */
 private val TAB_BAR_CORNER_RADIUS = 14.dp
-private val TAB_BAR_SHAPE = AppShape(bottomStart = TAB_BAR_CORNER_RADIUS, bottomEnd = TAB_BAR_CORNER_RADIUS)
+private val TAB_BAR_SHAPE = DefaultAppShapes.feature.bottom()
 
 /** What the tab bar shows: the tabs, which one is showing, how they are labelled and which are hidden. */
 internal class TabBarState(

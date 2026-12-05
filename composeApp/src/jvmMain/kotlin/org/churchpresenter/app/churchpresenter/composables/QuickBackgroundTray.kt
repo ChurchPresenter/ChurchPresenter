@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.strings.generated.resources.quick_backgrounds
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
@@ -128,7 +127,7 @@ private fun TrayHeader(
             modifier = Modifier
                 .weight(1f)
                 .testTag(QUICK_BACKGROUND_HEADER_TAG)
-                .clip(AppShape(4.dp))
+                .clip(AppTheme.shapes.tag)
                 .clickable { onExpandedChange(!expanded) }
                 .padding(end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -169,7 +168,7 @@ private fun TrayHeader(
                     modifier = Modifier
                         .testTag(QUICK_BACKGROUND_RESET_TAG)
                         .size(18.dp)
-                        .clip(AppShape(4.dp))
+                        .clip(AppTheme.shapes.tag)
                         .clickable { onPick(null) },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -255,13 +254,13 @@ private fun QuickBackgroundTile(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(tileAspect)
-                    .clip(AppShape(7.dp))
+                    .clip(AppTheme.shapes.tile)
                     .clickable(onClick = onPick)
                     .border(
                         width = 2.dp,
                         color = if (active) AppTheme.colors.primary
                         else AppTheme.colors.outlineVariant,
-                        shape = AppShape(7.dp),
+                        shape = AppTheme.shapes.tile,
                     ),
             ) {
                 SongBackgroundFill(entry.background, Modifier.fillMaxSize(), stills = true)
@@ -288,12 +287,12 @@ private fun MiniSwatch(entry: QuickBackground, slot: Int, active: Boolean, onPic
         Box(
             modifier = Modifier
                 .size(15.dp)
-                .clip(AppShape(4.dp))
+                .clip(AppTheme.shapes.tag)
                 .clickable(onClick = onPick)
                 .border(
                     width = 1.5.dp,
                     color = if (active) AppTheme.colors.primary else Color.Transparent,
-                    shape = AppShape(4.dp),
+                    shape = AppTheme.shapes.tag,
                 ),
         ) {
             SongBackgroundFill(entry.background, Modifier.fillMaxSize())
@@ -312,7 +311,7 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
     if (slot > QUICK_BACKGROUND_SLOTS) return
     Box(
         modifier = modifier
-            .clip(AppShape(3.dp))
+            .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.scrim.copy(alpha = SLOT_SCRIM_ALPHA))
             .padding(horizontal = 3.dp, vertical = 1.dp),
     ) {
