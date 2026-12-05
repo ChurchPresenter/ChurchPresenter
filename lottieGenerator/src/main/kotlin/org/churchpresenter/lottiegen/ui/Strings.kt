@@ -110,7 +110,10 @@ object Strings {
     val generating: String get() = bundle.getString("generating")
     val previewLabel: String get() = bundle.getString("preview_label")
     val previewSeek: String get() = bundle.getString("preview_seek")
-    val colorOpacityOf: String get() = bundle.getString("color_opacity_of")
+    val colorFieldNone: String get() = bundle.getString("color_field_none")
+    val colorFieldTheme: String get() = bundle.getString("color_field_theme")
+    val colorFieldRecent: String get() = bundle.getString("color_field_recent")
+    val colorFieldInvalid: String get() = bundle.getString("color_field_invalid")
     val noPresets: String get() = bundle.getString("no_presets")
 
     // Animation style names

@@ -1,28 +1,14 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import androidx.compose.ui.graphics.Color
 import org.churchpresenter.lottiegen.band.BandColorRole
 import org.churchpresenter.lottiegen.band.BandStyle
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.ui.Strings
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
-/** The plain functions behind the Band pane's rows: hex handling and the colour-role plumbing. */
+/** The plain functions behind the Band pane's rows: the color-role plumbing. */
 class BandChromeHelpersTest {
-
-    @Test
-    fun `a hex is accepted once it is six digits, with or without its hash, and upper-cased`() {
-        assertEquals("#1A2B3C", normalizeHex("1a2b3c"))
-        assertEquals("#1A2B3C", normalizeHex(" #1a2b3c "))
-        assertNull(normalizeHex("#1a2b3"), "five digits is still being typed")
-        assertNull(normalizeHex("#1a2b3cd"))
-        assertNull(normalizeHex("#12345g"), "not hex")
-        assertNull(normalizeHex(""))
-        assertEquals(Color(0xFF1A2B3C), parseBandHex("1a2b3c"))
-        assertNull(parseBandHex("nope"))
-    }
 
     @Test
     fun `the roles a style paints are listed in the pane's order, with the labels the file names them by`() {

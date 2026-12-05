@@ -2,7 +2,6 @@
 
 package org.churchpresenter.lottiegen.ui.components
 
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
@@ -12,14 +11,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.Hosted
-import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.click
 import org.churchpresenter.lottiegen.ui.clickDescription
 import org.churchpresenter.lottiegen.ui.hasNode
@@ -31,70 +27,9 @@ import org.churchpresenter.lottiegen.ui.typeLast
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class ComponentsTest {
-
-    @Test
-    fun `the colour picker converts every hue sextant and confirms what was typed`() =
-        runDesktopComposeUiTest(800, 900) {
-        var picked = ""
-        var open by mutableStateOf(true)
-        showDark(800.dp, 900.dp) {
-            if (open) {
-                Hosted(picked, { picked = it; open = false }) { _, set ->
-                    ColorPickerDialog("#00FF00", { open = false }, set)
-                }
-            }
-        }
-        var current = "#00FF00"
-        for (hex in listOf("#FFFF00", "#00FFFF", "#0000FF", "#FF00FF", "#FF0000", "#808080", "#000000")) {
-            typeLast(current, hex)
-            current = hex
-        }
-        typeLast(current, "zz")
-        typeLast("zz", "#")
-        typeLast("#", "#123456")
-        click(Strings.ok)
-        assertEquals("#123456", picked)
-        assertFalse(open)
-    }
-
-    @Test
-    fun `the picker's panel and hue bar pick by pointer, and a recent colour is offered back`() =
-        runDesktopComposeUiTest(800, 900) {
-            var picked = ""
-            var open by mutableStateOf(true)
-            showDark(800.dp, 900.dp) {
-                if (open) ColorPickerDialog("#FF0000", { open = false }, { picked = it })
-            }
-            tapBelow(Strings.chooseColor, 120.dp, 0.5f)
-            node(Strings.chooseColor).performTouchInput {
-                val touch = this
-                touch.swipe(Offset(width * 0.2f, height + 40.dp.toPx()), Offset(width * 0.8f, height + 200.dp.toPx()))
-            }
-            settle()
-            node(Strings.chooseColor).performTouchInput {
-                val touch = this
-                val y = height + (14 + 260 + 14 + 12).dp.toPx()
-                touch.click(Offset(width * 0.6f, y))
-                touch.swipe(Offset(width * 0.1f, y), Offset(width * 0.9f, y))
-            }
-            settle()
-            val typed = onAllNodes(hasSetTextAction()).onFirst().fetchSemanticsNode()
-                .config[SemanticsProperties.EditableText].text
-            assertNotEquals("#FF0000", typed)
-            click(Strings.ok)
-            assertEquals(typed, picked)
-
-            open = true
-            settle()
-            assertTrue(hasNode(Strings.recent))
-            tapBelow(Strings.recent, 14.dp, 0.02f)
-            click(Strings.cancelBtn)
-            assertFalse(open)
-        }
 
     @Test
     fun `a stepped slider snaps, a disabled one ignores the pointer`() = runDesktopComposeUiTest(600, 300) {

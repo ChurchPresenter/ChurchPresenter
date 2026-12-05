@@ -1,10 +1,11 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.lottiegen.ui.components.colorHex
+import org.churchpresenter.lottiegen.ui.components.hexColor
+import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
+import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.selection.Checkbox
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +18,6 @@ import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.band.LocalBandColorField
-import org.churchpresenter.lottiegen.ui.components.ColorPickerDialog
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.theme.AppTheme
 
@@ -41,9 +39,6 @@ import org.churchpresenter.theme.AppTheme
  * v2 reference — flat, thin, captioned — over the shared palette so the light theme follows.
  */
 
-private const val HEX_LENGTH = 6
-private const val HEX_RADIX = 16
-private const val OPAQUE = 0xFF000000
 private const val CAPTION_TRACKING = 0.1f
 internal val FIELD_SHAPE = DefaultAppShapes.tile
 internal val CARD_SHAPE = DefaultAppShapes.row
@@ -151,56 +146,19 @@ internal fun HexField(label: String, color: String, onColorChange: (String) -> U
     LocalBandColorField.current(label, color, onColorChange, modifier.width(HEX_FIELD_WIDTH))
 }
 
-/**
- * The generator's own colour field, for the standalone window: the caption, the hex typed in
- * place and its swatch on the right, which opens the tool's picker. The text is handed on only
- * once it is six hex digits, so a half-typed value never reaches the file.
- */
+/** The generator's own color field, for the standalone window, where no host lends one. */
 @Composable
 internal fun OwnColorField(label: String, color: String, onColorChange: (String) -> Unit, modifier: Modifier) {
-    var text by remember(color) { mutableStateOf(color) }
-    var showPicker by remember { mutableStateOf(false) }
-    if (showPicker) {
-        ColorPickerDialog(
-            initialHex = color,
-            onDismiss = { showPicker = false },
-            onColorSelected = { onColorChange(it) },
-        )
-    }
-    TextField(
-        value = text,
-        onValueChange = { typed ->
-            text = typed
-            normalizeHex(typed)?.let(onColorChange)
-        },
+    ColorField(
+        color = hexColor(color),
+        onColorChange = { picked -> picked?.let { onColorChange(colorHex(it)) } },
         label = label,
+        labels = colorFieldLabels(),
         modifier = modifier,
-        trailing = {
-            Box(
-                Modifier
-                    .size(14.dp)
-                    .clip(AppTheme.shapes.badge)
-                    .background(parseBandHex(color) ?: Color.Transparent)
-                    .border(1.dp, Tokens.BorderHover, AppTheme.shapes.badge)
-                    .clickable { showPicker = true },
-            )
-        },
     )
 }
 
 internal val HEX_FIELD_WIDTH = 128.dp
-
-/** `#RRGGBB`, upper-cased, from anything six hex digits long with or without its hash; else null. */
-internal fun normalizeHex(typed: String): String? {
-    val digits = typed.trim().removePrefix("#")
-    if (digits.length != HEX_LENGTH || digits.any { it.digitToIntOrNull(HEX_RADIX) == null }) return null
-    return "#" + digits.uppercase()
-}
-
-internal fun parseBandHex(hex: String): Color? {
-    val digits = normalizeHex(hex)?.removePrefix("#") ?: return null
-    return Color(digits.toLong(HEX_RADIX) or OPAQUE)
-}
 
 /** A check with its label, the full width of the pane. */
 @Composable

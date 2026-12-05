@@ -243,25 +243,50 @@ internal fun ColorsSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
     // ═══ Colors ═══
     CollapsibleSection(Strings.sectionColors, initiallyExpanded = true) {
+        // Two to a line: the panel has room, and six stacked fields push the themes out of sight.
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            ColorPickerRow(Strings.colorNameText, cfg.nameColor, cfg.nameColorAlpha,
-                { viewModel.updateConfig { c -> c.copy(nameColor = it) } },
-                { viewModel.updateConfig { c -> c.copy(nameColorAlpha = it) } })
-            ColorPickerRow(Strings.colorInfoText, cfg.infoColor, cfg.infoColorAlpha,
-                { viewModel.updateConfig { c -> c.copy(infoColor = it) } },
-                { viewModel.updateConfig { c -> c.copy(infoColorAlpha = it) } })
-            ColorPickerRow(Strings.colorDetailText, cfg.detailColor, cfg.detailColorAlpha,
-                { viewModel.updateConfig { c -> c.copy(detailColor = it) } },
-                { viewModel.updateConfig { c -> c.copy(detailColorAlpha = it) } })
-            ColorPickerRow(Strings.colorAccent, cfg.accentColor, cfg.accentColorAlpha,
-                { viewModel.updateConfig { c -> c.copy(accentColor = it) } },
-                { viewModel.updateConfig { c -> c.copy(accentColorAlpha = it) } })
-            ColorPickerRow(Strings.colorBackground, cfg.bgColor, cfg.bgColorAlpha,
-                { viewModel.updateConfig { c -> c.copy(bgColor = it) } },
-                { viewModel.updateConfig { c -> c.copy(bgColorAlpha = it) } })
-            ColorPickerRow(Strings.colorBorder, cfg.borderColor, cfg.borderColorAlpha,
-                { viewModel.updateConfig { c -> c.copy(borderColor = it) } },
-                { viewModel.updateConfig { c -> c.copy(borderColorAlpha = it) } })
+            FieldRow {
+                ColorPickerRow(
+                    Strings.colorNameText, cfg.nameColor, cfg.nameColorAlpha,
+                    { viewModel.updateConfig { c -> c.copy(nameColor = it) } },
+                    { viewModel.updateConfig { c -> c.copy(nameColorAlpha = it) } },
+                    modifier = Modifier.weight(1f),
+                )
+                ColorPickerRow(
+                    Strings.colorInfoText, cfg.infoColor, cfg.infoColorAlpha,
+                    { viewModel.updateConfig { c -> c.copy(infoColor = it) } },
+                    { viewModel.updateConfig { c -> c.copy(infoColorAlpha = it) } },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            FieldRow {
+                ColorPickerRow(
+                    Strings.colorDetailText, cfg.detailColor, cfg.detailColorAlpha,
+                    { viewModel.updateConfig { c -> c.copy(detailColor = it) } },
+                    { viewModel.updateConfig { c -> c.copy(detailColorAlpha = it) } },
+                    modifier = Modifier.weight(1f),
+                )
+                ColorPickerRow(
+                    Strings.colorAccent, cfg.accentColor, cfg.accentColorAlpha,
+                    { viewModel.updateConfig { c -> c.copy(accentColor = it) } },
+                    { viewModel.updateConfig { c -> c.copy(accentColorAlpha = it) } },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            FieldRow {
+                ColorPickerRow(
+                    Strings.colorBackground, cfg.bgColor, cfg.bgColorAlpha,
+                    { viewModel.updateConfig { c -> c.copy(bgColor = it) } },
+                    { viewModel.updateConfig { c -> c.copy(bgColorAlpha = it) } },
+                    modifier = Modifier.weight(1f),
+                )
+                ColorPickerRow(
+                    Strings.colorBorder, cfg.borderColor, cfg.borderColorAlpha,
+                    { viewModel.updateConfig { c -> c.copy(borderColor = it) } },
+                    { viewModel.updateConfig { c -> c.copy(borderColorAlpha = it) } },
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
 
         StandardButton(
