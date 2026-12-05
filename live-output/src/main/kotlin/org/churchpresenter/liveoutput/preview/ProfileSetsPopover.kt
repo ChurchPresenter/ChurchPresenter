@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Box
@@ -190,17 +192,15 @@ private fun SetRow(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.profile_sets_rename),
             onClick = onRename,
-            iconSize = 13.dp,
-            buttonSize = 26.dp,
-            iconTint = AppTheme.colors.onSurfaceVariant,
+            size = FlatIconButtonSize.Compact,
+            tone = IconTone.Quiet,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_delete),
             text = stringResource(Res.string.profile_sets_delete),
             onClick = onDelete,
-            iconSize = 13.dp,
-            buttonSize = 26.dp,
-            iconTint = AppTheme.colors.onSurfaceVariant,
+            size = FlatIconButtonSize.Compact,
+            tone = IconTone.Quiet,
         )
     }
 }

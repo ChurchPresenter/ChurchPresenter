@@ -2,6 +2,7 @@
 
 package org.churchpresenter.sharedui.screenshot
 
+import org.churchpresenter.hosanna.composables.model.IconTone
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -155,7 +156,7 @@ class TabControlsScreenshotTest {
             painter = painterResource(Res.drawable.ic_refresh),
             text = "Refresh",
             onClick = {},
-            iconTint = MaterialTheme.colorScheme.primary,
+            tone = IconTone.Accent,
         )
     }
 

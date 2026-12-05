@@ -1,5 +1,7 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -249,7 +250,7 @@ private fun ClientRowLine(
                 modifier = Modifier.weight(1f),
                 placeholder = stringResource(Res.string.client_label_placeholder),
             )
-            RowIconButton(Icons.Filled.Check, stringResource(Res.string.save), AppTheme.colors.primary) {
+            RowIconButton(Icons.Filled.Check, stringResource(Res.string.save), IconTone.Accent) {
                 onSetLabel(editText)
                 editing = false
             }
@@ -266,12 +267,8 @@ private fun ClientRowLine(
             ClientIdentity(clientId, label, isInstanceLinkFollower, modifier = Modifier.weight(1f))
             if (permissions != null) {
                 PermissionsSummary(permissions)
-                val tint = if (showPermissions) {
-                    AppTheme.colors.primary
-                } else {
-                    AppTheme.colors.onSurfaceVariant
-                }
-                RowIconButton(Icons.Outlined.Tune, stringResource(Res.string.remote_client_permissions), tint) {
+                val tone = if (showPermissions) IconTone.Accent else IconTone.Quiet
+                RowIconButton(Icons.Outlined.Tune, stringResource(Res.string.remote_client_permissions), tone) {
                     onTogglePermissions()
                 }
             }
@@ -289,16 +286,15 @@ private fun ClientRowLine(
 private fun RowIconButton(
     icon: ImageVector,
     name: String,
-    tint: Color = AppTheme.colors.onSurfaceVariant,
+    tone: IconTone = IconTone.Quiet,
     onClick: () -> Unit,
 ) {
     TooltipIconButton(
         painter = rememberVectorPainter(icon),
         text = name,
         onClick = onClick,
-        iconSize = 16.dp,
-        buttonSize = 30.dp,
-        iconTint = tint,
+        size = FlatIconButtonSize.Panel,
+        tone = tone,
     )
 }
 

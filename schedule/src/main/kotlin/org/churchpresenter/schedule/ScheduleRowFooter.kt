@@ -1,5 +1,7 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -162,9 +164,8 @@ private fun ScheduleRowNoteEditor(
                 onCommit(noteText)
                 onClose()
             },
-            buttonSize = 32.dp,
-            iconSize = 15.dp,
-            iconTint = AppTheme.colors.primary
+            size = FlatIconButtonSize.Row,
+            tone = IconTone.Accent,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_close),
@@ -174,9 +175,8 @@ private fun ScheduleRowNoteEditor(
                 onCommit("")
             },
             modifier = Modifier.padding(end = 4.dp),
-            buttonSize = 32.dp,
-            iconSize = 15.dp,
-            iconTint = AppTheme.colors.error
+            size = FlatIconButtonSize.Row,
+            tone = IconTone.Critical,
         )
     }
 }

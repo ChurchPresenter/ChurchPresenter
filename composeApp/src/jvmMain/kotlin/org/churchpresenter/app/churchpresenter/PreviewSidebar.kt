@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -342,20 +343,15 @@ internal fun SidebarButtons(
             painter = rememberVectorPainter(Icons.Default.Monitor),
             text = stringResource(Res.string.tooltip_toggle_displays),
             onClick = { presenterManager.togglePresenterWindow() },
-            buttonSize = 36.dp,
             modifier = Modifier.guideTarget(GuideTargets.TOGGLE_OUTPUTS),
-            iconTint = if (presenterManager.showPresenterWindow.value)
-                AppTheme.colors.primary
-            else
-                AppTheme.colors.onSurface.copy(alpha = 0.38f)
+            tone = if (presenterManager.showPresenterWindow.value) IconTone.Accent else IconTone.Dimmed,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.tooltip_clear_display),
             onClick = onClearDisplay,
-            buttonSize = 36.dp,
             modifier = Modifier.guideTarget(GuideTargets.CLEAR_OUTPUT),
-            iconTint = AppTheme.colors.error
+            tone = IconTone.Critical,
         )
         PreviewSettingsButton(appSettings.projectionSettings, onEditPreviewLayout) { updated ->
             onSettingsChange { s -> s.copy(projectionSettings = updated) }

@@ -1,16 +1,15 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_copy
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
 
 /**
  * Copies [url] to the clipboard, shown beside a button that opens the same address.
@@ -29,16 +28,14 @@ fun CopyLinkIconButton(
     url: String,
     onCopy: (String) -> Unit,
     modifier: Modifier = Modifier,
-    buttonSize: Dp = 28.dp,
-    iconSize: Dp = 15.dp
+    size: FlatIconButtonSize = FlatIconButtonSize.Header,
 ) {
     TooltipIconButton(
         painter = painterResource(IconRes.drawable.ic_copy),
         text = stringResource(Res.string.tooltip_copy_link),
         onClick = { onCopy(url) },
         modifier = modifier,
-        iconSize = iconSize,
-        buttonSize = buttonSize,
-        iconTint = AppTheme.colors.onSurfaceVariant
+        size = size,
+        tone = IconTone.Quiet,
     )
 }

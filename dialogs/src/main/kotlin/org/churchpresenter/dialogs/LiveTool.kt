@@ -1,5 +1,7 @@
 package org.churchpresenter.dialogs
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
@@ -99,9 +101,8 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.close),
             onClick = onClose,
-            iconSize = 15.dp,
-            buttonSize = 30.dp,
-            iconTint = AppTheme.colors.onSurfaceVariant,
+            size = FlatIconButtonSize.Panel,
+            tone = IconTone.Quiet,
         )
     }
 }

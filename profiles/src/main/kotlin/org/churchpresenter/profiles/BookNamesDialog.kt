@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -182,8 +183,7 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.close),
             onClick = onClose,
-            iconSize = 14.dp,
-            buttonSize = 28.dp,
+            size = FlatIconButtonSize.Header,
         )
     }
 }

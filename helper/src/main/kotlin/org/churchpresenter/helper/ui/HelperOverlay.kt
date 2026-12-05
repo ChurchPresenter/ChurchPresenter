@@ -1,5 +1,6 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
@@ -359,16 +360,14 @@ private fun PanelHeader(
             painter = rememberVectorPainter(Icons.Filled.VisibilityOff),
             text = stringResource(Res.string.helper_hide),
             onClick = onHide,
-            iconSize = 17.dp,
-            buttonSize = 30.dp,
+            size = FlatIconButtonSize.Panel,
             modifier = Modifier.testTag("helper.hide"),
         )
         TooltipIconButton(
             painter = rememberVectorPainter(Icons.Filled.Close),
             text = stringResource(Res.string.helper_close_bubble),
             onClick = onClose,
-            iconSize = 15.dp,
-            buttonSize = 30.dp,
+            size = FlatIconButtonSize.Panel,
             modifier = Modifier.testTag("helper.close"),
         )
     }
@@ -383,8 +382,7 @@ private fun HeaderMenu(canClear: Boolean, onClear: () -> Unit, onShareChat: (() 
             painter = rememberVectorPainter(Icons.Filled.MoreVert),
             text = stringResource(Res.string.helper_more),
             onClick = { expanded = true },
-            iconSize = 17.dp,
-            buttonSize = 30.dp,
+            size = FlatIconButtonSize.Panel,
             modifier = Modifier.testTag("helper.menu"),
         )
         Menu(

@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -187,8 +188,7 @@ private fun BookRow(
                     if (fileName != null) Res.string.book_names_use_file_name else Res.string.book_names_use_default,
                 ),
                 onClick = { onEdit("") },
-                iconSize = 13.dp,
-                buttonSize = RESET_SIZE,
+                size = FlatIconButtonSize.Tiny,
             )
         } else {
             Spacer(Modifier.size(RESET_SIZE))

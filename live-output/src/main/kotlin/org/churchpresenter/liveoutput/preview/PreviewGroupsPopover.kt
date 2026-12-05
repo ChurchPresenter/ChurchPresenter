@@ -1,5 +1,7 @@
 package org.churchpresenter.liveoutput.preview
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -186,9 +188,8 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.preview_layout_rename),
             onClick = { focus.requestFocus() },
-            iconSize = 13.dp,
-            buttonSize = 26.dp,
-            iconTint = AppTheme.colors.onSurfaceVariant,
+            size = FlatIconButtonSize.Compact,
+            tone = IconTone.Quiet,
         )
         TooltipIconButton(
             painter = painterResource(IconRes.drawable.ic_delete),
@@ -197,9 +198,8 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
                 val rest = proj.previewLayouts.filterNot { it.id == active.id }
                 onChange(proj.copy(previewLayouts = rest, activePreviewLayout = rest.firstOrNull()?.id.orEmpty()))
             },
-            iconSize = 13.dp,
-            buttonSize = 26.dp,
-            iconTint = AppTheme.colors.onSurfaceVariant,
+            size = FlatIconButtonSize.Compact,
+            tone = IconTone.Quiet,
         )
     }
     if (active == null) {
@@ -243,9 +243,8 @@ private fun OtherLayouts(proj: ProjectionSettings, onChange: (ProjectionSettings
                 onClick = {
                     onChange(proj.copy(previewLayouts = proj.previewLayouts.filterNot { it.id == layout.id }))
                 },
-                iconSize = 13.dp,
-                buttonSize = 26.dp,
-                iconTint = AppTheme.colors.onSurfaceVariant,
+                size = FlatIconButtonSize.Compact,
+                tone = IconTone.Quiet,
             )
         }
     }

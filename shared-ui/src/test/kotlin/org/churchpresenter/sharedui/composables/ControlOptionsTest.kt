@@ -1,12 +1,13 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -52,14 +53,14 @@ class ControlOptionsTest {
     }
 
     @Test
-    fun `a tooltip icon button takes every size, tint and color option`() = runComposeUiTest {
+    fun `a tooltip icon button takes a size and a tone`() = runComposeUiTest {
         var clicks = 0
         setContent {
             MaterialTheme {
                 TooltipIconButton(
                     painter = ColorPainter(Color.Blue), text = "Refresh", onClick = { clicks++ },
-                    modifier = Modifier, enabled = true, iconSize = 18.dp, buttonSize = 30.dp,
-                    iconTint = Color.Green, colors = IconButtonDefaults.iconButtonColors(),
+                    modifier = Modifier, enabled = true, size = FlatIconButtonSize.Panel,
+                    tone = IconTone.Success,
                 )
             }
         }

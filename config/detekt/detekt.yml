@@ -251,6 +251,3 @@ theme-tokens:
       - '**/helper/ui/GuideSpotlightHost.kt'
       - '**/churchpresenter/SplashWindow.kt'
       - '**/dialogs/KonamiEasterEggDialog.kt'
-      # Material still used for want of a component: IconButtonDefaults.
-      - '**/canvas/CanvasCenterPanel.kt'
-      - '**/sharedui/composables/TooltipIconButton.kt'
