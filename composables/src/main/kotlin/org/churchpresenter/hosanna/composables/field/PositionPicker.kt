@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -174,6 +175,8 @@ private fun PositionCell(
     }
     Box(
         modifier = modifier
+            // The grid is the one Tab stop and the arrows move within it, so a cell takes no focus.
+            .focusProperties { canFocus = false }
             .selectable(selected, source, null, enabled, Role.RadioButton, onClick)
             .semantics { contentDescription = name }
             .padding(metrics.inset)
