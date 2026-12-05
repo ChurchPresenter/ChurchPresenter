@@ -1,8 +1,8 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -182,7 +182,7 @@ private fun ServiceChip(
             horizontalArrangement = Arrangement.spacedBy(9.dp),
             modifier = Modifier
                 .fillMaxHeight()
-                .clickable(onClick = onClick)
+                .chipClick(onClick = onClick)
                 .padding(start = 11.dp, end = 8.dp),
         ) {
             Box(

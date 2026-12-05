@@ -1,5 +1,6 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -290,7 +291,7 @@ private fun RunRow(
                 color = if (dragging) scheme.primary else scheme.outlineVariant.copy(alpha = ROW_ALPHA),
                 shape = CalendarMetrics.rowRadius,
             )
-            .clickable(onClick = onChange)
+            .rowClick(onClick = onChange)
             .padding(horizontal = 9.dp, vertical = 8.dp),
     ) {
         DragGrip(reorder = reorder, key = item.id)
