@@ -78,7 +78,6 @@ import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertyIntField
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.mode
@@ -261,16 +260,12 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
         stringResource(Res.string.canvas_text_curve),
         source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
     ) { v -> onUpdate(source.copy(curve = v)) }
-    // Half a row: a font size is three digits, and the panel is a narrow column.
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PropertyIntField(
-            stringResource(Res.string.canvas_clock_font_size),
-            source.fontSize,
-            MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
-        ) { onUpdate(source.copy(fontSize = it)) }
-        Spacer(Modifier.weight(1f))
-    }
+    PropertyIntField(
+        stringResource(Res.string.canvas_clock_font_size),
+        source.fontSize,
+        MIN_FONT_SIZE..MAX_FONT_SIZE,
+        Modifier.fillMaxWidth()
+    ) { onUpdate(source.copy(fontSize = it)) }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),

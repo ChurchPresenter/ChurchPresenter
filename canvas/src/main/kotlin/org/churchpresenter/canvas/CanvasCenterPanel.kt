@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -412,6 +413,9 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
                 appSettings = appSettings,
                 cameraHost = cameraHost,
                 layouts = sceneViewModel.layoutsFor(selectedSource.id),
+                canvasSize = sceneViewModel.currentScene
+                    ?.let { IntSize(it.canvasWidth, it.canvasHeight) }
+                    ?: IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
                 onSourceUpdate = { updatedSource ->
                     sceneViewModel.updateSource(updatedSource.id) { updatedSource }
                 }

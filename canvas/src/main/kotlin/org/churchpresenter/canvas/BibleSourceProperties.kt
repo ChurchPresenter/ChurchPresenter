@@ -3,8 +3,6 @@ package org.churchpresenter.canvas
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -58,7 +56,6 @@ import org.churchpresenter.bible.readTranslationTitle
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
-import org.churchpresenter.sharedui.composables.PropertyIntField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
 import org.churchpresenter.sharedui.composables.previewLinesFrom
@@ -225,29 +222,21 @@ private fun BibleVersePicker(
                 )
             }
             if (verses.isNotEmpty()) {
-                TextField(
-                    value = startVerse.toString(),
-                    onValueChange = { v ->
-                        v.toIntOrNull()?.let { sv ->
-                            startVerse = sv.coerceIn(1, verses.size)
-                            if (endVerse < startVerse) endVerse = startVerse
-                        }
-                    },
-                    label = stringResource(Res.string.canvas_bible_start_verse),
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                )
-                TextField(
-                    value = endVerse.toString(),
-                    onValueChange = { v ->
-                        v.toIntOrNull()?.let { ev ->
-                            endVerse = ev.coerceIn(startVerse, verses.size)
-                        }
-                    },
-                    label = stringResource(Res.string.canvas_bible_end_verse),
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                )
+                PropertyIntField(
+                    stringResource(Res.string.canvas_bible_start_verse),
+                    startVerse,
+                    1..verses.size,
+                    Modifier.weight(1f),
+                ) { sv ->
+                    startVerse = sv
+                    if (endVerse < startVerse) endVerse = startVerse
+                }
+                PropertyIntField(
+                    stringResource(Res.string.canvas_bible_end_verse),
+                    endVerse,
+                    startVerse..verses.size,
+                    Modifier.weight(1f),
+                ) { endVerse = it }
             }
         }
 
