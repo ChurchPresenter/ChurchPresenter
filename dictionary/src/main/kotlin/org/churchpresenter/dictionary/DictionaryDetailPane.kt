@@ -1,10 +1,8 @@
 package org.churchpresenter.dictionary
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,21 +48,25 @@ import org.churchpresenter.strings.generated.resources.dictionary_back
 import org.churchpresenter.strings.generated.resources.dictionary_forward
 import org.churchpresenter.strings.generated.resources.dictionary_switch_language
 import org.churchpresenter.icons.generated.resources.ic_redo
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.strings.generated.resources.dictionary_kjv_usage
 import org.churchpresenter.strings.generated.resources.dictionary_pronunciation
 import org.churchpresenter.strings.generated.resources.dictionary_transliteration
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -201,59 +203,57 @@ private fun DictionaryDetailActionRow(
         verticalArrangement = Arrangement.spacedBy(6.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        ActionIconButton(
-            onClick = onGoBack,
-            enabled = canGoBack,
-            tooltipText = backStr,
-            painter = painterResource(IconRes.drawable.ic_undo),
-            containerColor = AppTheme.colors.surfaceVariant,
-            contentColor = AppTheme.colors.onSurfaceVariant
-        )
-        ActionIconButton(
-            onClick = onGoForward,
-            enabled = canGoForward,
-            tooltipText = forwardStr,
-            painter = painterResource(IconRes.drawable.ic_redo),
-            containerColor = AppTheme.colors.surfaceVariant,
-            contentColor = AppTheme.colors.onSurfaceVariant
-        )
+        Tooltip(text = backStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_undo),
+                contentDescription = backStr,
+                onClick = onGoBack,
+                enabled = canGoBack,
+                intent = ButtonIntent.Neutral,
+            )
+        }
+        Tooltip(text = forwardStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_redo),
+                contentDescription = forwardStr,
+                onClick = onGoForward,
+                enabled = canGoForward,
+                intent = ButtonIntent.Neutral,
+            )
+        }
         Tooltip(text = switchLangStr) {
-            Box(
-                modifier = Modifier
-                    .height(32.dp)
-                    .keyboardFocusRing(AppTheme.shapes.control)
-                    .sunken(AppTheme.shapes.control, elevationPalette())
-                    .buttonClick(
-                        interactionSource = remember { MutableInteractionSource() },
-                        wash = false,
-                        onClick = onToggleDictLanguage,
-                    )
-                    .padding(horizontal = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = if (dictLanguage == "en") "EN" else "RU",
-                    style = AppTheme.typography.captionStrong,
-                    color = AppTheme.colors.onSurfaceVariant,
-                )
-            }
+            StandardButton(
+                text = if (dictLanguage == "en") "EN" else "RU",
+                onClick = onToggleDictLanguage,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         if (onAddToSchedule != null) {
-            AddToScheduleButton(
-                onClick = { entry?.let { onAddToSchedule(it) } },
-                enabled = entry != null,
-                tooltipText = addScheduleStr
-            )
+            Tooltip(text = addScheduleStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = addScheduleStr,
+                    onClick = { entry?.let { onAddToSchedule(it) } },
+                    enabled = entry != null,
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
         // Go Live stays last, as it does on every other tab: it is the button the operator
         // reaches for under pressure, so it keeps the same end of the row everywhere.
         if (onGoLive != null) {
-            GoLiveButton(
-                onClick = { entry?.let { onGoLive(it) } },
-                enabled = entry != null,
-                tooltipText = goLiveStr,
-                showsShortcut = true,
-            )
+            val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
+            Tooltip(text = goLiveStr, shortcut = goLiveKey) {
+                IconButton(
+                    icon = Icons.Default.Tv,
+                    contentDescription = goLiveStr,
+                    onClick = { entry?.let { onGoLive(it) } },
+                    enabled = entry != null,
+                    hierarchy = ButtonHierarchy.Primary,
+                )
+            }
         }
     }
 }
