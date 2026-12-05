@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
-import androidx.compose.foundation.clickable
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.GuidedControl
 import org.churchpresenter.lottiegen.NoControlTag
@@ -374,7 +374,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         } else {
             viewModel.presets.forEachIndexed { i, preset ->
                 Row(
-                    modifier = Modifier.fillMaxWidth().clickable { viewModel.loadPreset(i) },
+                    modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadPreset(i) },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {

@@ -1,9 +1,9 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -102,7 +102,7 @@ private fun TemplateRow(
             .height(thumbHeight + TEMPLATE_ROW_PADDING * 2)
             .clip(FIELD_SHAPE)
             .background(menuRowBackground(selected))
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(horizontal = 7.dp, vertical = TEMPLATE_ROW_PADDING),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),

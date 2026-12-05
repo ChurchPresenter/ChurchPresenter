@@ -1,9 +1,9 @@
 package org.churchpresenter.lottiegen.editor.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -123,7 +123,7 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
                 else AppTheme.colors.surface,
                 AppTheme.shapes.tag
             )
-            .clickable { state.selectElement(if (selected) null else element.id) }
+            .rowClick { state.selectElement(if (selected) null else element.id) }
             .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

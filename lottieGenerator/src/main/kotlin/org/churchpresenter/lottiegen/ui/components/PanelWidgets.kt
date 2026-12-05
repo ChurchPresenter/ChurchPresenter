@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.ui.components
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -71,7 +71,7 @@ fun LottieCheckbox(
     val palette = elevationPalette()
     val boxShape = AppTheme.shapes.swatch
     Row(
-        modifier = modifier.clickable { onCheckedChange(!checked) },
+        modifier = modifier.toggleRowClick { onCheckedChange(!checked) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
     ) {

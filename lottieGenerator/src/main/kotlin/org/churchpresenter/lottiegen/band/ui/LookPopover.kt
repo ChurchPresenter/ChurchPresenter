@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -121,7 +121,7 @@ internal fun LookPopover(
                     Icon(
                         Icons.Default.Close, contentDescription = Strings.bandImageClear, tint = Tokens.LabelText,
                         modifier = Modifier.size(20.dp).clip(AppTheme.shapes.chip)
-                            .clickable { viewModel.clearBandImage(role) }.padding(5.dp),
+                            .iconClick { viewModel.clearBandImage(role) }.padding(5.dp),
                     )
                 }
             }
@@ -170,7 +170,7 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
             Icons.Default.RestartAlt, contentDescription = Strings.bandLookReset,
             tint = if (isDefault) Tokens.HintText else Tokens.LabelText,
             modifier = Modifier.size(18.dp).clip(AppTheme.shapes.chip)
-                .clickable(enabled = !isDefault) {
+                .iconClick(enabled = !isDefault) {
                     update {
                         it.copy(
                             offsetXPercent = 0, offsetYPercent = 0,

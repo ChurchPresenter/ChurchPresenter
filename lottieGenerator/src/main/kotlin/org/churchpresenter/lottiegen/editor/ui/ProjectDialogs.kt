@@ -1,7 +1,7 @@
 package org.churchpresenter.lottiegen.editor.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.lottiegen.ui.EditorStrings
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -280,7 +280,7 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
+                            .rowClick {
                                 if (state.openProject(file)) onClose()
                             }
                             .padding(vertical = 4.dp),
