@@ -2,7 +2,11 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.songs.SongFileParser
@@ -213,6 +217,13 @@ class SongsTabSearchTest {
         waitForIdle()
 
         assertFalse(shows("Added After Load"), "the threshold is three clicks, not two")
+    }
+
+    @Test
+    fun `the search field matches the dropdowns and the search button keeps its size`() = songsTab { _, _ ->
+        onNode(hasSetTextAction()).assertHeightIsEqualTo(44.dp)
+        onNodeWithContentDescription("Search").assertHeightIsEqualTo(42.dp)
+        onNodeWithContentDescription("Search").assertWidthIsEqualTo(42.dp)
     }
 
     // ── What the tab shows around the list ──────────────────────────────────────

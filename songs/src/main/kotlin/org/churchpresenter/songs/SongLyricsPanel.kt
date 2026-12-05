@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -67,8 +68,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import org.churchpresenter.sharedui.composables.SectionLabelRow
-import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.sharedui.composables.FocusHintBanner
 import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
 import org.churchpresenter.sharedui.models.ShortcutAction
@@ -76,7 +82,6 @@ import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.labelOrUnbound
 import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.sharedui.composables.FocusLostBanner
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -193,7 +198,11 @@ internal fun RowScope.SongLyricsPanel(
             onRenameLanguage = onRenameLanguage,
             onShowLanguageInPanel = onShowLanguageInPanel,
         )
-        FocusLostBanner(focusRescue, stringResource(Res.string.tab_focus_lost))
+        FocusLostBanner(
+            focusRescue,
+            stringResource(Res.string.tab_focus_lost),
+            sidePadding = LYRICS_BANNER_SIDE_PADDING,
+        )
 
         // "Back to Live" button — shown when browsing a different song than what's live.
         // Compares songId, not index/position, so this stays correct even when the live
@@ -237,7 +246,11 @@ internal fun RowScope.SongLyricsPanel(
         // mid-service, which is the one control that must not move while something is live.
         // Only with a song to send: with none, Go Live has nothing to put up.
         if (searchFieldFocused && currentSong != null) {
-            SearchKeyboardBanner(somethingLive = isPresenting, onClick = onSearchBannerClick)
+            SearchKeyboardBanner(
+                somethingLive = isPresenting,
+                onClick = onSearchBannerClick,
+                sidePadding = LYRICS_BANNER_SIDE_PADDING,
+            )
         } else if (browsePausedHint && showBackToLive && !dialogOpen) {
             val shortcuts = LocalShortcuts.current
             FocusHintBanner(
@@ -247,6 +260,7 @@ internal fun RowScope.SongLyricsPanel(
                     shortcuts.labelOrUnbound(ShortcutAction.SWITCH_SEARCH_LIVE),
                 ),
                 onClick = onBackToLiveSong,
+                sidePadding = LYRICS_BANNER_SIDE_PADDING,
             )
         }
 
@@ -344,57 +358,70 @@ private fun LyricsActionBar(
                 hint = stringResource(Res.string.song_language_panel_hint),
                 onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
             ),
-            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp),
+            // As tall as the 34dp buttons beside it.
+            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
         )
 
         if (currentSong != null) {
-            ActionIconButton(
-                onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
-                tooltipText = editSongStr,
-                painter = painterResource(IconRes.drawable.ic_edit),
-                containerColor = AppTheme.colors.tertiary,
-                contentColor = AppTheme.colors.onTertiary,
-                modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
-            )
+            Tooltip(text = editSongStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_edit),
+                    contentDescription = editSongStr,
+                    onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
+                    modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Warning,
+                )
+            }
         }
 
         // New Song button
-        ActionIconButton(
-            onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
-            tooltipText = newSongStr,
-            painter = painterResource(IconRes.drawable.ic_add),
-            containerColor = AppTheme.colors.tertiary,
-            contentColor = AppTheme.colors.onTertiary,
-            modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
-        )
-
-        if (onAddToSchedule != null && currentSong != null) {
-            AddToScheduleButton(
-                onClick = {
-                    onAddToSchedule(
-                        currentSong.number.toIntOrNull() ?: 0,
-                        currentSong.title,
-                        currentSong.songbook,
-                        currentSong.songId,
-                    )
-                    tabFocusRequester.requestFocus()
-                },
-                tooltipText = addScheduleStr,
-                // Tagged because "Add to Schedule" is the right name for several controls
-                // here — this one, the per-row buttons and the favourites panel's — and only
-                // this one adds the *selected* song. The name is shared on purpose; the tag
-                // is how a test says which of them it means.
-                modifier = Modifier.testTag(SONGS_ADD_SELECTED_TAG)
-                    .guideTarget(GuideTargets.SONGS_ADD_TO_SCHEDULE)
+        Tooltip(text = newSongStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_add),
+                contentDescription = newSongStr,
+                onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
+                modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Warning,
             )
         }
 
-        GoLiveButton(
-            onClick = { sendToPresenter(true); onPresenting(Presenting.LYRICS); tabFocusRequester.requestFocus() },
-            enabled = hasSongSelected,
-            tooltipText = goLiveStr,
-            showsShortcut = true,
-        )
+        if (onAddToSchedule != null && currentSong != null) {
+            Tooltip(text = addScheduleStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = addScheduleStr,
+                    onClick = {
+                        onAddToSchedule(
+                            currentSong.number.toIntOrNull() ?: 0,
+                            currentSong.title,
+                            currentSong.songbook,
+                            currentSong.songId,
+                        )
+                        tabFocusRequester.requestFocus()
+                    },
+                    // Tagged because "Add to Schedule" is the right name for several controls
+                    // here — this one, the per-row buttons and the favourites panel's — and only
+                    // this one adds the *selected* song. The name is shared on purpose; the tag
+                    // is how a test says which of them it means.
+                    modifier = Modifier.testTag(SONGS_ADD_SELECTED_TAG)
+                        .guideTarget(GuideTargets.SONGS_ADD_TO_SCHEDULE),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
+        }
+
+        Tooltip(text = goLiveStr, shortcut = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }) {
+            IconButton(
+                icon = Icons.Default.Tv,
+                contentDescription = goLiveStr,
+                onClick = { sendToPresenter(true); onPresenting(Presenting.LYRICS); tabFocusRequester.requestFocus() },
+                enabled = hasSongSelected,
+                hierarchy = ButtonHierarchy.Primary,
+            )
+        }
     }
 }
 
@@ -735,3 +762,6 @@ private fun LyricSectionEntry(
 }
 
 private val LyricSectionShape = DefaultAppShapes.section
+
+/** The banners' side inset: the 8dp Back to Live and the lyrics sit in by. */
+private val LYRICS_BANNER_SIDE_PADDING = 8.dp

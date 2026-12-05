@@ -314,6 +314,36 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
     )
 }
 
+/** The banners' side inset: the same 4dp the search card and the browser columns sit in by. */
+private val BANNER_SIDE_PADDING = 4.dp
+
+/** The banners that say why the step keys are not driving the live verse. */
+@Composable
+private fun BibleKeyboardBanners(
+    focusRescue: FocusLostRescueState,
+    searchFieldFocused: Boolean,
+    somethingLive: Boolean,
+    onSearchBannerClick: () -> Unit,
+) {
+    // No top gap of their own: the search card above already ends in an 8dp margin, which
+    // matches the banner's 8dp below. The side inset matches the cards above and below.
+    FocusLostBanner(
+        focusRescue,
+        stringResource(Res.string.tab_focus_lost),
+        topPadding = 0.dp,
+        sidePadding = BANNER_SIDE_PADDING,
+    )
+    // The other way the step keys stand down: the caret is in the search box, browsing.
+    if (searchFieldFocused) {
+        SearchKeyboardBanner(
+            somethingLive = somethingLive,
+            onClick = onSearchBannerClick,
+            topPadding = 0.dp,
+            sidePadding = BANNER_SIDE_PADDING,
+        )
+    }
+}
+
 /** The book, chapter and verse browser, with the history panel under it. */
 @Composable
 private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabScope, focusRescue: FocusLostRescueState) {
@@ -321,13 +351,12 @@ private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabSco
         val crossRefCountStr = stringResource(Res.string.bible_cross_references_count)
         val crossRefPopoverTitleStr = stringResource(Res.string.bible_cross_references_popover_title)
 
-        // No top gap of its own: the search card above already ends in an 8dp margin, which
-        // matches the banner's 8dp below.
-        FocusLostBanner(focusRescue, stringResource(Res.string.tab_focus_lost), topPadding = 0.dp)
-        // The other way the step keys stand down: the caret is in the search box, browsing.
-        if (searchFieldFocused) {
-            SearchKeyboardBanner(somethingLive = currentIsPresenting, onClick = { switchSearchLive(viewModel) })
-        }
+        BibleKeyboardBanners(
+            focusRescue = focusRescue,
+            searchFieldFocused = searchFieldFocused,
+            somethingLive = currentIsPresenting,
+            onSearchBannerClick = { switchSearchLive(viewModel) },
+        )
 
         // Provided rather than passed: the verse row that draws it is five levels down.
         CompositionLocalProvider(

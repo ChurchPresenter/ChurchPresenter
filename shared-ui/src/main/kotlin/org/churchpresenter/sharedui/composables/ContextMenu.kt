@@ -95,18 +95,21 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier.size(30.dp).clip(ContextMenuBadgeShape).background(chipColor(accent)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                badge,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.ExtraBold,
-                color = accent,
-                maxLines = 1,
-                overflow = TextOverflow.Clip,
-            )
+        // No badge, no box: a song without a number shows only its title.
+        if (badge.isNotBlank()) {
+            Box(
+                modifier = Modifier.size(30.dp).clip(ContextMenuBadgeShape).background(chipColor(accent)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    badge,
+                    style = AppTheme.typography.captionSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip,
+                )
+            }
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
