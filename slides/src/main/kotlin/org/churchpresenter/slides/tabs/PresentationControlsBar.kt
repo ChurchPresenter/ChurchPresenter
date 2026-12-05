@@ -1,13 +1,16 @@
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
+import org.churchpresenter.hosanna.composables.button.CircularButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +18,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -158,37 +160,39 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+/** Back, Play/Pause and forward as one transport group, as on the Pictures tab. */
 @Composable
 private fun PresentationTabScope.PresentationTransport(viewModel: PresentationViewModel) {
-    // Transport (inner gap: 4dp)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    val playStr = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)
+    CircularButtonGroup {
         Tooltip(text = stringResource(Res.string.previous_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_previous),
                 contentDescription = stringResource(Res.string.previous_image),
                 onClick = { goPrevious(viewModel) },
-                hierarchy = ButtonHierarchy.Tertiary,
+                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
+                modifier = Modifier.focusProperties { canFocus = false },
             )
         }
-        Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
-            IconButton(
+        Tooltip(text = playStr) {
+            CircularButton(
                 icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
                 ),
-                contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+                contentDescription = playStr,
                 onClick = { viewModel.togglePlayPause() },
                 size = IconButtonSize.Large,
-                hierarchy = ButtonHierarchy.Secondary,
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Default,
                 enabled = viewModel.slideFiles.isNotEmpty(),
             )
         }
         Tooltip(text = stringResource(Res.string.next_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_next),
                 contentDescription = stringResource(Res.string.next_image),
                 onClick = { goNext(viewModel) },
-                hierarchy = ButtonHierarchy.Tertiary,
+                modifier = Modifier.focusProperties { canFocus = false },
             )
         }
     }
@@ -234,24 +238,21 @@ private fun PresentationTabScope.PresentationSlideCounter(viewModel: Presentatio
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PresentationTabScope.PresentationLoopButton(viewModel: PresentationViewModel) {
-    // Loop button
-    Tooltip(text = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)) {
-        IconButton(
+    val loopStr = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
+    Tooltip(text = loopStr) {
+        CircularToggleButton(
             icon = painterResource(IconRes.drawable.ic_refresh),
-            contentDescription = stringResource(
-                    if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off,
-                ),
-            onClick = {
+            contentDescription = loopStr,
+            checked = viewModel.isLooping,
+            onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
                     presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
                 ) }
             },
             size = IconButtonSize.Small,
-            hierarchy = ButtonHierarchy.Secondary,
         )
     }
 }

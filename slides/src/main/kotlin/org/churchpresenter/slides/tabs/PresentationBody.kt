@@ -1,11 +1,9 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.chip.InputChip
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.sharedui.composables.EmptyStateButton
 import org.churchpresenter.sharedui.composables.EmptyStateContent
 import org.churchpresenter.sharedui.composables.EmptyStatePanel
@@ -21,7 +19,6 @@ import org.churchpresenter.icons.generated.resources.ic_storage_presentation
 import org.churchpresenter.icons.generated.resources.ic_folder
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -48,12 +45,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.strings.generated.resources.loading_slides
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.presentation_focus_lost
@@ -71,14 +66,11 @@ import org.churchpresenter.core.models.presentation.PresentationLoadError
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.slides.SlidesOutput
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 
@@ -101,41 +93,32 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
             // Multi-file chip row
             if (viewModel.presentations.size > 1) {
                 Row(
+                    // The same rounded card as the slide grid above, at the same 4dp inset; 4dp on top
+                    // plus the grid's own 4dp below it make the 8dp gap the tab's cards keep.
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(AppTheme.colors.surface)
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
+                        .bibleListCard()
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     viewModel.presentations.forEach { f ->
-                        val palette = elevationPalette()
-                        val openFill = if (viewModel.selectedPresentation == f) palette.selected else palette.key
-                        Row(
-                            modifier = Modifier
-                                .raisedHover(AppTheme.shapes.control, openFill, palette, lift = 2.dp)
-                                .rowClick { viewModel.selectPresentation(f) }
-                                .padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                f.nameWithoutExtension,
-                                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = openFill.ink,
-                                maxLines = 1
-                            )
-                            IconButton(
-                                icon = painterResource(IconRes.drawable.ic_close),
-                                contentDescription = stringResource(Res.string.remove),
-                                onClick = {
+                        InputChip(
+                            label = f.nameWithoutExtension,
+                            onRemove = {
                                 val inRecents = f.absolutePath in RecentPresentationFiles.files
                                 val inPinned = f.absolutePath in RecentPresentationFiles.pinned
                                 viewModel.removePresentation(f, isInRecentsOrPinned = inRecents || inPinned)
                             },
-                                size = IconButtonSize.Compact,
-                                hierarchy = ButtonHierarchy.Tertiary,
-                            )
-                        }
+                            removeContentDescription = stringResource(Res.string.remove),
+                            onClick = { viewModel.selectPresentation(f) },
+                            // The open one carries the presentation accent; the others stay plain.
+                            color = if (viewModel.selectedPresentation == f) {
+                                ChipColor.Presentation
+                            } else {
+                                ChipColor.Neutral
+                            },
+                        )
                     }
                 }
             }
@@ -164,7 +147,14 @@ private fun PresentationTabScope.PresentationSlideGrid(viewModel: PresentationVi
     // Focus-lost rescue: arrow keys and clicker keys only reach this tab's
     // key handler while something inside the tab holds keyboard focus AND the
     // window itself is focused. One click on the banner brings both back.
-    FocusLostBanner(focusRescue, stringResource(Res.string.presentation_focus_lost))
+    // In line with the top bar card above and the slide grid card below (both 4dp in), and no gap
+    // of its own on top: the top bar card already leaves one.
+    FocusLostBanner(
+        focusRescue,
+        stringResource(Res.string.presentation_focus_lost),
+        topPadding = 0.dp,
+        sidePadding = 4.dp,
+    )
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 200.dp),
         modifier = gridModifier
