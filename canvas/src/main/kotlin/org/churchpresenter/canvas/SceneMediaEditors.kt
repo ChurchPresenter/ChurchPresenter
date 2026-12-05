@@ -504,27 +504,21 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PropertyTextField(
+        PropertyIntField(
             stringResource(Res.string.canvas_render_width),
-            source.renderWidth.toString(),
+            source.renderWidth,
+            MIN_RENDER_WIDTH..MAX_RENDER_WIDTH,
             Modifier.weight(1f)
-        ) { v ->
-            v.toIntOrNull()?.let {
-                onUpdate(source.copy(renderWidth = it.coerceIn(MIN_RENDER_WIDTH, MAX_RENDER_WIDTH)))
-            }
-        }
-        PropertyTextField(
+        ) { onUpdate(source.copy(renderWidth = it)) }
+        PropertyIntField(
             stringResource(Res.string.canvas_render_height),
-            source.renderHeight.toString(),
+            source.renderHeight,
+            MIN_RENDER_HEIGHT..MAX_RENDER_HEIGHT,
             Modifier.weight(1f)
-        ) { v ->
-            v.toIntOrNull()?.let {
-                onUpdate(source.copy(renderHeight = it.coerceIn(MIN_RENDER_HEIGHT, MAX_RENDER_HEIGHT)))
-            }
-        }
+        ) { onUpdate(source.copy(renderHeight = it)) }
     }
-    PropertyTextField(stringResource(Res.string.canvas_fps), source.fps.toString()) { v ->
-        v.toIntOrNull()?.let { onUpdate(source.copy(fps = it.coerceIn(1, MAX_FPS))) }
+    PropertyIntField(stringResource(Res.string.canvas_fps), source.fps, 1..MAX_FPS) {
+        onUpdate(source.copy(fps = it))
     }
     LabeledCheckbox(
         checked = source.forceTransparent,

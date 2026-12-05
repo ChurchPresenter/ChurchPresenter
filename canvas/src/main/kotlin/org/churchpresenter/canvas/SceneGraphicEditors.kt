@@ -402,9 +402,7 @@ private fun TimeFieldRow(fields: List<TimeField>) {
                     color = AppTheme.colors.onSurfaceVariant
                 )
             }
-            PropertyTextField(field.label, field.value.toString(), Modifier.weight(1f)) { typed ->
-                typed.toIntOrNull()?.let { field.onChange(it.coerceIn(0, field.max)) }
-            }
+            PropertyIntField(field.label, field.value, 0..field.max, Modifier.weight(1f)) { field.onChange(it) }
         }
     }
 }

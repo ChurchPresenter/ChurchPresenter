@@ -53,13 +53,15 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.ndi.NdiSourceInfo
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 
 private const val MIN_CAPTURE_INTERVAL_MS = 33f
 private const val MAX_CAPTURE_INTERVAL_MS = 1000f
+
+/** Past the widest desktop of several 8K screens side by side. */
+private const val MAX_CAPTURE_PIXELS = 65_535
 
 /**
  * The scene sources that come from hardware, another window, or the network: a camera, a screen
@@ -462,18 +464,22 @@ internal fun ScreenCaptureProperties(
             )
         }
     } else {
-        PropertyTextField(stringResource(Res.string.canvas_capture_x), source.captureX.toString()) { v ->
-            v.toIntOrNull()?.let { onUpdate(source.copy(captureX = it.coerceAtLeast(0))) }
+        PropertyIntField(stringResource(Res.string.canvas_capture_x), source.captureX, 0..MAX_CAPTURE_PIXELS) {
+            onUpdate(source.copy(captureX = it))
         }
-        PropertyTextField(stringResource(Res.string.canvas_capture_y), source.captureY.toString()) { v ->
-            v.toIntOrNull()?.let { onUpdate(source.copy(captureY = it.coerceAtLeast(0))) }
+        PropertyIntField(stringResource(Res.string.canvas_capture_y), source.captureY, 0..MAX_CAPTURE_PIXELS) {
+            onUpdate(source.copy(captureY = it))
         }
-        PropertyTextField(stringResource(Res.string.canvas_capture_width), source.captureWidth.toString()) { v ->
-            v.toIntOrNull()?.let { onUpdate(source.copy(captureWidth = it.coerceAtLeast(1))) }
-        }
-        PropertyTextField(stringResource(Res.string.canvas_capture_height), source.captureHeight.toString()) { v ->
-            v.toIntOrNull()?.let { onUpdate(source.copy(captureHeight = it.coerceAtLeast(1))) }
-        }
+        PropertyIntField(
+            stringResource(Res.string.canvas_capture_width),
+            source.captureWidth,
+            1..MAX_CAPTURE_PIXELS,
+        ) { onUpdate(source.copy(captureWidth = it)) }
+        PropertyIntField(
+            stringResource(Res.string.canvas_capture_height),
+            source.captureHeight,
+            1..MAX_CAPTURE_PIXELS,
+        ) { onUpdate(source.copy(captureHeight = it)) }
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_capture_interval),

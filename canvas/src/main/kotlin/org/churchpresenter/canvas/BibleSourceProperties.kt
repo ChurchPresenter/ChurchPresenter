@@ -63,10 +63,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 
 /** Two full turns of curve either way; past that the line runs into itself. */
-/** The font name needs the room; its size is three digits. */
-private const val FONT_NAME_WEIGHT = 2f
-
-/** The book name needs the room; chapter and verses are a few digits each. */
+/** The book name needs the room; a chapter is a few digits. */
 private const val BOOK_WEIGHT = 2f
 private const val MAX_TEXT_CURVE = 200f
 
@@ -221,26 +218,25 @@ private fun BibleVersePicker(
                     label = stringResource(Res.string.chapter),
                 )
             }
-            if (verses.isNotEmpty()) {
-                PropertyIntField(
-                    stringResource(Res.string.canvas_bible_start_verse),
-                    startVerse,
-                    1..verses.size,
-                    Modifier.weight(1f),
-                ) { sv ->
-                    startVerse = sv
-                    if (endVerse < startVerse) endVerse = startVerse
-                }
-                PropertyIntField(
-                    stringResource(Res.string.canvas_bible_end_verse),
-                    endVerse,
-                    startVerse..verses.size,
-                    Modifier.weight(1f),
-                ) { endVerse = it }
-            }
         }
 
         if (verses.isNotEmpty()) {
+            // Each on its own line: the panel is a narrow column, and beside the book their labels wrap.
+            PropertyIntField(
+                stringResource(Res.string.canvas_bible_start_verse),
+                startVerse,
+                1..verses.size,
+                Modifier.fillMaxWidth(),
+            ) { sv ->
+                startVerse = sv
+                if (endVerse < startVerse) endVerse = startVerse
+            }
+            PropertyIntField(
+                stringResource(Res.string.canvas_bible_end_verse),
+                endVerse,
+                startVerse..verses.size,
+                Modifier.fillMaxWidth(),
+            ) { endVerse = it }
             StandardButton(
                 text = stringResource(Res.string.canvas_bible_insert),
                 onClick = {
@@ -309,29 +305,24 @@ private fun BibleVerseStyle(
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant
     )
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FontSettingsDropdown(
-            label = stringResource(Res.string.canvas_font),
-            value = source.fontFamily,
-            fonts = availableFonts,
-            fillWidth = true,
-            // This panel loads its own translation, which is the one this source will project — so
-            // the font preview quotes that rather than whatever the main window happens to have open.
-            previewLines = remember(bible) { previewLinesFrom(listOfNotNull(bible)) },
-            onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(FONT_NAME_WEIGHT)
-        )
-        PropertyIntField(
-            stringResource(Res.string.canvas_clock_font_size),
-            source.fontSize,
-            MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
-        ) { onUpdate(source.copy(fontSize = it)) }
-    }
+    FontSettingsDropdown(
+        label = stringResource(Res.string.canvas_font),
+        value = source.fontFamily,
+        fonts = availableFonts,
+        fillWidth = true,
+        // This panel loads its own translation, which is the one this source will project — so
+        // the font preview quotes that rather than whatever the main window happens to have open.
+        previewLines = remember(bible) { previewLinesFrom(listOfNotNull(bible)) },
+        onValueChange = { onUpdate(source.copy(fontFamily = it)) },
+        modifier = Modifier.fillMaxWidth()
+    )
+    // Its own line: the panel is a narrow column, and beside the font its label would wrap.
+    PropertyIntField(
+        stringResource(Res.string.canvas_clock_font_size),
+        source.fontSize,
+        MIN_FONT_SIZE..MAX_FONT_SIZE,
+        Modifier.fillMaxWidth()
+    ) { onUpdate(source.copy(fontSize = it)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
         source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
@@ -385,24 +376,18 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant
     )
-    Row(
+    PropertyIntField(
+        stringResource(Res.string.canvas_bible_ref_font_size),
+        source.referenceFontSize,
+        MIN_FONT_SIZE..MAX_FONT_SIZE,
+        Modifier.fillMaxWidth()
+    ) { onUpdate(source.copy(referenceFontSize = it)) }
+    ColorPickerField(
+        color = source.referenceFontColor,
+        onColorChange = { onUpdate(source.copy(referenceFontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        PropertyIntField(
-            stringResource(Res.string.canvas_bible_ref_font_size),
-            source.referenceFontSize,
-            MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
-        ) { onUpdate(source.copy(referenceFontSize = it)) }
-        ColorPickerField(
-            color = source.referenceFontColor,
-            onColorChange = { onUpdate(source.copy(referenceFontColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_bible_ref_color)
-        )
-    }
+        label = stringResource(Res.string.canvas_bible_ref_color)
+    )
     TextStyleButtons(
         bold = source.referenceBold,
         italic = source.referenceItalic,
