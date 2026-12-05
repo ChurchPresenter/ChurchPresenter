@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
@@ -70,18 +71,15 @@ import org.churchpresenter.strings.generated.resources.canvas_source_clock
 import org.churchpresenter.strings.generated.resources.canvas_clock_mode_countdown
 import org.churchpresenter.strings.generated.resources.canvas_clock_format_24h
 import org.churchpresenter.strings.generated.resources.canvas_clock_format_12h
-import org.churchpresenter.strings.generated.resources.canvas_transparent_bg
 import org.churchpresenter.strings.generated.resources.canvas_qr_default_text
 import org.churchpresenter.strings.generated.resources.timer_start
 import org.churchpresenter.strings.generated.resources.timer_reset
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.mode
-import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -129,24 +127,22 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     }
 
     if (isStrokeOnly || source.showStroke) {
-        ColorPickerField(
-            color = source.strokeColor,
-            onColorChange = { onUpdate(source.copy(strokeColor = it)) },
-            label = stringResource(Res.string.canvas_shape_stroke_color)
-        )
-        PropertySlider(opacityLabel(Res.string.canvas_shape_stroke_color), source.strokeOpacity, 0f, 1f) { v ->
-            onUpdate(source.copy(strokeOpacity = v))
+        CanvasColorOpacityField(
+            source.strokeColor,
+            source.strokeOpacity,
+            stringResource(Res.string.canvas_shape_stroke_color),
+        ) { hex, alpha ->
+            onUpdate(source.copy(strokeColor = hex, strokeOpacity = alpha))
         }
     }
 
     if (!isStrokeOnly) {
-        ColorPickerField(
-            color = source.fillColor,
-            onColorChange = { onUpdate(source.copy(fillColor = it)) },
-            label = stringResource(Res.string.canvas_shape_fill_color)
-        )
-        PropertySlider(opacityLabel(Res.string.canvas_shape_fill_color), source.fillOpacity, 0f, 1f) { v ->
-            onUpdate(source.copy(fillOpacity = v))
+        CanvasColorOpacityField(
+            source.fillColor,
+            source.fillOpacity,
+            stringResource(Res.string.canvas_shape_fill_color),
+        ) { hex, alpha ->
+            onUpdate(source.copy(fillColor = hex, fillOpacity = alpha))
         }
     }
 
@@ -168,13 +164,12 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
             label = stringResource(Res.string.canvas_gradient),
         )
         if (source.isGradient) {
-            ColorPickerField(
-                color = source.gradientColor2,
-                onColorChange = { onUpdate(source.copy(gradientColor2 = it)) },
-                label = stringResource(Res.string.canvas_color_2)
-            )
-            PropertySlider(opacityLabel(Res.string.canvas_color_2), source.gradientColor2Opacity, 0f, 1f) { v ->
-                onUpdate(source.copy(gradientColor2Opacity = v))
+            CanvasColorOpacityField(
+                source.gradientColor2,
+                source.gradientColor2Opacity,
+                stringResource(Res.string.canvas_color_2),
+            ) { hex, alpha ->
+                onUpdate(source.copy(gradientColor2 = hex, gradientColor2Opacity = alpha))
             }
             PropertySliderWithInput(
                 stringResource(Res.string.canvas_angle),
@@ -271,17 +266,18 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ColorPickerField(
+        CanvasColorField(
             color = source.fontColor,
             onColorChange = { onUpdate(source.copy(fontColor = it)) },
             modifier = Modifier.weight(1f),
             label = stringResource(Res.string.text_color)
         )
-        ColorPickerField(
+        CanvasColorField(
             color = source.backgroundColor,
             onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
             modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_text_bg_color)
+            label = stringResource(Res.string.canvas_text_bg_color),
+            allowNone = true
         )
     }
     when (source.mode) {
@@ -527,23 +523,28 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
             onUpdate(source.copy(content = v))
         }
     }
-    ColorPickerField(
+    CanvasColorField(
         color = source.foregroundColor,
         onColorChange = { onUpdate(source.copy(foregroundColor = it)) },
         label = stringResource(Res.string.canvas_qr_foreground)
     )
-    LabeledCheckbox(
-        checked = source.transparentBackground,
-        onCheckedChange = { onUpdate(source.copy(transparentBackground = it)) },
-        label = stringResource(Res.string.canvas_transparent_bg),
+    // One field for the background: None is the transparent background, and a color may be see-through.
+    CanvasColorField(
+        color = if (source.transparentBackground) Constants.COLOR_VALUE_TRANSPARENT else source.backgroundColor,
+        onColorChange = { hex ->
+            val none = hex == Constants.COLOR_VALUE_TRANSPARENT
+            onUpdate(
+                if (none) {
+                    source.copy(transparentBackground = true)
+                } else {
+                    source.copy(transparentBackground = false, backgroundColor = hex)
+                }
+            )
+        },
+        label = stringResource(Res.string.canvas_qr_background),
+        allowNone = true,
+        allowOpacity = true,
     )
-    if (!source.transparentBackground) {
-        ColorPickerField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            label = stringResource(Res.string.canvas_qr_background)
-        )
-    }
     Dropdown(
         entries = listOf("L", "M", "Q", "H").map { MenuEntry.Item(key = it, label = it) },
         selectedKey = source.errorCorrection,

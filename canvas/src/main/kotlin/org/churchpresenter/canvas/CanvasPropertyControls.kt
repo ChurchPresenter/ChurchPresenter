@@ -8,7 +8,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.hosanna.composables.field.UnitField
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
@@ -16,6 +22,12 @@ import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.color_field_invalid
+import org.churchpresenter.strings.generated.resources.color_field_recent
+import org.churchpresenter.strings.generated.resources.dialog_choose_color
+import org.churchpresenter.strings.generated.resources.none
+import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.strings.generated.resources.timer_step_decrease
 import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.jetbrains.compose.resources.stringResource
@@ -108,6 +120,68 @@ internal fun PropertyPixelField(
     )
 }
 
+/**
+ * A source's color, stored as `#RRGGBB` text, or `#AARRGGBB` when [allowOpacity] lets it be see-through;
+ * otherwise its opacity is a slider of its own. With [allowNone] the field offers None, stored as
+ * transparent, for a background that may be left out.
+ */
+@Composable
+internal fun CanvasColorField(
+    color: String,
+    onColorChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String = "",
+    allowNone: Boolean = false,
+    allowOpacity: Boolean = false,
+) {
+    val shown = if (color.equals(Constants.COLOR_VALUE_TRANSPARENT, ignoreCase = true)) null else cpTryParseHex(color)
+    ColorField(
+        color = shown?.takeUnless { allowNone && it.alpha == 0f },
+        onColorChange = { picked -> onColorChange(picked?.let(::canvasHex) ?: Constants.COLOR_VALUE_TRANSPARENT) },
+        label = label,
+        labels = colorFieldLabels(),
+        modifier = modifier,
+        allowOpacity = allowOpacity,
+        allowNone = allowNone,
+    )
+}
+
+/**
+ * A color stored as `#RRGGBB` text beside its own [opacity], from 0 to 1: one field picks both, the
+ * opacity on the color's own slider. [onChange] gets the color and the opacity together.
+ */
+@Composable
+internal fun CanvasColorOpacityField(
+    color: String,
+    opacity: Float,
+    label: String,
+    modifier: Modifier = Modifier,
+    onChange: (color: String, opacity: Float) -> Unit,
+) {
+    ColorField(
+        color = cpTryParseHex(color)?.copy(alpha = opacity.coerceIn(0f, 1f)),
+        onColorChange = { picked -> picked?.let { onChange(canvasHex(it.copy(alpha = 1f)), it.alpha) } },
+        label = label,
+        labels = colorFieldLabels(),
+        modifier = modifier,
+        allowOpacity = true,
+    )
+}
+
+/** A color as the text a scene stores: `#RRGGBB`, or `#AARRGGBB` when it is see-through. */
+internal fun canvasHex(color: Color): String =
+    if (color.alpha < 1f) "#%08X".format(color.toArgb()) else "#%06X".format(color.toArgb() and RGB_MASK)
+
+@Composable
+private fun colorFieldLabels() = ColorFieldLabels(
+    pick = stringResource(Res.string.dialog_choose_color),
+    none = stringResource(Res.string.none),
+    opacity = stringResource(Res.string.canvas_opacity),
+    theme = stringResource(Res.string.theme),
+    recent = stringResource(Res.string.color_field_recent),
+    invalid = stringResource(Res.string.color_field_invalid),
+)
+
 /** The arrows' screen-reader names: `Increase Font Size`. */
 @Composable
 internal fun stepActions(label: String) = NumberFieldActions(
@@ -121,6 +195,7 @@ private fun SliderLabel(label: String) {
 }
 
 private const val PERCENT = 100f
+private const val RGB_MASK = 0xFFFFFF
 
 /** How far off the canvas a source may sit or reach, as a multiple of the canvas. */
 private const val OFF_CANVAS_LIMIT = 10

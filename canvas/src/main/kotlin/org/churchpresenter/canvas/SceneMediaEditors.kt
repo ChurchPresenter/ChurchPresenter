@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -81,14 +82,12 @@ import org.jetbrains.compose.resources.painterResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
-import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -112,6 +111,9 @@ private const val MAX_RENDER_WIDTH = 3840
 private const val MIN_RENDER_HEIGHT = 240
 private const val MAX_RENDER_HEIGHT = 2160
 private const val MAX_FPS = 60
+
+/** A text source with no background: fully see-through black, as the renderer reads it. */
+private const val NO_BACKGROUND = "#00000000"
 
 /**
  * The scene sources that come from a file, a URL or plain typing: image, text, colour, video
@@ -187,8 +189,6 @@ internal fun ImageProperties(
 
 @Composable
 internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSource) -> Unit) {
-    val isTransparentBg = source.backgroundColor.equals("#00000000", ignoreCase = true)
-
     val availableFonts = rememberSystemFonts()
 
     Text(
@@ -247,27 +247,22 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
         onOutlineChange = { onUpdate(source.copy(outline = it)) },
     )
     TextAlignmentRow(source, onUpdate)
-    ColorPickerField(
+    CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
         label = stringResource(Res.string.canvas_font_color)
     )
-    LabeledCheckbox(
-        checked = isTransparentBg,
-        onCheckedChange = { checked ->
-                onUpdate(source.copy(
-                    backgroundColor = if (checked) "#00000000" else "#000000"
-                ))
-            },
-        label = stringResource(Res.string.canvas_transparent_bg),
+    // One field for the background: None leaves it out, and a color may be see-through.
+    CanvasColorField(
+        color = source.backgroundColor,
+        onColorChange = { hex ->
+            val none = hex == Constants.COLOR_VALUE_TRANSPARENT
+            onUpdate(source.copy(backgroundColor = if (none) NO_BACKGROUND else hex))
+        },
+        label = stringResource(Res.string.canvas_bg_color),
+        allowNone = true,
+        allowOpacity = true,
     )
-    if (!isTransparentBg) {
-        ColorPickerField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            label = stringResource(Res.string.canvas_bg_color)
-        )
-    }
 }
 
 /** The text a text source shows: a short field, and a larger window for writing more. */
@@ -373,27 +368,25 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant
     )
-    ColorPickerField(
-        color = source.color,
-        onColorChange = { onUpdate(source.copy(color = it)) },
-        label = stringResource(Res.string.canvas_color_1)
-    )
+    CanvasColorOpacityField(
+        source.color,
+        source.sourceOpacity,
+        stringResource(Res.string.canvas_color_1),
+    ) { hex, alpha ->
+        onUpdate(source.copy(color = hex, sourceOpacity = alpha))
+    }
     LabeledCheckbox(
         checked = source.isGradient,
         onCheckedChange = { onUpdate(source.copy(isGradient = it)) },
         label = stringResource(Res.string.canvas_gradient),
     )
-    PropertySlider(opacityLabel(Res.string.canvas_color_1), source.sourceOpacity, 0f, 1f) { v ->
-        onUpdate(source.copy(sourceOpacity = v))
-    }
     if (source.isGradient) {
-        ColorPickerField(
-            color = source.gradientColor2,
-            onColorChange = { onUpdate(source.copy(gradientColor2 = it)) },
-            label = stringResource(Res.string.canvas_color_2)
-        )
-        PropertySlider(opacityLabel(Res.string.canvas_color_2), source.gradientColor2Opacity, 0f, 1f) { v ->
-            onUpdate(source.copy(gradientColor2Opacity = v))
+        CanvasColorOpacityField(
+            source.gradientColor2,
+            source.gradientColor2Opacity,
+            stringResource(Res.string.canvas_color_2),
+        ) { hex, alpha ->
+            onUpdate(source.copy(gradientColor2 = hex, gradientColor2Opacity = alpha))
         }
         PropertySliderWithInput(
             stringResource(Res.string.canvas_angle),

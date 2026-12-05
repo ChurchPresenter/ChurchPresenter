@@ -53,7 +53,6 @@ import org.churchpresenter.bible.Bible
 import androidx.compose.runtime.produceState
 import java.io.File
 import org.churchpresenter.bible.readTranslationTitle
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.TextStyleButtons
@@ -344,17 +343,18 @@ private fun BibleVerseStyle(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ColorPickerField(
+        CanvasColorField(
             color = source.fontColor,
             onColorChange = { onUpdate(source.copy(fontColor = it)) },
             modifier = Modifier.weight(1f),
             label = stringResource(Res.string.canvas_font_color)
         )
-        ColorPickerField(
+        CanvasColorField(
             color = source.backgroundColor,
             onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
             modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_text_bg_color)
+            label = stringResource(Res.string.canvas_text_bg_color),
+            allowNone = true
         )
     }
     // The same four faces the Bible settings tab offers, and no shadow button: a canvas source
@@ -390,7 +390,7 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
         MIN_FONT_SIZE..MAX_FONT_SIZE,
         Modifier.fillMaxWidth()
     ) { onUpdate(source.copy(referenceFontSize = it)) }
-    ColorPickerField(
+    CanvasColorField(
         color = source.referenceFontColor,
         onColorChange = { onUpdate(source.copy(referenceFontColor = it)) },
         modifier = Modifier.fillMaxWidth(),

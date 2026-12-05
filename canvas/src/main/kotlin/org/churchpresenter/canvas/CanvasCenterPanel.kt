@@ -41,7 +41,6 @@ import org.churchpresenter.strings.generated.resources.canvas_create_scene
 import org.churchpresenter.strings.generated.resources.canvas_no_scene_selected
 import org.churchpresenter.strings.generated.resources.canvas_select_source
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.sharedui.composables.ColorPickerField
 
 import org.churchpresenter.sharedui.utils.assignedDisplayBounds
 import org.churchpresenter.sharedui.utils.formatAspectRatio
@@ -185,14 +184,17 @@ private fun CanvasTabScope.CanvasDrawingTools() {
                 modifier = Modifier.height(24.dp).padding(horizontal = 4.dp),
                 color = AppTheme.colors.outlineVariant
             )
-            ColorPickerField(
+            CanvasColorField(
                 color = drawingStrokeColor,
-                onColorChange = { drawingStrokeColor = it }
+                onColorChange = { drawingStrokeColor = it },
+                modifier = Modifier.width(DRAWING_COLOR_WIDTH),
             )
             Spacer(Modifier.width(4.dp))
-            ColorPickerField(
+            CanvasColorField(
                 color = drawingFillColor,
-                onColorChange = { drawingFillColor = it }
+                onColorChange = { drawingFillColor = it },
+                modifier = Modifier.width(DRAWING_COLOR_WIDTH),
+                allowNone = true,
             )
         }
     }
@@ -440,3 +442,6 @@ internal fun CanvasTabScope.goLive(scene: Scene) {
     onPresentScene(scene)
     wentLive(ScheduleItem.SceneItem(id = UUID.randomUUID().toString(), sceneId = scene.id, sceneName = scene.name))
 }
+
+/** Room for a toolbar color field's swatch and its `#RRGGBB`. */
+private val DRAWING_COLOR_WIDTH = 130.dp
