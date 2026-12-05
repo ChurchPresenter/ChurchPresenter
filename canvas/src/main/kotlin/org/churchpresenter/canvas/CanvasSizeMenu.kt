@@ -170,13 +170,17 @@ private fun CustomSizeRow(currentWidth: Int, currentHeight: Int, onChoose: (Int,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(Res.string.canvas_size_custom), style = AppTheme.typography.caption)
+        Text(
+            stringResource(Res.string.canvas_size_custom),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
+        )
         SideField(
             customWidth,
             stringResource(Res.string.canvas_transform_w),
             Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_WIDTH_TAG),
         ) { customWidth = it }
-        Text("×", style = AppTheme.typography.caption)
+        Text("×", style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         SideField(
             customHeight,
             stringResource(Res.string.canvas_transform_h),
