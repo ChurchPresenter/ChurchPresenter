@@ -7,9 +7,6 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.interaction.iconClick
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.width
@@ -25,7 +22,6 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.churchpresenter.settings.SongColumnId
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
@@ -107,8 +103,6 @@ import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.RowScope
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raisedHover
 import androidx.compose.foundation.layout.ColumnScope
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.searchBarCard
@@ -133,6 +127,9 @@ internal const val SONG_LIST_LANGUAGE_TAG_ALPHA = 0.6f
  * 60.dp = the taller bar's natural height, 42.dp of field plus its 10.dp/8.dp inset.
  */
 internal val SongsTopBarMinHeight = 60.dp
+
+/** The search field's height: the labeled dropdowns' beside it. */
+private val SONG_SEARCH_FIELD_HEIGHT = 44.dp
 
 /**
  * The song list down the left of the Songs tab: search and filters, the resizable and reorderable
@@ -351,11 +348,12 @@ private fun SongListScope.SongSearchBar() {
         // Hidden rebuild: 3 rapid clicks on the search button force-reloads songs from disk
         var rebuildClickCount by remember { mutableStateOf(0) }
         var rebuildClickTime by remember { mutableStateOf(0L) }
-        Box(
-            modifier = Modifier
-                .size(42.dp)
-                .raisedHover(AppTheme.shapes.control, elevationPalette().accent, elevationPalette())
-                .iconClick(wash = false, interactionSource = remember { MutableInteractionSource() }) {
+        val searchStr = stringResource(Res.string.search)
+        Tooltip(text = searchStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_search),
+                contentDescription = searchStr,
+                onClick = {
                     val now = System.currentTimeMillis()
                     if (now - rebuildClickTime > SONG_LIST_REBUILD_CLICK_WINDOW_MS) rebuildClickCount = 0
                     rebuildClickCount++
@@ -365,18 +363,12 @@ private fun SongListScope.SongSearchBar() {
                         onReloadSongs()
                     }
                 },
-            contentAlignment = Alignment.Center
-        ) {
-            if (isLoading) {
-                ProgressSpinner(size = ProgressSpinnerSize.Small, onAccent = true)
-            } else {
-                Icon(
-                    painter = painterResource(IconRes.drawable.ic_search),
-                    contentDescription = stringResource(Res.string.search),
-                    modifier = Modifier.size(18.dp),
-                    tint = AppTheme.colors.onPrimary,
-                )
-            }
+                // Kept at the 42dp the hand-built key had.
+                modifier = Modifier.size(42.dp),
+                size = IconButtonSize.Large,
+                hierarchy = ButtonHierarchy.Primary,
+                loading = isLoading,
+            )
         }
     }
 }
@@ -407,6 +399,8 @@ private fun SongListScope.SongSearchField(modifier: Modifier) {
             },
         leadingIcon = painterResource(IconRes.drawable.ic_search),
         placeholder = stringResource(Res.string.search_songs),
+        // Matches the labeled Song Book and Filter dropdowns beside it
+        inputModifier = Modifier.height(SONG_SEARCH_FIELD_HEIGHT),
         trailing = {
             if (searchQuery.isNotEmpty()) {
                 // Focus goes back to the tab, not to this button — left on the IconButton, a

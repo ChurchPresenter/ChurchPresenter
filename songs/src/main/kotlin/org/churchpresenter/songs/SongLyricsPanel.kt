@@ -67,8 +67,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import org.churchpresenter.sharedui.composables.SectionLabelRow
-import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.sharedui.composables.FocusHintBanner
 import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
 import org.churchpresenter.sharedui.models.ShortcutAction
@@ -76,7 +81,6 @@ import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.labelOrUnbound
 import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.sharedui.composables.FocusLostBanner
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -348,53 +352,65 @@ private fun LyricsActionBar(
         )
 
         if (currentSong != null) {
-            ActionIconButton(
-                onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
-                tooltipText = editSongStr,
-                painter = painterResource(IconRes.drawable.ic_edit),
-                containerColor = AppTheme.colors.tertiary,
-                contentColor = AppTheme.colors.onTertiary,
-                modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
-            )
+            Tooltip(text = editSongStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_edit),
+                    contentDescription = editSongStr,
+                    onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
+                    modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Warning,
+                )
+            }
         }
 
         // New Song button
-        ActionIconButton(
-            onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
-            tooltipText = newSongStr,
-            painter = painterResource(IconRes.drawable.ic_add),
-            containerColor = AppTheme.colors.tertiary,
-            contentColor = AppTheme.colors.onTertiary,
-            modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
-        )
-
-        if (onAddToSchedule != null && currentSong != null) {
-            AddToScheduleButton(
-                onClick = {
-                    onAddToSchedule(
-                        currentSong.number.toIntOrNull() ?: 0,
-                        currentSong.title,
-                        currentSong.songbook,
-                        currentSong.songId,
-                    )
-                    tabFocusRequester.requestFocus()
-                },
-                tooltipText = addScheduleStr,
-                // Tagged because "Add to Schedule" is the right name for several controls
-                // here — this one, the per-row buttons and the favourites panel's — and only
-                // this one adds the *selected* song. The name is shared on purpose; the tag
-                // is how a test says which of them it means.
-                modifier = Modifier.testTag(SONGS_ADD_SELECTED_TAG)
-                    .guideTarget(GuideTargets.SONGS_ADD_TO_SCHEDULE)
+        Tooltip(text = newSongStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_add),
+                contentDescription = newSongStr,
+                onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
+                modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Warning,
             )
         }
 
-        GoLiveButton(
-            onClick = { sendToPresenter(true); onPresenting(Presenting.LYRICS); tabFocusRequester.requestFocus() },
-            enabled = hasSongSelected,
-            tooltipText = goLiveStr,
-            showsShortcut = true,
-        )
+        if (onAddToSchedule != null && currentSong != null) {
+            Tooltip(text = addScheduleStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = addScheduleStr,
+                    onClick = {
+                        onAddToSchedule(
+                            currentSong.number.toIntOrNull() ?: 0,
+                            currentSong.title,
+                            currentSong.songbook,
+                            currentSong.songId,
+                        )
+                        tabFocusRequester.requestFocus()
+                    },
+                    // Tagged because "Add to Schedule" is the right name for several controls
+                    // here — this one, the per-row buttons and the favourites panel's — and only
+                    // this one adds the *selected* song. The name is shared on purpose; the tag
+                    // is how a test says which of them it means.
+                    modifier = Modifier.testTag(SONGS_ADD_SELECTED_TAG)
+                        .guideTarget(GuideTargets.SONGS_ADD_TO_SCHEDULE),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
+        }
+
+        Tooltip(text = goLiveStr, shortcut = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }) {
+            IconButton(
+                icon = Icons.Default.Tv,
+                contentDescription = goLiveStr,
+                onClick = { sendToPresenter(true); onPresenting(Presenting.LYRICS); tabFocusRequester.requestFocus() },
+                enabled = hasSongSelected,
+                hierarchy = ButtonHierarchy.Primary,
+            )
+        }
     }
 }
 
