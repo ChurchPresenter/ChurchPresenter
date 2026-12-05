@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.strings.generated.resources.add_label
 import org.churchpresenter.strings.generated.resources.menu_clear_schedule
@@ -59,7 +60,6 @@ import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
 import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
 import org.churchpresenter.sharedui.composables.ToolbarKey
 import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
@@ -221,7 +221,7 @@ private fun ScheduleOptionSwitch(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(testTag)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+            .toggleRow(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
