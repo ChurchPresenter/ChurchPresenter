@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -118,19 +117,20 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
             textAlign = TextAlign.Center
         )
 
-        val amPmSuffix =
-            if (use24Hour) "" else " " + stringResource(if (targetIsPm) Res.string.timer_pm else Res.string.timer_am)
-        Text(
-            text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
-                displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
-            ),
-            style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.primary,
-            modifier = Modifier.fillMaxWidth().graphicsLayer {
-                alpha = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK) 1f else 0f
-            },
-            textAlign = TextAlign.Center
-        )
+        // The target only means something in Specific Time; the other modes give it no space.
+        if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK) {
+            val amPm = stringResource(if (targetIsPm) Res.string.timer_pm else Res.string.timer_am)
+            val amPmSuffix = if (use24Hour) "" else " $amPm"
+            Text(
+                text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
+                    displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
+                ),
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.primary,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
+        }
 
         // Steppers
         val sepColor = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
