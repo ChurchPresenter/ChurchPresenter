@@ -258,7 +258,7 @@ private fun LowerThirdTabScope.LowerThirdScheduleAndLive() {
     Tooltip(addScheduleStr) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_playlist_add),
-            contentDescription = addScheduleStr,
+            contentDescription = stringResource(Res.string.add_to_schedule),
             onClick = {
                 val file = selectedFile ?: return@IconButton
                 onAddToSchedule(file.nameWithoutExtension, file.nameWithoutExtension, false, 0L)
@@ -275,7 +275,7 @@ private fun LowerThirdTabScope.LowerThirdScheduleAndLive() {
     KitTooltip(text = goLiveStr, shortcut = goLiveKey) {
         IconButton(
             icon = Icons.Default.Tv,
-            contentDescription = goLiveStr,
+            contentDescription = stringResource(Res.string.go_live),
             onClick = ::goLive,
             modifier = Modifier.guideTarget(GuideTargets.LOWER_THIRD_GO_LIVE),
             enabled = canPlay,
