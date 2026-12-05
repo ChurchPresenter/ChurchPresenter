@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
@@ -283,8 +282,8 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
 
     Box(
         modifier = modifier.fillMaxWidth()
-            .clip(AppShape(6.dp))
-            .border(1.dp, dividerColor, AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
+            .border(1.dp, dividerColor, AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceContainerLowest)
     ) {
         Column(modifier = Modifier.verticalScroll(diffScrollV)) {

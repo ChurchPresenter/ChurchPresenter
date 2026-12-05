@@ -2,7 +2,7 @@ package org.churchpresenter.converter.ui
 
 import androidx.compose.foundation.LocalScrollbarStyle
 import androidx.compose.foundation.ScrollbarStyle
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -67,18 +67,18 @@ fun ConverterTheme(content: @Composable () -> Unit) {
         colorScheme = ConverterColorScheme,
         typography = ConverterTypography,
         shapes = Shapes(
-            extraSmall = AppShape(4.dp),
-            small = AppShape(6.dp),
-            medium = AppShape(8.dp),
-            large = AppShape(10.dp),
-            extraLarge = AppShape(12.dp)
+            extraSmall = AppTheme.shapes.tag,
+            small = AppTheme.shapes.chip,
+            medium = AppTheme.shapes.control,
+            large = AppTheme.shapes.card,
+            extraLarge = AppTheme.shapes.panel
         )
     ) {
         CompositionLocalProvider(
             LocalScrollbarStyle provides ScrollbarStyle(
                 minimalHeight = 16.dp,
                 thickness = 5.dp,
-                shape = AppShape(4.dp),
+                shape = AppTheme.shapes.tag,
                 hoverDurationMillis = 150,
                 unhoverColor = ConverterColorScheme.onSurface.copy(alpha = 0.25f),
                 hoverColor = ConverterColorScheme.onSurface.copy(alpha = 0.45f)

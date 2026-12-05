@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.CompareArrows
@@ -484,8 +483,8 @@ fun BulkRenameTab() {
 
                         Box(
                             modifier = Modifier.weight(1f).fillMaxWidth()
-                                .clip(AppShape(6.dp))
-                                .border(1.dp, dividerColor, AppShape(6.dp))
+                                .clip(AppTheme.shapes.chip)
+                                .border(1.dp, dividerColor, AppTheme.shapes.chip)
                                 .background(AppTheme.colors.surfaceContainerLowest)
                         ) {
                             Column(modifier = Modifier.verticalScroll(diffScrollV)) {
