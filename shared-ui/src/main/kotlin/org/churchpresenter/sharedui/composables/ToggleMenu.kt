@@ -1,10 +1,11 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 
 import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -43,7 +44,7 @@ import org.churchpresenter.theme.AppTheme
 
 private val ToggleItemShape = DefaultAppShapes.control
 private val ToggleChipShape = DefaultAppShapes.chip
-private val ShowAllShape = DefaultAppShapes.chip
+private val SHOW_ALL_HEIGHT = 24.dp
 
 /** An item that is off keeps its place but steps back: dimmed icon, quieter label. */
 private const val OFF_ICON_ALPHA = 0.45f
@@ -82,23 +83,12 @@ fun ToggleMenuHeader(title: String, shown: Int, total: Int, onShowAll: () -> Uni
             maxLines = 1,
         )
         if (shown < total) {
-            val interaction = remember { MutableInteractionSource() }
-            val hovered by interaction.collectIsHoveredAsState()
-            Text(
-                stringResource(Res.string.toggle_menu_show_all),
-                modifier = Modifier
-                    .clip(ShowAllShape)
-                    .background(
-                        if (hovered) AppTheme.colors.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
-                        else Color.Transparent
-                    )
-                    .hoverable(interaction)
-                    .clickable(interactionSource = interaction, indication = null, onClick = onShowAll)
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.primary,
-                maxLines = 1,
+            StandardButton(
+                text = stringResource(Res.string.toggle_menu_show_all),
+                onClick = onShowAll,
+                // Kept about the size of the link it replaced, inside the 32dp header line.
+                modifier = Modifier.height(SHOW_ALL_HEIGHT),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     }
