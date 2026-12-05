@@ -109,6 +109,8 @@ object Strings {
     // Status messages
     val generating: String get() = bundle.getString("generating")
     val previewLabel: String get() = bundle.getString("preview_label")
+    val previewSeek: String get() = bundle.getString("preview_seek")
+    val colorOpacityOf: String get() = bundle.getString("color_opacity_of")
     val noPresets: String get() = bundle.getString("no_presets")
 
     // Animation style names

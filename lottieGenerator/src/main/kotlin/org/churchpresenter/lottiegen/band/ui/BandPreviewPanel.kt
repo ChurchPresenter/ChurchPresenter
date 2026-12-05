@@ -197,8 +197,7 @@ private fun Transport(
                 value = seekValue,
                 onValueChange = onSeek,
                 valueRange = 0f..1f,
-                trackHeight = 5.dp,
-                knobSize = 13.dp,
+                contentDescription = Strings.previewSeek,
             )
             val tick = Tokens.LabelText.copy(alpha = GUIDE_ALPHA)
             Canvas(Modifier.fillMaxWidth().height(9.dp)) {

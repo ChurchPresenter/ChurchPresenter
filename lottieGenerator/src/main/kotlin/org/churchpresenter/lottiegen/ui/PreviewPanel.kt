@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
@@ -313,18 +312,9 @@ private fun TransportBar(
             value = seekValue,
             onValueChange = onSeek,
             valueRange = 0f..1f,
+            contentDescription = Strings.previewSeek,
             modifier = Modifier.weight(1f),
-            trackHeight = 6.dp,
-            knobSize = 15.dp
-        )
-        Text(
-            "%.0f%%".format(seekValue * PERCENT_SCALE),
-            modifier = Modifier.widthIn(min = 42.dp),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            color = Tokens.HexText,
-            textAlign = TextAlign.End,
-            maxLines = 1
+            valueText = "%.0f%%".format(seekValue * PERCENT_SCALE),
         )
     }
 }

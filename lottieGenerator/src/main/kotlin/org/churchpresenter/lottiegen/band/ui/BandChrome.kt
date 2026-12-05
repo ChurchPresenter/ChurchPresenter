@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,7 +81,6 @@ internal fun ThinSlider(
     format: (Float) -> String,
     unit: String = "",
     modifier: Modifier = Modifier,
-    fill: Color? = null,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -102,9 +100,7 @@ internal fun ThinSlider(
             value = value,
             onValueChange = onValueChange,
             valueRange = valueRange,
-            trackHeight = 4.dp,
-            knobSize = 11.dp,
-            fillBrush = fill?.let { SolidColor(it) },
+            contentDescription = label,
         )
     }
 }
@@ -120,6 +116,7 @@ internal fun InlineSlider(
     unit: String = "",
     labelWidth: Dp = 42.dp,
     swatch: Color? = null,
+    contentDescription: String = label,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -135,10 +132,8 @@ internal fun InlineSlider(
             value = value,
             onValueChange = onValueChange,
             valueRange = valueRange,
+            contentDescription = contentDescription,
             modifier = Modifier.weight(1f),
-            trackHeight = 4.dp,
-            knobSize = 11.dp,
-            fillBrush = swatch?.let { SolidColor(it) },
         )
         Text(
             format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,

@@ -208,6 +208,7 @@ private fun TextStyleRow(label: String, color: String, onColor: (String) -> Unit
                 format = { it.toInt().toString() },
                 unit = Strings.bandUnitPx,
                 labelWidth = 0.dp,
+                contentDescription = label,
             )
         }
     }

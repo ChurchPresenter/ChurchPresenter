@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.ui.components
 
+import org.churchpresenter.lottiegen.ui.Strings
+import java.text.MessageFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -111,7 +113,8 @@ fun ColorPickerRow(
                 value = alpha.toFloat(),
                 onValueChange = { onAlphaChange(it.toInt()) },
                 valueRange = 0f..100f,
-                modifier = Modifier.weight(1f)
+                contentDescription = MessageFormat.format(Strings.colorOpacityOf, label),
+                modifier = Modifier.weight(1f),
             )
 
             Text(

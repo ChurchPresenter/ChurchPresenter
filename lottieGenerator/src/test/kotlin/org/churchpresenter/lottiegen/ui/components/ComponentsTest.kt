@@ -20,7 +20,6 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.Hosted
 import org.churchpresenter.lottiegen.ui.Strings
-import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.ui.click
 import org.churchpresenter.lottiegen.ui.clickDescription
 import org.churchpresenter.lottiegen.ui.hasNode
@@ -106,12 +105,12 @@ class ComponentsTest {
             Column {
                 Text("stepped")
                 Hosted(stepped, { stepped = it }) { v, set ->
-                    LottieSlider(v, set, 0f..1f, Modifier.width(400.dp), steps = 3, trackColor = Tokens.CanvasBg)
+                    LottieSlider(v, set, 0f..1f, "stepped", Modifier.width(400.dp), steps = 3)
                 }
                 Text("locked")
-                LottieSlider(locked, { locked = it }, 0f..1f, Modifier.width(400.dp), enabled = false)
+                LottieSlider(locked, { locked = it }, 0f..1f, "locked", Modifier.width(400.dp), enabled = false)
                 Text("flat")
-                LottieSlider(flat, { flat = it }, 1f..1f, Modifier.width(400.dp))
+                LottieSlider(flat, { flat = it }, 1f..1f, "flat", Modifier.width(400.dp))
             }
         }
         tapBelow("stepped", 10.dp, 0.0f)
