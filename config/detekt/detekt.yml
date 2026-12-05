@@ -200,7 +200,7 @@ live-safe:
       - '**/src/jvmMain/**'
 
 # Looks come from the theme: ThemeTokensOnly fails on a Material import, or a color, corner shape,
-# text size or font family literal, in main code. What is excluded below is excluded on purpose.
+# corner radius, text size or font family literal, in main code. What is excluded below is excluded on purpose.
 theme-tokens:
   active: true
   ThemeTokensOnly:

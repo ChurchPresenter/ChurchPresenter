@@ -57,14 +57,30 @@ class ThemeTokensOnlyTest {
     }
 
     @Test
-    fun `a rounded corner shape is reported, the theme's shape is not`() {
+    fun `a written corner shape is reported, the theme's role is not`() {
         assertReports(
             """
             val a = RoundedCornerShape(4.dp)
             val b = AppShape(4.dp)
-            val c = AppTheme.shapes.m
+            val c = AppShape(percent = 50)
+            val d = AppTheme.shapes.card
+            val e = DefaultAppShapes.card.top()
+            val f = AppTheme.shapes.liveTool(size)
             """,
-            "Take the shape",
+            "Name a shape", "Name a shape", "Name a shape",
+        )
+    }
+
+    @Test
+    fun `a canvas radius written in dp is reported, a token or a measured one is not`() {
+        assertReports(
+            """
+            val a = CornerRadius(8.dp.toPx())
+            val b = CornerRadius(radius, 1.5.dp.toPx())
+            val c = CornerRadius(AppRadius.M.toPx())
+            val d = CornerRadius(trackHeight / 2f)
+            """,
+            "`CornerRadius(8.dp.toPx())`", "`CornerRadius(radius, 1.5.dp.toPx())`",
         )
     }
 
