@@ -3,16 +3,12 @@
 package org.churchpresenter.announcements
 
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasImeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.input.ImeAction
-import org.churchpresenter.sharedui.testing.confirmColorDialogWith
 import org.churchpresenter.settings.AnnouncementsSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -29,16 +25,10 @@ class AnnouncementsTabShadowRowTest {
         opacity: Int = 63,
     ) = AnnouncementsSettings(shadow = true, shadowColor = color, shadowSize = size, shadowOpacity = opacity)
 
-    /**
-     * Opens the color field showing [fromHex] and confirms [toHex].
-     *
-     * A local copy of `recolor` without its `performScrollTo`: the toolbar's shadow row has no
-     * scrollable ancestor, and `performScrollTo` fails outright on a node that has none.
-     */
+    /** Types [toHex] over the color field showing [fromHex]; the field applies it as typed. */
     private fun ComposeUiTest.recolorHere(fromHex: String, toHex: String) {
-        onAllNodes(hasClickAction() and hasText(fromHex)).onFirst().performClick()
+        onNode(hasSetTextAction() and hasText(fromHex)).performTextReplacement(toHex)
         waitForIdle()
-        confirmColorDialogWith(toHex)
     }
 
     /** No `performScrollTo`: the toolbar's shadow row has no scrollable ancestor to scroll within. */

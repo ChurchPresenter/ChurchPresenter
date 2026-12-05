@@ -11,12 +11,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.up
-import org.churchpresenter.sharedui.composables.screenPositionTag
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -30,6 +30,10 @@ import kotlin.test.assertTrue
 class AnnouncementsTabLayoutTest {
 
     private fun ComposeUiTest.bounds(tag: String): Rect = onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+
+    /** The position grid's middle cell. */
+    private fun ComposeUiTest.centerCell(): Rect =
+        onNode(hasContentDescription("Center") and hasClickAction()).fetchSemanticsNode().boundsInRoot
 
     private fun ComposeUiTest.dragDivider(byPx: Float) {
         onNodeWithTag(ANNOUNCEMENTS_TEXT_DIVIDER_TAG).performTouchInput {
@@ -86,7 +90,7 @@ class AnnouncementsTabLayoutTest {
     @Test
     fun `position, background and animation sit under the preview, beside the timer`() = announcementsTab { _, _ ->
         val preview = bounds(ANNOUNCEMENTS_PREVIEW_TAG)
-        val position = bounds(screenPositionTag(Constants.CENTER))
+        val position = centerCell()
         val text = bounds(ANNOUNCEMENTS_TEXT_BOX_TAG)
         val loopCount = loopCountIncrement().fetchSemanticsNode().boundsInRoot
 
@@ -105,7 +109,7 @@ class AnnouncementsTabLayoutTest {
     fun `a portrait output's preview fits above its controls instead of running off the bottom`() =
         announcementsTab(previewOutput = portraitOutput) { _, _ ->
             val preview = bounds(ANNOUNCEMENTS_PREVIEW_TAG)
-            val position = bounds(screenPositionTag(Constants.CENTER))
+            val position = centerCell()
             val loopCount = loopCountIncrement().fetchSemanticsNode().boundsInRoot
             val root = onRoot().fetchSemanticsNode().boundsInRoot
 
