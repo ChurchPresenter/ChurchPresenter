@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">أدخل رقمًا من %1$d إلى %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">المدة التي تبقى فيها كل شريحة قبل الانتقال إلى التالية.</string>
     <string name="transition_duration_hint">المدة التي يستغرقها الانتقال بين الشرائح.</string>
+    <string name="slide_interval_short">الفاصل (ث)</string>
+    <string name="slide_transition_short">الانتقال (مل.ث)</string>
     <string name="animation_type">نوع الحركة:</string>
     <string name="animation_crossfade">تلاشٍ متقاطع</string>
     <string name="animation_fade">تلاشٍ</string>

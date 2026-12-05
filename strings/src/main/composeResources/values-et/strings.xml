@@ -563,6 +563,8 @@
     <string name="value_dialog_out_of_range">Sisesta arv vahemikus %1$d kuni %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Kui kaua iga slaid ekraanil püsib, enne kui edasi liigutakse.</string>
     <string name="transition_duration_hint">Kui kaua kestab üleminek slaidide vahel.</string>
+    <string name="slide_interval_short">Intervall (s)</string>
+    <string name="slide_transition_short">Üleminek (ms)</string>
     <string name="animation_type">Animatsiooni tüüp:</string>
     <string name="animation_crossfade">Risthajumine</string>
     <string name="animation_fade">Hajumine</string>

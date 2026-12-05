@@ -407,6 +407,8 @@
     <string name="value_dialog_out_of_range">Введите число от %1$d до %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Сколько времени каждый слайд остаётся на экране перед переходом.</string>
     <string name="transition_duration_hint">Сколько длится переход между слайдами.</string>
+    <string name="slide_interval_short">Интервал (с)</string>
+    <string name="slide_transition_short">Переход (мс)</string>
     <string name="animation_type">Тип анимации:</string>
     <string name="animation_crossfade">Плавный переход</string>
     <string name="animation_fade">Затухание</string>

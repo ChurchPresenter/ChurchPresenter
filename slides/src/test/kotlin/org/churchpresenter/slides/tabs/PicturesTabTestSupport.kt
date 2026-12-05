@@ -14,6 +14,8 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -205,15 +207,16 @@ internal fun ComposeUiTest.openTile(caption: String) {
     waitForIdle()
 }
 
-internal fun ComposeUiTest.openIntervalEditor() = openTile("AUTO-SCROLL INTERVAL")
-
-internal fun ComposeUiTest.openTransitionEditor() = openTile("TRANSITION DURATION")
-
 /** Opens the animation dropdown, which is merged into one node the same way the tiles are. */
 internal fun ComposeUiTest.openAnimationDropdown() = openTile("ANIMATION TYPE")
 
-/** The number field inside whichever editor dialog is open — the only field taking typed text. */
-internal fun ComposeUiTest.editorField() = onAllNodes(hasSetTextAction())[0]
+/** The text input of the timing field labeled [label], as the field shows it ("INTERVAL (S)"). */
+internal fun ComposeUiTest.timingField(label: String) =
+    onNode(hasSetTextAction() and hasAnySibling(hasText(label)))
+
+internal fun ComposeUiTest.intervalField() = timingField("INTERVAL (S)")
+
+internal fun ComposeUiTest.transitionField() = timingField("TRANSITION (MS)")
 
 /** Waits until every one of [names] has been decoded and drawn. */
 internal fun ComposeUiTest.awaitThumbnails(vararg names: String) =

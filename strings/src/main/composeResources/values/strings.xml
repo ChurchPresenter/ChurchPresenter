@@ -874,6 +874,8 @@
     <string name="value_dialog_out_of_range">Enter a number from %1$d to %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">How long each slide stays before advancing.</string>
     <string name="transition_duration_hint">How long the transition between slides takes.</string>
+    <string name="slide_interval_short">Interval (s)</string>
+    <string name="slide_transition_short">Transition (ms)</string>
     <string name="animation_type">Animation Type:</string>
     <string name="animation_crossfade">Crossfade</string>
     <string name="animation_fade">Fade</string>

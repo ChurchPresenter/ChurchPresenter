@@ -378,6 +378,8 @@
     <string name="value_dialog_out_of_range">%1$d мен %2$d %3$s аралығындағы санды енгізіңіз.</string>
     <string name="auto_scroll_interval_hint">Әр слайд келесісіне өткенге дейін қанша уақыт тұрады.</string>
     <string name="transition_duration_hint">Слайдтар арасындағы өту қанша уақытқа созылады.</string>
+    <string name="slide_interval_short">Аралық (с)</string>
+    <string name="slide_transition_short">Өту (мс)</string>
     <string name="animation_type">Анимация түрі:</string>
     <string name="animation_crossfade">Біртіндеп өту</string>
     <string name="animation_fade">Жоғалу</string>

@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">Skriv inn et tall fra %1$d til %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Hvor lenge hvert lysbilde vises før det går videre.</string>
     <string name="transition_duration_hint">Hvor lang tid overgangen mellom lysbildene tar.</string>
+    <string name="slide_interval_short">Intervall (s)</string>
+    <string name="slide_transition_short">Overgang (ms)</string>
     <string name="animation_type">Animasjonstype:</string>
     <string name="animation_crossfade">Krysstoning</string>
     <string name="animation_fade">Toning</string>

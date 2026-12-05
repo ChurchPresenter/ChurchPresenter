@@ -826,6 +826,8 @@
     <string name="value_dialog_out_of_range">Pāpaʻi i te hōʻē numera mai te %1$d e tae atu i te %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Te maoro e vai ai te hōhoʻa tātaʻitahi hou e haere ai i te mea i muri.</string>
     <string name="transition_duration_hint">Te maoro o te tauiraʻa i rotopū i te mau hōhoʻa.</string>
+    <string name="slide_interval_short">Taime (s)</string>
+    <string name="slide_transition_short">Tauiraʻa (ms)</string>
     <string name="animation_type">Huru animation:</string>
     <string name="animation_crossfade">Fondu enchaîné</string>
     <string name="animation_fade">Fondu</string>

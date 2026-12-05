@@ -12,7 +12,9 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -73,6 +75,32 @@ class NumberFieldTest {
         assertEquals(1.0, value())
         onNodeWithContentDescription("Decrease").assertIsNotEnabled()
         onNodeWithContentDescription("Increase").assertIsEnabled()
+    }
+
+    @Test
+    fun `tab goes from the field to the next field, past the arrows`() = runComposeUiTest {
+        numberField(2.0)
+        input().requestFocus()
+        input().performKeyInput { pressKey(Key.Tab) }
+        waitForIdle()
+        onAllNodes(hasSetTextAction())[1].assertIsFocused()
+        onNodeWithContentDescription("Increase").assertIsNotFocused()
+        onNodeWithContentDescription("Decrease").assertIsNotFocused()
+    }
+
+    @Test
+    fun `an arrow clicked while typing shows its value and keeps it`() = runComposeUiTest {
+        val value = numberField(2.0)
+        input().requestFocus()
+        input().performTextReplacement("7")
+        waitForIdle()
+        onNodeWithContentDescription("Increase").performMouseInput { click(center) }
+        waitForIdle()
+        assertEquals(8.0, value())
+        onNodeWithText("8").assertExists()
+        leave()
+        waitForIdle()
+        assertEquals(8.0, value())
     }
 
     @Test

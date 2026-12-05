@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">ป้อนตัวเลขตั้งแต่ %1$d ถึง %2$d %3$s</string>
     <string name="auto_scroll_interval_hint">แต่ละสไลด์จะแสดงนานเท่าใดก่อนเปลี่ยนไปสไลด์ถัดไป</string>
     <string name="transition_duration_hint">การเปลี่ยนระหว่างสไลด์ใช้เวลานานเท่าใด</string>
+    <string name="slide_interval_short">ช่วงเวลา (วิ)</string>
+    <string name="slide_transition_short">เปลี่ยนภาพ (ms)</string>
     <string name="animation_type">ชนิดภาพเคลื่อนไหว:</string>
     <string name="animation_crossfade">จางสลับ</string>
     <string name="animation_fade">จางหาย</string>

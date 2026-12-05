@@ -1,6 +1,10 @@
 package org.churchpresenter.hosanna.composables.model
 
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -72,5 +76,16 @@ class SliderModelTest {
         assertEquals("+3", signedText(3.0, 0))
         assertEquals("0", signedText(0.0, 0))
         assertEquals("+0.5", signedText(0.5, 1))
+    }
+
+    @Test
+    fun `the bubble sits centered over its point, clear of the track's middle`() {
+        val track = IntRect(100, 200, 400, 224)
+        val bubble = IntSize(40, 20)
+        assertEquals(IntOffset(130, 212 - 7 - 6 - 20), bubbleOffset(track, bubble, x = 50, above = 7, gap = 6))
+        assertEquals(
+            IntOffset(130, 179),
+            BubblePositionProvider(50, 7, 6).calculatePosition(track, IntSize(800, 600), LayoutDirection.Ltr, bubble),
+        )
     }
 }
