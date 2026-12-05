@@ -1,5 +1,7 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.Image
@@ -146,7 +148,7 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
                 color = if (selected) Color.Transparent else AppTheme.colors.outlineVariant,
                 shape = shape
             )
-            .clickable(onClick = onClick)
+            .chipClick(onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 9.dp)
     ) {
         Text(
@@ -369,7 +371,7 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
             .clip(shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .background(AppTheme.colors.surfaceContainer)
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,

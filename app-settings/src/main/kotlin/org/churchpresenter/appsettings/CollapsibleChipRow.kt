@@ -1,7 +1,7 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -137,7 +137,7 @@ internal fun MoreLessToggle(text: String, expanded: Boolean, onClick: () -> Unit
         Modifier
             .keyboardFocusRing(shape)
             .clip(shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .linkClick(role = Role.Button, onClick = onClick)
             .testTag(CHIPS_TOGGLE_TAG),
     )
 }
