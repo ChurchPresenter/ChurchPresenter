@@ -1,4 +1,5 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -45,7 +46,6 @@ import org.churchpresenter.lottiegen.model.TIMING_PRESETS
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.DeleteIconButton
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
-import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
@@ -195,20 +195,45 @@ internal fun ShapeSection(viewModel: LottieGenState) {
         )
         Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             FieldRow {
-                LottieCheckbox(Strings.showBackground, cfg.bgEnabled,
-                    { viewModel.updateConfig { c -> c.copy(bgEnabled = it) } }, Modifier.weight(1f))
-                LottieCheckbox(Strings.shadow, cfg.shadowEnabled,
-                    { viewModel.updateConfig { c -> c.copy(shadowEnabled = it) } }, Modifier.weight(1f))
+                Checkbox(
+                    checked = cfg.bgEnabled,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(bgEnabled = it) } },
+                    label = Strings.showBackground,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
+                Checkbox(
+                    checked = cfg.shadowEnabled,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(shadowEnabled = it) } },
+                    label = Strings.shadow,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
             }
             FieldRow {
-                LottieCheckbox(Strings.hideName, cfg.hideName,
-                    { viewModel.updateConfig { c -> c.copy(hideName = it) } }, Modifier.weight(1f))
-                LottieCheckbox(Strings.hideInfo, cfg.hideInfo,
-                    { viewModel.updateConfig { c -> c.copy(hideInfo = it) } }, Modifier.weight(1f))
+                Checkbox(
+                    checked = cfg.hideName,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(hideName = it) } },
+                    label = Strings.hideName,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
+                Checkbox(
+                    checked = cfg.hideInfo,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(hideInfo = it) } },
+                    label = Strings.hideInfo,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
             }
             FieldRow {
-                LottieCheckbox(Strings.hideDetail, cfg.hideDetail,
-                    { viewModel.updateConfig { c -> c.copy(hideDetail = it) } }, Modifier.weight(1f))
+                Checkbox(
+                    checked = cfg.hideDetail,
+                    onCheckedChange = { viewModel.updateConfig { c -> c.copy(hideDetail = it) } },
+                    label = Strings.hideDetail,
+                    modifier = Modifier.weight(1f),
+                    compact = true,
+                )
                 Box(Modifier.weight(1f))
             }
         }
@@ -224,8 +249,12 @@ internal fun LogoSection(viewModel: LottieGenState) {
         Strings.sectionLogo,
         hint = if (cfg.logoEnabled) cfg.logoSelect.ifEmpty { Strings.logoNone } else Strings.logoNone
     ) {
-        LottieCheckbox(Strings.showLogo, cfg.logoEnabled,
-            { viewModel.updateConfig { c -> c.copy(logoEnabled = it) } })
+        Checkbox(
+            checked = cfg.logoEnabled,
+            onCheckedChange = { viewModel.updateConfig { c -> c.copy(logoEnabled = it) } },
+            label = Strings.showLogo,
+            compact = true,
+        )
 
         Dropdown(
             entries = listOf(MenuEntry.Item(LOGO_NONE_KEY, Strings.logoNone)) +

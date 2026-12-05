@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,7 +34,6 @@ import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.band.LocalBandColorField
 import org.churchpresenter.lottiegen.ui.components.ColorPickerDialog
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
-import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
 import org.churchpresenter.theme.AppTheme
 
 /*
@@ -202,8 +202,8 @@ internal fun parseBandHex(hex: String): Color? {
     return Color(digits.toLong(HEX_RADIX) or OPAQUE)
 }
 
-/** The 17dp square check with its label -- the main generator's own [LottieCheckbox], so the two windows share one. */
+/** A check with its label, the full width of the pane. */
 @Composable
 internal fun BandCheckbox(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    LottieCheckbox(label, checked, onCheckedChange, Modifier.fillMaxWidth())
+    Checkbox(checked, onCheckedChange, label, Modifier.fillMaxWidth(), compact = true)
 }

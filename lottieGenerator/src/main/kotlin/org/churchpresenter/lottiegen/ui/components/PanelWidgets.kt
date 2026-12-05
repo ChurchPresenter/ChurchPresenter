@@ -1,29 +1,21 @@
 package org.churchpresenter.lottiegen.ui.components
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Warning
 import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
 
 /** Hover tooltip wrapper for control-panel widgets. */
@@ -47,54 +39,6 @@ fun HiddenFieldWarning(tooltip: String) {
                 modifier = Modifier.size(16.dp)
             )
         }
-    }
-}
-
-/**
- * A square check: sunken while clear, a raised accent key with a check mark when ticked -- the
- * app's own checkbox look.
- */
-@Composable
-fun LottieCheckbox(
-    label: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = elevationPalette()
-    val boxShape = AppTheme.shapes.swatch
-    Row(
-        modifier = modifier.toggleRowClick { onCheckedChange(!checked) },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(17.dp)
-                .then(
-                    if (checked) {
-                        Modifier.raised(boxShape, palette.accent, palette, lift = 2.dp)
-                    } else {
-                        Modifier.sunken(boxShape, palette)
-                    }
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            if (checked) {
-                Icon(
-                    Icons.Default.Check,
-                    contentDescription = null,
-                    tint = palette.accent.ink,
-                    modifier = Modifier.size(12.dp)
-                )
-            }
-        }
-        Text(
-            label,
-            fontSize = AppTheme.typography.caption.fontSize,
-            color = if (checked) Tokens.PrimaryText else Tokens.LabelText,
-            maxLines = 1
-        )
     }
 }
 
