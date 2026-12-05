@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -196,7 +196,7 @@ internal fun CardTab(
         modifier = Modifier
             .width(IntrinsicSize.Max)
             .keyboardFocusRing(AppTheme.shapes.chip)
-            .selectable(selected = selected, role = Role.Tab, onClick = onSelect),
+            .tabSelect(selected = selected, role = Role.Tab, onClick = onSelect),
     ) {
         Row(
             modifier = Modifier.height(38.dp).padding(horizontal = 12.dp),
