@@ -313,12 +313,16 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 value = cfg.animDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(animDuration = s) } },
                 range = MIN_ANIM_SECONDS..MAX_ANIM_SECONDS,
+                step = SECONDS_STEP,
+                decimals = 1,
                 modifier = Modifier.weight(1f),)
             LottieFloatField(
                 label = Strings.holdDuration,
                 value = cfg.holdDuration,
                 onCommit = { s -> viewModel.updateConfig { c -> c.copy(holdDuration = s) } },
                 range = 0f..MAX_HOLD_SECONDS,
+                step = SECONDS_STEP,
+                decimals = 1,
                 modifier = Modifier.weight(1f),)
         }
     }
@@ -457,3 +461,6 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         }
     }
 }
+
+/** How far an arrow moves a duration, in seconds. */
+private const val SECONDS_STEP = 0.5

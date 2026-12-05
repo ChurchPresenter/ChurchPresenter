@@ -150,12 +150,16 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.nameSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(nameSize = s) } },
             range = MIN_TEXT_EM..MAX_TEXT_EM,
+            step = EM_STEP,
+            decimals = 2,
             modifier = Modifier.weight(1f),)
         LottieFloatField(
             label = Strings.infoSize,
             value = cfg.infoSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(infoSize = s) } },
             range = MIN_TEXT_EM..MAX_TEXT_EM,
+            step = EM_STEP,
+            decimals = 2,
             modifier = Modifier.weight(1f),)
     }
     FieldRow {
@@ -164,6 +168,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.detailSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(detailSize = s) } },
             range = MIN_TEXT_EM..MAX_TEXT_EM,
+            step = EM_STEP,
+            decimals = 2,
             modifier = Modifier.weight(1f),)
         Box(Modifier.weight(1f))
     }
@@ -323,3 +329,6 @@ internal fun ColorsSection(viewModel: LottieGenState) {
         }
     }
 }
+
+/** How far an arrow moves a text size, in ems. */
+private const val EM_STEP = 0.05

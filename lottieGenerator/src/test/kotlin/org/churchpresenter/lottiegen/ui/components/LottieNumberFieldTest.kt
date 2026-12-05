@@ -101,7 +101,9 @@ class LottieNumberFieldTest {
     @Test
     fun `Enter on text that is not a number puts the last value back`() = runDesktopComposeUiTest(600, 300) {
         var seconds by mutableStateOf(2f)
-        showDark(400.dp, 200.dp) { LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f) }
+        showDark(400.dp, 200.dp) {
+            LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f, step = 0.5, decimals = 1)
+        }
         input().assertShows("2")
         input().performTextReplacement("")
         input().performImeAction()
@@ -114,7 +116,9 @@ class LottieNumberFieldTest {
     fun `a decimal comma is accepted and a trailing point is left alone while typing`() =
         runDesktopComposeUiTest(600, 300) {
             var seconds by mutableStateOf(2f)
-            showDark(400.dp, 200.dp) { LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f) }
+            showDark(400.dp, 200.dp) {
+            LottieFloatField("S", seconds, { seconds = it }, 0.5f..20f, step = 0.5, decimals = 1)
+        }
             input().performTextReplacement("3,")
             settle()
             input().assertShows("3,")
