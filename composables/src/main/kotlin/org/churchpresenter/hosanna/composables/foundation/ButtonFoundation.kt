@@ -172,7 +172,8 @@ internal fun ButtonFrame(
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
     val focused by interactionSource.collectIsFocusedAsState()
-    val state = buttonState(enabled, loading, hovered, pressed, focused)
+    // A flat button rings only for the keyboard, with the app's own ring, which its caller applies.
+    val state = buttonState(enabled, loading, hovered, pressed, focused && look.ink == null)
     val colors = AppTheme.colors.buttonColors(look.hierarchy, look.intent, state, look.ink)
     val container by animateColorAsState(
         colors.container,

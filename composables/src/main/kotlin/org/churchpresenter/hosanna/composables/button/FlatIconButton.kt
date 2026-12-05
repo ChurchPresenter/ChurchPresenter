@@ -18,10 +18,11 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 
 /**
- * An icon with no surface of its own until the pointer or the keyboard is on it, for toolbars, rows
- * and headers.
+ * An icon with no surface of its own until the pointer is on it, for toolbars, rows and headers. Its
+ * focus ring is the app's [keyboardFocusRing]: shown for the keyboard, never after a click.
  *
  * @param icon the icon.
  * @param contentDescription the button's name for screen readers.
@@ -49,6 +50,7 @@ fun FlatIconButton(
         interactionSource = interactionSource,
         modifier = modifier
             .size(metrics.side)
+            .keyboardFocusRing(AppTheme.shapes.control)
             .semantics { this.contentDescription = contentDescription },
         look = ButtonLook(
             ButtonHierarchy.Tertiary, ButtonIntent.Default, metrics.side, metrics.cornerRadius,
