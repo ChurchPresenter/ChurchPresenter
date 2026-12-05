@@ -1,9 +1,10 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.theme.AppRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -117,7 +118,7 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
                 if (selected) AppTheme.colors.primary else Color.Transparent,
                 FieldShape
             )
-            .clickable(onClick = onClick)
+            .rowClick(onClick = onClick)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -162,7 +163,7 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
                 Box(
                     modifier = Modifier
                         .height(40.dp)
-                        .clickable { onSelect(index) }
+                        .tabClick { onSelect(index) }
                         // Drawn, not laid out: an indicator child with fillMaxWidth() would expand
                         // to the row's constraints and stretch this tab across the whole window,
                         // pushing the other tabs off-screen.

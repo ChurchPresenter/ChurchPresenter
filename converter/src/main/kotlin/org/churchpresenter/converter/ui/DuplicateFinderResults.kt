@@ -1,7 +1,7 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -180,7 +180,7 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
             canonPath.startsWith(keepFolder!!.canonicalPath)
     Panel(
         shape = AppTheme.shapes.l,
-        modifier = Modifier.fillMaxWidth().padding(start = 28.dp).clickable {
+        modifier = Modifier.fillMaxWidth().padding(start = 28.dp).rowClick {
             markedForDelete = if (isMarked) markedForDelete - canonPath
                 else markedForDelete + canonPath
         },
