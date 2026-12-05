@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -306,8 +307,11 @@ private fun TranslationControls(
             onMove = { index, offset ->
                 onMoveTranslation(index, offset)
             },
+            // Wide enough for the whole "Translation order" label; as tall as the 34dp
+            // Add to Schedule and Go Live buttons beside it.
             modifier = Modifier
-                .widthIn(min = 127.dp, max = 174.dp),
+                .widthIn(min = 127.dp, max = 210.dp)
+                .height(34.dp),
         )
     }
 }
