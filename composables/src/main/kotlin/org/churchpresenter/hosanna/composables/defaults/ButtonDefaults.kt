@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.model.FabSize
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 
@@ -41,6 +42,20 @@ internal object IconButtonDefaults {
         IconButtonSize.Small -> Small
         IconButtonSize.Compact -> Compact
     }
+}
+
+internal object FlatIconButtonDefaults {
+    fun metrics(size: FlatIconButtonSize): IconButtonMetrics = when (size) {
+        FlatIconButtonSize.Toolbar -> flat(36.dp, 20.dp, AppRadius.M)
+        FlatIconButtonSize.Row -> flat(32.dp, 16.dp, AppRadius.M)
+        FlatIconButtonSize.Panel -> flat(30.dp, 16.dp, AppRadius.M)
+        FlatIconButtonSize.Header -> flat(28.dp, 14.dp, AppRadius.S)
+        FlatIconButtonSize.Compact -> flat(26.dp, 13.dp, AppRadius.S)
+        FlatIconButtonSize.Tiny -> flat(24.dp, 13.dp, AppRadius.S)
+    }
+
+    private fun flat(side: Dp, icon: Dp, radius: Dp) =
+        IconButtonMetrics(side = side, icon = icon, spinner = icon, cornerRadius = radius)
 }
 
 internal object CircularButtonDefaults {
