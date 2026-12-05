@@ -50,7 +50,6 @@ import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.qa_show_less
 import org.churchpresenter.strings.generated.resources.qa_show_more
 import org.churchpresenter.strings.generated.resources.tooltip_edit
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -118,7 +117,7 @@ internal fun QuestionRow(
             .padding(horizontal = rowPad(12.dp), vertical = rowPad(8.dp))
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.size(8.dp).clip(AppShape(4.dp)).background(statusColor))
+            Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))
             Spacer(Modifier.width(8.dp))
             // The sender's name sits under the time, so every question starts at the same place
             // whether or not its sender gave one.
@@ -168,7 +167,7 @@ private fun VoteBadges(question: Question) {
     if (question.upvotes <= 0 && question.downvotes <= 0) return
     Row(modifier = Modifier.padding(end = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         if (question.upvotes > 0) {
-            Panel(shape = AppShape(4.dp), color = AppTheme.colors.secondaryContainer) {
+            Panel(shape = AppTheme.shapes.tag, color = AppTheme.colors.secondaryContainer) {
                 Text(
                     text = "▲ ${question.upvotes}",
                     style = AppTheme.typography.captionSmall,
@@ -178,7 +177,7 @@ private fun VoteBadges(question: Question) {
             }
         }
         if (question.downvotes > 0) {
-            Panel(shape = AppShape(4.dp), color = AppTheme.colors.errorContainer) {
+            Panel(shape = AppTheme.shapes.tag, color = AppTheme.colors.errorContainer) {
                 Text(
                     text = "▼ ${question.downvotes}",
                     style = AppTheme.typography.captionSmall,

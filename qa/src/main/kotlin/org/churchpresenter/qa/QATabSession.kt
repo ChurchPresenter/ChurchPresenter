@@ -39,7 +39,6 @@ import org.churchpresenter.strings.generated.resources.qa_resume_session
 import org.churchpresenter.strings.generated.resources.qa_session_name_label
 import org.churchpresenter.strings.generated.resources.qa_session_option
 import org.churchpresenter.strings.generated.resources.qa_start_session
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -137,7 +136,7 @@ internal fun QATabScope.NewSessionDialog() {
 internal fun RunningSessionChip(name: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
-            .background(AppTheme.colors.successContainer, AppShape(8.dp))
+            .background(AppTheme.colors.successContainer, AppTheme.shapes.control)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
