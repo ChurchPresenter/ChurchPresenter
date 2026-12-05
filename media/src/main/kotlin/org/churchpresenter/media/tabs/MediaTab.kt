@@ -5,6 +5,8 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.selection.SeekBar
+import org.churchpresenter.strings.generated.resources.action_media_seek
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.sharedui.composables.BackgroundTarget
@@ -21,13 +23,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -43,22 +42,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
@@ -101,10 +85,7 @@ import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.MediaOutput
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.media.viewmodel.formatMediaTime
 import org.churchpresenter.theme.AppTheme
-
-private const val HANDLE_VISIBLE_ALPHA = 0.01f
 
 /** Upper bound of the loop-count field; 0 means repeat forever. */
 internal const val MEDIA_MAX_LOOP_COUNT = 99
@@ -297,15 +278,13 @@ private fun MediaTabScope.MediaPreviewCard(
     ) {
         // ── Seek bar ──────────────────────────────────────────────────
         if (viewModel.duration > 0) {
-            MediaSeekBar(
-                position = viewModel.currentPosition,
-                duration = viewModel.duration,
-                // No buffered-position feed from the player yet; wire this to VLC's cached
-                // position later to reveal the loaded-ahead region.
-                bufferedPosition = viewModel.currentPosition,
-                onSeek = { viewModel.position.seekTo(it) },
-                formatTime = { formatMediaTime(it) },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
+            // The player counts in milliseconds; the seek bar in seconds.
+            SeekBar(
+                position = viewModel.currentPosition / MILLIS_PER_SECOND,
+                duration = viewModel.duration / MILLIS_PER_SECOND,
+                onSeek = { viewModel.position.seekTo((it * MILLIS_PER_SECOND).toLong()) },
+                contentDescription = stringResource(Res.string.action_media_seek),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
             )
         } else if (viewModel.isLoaded && viewModel.isPlaying) {
             LinearProgress(progress = null, modifier = Modifier.fillMaxWidth(), thin = true)
@@ -413,143 +392,6 @@ private fun MediaTabScope.MediaOutputPreview(
     }
 }
 
-/**
- * Slim media seek bar: a 5px rounded track with a teal gradient played fill, a subtle grey
- * loaded-ahead (buffered) region, and elapsed/total times flanking it (elapsed bold-accented,
- * total muted). The white drag handle fades and scales in only on hover/drag, so the bar stays
- * clean at rest. Tap or drag anywhere on the track to seek.
- */
-@Composable
-private fun MediaSeekBar(
-    position: Long,
-    duration: Long,
-    bufferedPosition: Long,
-    onSeek: (Long) -> Unit,
-    formatTime: (Long) -> String,
-    modifier: Modifier = Modifier,
-) {
-    val playedFraction = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
-    val bufferedFraction = if (duration > 0) (bufferedPosition.toFloat() / duration).coerceIn(0f, 1f) else 0f
-
-    val interactionSource = remember { MutableInteractionSource() }
-    val hovered by interactionSource.collectIsHoveredAsState()
-    var dragging by remember { mutableStateOf(false) }
-    val active = hovered || dragging
-    val handleAlpha by animateFloatAsState(if (active) 1f else 0f, label = "seekHandleAlpha")
-    val handleScale by animateFloatAsState(if (active) 1f else 0.35f, label = "seekHandleScale")
-
-    val primary = AppTheme.colors.primary
-    val trackColor = AppTheme.colors.onSurface.copy(alpha = 0.14f)
-    val bufferedColor = AppTheme.colors.onSurface.copy(alpha = 0.28f)
-    val playedStart = primary.copy(alpha = 0.65f)
-    // Hoisted for the Canvas below, which cannot read the theme itself.
-    val handleColor = AppTheme.colors.onPrimary
-
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text(
-            text = formatTime(position),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = primary,
-            maxLines = 1,
-            textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(min = 42.dp)
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(20.dp)
-                .hoverable(interactionSource)
-                .seekGestures(duration, onSeek) { dragging = it },
-            contentAlignment = Alignment.CenterStart
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val trackH = 5.dp.toPx()
-                val cy = size.height / 2f
-                val top = cy - trackH / 2f
-                val radius = CornerRadius(trackH / 2f, trackH / 2f)
-                // Base track
-                drawRoundRect(
-                    color = trackColor,
-                    topLeft = Offset(0f, top),
-                    size = Size(size.width, trackH),
-                    cornerRadius = radius,
-                )
-                // Buffered (loaded-ahead) region
-                if (bufferedFraction > 0f) {
-                    drawRoundRect(
-                        color = bufferedColor,
-                        topLeft = Offset(0f, top),
-                        size = Size(size.width * bufferedFraction, trackH),
-                        cornerRadius = radius,
-                    )
-                }
-                // Played region — teal gradient
-                if (playedFraction > 0f) {
-                    val playedW = size.width * playedFraction
-                    drawRoundRect(
-                        brush = Brush.horizontalGradient(
-                            listOf(playedStart, primary),
-                            startX = 0f,
-                            endX = playedW.coerceAtLeast(trackH),
-                        ),
-                        topLeft = Offset(0f, top),
-                        size = Size(playedW, trackH),
-                        cornerRadius = radius
-                    )
-                }
-                // Hover handle — fades/scales in only on hover or drag
-                if (handleAlpha > HANDLE_VISIBLE_ALPHA) {
-                    val hx = (size.width * playedFraction).coerceIn(0f, size.width)
-                    drawCircle(
-                        color = handleColor.copy(alpha = handleAlpha),
-                        radius = 6.dp.toPx() * handleScale,
-                        center = Offset(hx, cy),
-                    )
-                }
-            }
-        }
-        Text(
-            text = formatTime(duration),
-            style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1,
-            modifier = Modifier.widthIn(min = 42.dp)
-        )
-    }
-}
-
-/** Tap or drag anywhere on the track to seek; [onDragging] follows whether a drag is under way. */
-private fun Modifier.seekGestures(duration: Long, onSeek: (Long) -> Unit, onDragging: (Boolean) -> Unit): Modifier =
-    pointerInput(duration) {
-        detectTapGestures { offset ->
-            if (duration > 0 && size.width > 0) {
-                onSeek((offset.x / size.width * duration).toLong().coerceIn(0L, duration))
-            }
-        }
-    }
-    .pointerInput(duration) {
-        detectHorizontalDragGestures(
-            onDragStart = { offset ->
-                onDragging(true)
-                if (duration > 0 && size.width > 0) {
-                    onSeek((offset.x / size.width * duration).toLong().coerceIn(0L, duration))
-                }
-            },
-            onDragEnd = { onDragging(false) },
-            onDragCancel = { onDragging(false) },
-            onHorizontalDrag = { change, _ ->
-                if (duration > 0 && size.width > 0) {
-                    onSeek((change.position.x / size.width * duration).toLong().coerceIn(0L, duration))
-                }
-            }
-        )
-    }
-
 private fun fallbackPreviewOutput() = PreviewOutput(
     key = "",
     label = "",
@@ -557,3 +399,5 @@ private fun fallbackPreviewOutput() = PreviewOutput(
     showsMode = true,
     assignment = ScreenAssignment(),
 )
+
+private const val MILLIS_PER_SECOND = 1000.0

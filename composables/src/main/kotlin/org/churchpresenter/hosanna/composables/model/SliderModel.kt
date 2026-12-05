@@ -1,5 +1,10 @@
 package org.churchpresenter.hosanna.composables.model
 
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntOffset
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.abs
@@ -45,4 +50,25 @@ internal fun signedText(value: Double, decimals: Int): String {
         value < 0 -> "−$text"
         else -> text
     }
+}
+
+/**
+ * Where a slider's value bubble goes: centered on [x] and [above] plus [gap] over the middle of the
+ * track it belongs to, all in pixels from the track's start. The bubble is a popup, so a card that
+ * clips the track cannot cut it off.
+ */
+internal fun bubbleOffset(anchor: IntRect, popup: IntSize, x: Int, above: Int, gap: Int): IntOffset =
+    IntOffset(anchor.left + x - popup.width / 2, anchor.center.y - above - gap - popup.height)
+
+internal class BubblePositionProvider(
+    private val x: Int,
+    private val above: Int,
+    private val gap: Int,
+) : PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: IntRect,
+        windowSize: IntSize,
+        layoutDirection: LayoutDirection,
+        popupContentSize: IntSize,
+    ): IntOffset = bubbleOffset(anchorBounds, popupContentSize, x, above, gap)
 }

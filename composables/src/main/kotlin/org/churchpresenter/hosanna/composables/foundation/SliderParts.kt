@@ -1,5 +1,9 @@
 package org.churchpresenter.hosanna.composables.foundation
 
+import org.churchpresenter.hosanna.composables.model.BubblePositionProvider
+import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -11,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import org.churchpresenter.theme.ElevationLevel
 import org.churchpresenter.theme.AppTheme
@@ -53,18 +56,19 @@ private fun Modifier.thumbShadow(): Modifier =
 
 @Composable
 internal fun SliderBubble(x: Dp, above: Dp, text: String, colors: SliderColors) {
-    BasicText(
-        text,
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = Int.MAX_VALUE))
-                layout(0, 0) {
-                    val bottom = above + SliderDefaults.BubbleGap
-                    placeable.place(x.roundToPx() - placeable.width / 2, -bottom.roundToPx() - placeable.height)
-                }
-            }
-            .background(colors.bubble, RoundedCornerShape(SliderDefaults.BubbleRadius))
-            .padding(horizontal = SliderDefaults.BubblePaddingX, vertical = SliderDefaults.BubblePaddingY),
-        style = AppTheme.typography.captionStrong.tabular().copy(color = colors.bubbleInk),
-    )
+    // A popup, not a child drawn past the track's edge: a card that clips the track (the Media tab's
+    // video card does) would otherwise cut the bubble off.
+    val density = LocalDensity.current
+    val position = with(density) {
+        BubblePositionProvider(x.roundToPx(), above.roundToPx(), SliderDefaults.BubbleGap.roundToPx())
+    }
+    Popup(popupPositionProvider = position, properties = PopupProperties(focusable = false)) {
+        BasicText(
+            text,
+            modifier = Modifier
+                .background(colors.bubble, RoundedCornerShape(SliderDefaults.BubbleRadius))
+                .padding(horizontal = SliderDefaults.BubblePaddingX, vertical = SliderDefaults.BubblePaddingY),
+            style = AppTheme.typography.captionStrong.tabular().copy(color = colors.bubbleInk),
+        )
+    }
 }

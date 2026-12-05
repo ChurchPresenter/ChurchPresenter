@@ -5,6 +5,8 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.hosanna.composables.selection.Slider
+import org.churchpresenter.strings.generated.resources.canvas_video_volume
 import androidx.compose.ui.focus.focusProperties
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.button.CircularToggleButton
@@ -65,7 +67,6 @@ import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.stop
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.sharedui.utils.icon
 import org.churchpresenter.sharedui.utils.label
@@ -314,13 +315,16 @@ private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel,) {
                 enabled = viewModel.isLoaded,
             )
         }
-        SlimSlider(
-            value = if (viewModel.isMuted) 0f else viewModel.volume,
-            onValueChange = { viewModel.audio.setVolume(it) },
-            valueRange = 0f..1f,
-            enabled = viewModel.isLoaded,
+        // The player keeps volume as 0 to 1; the slider shows it as a percentage.
+        Slider(
+            value = (if (viewModel.isMuted) 0f else viewModel.volume) * PERCENT,
+            onValueChange = { viewModel.audio.setVolume((it / PERCENT).toFloat()) },
+            contentDescription = stringResource(Res.string.canvas_video_volume),
             modifier = Modifier.width(MEDIA_VOLUME_SLIDER_WIDTH),
-            trailingLabel = "${(viewModel.effectiveVolume * 100).toInt()}%"
+            valueText = "${(viewModel.effectiveVolume * PERCENT).toInt()}%",
+            enabled = viewModel.isLoaded,
         )
     }
 }
+
+private const val PERCENT = 100.0
