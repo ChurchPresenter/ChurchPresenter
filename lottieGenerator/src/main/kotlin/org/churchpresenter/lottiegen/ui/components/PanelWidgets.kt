@@ -6,8 +6,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -20,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.RaisedFill
@@ -96,53 +93,6 @@ fun LottieCheckbox(
             label,
             fontSize = AppTheme.typography.caption.fontSize,
             color = if (checked) Tokens.PrimaryText else Tokens.LabelText,
-            maxLines = 1
-        )
-    }
-}
-
-/** The raised primary action (Download JSON / Save Lower Third), in the accent. */
-@Composable
-fun AccentButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val fill = elevationPalette().accent
-    Box(
-        modifier = modifier
-            .height(38.dp)
-            .raisedKey(Tokens.ButtonShape, fill, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold, color = fill.ink,
-            maxLines = 1)
-    }
-}
-
-/** The raised neutral secondary action. [compact] is the 25–30dp variant used inside section headers. */
-@Composable
-fun SubtleButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    compact: Boolean = false
-) {
-    val fill = elevationPalette().key
-    val shape = if (compact) AppTheme.shapes.tile else Tokens.ButtonShape
-
-    Box(
-        modifier = modifier
-            .height(if (compact) 25.dp else 38.dp)
-            .raisedKey(shape, fill, onClick = onClick)
-            .padding(horizontal = if (compact) 10.dp else 14.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text,
-            fontSize = if (compact) AppTheme.typography.captionSmall.fontSize else AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            color = fill.ink,
             maxLines = 1
         )
     }

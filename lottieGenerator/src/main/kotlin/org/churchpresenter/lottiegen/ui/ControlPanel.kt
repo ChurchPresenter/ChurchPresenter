@@ -1,5 +1,8 @@
 package org.churchpresenter.lottiegen.ui
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.NoControlTag
@@ -34,9 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.band.BandFontPicker
-import org.churchpresenter.lottiegen.ui.components.AccentButton
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
-import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import org.churchpresenter.theme.AppTheme
 
 /** The ranges every numeric field in this panel is clamped to. */
@@ -176,7 +177,7 @@ fun ControlPanel(
                 }
             },
             confirmButton = {
-                AccentButton(Strings.batchImportBtn, {
+                StandardButton(Strings.batchImportBtn, {
                     val (added, updated) = viewModel.batchImportPresets(batchImportText)
                     viewModel.updateStatusText(Strings.batchImportedStatus(added, updated))
                     showBatchImport = false
@@ -184,7 +185,12 @@ fun ControlPanel(
                 })
             },
             dismissButton = {
-                SubtleButton(Strings.cancelBtn, { showBatchImport = false; batchImportText = "" })
+                StandardButton(
+                    Strings.cancelBtn,
+                    { showBatchImport = false; batchImportText = "" },
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         )
     }

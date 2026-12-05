@@ -1,5 +1,8 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -137,17 +139,7 @@ internal fun LookPopover(
                 PictureTransformSliders(viewModel, role, image)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                val okFill = elevationPalette().accent
-                Box(
-                    modifier = Modifier
-                        .height(33.dp)
-                        .raisedKey(AppTheme.shapes.popover, okFill, onClick = onDismiss)
-                        .padding(horizontal = 24.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(Strings.ok, fontSize = AppTheme.typography.body.fontSize, fontWeight = FontWeight.Bold,
-                        color = okFill.ink)
-                }
+                StandardButton(Strings.ok, onDismiss)
             }
         }
     }
@@ -218,17 +210,12 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
 /** The button that opens the picture chooser — the host's when it lends one, Swing's otherwise. */
 @Composable
 private fun PictureButton(onClick: () -> Unit) {
-    val fill = elevationPalette().key
-    Box(
-        modifier = Modifier
-            .height(30.dp)
-            .raisedKey(AppTheme.shapes.control, fill, onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(Strings.bandImageChoose, fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold, color = fill.ink)
-    }
+    StandardButton(
+        Strings.bandImageChoose,
+        onClick,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
 }
 
 /** [pickers]' picture chooser, on the event thread, for the standalone window that has no host to lend one. */

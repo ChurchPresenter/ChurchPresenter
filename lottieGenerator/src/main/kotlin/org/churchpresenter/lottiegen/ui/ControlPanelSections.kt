@@ -1,4 +1,7 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.interaction.rowClick
@@ -39,7 +42,6 @@ import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.model.CANVAS_PRESETS
 import org.churchpresenter.lottiegen.model.StyleCatalog
 import org.churchpresenter.lottiegen.model.TIMING_PRESETS
-import org.churchpresenter.lottiegen.ui.components.AccentButton
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.DeleteIconButton
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
@@ -48,7 +50,6 @@ import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
-import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import javax.swing.SwingUtilities
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
@@ -325,20 +326,26 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (viewModel.hasOutputDir) {
-            AccentButton(
+            StandardButton(
                 Strings.saveLowerThird,
                 { viewModel.saveLowerThird() },
                 Modifier.weight(1f).then(controlTag(GuidedControl.SAVE)),
             )
         } else {
-            AccentButton(
+            StandardButton(
                 Strings.downloadJson,
                 {
                     SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.downloadJson(it) } }
                 },
                 Modifier.weight(1f)
             )
-            SubtleButton(Strings.saveToLibrary, { viewModel.savePreset() }, Modifier.weight(1f))
+            StandardButton(
+                Strings.saveToLibrary,
+                { viewModel.savePreset() },
+                Modifier.weight(1f),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
 }
@@ -351,21 +358,35 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
     SectionCard(
         Strings.sectionLibrary,
         modifier = Modifier.padding(top = 3.dp),
-        trailing = { SubtleButton(Strings.batchImport, onBatchImport, compact = true) }
+        trailing = {
+            StandardButton(
+                Strings.batchImport,
+                onBatchImport,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+        }
     ) {
         if (viewModel.presets.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SubtleButton(Strings.applyStyleToAll, { viewModel.applyStyleToAll() }, compact = true)
+                StandardButton(
+                    Strings.applyStyleToAll,
+                    { viewModel.applyStyleToAll() },
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
                 if (viewModel.hasOutputDir) {
-                    SubtleButton(
+                    StandardButton(
                         Strings.saveAllLowerThirds,
                         { viewModel.batchDownloadAll(null) },
-                        compact = true,
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
                 } else {
-                    SubtleButton(Strings.saveAllLowerThirds, {
+                    StandardButton(Strings.saveAllLowerThirds, {
                         SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
-                    }, compact = true)
+                    }, hierarchy = ButtonHierarchy.Secondary, intent = ButtonIntent.Neutral,
+                    )
                 }
             }
         }

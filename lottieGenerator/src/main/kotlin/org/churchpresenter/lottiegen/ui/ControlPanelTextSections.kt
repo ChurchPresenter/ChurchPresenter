@@ -1,4 +1,7 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -34,7 +37,6 @@ import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
-import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import org.churchpresenter.theme.AppTheme
 
 private const val BOLD_WEIGHT = 700
@@ -262,7 +264,12 @@ internal fun ColorsSection(viewModel: LottieGenState) {
                 { viewModel.updateConfig { c -> c.copy(borderColorAlpha = it) } })
         }
 
-        SubtleButton(Strings.saveColors, { viewModel.saveColorTheme() })
+        StandardButton(
+            Strings.saveColors,
+            { viewModel.saveColorTheme() },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
 
         viewModel.colorThemes.forEachIndexed { i, theme ->
             Row(

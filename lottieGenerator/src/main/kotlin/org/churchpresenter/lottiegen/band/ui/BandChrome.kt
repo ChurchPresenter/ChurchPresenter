@@ -35,8 +35,6 @@ import org.churchpresenter.lottiegen.band.LocalBandColorField
 import org.churchpresenter.lottiegen.ui.components.ColorPickerDialog
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
-import org.churchpresenter.lottiegen.ui.components.raisedKey
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
 
 /*
@@ -213,19 +211,4 @@ internal fun parseBandHex(hex: String): Color? {
 @Composable
 internal fun BandCheckbox(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     LottieCheckbox(label, checked, onCheckedChange, Modifier.fillMaxWidth())
-}
-
-/** The pane's main action: the raised accent key, as the main generator's [AccentButton] draws it. */
-@Composable
-internal fun AccentAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val fill = elevationPalette().accent
-    Box(
-        modifier = modifier
-            .height(42.dp)
-            .raisedKey(MENU_SHAPE, fill, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(label, fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.ExtraBold,
-            color = fill.ink, maxLines = 1)
-    }
 }
