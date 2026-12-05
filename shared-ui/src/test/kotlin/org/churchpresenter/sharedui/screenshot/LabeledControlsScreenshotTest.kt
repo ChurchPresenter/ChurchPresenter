@@ -2,6 +2,7 @@
 
 package org.churchpresenter.sharedui.screenshot
 
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
@@ -22,7 +23,7 @@ import kotlin.test.Test
  */
 class LabeledControlsScreenshotTest {
 
-    private fun row(name: String, content: @androidx.compose.runtime.Composable () -> Unit) =
+    private fun row(name: String, content: @Composable () -> Unit) =
         captureComponent(SECTION, name) { Box(Modifier.width(320.dp)) { content() } }
 
     // ── Checkbox ────────────────────────────────────────────────────────────────────────────────

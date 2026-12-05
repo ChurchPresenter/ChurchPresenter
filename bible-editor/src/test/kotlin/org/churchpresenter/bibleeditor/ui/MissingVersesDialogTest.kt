@@ -2,6 +2,7 @@
 
 package org.churchpresenter.bibleeditor.ui
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onRoot
@@ -15,7 +16,7 @@ import kotlin.test.assertTrue
 
 class MissingVersesDialogTest {
 
-    private fun androidx.compose.ui.test.ComposeUiTest.openValidator() {
+    private fun ComposeUiTest.openValidator() {
         click("Validate")
         awaitText("Missing verses")
     }

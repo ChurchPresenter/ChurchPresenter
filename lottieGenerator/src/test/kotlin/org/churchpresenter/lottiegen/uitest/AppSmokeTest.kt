@@ -2,6 +2,7 @@
 
 package org.churchpresenter.lottiegen.uitest
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -52,7 +53,7 @@ class AppSmokeTest {
         temp.deleteRecursively()
     }
 
-    private fun androidx.compose.ui.test.ComposeUiTest.dragDivider(fromDp: Int, byDp: Int) {
+    private fun ComposeUiTest.dragDivider(fromDp: Int, byDp: Int) {
         onRoot().performTouchInput {
             val touch = this
             val y = 300.dp.toPx()
@@ -61,7 +62,7 @@ class AppSmokeTest {
         waitForIdle()
     }
 
-    private fun androidx.compose.ui.test.ComposeUiTest.widthOf(text: String): Float =
+    private fun ComposeUiTest.widthOf(text: String): Float =
         node(text).fetchSemanticsNode().size.width.toFloat()
 
     @Test

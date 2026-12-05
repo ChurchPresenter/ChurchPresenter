@@ -2,6 +2,7 @@
 
 package org.churchpresenter.web.offscreen
 
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,7 +61,7 @@ class OffscreenViewsTest {
 
         shown = false
         waitForIdle()
-        page.requestSize(Any(), androidx.compose.ui.unit.IntSize(640, 360))
+        page.requestSize(Any(), IntSize(640, 360))
         page.applySize()
         assertEquals(640, page.browser.viewWidth, "the gone window no longer counts")
     }

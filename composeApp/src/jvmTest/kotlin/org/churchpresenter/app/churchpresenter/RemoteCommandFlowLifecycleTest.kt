@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.ui.test.ComposeUiTest
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -103,7 +104,7 @@ class RemoteCommandFlowLifecycleTest {
         val media: Flow<ScheduleItem.MediaItem>? = null,
     )
 
-    private fun androidx.compose.ui.test.ComposeUiTest.compose(
+    private fun ComposeUiTest.compose(
         wired: () -> Wired,
         resolve: ((String, Int) -> File?)? = null,
         statistics: StatisticsManager? = null,

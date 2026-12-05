@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +32,7 @@ class BibleCrossReferencePanelCardsTest {
         label = label, preview = preview, available = available, count = count,
     )
 
-    private fun androidx.compose.ui.test.ComposeUiTest.has(text: String) =
+    private fun ComposeUiTest.has(text: String) =
         onAllNodes(hasText(text, substring = true), useUnmergedTree = true)
             .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 

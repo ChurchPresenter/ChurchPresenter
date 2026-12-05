@@ -1,5 +1,6 @@
 package org.churchpresenter.web.offscreen
 
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import java.awt.Canvas
@@ -165,17 +166,17 @@ class OffscreenInputTest {
 
     @Test
     fun `a page is laid out 1920 DIPs wide on a wide output and at its own width on a narrow one`() {
-        val (fourK, fourKScale) = OffscreenPage.layoutFor(androidx.compose.ui.unit.IntSize(3840, 2160))
-        assertEquals(androidx.compose.ui.unit.IntSize(1920, 1080) to 2.0, fourK to fourKScale)
-        val (window, windowScale) = OffscreenPage.layoutFor(androidx.compose.ui.unit.IntSize(960, 512))
-        assertEquals(androidx.compose.ui.unit.IntSize(960, 512) to 1.0, window to windowScale)
+        val (fourK, fourKScale) = OffscreenPage.layoutFor(IntSize(3840, 2160))
+        assertEquals(IntSize(1920, 1080) to 2.0, fourK to fourKScale)
+        val (window, windowScale) = OffscreenPage.layoutFor(IntSize(960, 512))
+        assertEquals(IntSize(960, 512) to 1.0, window to windowScale)
     }
 
     @Test
     fun `a page of its own on a scaled screen is laid out at the screen's scale`() {
-        val (view, scale) = OffscreenPage.layoutFor(androidx.compose.ui.unit.IntSize(1594, 897), density = 1.5)
-        assertEquals(androidx.compose.ui.unit.IntSize(1063, 598) to 1.5, view to scale)
-        val (wide, wideScale) = OffscreenPage.layoutFor(androidx.compose.ui.unit.IntSize(3840, 2160), density = 1.5)
-        assertEquals(androidx.compose.ui.unit.IntSize(1920, 1080) to 2.0, wide to wideScale)
+        val (view, scale) = OffscreenPage.layoutFor(IntSize(1594, 897), density = 1.5)
+        assertEquals(IntSize(1063, 598) to 1.5, view to scale)
+        val (wide, wideScale) = OffscreenPage.layoutFor(IntSize(3840, 2160), density = 1.5)
+        assertEquals(IntSize(1920, 1080) to 2.0, wide to wideScale)
     }
 }

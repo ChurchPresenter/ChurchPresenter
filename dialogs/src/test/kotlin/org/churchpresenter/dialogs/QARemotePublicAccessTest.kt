@@ -2,6 +2,7 @@
 
 package org.churchpresenter.dialogs
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -28,7 +29,7 @@ class QARemotePublicAccessTest {
         var stopped = 0
     }
 
-    private fun publicAccess(block: androidx.compose.ui.test.ComposeUiTest.(Seen) -> Unit) = runComposeUiTest {
+    private fun publicAccess(block: ComposeUiTest.(Seen) -> Unit) = runComposeUiTest {
         val seen = Seen()
         setContent {
             MaterialTheme {

@@ -1,5 +1,6 @@
 package org.churchpresenter.dialogs
 
+import androidx.compose.runtime.Composable
 import org.churchpresenter.server.RemoteActivityNotification
 import org.churchpresenter.server.RemoteEventType
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +25,7 @@ class RemoteActivityToastHostTest {
         onDismiss: (RemoteActivityNotification) -> Unit = {},
         onDismissAll: () -> Unit = {},
         onBlockForSession: (RemoteActivityNotification) -> Unit = {},
-    ): @androidx.compose.runtime.Composable () -> Unit = {
+    ): @Composable () -> Unit = {
         MaterialTheme {
             RemoteActivityToastHost(
                 notifications = notifications,

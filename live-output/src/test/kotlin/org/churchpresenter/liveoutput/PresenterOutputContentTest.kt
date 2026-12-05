@@ -1,5 +1,6 @@
 package org.churchpresenter.liveoutput
 
+import androidx.compose.runtime.Composable
 import org.churchpresenter.settings.MediaLook
 import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.SlideLook
@@ -41,7 +42,7 @@ class PresenterOutputContentTest {
         mode: Presenting,
         profile: OutputProfile,
         manager: PresenterManager,
-    ): @androidx.compose.runtime.Composable () -> Unit = {
+    ): @Composable () -> Unit = {
         PresenterOutputContent(
             screenAssignment = underTestAssignment,
             effectiveMode = mode,

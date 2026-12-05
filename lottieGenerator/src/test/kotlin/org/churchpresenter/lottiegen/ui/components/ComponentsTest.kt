@@ -2,6 +2,7 @@
 
 package org.churchpresenter.lottiegen.ui.components
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
@@ -83,7 +84,7 @@ class ComponentsTest {
             }
             settle()
             val typed = onAllNodes(hasSetTextAction()).onFirst().fetchSemanticsNode()
-                .config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text
+                .config[SemanticsProperties.EditableText].text
             assertNotEquals("#FF0000", typed)
             click(Strings.ok)
             assertEquals(typed, picked)

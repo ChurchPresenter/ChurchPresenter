@@ -2,6 +2,7 @@
 
 package org.churchpresenter.lottiegen.ui.components
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.foundation.layout.Column
@@ -62,7 +63,7 @@ class LottieNumberFieldTest {
         assertEquals("2.5", NumberInput.format(2.5))
     }
 
-    private fun androidx.compose.ui.test.ComposeUiTest.input(): SemanticsNodeInteraction =
+    private fun ComposeUiTest.input(): SemanticsNodeInteraction =
         onAllNodes(hasSetTextAction()).onFirst()
 
     @Test

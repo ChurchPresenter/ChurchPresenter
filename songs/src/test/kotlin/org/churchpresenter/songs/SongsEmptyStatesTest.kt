@@ -2,6 +2,7 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -14,7 +15,7 @@ import kotlin.test.assertTrue
 
 class SongsEmptyStatesTest {
 
-    private fun androidx.compose.ui.test.ComposeUiTest.pickStartsWith() {
+    private fun ComposeUiTest.pickStartsWith() {
         onNodeWithText("FILTER", substring = true).performClick()
         waitForIdle()
         onNodeWithText("Starts With").performClick()

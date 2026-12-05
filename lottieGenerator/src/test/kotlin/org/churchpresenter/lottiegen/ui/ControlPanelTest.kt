@@ -2,6 +2,8 @@
 
 package org.churchpresenter.lottiegen.ui
 
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
@@ -33,7 +35,7 @@ class ControlPanelTest {
     private val theme = ColorTheme("Mine", ColorThemeColors("#FFFFFF", "#000000", "#FF0000", "#00FF00", "#0000FF"))
     private val preset = Preset("Pastor", "2026-01-01", LottieGenConfig(nameText = "Pastor"))
 
-    private fun openAll(test: androidx.compose.ui.test.ComposeUiTest) = with(test) {
+    private fun openAll(test: ComposeUiTest) = with(test) {
         listOf(
             Strings.sectionCanvas, Strings.sectionTextStyle, Strings.sectionShape,
             Strings.sectionLogo, Strings.sectionTiming, Strings.sectionPosition,
@@ -267,7 +269,7 @@ class ControlPanelTest {
         val state = FakeLottieGenState()
         setContent {
             LottieGenTheme(dark = false) {
-                ProvideLottieGenPalette(paletteFrom(androidx.compose.material3.MaterialTheme.colorScheme)) {
+                ProvideLottieGenPalette(paletteFrom(MaterialTheme.colorScheme)) {
                     ControlPanel(state, 500.dp)
                     Text("probe")
                 }
