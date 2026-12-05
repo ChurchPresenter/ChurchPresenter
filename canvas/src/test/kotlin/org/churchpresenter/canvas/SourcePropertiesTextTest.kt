@@ -389,6 +389,16 @@ class SourcePropertiesTextTest {
     }
 
     @Test
+    fun `italic, underline and strikethrough each turn back off`() {
+        val allOn = Fixture.text().copy(italic = true, underline = true, strikethrough = true)
+        sourcePanel(allOn) { get ->
+            listOf("Italic", "Underline", "Strikethrough").forEach { clickStyleButton(it) }
+
+            assertEquals(Fixture.text(), get(), "each button turns only its own face off")
+        }
+    }
+
+    @Test
     fun `the style row carries no text-backing control`() = sourcePanel(Fixture.text()) { _ ->
         onAllNodesWithContentDescription("Bold").assertCountEquals(1)
         onAllNodesWithText("A").assertCountEquals(0)

@@ -178,6 +178,17 @@ class SourcePropertiesShapeTest {
         assertEquals(1f, source.strokeOpacity, "and leaves the stroke's own opacity alone")
     }
 
+    @Test
+    fun `choosing None for the fill hides it and keeps its colour`() =
+        sourcePanel(Fixture.shape().copy(fillColor = "#00FF00")) { get ->
+            clearColor(fromHex = "#00FF00")
+
+            val source = get() as SceneSource.ShapeSource
+            assertEquals(0f, source.fillOpacity, "None draws no fill")
+            assertEquals("#00FF00", source.fillColor, "so picking a colour again starts from the last one")
+            assertFieldShows("None", "the fill field")
+        }
+
     // ── Stroke width ──────────────────────────────────────────────────────────
 
     @Test
