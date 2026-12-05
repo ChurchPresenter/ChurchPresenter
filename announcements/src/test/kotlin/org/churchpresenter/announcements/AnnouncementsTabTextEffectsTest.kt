@@ -4,6 +4,7 @@ package org.churchpresenter.announcements
 
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
@@ -49,6 +50,26 @@ class AnnouncementsTabTextEffectsTest {
         }
 
     @Test
+    fun `each caret opens its options and Cancel closes them`() = announcementsTab { _, _ ->
+        listOf(OUTLINE_OPTIONS, BACKING_OPTIONS).forEach { caret ->
+            clickStyle(caret)
+            onNodeWithText(APPLY).assertExists("$caret opens its dialog")
+            clickLabel(CANCEL)
+            onNodeWithText(APPLY).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun `the alignment buttons write the text's alignment`() = announcementsTab { _, reports ->
+        clickStyle(ALIGN_LEFT)
+        assertEquals(Constants.LEFT, reports.settings?.horizontalAlignment)
+        clickStyle(ALIGN_RIGHT)
+        assertEquals(Constants.RIGHT, reports.settings?.horizontalAlignment)
+        clickStyle(ALIGN_CENTER)
+        assertEquals(Constants.CENTER, reports.settings?.horizontalAlignment)
+    }
+
+    @Test
     fun `the preview draws the outline`() {
         fun magentaPixels(outline: TextOutline): Int {
             var found = 0
@@ -78,3 +99,10 @@ class AnnouncementsTabTextEffectsTest {
 
 private const val OUTLINE = "Outline"
 private const val BACKING = "Text backing"
+private const val OUTLINE_OPTIONS = "Outline options"
+private const val BACKING_OPTIONS = "Text backing options"
+private const val APPLY = "Apply"
+private const val CANCEL = "Cancel"
+private const val ALIGN_LEFT = "Align Left"
+private const val ALIGN_CENTER = "Align Center"
+private const val ALIGN_RIGHT = "Align Right"
