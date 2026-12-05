@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Videocam
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -59,12 +58,12 @@ fun FileVideoPicker(
             }
             .background(
                 color = AppTheme.colors.surface,
-                shape = AppShape(4.dp)
+                shape = AppTheme.shapes.tag
             )
             .border(
                 width = 1.dp,
                 color = AppTheme.colors.outline,
-                shape = AppShape(4.dp)
+                shape = AppTheme.shapes.tag
             )
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

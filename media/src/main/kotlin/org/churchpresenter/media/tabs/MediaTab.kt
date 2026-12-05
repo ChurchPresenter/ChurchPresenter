@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -356,8 +355,8 @@ private fun MediaTabScope.MediaOutputPreview(
         Box(
             modifier = Modifier
                 .aspectRatio(previewOutput.size.aspectRatio)
-                .background(AppTheme.colors.projector, AppShape(8.dp))
-                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp)),
+                .background(AppTheme.colors.projector, AppTheme.shapes.control)
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control),
             contentAlignment = Alignment.Center
         ) {
             when {

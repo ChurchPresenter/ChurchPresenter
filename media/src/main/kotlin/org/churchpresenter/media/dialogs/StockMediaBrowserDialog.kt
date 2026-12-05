@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -424,7 +423,7 @@ private fun StockMediaThumbnail(
     Box(
         modifier = Modifier
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceVariant)
     ) {
         val loadedBitmap = bitmap
