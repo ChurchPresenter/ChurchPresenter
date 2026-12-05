@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -464,22 +466,34 @@ internal fun ScreenCaptureProperties(
             )
         }
     } else {
-        PropertyIntField(stringResource(Res.string.canvas_capture_x), source.captureX, 0..MAX_CAPTURE_PIXELS) {
-            onUpdate(source.copy(captureX = it))
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            PropertyIntField(
+                stringResource(Res.string.canvas_capture_x),
+                source.captureX,
+                0..MAX_CAPTURE_PIXELS,
+                Modifier.weight(1f),
+            ) { onUpdate(source.copy(captureX = it)) }
+            PropertyIntField(
+                stringResource(Res.string.canvas_capture_y),
+                source.captureY,
+                0..MAX_CAPTURE_PIXELS,
+                Modifier.weight(1f),
+            ) { onUpdate(source.copy(captureY = it)) }
         }
-        PropertyIntField(stringResource(Res.string.canvas_capture_y), source.captureY, 0..MAX_CAPTURE_PIXELS) {
-            onUpdate(source.copy(captureY = it))
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            PropertyIntField(
+                stringResource(Res.string.canvas_capture_width),
+                source.captureWidth,
+                1..MAX_CAPTURE_PIXELS,
+                Modifier.weight(1f),
+            ) { onUpdate(source.copy(captureWidth = it)) }
+            PropertyIntField(
+                stringResource(Res.string.canvas_capture_height),
+                source.captureHeight,
+                1..MAX_CAPTURE_PIXELS,
+                Modifier.weight(1f),
+            ) { onUpdate(source.copy(captureHeight = it)) }
         }
-        PropertyIntField(
-            stringResource(Res.string.canvas_capture_width),
-            source.captureWidth,
-            1..MAX_CAPTURE_PIXELS,
-        ) { onUpdate(source.copy(captureWidth = it)) }
-        PropertyIntField(
-            stringResource(Res.string.canvas_capture_height),
-            source.captureHeight,
-            1..MAX_CAPTURE_PIXELS,
-        ) { onUpdate(source.copy(captureHeight = it)) }
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_capture_interval),

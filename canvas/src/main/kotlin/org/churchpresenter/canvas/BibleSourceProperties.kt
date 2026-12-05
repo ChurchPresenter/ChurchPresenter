@@ -221,22 +221,24 @@ private fun BibleVersePicker(
         }
 
         if (verses.isNotEmpty()) {
-            // Each on its own line: the panel is a narrow column, and beside the book their labels wrap.
-            PropertyIntField(
-                stringResource(Res.string.canvas_bible_start_verse),
-                startVerse,
-                1..verses.size,
-                Modifier.fillMaxWidth(),
-            ) { sv ->
-                startVerse = sv
-                if (endVerse < startVerse) endVerse = startVerse
+            // A line of their own, under the book: beside it their labels wrap in the narrow panel.
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                PropertyIntField(
+                    stringResource(Res.string.canvas_bible_start_verse),
+                    startVerse,
+                    1..verses.size,
+                    Modifier.weight(1f),
+                ) { sv ->
+                    startVerse = sv
+                    if (endVerse < startVerse) endVerse = startVerse
+                }
+                PropertyIntField(
+                    stringResource(Res.string.canvas_bible_end_verse),
+                    endVerse,
+                    startVerse..verses.size,
+                    Modifier.weight(1f),
+                ) { endVerse = it }
             }
-            PropertyIntField(
-                stringResource(Res.string.canvas_bible_end_verse),
-                endVerse,
-                startVerse..verses.size,
-                Modifier.fillMaxWidth(),
-            ) { endVerse = it }
             StandardButton(
                 text = stringResource(Res.string.canvas_bible_insert),
                 onClick = {
@@ -305,24 +307,30 @@ private fun BibleVerseStyle(
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant
     )
-    FontSettingsDropdown(
-        label = stringResource(Res.string.canvas_font),
-        value = source.fontFamily,
-        fonts = availableFonts,
-        fillWidth = true,
-        // This panel loads its own translation, which is the one this source will project — so
-        // the font preview quotes that rather than whatever the main window happens to have open.
-        previewLines = remember(bible) { previewLinesFrom(listOfNotNull(bible)) },
-        onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-        modifier = Modifier.fillMaxWidth()
-    )
-    // Its own line: the panel is a narrow column, and beside the font its label would wrap.
-    PropertyIntField(
-        stringResource(Res.string.canvas_clock_font_size),
-        source.fontSize,
-        MIN_FONT_SIZE..MAX_FONT_SIZE,
-        Modifier.fillMaxWidth()
-    ) { onUpdate(source.copy(fontSize = it)) }
+    // Half the line each: with less, the size's label wraps in the narrow panel.
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        FontSettingsDropdown(
+            label = stringResource(Res.string.canvas_font),
+            value = source.fontFamily,
+            fonts = availableFonts,
+            fillWidth = true,
+            // This panel loads its own translation, which is the one this source will project — so
+            // the font preview quotes that rather than whatever the main window happens to have open.
+            previewLines = remember(bible) { previewLinesFrom(listOfNotNull(bible)) },
+            onValueChange = { onUpdate(source.copy(fontFamily = it)) },
+            modifier = Modifier.weight(1f)
+        )
+        PropertyIntField(
+            stringResource(Res.string.canvas_clock_font_size),
+            source.fontSize,
+            MIN_FONT_SIZE..MAX_FONT_SIZE,
+            Modifier.weight(1f)
+        ) { onUpdate(source.copy(fontSize = it)) }
+    }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
         source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
