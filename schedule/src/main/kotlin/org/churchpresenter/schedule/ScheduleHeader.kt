@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -9,7 +10,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -187,7 +187,7 @@ internal fun PillGroup(content: @Composable () -> Unit) {
     val palette = elevationPalette()
     FlowRow(
         modifier = Modifier
-            .raised(AppShape(8.dp), palette.key, palette, lift = 2.dp)
+            .raised(AppTheme.shapes.control, palette.key, palette, lift = 2.dp)
             .padding(2.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
@@ -262,7 +262,7 @@ internal fun ScheduleRowActionButton(
 internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
-    val shape = AppShape(8.dp)
+    val shape = AppTheme.shapes.control
     val borderColor = if (hovered) AppTheme.colors.primary.copy(alpha = 0.7f)
                        else AppTheme.colors.outlineVariant
     val contentColor = if (hovered) AppTheme.colors.primary
@@ -270,7 +270,7 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
     // The same fill as the cards around it; the accent wash on hover sits over it.
     val hoverWash = if (hovered) AppTheme.colors.primary.copy(alpha = 0.08f) else Color.Transparent
     val strokeWidthPx = with(LocalDensity.current) { 1.dp.toPx() }
-    val cornerRadiusPx = with(LocalDensity.current) { 8.dp.toPx() }
+    val cornerRadiusPx = with(LocalDensity.current) { AppRadius.M.toPx() }
 
     Row(
         modifier = modifier

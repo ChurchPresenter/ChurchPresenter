@@ -13,7 +13,6 @@ import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
-import org.churchpresenter.theme.AppShape
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -79,7 +78,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_ACTIONS_CHIP_TAG)
             .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
-            .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppShape(6.dp))
+            .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -114,7 +113,7 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
-            .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppShape(6.dp))
+            .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = 8.dp, end = 2.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.Top
     ) {

@@ -5,7 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.calendar.model.UpcomingLoad
 import org.churchpresenter.calendar.ScheduleServiceLink
 import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -66,7 +66,7 @@ internal const val SCHEDULE_SKIPPED_FILES_TAG = "schedule_skipped_files"
 
 private const val ZOOM_DEFAULT = 100
 
-internal val CARD_SHAPE = AppShape(12.dp)
+internal val CARD_SHAPE = DefaultAppShapes.panel
 
 internal object ScheduleToolbarTags {
     const val UNDO = "schedule_undo"

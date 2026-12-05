@@ -63,7 +63,6 @@ import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.schedule_drop_to_remove
 import org.churchpresenter.strings.generated.resources.schedule_drop_unsupported
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
@@ -358,7 +357,7 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
             .zIndex(DRAG_TARGET_Z_INDEX)
             .background(
                 AppTheme.colors.error.copy(alpha = if (isOverDeleteZone) 0.9f else 0.25f),
-                AppShape(4.dp)
+                AppTheme.shapes.tag
             ),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
@@ -438,7 +437,7 @@ private fun ScheduleDropMark(lineY: Float) {
             .padding(horizontal = DROP_MARK_INSET)
             .fillMaxWidth()
             .height(DROP_MARK_HEIGHT)
-            .background(AppTheme.colors.primary, AppShape(DROP_MARK_HEIGHT / 2))
+            .background(AppTheme.colors.primary, AppTheme.shapes.hairline)
             .testTag(SCHEDULE_DROP_MARK_TAG)
     )
 }
