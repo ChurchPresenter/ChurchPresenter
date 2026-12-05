@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.KeyIconButton
 import androidx.compose.material3.IconButtonDefaults
 import org.churchpresenter.hosanna.composables.text.Text
@@ -257,7 +256,7 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(AppTheme.colors.errorContainer, AppShape(4.dp))
+                .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -300,7 +299,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp)
-                .background(AppTheme.colors.errorContainer, AppShape(4.dp))
+                .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
