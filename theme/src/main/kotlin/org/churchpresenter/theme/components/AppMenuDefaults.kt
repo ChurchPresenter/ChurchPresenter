@@ -15,10 +15,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 
 object AppMenuDefaults {
-    val shape: Shape = AppShape(14.dp)
+    val shape: Shape = DefaultAppShapes.feature
     val shadowElevation = 12.dp
 
     val border: BorderStroke

@@ -9,7 +9,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -62,7 +62,7 @@ fun TextStyleToggleButton(
     ) {
         val palette = elevationPalette()
         val fill = if (isActive) palette.accent else palette.key
-        val shape = AppShape(8.dp)
+        val shape = DefaultAppShapes.control
         val interaction = remember { MutableInteractionSource() }
         val pressed by interaction.collectIsPressedAsState()
         val hovered by interaction.collectIsHoveredAsState()

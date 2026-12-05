@@ -45,21 +45,23 @@ Corollaries:
 | `Theme.kt` | Every theme, all its colors together: each of the twelve `ColorScheme`s (Light, Warm, Ocean, Rose, Slate, Sand light; Dark, Studio, Midnight, Forest, Mocha, Plum dark) with its own `SemanticColors` set right below it. Also `AppTypography`, the shape scale, `colorSchemeFor(mode, systemDark)`, `semanticColorsFor(mode, scheme)` and the `ChurchPresenterTheme` composable that also provides the scrollbar style |
 | `ThemeManager.kt` | `ThemeMode` (the fixed palettes plus `SYSTEM` and `CUSTOM`), `ThemeManager`, `LocalThemeManager`/`ProvideThemeManager`/`rememberThemeManager`, and `themeFromSettings(saved)` |
 | `ThemeCustomization.kt` | `ThemeCustomization` (accent, light/dark base, the optional background/text/secondary/selection/success/warning/error colours, UI font family, UI font scale, list-row spacing — the Margin), `LocalThemeCustomization`, `customColorScheme(custom)` — the HSL-generated palette behind `ThemeMode.CUSTOM` — `customSemanticColorsFor(custom)` `UI_FONT_SCALES` and `DEFAULT_ROW_SPACING` (Normal) |
-| `AppShape.kt` | `AppShape(...)` — the app's corner: a `RoundedCornerShape` at `CORNER_SCALE` of the radius written. Percent corners are not scaled, so a pill stays a pill. Plain circular corners on purpose — a squircle was tried and drew animated screens about four times slower (see the constant's KDoc) |
+| `AppShape.kt` | `AppShape(...)` — `CORNER_SCALE` of a written radius, × `ROUNDNESS`. Plain circular corners on purpose — a squircle was tried and drew animated screens about four times slower (see the constant's KDoc) |
 | `UiScale.kt` | `ProvideUiScale` — the interface size and UI text size on `LocalDensity`, applied once per window; the Ctrl +/− steps and the screen's cap |
 | `SemanticColors.kt` | `SemanticColors` — the named roles Material has no name for (success, warning, live, the content and section colors…) — `isDarkScheme`, and the `MaterialTheme.semantic` accessor. The values are each theme's, in `Theme.kt`; a new role gets a value in all twelve sets there |
 | `AppTheme.kt` | `AppTheme` — the active theme as `:composables` draws with it: `colors` (`ThemeColors`), `typography` (`TypeScale`, in the theme's font), `elevation` (`Shadows`, light or dark by the scheme), `shapes` (`AppShapes`) and `focusRingWidth`. It provides nothing; it reads what `ChurchPresenterTheme` set |
 | `ThemeColors.kt` | `ThemeColors` — the scheme's Material roles and the semantic roles under the names components ask by (`live`, `star`, `onSurfaceFaint`, `song`, `verse`…), the output's fixed black and white (`screen`/`onScreen`), and `themeColorsFor(mode)` for tests |
 | `TypeScale.kt` | `TypeScale` and `typeScale(family)` — the components' sizes and weights (display … overline), in whatever font the theme uses; `tabular()`, `asOverline()` |
-| `AppShapes.kt` | `AppRadius` (XS 4 … XL 16, `nested`) and `AppShapes`/`DefaultAppShapes` — exact radii, unscaled |
+| `AppShapes.kt` | `ROUNDNESS`, every radius (`AppRadius`) and every shape role (`AppShapes`/`DefaultAppShapes`) |
 | `Shadows.kt` | `ElevationLevel`, `Shadows` (`LightShadows`/`DarkShadows`) and `Modifier.elevationShadow` — the components' layered drop shadows |
 | `StateAlpha.kt` | `StateAlpha` — how strongly hover, focus, press, drag and disabled show |
 | `AppThemeWrapper.kt` | The one-call wrapper (`ProvideThemeManager` + `ChurchPresenterTheme`) used by app entry points, previews and screenshot tests |
 
-**Every rounded corner in the app is an `AppShape`, never a `RoundedCornerShape`** — in this module,
-the app and every module that draws UI. `CORNER_SCALE` is then the single number for how rounded
-the app is. `:composables` is the other exception: its radii are exact (`AppTheme.shapes`, `AppRadius`). The standing exception is audience-facing output (`composeApp/.../presenter/`):
-those corners are part of what a church shows on its screens, not the app's own chrome.
+**Every corner radius is defined in `AppShapes.kt`**, and `ROUNDNESS` there is the one setting for
+how rounded the app is: 1 as designed, 0 square. Pills and circles stay round. Feature code names a
+role (`AppTheme.shapes.card`, or `DefaultAppShapes.card` outside a composable); a canvas that draws
+an outline reads the `AppRadius` value of the same name. `.top()` and `.bottom()` round one edge.
+A radius the roles lack is added there, never written at the call site. The standing exception is
+audience-facing output: those corners are part of what a church shows on its screens.
 
 `ThemeMode.SYSTEM` is **not** a palette of its own — it resolves to Light or Dark, so anything
 listing palettes (schedule-label presets, the theme switcher) skips it. `themeFromSettings` matches

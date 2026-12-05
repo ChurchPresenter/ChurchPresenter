@@ -1186,11 +1186,11 @@ fun ChurchPresenterTheme(
         colorScheme = colorScheme,
         typography = typography,
         shapes = Shapes(
-            extraSmall = AppShape(4.dp),
-            small = AppShape(6.dp),
-            medium = AppShape(8.dp),
-            large = AppShape(10.dp),
-            extraLarge = AppShape(12.dp)
+            extraSmall = DefaultAppShapes.tag,
+            small = DefaultAppShapes.chip,
+            medium = DefaultAppShapes.control,
+            large = DefaultAppShapes.card,
+            extraLarge = DefaultAppShapes.panel
         )
     ) {
         // One per window: a theme nested inside another (a dialog's content) shares its window's.
@@ -1201,7 +1201,7 @@ fun ChurchPresenterTheme(
             LocalScrollbarStyle provides ScrollbarStyle(
                 minimalHeight = 16.dp,
                 thickness = 5.dp,
-                shape = AppShape(4.dp),
+                shape = DefaultAppShapes.tag,
                 hoverDurationMillis = 150,
                 unhoverColor = colorScheme.onSurface.copy(alpha = 0.25f),
                 hoverColor = colorScheme.onSurface.copy(alpha = 0.45f)

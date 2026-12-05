@@ -9,7 +9,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -31,7 +31,6 @@ import org.churchpresenter.theme.keyboardFocusRing
 
 private val ICON_BUTTON_SIZE = 40.dp
 private val ICON_KEY_INSET = 3.dp
-private val ICON_KEY_RADIUS = 8.dp
 
 /**
  * `IconButton` in the elevated look: a flat icon at rest that rises into a raised key under the
@@ -42,7 +41,7 @@ fun KeyIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(ICON_KEY_RADIUS),
+    shape: Shape = DefaultAppShapes.control,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable () -> Unit,
@@ -97,7 +96,7 @@ fun RaisedIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AppShape(ICON_KEY_RADIUS),
+    shape: Shape = DefaultAppShapes.control,
     colors: IconButtonColors = IconButtonDefaults.filledIconButtonColors(),
     border: BorderStroke? = null,
     interactionSource: MutableInteractionSource? = null,
