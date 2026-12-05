@@ -14,9 +14,13 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.draw.alpha
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
@@ -105,34 +109,51 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             overflow = TextOverflow.Ellipsis
         )
         if (onSavePreset != null) {
-            SavePresetButton(
-                onClick = {
-                    viewModel.getScheduleData()?.let { (path, name, count) ->
-                        onSavePreset(path, name, count)
-                    }
-                },
-                enabled = viewModel.images.isNotEmpty(),
-                tooltipText = stringResource(Res.string.save_preset)
-            )
+            val savePresetStr = stringResource(Res.string.save_preset)
+            Tooltip(text = savePresetStr) {
+                IconButton(
+                    icon = Icons.Filled.BookmarkAdd,
+                    contentDescription = savePresetStr,
+                    onClick = {
+                        viewModel.getScheduleData()?.let { (path, name, count) ->
+                            onSavePreset(path, name, count)
+                        }
+                    },
+                    enabled = viewModel.images.isNotEmpty(),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Warning,
+                )
+            }
         }
         if (onAddToSchedule != null) {
-            AddToScheduleButton(
-                onClick = {
-                    viewModel.getScheduleData()?.let { (path, name, count) -> onAddToSchedule(path, name, count) }
-                },
-                enabled = viewModel.images.isNotEmpty(),
-                tooltipText = stringResource(Res.string.add_to_schedule),
-                modifier = Modifier.guideTarget(GuideTargets.PICTURES_ADD_TO_SCHEDULE),
-            )
+            val addScheduleStr = stringResource(Res.string.add_to_schedule)
+            Tooltip(text = addScheduleStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = addScheduleStr,
+                    onClick = {
+                        viewModel.getScheduleData()?.let { (path, name, count) -> onAddToSchedule(path, name, count) }
+                    },
+                    modifier = Modifier.guideTarget(GuideTargets.PICTURES_ADD_TO_SCHEDULE),
+                    enabled = viewModel.images.isNotEmpty(),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
         if (presenterManager != null) {
-            GoLiveButton(
-                onClick = { viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive) },
-                enabled = viewModel.images.isNotEmpty(),
-                tooltipText = stringResource(Res.string.go_live),
-                modifier = Modifier.guideTarget(GuideTargets.PICTURES_GO_LIVE),
-                showsShortcut = true,
-            )
+            val goLiveStr = stringResource(Res.string.go_live)
+            val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
+            Tooltip(text = goLiveStr, shortcut = goLiveKey) {
+                IconButton(
+                    icon = Icons.Default.Tv,
+                    contentDescription = goLiveStr,
+                    onClick = { viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive) },
+                    modifier = Modifier.guideTarget(GuideTargets.PICTURES_GO_LIVE),
+                    enabled = viewModel.images.isNotEmpty(),
+                    hierarchy = ButtonHierarchy.Primary,
+                )
+            }
         }
     }
 }
