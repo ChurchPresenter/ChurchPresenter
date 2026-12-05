@@ -314,6 +314,7 @@ private fun PresentationTunnelControls(
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant
             )
+            Spacer(Modifier.height(8.dp))
             StandardButton(
                 text = stringResource(Res.string.qa_enable_public_access),
                 onClick = onStartTunnel,
@@ -336,6 +337,7 @@ private fun PresentationTunnelControls(
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.error
             )
+            Spacer(Modifier.height(8.dp))
             StandardButton(
                 text = stringResource(Res.string.qa_retry),
                 onClick = onStartTunnel,

@@ -1,23 +1,27 @@
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.foundation.layout.Column
+import org.churchpresenter.strings.generated.resources.slide_transition_short
+import org.churchpresenter.strings.generated.resources.slide_interval_short
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.field.NumberField
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
+import org.churchpresenter.hosanna.composables.button.CircularButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.draw.alpha
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -35,12 +39,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.animation_crossfade
@@ -49,7 +51,6 @@ import org.churchpresenter.strings.generated.resources.animation_none
 import org.churchpresenter.strings.generated.resources.animation_slide_left
 import org.churchpresenter.strings.generated.resources.animation_slide_right
 import org.churchpresenter.strings.generated.resources.animation_type
-import org.churchpresenter.strings.generated.resources.auto_scroll_interval
 import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
@@ -65,9 +66,6 @@ import org.churchpresenter.strings.generated.resources.previous_image
 import org.churchpresenter.strings.generated.resources.presentation_builds_counter
 import org.churchpresenter.strings.generated.resources.slide_counter
 import org.churchpresenter.strings.generated.resources.slide_counter_with_hidden
-import org.churchpresenter.strings.generated.resources.transition_duration
-import org.churchpresenter.strings.generated.resources.unit_ms
-import org.churchpresenter.strings.generated.resources.unit_s
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.settings.utils.Constants
@@ -75,8 +73,6 @@ import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.sharedui.utils.pairLabel
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
 
 /* The Presentation tab's playback controls: transport, counter, loop, timings, animation and the key hint. */
@@ -158,37 +154,39 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+/** Back, Play/Pause and forward as one transport group, as on the Pictures tab. */
 @Composable
 private fun PresentationTabScope.PresentationTransport(viewModel: PresentationViewModel) {
-    // Transport (inner gap: 4dp)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    val playStr = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)
+    CircularButtonGroup {
         Tooltip(text = stringResource(Res.string.previous_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_previous),
                 contentDescription = stringResource(Res.string.previous_image),
                 onClick = { goPrevious(viewModel) },
-                hierarchy = ButtonHierarchy.Tertiary,
+                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
+                modifier = Modifier.focusProperties { canFocus = false },
             )
         }
-        Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
-            IconButton(
+        Tooltip(text = playStr) {
+            CircularButton(
                 icon = painterResource(
                     if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
                 ),
-                contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+                contentDescription = playStr,
                 onClick = { viewModel.togglePlayPause() },
                 size = IconButtonSize.Large,
-                hierarchy = ButtonHierarchy.Secondary,
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Default,
                 enabled = viewModel.slideFiles.isNotEmpty(),
             )
         }
         Tooltip(text = stringResource(Res.string.next_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_next),
                 contentDescription = stringResource(Res.string.next_image),
                 onClick = { goNext(viewModel) },
-                hierarchy = ButtonHierarchy.Tertiary,
+                modifier = Modifier.focusProperties { canFocus = false },
             )
         }
     }
@@ -196,15 +194,17 @@ private fun PresentationTabScope.PresentationTransport(viewModel: PresentationVi
 
 @Composable
 private fun PresentationTabScope.PresentationSlideCounter(viewModel: PresentationViewModel) {
-    if (viewModel.slideFiles.isNotEmpty()) {
-        val hiddenCount = viewModel.hiddenSlides.count { it in viewModel.slideFiles.indices }
+    if (viewModel.slideFiles.isEmpty()) return
+    val hiddenCount = viewModel.hiddenSlides.count { it in viewModel.slideFiles.indices }
+    // Build progress of the live animated slide, only when it has builds.
+    val liveFrame = presenterManager?.presentationFrame?.value
+    val builds = liveFrame?.takeIf { it.stepCount > 0 && it.slideIndex == viewModel.selectedSlideIndex }
+    // The build count sits under the slide count, its line always kept: coming and going with the
+    // slide, it would otherwise change the bar's width and make the whole row jump or wrap.
+    Column(modifier = Modifier.widthIn(min = 60.dp)) {
         Text(
             text = if (hiddenCount == 0) {
-                stringResource(
-                    Res.string.slide_counter,
-                    viewModel.selectedSlideIndex + 1,
-                    viewModel.slideFiles.size,
-                )
+                stringResource(Res.string.slide_counter, viewModel.selectedSlideIndex + 1, viewModel.slideFiles.size)
             } else {
                 stringResource(
                     Res.string.slide_counter_with_hidden,
@@ -215,151 +215,82 @@ private fun PresentationTabScope.PresentationSlideCounter(viewModel: Presentatio
             },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.widthIn(min = 60.dp)
+            maxLines = 1,
         )
-        // Build progress of the live animated slide (only shown when it has builds).
-        val liveFrame = presenterManager?.presentationFrame?.value
-        if (liveFrame != null && liveFrame.stepCount > 0 && liveFrame.slideIndex == viewModel.selectedSlideIndex) {
-            Text(
-                text = stringResource(
-                    Res.string.presentation_builds_counter,
-                    liveFrame.completedSteps,
-                    liveFrame.stepCount,
-                ),
-                style = AppTheme.typography.caption,
-                color = AppTheme.colors.primary.copy(alpha = 0.8f),
-                modifier = Modifier.widthIn(min = 60.dp)
-            )
-        }
+        Text(
+            text = builds?.let {
+                stringResource(Res.string.presentation_builds_counter, it.completedSteps, it.stepCount)
+            }.orEmpty(),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.primary.copy(alpha = 0.8f),
+            maxLines = 1,
+        )
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PresentationTabScope.PresentationLoopButton(viewModel: PresentationViewModel) {
-    // Loop button
-    Tooltip(text = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)) {
-        IconButton(
+    val loopStr = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
+    Tooltip(text = loopStr) {
+        CircularToggleButton(
             icon = painterResource(IconRes.drawable.ic_refresh),
-            contentDescription = stringResource(
-                    if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off,
-                ),
-            onClick = {
+            contentDescription = loopStr,
+            checked = viewModel.isLooping,
+            onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
                     presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
                 ) }
             },
             size = IconButtonSize.Small,
-            hierarchy = ButtonHierarchy.Secondary,
         )
     }
 }
 
+/** The auto-scroll interval, typed or stepped in seconds. */
 @Composable
 private fun PresentationTabScope.AutoScrollIntervalBox(viewModel: PresentationViewModel) {
-    var editingInterval by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .height(42.dp)
-            .width(170.dp)
-            .sunken(AppTheme.shapes.control, elevationPalette())
-            .clickable { editingInterval = true }
-            .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            stringResource(Res.string.auto_scroll_interval).uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.sp,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Spacer(Modifier.height(1.dp))
-        Text(
-            "${appSettings.presentationSettings.autoScrollInterval.toInt()} " +
-                stringResource(Res.string.unit_s),
-            style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.label.fontSize,
-                lineHeight = 14.sp,
-                fontWeight = FontWeight.Medium
-            ),
-            color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1
-        )
-    }
-    if (editingInterval) {
-        AutoScrollIntervalDialog(
-            initial = appSettings.presentationSettings.autoScrollInterval.toInt(),
-            maxSeconds = PRESENTATION_MAX_AUTO_SCROLL_SECONDS,
-            onConfirm = { v ->
-                viewModel.autoScrollInterval = v.toFloat()
-                onSettingsChange { s ->
-                    s.copy(presentationSettings = s.presentationSettings.copy(autoScrollInterval = v.toFloat()))
-                }
-                editingInterval = false
-            },
-            onDismiss = { editingInterval = false },
-        )
-    }
+    val label = stringResource(Res.string.slide_interval_short)
+    NumberField(
+        // The view model's value, which every step updates at once; the stored settings follow later.
+        value = viewModel.autoScrollInterval.toInt().toDouble(),
+        onValueChange = { v ->
+            viewModel.autoScrollInterval = v.toFloat()
+            onSettingsChange { s ->
+                s.copy(presentationSettings = s.presentationSettings.copy(autoScrollInterval = v.toFloat()))
+            }
+        },
+        label = label,
+        range = NumberRange(1.0, PRESENTATION_MAX_AUTO_SCROLL_SECONDS.toDouble()),
+        actions = stepActions(label),
+        modifier = Modifier.width(PRESENTATION_SETTING_BOX_WIDTH),
+    )
 }
 
+/** The transition duration, typed or stepped in milliseconds. */
 @Composable
 private fun PresentationTabScope.TransitionDurationBox(viewModel: PresentationViewModel) {
-    var editingTransition by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .height(42.dp)
-            .width(170.dp)
-            .sunken(AppTheme.shapes.control, elevationPalette())
-            .clickable { editingTransition = true }
-            .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            stringResource(Res.string.transition_duration).uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.sp,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Spacer(Modifier.height(1.dp))
-        Text(
-            "${appSettings.presentationSettings.transitionDuration.toInt()} " +
-                stringResource(Res.string.unit_ms),
-            style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.label.fontSize,
-                lineHeight = 14.sp,
-                fontWeight = FontWeight.Medium
-            ),
-            color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1
-        )
-    }
-    if (editingTransition) {
-        TransitionDurationDialog(
-            initial = appSettings.presentationSettings.transitionDuration.toInt(),
-            minMs = PRESENTATION_MIN_TRANSITION_MS,
-            maxMs = PRESENTATION_MAX_TRANSITION_MS,
-            onConfirm = { v ->
-                viewModel.transitionDuration = v.toFloat()
-                onSettingsChange { s ->
-                    s.copy(presentationSettings = s.presentationSettings.copy(transitionDuration = v.toFloat()))
-                }
-                editingTransition = false
-            },
-            onDismiss = { editingTransition = false },
-        )
-    }
+    val label = stringResource(Res.string.slide_transition_short)
+    NumberField(
+        value = viewModel.transitionDuration.toInt().toDouble(),
+        onValueChange = { v ->
+            viewModel.transitionDuration = v.toFloat()
+            onSettingsChange { s ->
+                s.copy(presentationSettings = s.presentationSettings.copy(transitionDuration = v.toFloat()))
+            }
+        },
+        label = label,
+        range = NumberRange(
+            PRESENTATION_MIN_TRANSITION_MS.toDouble(),
+            PRESENTATION_MAX_TRANSITION_MS.toDouble(),
+            step = TRANSITION_STEP_MS.toDouble(),
+        ),
+        actions = stepActions(label),
+        modifier = Modifier.width(PRESENTATION_SETTING_BOX_WIDTH),
+    )
 }
+
+private val PRESENTATION_SETTING_BOX_WIDTH = 150.dp
 
 @Composable
 private fun PresentationTabScope.PresentationAnimationDropdown(viewModel: PresentationViewModel) {

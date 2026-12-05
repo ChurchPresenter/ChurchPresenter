@@ -2,17 +2,18 @@
 
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.requestFocus
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.core.models.presentation.AnimationType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
@@ -31,18 +32,15 @@ class PicturesTabSettingsTest {
     fun `the current interval and transition are shown before anything is changed`() =
         picturesTab { _, _ ->
             // The shipped defaults: hold for 5s, transition over 500ms.
-            // Caption and value are merged into one node, so these are substring checks.
-            assertTrue(showsContainingText("AUTO-SCROLL INTERVAL5 s"), "the hold time: ${renderedText()}")
-            assertTrue(showsContainingText("TRANSITION DURATION500 ms"), "the transition: ${renderedText()}")
+            intervalField().assertTextEquals("5")
+            transitionField().assertTextEquals("500")
             assertTrue(showsContainingText("ANIMATION TYPE:Crossfade"), "the transition style")
         }
 
     @Test
-    fun `setting the interval applies it now and asks for it to be remembered`() =
+    fun `typing an interval applies it now and asks for it to be remembered`() =
         picturesTab { vm, reports ->
-            openIntervalEditor()
-            editorField().performTextReplacement("12")
-            onNodeWithText("OK").performClick()
+            intervalField().performTextReplacement("12")
             waitForIdle()
 
             assertEquals(12f, vm.autoScrollInterval, "the running slideshow picks it up")
@@ -54,65 +52,34 @@ class PicturesTabSettingsTest {
         }
 
     @Test
-    fun `cancelling the interval editor changes nothing`() = picturesTab { vm, reports ->
-        openIntervalEditor()
-        editorField().performTextReplacement("12")
-        onNodeWithText("Cancel").performClick()
+    fun `the arrows step the interval by a second`() = picturesTab { vm, _ ->
+        onNodeWithContentDescription("Decrease Interval (s)").performClick()
         waitForIdle()
+        assertEquals(4f, vm.autoScrollInterval)
 
-        assertEquals(5f, vm.autoScrollInterval, "the slideshow is untouched")
-        assertEquals(0, reports.settingsChanges, "and nothing was persisted")
+        onNodeWithContentDescription("Increase Interval (s)").performClick()
+        onNodeWithContentDescription("Increase Interval (s)").performClick()
+        waitForIdle()
+        assertEquals(6f, vm.autoScrollInterval)
     }
 
     @Test
-    fun `an interval longer than the maximum is refused with a message`() =
+    fun `an interval past the maximum is brought back to it on leaving the field`() =
         picturesTab { vm, _ ->
-            openIntervalEditor()
-            editorField().performTextReplacement("300")
-            onNodeWithText("OK").performClick()
+            intervalField().performTextReplacement("300")
             waitForIdle()
+            assertEquals(5f, vm.autoScrollInterval, "a typo never parks the slideshow while it is typed")
 
-            assertEquals(5f, vm.autoScrollInterval, "a typo never parks the slideshow")
-            assertTrue(showsContainingText("Enter a number from 1 to 30 s."), renderedText().toString())
+            transitionField().requestFocus()
+            waitForIdle()
+            assertEquals(30f, vm.autoScrollInterval)
+            intervalField().assertTextEquals("30")
         }
 
     @Test
-    fun `an interval below the minimum is refused too`() = picturesTab { vm, _ ->
-        openIntervalEditor()
-        editorField().performTextReplacement("0")
-        onNodeWithText("OK").performClick()
-        waitForIdle()
-
-        assertEquals(5f, vm.autoScrollInterval)
-        assertTrue(showsContainingText("Enter a number from 1 to 30 s."))
-    }
-
-    @Test
-    fun `a transition preset sets it in one click`() = picturesTab { vm, reports ->
-        openTransitionEditor()
-        onNodeWithText("750 ms").performClick()
-        onNodeWithText("OK").performClick()
-        waitForIdle()
-
-        assertEquals(750f, vm.transitionDuration)
-        assertEquals(750f, reports.settingsAfterChange?.pictureSettings?.transitionDuration)
-    }
-
-    @Test
-    fun `minus steps the interval down by a second`() = picturesTab { vm, _ ->
-        openIntervalEditor()
-        onNodeWithContentDescription("Decrease").performClick()
-        onNodeWithText("OK").performClick()
-        waitForIdle()
-
-        assertEquals(4f, vm.autoScrollInterval)
-    }
-
-    @Test
     fun `text that is not a number leaves the interval alone`() = picturesTab { vm, reports ->
-        openIntervalEditor()
-        editorField().performTextReplacement("soon")
-        onNodeWithText("OK").performClick()
+        intervalField().performTextReplacement("soon")
+        transitionField().requestFocus()
         waitForIdle()
 
         assertEquals(5f, vm.autoScrollInterval, "the slideshow keeps running as it was")
@@ -120,29 +87,22 @@ class PicturesTabSettingsTest {
     }
 
     @Test
-    fun `setting the transition duration applies it and asks for it to be remembered`() =
+    fun `typing a transition duration applies it and asks for it to be remembered`() =
         picturesTab { vm, reports ->
-            openTransitionEditor()
-            editorField().performTextReplacement("900")
-            onNodeWithText("OK").performClick()
+            transitionField().performTextReplacement("900")
             waitForIdle()
 
             assertEquals(900f, vm.transitionDuration)
-            assertEquals(
-                900f,
-                reports.settingsAfterChange?.pictureSettings?.transitionDuration,
-            )
+            assertEquals(900f, reports.settingsAfterChange?.pictureSettings?.transitionDuration)
         }
 
     @Test
-    fun `cancelling the transition editor changes nothing`() = picturesTab { vm, reports ->
-        openTransitionEditor()
-        editorField().performTextReplacement("900")
-        onNodeWithText("Cancel").performClick()
+    fun `the arrows step the transition by fifty milliseconds`() = picturesTab { vm, reports ->
+        onNodeWithContentDescription("Increase Transition (ms)").performClick()
         waitForIdle()
 
-        assertEquals(500f, vm.transitionDuration, "the slideshow is untouched")
-        assertEquals(0, reports.settingsChanges, "and nothing was persisted")
+        assertEquals(550f, vm.transitionDuration)
+        assertEquals(550f, reports.settingsAfterChange?.pictureSettings?.transitionDuration)
     }
 
     @Test

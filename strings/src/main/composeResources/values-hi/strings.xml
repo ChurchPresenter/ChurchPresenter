@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">%1$d से %2$d %3$s तक की संख्या दर्ज करें।</string>
     <string name="auto_scroll_interval_hint">अगली स्लाइड पर जाने से पहले हर स्लाइड कितनी देर रहती है।</string>
     <string name="transition_duration_hint">स्लाइडों के बीच ट्रांज़िशन कितनी देर का होता है।</string>
+    <string name="slide_interval_short">अंतराल (से)</string>
+    <string name="slide_transition_short">ट्रांज़िशन (मि.से)</string>
     <string name="animation_type">एनिमेशन प्रकार:</string>
     <string name="animation_crossfade">क्रॉसफ़ेड</string>
     <string name="animation_fade">फ़ेड</string>

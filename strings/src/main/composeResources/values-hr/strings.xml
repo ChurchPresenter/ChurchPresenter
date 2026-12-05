@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">Unesite broj od %1$d do %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Koliko dugo svaki slajd ostaje prije prelaska na sljedeći.</string>
     <string name="transition_duration_hint">Koliko dugo traje prijelaz između slajdova.</string>
+    <string name="slide_interval_short">Interval (s)</string>
+    <string name="slide_transition_short">Prijelaz (ms)</string>
     <string name="animation_type">Vrsta animacije:</string>
     <string name="animation_crossfade">Prijelaz preklapanjem</string>
     <string name="animation_fade">Postupni prijelaz</string>

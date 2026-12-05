@@ -674,6 +674,8 @@
     <string name="value_dialog_out_of_range">Masukkan nombor dari %1$d hingga %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Berapa lama setiap slaid kekal sebelum beralih.</string>
     <string name="transition_duration_hint">Berapa lama peralihan antara slaid berlangsung.</string>
+    <string name="slide_interval_short">Selang (s)</string>
+    <string name="slide_transition_short">Peralihan (ms)</string>
     <string name="animation_type">Jenis Animasi:</string>
     <string name="animation_crossfade">Silang Pudar</string>
     <string name="animation_fade">Pudar</string>

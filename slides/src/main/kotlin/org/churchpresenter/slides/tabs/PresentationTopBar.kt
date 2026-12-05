@@ -1,5 +1,12 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.BookmarkAdd
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -53,10 +60,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.slides.data.RecentPresentationFiles
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -124,35 +127,47 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
         }
         PresentationOutputButtons(viewModel)
         if (onSavePreset != null) {
-            SavePresetButton(
-                onClick = {
-                    val f = viewModel.selectedPresentation ?: return@SavePresetButton
-                    onSavePreset(
-                        f.absolutePath,
-                        f.nameWithoutExtension,
-                        viewModel.slideFiles.size,
-                        f.extension.lowercase(),
-                    )
-                },
-                enabled = viewModel.selectedPresentation != null,
-                tooltipText = stringResource(Res.string.save_preset)
-            )
+            val savePresetStr = stringResource(Res.string.save_preset)
+            Tooltip(text = savePresetStr) {
+                IconButton(
+                    icon = Icons.Filled.BookmarkAdd,
+                    contentDescription = savePresetStr,
+                    onClick = {
+                        val f = viewModel.selectedPresentation ?: return@IconButton
+                        onSavePreset(
+                            f.absolutePath,
+                            f.nameWithoutExtension,
+                            viewModel.slideFiles.size,
+                            f.extension.lowercase(),
+                        )
+                    },
+                    enabled = viewModel.selectedPresentation != null,
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Warning,
+                )
+            }
         }
         if (onAddToSchedule != null) {
-            AddToScheduleButton(
-                onClick = {
-                    val f = viewModel.selectedPresentation ?: return@AddToScheduleButton
-                    onAddToSchedule(
-                        f.absolutePath,
-                        f.nameWithoutExtension,
-                        viewModel.slideFiles.size,
-                        f.extension.lowercase(),
-                    )
-                },
-                enabled = viewModel.selectedPresentation != null,
-                tooltipText = stringResource(Res.string.add_to_schedule),
-                modifier = Modifier.guideTarget(GuideTargets.PRESENTATION_ADD_TO_SCHEDULE),
-            )
+            val addScheduleStr = stringResource(Res.string.add_to_schedule)
+            Tooltip(text = addScheduleStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = stringResource(Res.string.add_to_schedule),
+                    onClick = {
+                        val f = viewModel.selectedPresentation ?: return@IconButton
+                        onAddToSchedule(
+                            f.absolutePath,
+                            f.nameWithoutExtension,
+                            viewModel.slideFiles.size,
+                            f.extension.lowercase(),
+                        )
+                    },
+                    modifier = Modifier.guideTarget(GuideTargets.PRESENTATION_ADD_TO_SCHEDULE),
+                    enabled = viewModel.selectedPresentation != null,
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
         if (presenterManager != null) {
             PresentationGoLiveButton(viewModel, presenterManager)
@@ -175,13 +190,18 @@ private fun PresentationTabScope.PresentationGoLiveButton(
     viewModel: PresentationViewModel,
     presenterManager: SlidesOutput,
 ) {
-    GoLiveButton(
-        modifier = Modifier.guideTarget(GuideTargets.PRESENTATION_GO_LIVE),
-        onClick = { goLive(viewModel, presenterManager) },
-        enabled = viewModel.slideFiles.isNotEmpty(),
-        tooltipText = stringResource(Res.string.go_live),
-        showsShortcut = true,
-    )
+    val goLiveStr = stringResource(Res.string.go_live)
+    val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
+    Tooltip(text = goLiveStr, shortcut = goLiveKey) {
+        IconButton(
+            icon = Icons.Default.Tv,
+            contentDescription = stringResource(Res.string.go_live),
+            onClick = { goLive(viewModel, presenterManager) },
+            modifier = Modifier.guideTarget(GuideTargets.PRESENTATION_GO_LIVE),
+            enabled = viewModel.slideFiles.isNotEmpty(),
+            hierarchy = ButtonHierarchy.Primary,
+        )
+    }
 }
 
 /** Puts the selected slide of the selected presentation on screen. */
@@ -293,45 +313,43 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
 /** Remote, blank and clear. */
 @Composable
 private fun PresentationTabScope.PresentationOutputButtons(viewModel: PresentationViewModel) {
-    ActionIconButton(
-        onClick = { showRemoteDialog = true },
-        tooltipText = stringResource(Res.string.tooltip_presentation_remote),
-        icon = Icons.Default.SettingsRemote,
-        containerColor = AppTheme.colors.secondaryContainer,
-        contentColor = AppTheme.colors.onSecondaryContainer
-    )
-    if (presenterManager != null) {
-        ActionIconButton(
-            onClick = onFreezeToggle,
-            enabled = viewModel.slideFiles.isNotEmpty(),
-            tooltipText = stringResource(
-                if (presentationFrozen) {
-                    Res.string.presentation_unfreeze_output
-                } else {
-                    Res.string.presentation_freeze_output
-                }
-            ),
-            icon = if (presentationFrozen) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-            containerColor = if (presentationFrozen) {
-                AppTheme.colors.errorContainer
-            } else {
-                AppTheme.colors.secondaryContainer
-            },
-            contentColor = if (presentationFrozen) {
-                AppTheme.colors.onErrorContainer
-            } else {
-                AppTheme.colors.onSecondaryContainer
-            }
+    val remoteStr = stringResource(Res.string.tooltip_presentation_remote)
+    Tooltip(text = remoteStr) {
+        IconButton(
+            icon = Icons.Default.SettingsRemote,
+            contentDescription = remoteStr,
+            onClick = { showRemoteDialog = true },
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
     }
-    ActionIconButton(
-        onClick = { viewModel.clearPresentations(); onClearPresentation() },
-        enabled = viewModel.slideFiles.isNotEmpty(),
-        tooltipText = stringResource(Res.string.presentation_clear),
-        painter = painterResource(IconRes.drawable.ic_stop),
-        containerColor = AppTheme.colors.errorContainer,
-        contentColor = AppTheme.colors.onErrorContainer
-    )
+    if (presenterManager != null) {
+        val freezeStr = stringResource(
+            if (presentationFrozen) Res.string.presentation_unfreeze_output else Res.string.presentation_freeze_output,
+        )
+        Tooltip(text = freezeStr) {
+            IconButton(
+                icon = if (presentationFrozen) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = freezeStr,
+                onClick = onFreezeToggle,
+                enabled = viewModel.slideFiles.isNotEmpty(),
+                hierarchy = ButtonHierarchy.Secondary,
+                // Red while the output is blanked, so it reads as the state it is in.
+                intent = if (presentationFrozen) ButtonIntent.Critical else ButtonIntent.Neutral,
+            )
+        }
+    }
+    val clearStr = stringResource(Res.string.presentation_clear)
+    Tooltip(text = clearStr) {
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_stop),
+            contentDescription = clearStr,
+            onClick = { viewModel.clearPresentations(); onClearPresentation() },
+            enabled = viewModel.slideFiles.isNotEmpty(),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+        )
+    }
 }
 
 /** Opens the file chooser; each file chosen there is opened and kept as a recent one. */

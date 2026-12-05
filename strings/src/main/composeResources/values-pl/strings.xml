@@ -378,6 +378,8 @@
     <string name="value_dialog_out_of_range">Wpisz liczbę od %1$d do %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Jak długo każdy slajd pozostaje przed przejściem dalej.</string>
     <string name="transition_duration_hint">Jak długo trwa przejście między slajdami.</string>
+    <string name="slide_interval_short">Interwał (s)</string>
+    <string name="slide_transition_short">Przejście (ms)</string>
     <string name="animation_type">Typ animacji:</string>
     <string name="animation_crossfade">Przenikanie</string>
     <string name="animation_fade">Zanikanie</string>

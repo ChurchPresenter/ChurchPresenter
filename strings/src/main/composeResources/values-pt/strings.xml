@@ -502,6 +502,8 @@
     <string name="value_dialog_out_of_range">Digite um número de %1$d a %2$d %3$s.</string>
     <string name="auto_scroll_interval_hint">Quanto tempo cada slide permanece antes de avançar.</string>
     <string name="transition_duration_hint">Quanto tempo dura a transição entre os slides.</string>
+    <string name="slide_interval_short">Intervalo (s)</string>
+    <string name="slide_transition_short">Transição (ms)</string>
     <string name="animation_type">Tipo de Animação:</string>
     <string name="animation_crossfade">Crossfade</string>
     <string name="animation_fade">Fade</string>

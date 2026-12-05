@@ -5,6 +5,11 @@
 
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.CircularButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.CircularToggleButton
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -18,17 +23,12 @@ import org.churchpresenter.sharedui.utils.sharedScaleMode
 import org.churchpresenter.sharedui.utils.ScaleButtonContent
 import org.churchpresenter.sharedui.utils.scaleButtonLabel
 import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -39,13 +39,10 @@ import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_refresh
@@ -55,7 +52,6 @@ import org.churchpresenter.strings.generated.resources.animation_none
 import org.churchpresenter.strings.generated.resources.animation_slide_left
 import org.churchpresenter.strings.generated.resources.animation_slide_right
 import org.churchpresenter.strings.generated.resources.animation_type
-import org.churchpresenter.strings.generated.resources.auto_scroll_interval
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
 import org.churchpresenter.icons.generated.resources.ic_skip_next
@@ -68,9 +64,10 @@ import org.churchpresenter.strings.generated.resources.next_image
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.previous_image
-import org.churchpresenter.strings.generated.resources.transition_duration
-import org.churchpresenter.strings.generated.resources.unit_s
-import org.churchpresenter.strings.generated.resources.unit_ms
+import org.churchpresenter.strings.generated.resources.slide_interval_short
+import org.churchpresenter.strings.generated.resources.slide_transition_short
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.OutputScaleMode
@@ -79,9 +76,6 @@ import org.churchpresenter.sharedui.utils.icon
 import org.churchpresenter.sharedui.utils.label
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
 
 /** Transport, the counter, loop, scale, and the interval, transition and animation settings. */
@@ -110,38 +104,37 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
 
         // Settings display boxes
         if (appSettings != null) {
-            PicturesIntervalSetting(viewModel, appSettings)
+            PicturesIntervalSetting(viewModel)
 
-            PicturesTransitionSetting(viewModel, appSettings)
+            PicturesTransitionSetting(viewModel)
 
             PicturesAnimationDropdown(viewModel, appSettings)
         }
     }
 }
 
-/** Raised keys either side of the biggest one, Play. */
+/** Back, Play/Pause and forward as one transport group, Play the biggest. */
 @Composable
-private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
+private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel) {
+    CircularButtonGroup {
         Tooltip(text = stringResource(Res.string.previous_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_previous),
                 contentDescription = stringResource(Res.string.previous_image),
                 onClick = { viewModel.previousImage(onInstanceLinkSendPreviousPicture) },
-                hierarchy = ButtonHierarchy.Secondary,
+                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendPreviousPicture != null,
             )
         }
         PicturesPlayKey(viewModel)
         Tooltip(text = stringResource(Res.string.next_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_next),
                 contentDescription = stringResource(Res.string.next_image),
                 onClick = { viewModel.nextImage(onInstanceLinkSendNextPicture) },
-                hierarchy = ButtonHierarchy.Secondary,
+                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendNextPicture != null,
             )
         }
@@ -151,15 +144,16 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
 /** The biggest key, Play/Pause. */
 @Composable
 private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
-    Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
-        IconButton(
-            icon = painterResource(
-                    if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
-                ),
+    val label = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)
+    Tooltip(text = label) {
+        CircularButton(
+            icon = painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
             contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
             onClick = { viewModel.togglePlayPause() },
             modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
-            hierarchy = ButtonHierarchy.Secondary,
+            size = IconButtonSize.Large,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Default,
             enabled = viewModel.images.isNotEmpty(),
         )
     }
@@ -202,6 +196,8 @@ private fun PicturesTabScope.PicturesLoopButton(
             // semantics, so without this the button has no name at all.
             contentDescription = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
             checked = viewModel.isLooping,
+            modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
+            size = IconButtonSize.Small,
             onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
@@ -237,116 +233,43 @@ private fun PicturesTabScope.PicturesScaleButton() {
     }
 }
 
-/** The auto-scroll interval box and the dialog that edits it. */
+/** The auto-scroll interval, typed or stepped in seconds. */
 @Composable
-private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewModel, appSettings: AppSettings) {
-    var editingInterval by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .height(42.dp)
-            .width(PICTURES_SETTING_BOX_WIDTH)
-            .sunken(AppTheme.shapes.control, elevationPalette())
-            .clickable { editingInterval = true }
-            .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = stringResource(Res.string.auto_scroll_interval).removeSuffix(":").uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.sp,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Spacer(Modifier.height(1.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = "${appSettings.pictureSettings.autoScrollInterval.toInt()} ${stringResource(Res.string.unit_s)}",
-                style = AppTheme.typography.caption.copy(
-                    fontSize = AppTheme.typography.label.fontSize,
-                    lineHeight = 14.sp,
-                    fontWeight = FontWeight.Medium
-                ),
-                color = AppTheme.colors.onSurfaceVariant,
-                maxLines = 1
-            )
-        }
-    }
-
-    if (editingInterval) {
-        AutoScrollIntervalDialog(
-            initial = appSettings.pictureSettings.autoScrollInterval.toInt(),
-            maxSeconds = PICTURES_MAX_AUTO_SCROLL_SECONDS,
-            onConfirm = { v ->
-                viewModel.autoScrollInterval = v.toFloat()
-                onSettingsChange { s ->
-                    s.copy(pictureSettings = s.pictureSettings.copy(autoScrollInterval = v.toFloat()))
-                }
-                editingInterval = false
-            },
-            onDismiss = { editingInterval = false },
-        )
-    }
+private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewModel) {
+    val label = stringResource(Res.string.slide_interval_short)
+    NumberField(
+        // The view model's value, which every step updates at once; the stored settings follow later.
+        value = viewModel.autoScrollInterval.toInt().toDouble(),
+        onValueChange = { v ->
+            viewModel.autoScrollInterval = v.toFloat()
+            onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(autoScrollInterval = v.toFloat())) }
+        },
+        label = label,
+        range = NumberRange(1.0, PICTURES_MAX_AUTO_SCROLL_SECONDS.toDouble()),
+        actions = stepActions(label),
+        modifier = Modifier.width(PICTURES_SETTING_BOX_WIDTH),
+    )
 }
 
-/** The transition duration box and the dialog that edits it. */
+/** The transition duration, typed or stepped in milliseconds. */
 @Composable
-private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewModel, appSettings: AppSettings) {
-    var editingTransition by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .height(42.dp)
-            .width(PICTURES_SETTING_BOX_WIDTH)
-            .sunken(AppTheme.shapes.control, elevationPalette())
-            .clickable { editingTransition = true }
-            .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = stringResource(Res.string.transition_duration).removeSuffix(":").uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.sp,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Spacer(Modifier.height(1.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = "${appSettings.pictureSettings.transitionDuration.toInt()} " +
-                    stringResource(Res.string.unit_ms),
-                style = AppTheme.typography.caption.copy(
-                    fontSize = AppTheme.typography.label.fontSize,
-                    lineHeight = 14.sp,
-                    fontWeight = FontWeight.Medium
-                ),
-                color = AppTheme.colors.onSurfaceVariant,
-                maxLines = 1
-            )
-        }
-    }
-
-    if (editingTransition) {
-        TransitionDurationDialog(
-            initial = appSettings.pictureSettings.transitionDuration.toInt(),
-            minMs = PICTURES_MIN_TRANSITION_MS,
-            maxMs = PICTURES_MAX_TRANSITION_MS,
-            onConfirm = { v ->
-                viewModel.transitionDuration = v.toFloat()
-                onSettingsChange { s ->
-                    s.copy(pictureSettings = s.pictureSettings.copy(transitionDuration = v.toFloat()))
-                }
-                editingTransition = false
-            },
-            onDismiss = { editingTransition = false },
-        )
-    }
+private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewModel) {
+    val label = stringResource(Res.string.slide_transition_short)
+    NumberField(
+        value = viewModel.transitionDuration.toInt().toDouble(),
+        onValueChange = { v ->
+            viewModel.transitionDuration = v.toFloat()
+            onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(transitionDuration = v.toFloat())) }
+        },
+        label = label,
+        range = NumberRange(
+            PICTURES_MIN_TRANSITION_MS.toDouble(),
+            PICTURES_MAX_TRANSITION_MS.toDouble(),
+            step = TRANSITION_STEP_MS.toDouble(),
+        ),
+        actions = stepActions(label),
+        modifier = Modifier.width(PICTURES_SETTING_BOX_WIDTH),
+    )
 }
 
 @Composable

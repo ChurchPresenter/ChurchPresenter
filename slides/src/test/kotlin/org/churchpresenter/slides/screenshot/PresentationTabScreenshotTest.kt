@@ -297,20 +297,6 @@ class PresentationTabScreenshotTest {
     }
 
     @Test
-    fun `the auto-scroll interval editor`() = shoot("interval_editor", rootIndex = 1) { vm ->
-        load(vm, sermonDeck())
-        onNodeWithText(AUTO_SCROLL, substring = true).performClick()
-        waitForIdle()
-    }
-
-    @Test
-    fun `the transition duration editor`() = shoot("transition_editor", rootIndex = 1) { vm ->
-        load(vm, sermonDeck())
-        onNodeWithText(TRANSITION, substring = true).performClick()
-        waitForIdle()
-    }
-
-    @Test
     fun `a narrow panel drops the hint onto its own row`() = shoot("narrow_panel", width = 420.dp)
 
     @Test
@@ -324,8 +310,6 @@ class PresentationTabScreenshotTest {
         // "Slide 3", the tile label — not "Slide 3 of 6", which is the counter in the controls bar.
         val SLIDE_LABEL = Regex("""Slide \d+""")
         const val ANIMATION_TYPE = "ANIMATION TYPE"
-        const val AUTO_SCROLL = "AUTO-SCROLL INTERVAL"
-        const val TRANSITION = "TRANSITION DURATION"
 
         val SERMON_SLIDES = listOf(
             "Title",
