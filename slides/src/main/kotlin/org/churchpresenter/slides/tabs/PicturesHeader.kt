@@ -130,7 +130,7 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             Tooltip(text = addScheduleStr) {
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_playlist_add),
-                    contentDescription = addScheduleStr,
+                    contentDescription = stringResource(Res.string.add_to_schedule),
                     onClick = {
                         viewModel.getScheduleData()?.let { (path, name, count) -> onAddToSchedule(path, name, count) }
                     },
@@ -147,7 +147,7 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             Tooltip(text = goLiveStr, shortcut = goLiveKey) {
                 IconButton(
                     icon = Icons.Default.Tv,
-                    contentDescription = goLiveStr,
+                    contentDescription = stringResource(Res.string.go_live),
                     onClick = { viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive) },
                     modifier = Modifier.guideTarget(GuideTargets.PICTURES_GO_LIVE),
                     enabled = viewModel.images.isNotEmpty(),

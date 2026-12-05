@@ -255,7 +255,7 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
             Tooltip(text = addScheduleStr) {
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_playlist_add),
-                    contentDescription = addScheduleStr,
+                    contentDescription = stringResource(Res.string.add_to_schedule),
                     onClick = {
                         onAddToSchedule(
                             viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType, viewModel.subtitleUrl
@@ -274,7 +274,7 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
             Tooltip(text = goLiveStr, shortcut = goLiveKey) {
                 IconButton(
                     icon = Icons.Default.Tv,
-                    contentDescription = goLiveStr,
+                    contentDescription = stringResource(Res.string.go_live),
                     onClick = { goLive(viewModel, presenterManager) },
                     modifier = Modifier.guideTarget(GuideTargets.MEDIA_GO_LIVE),
                     enabled = viewModel.isLoaded,

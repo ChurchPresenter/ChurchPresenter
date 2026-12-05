@@ -148,7 +148,7 @@ private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
     Tooltip(text = label) {
         CircularButton(
             icon = painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
-            contentDescription = label,
+            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
             onClick = { viewModel.togglePlayPause() },
             modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
             size = IconButtonSize.Large,
