@@ -1,4 +1,6 @@
 package org.churchpresenter.lottiegen.ui
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.lottiegen.model.canvasPresetIndex
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
@@ -62,9 +64,7 @@ internal fun CanvasSection(viewModel: LottieGenState) {
     val cfg = viewModel.config
     // ═══ Canvas ═══
     CollapsibleSection(Strings.sectionCanvas, hint = "${cfg.canvasW} × ${cfg.canvasH}") {
-        val canvasIndex = CANVAS_PRESETS.indexOfFirst {
-            it.width == cfg.canvasW && it.height == cfg.canvasH
-        }
+        val canvasIndex = canvasPresetIndex(cfg.canvasW, cfg.canvasH)
         SegmentedButton(
             options = CANVAS_PRESETS.map { SegmentedOption(it.label) },
             selectedIndex = canvasIndex,
@@ -395,11 +395,12 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         Strings.sectionLibrary,
         modifier = Modifier.padding(top = 3.dp),
         trailing = {
+            // Borderless: a filled button would fill the header from edge to edge.
             StandardButton(
                 Strings.batchImport,
                 onBatchImport,
-                hierarchy = ButtonHierarchy.Secondary,
-                intent = ButtonIntent.Neutral,
+                Modifier.focusProperties { canFocus = false },
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     ) {

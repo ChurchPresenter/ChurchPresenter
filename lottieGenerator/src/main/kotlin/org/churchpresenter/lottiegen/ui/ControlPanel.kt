@@ -1,5 +1,8 @@
 package org.churchpresenter.lottiegen.ui
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -131,25 +134,30 @@ fun ControlPanel(
         PanelHeader()
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.CardBorder))
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .verticalScroll(scrollState)
-                .padding(start = 13.dp, end = 13.dp, top = 10.dp, bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
-        ) {
-            CanvasSection(viewModel)
-            StyleLayoutSection(viewModel)
-            TextSection(viewModel, controlTag)
-            TextStyleSection(viewModel, fontPicker)
-            ColorsSection(viewModel)
-            ShapeSection(viewModel)
-            LogoSection(viewModel)
-            TimingSection(viewModel)
-            PositionSection(viewModel)
-            ActionsSection(viewModel, controlTag)
-            LibrarySection(viewModel, onBatchImport = { showBatchImport = true })
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+                    .padding(start = 13.dp, end = 13.dp + PANEL_SCROLLBAR_GUTTER, top = 10.dp, bottom = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                CanvasSection(viewModel)
+                StyleLayoutSection(viewModel)
+                TextSection(viewModel, controlTag)
+                TextStyleSection(viewModel, fontPicker)
+                ColorsSection(viewModel)
+                ShapeSection(viewModel)
+                LogoSection(viewModel)
+                TimingSection(viewModel)
+                PositionSection(viewModel)
+                ActionsSection(viewModel, controlTag)
+                LibrarySection(viewModel, onBatchImport = { showBatchImport = true })
+            }
+            VerticalScrollbar(
+                adapter = rememberScrollbarAdapter(scrollState),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 2.dp),
+            )
         }
     }
 
@@ -195,3 +203,6 @@ fun ControlPanel(
         )
     }
 }
+
+/** Room at the panel's right edge for its scroll bar, so the cards never sit under it. */
+private val PANEL_SCROLLBAR_GUTTER = 8.dp

@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.viewmodel
 
+import org.churchpresenter.lottiegen.model.startingCanvas
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +45,7 @@ class LottieGenViewModel(
     /** True when launched inside ChurchPresenter with a configured output folder */
     override val hasOutputDir: Boolean get() = outputDir != null
     override var config by mutableStateOf(
-        LottieGenConfig(canvasW = canvasWidth ?: 1920, canvasH = canvasHeight ?: 1080),
+        startingCanvas(canvasWidth, canvasHeight).let { (w, h) -> LottieGenConfig(canvasW = w, canvasH = h) },
     )
         private set
 
