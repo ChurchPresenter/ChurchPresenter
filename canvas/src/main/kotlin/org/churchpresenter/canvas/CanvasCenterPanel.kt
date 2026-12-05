@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.components.KeyIconButton
 import org.churchpresenter.theme.components.keyToolColors
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -37,6 +36,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
+import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
 import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.strings.generated.resources.canvas_create_scene
@@ -118,16 +119,18 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
 @Composable
 private fun CanvasTabScope.CanvasToolbar(currentScene: Scene) {
     // Top toolbar
-    // Wraps rather than squeezes: on a narrow canvas the colors or the scene actions take a second line.
-    FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        CanvasDrawingTools()
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Wraps rather than squeezes: on a narrow canvas the scene actions take a second line.
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            CanvasDrawingTools()
+            CanvasSceneActions(currentScene)
+        }
         if (activeTool != "select") CanvasDrawingColors()
-        CanvasSceneActions(currentScene)
     }
 }
 
@@ -190,23 +193,23 @@ private fun CanvasTabScope.CanvasDrawingTools() {
 @Composable
 private fun CanvasTabScope.CanvasDrawingColors() {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        VerticalDivider(
-            modifier = Modifier.height(24.dp).padding(horizontal = 4.dp),
-            color = AppTheme.colors.outlineVariant
-        )
         CanvasColorField(
             color = drawingStrokeColor,
             onColorChange = { drawingStrokeColor = it },
             modifier = Modifier.width(DRAWING_COLOR_WIDTH),
+            label = stringResource(Res.string.canvas_shape_stroke_color),
+            allowOpacity = true,
         )
         CanvasColorField(
             color = drawingFillColor,
             onColorChange = { drawingFillColor = it },
             modifier = Modifier.width(DRAWING_COLOR_WIDTH),
+            label = stringResource(Res.string.canvas_shape_fill_color),
             allowNone = true,
+            allowOpacity = true,
         )
     }
 }
