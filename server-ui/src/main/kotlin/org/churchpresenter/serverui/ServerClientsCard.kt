@@ -68,7 +68,6 @@ import org.churchpresenter.strings.generated.resources.remote_clients_title
 import org.churchpresenter.strings.generated.resources.remote_clients_unnamed
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.save
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -189,7 +188,7 @@ private fun ClientRow(
     onPermissionChange: (DevicePermission, Boolean) -> Unit = { _, _ -> },
 ) {
     var showPermissions by remember { mutableStateOf(false) }
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -355,7 +354,7 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(AppTheme.colors.surfaceVariant, AppShape(4.dp))
+                    .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.tag)
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {

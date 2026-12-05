@@ -81,7 +81,6 @@ import org.churchpresenter.strings.generated.resources.calendar_join_replaces_ti
 import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -220,7 +219,7 @@ private fun RoleCard(
 ) {
     val on = value == selected
     val primary = AppTheme.colors.primary
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -267,8 +266,8 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(AppTheme.colors.surfaceContainerLowest, AppShape(10.dp))
-                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(10.dp))
+                .background(AppTheme.colors.surfaceContainerLowest, AppTheme.shapes.card)
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.card)
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -305,7 +304,7 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
-                .background(AppTheme.colors.surfaceContainerHigh, AppShape(10.dp))
+                .background(AppTheme.colors.surfaceContainerHigh, AppTheme.shapes.card)
                 .padding(horizontal = 12.dp, vertical = 10.dp),
         )
     }
@@ -429,7 +428,7 @@ private fun CodeField(
     onPaste: () -> Unit,
     onOpenFile: () -> Unit,
 ) {
-    val shape = AppShape(10.dp)
+    val shape = AppTheme.shapes.card
     val error = AppTheme.colors.error
     val (hint, hintColor) = when (parsed) {
         null -> stringResource(Res.string.calendar_join_hint_empty, CalendarJoin.CODE_PREFIX) to

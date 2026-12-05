@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -59,7 +58,7 @@ fun InstanceLinkToastHost(
                     modifier = Modifier
                         .padding(bottom = 96.dp, start = 16.dp, end = 16.dp)
                         .widthIn(max = 560.dp),
-                    shape = AppShape(12.dp),
+                    shape = AppTheme.shapes.panel,
                     shadowElevation = 8.dp,
                     color = AppTheme.colors.surfaceContainerHigh
                 ) {

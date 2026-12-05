@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.theme.AppRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -29,14 +30,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.AppTheme
 
 // The calendar card's and its dialogs' own pieces: tinted icon chips, the inner cards the phones
 // and the computers sit in, pills, banners and the dashed "nothing here yet" box.
 
 private const val CHIP_ALPHA = 0.16f
-private const val CHIP_CORNER = 0.3f
 private const val BANNER_ALPHA = 0.10f
 private const val BANNER_LINE_ALPHA = 0.28f
 private val DASH_ON = 4.dp
@@ -46,7 +45,7 @@ private val DASH_OFF = 3.dp
 @Composable
 internal fun IconChip(icon: ImageVector, tint: Color, size: Dp = 30.dp, iconSize: Dp = 16.dp) {
     Box(
-        modifier = Modifier.size(size).background(tint.copy(alpha = CHIP_ALPHA), AppShape(size * CHIP_CORNER)),
+        modifier = Modifier.size(size).background(tint.copy(alpha = CHIP_ALPHA), AppTheme.shapes.iconChip(size)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(iconSize))
@@ -59,7 +58,7 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
     Row(
         modifier = Modifier
             .heightIn(min = 20.dp)
-            .background(color.copy(alpha = CHIP_ALPHA), if (round) CircleShape else AppShape(6.dp))
+            .background(color.copy(alpha = CHIP_ALPHA), if (round) CircleShape else AppTheme.shapes.chip)
             .padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -76,8 +75,8 @@ internal fun SubCard(content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.colors.surfaceContainerHigh, AppShape(10.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(10.dp))
+            .background(AppTheme.colors.surfaceContainerHigh, AppTheme.shapes.card)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.card)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         content = content,
@@ -127,8 +126,8 @@ internal fun ListRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .background(AppTheme.colors.surfaceContainerLow, AppShape(8.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(8.dp))
+            .background(AppTheme.colors.surfaceContainerLow, AppTheme.shapes.control)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control)
             .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(11.dp),
@@ -171,7 +170,7 @@ internal fun EmptyNote(text: String) {
         modifier = Modifier
             .fillMaxWidth()
             .drawBehind {
-                val radius = 8.dp.toPx()
+                val radius = AppRadius.M.toPx()
                 drawRoundRect(
                     color = dash,
                     cornerRadius = CornerRadius(radius, radius),
@@ -201,8 +200,8 @@ internal fun Banner(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(tint.copy(alpha = BANNER_ALPHA), AppShape(10.dp))
-            .border(1.dp, tint.copy(alpha = BANNER_LINE_ALPHA), AppShape(10.dp))
+            .background(tint.copy(alpha = BANNER_ALPHA), AppTheme.shapes.card)
+            .border(1.dp, tint.copy(alpha = BANNER_LINE_ALPHA), AppTheme.shapes.card)
             .padding(start = 14.dp, end = 12.dp, top = 11.dp, bottom = 11.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -237,7 +236,7 @@ internal fun CodeBox(modifier: Modifier = Modifier, content: @Composable ColumnS
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(AppTheme.colors.surfaceContainerLowest, AppShape(8.dp))
+            .background(AppTheme.colors.surfaceContainerLowest, AppTheme.shapes.control)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
         content = content,

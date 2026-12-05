@@ -63,7 +63,6 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_status_sync
 import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
 import org.churchpresenter.strings.generated.resources.calendar_sync_card_title
 import org.churchpresenter.strings.generated.resources.calendar_sync_unpair_available_on
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import java.net.InetAddress
 import java.time.Instant
@@ -178,8 +177,8 @@ internal fun CalendarSyncCardContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.colors.surfaceContainer, AppShape(12.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(12.dp))
+            .background(AppTheme.colors.surfaceContainer, AppTheme.shapes.panel)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.panel)
             .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = if (current.enabled) 18.dp else 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

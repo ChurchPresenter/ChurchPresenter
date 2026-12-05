@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.server_url_copy
 import org.churchpresenter.strings.generated.resources.show_qr_code
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
@@ -46,7 +45,7 @@ internal fun AddressRow(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .sunken(AppShape(8.dp), elevationPalette())
+                    .sunken(AppTheme.shapes.control, elevationPalette())
                     .padding(horizontal = 12.dp, vertical = 9.dp),
             )
         }
