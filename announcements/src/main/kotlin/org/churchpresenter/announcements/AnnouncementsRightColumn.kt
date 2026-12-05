@@ -1,6 +1,5 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -22,14 +21,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -66,7 +62,6 @@ import org.churchpresenter.strings.generated.resources.announcement_show_for
 import org.churchpresenter.strings.generated.resources.announcement_show_for_tooltip
 import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
-import org.churchpresenter.strings.generated.resources.transparent_default
 import org.churchpresenter.strings.generated.resources.position_on_screen
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.SlideAcross
@@ -78,15 +73,12 @@ import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.utils.Utils
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.ScreenPositionPicker
+import org.churchpresenter.hosanna.composables.field.PositionPicker
+import org.churchpresenter.hosanna.composables.model.ScreenPosition
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
 import org.churchpresenter.sharedui.utils.PreviewOutput
-import org.churchpresenter.sharedui.composables.bibleInsetFill
 import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 
 /*
@@ -97,21 +89,25 @@ import org.churchpresenter.theme.AppTheme
 @Composable
 internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: AnnouncementsViewModel, modifier: Modifier) {
     Column(
-        modifier = modifier.fillMaxHeight().padding(top = 4.dp).bibleListCard()
-            .padding(16.dp),
+        modifier = modifier.fillMaxHeight().padding(top = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Which output this preview stands for. Announcements can be routed to several
-        // differently-shaped outputs at once, so the operator says which; the picker
-        // draws nothing until there is more than one to choose between.
-        screens.picker()
-        AnnouncementsPreview(viewModel, screens.preview, Modifier.weight(1f).fillMaxWidth())
-        // Where the announcement sits, what it sits on and how it moves, stacked along the
-        // bottom. Shared by the text and the timer, so it lives here rather than in either card.
+        // The preview card: which output it stands for, and what that output would show.
         Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.weight(1f).fillMaxWidth().bibleListCard().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Announcements can be routed to several differently-shaped outputs at once, so the
+            // operator says which; the picker draws nothing until there is more than one.
+            screens.picker()
+            AnnouncementsPreview(viewModel, screens.preview, Modifier.weight(1f).fillMaxWidth())
+        }
+        // The controls card: where the announcement sits, what it sits on and how it moves.
+        // Shared by the text and the timer, so it lives here rather than in either of theirs.
+        Column(
+            modifier = Modifier.fillMaxWidth().bibleListCard().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             AnnouncementsPositionCard(viewModel)
             AnnouncementsBackgroundCard(viewModel)
@@ -325,21 +321,19 @@ private fun AnnouncementsTabScope.StaticPreview(
 @Composable
 private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: AnnouncementsViewModel) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(bibleInsetFill(), AppTheme.shapes.section)
-            .padding(12.dp),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // Position on screen
-        SectionLabel(stringResource(Res.string.position_on_screen))
-        ScreenPositionPicker(
-            positions = positions,
-            selected = viewModel.position,
-            onSelect = { posConst ->
-                viewModel.position = posConst
+        // Position on screen; the kit's nine spots are in the same order as [positions].
+        val index = positions.indexOfFirst { it.first == viewModel.position }.coerceAtLeast(0)
+        PositionPicker(
+            position = ScreenPosition.entries[index],
+            onPositionChange = { picked ->
+                viewModel.position = positions[picked.ordinal].first
                 viewModel.saveToSettings(onSettingsChange)
             },
+            label = stringResource(Res.string.position_on_screen),
+            positionName = { positions[it.ordinal].second },
         )
     }
 }
@@ -347,91 +341,20 @@ private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: Announcem
 @Composable
 private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: AnnouncementsViewModel) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(bibleInsetFill(), AppTheme.shapes.section)
-            .padding(12.dp),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Background color
-        Column(
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            if (viewModel.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
-                Row(
-                    modifier = Modifier
-                        .height(32.dp)
-                        .buttonClick {
-                            viewModel.backgroundColor = "#000000"
-                            viewModel.saveToSettings(onSettingsChange)
-                        }
-                        .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f), AppTheme.shapes.control)
-                        .padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(19.dp)
-                            .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.mark)
-                    )
-                    Text(
-                        text = stringResource(Res.string.transparent_default),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurface
-                    )
-                }
-            } else {
-                val colorField: @Composable (Modifier) -> Unit = { fieldModifier ->
-                    AnnouncementColorField(
-                        label = stringResource(Res.string.canvas_text_bg_color),
-                        color = viewModel.backgroundColor,
-                        onColorChange = {
-                            viewModel.backgroundColor = it
-                            viewModel.saveToSettings(onSettingsChange)
-                        },
-                        modifier = fieldModifier,
-                    )
-                }
-                val transparentLabel = stringResource(Res.string.transparent_default)
-                val transparentButton: @Composable () -> Unit = {
-                    StandardButton(
-                        text = transparentLabel,
-                        onClick = {
-                            viewModel.backgroundColor = "transparent"
-                            viewModel.saveToSettings(onSettingsChange)
-                        },
-                        hierarchy = ButtonHierarchy.Secondary,
-                        intent = ButtonIntent.Neutral,
-                    )
-                }
-                // Side by side unless the button's label leaves the field too narrow to
-                // read, as the longer translations' did -- then the button goes under it.
-                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                    val measurer = rememberTextMeasurer()
-                    val labelWidth = with(density) {
-                        measurer.measure(transparentLabel, AppTheme.typography.label)
-                            .size.width.toDp()
-                    }
-                    val fieldWidth = maxWidth - labelWidth - ANNOUNCEMENT_TRANSPARENT_KEY_PADDING * 2 - 8.dp
-                    if (fieldWidth < ANNOUNCEMENT_MIN_BACKGROUND_FIELD_WIDTH) {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            colorField(Modifier.fillMaxWidth())
-                            transparentButton()
-                        }
-                    } else {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            colorField(Modifier.weight(1f))
-                            transparentButton()
-                        }
-                    }
-                }
-            }
-        }
+        // Background color; at no opacity the text sits on nothing.
+        AnnouncementColorField(
+            label = stringResource(Res.string.canvas_text_bg_color),
+            color = viewModel.backgroundColor,
+            onColorChange = {
+                viewModel.backgroundColor = it
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            allowOpacity = true,
+        )
     }
 }
 
@@ -439,10 +362,7 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
 @Composable
 private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: AnnouncementsViewModel) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(bibleInsetFill(), AppTheme.shapes.section)
-            .padding(12.dp),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         // Animation and loop count, with the speed slider under them

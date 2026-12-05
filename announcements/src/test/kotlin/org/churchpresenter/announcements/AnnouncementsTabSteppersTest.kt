@@ -222,17 +222,6 @@ class AnnouncementsTabSteppersTest {
     }
 
     @Test
-    fun `a transparent background can be given a colour again`() =
-        announcementsTab(
-            initial = AnnouncementsSettings(text = "Notices", backgroundColor = Constants.COLOR_VALUE_TRANSPARENT),
-        ) { _, reports ->
-            onNodeWithText("Transparent (Default)").performClick()
-            waitForIdle()
-
-            assertEquals("#000000", reports.settings?.backgroundColor)
-        }
-
-    @Test
     fun `every screen position can be chosen, and the preview follows it`() =
         announcementsTab(initial = AnnouncementsSettings(text = "Notices")) { _, reports ->
             listOf(

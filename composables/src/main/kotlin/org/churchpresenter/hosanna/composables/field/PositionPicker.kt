@@ -82,7 +82,14 @@ fun PositionPicker(
     val shape = AppTheme.shapes.m
     val ink = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PositionPickerDefaults.LabelGap)) {
-        BasicText(label, style = typography.subtitle.copy(color = ink))
+        // The chosen spot's name sits beside the label, so the grid reads as the label's value.
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(PositionPickerDefaults.LabelGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicText(label, style = typography.subtitle.copy(color = ink))
+            BasicText(positionName(position), style = typography.body.copy(color = colors.onSurfaceVariant))
+        }
         Box(
             modifier = Modifier
                 .size(metrics.width, metrics.height)
@@ -126,7 +133,6 @@ fun PositionPicker(
                 }
             }
         }
-        BasicText(positionName(position), style = typography.bodyStrong.copy(color = ink))
     }
 }
 
