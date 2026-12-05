@@ -134,7 +134,6 @@ class ComponentsTest {
         showDark(600.dp, 600.dp) {
             Column {
                 EditIconButton({ edits += 10 })
-                SegmentedButtons(listOf("One", "Two"), -1, { edits += 100 })
                 LottieTextField("off", {}, label = "Disabled", enabled = false, readOnly = true)
                 LottieTextField("bad", {}, label = "Broken", isError = true, singleLine = false)
                 LottieTextField(

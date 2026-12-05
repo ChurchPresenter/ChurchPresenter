@@ -6,7 +6,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,11 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.RaisedFill
-import org.churchpresenter.theme.components.SegmentTrack
-import org.churchpresenter.theme.components.SegmentTrackItem
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
@@ -102,37 +98,6 @@ fun LottieCheckbox(
             color = if (checked) Tokens.PrimaryText else Tokens.LabelText,
             maxLines = 1
         )
-    }
-}
-
-/**
- * A segmented control: the app's sunken track with the chosen option raised. [selectedIndex] may
- * be -1 when the current config matches no preset, in which case every segment renders flat.
- */
-@Composable
-fun SegmentedButtons(
-    labels: List<String>,
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    SegmentTrack(modifier = modifier.fillMaxWidth(), shape = AppTheme.shapes.row) {
-        labels.forEachIndexed { i, label ->
-            val active = i == selectedIndex
-            SegmentTrackItem(
-                selected = active,
-                onClick = { onSelect(i) },
-                modifier = Modifier.weight(1f).height(28.dp),
-            ) {
-                Text(
-                    label,
-                    fontSize = AppTheme.typography.caption.fontSize,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                    color = LocalContentColor.current,
-                    maxLines = 1
-                )
-            }
-        }
     }
 }
 

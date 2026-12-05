@@ -1,4 +1,6 @@
 package org.churchpresenter.lottiegen.ui
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -45,7 +47,6 @@ import org.churchpresenter.lottiegen.ui.components.LottieCheckbox
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
-import org.churchpresenter.lottiegen.ui.components.SegmentedButtons
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
 import org.churchpresenter.lottiegen.ui.components.SubtleButton
 import javax.swing.SwingUtilities
@@ -60,13 +61,14 @@ internal fun CanvasSection(viewModel: LottieGenState) {
         val canvasIndex = CANVAS_PRESETS.indexOfFirst {
             it.width == cfg.canvasW && it.height == cfg.canvasH
         }
-        SegmentedButtons(
-            labels = CANVAS_PRESETS.map { it.label },
+        SegmentedButton(
+            options = CANVAS_PRESETS.map { SegmentedOption(it.label) },
             selectedIndex = canvasIndex,
-            onSelect = { i ->
+            onSelectionChange = { i ->
                 val p = CANVAS_PRESETS[i]
                 viewModel.updateConfig { it.copy(canvasW = p.width, canvasH = p.height) }
-            }
+            },
+            fillWidth = true,
         )
         FieldRow {
             LottieIntField(
@@ -263,13 +265,14 @@ internal fun TimingSection(viewModel: LottieGenState) {
         val timingIndex = TIMING_PRESETS.indexOfFirst {
             it.animDuration == cfg.animDuration && it.holdDuration == cfg.holdDuration
         }
-        SegmentedButtons(
-            labels = TIMING_PRESETS.map { it.label },
+        SegmentedButton(
+            options = TIMING_PRESETS.map { SegmentedOption(it.label) },
             selectedIndex = timingIndex,
-            onSelect = { i ->
+            onSelectionChange = { i ->
                 val p = TIMING_PRESETS[i]
                 viewModel.updateConfig { it.copy(animDuration = p.animDuration, holdDuration = p.holdDuration) }
-            }
+            },
+            fillWidth = true,
         )
         FieldRow {
             LottieFloatField(

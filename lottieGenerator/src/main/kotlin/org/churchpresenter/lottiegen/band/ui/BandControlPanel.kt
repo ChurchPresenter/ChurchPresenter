@@ -1,11 +1,12 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,8 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.band.BandFontPicker
@@ -32,11 +30,6 @@ import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import java.io.File
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.theme.components.SegmentTrackItem
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.AppTheme
 
 /** The five panes the band generator's controls are split across. */
 private enum class BandPane {
@@ -93,31 +86,14 @@ internal fun BandControlPanel(
     }
 }
 
-/** The segmented strip of pane names: the app's sunken track, the chosen pane raised. */
+/** The segmented strip of pane names. */
 @Composable
 private fun PaneTabs(current: BandPane, onPick: (BandPane) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .sunken(CARD_SHAPE, elevationPalette())
-            .padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        BandPane.entries.forEach { p ->
-            val on = p == current
-            SegmentTrackItem(
-                selected = on,
-                onClick = { onPick(p) },
-                modifier = Modifier.weight(1f).height(29.dp),
-            ) {
-                Text(
-                    p.label, fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
-                    color = LocalContentColor.current,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
-            }
-        }
-    }
+    SegmentedButton(
+        options = BandPane.entries.map { SegmentedOption(it.label) },
+        selectedIndex = BandPane.entries.indexOf(current),
+        onSelectionChange = { onPick(BandPane.entries[it]) },
+        modifier = Modifier.fillMaxWidth(),
+        fillWidth = true,
+    )
 }
