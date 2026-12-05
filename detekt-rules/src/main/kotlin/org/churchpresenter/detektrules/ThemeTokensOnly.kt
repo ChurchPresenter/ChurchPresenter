@@ -54,7 +54,7 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
         super.visitCallExpression(expression)
         when (expression.calleeExpression?.text) {
             "RoundedCornerShape", "AppShape" -> smell(expression, "Name a shape of AppTheme.shapes.")
-            "CornerRadius" -> if (expression.valueArguments.any { writesDp(it.getArgumentExpression()?.text) }) {
+            "CornerRadius" -> if (expression.valueArguments.any { DP_LITERAL.containsMatchIn(it.asElement().text) }) {
                 smell(expression, "`${expression.text}` is a radius literal. Read it from AppRadius.")
             }
             "Color" -> if (expression.valueArguments.any { isNumber(it.getArgumentExpression()?.text) }) {
@@ -91,8 +91,6 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
             smell(element, "`fontFamily = $value` is a font literal. Take it from AppTheme.typography.")
         }
     }
-
-    private fun writesDp(value: String?): Boolean = value != null && DP_LITERAL.containsMatchIn(value)
 
     private fun smell(element: KtElement, message: String) = report(CodeSmell(issue, Entity.from(element), message))
 
