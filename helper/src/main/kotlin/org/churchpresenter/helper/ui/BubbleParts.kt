@@ -1,5 +1,6 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -7,7 +8,6 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -232,7 +232,7 @@ internal fun QuietLink(res: StringResource, onClick: () -> Unit, modifier: Modif
         textDecoration = if (hovered) TextDecoration.Underline else null,
         modifier = modifier
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            .linkClick(interactionSource = interaction, wash = false, onClick = onClick),
     )
 }
 

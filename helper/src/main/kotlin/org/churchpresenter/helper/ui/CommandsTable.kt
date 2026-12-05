@@ -1,8 +1,8 @@
 package org.churchpresenter.helper.ui
 
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -92,7 +92,7 @@ private fun CommandRow(command: HelperCommand, ask: Ask) {
             .fillMaxWidth()
             .background(if (hovered) lifted(ROW_HOVER_LIFT) else Color.Transparent)
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null) { ask(example, command.request) }
+            .rowClick(interactionSource = interaction, wash = false) { ask(example, command.request) }
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
