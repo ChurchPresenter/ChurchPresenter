@@ -1,13 +1,9 @@
 package org.churchpresenter.announcements
 
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +30,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
-import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.strings.generated.resources.tooltip_go_live
 import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
 import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
@@ -42,8 +37,6 @@ import org.churchpresenter.strings.generated.resources.announcement_text_hint
 import org.churchpresenter.strings.generated.resources.font_size
 import org.churchpresenter.strings.generated.resources.font_type
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.CastConnected
 import org.churchpresenter.strings.generated.resources.text_color
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
@@ -57,6 +50,14 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.material.icons.filled.Tv
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.IconButton
 
 /*
  * The Announcements tab's left column: the text card, with its actions, input and formatting, and
@@ -133,29 +134,20 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
     ) {
         if (output != null) {
             if (canSendToStageMonitor) {
-                ActionIconButton(
-                modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_TO_STAGE),
-                    onClick = { toggleStageMonitor(viewModel, viewModel.text, stopTicker = true) },
+                StageMonitorToggle(
+                    sent = isSentToStageMonitor,
+                    label = stringResource(
+                        if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
+                        else Res.string.tooltip_send_to_stage_monitor,
+                    ),
+                    onToggle = { toggleStageMonitor(viewModel, viewModel.text, stopTicker = true) },
+                    modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_TO_STAGE),
                     enabled = viewModel.text.isNotBlank() || isSentToStageMonitor,
-                    tooltipText = if (isSentToStageMonitor) stringResource(
-                        Res.string.tooltip_hide_from_stage_monitor,
-                    ) else stringResource(Res.string.tooltip_send_to_stage_monitor),
-                    icon = if (isSentToStageMonitor) Icons.Default.CastConnected else Icons.Default.Cast,
-                    containerColor = if (isSentToStageMonitor) {
-                        AppTheme.colors.secondaryContainer
-                    } else {
-                        AppTheme.colors.surfaceVariant
-                    },
-                    contentColor = if (isSentToStageMonitor) {
-                        AppTheme.colors.onSecondaryContainer
-                    } else {
-                        AppTheme.colors.onSurfaceVariant
-                    }
                 )
             }
         }
         if (onSavePreset != null) {
-            SavePresetButton(
+            SavePresetIconButton(
                 onClick = {
                     // A saved announcement is the text and its look; the timer fields
                     // belong to a timer preset, not to this one.
@@ -171,11 +163,14 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                     )
                 },
                 enabled = viewModel.text.isNotBlank(),
-                tooltipText = stringResource(Res.string.save_preset)
             )
         }
         if (onAddToSchedule != null) {
-            AddToScheduleButton(
+            val addLabel = stringResource(Res.string.tooltip_add_to_schedule)
+            Tooltip(text = addLabel) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
                 onClick = { onAddToSchedule.invoke(viewModel.buildSettings().copy(
                     timerHours = 0,
                     timerMinutes = 0,
@@ -185,17 +180,23 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                     timerMode = Constants.TIMER_MODE_DURATION,
                 )) },
                 enabled = viewModel.text.isNotBlank(),
-                tooltipText = stringResource(Res.string.tooltip_add_to_schedule),
                 modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
             )
+            }
         }
         if (output != null) {
-            GoLiveButton(
-                modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_GO_LIVE),
-                onClick = { viewModel.goLive(output, onSettingsChange) },
-                enabled = viewModel.text.isNotBlank(),
-                tooltipText = stringResource(Res.string.tooltip_go_live)
-            )
+            Tooltip(text = stringResource(Res.string.tooltip_go_live)) {
+                IconButton(
+                    icon = Icons.Default.Tv,
+                    contentDescription = stringResource(Res.string.tooltip_go_live),
+                    onClick = { viewModel.goLive(output, onSettingsChange) },
+                    modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_GO_LIVE),
+                    enabled = viewModel.text.isNotBlank(),
+                    hierarchy = ButtonHierarchy.Primary,
+                )
+            }
         }
     }
 }
