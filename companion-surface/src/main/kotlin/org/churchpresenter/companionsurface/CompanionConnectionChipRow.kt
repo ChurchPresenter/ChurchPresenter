@@ -1,8 +1,8 @@
 package org.churchpresenter.companionsurface
 
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +41,7 @@ fun CompanionConnectionChipRow(
                         if (isSelected) AppTheme.colors.outline else AppTheme.colors.outlineVariant,
                         AppTheme.shapes.chip
                     )
-                    .clickable { onSelect(connection.id) }
+                    .chipClick { onSelect(connection.id) }
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             ) {
                 Text(
