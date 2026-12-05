@@ -2,6 +2,8 @@ package org.churchpresenter.diagnostics
 
 import java.io.File
 import java.lang.management.ManagementFactory
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -289,7 +291,15 @@ class StartupTimelineRecorder(
         val now = text() ?: return
         runCatching {
             target.absoluteFile.parentFile?.mkdirs()
-            target.writeText((listOf(now) + earlierLaunches).joinToString("\n$LAUNCH_SEPARATOR\n"))
+            // Written beside the report and moved over it, so a reader never sees it half-written.
+            val partial = File(target.absoluteFile.parentFile, "${target.name}.partial")
+            partial.writeText((listOf(now) + earlierLaunches).joinToString("\n$LAUNCH_SEPARATOR\n"))
+            Files.move(
+                partial.toPath(),
+                target.toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+                StandardCopyOption.ATOMIC_MOVE,
+            )
         }
     }
 }
