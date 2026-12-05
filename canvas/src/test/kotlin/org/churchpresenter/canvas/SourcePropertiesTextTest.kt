@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.utils.Utils
 import kotlin.test.Test
@@ -397,6 +398,20 @@ class SourcePropertiesTextTest {
             assertEquals(Fixture.text(), get(), "each button turns only its own face off")
         }
     }
+
+    @Test
+    fun `the outline caret opens its options, and Cancel closes them leaving the text alone`() =
+        sourcePanel(Fixture.text()) { get ->
+            clickStyleButton("Outline options")
+            onNodeWithText("Apply").assertExists("the caret opens the outline's options")
+
+            onNodeWithText("Apply").performClick()
+            onNodeWithText("Cancel").performClick()
+            waitForIdle()
+
+            onNodeWithText("Apply").assertDoesNotExist()
+            assertEquals(Fixture.text(), get(), "applying an untouched outline changes nothing")
+        }
 
     @Test
     fun `the style row carries no text-backing control`() = sourcePanel(Fixture.text()) { _ ->
