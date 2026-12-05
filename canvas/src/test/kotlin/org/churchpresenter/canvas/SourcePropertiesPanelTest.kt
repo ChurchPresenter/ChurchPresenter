@@ -281,7 +281,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `dragging the rotation slider to its far end turns the source fully clockwise`() =
         sourcePanel(Fixture.image()) { get ->
-            tapSliderUnder(Label.ROTATION, fraction = 1f, gapDp = Gap.INPUT)
+            tapSliderUnder(Label.ROTATION, fraction = 1f)
 
             assertEquals(180f, get().transform.rotation, "the far end of the track is +180°")
         }
@@ -289,7 +289,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `dragging the rotation slider to its near end turns the source fully anticlockwise`() =
         sourcePanel(Fixture.image()) { get ->
-            tapSliderUnder(Label.ROTATION, fraction = 0f, gapDp = Gap.INPUT)
+            tapSliderUnder(Label.ROTATION, fraction = 0f)
 
             assertEquals(-180f, get().transform.rotation, "the near end of the track is -180°")
         }
@@ -299,7 +299,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `dragging the opacity slider to its near end makes the source invisible`() =
         sourcePanel(Fixture.image()) { get ->
-            tapSliderUnder(Label.OPACITY, fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder(Label.OPACITY, fraction = 0f)
 
             assertEquals(0f, get().transform.opacity, "the near end of the track is fully transparent")
             onNodeWithText("0%").assertExists("and the read-out follows immediately")
@@ -309,7 +309,7 @@ class SourcePropertiesPanelTest {
     fun `dragging the opacity slider to its far end makes the source fully opaque`() {
         val faded = Fixture.image().copy(transform = SourceTransform(opacity = 0.2f))
         sourcePanel(faded) { get ->
-            tapSliderUnder(Label.OPACITY, fraction = 1f, gapDp = Gap.READOUT)
+            tapSliderUnder(Label.OPACITY, fraction = 1f)
 
             assertEquals(1f, get().transform.opacity, "the far end of the track is fully opaque")
             onNodeWithText("100%").assertExists()
@@ -318,7 +318,7 @@ class SourcePropertiesPanelTest {
 
     @Test
     fun `a mid-track tap on the opacity slider lands inside the range`() = sourcePanel(Fixture.image()) { get ->
-        tapSliderUnder(Label.OPACITY, fraction = 0.5f, gapDp = Gap.READOUT)
+        tapSliderUnder(Label.OPACITY, fraction = 0.5f)
 
         val opacity = get().transform.opacity
         assertTrue(opacity > 0f && opacity < 1f, "a mid-track tap lands between the ends, was $opacity")

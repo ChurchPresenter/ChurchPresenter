@@ -277,7 +277,7 @@ class SourcePropertiesScreenCaptureTest {
 
     @Test
     fun `dragging the interval slider to its far end is the slowest capture`() = capturePanel { get ->
-        tapSliderUnder("Capture Interval", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Capture Interval", fraction = 1f)
 
         assertEquals(1000, (get() as SceneSource.ScreenCaptureSource).captureInterval)
         assertFieldShows("1000", "the input beside the slider follows it")
@@ -286,7 +286,7 @@ class SourcePropertiesScreenCaptureTest {
     @Test
     fun `dragging the interval slider to its near end is the fastest capture`() {
         capturePanel(Fixture.capture().copy(captureInterval = 800)) { get ->
-            tapSliderUnder("Capture Interval", fraction = 0f, gapDp = Gap.INPUT)
+            tapSliderUnder("Capture Interval", fraction = 0f)
 
             assertEquals(33, (get() as SceneSource.ScreenCaptureSource).captureInterval)
         }
@@ -294,7 +294,7 @@ class SourcePropertiesScreenCaptureTest {
 
     @Test
     fun `the interval slider is offered in window mode too`() = capturePanel(windowMode()) { get ->
-        tapSliderUnder("Capture Interval", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Capture Interval", fraction = 1f)
 
         assertEquals(
             1000, (get() as SceneSource.ScreenCaptureSource).captureInterval,

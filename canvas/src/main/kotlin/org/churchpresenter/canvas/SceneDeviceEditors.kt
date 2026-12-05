@@ -53,7 +53,6 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.ndi.NdiSourceInfo
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.hosanna.composables.button.StandardButton

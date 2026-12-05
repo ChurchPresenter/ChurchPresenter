@@ -79,8 +79,6 @@ import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyIntField
-import org.churchpresenter.sharedui.composables.PropertySlider
-import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.mode

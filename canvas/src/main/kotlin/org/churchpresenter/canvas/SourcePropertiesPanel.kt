@@ -43,8 +43,6 @@ import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.composables.PropertyFloatField
-import org.churchpresenter.sharedui.composables.PropertySlider
-import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.updateName
 import org.churchpresenter.sharedui.composables.updateTransform

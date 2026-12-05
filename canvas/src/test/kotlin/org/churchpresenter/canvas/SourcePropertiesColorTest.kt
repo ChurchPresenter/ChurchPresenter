@@ -129,7 +129,7 @@ class SourcePropertiesColorTest {
     @Test
     fun `dragging the first opacity slider to its near end makes the colour invisible`() =
         sourcePanel(Fixture.color()) { get ->
-            tapSliderUnder("Color 1 Opacity", fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder("Color 1 Opacity", fraction = 0f)
 
             assertEquals(0f, (get() as SceneSource.ColorSource).sourceOpacity)
             onNodeWithText("0%").assertExists("the read-out follows the slider")
@@ -138,7 +138,7 @@ class SourcePropertiesColorTest {
     @Test
     fun `dragging the first opacity slider to its far end makes the colour solid`() {
         sourcePanel(Fixture.color().copy(sourceOpacity = 0.3f)) { get ->
-            tapSliderUnder("Color 1 Opacity", fraction = 1f, gapDp = Gap.READOUT)
+            tapSliderUnder("Color 1 Opacity", fraction = 1f)
 
             assertEquals(1f, (get() as SceneSource.ColorSource).sourceOpacity)
             assertEquals(2, countOf("100%"), "the colour's read-out joins the header's opacity at 100%")
@@ -148,7 +148,7 @@ class SourcePropertiesColorTest {
     @Test
     fun `the second opacity slider drives the gradient's own colour`() {
         sourcePanel(gradient().copy(gradientColor2Opacity = 0.9f)) { get ->
-            tapSliderUnder("Color 2 Opacity", fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder("Color 2 Opacity", fraction = 0f)
 
             val source = get() as SceneSource.ColorSource
             assertEquals(0f, source.gradientColor2Opacity, "the second slider writes the second opacity")
@@ -192,7 +192,7 @@ class SourcePropertiesColorTest {
 
     @Test
     fun `dragging the angle slider to its far end is a full turn`() = sourcePanel(gradient()) { get ->
-        tapSliderUnder("Angle", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Angle", fraction = 1f)
 
         assertEquals(360f, (get() as SceneSource.ColorSource).gradientAngle)
         assertFieldShows("360", "the input beside the slider follows it")
@@ -227,14 +227,14 @@ class SourcePropertiesColorTest {
 
     @Test
     fun `dragging the position slider moves the gradient's midpoint`() = sourcePanel(gradient()) { get ->
-        tapSliderUnder("Position", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Position", fraction = 1f)
 
         assertEquals(1f, (get() as SceneSource.ColorSource).gradientPosition)
     }
 
     @Test
     fun `a mid-track tap on the position slider lands between the ends`() = sourcePanel(gradient()) { get ->
-        tapSliderUnder("Position", fraction = 0.5f, gapDp = Gap.INPUT)
+        tapSliderUnder("Position", fraction = 0.5f)
 
         val position = (get() as SceneSource.ColorSource).gradientPosition
         assertTrue(position > 0f && position < 1f, "a mid-track tap lands inside the range, was $position")

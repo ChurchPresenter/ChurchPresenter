@@ -296,7 +296,7 @@ class SourcePropertiesTextTest {
 
     @Test
     fun `dragging letter spacing to its far end tracks the text out`() = sourcePanel(Fixture.text()) { get ->
-        tapSliderUnder("Letter Spacing", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Letter Spacing", fraction = 1f)
 
         assertEquals(100f, (get() as SceneSource.TextSource).letterSpacing, "the range tops out at 100%")
         assertFieldShows("100", "the letter spacing input follows the track")
@@ -304,7 +304,7 @@ class SourcePropertiesTextTest {
 
     @Test
     fun `dragging letter spacing to its near end tightens it past zero`() = sourcePanel(Fixture.text()) { get ->
-        tapSliderUnder("Letter Spacing", fraction = 0f, gapDp = Gap.INPUT)
+        tapSliderUnder("Letter Spacing", fraction = 0f)
 
         assertEquals(-20f, (get() as SceneSource.TextSource).letterSpacing, "the range starts at -20%")
     }
@@ -319,21 +319,21 @@ class SourcePropertiesTextTest {
 
     @Test
     fun `dragging the curve to its far end arches the line`() = sourcePanel(Fixture.text()) { get ->
-        tapSliderUnder("Curve", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 1f)
 
         assertEquals(200f, (get() as SceneSource.TextSource).curve, "the curve runs to two full turns")
     }
 
     @Test
     fun `dragging the curve to its near end cups it`() = sourcePanel(Fixture.text()) { get ->
-        tapSliderUnder("Curve", fraction = 0f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 0f)
 
         assertEquals(-200f, (get() as SceneSource.TextSource).curve, "and as far the other way")
     }
 
     @Test
     fun `a mid-track tap on the curve lands between the ends`() = sourcePanel(Fixture.text()) { get ->
-        tapSliderUnder("Curve", fraction = 0.5f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 0.5f)
 
         val curve = (get() as SceneSource.TextSource).curve
         assertTrue(curve > -200f && curve < 200f, "a mid-track tap lands inside the range, was $curve")

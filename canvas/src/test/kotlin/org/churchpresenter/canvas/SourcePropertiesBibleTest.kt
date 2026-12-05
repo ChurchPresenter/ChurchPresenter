@@ -416,7 +416,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `dragging letter spacing to its far end tracks the verse out`() = sourcePanel(Fixture.bible()) { get ->
-        tapSliderUnder("Letter Spacing", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Letter Spacing", fraction = 1f)
 
         assertEquals(100f, (get() as SceneSource.BibleSource).letterSpacing, "the range tops out at 100%")
         assertFieldShows("100", "the letter spacing input follows the track")
@@ -424,7 +424,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `dragging letter spacing to its near end tightens it past zero`() = sourcePanel(Fixture.bible()) { get ->
-        tapSliderUnder("Letter Spacing", fraction = 0f, gapDp = Gap.INPUT)
+        tapSliderUnder("Letter Spacing", fraction = 0f)
 
         assertEquals(-20f, (get() as SceneSource.BibleSource).letterSpacing, "the range starts at -20%")
     }
@@ -438,7 +438,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `dragging the curve arches the verse and its reference together`() = sourcePanel(Fixture.bible()) { get ->
-        tapSliderUnder("Curve", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 1f)
 
         assertEquals(200f, (get() as SceneSource.BibleSource).curve, "the curve runs to two full turns")
     }

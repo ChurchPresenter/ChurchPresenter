@@ -266,7 +266,7 @@ class SourcePropertiesClockTest {
 
     @Test
     fun `dragging the curve arches the read-out`() = sourcePanel(Fixture.clock("clk-curve")) { get ->
-        tapSliderUnder("Curve", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 1f)
 
         assertEquals(200f, (get() as SceneSource.ClockSource).curve)
     }

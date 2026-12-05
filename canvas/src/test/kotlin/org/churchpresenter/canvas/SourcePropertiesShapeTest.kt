@@ -164,7 +164,7 @@ class SourcePropertiesShapeTest {
     @Test
     fun `dragging stroke opacity to its near end makes the outline invisible`() =
         sourcePanel(Fixture.shape()) { get ->
-            tapSliderUnder("Stroke Opacity", fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder("Stroke Opacity", fraction = 0f)
 
             val source = get() as SceneSource.ShapeSource
             assertEquals(0f, source.strokeOpacity)
@@ -173,7 +173,7 @@ class SourcePropertiesShapeTest {
 
     @Test
     fun `dragging fill opacity to its near end makes the fill invisible`() = sourcePanel(Fixture.shape()) { get ->
-        tapSliderUnder("Fill Opacity", fraction = 0f, gapDp = Gap.READOUT)
+        tapSliderUnder("Fill Opacity", fraction = 0f)
 
         val source = get() as SceneSource.ShapeSource
         assertEquals(0f, source.fillOpacity)
@@ -215,7 +215,7 @@ class SourcePropertiesShapeTest {
     @Test
     fun `dragging the stroke width slider to its far end is the thickest stroke`() =
         sourcePanel(Fixture.shape()) { get ->
-            tapSliderUnder("Stroke Width", fraction = 1f, gapDp = Gap.INPUT)
+            tapSliderUnder("Stroke Width", fraction = 1f)
 
             assertEquals(20f, (get() as SceneSource.ShapeSource).strokeWidth)
             assertFieldShows("20", "the input beside the slider follows it")
@@ -273,7 +273,7 @@ class SourcePropertiesShapeTest {
     @Test
     fun `dragging the second colour's opacity writes only that opacity`() {
         sourcePanel(Fixture.shape().copy(isGradient = true, gradientColor2Opacity = 0.8f)) { get ->
-            tapSliderUnder("Color 2 Opacity", fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder("Color 2 Opacity", fraction = 0f)
 
             val source = get() as SceneSource.ShapeSource
             assertEquals(0f, source.gradientColor2Opacity)

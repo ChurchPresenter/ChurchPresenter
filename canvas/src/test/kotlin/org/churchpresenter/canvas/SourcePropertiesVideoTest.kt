@@ -224,7 +224,7 @@ class SourcePropertiesVideoTest {
 
     @Test
     fun `dragging the volume slider to its near end mutes the clip`() = sourcePanel(Fixture.video()) { get ->
-        tapSliderUnder("Volume", fraction = 0f, gapDp = Gap.READOUT)
+        tapSliderUnder("Volume", fraction = 0f)
 
         assertEquals(0f, (get() as SceneSource.VideoSource).volume, "the near end of the track is silence")
         onNodeWithText("0%").assertExists("and the read-out follows immediately")
@@ -233,7 +233,7 @@ class SourcePropertiesVideoTest {
     @Test
     fun `dragging the volume slider to its far end is full volume`() {
         sourcePanel(Fixture.video().copy(volume = 0.1f)) { get ->
-            tapSliderUnder("Volume", fraction = 1f, gapDp = Gap.READOUT)
+            tapSliderUnder("Volume", fraction = 1f)
 
             assertEquals(1f, (get() as SceneSource.VideoSource).volume)
             // Two read-outs now say 100%: the header's opacity, and the volume just dragged.
@@ -243,7 +243,7 @@ class SourcePropertiesVideoTest {
 
     @Test
     fun `a mid-track tap on the volume slider lands between the ends`() = sourcePanel(Fixture.video()) { get ->
-        tapSliderUnder("Volume", fraction = 0.5f, gapDp = Gap.READOUT)
+        tapSliderUnder("Volume", fraction = 0.5f)
 
         val volume = (get() as SceneSource.VideoSource).volume
         assertTrue(volume > 0f && volume < 1f, "a mid-track tap lands inside the range, was $volume")
@@ -256,7 +256,7 @@ class SourcePropertiesVideoTest {
     @Test
     fun `changing the volume leaves the path and the loop flag alone`() {
         sourcePanel(Fixture.video().copy(loop = true)) { get ->
-            tapSliderUnder("Volume", fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder("Volume", fraction = 0f)
 
             val source = get() as SceneSource.VideoSource
             assertEquals("/tmp/bumper.mp4", source.filePath)

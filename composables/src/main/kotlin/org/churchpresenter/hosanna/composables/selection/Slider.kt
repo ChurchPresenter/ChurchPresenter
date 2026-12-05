@@ -202,7 +202,9 @@ private fun SliderTrack(
                     return if (centered) snapToOrigin(next, range) else next
                 }
                 awaitEachGesture {
-                    val down = awaitFirstDown()
+                    // A centered slider's double-click reset sees the press first and claims it, so
+                    // the drag takes the press whether or not it was claimed.
+                    val down = awaitFirstDown(requireUnconsumed = false)
                     val press = PressInteraction.Press(down.position)
                     interactionSource.tryEmit(press)
                     change(at(down.position.x))
