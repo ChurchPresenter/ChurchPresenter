@@ -62,9 +62,9 @@ class SourcePropertiesPanelTest {
     @Test
     fun `the header offers exactly six fields before the type-specific ones`() =
         sourcePanel(Fixture.color()) { _ ->
-            // A Color source adds no field of its own, so the header's six are the whole panel's.
-            // This is what pins the ordinals every other test in this class addresses fields by.
-            textFields().assertCountEquals(6)
+            // A Color source adds only its colour's hex, so the header's six come first and one more
+            // follows. This is what pins the ordinals every other test in this class addresses fields by.
+            textFields().assertCountEquals(7)
             assertFieldShows("Backdrop", "the Name field")
         }
 
@@ -74,15 +74,15 @@ class SourcePropertiesPanelTest {
     }
 
     @Test
-    fun `the position fields show the stored transform to three decimals`() {
+    fun `the position fields show the stored transform in canvas pixels`() {
         val placed = Fixture.text().copy(
             transform = SourceTransform(x = 0.25f, y = 0.5f, width = 0.125f, height = 0.75f)
         )
         sourcePanel(placed) { _ ->
-            assertFieldShows("0.250", "X")
-            assertFieldShows("0.500", "Y")
-            assertFieldShows("0.125", "W")
-            assertFieldShows("0.750", "H")
+            assertFieldShows("480", "X")
+            assertFieldShows("540", "Y")
+            assertFieldShows("240", "W")
+            assertFieldShows("810", "H")
         }
     }
 
@@ -137,44 +137,44 @@ class SourcePropertiesPanelTest {
 
     @Test
     fun `committing X moves the source horizontally and nothing else`() = sourcePanel(Fixture.text()) { get ->
-        commitField(Field.X, "0.4")
+        commitField(Field.X, "768")
 
         assertEquals(
             SourceTransform(x = 0.4f),
             get().transform,
             "X writes only the x of the transform",
         )
-        assertFieldShows("0.400", "X after committing")
+        assertFieldShows("768", "X after committing")
     }
 
     @Test
     fun `committing Y moves the source vertically and nothing else`() = sourcePanel(Fixture.text()) { get ->
-        commitField(Field.Y, "0.6")
+        commitField(Field.Y, "648")
 
         assertEquals(SourceTransform(y = 0.6f), get().transform, "Y writes only the y of the transform")
-        assertFieldShows("0.600", "Y after committing")
+        assertFieldShows("648", "Y after committing")
     }
 
     @Test
     fun `committing W resizes the source horizontally and nothing else`() = sourcePanel(Fixture.text()) { get ->
-        commitField(Field.W, "0.5")
+        commitField(Field.W, "960")
 
         assertEquals(SourceTransform(width = 0.5f), get().transform, "W writes only the width")
-        assertFieldShows("0.500", "W after committing")
+        assertFieldShows("960", "W after committing")
     }
 
     @Test
     fun `committing H resizes the source vertically and nothing else`() = sourcePanel(Fixture.text()) { get ->
-        commitField(Field.H, "0.25")
+        commitField(Field.H, "270")
 
         assertEquals(SourceTransform(height = 0.25f), get().transform, "H writes only the height")
-        assertFieldShows("0.250", "H after committing")
+        assertFieldShows("270", "H after committing")
     }
 
     @Test
     fun `a negative position is accepted, so a source can be parked off-canvas`() =
         sourcePanel(Fixture.text()) { get ->
-            commitField(Field.X, "-0.5")
+            commitField(Field.X, "-960")
 
             assertEquals(-0.5f, get().transform.x, "X is not clamped — sources may sit off-screen")
         }
@@ -184,7 +184,7 @@ class SourcePropertiesPanelTest {
         commitField(Field.W, "0")
 
         assertEquals(0.01f, get().transform.width, "W is floored at 0.01, not left at zero")
-        assertFieldShows("0.010", "W after the floor is applied")
+        assertFieldShows("19", "W after the floor is applied")
     }
 
     @Test
@@ -201,19 +201,16 @@ class SourcePropertiesPanelTest {
             commitField(Field.X, "over there")
 
             assertEquals(0.25f, get().transform.x, "an unparseable X must leave the transform alone")
-            assertFieldShows("0.250", "X after rejecting the typed text")
+            assertFieldShows("480", "X after rejecting the typed text")
         }
     }
 
     @Test
-    fun `typing into a position field alone changes nothing until it is committed`() =
+    fun `a position is applied as it is typed`() =
         sourcePanel(Fixture.text()) { get ->
-            typeField(Field.X, "0.9")
+            typeField(Field.X, "1728")
 
-            assertEquals(
-                SourceTransform(), get().transform,
-                "the field holds what was typed locally; only Done or focus loss commits it",
-            )
+            assertEquals(SourceTransform(x = 0.9f), get().transform, "a number in range is applied without Enter")
         }
 
     @Test
@@ -221,7 +218,7 @@ class SourcePropertiesPanelTest {
         // `updateTransform` is the second eleven-branch `when` over the sealed class.
         Fixture.everyKind("move").forEach { source ->
             sourcePanel(source) { get ->
-                commitField(Field.X, "0.75")
+                commitField(Field.X, "1440")
 
                 assertEquals(
                     0.75f, get().transform.x,
@@ -281,7 +278,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `dragging the rotation slider to its far end turns the source fully clockwise`() =
         sourcePanel(Fixture.image()) { get ->
-            tapSliderUnder(Label.ROTATION, fraction = 1f, gapDp = Gap.INPUT)
+            tapSliderUnder(Label.ROTATION, fraction = 1f)
 
             assertEquals(180f, get().transform.rotation, "the far end of the track is +180°")
         }
@@ -289,7 +286,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `dragging the rotation slider to its near end turns the source fully anticlockwise`() =
         sourcePanel(Fixture.image()) { get ->
-            tapSliderUnder(Label.ROTATION, fraction = 0f, gapDp = Gap.INPUT)
+            tapSliderUnder(Label.ROTATION, fraction = 0f)
 
             assertEquals(-180f, get().transform.rotation, "the near end of the track is -180°")
         }
@@ -299,7 +296,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `dragging the opacity slider to its near end makes the source invisible`() =
         sourcePanel(Fixture.image()) { get ->
-            tapSliderUnder(Label.OPACITY, fraction = 0f, gapDp = Gap.READOUT)
+            tapSliderUnder(Label.OPACITY, fraction = 0f)
 
             assertEquals(0f, get().transform.opacity, "the near end of the track is fully transparent")
             onNodeWithText("0%").assertExists("and the read-out follows immediately")
@@ -309,7 +306,7 @@ class SourcePropertiesPanelTest {
     fun `dragging the opacity slider to its far end makes the source fully opaque`() {
         val faded = Fixture.image().copy(transform = SourceTransform(opacity = 0.2f))
         sourcePanel(faded) { get ->
-            tapSliderUnder(Label.OPACITY, fraction = 1f, gapDp = Gap.READOUT)
+            tapSliderUnder(Label.OPACITY, fraction = 1f)
 
             assertEquals(1f, get().transform.opacity, "the far end of the track is fully opaque")
             onNodeWithText("100%").assertExists()
@@ -318,7 +315,7 @@ class SourcePropertiesPanelTest {
 
     @Test
     fun `a mid-track tap on the opacity slider lands inside the range`() = sourcePanel(Fixture.image()) { get ->
-        tapSliderUnder(Label.OPACITY, fraction = 0.5f, gapDp = Gap.READOUT)
+        tapSliderUnder(Label.OPACITY, fraction = 0.5f)
 
         val opacity = get().transform.opacity
         assertTrue(opacity > 0f && opacity < 1f, "a mid-track tap lands between the ends, was $opacity")

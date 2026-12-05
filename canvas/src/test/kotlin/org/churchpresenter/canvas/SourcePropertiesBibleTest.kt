@@ -53,7 +53,7 @@ class SourcePropertiesBibleTest {
         const val VERSE_FONT_SIZE = 8
         const val LETTER_SPACING = 9
         const val CURVE = 10
-        const val REFERENCE_FONT_SIZE = 11
+        const val REFERENCE_FONT_SIZE = 13
     }
 
     /** With a Bible loaded, the two verse-range boxes come before the verse text. */
@@ -74,9 +74,9 @@ class SourcePropertiesBibleTest {
 
     /** Ordinals of the six alignment buttons, in the order the groups lay them out. */
     private object Align {
-        const val RIGHT = 0
-        const val LEFT = 2
-        const val TOP = 5
+        const val RIGHT = "Align Right"
+        const val LEFT = "Align Left"
+        const val TOP = "Align Top"
     }
 
     private var storage: File? = null
@@ -122,12 +122,13 @@ class SourcePropertiesBibleTest {
             onNodeWithText("No Primary Bible Configured").assertExists("the operator must be told why")
 
             listOf(
-                "VERSE TEXT", "REFERENCE", "Verse Style", "FONT", "FONT SIZE",
-                "FONT COLOR", "Reference Style", "REFERENCE FONT SIZE", "REFERENCE COLOR",
-                "BACKGROUND COLOR", "Horizontal", "Vertical", "Letter Spacing", "Curve",
+                "VERSE TEXT", "Verse Style", "FONT SIZE", "Reference Style", "REFERENCE FONT SIZE",
+                "BACKGROUND", "Letter Spacing", "Curve",
             ).forEach { caption ->
                 onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the Bible panel")
             }
+            assertEquals(2, countOf("FONT"), "the verse's font and its colour")
+            assertEquals(2, countOf("REFERENCE"), "the reference text and its colour")
         }
 
     @Test
@@ -137,12 +138,12 @@ class SourcePropertiesBibleTest {
     }
 
     @Test
-    fun `the unconfigured panel adds six fields, no checkbox and six alignment buttons`() =
+    fun `the unconfigured panel adds nine fields, no checkbox and six alignment buttons`() =
         sourcePanel(Fixture.bible()) { _ ->
-            textFields().assertCountEquals(12)
+            textFields().assertCountEquals(15)
             checkboxes().assertCountEquals(0)
             // The style buttons publish no role of their own, so this counts the alignment ones.
-            roleButtons().assertCountEquals(6)
+            alignButtons().assertCountEquals(6)
         }
 
     @Test
@@ -271,7 +272,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `recolouring the background stores the new hex`() = sourcePanel(Fixture.bible()) { get ->
-        recolor(fromHex = "#00000000", toHex = "#202020")
+        recolor(fromHex = "None", toHex = "#202020")
 
         assertEquals("#202020", (get() as SceneSource.BibleSource).backgroundColor)
     }
@@ -388,7 +389,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `aligning left stores left`() = sourcePanel(Fixture.bible()) { get ->
-        roleButtons()[Align.LEFT].performScrollTo().performClick()
+        clickAlign(Align.LEFT)
         waitForIdle()
 
         assertEquals("left", (get() as SceneSource.BibleSource).horizontalAlignment)
@@ -396,7 +397,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `aligning right stores right`() = sourcePanel(Fixture.bible()) { get ->
-        roleButtons()[Align.RIGHT].performScrollTo().performClick()
+        clickAlign(Align.RIGHT)
         waitForIdle()
 
         assertEquals("right", (get() as SceneSource.BibleSource).horizontalAlignment)
@@ -404,7 +405,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `aligning to the top stores top`() = sourcePanel(Fixture.bible()) { get ->
-        roleButtons()[Align.TOP].performScrollTo().performClick()
+        clickAlign(Align.TOP)
         waitForIdle()
 
         assertEquals("top", (get() as SceneSource.BibleSource).verticalAlignment)
@@ -416,7 +417,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `dragging letter spacing to its far end tracks the verse out`() = sourcePanel(Fixture.bible()) { get ->
-        tapSliderUnder("Letter Spacing", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Letter Spacing", fraction = 1f)
 
         assertEquals(100f, (get() as SceneSource.BibleSource).letterSpacing, "the range tops out at 100%")
         assertFieldShows("100", "the letter spacing input follows the track")
@@ -424,7 +425,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `dragging letter spacing to its near end tightens it past zero`() = sourcePanel(Fixture.bible()) { get ->
-        tapSliderUnder("Letter Spacing", fraction = 0f, gapDp = Gap.INPUT)
+        tapSliderUnder("Letter Spacing", fraction = 0f)
 
         assertEquals(-20f, (get() as SceneSource.BibleSource).letterSpacing, "the range starts at -20%")
     }
@@ -438,7 +439,7 @@ class SourcePropertiesBibleTest {
 
     @Test
     fun `dragging the curve arches the verse and its reference together`() = sourcePanel(Fixture.bible()) { get ->
-        tapSliderUnder("Curve", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 1f)
 
         assertEquals(200f, (get() as SceneSource.BibleSource).curve, "the curve runs to two full turns")
     }
@@ -636,7 +637,7 @@ class SourcePropertiesBibleTest {
             awaitBibleLoaded()
             waitUntil("the verse range boxes must appear", timeoutMillis = 5_000) { countOf("START VERSE") == 1 }
 
-            typeField(LoadedField.START_VERSE, "99")
+            commitField(LoadedField.START_VERSE, "99")
 
             // The fixture's Genesis 1 has three verses.
             assertFieldShows("3", "the start verse box, clamped to the last verse in the chapter")

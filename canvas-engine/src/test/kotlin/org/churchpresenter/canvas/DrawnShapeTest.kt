@@ -38,7 +38,8 @@ class DrawnShapeTest {
         assertEquals("ellipse", shape.shapeType)
         assertEquals("Ellipse", shape.name)
         assertEquals("#FF0000", shape.strokeColor)
-        assertEquals("#00FF0080", shape.fillColor)
+        assertEquals("#FF0080", shape.fillColor)
+        assertEquals(0f, shape.fillOpacity)
         assertEquals(4f, shape.strokeWidth)
         assertTrue(shape.points.isEmpty(), "an enclosing shape has no points")
     }
