@@ -5,9 +5,13 @@
 
 package org.churchpresenter.media.tabs
 
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
+import org.churchpresenter.hosanna.composables.button.CircularButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconToggleButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -112,37 +116,38 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
     }
 }
 
-/** Raised keys, Play the biggest and lit. */
+/** Rewind, Play/Pause, Stop and forward as one transport group, Play the biggest, as on the other tabs. */
 @Composable
 private fun MediaTabScope.MediaTransport(
     viewModel: MediaViewModel,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    // Rewind, Stop and forward are mouse only, as on the other tabs: no focus ring after a click.
+    CircularButtonGroup {
         Tooltip(text = stringResource(Res.string.media_seek_backward)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_fast_rewind),
                 contentDescription = stringResource(Res.string.media_seek_backward),
                 onClick = { viewModel.position.seekBackward() },
-                hierarchy = ButtonHierarchy.Secondary,
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.isLoaded,
             )
         }
-        MediaPlayKey(viewModel,)
+        MediaPlayKey(viewModel)
         Tooltip(text = stringResource(Res.string.stop)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_stop),
                 contentDescription = stringResource(Res.string.stop),
                 onClick = { viewModel.stop() },
-                hierarchy = ButtonHierarchy.Secondary,
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.isLoaded,
             )
         }
         Tooltip(text = stringResource(Res.string.media_seek_forward)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_fast_forward),
                 contentDescription = stringResource(Res.string.media_seek_forward),
                 onClick = { viewModel.position.seekForward() },
-                hierarchy = ButtonHierarchy.Secondary,
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.isLoaded,
             )
         }
@@ -150,15 +155,16 @@ private fun MediaTabScope.MediaTransport(
 }
 
 @Composable
-private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel,) {
-    Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
-        IconButton(
-            icon = painterResource(
-                    if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play
-                ),
-            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel) {
+    val playStr = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)
+    Tooltip(text = playStr) {
+        CircularButton(
+            icon = painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
+            contentDescription = playStr,
             onClick = { viewModel.togglePlayPause() },
-            hierarchy = ButtonHierarchy.Secondary,
+            size = IconButtonSize.Large,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Default,
             enabled = viewModel.isLoaded,
         )
     }
@@ -175,15 +181,14 @@ private fun MediaTabScope.MediaLoopControls(
     ) {
         val loopLabel = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
         Tooltip(text = loopLabel) {
-            IconToggleButton(
+            CircularToggleButton(
                 icon = painterResource(IconRes.drawable.ic_refresh),
                 // Tooltip is a hover popup and contributes no semantics, so without
                 // this the button would have no name at all.
                 contentDescription = loopLabel,
                 checked = viewModel.isLooping,
                 onCheckedChange = { viewModel.looping.toggleLooping() },
-                size = IconButtonSize.Medium,
-                hierarchy = ButtonHierarchy.Tertiary,
+                size = IconButtonSize.Small,
                 enabled = viewModel.isLoaded,
             )
         }
