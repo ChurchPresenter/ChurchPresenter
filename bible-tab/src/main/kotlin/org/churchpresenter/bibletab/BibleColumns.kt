@@ -228,7 +228,8 @@ internal fun LiveChapterPanel(
     }
 }
 
-private val SEARCH_FIELD_HEIGHT = 44.dp
+/** The search row's height: the labeled Scope and Mode dropdowns', which the field and button match. */
+internal val SEARCH_FIELD_HEIGHT = 44.dp
 
 @Composable
 internal fun BibleSearchField(

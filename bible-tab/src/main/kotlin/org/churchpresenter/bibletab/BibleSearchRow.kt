@@ -1,11 +1,13 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
@@ -18,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,19 +60,16 @@ import org.churchpresenter.theme.AppTheme
 /** The square search button that ends the row, in both of its layouts. */
 @Composable
 private fun SearchSubmitButton(onSubmit: () -> Unit) {
-    Box(
-        modifier = Modifier.size(42.dp)
-            .raisedHover(AppTheme.shapes.card, elevationPalette().accent, elevationPalette())
-            .iconClick(wash = false, interactionSource = remember { MutableInteractionSource() }) {
-                onSubmit()
-            },
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            painter = painterResource(IconRes.drawable.ic_search),
-            contentDescription = stringResource(Res.string.search),
-            modifier = Modifier.size(16.dp),
-            tint = elevationPalette().accent.ink
+    val searchStr = stringResource(Res.string.search)
+    Tooltip(text = searchStr) {
+        IconButton(
+            icon = painterResource(IconRes.drawable.ic_search),
+            contentDescription = searchStr,
+            onClick = onSubmit,
+            // As tall as the search field and the labeled dropdowns beside it.
+            modifier = Modifier.size(SEARCH_FIELD_HEIGHT),
+            size = IconButtonSize.Large,
+            hierarchy = ButtonHierarchy.Primary,
         )
     }
 }
