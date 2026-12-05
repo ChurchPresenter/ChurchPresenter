@@ -110,6 +110,8 @@ object Strings {
     val generating: String get() = bundle.getString("generating")
     val previewLabel: String get() = bundle.getString("preview_label")
     val previewSeek: String get() = bundle.getString("preview_seek")
+    val previewPlay: String get() = bundle.getString("preview_play")
+    val previewPause: String get() = bundle.getString("preview_pause")
     val colorFieldNone: String get() = bundle.getString("color_field_none")
     val colorFieldTheme: String get() = bundle.getString("color_field_theme")
     val colorFieldRecent: String get() = bundle.getString("color_field_recent")

@@ -191,7 +191,7 @@ private fun Transport(
         horizontalArrangement = Arrangement.spacedBy(13.dp),
     ) {
         // The main generator's own transport key, so the two windows play from one control.
-        PlayButton(isPlaying, onPlayPause, size = 38.dp, iconSize = 18.dp)
+        PlayButton(isPlaying, onPlayPause)
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             LottieSlider(
                 value = seekValue,
