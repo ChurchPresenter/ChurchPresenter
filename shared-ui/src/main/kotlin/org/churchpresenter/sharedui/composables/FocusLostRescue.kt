@@ -29,6 +29,9 @@ import java.awt.Window as AwtWindow
 
 /** The banner's gap from what is above and below it. */
 private val BANNER_GAP = 8.dp
+
+/** The banner's default inset from the sides of its column. */
+private val BANNER_SIDE_GAP = 16.dp
 private const val RESCUE_ATTEMPTS = 10
 private const val RESCUE_INTERVAL_MS = 100L
 
@@ -83,9 +86,17 @@ fun FocusLostBanner(
     modifier: Modifier = Modifier,
     /** See [FocusHintBanner]. */
     topPadding: Dp = BANNER_GAP,
+    /** See [FocusHintBanner]. */
+    sidePadding: Dp = BANNER_SIDE_GAP,
 ) {
     if (!state.bannerVisible) return
-    FocusHintBanner(text = text, onClick = { state.rescue() }, modifier = modifier, topPadding = topPadding)
+    FocusHintBanner(
+        text = text,
+        onClick = { state.rescue() },
+        modifier = modifier,
+        topPadding = topPadding,
+        sidePadding = sidePadding,
+    )
 }
 
 /**
@@ -107,13 +118,15 @@ fun FocusHintBanner(
      * own -- a tab's top card does -- so the banner is not twice as far from it as from what follows.
      */
     topPadding: Dp = BANNER_GAP,
+    /** The inset from each side, so the banner can line up with the cards above and below it. */
+    sidePadding: Dp = BANNER_SIDE_GAP,
 ) {
     StandardButton(
         text = text,
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = topPadding, bottom = BANNER_GAP)
+            .padding(start = sidePadding, end = sidePadding, top = topPadding, bottom = BANNER_GAP)
             // MUST stay non-focusable: a click on a focusable button takes focus, which
             // hides this very banner, which destroys the focused node, which clears focus,
             // which re-shows the banner — an infinite show/hide oscillation (observed live

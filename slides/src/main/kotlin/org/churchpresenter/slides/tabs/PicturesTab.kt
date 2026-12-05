@@ -26,7 +26,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
@@ -47,8 +47,6 @@ internal const val PICTURES_MILLIS_PER_SECOND = 1000
 internal const val PICTURES_CAPTION_FONT_SP = 12.5f
 internal const val PICTURES_MAX_AUTO_SCROLL_SECONDS = 30
 internal val PICTURES_RECENT_BAR_HEIGHT = 40.dp
-internal val PICTURES_TRANSPORT_KEY_SIZE = 30.dp
-internal val PICTURES_PLAY_KEY_SIZE = 38.dp
 internal val PICTURES_LOOP_KEY_SIZE = 28.dp
 internal val PICTURES_SETTING_BOX_WIDTH = 150.dp
 internal const val PICTURES_MIN_TRANSITION_MS = 100
@@ -110,7 +108,7 @@ fun PicturesTab(
         presenterManager = presenterManager,
     )
 
-    // Hoisted so onPreviewKeyEvent can read column count for row-based Up/Down navigation
+    // Hoisted so onKeyEvent can read column count for row-based Up/Down navigation
     val gridState = rememberLazyGridState()
 
     // Focus-lost rescue: arrow-key image navigation only works while the tab holds keyboard
@@ -165,14 +163,23 @@ fun PicturesTab(
             // The whole tab takes the arrow keys; Tab landing on it is shown by a ring just inside it.
             .keyboardFocusRing(RectangleShape, inset = true)
             .focusable()
-            .onPreviewKeyEvent { keyEvent ->
+            // After the focused control, not before it: a field in the tab (the interval and
+            // transition numbers) keeps its own arrow keys, and only what it leaves reaches the grid.
+            .onKeyEvent { keyEvent ->
                 shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
                     presenterManager?.let { viewModel.goLive(it, onInstanceLinkSendProject, wentLive) }
                 } || tabScope.handleKey(viewModel, keyEvent)
             }
     ) {
         tabScope.PicturesHeader(viewModel)
-        FocusLostBanner(focusRescue, stringResource(Res.string.tab_focus_lost))
+        // In line with the header card above and the grid card below (both 4dp in), and no gap of
+        // its own on top: the header card already leaves one.
+        FocusLostBanner(
+            focusRescue,
+            stringResource(Res.string.tab_focus_lost),
+            topPadding = 0.dp,
+            sidePadding = 4.dp,
+        )
 
         // ── Thumbnail grid ────────────────────────────────────────────
         if (viewModel.images.isNotEmpty()) {

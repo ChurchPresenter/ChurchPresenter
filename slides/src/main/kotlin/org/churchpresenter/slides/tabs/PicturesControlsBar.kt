@@ -5,6 +5,11 @@
 
 package org.churchpresenter.slides.tabs
 
+import androidx.compose.ui.focus.focusProperties
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.CircularButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.CircularToggleButton
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -24,7 +29,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -100,38 +104,37 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
 
         // Settings display boxes
         if (appSettings != null) {
-            PicturesIntervalSetting(viewModel, appSettings)
+            PicturesIntervalSetting(viewModel)
 
-            PicturesTransitionSetting(viewModel, appSettings)
+            PicturesTransitionSetting(viewModel)
 
             PicturesAnimationDropdown(viewModel, appSettings)
         }
     }
 }
 
-/** Raised keys either side of the biggest one, Play. */
+/** Back, Play/Pause and forward as one transport group, Play the biggest. */
 @Composable
-private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
+private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel) {
+    CircularButtonGroup {
         Tooltip(text = stringResource(Res.string.previous_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_previous),
                 contentDescription = stringResource(Res.string.previous_image),
                 onClick = { viewModel.previousImage(onInstanceLinkSendPreviousPicture) },
-                hierarchy = ButtonHierarchy.Secondary,
+                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendPreviousPicture != null,
             )
         }
         PicturesPlayKey(viewModel)
         Tooltip(text = stringResource(Res.string.next_image)) {
-            IconButton(
+            CircularButton(
                 icon = painterResource(IconRes.drawable.ic_skip_next),
                 contentDescription = stringResource(Res.string.next_image),
                 onClick = { viewModel.nextImage(onInstanceLinkSendNextPicture) },
-                hierarchy = ButtonHierarchy.Secondary,
+                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
+                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendNextPicture != null,
             )
         }
@@ -141,15 +144,16 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel,) {
 /** The biggest key, Play/Pause. */
 @Composable
 private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
-    Tooltip(text = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)) {
-        IconButton(
-            icon = painterResource(
-                    if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
-                ),
-            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+    val label = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)
+    Tooltip(text = label) {
+        CircularButton(
+            icon = painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
+            contentDescription = label,
             onClick = { viewModel.togglePlayPause() },
             modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
-            hierarchy = ButtonHierarchy.Secondary,
+            size = IconButtonSize.Large,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Default,
             enabled = viewModel.images.isNotEmpty(),
         )
     }
@@ -192,6 +196,8 @@ private fun PicturesTabScope.PicturesLoopButton(
             // semantics, so without this the button has no name at all.
             contentDescription = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
             checked = viewModel.isLooping,
+            modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
+            size = IconButtonSize.Small,
             onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s -> s.copy(
@@ -229,10 +235,11 @@ private fun PicturesTabScope.PicturesScaleButton() {
 
 /** The auto-scroll interval, typed or stepped in seconds. */
 @Composable
-private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewModel, appSettings: AppSettings) {
+private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewModel) {
     val label = stringResource(Res.string.slide_interval_short)
     NumberField(
-        value = appSettings.pictureSettings.autoScrollInterval.toInt().toDouble(),
+        // The view model's value, which every step updates at once; the stored settings follow later.
+        value = viewModel.autoScrollInterval.toInt().toDouble(),
         onValueChange = { v ->
             viewModel.autoScrollInterval = v.toFloat()
             onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(autoScrollInterval = v.toFloat())) }
@@ -246,10 +253,10 @@ private fun PicturesTabScope.PicturesIntervalSetting(viewModel: PicturesViewMode
 
 /** The transition duration, typed or stepped in milliseconds. */
 @Composable
-private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewModel, appSettings: AppSettings) {
+private fun PicturesTabScope.PicturesTransitionSetting(viewModel: PicturesViewModel) {
     val label = stringResource(Res.string.slide_transition_short)
     NumberField(
-        value = appSettings.pictureSettings.transitionDuration.toInt().toDouble(),
+        value = viewModel.transitionDuration.toInt().toDouble(),
         onValueChange = { v ->
             viewModel.transitionDuration = v.toFloat()
             onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(transitionDuration = v.toFloat())) }

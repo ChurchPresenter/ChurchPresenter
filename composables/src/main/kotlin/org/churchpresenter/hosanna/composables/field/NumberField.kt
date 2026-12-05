@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -231,16 +232,29 @@ private fun NumberInput(
     val focused by interactionSource.collectIsFocusedAsState()
     var text by remember { mutableStateOf(formatNumber(value, range.decimals)) }
     var focusedOnce by remember { mutableStateOf(false) }
-    LaunchedEffect(value, focused) { if (!focused) text = formatNumber(value, range.decimals) }
+    // The last number this input reported. A value that differs came from outside -- the arrows
+    // beside it, which never take focus -- so it replaces the text even while typing.
+    var reported by remember { mutableStateOf(value) }
+    fun report(next: Double) {
+        reported = next
+        onValueChange(next)
+    }
+    LaunchedEffect(value, focused) {
+        if (!focused || value != reported) {
+            text = formatNumber(value, range.decimals)
+            reported = value
+            onOutOfRange(false)
+        }
+    }
     fun commit() {
         val next = parseNumber(text)?.let { clampNumber(it, range) } ?: value
-        if (next != value) onValueChange(next)
+        if (next != value) report(next)
         text = formatNumber(next, range.decimals)
         onOutOfRange(false)
     }
     fun step(up: Boolean, big: Boolean) {
         val next = stepNumber(parseNumber(text)?.let { clampNumber(it, range) } ?: value, range, up, big)
-        onValueChange(next)
+        report(next)
         text = formatNumber(next, range.decimals)
         onOutOfRange(false)
     }
@@ -250,7 +264,7 @@ private fun NumberInput(
             text = filterNumberInput(typed, range)
             val parsed = parseNumber(text)
             onOutOfRange(parsed != null && !inRange(parsed, range))
-            if (live && parsed != null && inRange(parsed, range)) onValueChange(parsed)
+            if (live && parsed != null && inRange(parsed, range)) report(parsed)
         },
         modifier = modifier
             .onFocusChanged {
@@ -284,8 +298,6 @@ private fun NumberArrow(icon: DrawableResource, contentDescription: String, enab
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val pressed by source.collectIsPressedAsState()
-    val focused by source.collectIsFocusedAsState()
-    val ring = colors.primary.copy(alpha = StateAlpha.FOCUS_RING)
     val hold = rememberHoldRepeat(source, enabled) { onStep() }
     val fill = when {
         enabled && pressed -> colors.onSurface.copy(alpha = StateAlpha.PRESSED)
@@ -295,8 +307,10 @@ private fun NumberArrow(icon: DrawableResource, contentDescription: String, enab
     Box(
         modifier = Modifier
             .size(NumberFieldDefaults.ArrowWidth, NumberFieldDefaults.ArrowHeight)
-            .then(if (focused && !pressed) Modifier.focusRing(ring, AppRadius.XS) else Modifier)
             .background(fill, AppTheme.shapes.xs)
+            // Mouse only: the field itself steps with the arrow keys, so Tab skips the arrows and
+            // they never show a focus ring.
+            .focusProperties { canFocus = false }
             .clickable(source, null, enabled, role = Role.Button) { hold.click { onStep() } }
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
