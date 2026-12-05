@@ -2,20 +2,25 @@ package org.churchpresenter.sharedui.composables
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
@@ -96,6 +101,22 @@ class ContextMenuTest {
         assertTrue(has("1"))
         assertTrue(has("Amazing Grace"))
         assertTrue(has("Hymnal · 0001"))
+    }
+
+    @Test
+    fun `a header with no number draws no badge, so its title starts further left`() = runComposeUiTest {
+        setContent {
+            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
+                Column(Modifier.width(240.dp)) {
+                    ContextMenuHeader("12", "Numbered", "", Color.Blue)
+                    ContextMenuHeader("", "Unnumbered", "", Color.Blue)
+                }
+            }
+        }
+        val numbered = onNodeWithText("Numbered").getUnclippedBoundsInRoot().left
+        val unnumbered = onNodeWithText("Unnumbered").getUnclippedBoundsInRoot().left
+
+        assertTrue(unnumbered < numbered, "no badge: $unnumbered, badge: $numbered")
     }
 
     @Test

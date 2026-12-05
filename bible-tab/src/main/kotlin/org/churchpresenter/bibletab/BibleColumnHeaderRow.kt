@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -57,9 +58,18 @@ import org.churchpresenter.strings.generated.resources.swap_bibles_hint
 import org.churchpresenter.strings.generated.resources.verse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.composables.ActionIconButton
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.bible.bibleDisplayNames
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -145,38 +155,35 @@ internal fun BibleVerseHeader(
             } else {
                 stringResource(Res.string.stt_connect)
             }
-            ActionIconButton(
-                onClick = {
-                    onSttToggle()
-                },
-                tooltipText = sttActionStr,
-                icon = Icons.Filled.Mic,
-                containerColor = if (sttConnected) {
-                    AppTheme.colors.primary
-                } else {
-                    AppTheme.colors.surfaceVariant
-                },
-                contentColor = if (sttConnected) {
-                    AppTheme.colors.onPrimary
-                } else {
-                    AppTheme.colors.onSurfaceVariant
-                }
+            Tooltip(text = sttActionStr) {
+                IconToggleButton(
+                    icon = rememberVectorPainter(Icons.Filled.Mic),
+                    contentDescription = sttActionStr,
+                    checked = sttConnected,
+                    onCheckedChange = { onSttToggle() },
+                )
+            }
+        }
+
+        Tooltip(text = addScheduleStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = addScheduleStr,
+                onClick = onAddToSchedule,
+                modifier = Modifier.guideTarget(GuideTargets.BIBLE_ADD_TO_SCHEDULE),
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
             )
         }
 
-        AddToScheduleButton(
-            onClick = {
-                onAddToSchedule()
-            },
-            tooltipText = addScheduleStr,
-            modifier = Modifier.guideTarget(GuideTargets.BIBLE_ADD_TO_SCHEDULE),
-        )
-
-        GoLiveButton(
-            onClick = onGoLive,
-            tooltipText = goLiveStr,
-            showsShortcut = true,
-        )
+        Tooltip(text = goLiveStr, shortcut = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }) {
+            IconButton(
+                icon = Icons.Default.Tv,
+                contentDescription = goLiveStr,
+                onClick = onGoLive,
+                hierarchy = ButtonHierarchy.Primary,
+            )
+        }
     }
 }
 
@@ -246,6 +253,7 @@ private fun HoldLivePill(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TranslationControls(
     translations: List<BibleTranslationSettings>,
@@ -257,33 +265,21 @@ private fun TranslationControls(
     val swapBiblesStr = stringResource(Res.string.swap_bibles)
     val translationOrderStr = stringResource(Res.string.bible_translation_order)
     if (translations.size == 2) {
-        ActionIconButton(
-            onClick = {
-                onSwapTranslations()
-            },
-            tooltipText = swapBiblesStr,
-            painter = painterResource(IconRes.drawable.ic_swap),
-            containerColor = AppTheme.colors.tertiary,
-            contentColor = AppTheme.colors.onTertiary,
-            tooltipContent = {
-                val pair = translations
-                Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-                    Text(
-                        stringResource(Res.string.swap_bibles_hint),
-                        color = AppTheme.colors.inverseOnSurface,
-                        style = AppTheme.typography.caption,
-                        fontWeight = FontWeight.Bold
-                    )
-                    pair.forEachIndexed { position, item ->
-                        Text(
-                            "${position + 1}. ${item.fileName.substringBeforeLast('.').ifEmpty { "-" }}",
-                            color = AppTheme.colors.inverseOnSurface,
-                            style = AppTheme.typography.caption,
-                        )
-                    }
+        ConditionalTooltipArea(
+            tooltip = {
+                Panel(color = AppTheme.colors.inverseSurface, shape = AppTheme.shapes.xs, tonalElevation = 4.dp) {
+                    SwapBiblesTooltip(translations)
                 }
-            }
-        )
+            },
+        ) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_swap),
+                contentDescription = swapBiblesStr,
+                onClick = onSwapTranslations,
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Warning,
+            )
+        }
     } else if (translations.size > 2) {
         // The renames come in on `translations` -- each entry carries its own --
         // so this reads them without a parameter of its own.
@@ -311,8 +307,11 @@ private fun TranslationControls(
             onMove = { index, offset ->
                 onMoveTranslation(index, offset)
             },
+            // Wide enough for the whole "Translation order" label; as tall as the 34dp
+            // Add to Schedule and Go Live buttons beside it.
             modifier = Modifier
-                .widthIn(min = 127.dp, max = 174.dp),
+                .widthIn(min = 127.dp, max = 210.dp)
+                .height(34.dp),
         )
     }
 }
@@ -331,3 +330,23 @@ private fun HeaderTooltip(text: String) {
 
 /** The height of every Bible list card's heading row: the buttons' touch target. */
 internal val BIBLE_HEADER_HEIGHT = 48.dp
+
+/** The swap button's tooltip: the hint, then the two Bibles in their current order. */
+@Composable
+private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
+    Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Text(
+            stringResource(Res.string.swap_bibles_hint),
+            color = AppTheme.colors.inverseOnSurface,
+            style = AppTheme.typography.caption,
+            fontWeight = FontWeight.Bold
+        )
+        translations.forEachIndexed { position, item ->
+            Text(
+                "${position + 1}. ${item.fileName.substringBeforeLast('.').ifEmpty { "-" }}",
+                color = AppTheme.colors.inverseOnSurface,
+                style = AppTheme.typography.caption,
+            )
+        }
+    }
+}

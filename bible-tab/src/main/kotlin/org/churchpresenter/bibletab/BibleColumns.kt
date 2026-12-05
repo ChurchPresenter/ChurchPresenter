@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -227,6 +228,9 @@ internal fun LiveChapterPanel(
     }
 }
 
+/** The search row's height: the labeled Scope and Mode dropdowns', which the field and button match. */
+internal val SEARCH_FIELD_HEIGHT = 44.dp
+
 @Composable
 internal fun BibleSearchField(
     value: String,
@@ -257,6 +261,8 @@ internal fun BibleSearchField(
             },
         leadingIcon = painterResource(IconRes.drawable.ic_search),
         placeholder = placeholder,
+        // Matches the labeled Scope and Mode dropdowns beside it
+        inputModifier = Modifier.height(SEARCH_FIELD_HEIGHT),
         trailing = {
             if (value.isNotEmpty()) {
                 IconButton(

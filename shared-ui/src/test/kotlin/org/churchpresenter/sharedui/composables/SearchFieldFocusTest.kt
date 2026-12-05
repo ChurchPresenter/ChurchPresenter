@@ -30,6 +30,8 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.foundation.layout.width
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -93,6 +95,22 @@ class SearchFieldFocusTest {
         onNodeWithText("back to live", substring = true).performClick()
 
         assertEquals(1, clicks)
+    }
+
+    @Test
+    fun `the banner sits in by the side and top padding it is given`() = runComposeUiTest {
+        setContent {
+            MaterialTheme {
+                Box(Modifier.width(400.dp)) {
+                    SearchKeyboardBanner(somethingLive = false, onClick = {}, topPadding = 0.dp, sidePadding = 4.dp)
+                }
+            }
+        }
+        val bounds = onNodeWithText("go live", substring = true).getUnclippedBoundsInRoot()
+
+        assertEquals(4.dp, bounds.left)
+        assertEquals(4.dp, 400.dp - bounds.right)
+        assertEquals(0.dp, bounds.top)
     }
 
     @Test

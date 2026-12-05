@@ -11,7 +11,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -28,6 +31,26 @@ class BibleSearchAndHistoryPanesTest {
     private fun ComposeUiTest.has(text: String) =
         onAllNodes(hasText(text, substring = true), useUnmergedTree = true)
             .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+
+    @Test
+    fun `the search field and the search button are as tall as the dropdowns`() = runComposeUiTest {
+        setContent {
+            MaterialTheme {
+                Box(Modifier.width(900.dp)) {
+                    BibleSearchRow(
+                        searchQuery = "", searchPlaceholder = "Find", searchMode = BibleSearchMode.AUTO,
+                        scopeOptions = listOf("All"), selectedScope = "All",
+                        modeOptions = listOf("Contains"), selectedMode = "Contains",
+                        onQueryChange = {}, onClear = {}, onSubmit = {}, onFocusChanged = {},
+                        onCycleSearchMode = {}, onScopeSelected = {}, onModeSelected = {},
+                    )
+                }
+            }
+        }
+        onNode(hasSetTextAction()).assertHeightIsEqualTo(SEARCH_FIELD_HEIGHT)
+        onNode(hasContentDescription("Search")).assertHeightIsEqualTo(SEARCH_FIELD_HEIGHT)
+        onNode(hasContentDescription("Search")).assertWidthIsEqualTo(SEARCH_FIELD_HEIGHT)
+    }
 
     @Test
     fun `the search mode chip names each mode and cycles on click, wide or narrow`() = runComposeUiTest {
