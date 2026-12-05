@@ -241,7 +241,11 @@ internal fun RowScope.SongLyricsPanel(
         // mid-service, which is the one control that must not move while something is live.
         // Only with a song to send: with none, Go Live has nothing to put up.
         if (searchFieldFocused && currentSong != null) {
-            SearchKeyboardBanner(somethingLive = isPresenting, onClick = onSearchBannerClick)
+            SearchKeyboardBanner(
+                somethingLive = isPresenting,
+                onClick = onSearchBannerClick,
+                sidePadding = LYRICS_BANNER_SIDE_PADDING,
+            )
         } else if (browsePausedHint && showBackToLive && !dialogOpen) {
             val shortcuts = LocalShortcuts.current
             FocusHintBanner(
@@ -251,6 +255,7 @@ internal fun RowScope.SongLyricsPanel(
                     shortcuts.labelOrUnbound(ShortcutAction.SWITCH_SEARCH_LIVE),
                 ),
                 onClick = onBackToLiveSong,
+                sidePadding = LYRICS_BANNER_SIDE_PADDING,
             )
         }
 
@@ -751,3 +756,6 @@ private fun LyricSectionEntry(
 }
 
 private val LyricSectionShape = DefaultAppShapes.section
+
+/** The banners' side inset: the 8dp Back to Live and the lyrics sit in by. */
+private val LYRICS_BANNER_SIDE_PADDING = 8.dp
