@@ -198,7 +198,11 @@ internal fun RowScope.SongLyricsPanel(
             onRenameLanguage = onRenameLanguage,
             onShowLanguageInPanel = onShowLanguageInPanel,
         )
-        FocusLostBanner(focusRescue, stringResource(Res.string.tab_focus_lost))
+        FocusLostBanner(
+            focusRescue,
+            stringResource(Res.string.tab_focus_lost),
+            sidePadding = LYRICS_BANNER_SIDE_PADDING,
+        )
 
         // "Back to Live" button — shown when browsing a different song than what's live.
         // Compares songId, not index/position, so this stays correct even when the live
