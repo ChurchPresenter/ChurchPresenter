@@ -1,5 +1,11 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.ui.platform.testTag
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.sharedui.composables.SegmentedButton
@@ -51,6 +57,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 
 private const val MIN_SOURCE_SIZE = 0.01f
+private val SCROLLBAR_GUTTER = 14.dp
 internal const val DEFAULT_CANVAS_WIDTH = 1920
 internal const val DEFAULT_CANVAS_HEIGHT = 1080
 private const val MAX_ROTATION_DEGREES = 180f
@@ -68,11 +75,14 @@ fun SourcePropertiesPanel(
     /** The scene's main canvas, in pixels: the box is shown in its pixels, turned for the second layout. */
     canvasSize: IntSize = IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
     onSourceUpdate: (SceneSource) -> Unit
-) {
+) = Box(modifier) {
+    val scroll = rememberScrollState()
     Column(
-        modifier = modifier
-            .padding(8.dp)
-            .verticalScroll(rememberScrollState()),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(scroll)
+            // Room on the right for the scrollbar, so it never sits over a field.
+            .padding(start = 8.dp, top = 8.dp, bottom = 8.dp, end = SCROLLBAR_GUTTER),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
@@ -107,6 +117,10 @@ fun SourcePropertiesPanel(
             is SceneSource.BibleSource -> BibleProperties(source, onSourceUpdate, appSettings)
         }
     }
+    VerticalScrollbar(
+        adapter = rememberScrollbarAdapter(scroll),
+        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 8.dp),
+    )
 }
 
 /**
