@@ -42,7 +42,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.draw.clipToBounds
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -68,6 +67,8 @@ import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.position_on_screen
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.SlideAcross
+import org.churchpresenter.sharedui.composables.OutlinedText
+import androidx.compose.ui.text.AnnotatedString
 import org.churchpresenter.sharedui.utils.ANNOUNCEMENT_FADE_MS
 import org.churchpresenter.sharedui.utils.announcementSecondsAt
 import org.churchpresenter.sharedui.utils.announcementSecondsMs
@@ -229,13 +230,16 @@ private fun AnnouncementsTabScope.DirectionalPreview(
             // screen is painted full size around thumbnail type.
             val previewBackdrop =
                 rememberTextBackdropPainter(viewModel.backdrop, scaleFactor)
-            Text(
-                text = previewText.ifBlank { stringResource(Res.string.preview) },
+            OutlinedText(
+                text = AnnotatedString(previewText.ifBlank { stringResource(Res.string.preview) }),
+                outline = viewModel.outline,
+                scaleFactor = scaleFactor,
                 style = previewTextStyle,
                 fontSize = scaledFontSize,
                 color = Utils.parseHexColor(viewModel.textColor),
                 textAlign = previewTextAlign,
                 softWrap = !isHorizontal,
+                fillWidth = false,
                 modifier = previewBackdrop.modifier,
                 onTextLayout = previewBackdrop::onTextLayout,
             )
@@ -307,12 +311,15 @@ private fun AnnouncementsTabScope.StaticPreview(
             ) {
                 val previewBackdrop =
                     rememberTextBackdropPainter(viewModel.backdrop, scaleFactor)
-                Text(
-                    text = text.ifBlank { stringResource(Res.string.preview) },
+                OutlinedText(
+                    text = AnnotatedString(text.ifBlank { stringResource(Res.string.preview) }),
+                    outline = viewModel.outline,
+                    scaleFactor = scaleFactor,
                     style = previewTextStyle,
                     fontSize = scaledFontSize,
                     color = Utils.parseHexColor(viewModel.textColor),
                     textAlign = previewTextAlign,
+                    fillWidth = false,
                     modifier = previewBackdrop.modifier,
                     onTextLayout = previewBackdrop::onTextLayout,
                 )

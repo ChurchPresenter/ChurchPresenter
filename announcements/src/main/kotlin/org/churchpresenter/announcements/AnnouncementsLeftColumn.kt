@@ -53,8 +53,6 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.hosanna.composables.button.TextAlignmentButtons
 import org.churchpresenter.hosanna.composables.model.TextAlignment
-import org.churchpresenter.sharedui.composables.TextBackdropButton
-import org.churchpresenter.sharedui.composables.TextOutlineButton
 import org.churchpresenter.hosanna.composables.button.TextStyleToggles
 import org.churchpresenter.hosanna.composables.model.TextStyleToggle
 import androidx.compose.ui.state.ToggleableState
@@ -305,22 +303,19 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             contentDescription = { styleNames[it].orEmpty() },
             shown = ANNOUNCEMENT_TEXT_STYLES,
         )
-        // Outline and backdrop have no kit equivalent yet, so they keep their own buttons.
-        TextOutlineButton(
+        AnnouncementOutlineToggle(
             outline = viewModel.outline,
             onOutlineChange = { updated ->
                 viewModel.outline = updated
                 viewModel.saveToSettings(onSettingsChange)
             },
-            buttonSize = ANNOUNCEMENT_STYLE_KEY_SIZE,
         )
-        TextBackdropButton(
+        AnnouncementBackingToggle(
             backdrop = viewModel.backdrop,
             onBackdropChange = { updated ->
                 viewModel.backdrop = updated
                 viewModel.saveToSettings(onSettingsChange)
             },
-            buttonSize = ANNOUNCEMENT_STYLE_KEY_SIZE,
         )
         val alignmentNames = mapOf(
             TextAlignment.Left to stringResource(Res.string.align_left),
@@ -377,9 +372,6 @@ private val ANNOUNCEMENT_ALIGNMENTS = mapOf(
     TextAlignment.Center to Constants.CENTER,
     TextAlignment.Right to Constants.RIGHT,
 )
-
-/** The side of the outline and backdrop keys, as `TextStyleButtons` drew them. */
-private val ANNOUNCEMENT_STYLE_KEY_SIZE = 28.dp
 
 /** What the shadow's size and opacity fields accept, as the shared shadow row did. */
 private val SHADOW_SIZE_RANGE = 10..500
