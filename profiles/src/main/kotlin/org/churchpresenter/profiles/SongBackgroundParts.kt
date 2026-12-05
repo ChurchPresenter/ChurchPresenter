@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_check
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
@@ -66,7 +65,7 @@ internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
 internal fun SegmentedRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier
-            .sunken(AppShape(8.dp), elevationPalette())
+            .sunken(AppTheme.shapes.control, elevationPalette())
             .padding(2.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -80,7 +79,7 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
         modifier = Modifier
             .height(24.dp)
             .alpha(if (enabled) 1f else DISABLED_SEGMENT_ALPHA)
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(if (selected) AppTheme.colors.primary else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 11.dp),
@@ -106,7 +105,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
     Box(
         modifier = Modifier
             .height(24.dp)
-            .clip(AppShape(7.dp))
+            .clip(AppTheme.shapes.tile)
             .background(
                 if (selected) AppTheme.colors.secondaryContainer
                 else AppTheme.colors.surfaceContainerLowest
@@ -114,7 +113,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
             .border(
                 1.dp,
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
-                AppShape(7.dp),
+                AppTheme.shapes.tile,
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp),
@@ -137,7 +136,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
     Box(
         modifier = modifier
             .height(23.dp)
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(
                 if (selected) AppTheme.colors.secondaryContainer
                 else AppTheme.colors.surfaceContainerLowest
@@ -145,7 +144,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
             .border(
                 1.dp,
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
-                AppShape(6.dp),
+                AppTheme.shapes.chip,
             )
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -182,11 +181,11 @@ internal fun SwatchTile(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(swatchAspect)
-                .clip(AppShape(8.dp))
+                .clip(AppTheme.shapes.control)
                 .border(
                     2.dp,
                     if (selected) AppTheme.colors.primary else Color.Transparent,
-                    AppShape(8.dp),
+                    AppTheme.shapes.control,
                 )
                 .clickable(onClick = onClick),
             contentAlignment = Alignment.Center,

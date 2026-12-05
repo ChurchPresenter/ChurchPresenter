@@ -86,7 +86,6 @@ import kotlin.math.roundToInt
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -350,7 +349,7 @@ private fun ProfileListRow(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .clip(AppShape(9.dp))
+                .clip(AppTheme.shapes.row)
                 .background(background)
                 .hoverable(interaction)
                 .onPreviewKeyEvent { event ->

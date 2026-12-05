@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.presenter.overlapsOf
 import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.settings.TextBox
-import org.churchpresenter.theme.AppShape
 import java.awt.Cursor
 import kotlin.math.abs
 import org.churchpresenter.theme.AppTheme
@@ -123,9 +123,9 @@ internal fun BoxHandles(targets: BoxTargets, area: Rect, scale: Float) {
                 .size(rect.width.dp, rect.height.dp)
                 .then(
                     if (picked || overlaps) {
-                        Modifier.border(BOX_PICKED_BORDER.dp, color, AppShape(2.dp))
+                        Modifier.border(BOX_PICKED_BORDER.dp, color, AppTheme.shapes.mark)
                     } else {
-                        Modifier.dashedBorder(color, 2.dp)
+                        Modifier.dashedBorder(color, DefaultAppShapes.mark)
                     },
                 )
                 .then(
@@ -179,7 +179,7 @@ private fun MovableBox(handle: BoxHandle, area: Rect, scale: Float, others: List
             Modifier
                 .offset(x.dp - BOX_HANDLE / 2, y.dp - BOX_HANDLE / 2)
                 .size(BOX_HANDLE)
-                .background(AppTheme.colors.adjustAccent, AppShape(2.dp))
+                .background(AppTheme.colors.adjustAccent, AppTheme.shapes.mark)
                 .pointerHoverIcon(PointerIcon(Cursor(gripCursor(grip))))
                 .adjustDrag(scale, onStart = { from = handle.box }, onDrag = { total ->
                     val move = percent(total)

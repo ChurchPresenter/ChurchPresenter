@@ -1,5 +1,9 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.ui.graphics.RectangleShape
+import org.churchpresenter.theme.bottom
+import org.churchpresenter.theme.top
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.sharedui.guide.GuideTarget
 import org.churchpresenter.sharedui.guide.LocalGuideSession
@@ -47,11 +51,9 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
-private val CARD_RADIUS = 10.dp
 private val GROUP_GAP = 16.dp
 private val CAPTION_GAP = 6.dp
 private val ROW_MIN_HEIGHT = 46.dp
@@ -113,9 +115,13 @@ internal fun SettingsGroup(
     // tour step on one of them would ring nothing. It folds back when the tour ends.
     val touring = LocalGuideSession.current?.activeTarget != null
     val folded = !touring && folds != null && key in folds.folded && LocalSettingsQuery.current.isBlank()
-    val radius = CARD_RADIUS
-    val topRounded = if (header == null) radius else 0.dp
-    val bottomRounded = if (footer == null) radius else 0.dp
+    val whole = AppTheme.shapes.card
+    val bodyShape = when {
+        header == null && footer == null -> whole
+        header == null -> whole.top()
+        footer == null -> whole.bottom()
+        else -> RectangleShape
+    }
     val card = remember { CardBounds() }
     Layout(
         contents = listOf(
@@ -137,24 +143,24 @@ internal fun SettingsGroup(
                     }
                 }
             },
-            { header?.let { Box(Modifier.fillMaxWidth().clip(AppShape(radius, radius, 0.dp, 0.dp))) { it() } } },
+            { header?.let { Box(Modifier.fillMaxWidth().clip(AppTheme.shapes.card.top())) { it() } } },
             {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(AppShape(topRounded, topRounded, bottomRounded, bottomRounded))
+                        .clip(bodyShape)
                         .background(palette.rowDivider),
                     verticalArrangement = Arrangement.spacedBy(1.dp),
                     content = content,
                 )
             },
-            { footer?.let { Box(Modifier.fillMaxWidth().clip(AppShape(0.dp, 0.dp, radius, radius))) { it() } } },
+            { footer?.let { Box(Modifier.fillMaxWidth().clip(AppTheme.shapes.card.bottom())) { it() } } },
         ),
         modifier = modifier.fillMaxWidth().drawBehind {
             if (card.height <= 0f) return@drawBehind
-            // The card's own outline, from the same AppShape the clips above use, so the drawn
+            // The card's own outline, from the same card shape the clips above use, so the drawn
             // corner and the clipped rows round off together.
-            val outline = AppShape(radius).createOutline(Size(size.width, card.height), layoutDirection, this)
+            val outline = DefaultAppShapes.card.createOutline(Size(size.width, card.height), layoutDirection, this)
             translate(top = card.top) {
                 drawOutline(outline, palette.card)
                 drawOutline(outline, palette.cardBorder, style = Stroke(1.dp.toPx()))
@@ -217,7 +223,7 @@ private fun FoldableCaption(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(AppShape(CARD_RADIUS))
+            .clip(AppTheme.shapes.card)
             .clickable(role = Role.Button, onClick = onToggle)
             .testTag(groupFoldTag(key))
             .then(padding),
@@ -281,7 +287,7 @@ internal fun GroupCaptionAction(
 ) {
     Row(
         modifier = modifier
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,

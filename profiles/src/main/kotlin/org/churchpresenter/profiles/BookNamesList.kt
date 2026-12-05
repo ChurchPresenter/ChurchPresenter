@@ -38,12 +38,12 @@ import org.churchpresenter.strings.generated.resources.book_names_old_testament
 import org.churchpresenter.strings.generated.resources.book_names_show_as
 import org.churchpresenter.strings.generated.resources.book_names_use_default
 import org.churchpresenter.strings.generated.resources.book_names_use_file_name
-import org.churchpresenter.theme.AppShape
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
-private val BUTTON_SHAPE = AppShape(6.dp)
+private val BUTTON_SHAPE = DefaultAppShapes.chip
 private val NUMBER_WIDTH = 34.dp
 private val RESET_SIZE = 24.dp
 private val COLUMN_GAP = 10.dp

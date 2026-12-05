@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -104,7 +103,7 @@ internal fun QuickBackgroundsRail(
                 fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
-                    .clip(AppShape(5.dp))
+                    .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.surfaceContainerHigh)
                     .padding(horizontal = 6.dp, vertical = 1.dp)
             )
@@ -242,7 +241,7 @@ private fun QuickBackgroundStripTile(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(tileAspect)
-                    .clip(AppShape(7.dp))
+                    .clip(AppTheme.shapes.tile)
                     .clickable { onOpenChange(!open) }
                     .border(
                         width = 2.dp,
@@ -251,7 +250,7 @@ private fun QuickBackgroundStripTile(
                             dragging -> AppTheme.colors.outline
                             else -> AppTheme.colors.outlineVariant
                         },
-                        shape = AppShape(7.dp)
+                        shape = AppTheme.shapes.tile
                     )
             ) {
                 SongBackgroundFill(shown.background, Modifier.fillMaxSize(), stills = true)
@@ -351,9 +350,9 @@ private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(tileAspect)
-                .clip(AppShape(7.dp))
+                .clip(AppTheme.shapes.tile)
                 .background(AppTheme.colors.surfaceVariant)
-                .border(1.dp, AppTheme.colors.outlineVariant, AppShape(7.dp))
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)
                 .clickable(onClick = onClick)
                 .testTag(QUICK_BACKGROUND_ADD_TAG),
             contentAlignment = Alignment.Center
@@ -380,7 +379,7 @@ private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
 private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .clip(AppShape(3.dp))
+            .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
             .padding(horizontal = 4.dp, vertical = 1.dp)
     ) {

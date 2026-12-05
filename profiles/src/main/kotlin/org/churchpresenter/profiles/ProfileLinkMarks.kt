@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,7 +32,6 @@ import org.churchpresenter.strings.generated.resources.profile_revert_to
 import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.strings.generated.resources.profile_value_on
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.theme.components.ControlTooltip
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
@@ -74,7 +74,7 @@ internal fun MasterValueText(masterName: String, value: String) {
 internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 2.dp)
             .testTag(REVERT_LINK_TAG),
@@ -107,7 +107,7 @@ internal fun InheritedFrame(link: ProfileLink, paths: List<String>, control: @Co
     ) {
         Row(
             modifier = Modifier
-                .dashedBorder(AppTheme.colors.inherited.copy(alpha = INHERITED_ALPHA), 8.dp)
+                .dashedBorder(AppTheme.colors.inherited.copy(alpha = INHERITED_ALPHA), DefaultAppShapes.control)
                 .padding(start = 6.dp, end = 3.dp, top = 3.dp, bottom = 3.dp)
                 .testTag(INHERITED_FRAME_TAG),
             verticalAlignment = Alignment.CenterVertically,

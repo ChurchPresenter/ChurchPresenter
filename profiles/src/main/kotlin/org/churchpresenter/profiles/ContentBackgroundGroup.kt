@@ -45,7 +45,6 @@ import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.BackgroundSurface
 import org.churchpresenter.settings.fieldKeys
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -255,7 +254,7 @@ private fun ComesFromStrip(
 @Composable
 private fun LevelChip(text: String, inEffect: Boolean) {
     val scheme = AppTheme.colors
-    val shape = AppShape(PILL_PERCENT)
+    val shape = AppTheme.shapes.full
     Row(
         modifier = Modifier
             .clip(shape)
@@ -289,7 +288,7 @@ internal fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Mo
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = AppTheme.colors.primary,
         textDecoration = TextDecoration.Underline,
-        modifier = modifier.clip(AppShape(4.dp)).clickable(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
+        modifier = modifier.clip(AppTheme.shapes.tag).clickable(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
     )
 }
 
@@ -299,6 +298,3 @@ internal fun linkTag(text: String): String = "profile_link_$text"
 /** Test handles for the Background row's two segments. */
 internal const val BG_PROFILE_DEFAULT_TAG = "profile_bg_profile_default"
 internal const val BG_OWN_TAG = "profile_bg_own"
-
-/** A corner of half the height: the level chips are pills. */
-private const val PILL_PERCENT = 50

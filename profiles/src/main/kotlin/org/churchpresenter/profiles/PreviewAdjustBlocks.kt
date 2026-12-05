@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -19,7 +20,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.presenter.PresentedBlock
-import org.churchpresenter.theme.AppShape
 import java.awt.Cursor
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
@@ -64,10 +64,10 @@ internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, sc
                 .size(frame.width, frame.height)
                 .then(
                     if (picked) {
-                        Modifier.border(2.dp, semantic.adjustHandle, AppShape(4.dp))
+                        Modifier.border(2.dp, semantic.adjustHandle, AppTheme.shapes.tag)
                     } else {
                         Modifier
-                            .dashedBorder(semantic.adjustHandle.copy(alpha = UNPICKED_ALPHA), 4.dp)
+                            .dashedBorder(semantic.adjustHandle.copy(alpha = UNPICKED_ALPHA), DefaultAppShapes.tag)
                             .clickable { targets.onSelect(index) }
                     },
                 )
@@ -120,8 +120,8 @@ private fun ReferenceHandle(reference: ReferenceTarget, frame: AdjustFrame, boun
             .offset(frame.left, frame.top)
             .size(frame.width, frame.height)
             .then(
-                if (reference.picked) Modifier.border(2.dp, accent, AppShape(4.dp))
-                else Modifier.dashedBorder(accent, 3.dp),
+                if (reference.picked) Modifier.border(2.dp, accent, AppTheme.shapes.tag)
+                else Modifier.dashedBorder(accent, DefaultAppShapes.badge),
             )
             .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
             .clickable { reference.onPick() }

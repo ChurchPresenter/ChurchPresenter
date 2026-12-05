@@ -33,7 +33,6 @@ import org.churchpresenter.strings.generated.resources.profile_nav_no_matches
 import org.churchpresenter.strings.generated.resources.profile_search_settings
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -118,7 +117,7 @@ private fun NavItem(
         modifier = Modifier
             .fillMaxWidth()
             .height(34.dp)
-            .clip(AppShape(8.dp))
+            .clip(AppTheme.shapes.control)
             .background(if (selected) scheme.primaryContainer else scheme.primaryContainer.copy(alpha = 0f))
             .clickable(onClick = onClick)
             .testTag(page.navTag())

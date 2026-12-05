@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,14 +44,10 @@ import org.churchpresenter.strings.generated.resources.profile_page_title
 import org.churchpresenter.strings.generated.resources.profile_shown_on
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
 private const val BADGE_FILL_ALPHA = 0.16f
-
-/** A corner of half the height: the chips are pills. */
-private const val PILL_PERCENT = 50
 
 /**
  * The top of the settings column: which profile and page this is, how the profile is linked, which
@@ -168,7 +165,7 @@ internal fun OutputChip(label: String) {
     Row(
         modifier = Modifier
             .height(22.dp)
-            .clip(AppShape(PILL_PERCENT))
+            .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.primaryContainer)
             .padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -191,8 +188,8 @@ private fun AssignOutputChip(onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .height(22.dp)
-            .dashedBorder(AppTheme.colors.outline, 11.dp)
-            .clip(AppShape(PILL_PERCENT))
+            .dashedBorder(AppTheme.colors.outline, DefaultAppShapes.section)
+            .clip(AppTheme.shapes.full)
             .clickable(onClick = onClick)
             .testTag(ASSIGN_OUTPUT_TAG)
             .padding(horizontal = 8.dp),
@@ -241,7 +238,7 @@ internal fun ProfileModeBadge(displayMode: String) {
         color = color,
         maxLines = 1,
         modifier = Modifier
-            .background(color.copy(alpha = BADGE_FILL_ALPHA), AppShape(4.dp))
+            .background(color.copy(alpha = BADGE_FILL_ALPHA), AppTheme.shapes.tag)
             .padding(horizontal = 5.dp, vertical = 2.dp),
     )
 }

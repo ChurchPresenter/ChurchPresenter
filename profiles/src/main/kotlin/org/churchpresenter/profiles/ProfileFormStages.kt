@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.AppShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -134,11 +133,11 @@ private fun FormStageFrame(
             .fillMaxWidth()
             .aspectRatio(output.aspectRatio)
             .clipToBounds()
-            .background(Color(PREVIEW_BACKGROUND), AppShape(6.dp))
-            .border(1.dp, AppTheme.colors.outlineVariant, AppShape(6.dp)),
+            .background(Color(PREVIEW_BACKGROUND), AppTheme.shapes.chip)
+            .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip),
     ) {
         if (checker) {
-            PreviewCheckerboard(Modifier.matchParentSize().clip(AppShape(6.dp)))
+            PreviewCheckerboard(Modifier.matchParentSize().clip(AppTheme.shapes.chip))
         }
         ScaledPresenterBox(output) { content() }
         PreviewBadge(label = badge, modifier = Modifier.align(Alignment.TopStart).padding(6.dp))

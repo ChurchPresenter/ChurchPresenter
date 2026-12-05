@@ -45,7 +45,6 @@ import org.churchpresenter.settings.changesFrom
 import org.churchpresenter.settings.valueAt
 import org.churchpresenter.settings.withDefaultAt
 import org.churchpresenter.settings.withValueAt
-import org.churchpresenter.theme.AppShape
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -77,7 +76,7 @@ internal fun LinkContextCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(AppShape(6.dp))
+                            .clip(AppTheme.shapes.chip)
                             .clickable { actions.onSelectProfile(follower.id) }
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,

@@ -1,5 +1,6 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -111,7 +112,7 @@ private fun SnapGuides(frame: AdjustFrame) {
                 .offset(frame.left, frame.top + frame.height * fraction)
                 .width(frame.width)
                 .height(1.dp)
-                .dashedBorder(AppTheme.colors.adjustAccent, 0.dp),
+                .dashedBorder(AppTheme.colors.adjustAccent, RectangleShape),
         )
     }
 }

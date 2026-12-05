@@ -17,7 +17,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppShape
 import org.churchpresenter.presenter.backgroundBlurRadius
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -198,7 +197,7 @@ fun SongBackgroundVideoBadge(background: SongBackground, modifier: Modifier = Mo
     Box(
         modifier = modifier
             .testTag(SONG_BACKGROUND_VIDEO_BADGE_TAG)
-            .clip(AppShape(3.dp))
+            .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.projector.copy(alpha = VIDEO_BADGE_SCRIM_ALPHA))
             .padding(horizontal = 2.dp, vertical = 1.dp),
         contentAlignment = Alignment.Center,

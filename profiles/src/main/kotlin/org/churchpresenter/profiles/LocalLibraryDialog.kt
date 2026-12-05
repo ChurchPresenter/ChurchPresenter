@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -310,7 +309,7 @@ private fun LibraryThumbnail(
     Box(
         modifier = Modifier
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
-            .clip(AppShape(6.dp))
+            .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceVariant)
             .clickable(onClick = onClick)
     ) {
