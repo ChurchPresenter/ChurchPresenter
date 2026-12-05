@@ -5,6 +5,14 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.Icons
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
@@ -12,7 +20,6 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.settings.BackgroundContent
 import java.io.File
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.SetAsBackgroundItems
 import org.churchpresenter.strings.generated.resources.set_as_background
@@ -62,9 +69,6 @@ import org.churchpresenter.strings.generated.resources.media_select_file
 import org.churchpresenter.strings.generated.resources.media_url_placeholder
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.recent
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -233,33 +237,50 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
             )
         }
         if (onSavePreset != null) {
-            SavePresetButton(
-                onClick = { onSavePreset(viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType) },
-                enabled = viewModel.isLoaded,
-                tooltipText = stringResource(Res.string.save_preset)
-            )
+            val savePresetStr = stringResource(Res.string.save_preset)
+            Tooltip(text = savePresetStr) {
+                IconButton(
+                    icon = Icons.Filled.BookmarkAdd,
+                    contentDescription = savePresetStr,
+                    onClick = { onSavePreset(viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType) },
+                    enabled = viewModel.isLoaded,
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Warning,
+                )
+            }
         }
         onSetAsBackground?.let { set -> SetAsBackgroundButton(viewModel, set) }
         if (onAddToSchedule != null) {
-            AddToScheduleButton(
-                onClick = {
-                    onAddToSchedule(
-                        viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType, viewModel.subtitleUrl
-                    )
-                },
-                enabled = viewModel.isLoaded,
-                tooltipText = stringResource(Res.string.add_to_schedule),
-                modifier = Modifier.guideTarget(GuideTargets.MEDIA_ADD_TO_SCHEDULE),
-            )
+            val addScheduleStr = stringResource(Res.string.add_to_schedule)
+            Tooltip(text = addScheduleStr) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = addScheduleStr,
+                    onClick = {
+                        onAddToSchedule(
+                            viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType, viewModel.subtitleUrl
+                        )
+                    },
+                    modifier = Modifier.guideTarget(GuideTargets.MEDIA_ADD_TO_SCHEDULE),
+                    enabled = viewModel.isLoaded,
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
         }
         if (presenterManager != null) {
-            GoLiveButton(
-                modifier = Modifier.guideTarget(GuideTargets.MEDIA_GO_LIVE),
-                onClick = { goLive(viewModel, presenterManager) },
-                enabled = viewModel.isLoaded,
-                tooltipText = stringResource(Res.string.go_live),
-                showsShortcut = true,
-            )
+            val goLiveStr = stringResource(Res.string.go_live)
+            val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
+            Tooltip(text = goLiveStr, shortcut = goLiveKey) {
+                IconButton(
+                    icon = Icons.Default.Tv,
+                    contentDescription = goLiveStr,
+                    onClick = { goLive(viewModel, presenterManager) },
+                    modifier = Modifier.guideTarget(GuideTargets.MEDIA_GO_LIVE),
+                    enabled = viewModel.isLoaded,
+                    hierarchy = ButtonHierarchy.Primary,
+                )
+            }
         }
     }
 }
@@ -277,15 +298,19 @@ private fun MediaTabScope.SetAsBackgroundButton(
         File(viewModel.mediaUrl).extension.lowercase() !in Constants.AUDIO_EXTENSIONS
     var menuOpen by remember { mutableStateOf(false) }
     Box {
-        ActionIconButton(
-            onClick = { menuOpen = true },
-            tooltipText = stringResource(Res.string.set_as_background),
-            painter = painterResource(IconRes.drawable.ic_layer_image),
-            enabled = canBeBackground,
-            containerColor = AppTheme.colors.tertiary,
-            contentColor = AppTheme.colors.onTertiary,
-            modifier = Modifier.testTag(MEDIA_SET_AS_BACKGROUND_TAG),
-        )
+        val setBackgroundStr = stringResource(Res.string.set_as_background)
+        Tooltip(text = setBackgroundStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_layer_image),
+                contentDescription = setBackgroundStr,
+                onClick = { menuOpen = true },
+                modifier = Modifier.testTag(MEDIA_SET_AS_BACKGROUND_TAG),
+                enabled = canBeBackground,
+                hierarchy = ButtonHierarchy.Primary,
+                // The theme's tertiary, as the button was before.
+                intent = ButtonIntent.Warning,
+            )
+        }
         ContextMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             SetAsBackgroundItems(
                 backgroundTargets,
