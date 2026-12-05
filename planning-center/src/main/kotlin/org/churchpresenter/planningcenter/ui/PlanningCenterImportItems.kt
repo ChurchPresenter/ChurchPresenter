@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.AppShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.filled.Campaign
@@ -318,14 +317,14 @@ private fun RowScope.GenericItemCells(
         // for expand/collapse (see isExpandable above).
         Box(
             modifier = Modifier
-                .clip(AppShape(PILL_CORNER_PERCENT))
+                .clip(AppTheme.shapes.full)
                 .background(
                     AppTheme.colors.surfaceVariant.copy(alpha = 0.7f)
                 )
                 .border(
                     1.dp,
                     AppTheme.colors.outline.copy(alpha = 0.4f),
-                    AppShape(PILL_CORNER_PERCENT)
+                    AppTheme.shapes.full
                 )
                 .padding(horizontal = 12.dp, vertical = 5.dp)
         ) {
@@ -401,7 +400,7 @@ attachments.forEach { att ->
 private fun MatchedTag() {
     Box(
         modifier = Modifier
-            .clip(AppShape(PILL_CORNER_PERCENT))
+            .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.successContainer)
             .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
@@ -423,15 +422,13 @@ private fun PlanItemTypeIcon(
     Box(
         modifier = Modifier
             .size(28.dp)
-            .clip(AppShape(7.dp))
+            .clip(AppTheme.shapes.tile)
             .background(tint.copy(alpha = 0.15f)),
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
     }
 }
-
-private const val PILL_CORNER_PERCENT = 50
 
 /** Cancel, and import -- with a spinner while the import runs. */
 @Composable
