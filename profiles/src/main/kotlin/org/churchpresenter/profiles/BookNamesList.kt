@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -63,23 +62,15 @@ internal fun SunkenField(
     onValueChange: (String) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
-    leading: (@Composable () -> Unit)? = null,
 ) {
-    Row(
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        leading?.invoke()
-        TextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier.weight(1f),
-            placeholder = placeholder,
-            name = placeholder,
-            compact = true,
-        )
-    }
+        placeholder = placeholder,
+        name = placeholder,
+        compact = true,
+    )
 }
 
 @Composable
@@ -193,7 +184,7 @@ private fun BookRow(
             value = override.orEmpty(),
             onValueChange = onEdit,
             placeholder = fileName ?: englishName,
-            modifier = Modifier.weight(FIELD_WEIGHT).height(28.dp),
+            modifier = Modifier.weight(FIELD_WEIGHT),
         )
         if (overridden) {
             TooltipIconButton(
