@@ -322,7 +322,7 @@ private fun NumberArrow(icon: DrawableResource, contentDescription: String, enab
     ) {
         FieldGlyph(
             painterResource(icon),
-            if (enabled) colors.onSurfaceVariant else colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT),
+            if (enabled) colors.onSurfaceVariant else colors.onDisabled,
             NumberFieldDefaults.Arrow,
         )
     }

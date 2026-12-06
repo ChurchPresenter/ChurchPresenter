@@ -154,7 +154,7 @@ internal fun segmentShare(available: Int, gap: Int, widths: List<Int>): Int? {
 }
 
 internal fun ThemeColors.trackColor(enabled: Boolean): Color =
-    if (enabled) secondaryContainer else onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER)
+    if (enabled) secondaryContainer else disabledContainer
 
 internal fun ThemeColors.segmentColors(selected: Boolean, state: ButtonState): ButtonColors {
     val container = if (selected) primary else Color.Transparent
@@ -166,9 +166,14 @@ internal fun ThemeColors.segmentColors(selected: Boolean, state: ButtonState): B
         ButtonState.Hovered -> ButtonColors(layer(StateAlpha.HOVER), active, null)
         ButtonState.Pressed -> ButtonColors(layer(StateAlpha.PRESSED), active, null)
         ButtonState.Focused -> ButtonColors(container, content, primary.copy(alpha = StateAlpha.FOCUS_RING))
+        // On the disabled track, the chosen segment is a step off it so the choice still shows.
         ButtonState.Disabled -> ButtonColors(
-            if (selected) onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER) else Color.Transparent,
-            onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT),
+            if (selected) {
+                onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER).compositeOver(disabledContainer)
+            } else {
+                Color.Transparent
+            },
+            onDisabled,
             null,
         )
     }

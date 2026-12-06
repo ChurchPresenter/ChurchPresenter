@@ -69,11 +69,16 @@ internal fun ThemeColors.fieldColors(state: FieldState, error: Boolean): FieldCo
             onSurfaceFaint,
             Color.Transparent,
         )
-        FieldState.Disabled -> {
-            val ink = onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
-            val edge = onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER)
-            FieldColors(surfaceVariant, edge, null, ink, ink, ink, Color.Transparent)
-        }
+        // The theme's solid disabled pair, as a disabled button has; the faint edge keeps its shape.
+        FieldState.Disabled -> FieldColors(
+            disabledContainer,
+            onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER),
+            null,
+            onDisabled,
+            onDisabled,
+            onDisabled,
+            Color.Transparent,
+        )
     }
 }
 
