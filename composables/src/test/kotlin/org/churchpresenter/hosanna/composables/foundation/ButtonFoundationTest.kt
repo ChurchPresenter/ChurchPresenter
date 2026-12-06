@@ -44,6 +44,9 @@ class ButtonFoundationTest {
             (ButtonHierarchy.Primary to ButtonIntent.Warning) to (c.tertiary to c.onTertiary),
             (ButtonHierarchy.Secondary to ButtonIntent.Warning) to (c.tertiaryContainer to c.onTertiaryContainer),
             (ButtonHierarchy.Tertiary to ButtonIntent.Warning) to (Color.Transparent to c.tertiary),
+            (ButtonHierarchy.Primary to ButtonIntent.Subtle) to (c.surfaceVariant to c.onSurfaceVariant),
+            (ButtonHierarchy.Secondary to ButtonIntent.Subtle) to (c.surfaceContainerHigh to c.onSurfaceVariant),
+            (ButtonHierarchy.Tertiary to ButtonIntent.Subtle) to (Color.Transparent to c.onSurfaceVariant),
         )
         expected.forEach { (key, colors) ->
             assertEquals(colors, c.restColors(key.first, key.second), "$key")

@@ -25,6 +25,7 @@ class StandardButtonScreenshotTest {
         ButtonIntent.Neutral -> "Cancel"
         ButtonIntent.Success -> "Approve"
         ButtonIntent.Warning -> "Update"
+        ButtonIntent.Subtle -> "Back"
     }
 
     @Composable

@@ -88,6 +88,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> secondary to onSecondary
             ButtonIntent.Success -> success to onSuccess
             ButtonIntent.Warning -> tertiary to onTertiary
+            ButtonIntent.Subtle -> surfaceVariant to onSurfaceVariant
         }
         ButtonHierarchy.Secondary -> when (intent) {
             ButtonIntent.Default -> primaryContainer to onPrimaryContainer
@@ -95,6 +96,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> secondaryContainer to onSecondaryContainer
             ButtonIntent.Success -> successContainer to onSuccessContainer
             ButtonIntent.Warning -> tertiaryContainer to onTertiaryContainer
+            ButtonIntent.Subtle -> surfaceContainerHigh to onSurfaceVariant
         }
         ButtonHierarchy.Tertiary -> when (intent) {
             ButtonIntent.Default -> Color.Transparent to primary
@@ -102,6 +104,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> Color.Transparent to secondary
             ButtonIntent.Success -> Color.Transparent to success
             ButtonIntent.Warning -> Color.Transparent to tertiary
+            ButtonIntent.Subtle -> Color.Transparent to onSurfaceVariant
         }
     }
 

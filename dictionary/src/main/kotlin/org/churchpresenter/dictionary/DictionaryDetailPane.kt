@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
@@ -209,7 +210,8 @@ private fun DictionaryDetailActionRow(
                 contentDescription = backStr,
                 onClick = onGoBack,
                 enabled = canGoBack,
-                intent = ButtonIntent.Neutral,
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Subtle,
             )
         }
         Tooltip(text = forwardStr) {
@@ -218,15 +220,17 @@ private fun DictionaryDetailActionRow(
                 contentDescription = forwardStr,
                 onClick = onGoForward,
                 enabled = canGoForward,
-                intent = ButtonIntent.Neutral,
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Subtle,
             )
         }
         Tooltip(text = switchLangStr) {
             StandardButton(
                 text = if (dictLanguage == "en") "EN" else "RU",
                 onClick = onToggleDictLanguage,
-                hierarchy = ButtonHierarchy.Secondary,
-                intent = ButtonIntent.Neutral,
+                // A minimum of its own keeps the button to its two letters, as before.
+                modifier = Modifier.widthIn(min = 1.dp),
+                intent = ButtonIntent.Subtle,
             )
         }
         if (onAddToSchedule != null) {
