@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Шіркеу қызметкерлері</string>
     <string name="calendar_export_staff_sub">Жол уақыттары, ұзақтықтар, белгілер және қызметке дейінгі әрі кейінгі тармақтар бар толық қызмет реті</string>
     <string name="calendar_export_choose">Қай көшірмені экспорттау керектігін таңдаңыз</string>
+    <string name="calendar_color_pick">Түс таңдау</string>
+    <string name="calendar_color_none">Жоқ</string>
+    <string name="calendar_color_opacity">Мөлдірлік</string>
+    <string name="calendar_color_swatches">Бөлім түстері</string>
+    <string name="calendar_color_recent">Соңғылар</string>
+    <string name="calendar_color_invalid">Жарамсыз түс</string>
 </resources>

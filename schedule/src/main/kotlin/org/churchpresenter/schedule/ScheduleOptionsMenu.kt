@@ -1,5 +1,8 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.strings.generated.resources.add_label
@@ -58,8 +61,6 @@ import org.churchpresenter.strings.generated.resources.tooltip_undo_unbound
 import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
 import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
 import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
-import org.churchpresenter.sharedui.composables.ToolbarKey
-import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
 import androidx.compose.ui.semantics.Role
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
@@ -109,18 +110,18 @@ internal fun ScheduleOptionsButton(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        // Styled as the tab-visibility button in `MainDesktop`, not as the toolbar strip's icons:
-        // both open a toggle menu of panel-level options, so they read as the same
-        // control -- a panel toggle, raised with an accent dot while its menu is open.
-        ToolbarKey(
-            painter = rememberVectorPainter(Icons.Default.Tune),
-            text = stringResource(Res.string.tooltip_schedule_options),
-            onClick = { expanded = true },
-            modifier = Modifier.testTag(ScheduleToolbarTags.OPTIONS),
-            style = ToolbarKeyStyle.PANEL_TOGGLE,
-            open = expanded,
-            buttonSize = 36.dp,
-        )
+        // Styled as the tab-visibility button in `MainDesktop`: both open a toggle menu of panel-level
+        // options, so they read as the same control, lit in the accent while its menu is open.
+        val optionsName = stringResource(Res.string.tooltip_schedule_options)
+        Tooltip(text = optionsName) {
+            FlatIconButton(
+                icon = rememberVectorPainter(Icons.Default.Tune),
+                contentDescription = optionsName,
+                onClick = { expanded = true },
+                modifier = Modifier.testTag(ScheduleToolbarTags.OPTIONS),
+                tone = if (expanded) IconTone.Accent else IconTone.Plain,
+            )
+        }
         ContextMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },

@@ -2,6 +2,11 @@
 
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
@@ -147,4 +152,37 @@ class TextFieldTest {
         setContent { HosannaSurface { TextField("Shown", {}, Modifier.width(240.dp), readOnly = true) } }
         onNodeWithText("Shown").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.InsertTextAtCursor))
     }
+
+    @Test
+    fun `an editor that fills its height lays out where a row asks for its natural height`() = runComposeUiTest {
+        val long = (1..40).joinToString("\n") { "Line $it" }
+        setContent {
+            HosannaSurface {
+                Row(Modifier.width(240.dp).height(IntrinsicSize.Min)) {
+                    TextField(long, {}, Modifier.height(120.dp).testTag(EDITOR), multiline = true, fillHeight = true)
+                }
+            }
+        }
+        onNodeWithTag(EDITOR).assertHeightIsEqualTo(120.dp)
+    }
+
+    @Test
+    fun `an editor that fills its height scrolls inside a fixed size`() = runComposeUiTest {
+        val long = (1..40).joinToString("\n") { "Line $it" }
+        setContent {
+            HosannaSurface {
+                TextField(
+                    long,
+                    {},
+                    Modifier.width(240.dp).height(120.dp).testTag(EDITOR),
+                    multiline = true,
+                    fillHeight = true,
+                )
+            }
+        }
+        onNodeWithTag(EDITOR).assertHeightIsEqualTo(120.dp)
+        onNodeWithText("Line 1", substring = true).assertExists()
+    }
 }
+
+private const val EDITOR = "editor"

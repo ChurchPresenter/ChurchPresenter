@@ -1,5 +1,14 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import androidx.compose.foundation.layout.size
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.layout.Box
@@ -15,13 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -47,8 +54,6 @@ import org.churchpresenter.strings.generated.resources.tooltip_schedule_zoom_in
 import org.churchpresenter.strings.generated.resources.tooltip_schedule_zoom_out
 import org.churchpresenter.strings.generated.resources.tooltip_undo
 import org.churchpresenter.strings.generated.resources.tooltip_undo_unbound
-import org.churchpresenter.sharedui.composables.ToolbarKey
-import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
@@ -78,15 +83,11 @@ internal fun ScheduleZoomPill(
             .padding(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ToolbarButton(
-            painter = painterResource(IconRes.drawable.ic_remove),
-            text = stringResource(Res.string.tooltip_schedule_zoom_out),
-            onClick = onZoomOut,
-            enabled = canZoomOut,
-            buttonSize = 24.dp,
-            iconSize = 13.dp,
-            style = ToolbarKeyStyle.RAISED,
-            tint = AppTheme.colors.onSurface,
+        ZoomButton(
+            painterResource(IconRes.drawable.ic_remove),
+            stringResource(Res.string.tooltip_schedule_zoom_out),
+            onZoomOut,
+            canZoomOut,
         )
         val compactName = stringResource(Res.string.schedule_density_compact)
         val normalName = stringResource(Res.string.schedule_density_normal)
@@ -121,15 +122,11 @@ internal fun ScheduleZoomPill(
                 softWrap = false
             )
         }
-        ToolbarButton(
-            painter = painterResource(IconRes.drawable.ic_add),
-            text = stringResource(Res.string.tooltip_schedule_zoom_in),
-            onClick = onZoomIn,
-            enabled = canZoomIn,
-            buttonSize = 24.dp,
-            iconSize = 13.dp,
-            style = ToolbarKeyStyle.RAISED,
-            tint = AppTheme.colors.onSurface,
+        ZoomButton(
+            painterResource(IconRes.drawable.ic_add),
+            stringResource(Res.string.tooltip_schedule_zoom_in),
+            onZoomIn,
+            canZoomIn,
         )
     }
 }
@@ -148,7 +145,7 @@ internal fun ScheduleFileButtons(
     if (ScheduleToolbarButton.NEW.shownIn(hiddenButtons)) {
         ToolbarButton(
             painterResource(IconRes.drawable.ic_add), stringResource(Res.string.tooltip_new_schedule), onNewSchedule,
-            buttonSize = size.buttonSize, iconSize = size.iconSize,
+            size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_NEW),
         )
     }
@@ -157,14 +154,14 @@ internal fun ScheduleFileButtons(
             painterResource(IconRes.drawable.ic_folder),
             stringResource(Res.string.tooltip_open_schedule),
             onOpenSchedule,
-            buttonSize = size.buttonSize, iconSize = size.iconSize,
+            size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_OPEN),
         )
     }
     if (ScheduleToolbarButton.SAVE.shownIn(hiddenButtons)) {
         ToolbarButton(
             painterResource(IconRes.drawable.ic_save), stringResource(Res.string.tooltip_save_schedule), onSaveSchedule,
-            buttonSize = size.buttonSize, iconSize = size.iconSize,
+            size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_SAVE),
         )
     }
@@ -174,9 +171,8 @@ internal fun ScheduleFileButtons(
             text = stringResource(Res.string.menu_clear_schedule),
             onClick = onClearSchedule,
             enabled = canClear,
-            tint = AppTheme.colors.error,
-            buttonSize = size.buttonSize,
-            iconSize = size.iconSize,
+            tone = IconTone.Critical,
+            size = size,
         )
     }
 }
@@ -203,8 +199,7 @@ internal fun ScheduleHistoryButtons(
                 onClick = onUndo,
                 modifier = Modifier.testTag(ScheduleToolbarTags.UNDO),
                 enabled = canUndo,
-                buttonSize = size.buttonSize,
-                iconSize = size.iconSize,
+                size = size,
             )
         }
         if (ScheduleToolbarButton.REDO.shownIn(hiddenButtons)) {
@@ -215,8 +210,7 @@ internal fun ScheduleHistoryButtons(
                 onClick = onRedo,
                 modifier = Modifier.testTag(ScheduleToolbarTags.REDO),
                 enabled = canRedo,
-                buttonSize = size.buttonSize,
-                iconSize = size.iconSize,
+                size = size,
             )
         }
     }
@@ -234,7 +228,7 @@ internal fun SchedulePlanningButtons(
     if (ScheduleToolbarButton.ADD_LABEL.shownIn(hiddenButtons)) {
         ToolbarButton(
             painterResource(IconRes.drawable.ic_label), stringResource(Res.string.add_label), onAddLabel,
-            buttonSize = size.buttonSize, iconSize = size.iconSize,
+            size = size,
         )
     }
     if (ScheduleToolbarButton.PLANNING_CENTER.shownIn(hiddenButtons)) {
@@ -242,8 +236,7 @@ internal fun SchedulePlanningButtons(
             painter = rememberVectorPainter(Icons.Default.CloudDownload),
             text = stringResource(Res.string.planning_center_import_title),
             onClick = onImportPlanningCenter,
-            buttonSize = size.buttonSize,
-            iconSize = size.iconSize,
+            size = size,
             modifier = Modifier.guideTarget(GuideTargets.PLANNING_CENTER_IMPORT),
         )
     }
@@ -252,8 +245,7 @@ internal fun SchedulePlanningButtons(
             painter = rememberVectorPainter(Icons.Default.CalendarMonth),
             text = stringResource(Res.string.open_calendar_manager),
             onClick = onOpenCalendar,
-            buttonSize = size.buttonSize,
-            iconSize = size.iconSize,
+            size = size,
         )
     }
 }
@@ -266,20 +258,40 @@ private fun ToolbarButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    buttonSize: Dp = 26.dp,
-    iconSize: Dp = 14.dp,
-    tint: Color = AppTheme.colors.onSurfaceVariant,
-    style: ToolbarKeyStyle = ToolbarKeyStyle.FLAT,
+    size: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
+    tone: IconTone = IconTone.Quiet,
 ) {
-    ToolbarKey(
-        painter = painter,
-        text = text,
-        onClick = onClick,
-        modifier = modifier,
-        style = style,
-        enabled = enabled,
-        buttonSize = buttonSize,
-        iconSize = iconSize,
-        tint = tint,
-    )
+    val flat = when (size) {
+        ScheduleToolbarIconSize.SMALL -> FlatIconButtonSize.Compact
+        ScheduleToolbarIconSize.MEDIUM -> FlatIconButtonSize.Row
+        ScheduleToolbarIconSize.LARGE -> FlatIconButtonSize.Toolbar
+    }
+    Tooltip(text = text) {
+        FlatIconButton(
+            icon = painter,
+            contentDescription = text,
+            onClick = onClick,
+            // The kit's largest flat key is a step under Large's, so Large keeps its own side.
+            modifier = modifier.size(size.buttonSize),
+            size = flat,
+            tone = tone,
+            enabled = enabled,
+        )
+    }
+}
+
+/** The zoom pill's `-` and `+`: small raised keys in the sunken pill. */
+@Composable
+private fun ZoomButton(painter: Painter, text: String, onClick: () -> Unit, enabled: Boolean) {
+    Tooltip(text = text) {
+        IconButton(
+            icon = painter,
+            contentDescription = text,
+            onClick = onClick,
+            size = IconButtonSize.Compact,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Subtle,
+            enabled = enabled,
+        )
+    }
 }

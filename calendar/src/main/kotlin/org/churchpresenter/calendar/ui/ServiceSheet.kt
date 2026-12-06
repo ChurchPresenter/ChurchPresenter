@@ -1,7 +1,7 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.field.Menu
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -55,8 +54,6 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -143,7 +140,7 @@ fun ServiceSheet(
                         text = stringResource(Res.string.calendar_delete),
                         onClick = { onDelete(form.wholeSeries) },
                         hierarchy = ButtonHierarchy.Secondary,
-                        intent = ButtonIntent.Neutral,
+                        intent = ButtonIntent.Critical,
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -321,29 +318,29 @@ private fun DateField(
     var month by remember(date) { mutableStateOf(YearMonth.from(date)) }
     val scheme = AppTheme.colors
     Box {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(DATE_FIELD_HEIGHT)
-                .clip(AppTheme.shapes.tile)
-                .sunken(AppTheme.shapes.tile, elevationPalette())
-                .clickable { open = true }
-                .padding(horizontal = 10.dp),
+        DropdownTrigger(
+            expanded = open,
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth(),
+            name = stringResource(Res.string.calendar_service_date),
         ) {
-            Icon(
-                Icons.Filled.CalendarMonth,
-                contentDescription = null,
-                tint = scheme.onSurfaceVariant,
-                modifier = Modifier.size(14.dp),
-            )
-            Text(
-                text = fullDate(date),
-                style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                color = scheme.onSurface,
-                maxLines = 1,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    Icons.Filled.CalendarMonth,
+                    contentDescription = null,
+                    tint = scheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = fullDate(date),
+                    style = AppTheme.typography.body,
+                    color = scheme.onSurface,
+                    maxLines = 1,
+                )
+            }
         }
         Menu(
             expanded = open,
@@ -370,7 +367,6 @@ private fun DateField(
 private fun fullDate(date: LocalDate): String =
     date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(Locale.getDefault()))
 
-private val DATE_FIELD_HEIGHT = 30.dp
 private val DATE_PICKER_WIDTH = 280.dp
 private val DATE_PICKER_HEIGHT = 300.dp
 

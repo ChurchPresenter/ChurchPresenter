@@ -1,5 +1,10 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.theme.AppTheme
@@ -48,7 +53,6 @@ import org.churchpresenter.strings.generated.resources.song_alias
 import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_tempo
 import org.churchpresenter.strings.generated.resources.tune
-import org.churchpresenter.strings.generated.resources.unit_bpm
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
@@ -171,17 +175,24 @@ private fun EditSongDetailsRow(state: EditSongState, tuning: EditSongTuning?) {
             modifier = Modifier.guideTarget(GuideTargets.SONG_TUNE),
         )
         if (tuning != null) {
-            FieldCard(
+            val capoLabel = stringResource(Res.string.song_capo)
+            NumberField(
+                value = tuning.capo.toDoubleOrNull() ?: 0.0,
+                onValueChange = { tuning.editCapo(tuningText(it)) },
+                // Written out: Wick's catalog reads a tagged control's label from its own call.
                 label = stringResource(Res.string.song_capo),
-                value = tuning.capo,
-                onValueChange = { tuning.editCapo(it) },
-                weight = 0.55f,
-                modifier = Modifier.guideTarget(GuideTargets.SONG_CAPO),
+                range = NumberRange(0.0, MAX_CAPO.toDouble()),
+                actions = stepActions(capoLabel),
+                modifier = Modifier.weight(CAPO_WEIGHT).guideTarget(GuideTargets.SONG_CAPO),
             )
-            TempoCard(
-                bpm = tuning.bpm,
-                onBpmChange = { tuning.editBpm(it) },
-                weight = 0.9f,
+            val tempoLabel = stringResource(Res.string.song_tempo)
+            NumberField(
+                value = tuning.bpm.toDoubleOrNull() ?: 0.0,
+                onValueChange = { tuning.editBpm(tuningText(it)) },
+                label = stringResource(Res.string.song_tempo),
+                range = NumberRange(0.0, MAX_BPM.toDouble()),
+                actions = stepActions(tempoLabel),
+                modifier = Modifier.weight(TEMPO_WEIGHT).guideTarget(GuideTargets.SONG_TEMPO),
             )
         }
     }
@@ -325,14 +336,16 @@ private fun RowScope.SongbookCard(
     }
 }
 
-/** Tempo: the number the stage monitor's metronome flashes at. */
+/** Capo's and Tempo's shares of the metadata row, as their cards had. */
+private const val CAPO_WEIGHT = 0.8f
+private const val TEMPO_WEIGHT = 0.9f
+
+/** A tuning number as the edit buffer holds it: blank for 0, which is the off value. */
+private fun tuningText(value: Double): String = value.toInt().takeIf { it > 0 }?.toString().orEmpty()
+
+/** The arrows' screen-reader names: `Increase Capo`. */
 @Composable
-private fun RowScope.TempoCard(bpm: String, onBpmChange: (String) -> Unit, weight: Float) {
-    TextField(
-        value = bpm,
-        onValueChange = onBpmChange,
-        modifier = Modifier.weight(weight).guideTarget(GuideTargets.SONG_TEMPO),
-        label = stringResource(Res.string.song_tempo),
-        suffix = stringResource(Res.string.unit_bpm),
-    )
-}
+private fun stepActions(label: String) = NumberFieldActions(
+    increase = stringResource(Res.string.timer_step_increase, label),
+    decrease = stringResource(Res.string.timer_step_decrease, label),
+)

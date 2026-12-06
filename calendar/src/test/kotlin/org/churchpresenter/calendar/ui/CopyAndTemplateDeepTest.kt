@@ -88,16 +88,17 @@ class CopyAndTemplateDeepTest {
      * the same `onChange`.
      */
     @Test
-    fun `a typed count is pulled back to the most a copy may repeat`() =
+    fun `a typed count is the number of copies made`() =
         withCalendar(documentWith(service())) { folder ->
             openCopy()
             sheetButton("Weekly", anchor = "Paste on")
 
-            typeIntoLastField("9")
+            clearLastField()
+            typeIntoLastField("12")
 
-            assertTrue(shows("52"), "a year of weeks, said before anything is created")
+            assertTrue(shows("Creates 12 services"), "said before anything is created")
             clickLast("Create")
-            assertEquals(53, stored(folder).services.size, "52 copies, plus the one copied from")
+            assertEquals(13, stored(folder).services.size, "12 copies, plus the one copied from")
         }
 
     @Test

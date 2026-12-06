@@ -1,16 +1,24 @@
 package org.churchpresenter.canvas
 
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.Icons
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 
-import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.SavePresetButton
-import org.churchpresenter.sharedui.composables.GoLiveButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -222,24 +230,40 @@ private fun CanvasTabScope.CanvasSceneActions(currentScene: Scene) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onSavePreset != null) {
-            SavePresetButton(
-                onClick = { onSavePreset(currentScene.id, currentScene.name) },
-                tooltipText = stringResource(Res.string.save_preset)
+            val saveName = stringResource(Res.string.save_preset)
+            Tooltip(text = saveName) {
+                IconButton(
+                    icon = Icons.Filled.BookmarkAdd,
+                    contentDescription = saveName,
+                    onClick = { onSavePreset(currentScene.id, currentScene.name) },
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Warning,
+                )
+            }
+        }
+        val addName = stringResource(Res.string.add_to_schedule)
+        Tooltip(text = addName) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                // Written out: Wick's catalog reads a tagged control's label from its own call.
+                contentDescription = stringResource(Res.string.add_to_schedule),
+                onClick = { onAddToSchedule(currentScene.id, currentScene.name) },
+                modifier = Modifier.guideTarget(GuideTargets.CANVAS_ADD_TO_SCHEDULE),
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
             )
         }
-        // Add to Schedule
-        AddToScheduleButton(
-            onClick = { onAddToSchedule(currentScene.id, currentScene.name) },
-            tooltipText = stringResource(Res.string.add_to_schedule),
-            modifier = Modifier.guideTarget(GuideTargets.CANVAS_ADD_TO_SCHEDULE),
-        )
-
-        // Go Live
-        GoLiveButton(
-            onClick = { goLive(currentScene) },
-            tooltipText = stringResource(Res.string.go_live),
-            showsShortcut = true,
-        )
+        // Go Live stays last, as on every tab.
+        val goLiveName = stringResource(Res.string.go_live)
+        val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
+        Tooltip(text = goLiveName, shortcut = goLiveKey) {
+            IconButton(
+                icon = Icons.Default.Tv,
+                contentDescription = goLiveName,
+                onClick = { goLive(currentScene) },
+                hierarchy = ButtonHierarchy.Primary,
+            )
+        }
     }
 }
 

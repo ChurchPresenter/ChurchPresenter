@@ -1,5 +1,14 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.graphics.Brush
@@ -93,7 +102,8 @@ internal fun showClear(clearable: Boolean, value: String, editable: Boolean, act
  * @param visualTransformation changes how the text is drawn, such as hiding a password.
  * @param trailing an optional control after the text, such as a copy or show button.
  * @param textStyle the text's style in place of the body style, such as the theme's `code` for an editor.
- * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor.
+ * @param fillHeight makes a multiline field take all the height [modifier] gives it, for an editor; its
+ *   text then scrolls inside the field, with a scrollbar once it is longer than the field.
  * @param name the field's name for screen readers, for a field with no visible [label].
  * @param compact the shorter field with narrower sides, for a value edited inside a dense row; a multiline
  * one starts a line tall and grows.
@@ -242,20 +252,28 @@ internal fun TextFieldFrame(
     )
     Column(modifier) {
         val area = if (look.fillHeight) Modifier.weight(1f) else Modifier
-        Box(area.fillMaxWidth().hoverable(interactionSource, look.enabled)) {
-            val fieldModifier = look.inputModifier
-                .fillMaxWidth()
-                .then(look.name?.let { name -> Modifier.semantics { contentDescription = name } } ?: Modifier)
-                .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)
-                .background(container, shape)
-                .then(
-                    if (look.readOnly) {
-                        Modifier.dashedBorder(border, FieldDefaults.Border, AppRadius.M)
-                    } else {
-                        Modifier.border(FieldDefaults.Border, border, shape)
-                    },
-                )
-                .then(fieldSizing(look))
+        val frame = Modifier
+            .then(colors.ring?.let { Modifier.focusRing(it, AppRadius.M) } ?: Modifier)
+            .background(container, shape)
+            .then(
+                if (look.readOnly) {
+                    Modifier.dashedBorder(border, FieldDefaults.Border, AppRadius.M)
+                } else {
+                    Modifier.border(FieldDefaults.Border, border, shape)
+                },
+            )
+        val named = look.name?.let { name -> Modifier.semantics { contentDescription = name } } ?: Modifier
+        // An editor that fills its height scrolls its text inside the frame, with a scrollbar, rather
+        // than the frame growing: the frame goes on the box and the text scrolls within it.
+        val scrolls = look.fillHeight && multiline
+        val scroll = rememberScrollState()
+        val boxModifier = area.fillMaxWidth().hoverable(interactionSource, look.enabled)
+        Box(if (scrolls) boxModifier.then(frame).fillMaxHeight() else boxModifier) {
+            val fieldModifier = if (scrolls) {
+                look.inputModifier.fillMaxSize().then(named).verticalScroll(scroll).then(fieldSizing(look))
+            } else {
+                look.inputModifier.fillMaxWidth().then(named).then(frame).then(fieldSizing(look))
+            }
             editor(
                 fieldModifier,
                 (look.textStyle ?: typography.body).copy(color = colors.value),
@@ -293,6 +311,7 @@ internal fun TextFieldFrame(
                     if (clear) Spacer(Modifier.width(FieldDefaults.ClearCircle))
                 }
             }
+            if (scrolls) FieldScrollbar(scroll)
             if (clear) {
                 ClearButton(
                     contentDescription = look.clearContentDescription.orEmpty(),
@@ -309,6 +328,26 @@ internal fun TextFieldFrame(
         }
         Supporting(text, look.helper, look.error, look.maxLength, look.enabled)
     }
+}
+
+/** The scrollbar of an editor that scrolls inside its frame, shown once its text is longer than it. */
+@Composable
+private fun BoxScope.FieldScrollbar(scroll: ScrollState) {
+    if (scroll.maxValue == 0) return
+    VerticalScrollbar(
+        adapter = rememberScrollbarAdapter(scroll),
+        modifier = Modifier.align(Alignment.CenterEnd)
+            // Asked for its size with no height to fill -- a row measuring its natural height -- the
+            // bar takes none: the platform scrollbar would report an endless one and fail the layout.
+            .layout { measurable, constraints ->
+                if (!constraints.hasBoundedHeight) return@layout layout(0, 0) {}
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            }
+            .fillMaxHeight()
+            .padding(FieldDefaults.ScrollbarInset),
+        style = menuScrollbarStyle(),
+    )
 }
 
 @Composable

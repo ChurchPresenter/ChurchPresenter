@@ -115,13 +115,6 @@ fun CalendarApp(
     songFolder: File?,
     host: CalendarHost = CalendarHost(),
     /**
-     * The color picker a section's swatch opens, supplied by whoever hosts this window.
-     *
-     * Inside ChurchPresenter that is the app's own `ColorPickerDialog`, the same one every other
-     * color in the app is chosen with. Absent, the settings dialog falls back to its swatch row.
-     */
-    colorPicker: (@Composable (ColorPickerRequest) -> Unit)? = null,
-    /**
      * The song editor a result row's pencil opens, supplied by whoever hosts this window.
      *
      * Inside ChurchPresenter that is the app's own Edit Song dialog — the same one the Songs tab
@@ -260,7 +253,6 @@ fun CalendarApp(
             state = state,
             host = host,
             dialogs = dialogs,
-            colorPicker = colorPicker,
             songEditor = songEditor,
             onLoaded = { onClose?.invoke() },
             today = today,

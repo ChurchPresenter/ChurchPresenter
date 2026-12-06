@@ -283,7 +283,7 @@ private fun NumberFields(
             initialText = photos,
             range = SmugMugPlaylist.PHOTO_COUNTS,
             onValueChange = onPhotos,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(SHORT_LABEL_WEIGHT),
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.signage_smugmug_seconds),
@@ -297,7 +297,8 @@ private fun NumberFields(
             initialText = hours,
             range = SmugMugPlaylist.REFRESH_HOURS,
             onValueChange = onHours,
-            modifier = Modifier.weight(1f),
+            // Its label is the longest of the three; the extra share keeps it on one line.
+            modifier = Modifier.weight(LONG_LABEL_WEIGHT),
         )
     }
 }
@@ -394,5 +395,7 @@ internal const val SMUGMUG_NAME_TAG = "signage-smugmug-name"
 internal const val SMUGMUG_LOOKUP_TAG = "signage-smugmug-lookup"
 private const val UNAUTHORIZED = 401
 private const val NOT_FOUND = 404
-private val DIALOG_WIDTH = 520.dp
+private val DIALOG_WIDTH = 640.dp
+private const val SHORT_LABEL_WEIGHT = 0.7f
+private const val LONG_LABEL_WEIGHT = 1.5f
 private val GALLERIES_HEIGHT = 220.dp

@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Tim gereja</string>
     <string name="calendar_export_staff_sub">Susunan acara lengkap dengan waktu per baris, durasi, penanda, serta item sebelum dan sesudah ibadah</string>
     <string name="calendar_export_choose">Pilih salinan yang akan diekspor</string>
+    <string name="calendar_color_pick">Pilih Warna</string>
+    <string name="calendar_color_none">Tidak ada</string>
+    <string name="calendar_color_opacity">Opasitas</string>
+    <string name="calendar_color_swatches">Warna bagian</string>
+    <string name="calendar_color_recent">Terbaru</string>
+    <string name="calendar_color_invalid">Warna tidak valid</string>
 </resources>
