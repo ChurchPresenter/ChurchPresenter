@@ -1,5 +1,10 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
@@ -130,22 +135,31 @@ internal fun BookList(
     val (oldTestament, newTestament) = ids.partition { it <= OLD_TESTAMENT_BOOKS }
     val oldTitle = stringResource(Res.string.book_names_old_testament)
     val newTitle = stringResource(Res.string.book_names_new_testament)
-    LazyColumn(modifier = modifier.fillMaxWidth().padding(horizontal = 18.dp)) {
-        listOf(oldTitle to oldTestament, newTitle to newTestament).forEach { (title, books) ->
-            if (books.isNotEmpty()) {
-                item(key = title) { ColumnCaption(title, Modifier.padding(start = 8.dp, top = 10.dp, bottom = 4.dp)) }
-                items(books, key = { it }) { id ->
-                    BookRow(
-                        id = id,
-                        fileName = fileNames[id],
-                        englishName = titles.englishOf(id),
-                        localizedName = titles.localizedOf(id),
-                        override = draft[id],
-                        onEdit = { typed -> onEdit(id, typed) },
-                    )
+    val listState = rememberLazyListState()
+    Box(modifier.fillMaxWidth()) {
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
+            listOf(oldTitle to oldTestament, newTitle to newTestament).forEach { (title, books) ->
+                if (books.isNotEmpty()) {
+                    item(key = title) {
+                        ColumnCaption(title, Modifier.padding(start = 8.dp, top = 10.dp, bottom = 4.dp))
+                    }
+                    items(books, key = { it }) { id ->
+                        BookRow(
+                            id = id,
+                            fileName = fileNames[id],
+                            englishName = titles.englishOf(id),
+                            localizedName = titles.localizedOf(id),
+                            override = draft[id],
+                            onEdit = { typed -> onEdit(id, typed) },
+                        )
+                    }
                 }
             }
         }
+        VerticalScrollbar(
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 4.dp),
+            adapter = rememberScrollbarAdapter(listState),
+        )
     }
 }
 
