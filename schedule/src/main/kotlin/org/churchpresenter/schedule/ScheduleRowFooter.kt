@@ -1,5 +1,7 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -35,7 +37,6 @@ import org.churchpresenter.strings.generated.resources.schedule_note_placeholder
 import org.churchpresenter.strings.generated.resources.tooltip_note
 import org.churchpresenter.strings.generated.resources.tooltip_note_clear
 import org.churchpresenter.strings.generated.resources.tooltip_note_done
-import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
@@ -157,26 +158,31 @@ private fun ScheduleRowNoteEditor(
             multiline = true,
             compact = true,
         )
-        TooltipIconButton(
-            painter = painterResource(IconRes.drawable.ic_check),
-            text = stringResource(Res.string.tooltip_note_done),
-            onClick = {
-                onCommit(noteText)
-                onClose()
-            },
-            size = FlatIconButtonSize.Row,
-            tone = IconTone.Accent,
-        )
-        TooltipIconButton(
-            painter = painterResource(IconRes.drawable.ic_close),
-            text = stringResource(Res.string.tooltip_note_clear),
-            onClick = {
-                onNoteTextChange("")
-                onCommit("")
-            },
-            modifier = Modifier.padding(end = 4.dp),
-            size = FlatIconButtonSize.Row,
-            tone = IconTone.Critical,
-        )
+        val doneName = stringResource(Res.string.tooltip_note_done)
+        Tooltip(text = doneName) {
+            FlatIconButton(
+                icon = painterResource(IconRes.drawable.ic_check),
+                contentDescription = doneName,
+                onClick = {
+                    onCommit(noteText)
+                    onClose()
+                },
+                size = FlatIconButtonSize.Row,
+                tone = IconTone.Accent,
+            )
+        }
+        val clearName = stringResource(Res.string.tooltip_note_clear)
+        Tooltip(text = clearName, modifier = Modifier.padding(end = 4.dp)) {
+            FlatIconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = clearName,
+                onClick = {
+                    onNoteTextChange("")
+                    onCommit("")
+                },
+                size = FlatIconButtonSize.Row,
+                tone = IconTone.Critical,
+            )
+        }
     }
 }
