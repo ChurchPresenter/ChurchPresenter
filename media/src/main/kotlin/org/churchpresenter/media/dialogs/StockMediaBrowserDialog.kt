@@ -1,12 +1,17 @@
 package org.churchpresenter.media.dialogs
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.foundation.layout.BoxScope
+import org.churchpresenter.strings.generated.resources.save
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
 import org.churchpresenter.hosanna.composables.navigation.TabRow
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.IconButton
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -48,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.ImeAction
@@ -90,7 +94,6 @@ import org.churchpresenter.media.viewmodel.StockMediaViewModel
 import org.churchpresenter.media.viewmodel.StockSearchError
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.skia.Image as SkiaImage
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
@@ -197,6 +200,14 @@ internal fun StockMediaBrowserDialogContent(
     /** How the signup address is copied, for the same reason [openUrl] is a parameter. */
     copyText: (String) -> Unit = { SystemClipboard.copy(it) }
 ) {
+        // Typed keys are drafts until Save (or Enter), so a half-typed key never fires a search.
+        var pexelsDraft by remember(pexelsApiKey) { mutableStateOf(pexelsApiKey) }
+        var pixabayDraft by remember(pixabayApiKey) { mutableStateOf(pixabayApiKey) }
+        val unsaved = pexelsDraft.trim() != pexelsApiKey || pixabayDraft.trim() != pixabayApiKey
+        val saveKeys = {
+            if (pexelsDraft.trim() != pexelsApiKey) onPexelsApiKeyChange(pexelsDraft.trim())
+            if (pixabayDraft.trim() != pixabayApiKey) onPixabayApiKeyChange(pixabayDraft.trim())
+        }
         Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
             Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
                 Text(
@@ -222,7 +233,9 @@ internal fun StockMediaBrowserDialogContent(
                         StockSourcePane(
                             viewModel = pexelsViewModel,
                             apiKey = pexelsApiKey,
-                            onApiKeyChange = onPexelsApiKeyChange,
+                            draftKey = pexelsDraft,
+                            onDraftKeyChange = { pexelsDraft = it },
+                            onSaveKey = saveKeys,
                             keyLabel = stringResource(Res.string.stock_photo_pexels_key_label),
                             sourceLabel = stringResource(Res.string.stock_photo_source_pexels),
                             signupUrl = "https://www.pexels.com/api/",
@@ -235,7 +248,9 @@ internal fun StockMediaBrowserDialogContent(
                         StockSourcePane(
                             viewModel = pixabayViewModel,
                             apiKey = pixabayApiKey,
-                            onApiKeyChange = onPixabayApiKeyChange,
+                            draftKey = pixabayDraft,
+                            onDraftKeyChange = { pixabayDraft = it },
+                            onSaveKey = saveKeys,
                             keyLabel = stringResource(Res.string.stock_photo_pixabay_key_label),
                             sourceLabel = stringResource(Res.string.stock_photo_source_pixabay),
                             signupUrl = "https://pixabay.com/api/docs/",
@@ -250,11 +265,21 @@ internal fun StockMediaBrowserDialogContent(
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider()
                 Spacer(Modifier.height(12.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                ) {
                     StandardButton(
                         text = stringResource(Res.string.cancel),
                         onClick = onDismiss,
-                        hierarchy = ButtonHierarchy.Tertiary,
+                        hierarchy = ButtonHierarchy.Primary,
+                        intent = ButtonIntent.Critical,
+                    )
+                    StandardButton(
+                        text = stringResource(Res.string.save),
+                        onClick = saveKeys,
+                        hierarchy = ButtonHierarchy.Primary,
+                        enabled = unsaved,
                     )
                 }
             }
@@ -265,7 +290,9 @@ internal fun StockMediaBrowserDialogContent(
 private fun StockSourcePane(
     viewModel: StockMediaViewModel,
     apiKey: String,
-    onApiKeyChange: (String) -> Unit,
+    draftKey: String,
+    onDraftKeyChange: (String) -> Unit,
+    onSaveKey: () -> Unit,
     keyLabel: String,
     sourceLabel: String,
     signupUrl: String,
@@ -278,8 +305,9 @@ private fun StockSourcePane(
         ApiKeyField(
             modifier = Modifier.fillMaxWidth(HALF_WIDTH),
             label = keyLabel,
-            value = apiKey,
-            onValueChange = onApiKeyChange,
+            value = draftKey,
+            onValueChange = onDraftKeyChange,
+            onSave = onSaveKey,
             signupUrl = signupUrl,
             openUrl = openUrl,
             copyText = copyText,
@@ -328,46 +356,61 @@ private fun StockSourcePane(
                             color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
                         )
                     }
-                    else -> {
-                        LazyVerticalGrid(
-                            columns = GridCells.Adaptive(160.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            items(viewModel.items, key = { it.id }) { item ->
-                                StockMediaThumbnail(
-                                    item = item,
-                                    isDownloading = viewModel.downloadingId == item.id,
-                                    onDownload = {
-                                        viewModel.download(item, onMediaDownloaded)
-                                    }
-                                )
-                            }
-                            if (viewModel.hasMore) {
-                                item(span = { GridItemSpan(maxLineSpan) }) {
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth().padding(12.dp),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        if (viewModel.isLoading) {
-                                            ProgressSpinner(size = ProgressSpinnerSize.Inline)
-                                        } else {
-                                            StandardButton(
-                                                text = stringResource(Res.string.stock_photo_load_more),
-                                                onClick = { viewModel.loadMore(apiKey) },
-                                                hierarchy = ButtonHierarchy.Tertiary,
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                    else -> StockResultsGrid(
+                        viewModel = viewModel,
+                        onLoadMore = { viewModel.loadMore(apiKey) },
+                        onMediaDownloaded = onMediaDownloaded,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The results, a thumbnail per item, with Load more under them while the source has more. */
+@Composable
+private fun BoxScope.StockResultsGrid(
+    viewModel: StockMediaViewModel,
+    onLoadMore: () -> Unit,
+    onMediaDownloaded: (filePath: String) -> Unit,
+) {
+    val gridState = rememberLazyGridState()
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(160.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        state = gridState,
+        modifier = Modifier.fillMaxSize().padding(end = SCROLLBAR_ROOM),
+    ) {
+        items(viewModel.items, key = { it.id }) { item ->
+            StockMediaThumbnail(
+                item = item,
+                bitmap = viewModel.thumbnail(item.thumbnailUrl),
+                loadThumbnail = { viewModel.loadThumbnail(item.thumbnailUrl) },
+                isDownloading = viewModel.downloadingId == item.id,
+                onDownload = { viewModel.download(item, onMediaDownloaded) },
+            )
+        }
+        if (viewModel.hasMore) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Box(modifier = Modifier.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
+                    if (viewModel.isLoading) {
+                        ProgressSpinner(size = ProgressSpinnerSize.Inline)
+                    } else {
+                        StandardButton(
+                            text = stringResource(Res.string.stock_photo_load_more),
+                            onClick = onLoadMore,
+                            hierarchy = ButtonHierarchy.Tertiary,
+                        )
                     }
                 }
             }
         }
     }
+    VerticalScrollbar(
+        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+        adapter = rememberScrollbarAdapter(gridState),
+    )
 }
 
 /** Whatever the last search or download had to say for itself, in the pane's error colour. */
@@ -399,24 +442,12 @@ private fun StockPaneErrors(viewModel: StockMediaViewModel) {
 @Composable
 private fun StockMediaThumbnail(
     item: StockMediaClient.StockMediaItem,
+    bitmap: ImageBitmap?,
+    loadThumbnail: suspend () -> Unit,
     isDownloading: Boolean,
     onDownload: () -> Unit
 ) {
-    var bitmap by remember(item.id) { mutableStateOf<ImageBitmap?>(null) }
-    LaunchedEffect(item.id) {
-        val bytes = StockMediaClient.fetchThumbnailBytes(item.thumbnailUrl)
-        // Decoded off the event thread: several thumbnails arriving in one frame added up to a stall
-        // (CHURCH-PRESENTER-DESKTOP-1F7).
-        bitmap = bytes?.let {
-            withContext(Dispatchers.IO) {
-                try {
-                    SkiaImage.makeFromEncoded(it).toComposeImageBitmap()
-                } catch (_: Exception) {
-                    null
-                }
-            }
-        }
-    }
+    LaunchedEffect(item.thumbnailUrl) { loadThumbnail() }
 
     val downloadTooltip = stringResource(Res.string.stock_photo_browse_tooltip)
 
@@ -471,6 +502,7 @@ private fun ApiKeyField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
+    onSave: () -> Unit,
     signupUrl: String,
     openUrl: (String) -> Unit,
     copyText: (String) -> Unit,
@@ -485,7 +517,8 @@ private fun ApiKeyField(
             onValueChange = onValueChange,
             label = label,
             modifier = Modifier.weight(1f),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onSave() }),
             visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
             trailing = {
                 IconButton(
@@ -511,3 +544,5 @@ private fun ApiKeyField(
         CopyLinkIconButton(url = signupUrl, onCopy = copyText)
     }
 }
+
+private val SCROLLBAR_ROOM = 12.dp
