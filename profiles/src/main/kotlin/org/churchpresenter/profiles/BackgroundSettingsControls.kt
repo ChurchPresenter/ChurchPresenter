@@ -7,6 +7,7 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.sharedui.composables.HexColorField
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.selection.Slider
 import androidx.compose.foundation.background
@@ -44,17 +45,16 @@ import org.churchpresenter.strings.generated.resources.background_image_file
 import org.churchpresenter.strings.generated.resources.customize_background_opacity
 import org.churchpresenter.strings.generated.resources.customize_background_type
 import org.churchpresenter.strings.generated.resources.background_video_file
-import org.churchpresenter.strings.generated.resources.gradient_bottom_color
+import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.gradient_bottom_opacity
 import org.churchpresenter.strings.generated.resources.gradient_position
-import org.churchpresenter.strings.generated.resources.gradient_top_color
+import org.churchpresenter.strings.generated.resources.top
 import org.churchpresenter.strings.generated.resources.gradient_top_opacity
 import org.churchpresenter.strings.generated.resources.media_vlc_required
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
 import org.churchpresenter.strings.generated.resources.song_background_look
 import org.churchpresenter.strings.generated.resources.unit_px
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.media.composables.isVlcAvailable
@@ -292,7 +292,8 @@ private fun BackgroundColorSection(config: BackgroundConfig, onConfigChange: (Ba
 internal fun BackgroundColorPicker(caption: String, color: String, onColorChange: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         PanelCaption(caption)
-        ColorPickerField(
+        HexColorField(
+            label = "",
             color = color,
             onColorChange = onColorChange,
             modifier = Modifier.width(COLOR_FIELD_WIDTH)
@@ -324,14 +325,14 @@ internal fun BackgroundColorPicker(caption: String, color: String, onColorChange
 private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: (BackgroundConfig) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ColorPickerField(
-                label = stringResource(Res.string.gradient_top_color),
+            HexColorField(
+                label = stringResource(Res.string.top),
                 color = config.gradientTopColor,
                 onColorChange = { onConfigChange(config.copy(gradientTopColor = it)) },
                 modifier = Modifier.weight(1f)
             )
-            ColorPickerField(
-                label = stringResource(Res.string.gradient_bottom_color),
+            HexColorField(
+                label = stringResource(Res.string.bottom),
                 color = config.gradientBottomColor,
                 onColorChange = { onConfigChange(config.copy(gradientBottomColor = it)) },
                 modifier = Modifier.weight(1f)
@@ -443,5 +444,5 @@ private val ADJUSTABLE_TYPES = setOf(
 private const val BACKGROUND_DIM_MAX = 100
 private const val PERCENT = 100f
 private const val FRACTION_STEP = 0.01
-private val COLOR_FIELD_WIDTH = 150.dp
+private val COLOR_FIELD_WIDTH = 160.dp
 private val SWATCH_HEIGHT = 22.dp
