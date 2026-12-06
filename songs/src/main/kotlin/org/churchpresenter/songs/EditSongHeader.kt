@@ -337,7 +337,7 @@ private fun RowScope.SongbookCard(
 }
 
 /** Capo's and Tempo's shares of the metadata row, as their cards had. */
-private const val CAPO_WEIGHT = 0.55f
+private const val CAPO_WEIGHT = 0.8f
 private const val TEMPO_WEIGHT = 0.9f
 
 /** A tuning number as the edit buffer holds it: blank for 0, which is the off value. */
