@@ -2,6 +2,7 @@ package org.churchpresenter.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontFamily
 import kotlin.math.abs
@@ -200,6 +201,35 @@ class ThemeCustomizationTest {
         assertEquals(semanticColorsFor(colorSchemeFor(ThemeMode.DARK)).success, dark.success)
         val light = customSemanticColorsFor(ThemeCustomization(dark = false))
         assertEquals(semanticColorsFor(colorSchemeFor(ThemeMode.LIGHT)).warning, light.warning)
+    }
+
+    @Test
+    fun `any accent gives a disabled button quieter than every enabled one`() {
+        val failures = buildList {
+            for (dark in listOf(true, false)) for (pick in picks) {
+                val custom = ThemeCustomization(accent = pick, dark = dark)
+                val s = customColorScheme(custom)
+                val fill = customSemanticColorsFor(custom).disabledContainer.luminance()
+                val fills = listOf(
+                    s.primary, s.secondary, s.tertiary, s.error, s.primaryContainer, s.secondaryContainer,
+                    s.tertiaryContainer, s.errorContainer, s.surfaceVariant, s.surfaceContainerHigh,
+                )
+                val louder = fills.filter { if (dark) it.luminance() <= fill else it.luminance() >= fill }
+                if (louder.isNotEmpty()) add("dark=$dark pick=${hex(pick)}: ${louder.map(::hex)}")
+            }
+        }
+        if (failures.isNotEmpty()) fail(failures.joinToString("\n", prefix = "\n"))
+    }
+
+    @Test
+    fun `the custom disabled pair follows the recipe the presets were made with`() {
+        val light = customColorScheme(ThemeCustomization(dark = false))
+        val (lightFill, lightText) = disabledColors(light)
+        assertEquals(Color.White.copy(alpha = 0.55f).compositeOver(light.surface), lightFill)
+        assertEquals(light.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT).compositeOver(lightFill), lightText)
+        val dark = customColorScheme(ThemeCustomization(dark = true))
+        assertEquals(dark.onSurface.copy(alpha = 0.05f).compositeOver(dark.surface), disabledColors(dark).first)
+        assertEquals(lightFill, customSemanticColorsFor(ThemeCustomization(dark = false)).disabledContainer)
     }
 
     // ── Helpers ─────────────────────────────────────────────────────────────────

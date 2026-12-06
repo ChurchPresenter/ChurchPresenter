@@ -1,5 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.foundation.Image
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -57,6 +60,9 @@ internal fun LiveToolStrip(content: @Composable RowScope.() -> Unit) {
 }
 
 /** The hairline in the strip between the tools that open a dialog and the ones that act on air. */
+private val CHIP_SIZE = 26.dp
+private val CHIP_ICON_SIZE = 14.dp
+
 @Composable
 internal fun LiveToolDivider() {
     Box(
@@ -71,6 +77,7 @@ internal fun LiveToolDivider() {
 /**
  * One tool in the strip: its colored chip, and its name where there is room -- otherwise the name
  * is the tooltip. [onAir] reddens the chip while what it puts up is up; [selected] lights a toggle.
+ * Without [chip], the icon stands alone in the tool's color, with no box behind it.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -83,6 +90,7 @@ internal fun LiveToolButton(
     modifier: Modifier = Modifier,
     onAir: Boolean = false,
     selected: Boolean? = null,
+    chip: Boolean = true,
 ) {
     val showLabel = LocalLiveToolLabels.current
     val interaction = remember { MutableInteractionSource() }
@@ -112,7 +120,18 @@ internal fun LiveToolButton(
                 }
                 .padding(start = 6.dp, end = if (showLabel) 10.dp else 6.dp),
         ) {
-            LiveToolChip(tool, painter, onAir = onAir)
+            if (chip) {
+                LiveToolChip(tool, painter, onAir = onAir)
+            } else {
+                Box(Modifier.size(CHIP_SIZE), contentAlignment = Alignment.Center) {
+                    Image(
+                        painter,
+                        contentDescription = null,
+                        modifier = Modifier.size(CHIP_ICON_SIZE),
+                        colorFilter = ColorFilter.tint(tool.tint.icon),
+                    )
+                }
+            }
             if (showLabel) {
                 Text(
                     label,

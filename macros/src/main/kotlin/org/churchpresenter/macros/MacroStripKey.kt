@@ -92,6 +92,8 @@ private fun StripKeyFace(
                 palette,
                 pressed = pressed || running,
                 hovered = hovered,
+                // Brightens under the pointer but stays put: a strip of keys jumping is distracting.
+                moves = false,
                 ring = if (running) color else Color.Unspecified,
             )
             .hoverable(interaction)

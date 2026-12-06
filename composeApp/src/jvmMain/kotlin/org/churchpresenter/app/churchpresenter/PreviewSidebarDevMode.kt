@@ -124,6 +124,7 @@ internal fun MacrosButton(showControl: SidebarShowControl) {
         label = stringResource(Res.string.tooltip_macros),
         onClick = { showControl.macros.onOpenBuilder(false) },
         modifier = Modifier.testTag(MACROS_BUTTON_TAG),
+        chip = false,
     )
 }
 
