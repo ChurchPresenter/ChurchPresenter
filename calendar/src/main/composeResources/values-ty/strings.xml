@@ -331,4 +331,10 @@
     <string name="calendar_export_staff">Feiā tāvini o te ʻēkālesia</string>
     <string name="calendar_export_staff_sub">Te tāpura tāʻātoʻa e te mau hora rēni, te mau maoro, te mau tāpaʻo e te mau mea nā mua e i muri i te pureraʻa</string>
     <string name="calendar_export_choose">Māʻiti i te tārua e hāmanihia</string>
+    <string name="calendar_color_pick">Māʻiti i te hōʻē ʻŪ</string>
+    <string name="calendar_color_none">ʻAita</string>
+    <string name="calendar_color_opacity">Opacité</string>
+    <string name="calendar_color_swatches">Te mau ū o te mau tuhaʻa</string>
+    <string name="calendar_color_recent">Faʻahou</string>
+    <string name="calendar_color_invalid">E ere i te ū tano</string>
 </resources>

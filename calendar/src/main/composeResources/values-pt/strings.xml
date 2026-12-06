@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Equipa da igreja</string>
     <string name="calendar_export_staff_sub">A ordem do culto completa com horas das linhas, durações, marcas e itens de antes e depois do culto</string>
     <string name="calendar_export_choose">Escolha que cópia exportar</string>
+    <string name="calendar_color_pick">Escolher Cor</string>
+    <string name="calendar_color_none">Nenhum</string>
+    <string name="calendar_color_opacity">Opacidade</string>
+    <string name="calendar_color_swatches">Cores das secções</string>
+    <string name="calendar_color_recent">Recentes</string>
+    <string name="calendar_color_invalid">Cor inválida</string>
 </resources>

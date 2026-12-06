@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">मण्डलीको टोली</string>
     <string name="calendar_export_staff_sub">पङ्क्तिका समय, अवधि, चिन्ह र सभाअघि तथा सभापछिका वस्तुहरूसहित पूरा सभाको क्रम</string>
     <string name="calendar_export_choose">कुन प्रति निर्यात गर्ने छान्नुहोस्</string>
+    <string name="calendar_color_pick">रङ छान्नुहोस्</string>
+    <string name="calendar_color_none">कुनै पनि होइन</string>
+    <string name="calendar_color_opacity">गाढापन</string>
+    <string name="calendar_color_swatches">खण्डका रङहरू</string>
+    <string name="calendar_color_recent">हालैका</string>
+    <string name="calendar_color_invalid">मान्य रङ होइन</string>
 </resources>

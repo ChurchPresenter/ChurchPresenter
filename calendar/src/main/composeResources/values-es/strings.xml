@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Equipo de la iglesia</string>
     <string name="calendar_export_staff_sub">El orden del servicio completo con horas de fila, duraciones, marcas y elementos de antes y después del servicio</string>
     <string name="calendar_export_choose">Elige qué copia exportar</string>
+    <string name="calendar_color_pick">Elegir color</string>
+    <string name="calendar_color_none">Ninguno</string>
+    <string name="calendar_color_opacity">Opacidad</string>
+    <string name="calendar_color_swatches">Colores de sección</string>
+    <string name="calendar_color_recent">Recientes</string>
+    <string name="calendar_color_invalid">Color no válido</string>
 </resources>

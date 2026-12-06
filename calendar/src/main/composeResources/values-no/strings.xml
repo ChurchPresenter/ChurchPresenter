@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Medarbeidere</string>
     <string name="calendar_export_staff_sub">Hele kjøreplanen med radtider, lengder, merker og punkter før og etter gudstjenesten</string>
     <string name="calendar_export_choose">Velg hvilken kopi som skal eksporteres</string>
+    <string name="calendar_color_pick">Velg farge</string>
+    <string name="calendar_color_none">Ingen</string>
+    <string name="calendar_color_opacity">Dekkevne</string>
+    <string name="calendar_color_swatches">Seksjonsfarger</string>
+    <string name="calendar_color_recent">Nylige</string>
+    <string name="calendar_color_invalid">Ugyldig farge</string>
 </resources>

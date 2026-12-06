@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">कलीसिया की टीम</string>
     <string name="calendar_export_staff_sub">पंक्तियों के समय, अवधि, चिह्नों और सभा से पहले व बाद के आइटमों के साथ पूरा सभा क्रम</string>
     <string name="calendar_export_choose">चुनें कि कौन-सी प्रति निर्यात करनी है</string>
+    <string name="calendar_color_pick">रंग चुनें</string>
+    <string name="calendar_color_none">कोई नहीं</string>
+    <string name="calendar_color_opacity">अपारदर्शिता</string>
+    <string name="calendar_color_swatches">खंड के रंग</string>
+    <string name="calendar_color_recent">हाल के</string>
+    <string name="calendar_color_invalid">मान्य रंग नहीं</string>
 </resources>
