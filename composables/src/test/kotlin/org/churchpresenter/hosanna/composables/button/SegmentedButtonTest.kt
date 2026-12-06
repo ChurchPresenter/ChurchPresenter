@@ -110,19 +110,22 @@ class SegmentedButtonTest {
             ),
             c.segmentColors(false, ButtonState.Focused),
         )
-        val disabledInk = c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
         assertEquals(
-            ButtonColors(c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER), disabledInk, null),
+            ButtonColors(
+                c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER).compositeOver(c.disabledContainer),
+                c.onDisabled,
+                null,
+            ),
             c.segmentColors(true, ButtonState.Disabled),
         )
-        assertEquals(ButtonColors(Color.Transparent, disabledInk, null), c.segmentColors(false, ButtonState.Disabled))
+        assertEquals(ButtonColors(Color.Transparent, c.onDisabled, null), c.segmentColors(false, ButtonState.Disabled))
         assertEquals(c.segmentColors(true, ButtonState.Rest), c.segmentColors(true, ButtonState.Loading))
     }
 
     @Test
-    fun `the track is the secondary container, faded when disabled`() {
+    fun `the track is the secondary container, the theme's disabled fill when disabled`() {
         assertEquals(c.secondaryContainer, c.trackColor(true))
-        assertEquals(c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER), c.trackColor(false))
+        assertEquals(c.disabledContainer, c.trackColor(false))
     }
 
     @Test
