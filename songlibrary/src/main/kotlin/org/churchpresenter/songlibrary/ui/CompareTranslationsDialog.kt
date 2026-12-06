@@ -1,11 +1,14 @@
 package org.churchpresenter.songlibrary.ui
 
+import org.churchpresenter.hosanna.composables.field.TextField
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,15 +18,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.text.BasicTextField
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
@@ -326,12 +324,13 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
         // Every cell is as tall as the longest, so line 3 of one language sits beside line 3 of the next.
         val lines = maxOf(2, row.cells.maxOf { it.text.lines().size })
         Row(
-            Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             row.cells.forEach { cell ->
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    SectionEditor(cell, row.label, lines) { onEdit(cell.language.index, it) }
+                Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    SectionEditor(cell, row.label, lines, Modifier.weight(1f)) { onEdit(cell.language.index, it) }
                     CellNote(cell, referenceCell)
                 }
             }
@@ -340,48 +339,28 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
 }
 
 @Composable
-private fun SectionEditor(cell: CompareCell, section: String, lines: Int, onChange: (String) -> Unit) {
-    val scheme = AppTheme.colors
-    val shape = AppTheme.shapes.row
-    val border = when (cell.status) {
-        SectionStatus.OK -> scheme.outlineVariant
-        else -> statusColor(cell.status).copy(alpha = CARD_BORDER_ALPHA)
-    }
-    // Lines never wrap: a wrapped line would read as two, and sit beside the wrong line of the
-    // language next to it. A line wider than the cell scrolls sideways instead.
-    BoxWithConstraints(
-        Modifier.fillMaxWidth()
-            .clip(shape)
-            .background(scheme.background)
-            .border(1.dp, border, shape),
-    ) {
-        val fill = maxWidth - EDITOR_PADDING_H * 2
-        Box(
-            Modifier.horizontalScroll(rememberScrollState())
-                .padding(horizontal = EDITOR_PADDING_H, vertical = EDITOR_PADDING_V),
-        ) {
-            BasicTextField(
-                value = cell.text,
-                onValueChange = onChange,
-                textStyle = LibraryType.body.copy(color = scheme.onSurface, lineHeight = 20.sp),
-                cursorBrush = SolidColor(scheme.primary),
-                minLines = lines,
-                modifier = Modifier.widthIn(min = fill),
-                decorationBox = { field ->
-                    Box {
-                        if (cell.text.isEmpty()) {
-                            Text(
-                                stringResource(Res.string.compare_placeholder, cell.language.name, section),
-                                style = LibraryType.body.copy(lineHeight = 20.sp),
-                                color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
-                            )
-                        }
-                        field()
-                    }
-                },
-            )
-        }
-    }
+private fun SectionEditor(
+    cell: CompareCell,
+    section: String,
+    lines: Int,
+    modifier: Modifier,
+    onChange: (String) -> Unit,
+) {
+    // The kit field, at least [lines] tall; the row gives every cell the tallest one's height, so line 3
+    // of one language starts level with line 3 of the next.
+    val style = LibraryType.body.copy(lineHeight = EDITOR_LINE_HEIGHT)
+    val minHeight = with(LocalDensity.current) { (style.lineHeight * lines).toDp() } + EDITOR_PADDING_V * 2
+    TextField(
+        value = cell.text,
+        onValueChange = onChange,
+        modifier = modifier.fillMaxWidth().heightIn(min = minHeight),
+        placeholder = stringResource(Res.string.compare_placeholder, cell.language.name, section),
+        multiline = true,
+        invalid = cell.status != SectionStatus.OK,
+        textStyle = style,
+        fillHeight = true,
+        name = stringResource(Res.string.compare_placeholder, cell.language.name, section),
+    )
 }
 
 @Composable
@@ -422,5 +401,5 @@ val COMPARE_WINDOW_HEIGHT = 800.dp
 
 internal const val TAG_ALPHA = 0.16f
 private const val CARD_BORDER_ALPHA = 0.55f
-private val EDITOR_PADDING_H = 10.dp
+private val EDITOR_LINE_HEIGHT = 20.sp
 private val EDITOR_PADDING_V = 9.dp
