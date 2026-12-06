@@ -125,15 +125,12 @@ internal fun ThemeColors.buttonColors(
             content,
             primary.copy(alpha = StateAlpha.FOCUS_RING),
         )
-        ButtonState.Disabled -> ButtonColors(
-            if (hierarchy == ButtonHierarchy.Tertiary) {
-                Color.Transparent
-            } else {
-                onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER)
-            },
-            onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT),
-            null,
-        )
+        // A text-only button stays see-through; a filled one takes the theme's solid disabled pair.
+        ButtonState.Disabled -> if (hierarchy == ButtonHierarchy.Tertiary) {
+            ButtonColors(Color.Transparent, onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT), null)
+        } else {
+            ButtonColors(disabledContainer, onDisabled, null)
+        }
     }
 }
 
