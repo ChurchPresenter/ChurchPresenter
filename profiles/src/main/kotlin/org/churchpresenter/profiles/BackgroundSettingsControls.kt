@@ -46,10 +46,8 @@ import org.churchpresenter.strings.generated.resources.customize_background_opac
 import org.churchpresenter.strings.generated.resources.customize_background_type
 import org.churchpresenter.strings.generated.resources.background_video_file
 import org.churchpresenter.strings.generated.resources.bottom
-import org.churchpresenter.strings.generated.resources.gradient_bottom_opacity
 import org.churchpresenter.strings.generated.resources.gradient_position
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.strings.generated.resources.gradient_top_opacity
 import org.churchpresenter.strings.generated.resources.media_vlc_required
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
@@ -289,15 +287,31 @@ private fun BackgroundColorSection(config: BackgroundConfig, onConfigChange: (Ba
 
 /** A captioned color field over the six one-click solids — the band's, and the wash's above it. */
 @Composable
-internal fun BackgroundColorPicker(caption: String, color: String, onColorChange: (String) -> Unit) {
+internal fun BackgroundColorPicker(
+    caption: String,
+    color: String,
+    onColorChange: (String) -> Unit,
+    opacity: Float? = null,
+    onColorAndOpacityChange: (String, Float) -> Unit = { hex, _ -> onColorChange(hex) },
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         PanelCaption(caption)
-        HexColorField(
-            label = "",
-            color = color,
-            onColorChange = onColorChange,
-            modifier = Modifier.width(COLOR_FIELD_WIDTH)
-        )
+        if (opacity == null) {
+            HexColorField(
+                label = "",
+                color = color,
+                onColorChange = onColorChange,
+                modifier = Modifier.width(COLOR_FIELD_WIDTH)
+            )
+        } else {
+            OpacityColorField(
+                label = "",
+                color = color,
+                opacity = opacity,
+                onChange = onColorAndOpacityChange,
+                modifier = Modifier.width(COLOR_FIELD_WIDTH),
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
             backgroundSwatches(RecentColors.colors).forEach { hex ->
                 val selected = color.equals(hex, ignoreCase = true)
@@ -325,31 +339,25 @@ internal fun BackgroundColorPicker(caption: String, color: String, onColorChange
 private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: (BackgroundConfig) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HexColorField(
+            OpacityColorField(
                 label = stringResource(Res.string.top),
                 color = config.gradientTopColor,
-                onColorChange = { onConfigChange(config.copy(gradientTopColor = it)) },
+                opacity = config.gradientTopOpacity,
+                onChange = { hex, alpha ->
+                    onConfigChange(config.copy(gradientTopColor = hex, gradientTopOpacity = alpha))
+                },
                 modifier = Modifier.weight(1f)
             )
-            HexColorField(
+            OpacityColorField(
                 label = stringResource(Res.string.bottom),
                 color = config.gradientBottomColor,
-                onColorChange = { onConfigChange(config.copy(gradientBottomColor = it)) },
+                opacity = config.gradientBottomOpacity,
+                onChange = { hex, alpha ->
+                    onConfigChange(config.copy(gradientBottomColor = hex, gradientBottomOpacity = alpha))
+                },
                 modifier = Modifier.weight(1f)
             )
         }
-        CaptionedSlider(
-            caption = stringResource(Res.string.gradient_top_opacity),
-            readout = percentReadout(config.gradientTopOpacity),
-            value = config.gradientTopOpacity,
-            onValueChange = { onConfigChange(config.copy(gradientTopOpacity = it)) }
-        )
-        CaptionedSlider(
-            caption = stringResource(Res.string.gradient_bottom_opacity),
-            readout = percentReadout(config.gradientBottomOpacity),
-            value = config.gradientBottomOpacity,
-            onValueChange = { onConfigChange(config.copy(gradientBottomOpacity = it)) }
-        )
         CaptionedSlider(
             caption = stringResource(Res.string.gradient_position),
             readout = percentReadout(config.gradientPosition),

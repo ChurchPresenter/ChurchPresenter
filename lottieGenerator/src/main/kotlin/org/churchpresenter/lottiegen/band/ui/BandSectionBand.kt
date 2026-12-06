@@ -43,19 +43,11 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
     // the config and reached the file, but had no control at all.
     if (cfg.borderThickness > 0) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HexField(
-                Strings.bandBorderColor, cfg.borderColor,
-                onColorChange = { c -> viewModel.updateConfig { it.copy(borderColor = c) } },
+            HexAlphaField(
+                Strings.bandBorderColor, cfg.borderColor, cfg.borderAlpha,
+                onChange = { c, a -> viewModel.updateConfig { it.copy(borderColor = c, borderAlpha = a) } },
+                modifier = Modifier.weight(1f),
             )
-            Box(Modifier.weight(1f)) {
-                InlineSlider(
-                    label = Strings.bandLookAlpha,
-                    value = cfg.borderAlpha.toFloat(),
-                    onValueChange = { a -> viewModel.updateConfig { it.copy(borderAlpha = a.toInt()) } },
-                    valueRange = 0f..MAX_ALPHA_PCT,
-                    format = { it.toInt().toString() },
-                )
-            }
         }
     }
     Hairline()
