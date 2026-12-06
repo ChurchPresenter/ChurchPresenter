@@ -93,10 +93,8 @@ internal fun ThemeColors.chipColors(color: ChipColor, selected: Boolean, state: 
             container = layer(StateAlpha.FOCUS),
             ring = primary.copy(alpha = StateAlpha.FOCUS_RING),
         )
-        ButtonState.Disabled -> {
-            val ink = onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
-            ChipColors(onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER), Color.Transparent, ink, ink, null)
-        }
+        // The theme's solid disabled pair, as a disabled button has.
+        ButtonState.Disabled -> ChipColors(disabledContainer, Color.Transparent, onDisabled, onDisabled, null)
     }
 }
 
