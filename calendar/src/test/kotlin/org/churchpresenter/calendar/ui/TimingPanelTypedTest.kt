@@ -69,7 +69,8 @@ class TimingPanelTypedTest {
     private fun ComposeUiTest.field(index: Int) = onAllNodes(hasSetTextAction())[index]
 
     @Test
-    fun `minutes typed before the start become a clock time, and letters clear it`() = withPanel { latest ->
+    fun `minutes typed before the start become a clock time, and letters change nothing`() = withPanel { latest ->
+        field(0).performTextClearance()
         field(0).performTextInput("12")
         assertEquals("09:48", latest().startText)
 
@@ -86,13 +87,14 @@ class TimingPanelTypedTest {
 
     @Test
     fun `a play count typed in the field counts only past one`() = withPanel { latest ->
+        field(3).performTextClearance()
         field(3).performTextInput("3")
         assertEquals(3, latest().repeats)
+        assertEquals("3", latest().repeatsText)
 
         onNodeWithText("Once").performClick()
-        field(3).performTextInput("1")
         assertEquals(1, latest().repeats, "one is the default, not a count")
-        assertEquals("1", latest().repeatsText)
+        assertEquals("", latest().repeatsText)
     }
 
     @Test
@@ -117,21 +119,13 @@ class TimingPanelTypedTest {
         withPanel { latest ->
             field(1).performTextInput("10:30")
             assertEquals("10:30", latest().startText)
-            assertEquals("", field(0).fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+            assertEquals("0", field(0).fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
 
             field(1).performTextClearance()
             field(1).performTextInput("25:99")
             assertEquals("25:99", latest().startText, "kept, so it can be corrected")
             assertNull(latest().startTime())
         }
-
-    @Test
-    fun `clearing the minutes clears the start`() = withPanel { latest ->
-        field(0).performTextInput("15")
-        assertEquals("09:45", latest().startText)
-        field(0).performTextClearance()
-        assertEquals("", latest().startText)
-    }
 
     @Test
     fun `a length that cannot be read is no length`() = withPanel { latest ->

@@ -2,8 +2,6 @@ package org.churchpresenter.songlibrary.ui
 
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -324,13 +322,13 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
         // Every cell is as tall as the longest, so line 3 of one language sits beside line 3 of the next.
         val lines = maxOf(2, row.cells.maxOf { it.text.lines().size })
         Row(
-            Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+            Modifier.fillMaxWidth()
                 .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             row.cells.forEach { cell ->
-                Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    SectionEditor(cell, row.label, lines, Modifier.weight(1f)) { onEdit(cell.language.index, it) }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    SectionEditor(cell, row.label, lines) { onEdit(cell.language.index, it) }
                     CellNote(cell, referenceCell)
                 }
             }
@@ -343,17 +341,16 @@ private fun SectionEditor(
     cell: CompareCell,
     section: String,
     lines: Int,
-    modifier: Modifier,
     onChange: (String) -> Unit,
 ) {
-    // The kit field, at least [lines] tall; the row gives every cell the tallest one's height, so line 3
-    // of one language starts level with line 3 of the next.
+    // Every cell of a section is the same height, [lines] tall, so line 3 of one language starts level
+    // with line 3 of the next; a line that wraps scrolls inside its cell rather than growing it.
     val style = LibraryType.body.copy(lineHeight = EDITOR_LINE_HEIGHT)
     val minHeight = with(LocalDensity.current) { (style.lineHeight * lines).toDp() } + EDITOR_PADDING_V * 2
     TextField(
         value = cell.text,
         onValueChange = onChange,
-        modifier = modifier.fillMaxWidth().heightIn(min = minHeight),
+        modifier = Modifier.fillMaxWidth().height(minHeight),
         placeholder = stringResource(Res.string.compare_placeholder, cell.language.name, section),
         multiline = true,
         invalid = cell.status != SectionStatus.OK,

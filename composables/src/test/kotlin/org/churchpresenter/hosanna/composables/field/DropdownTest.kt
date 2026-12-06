@@ -177,13 +177,24 @@ class DropdownTest {
     }
 
     @Test
-    fun `an inline field has no fill at rest and the usual fill otherwise`() {
+    fun `an inline field has no fill at rest or on hover and the usual fill otherwise`() {
         val fill = Color.Red
-        assertEquals(Color.Transparent, dropdownContainer(fill, FieldState.Rest, inline = true))
-        FieldState.entries.filter { it != FieldState.Rest }.forEach {
+        val bare = setOf(FieldState.Rest, FieldState.Hovered)
+        bare.forEach { assertEquals(Color.Transparent, dropdownContainer(fill, it, inline = true), "$it") }
+        FieldState.entries.filter { it !in bare }.forEach {
             assertEquals(fill, dropdownContainer(fill, it, inline = true), "$it")
         }
         FieldState.entries.forEach { assertEquals(fill, dropdownContainer(fill, it, inline = false), "$it") }
+    }
+
+    @Test
+    fun `an inline field shows its edge only while focused`() {
+        val edge = Color.Blue
+        FieldState.entries.forEach {
+            val expected = if (it == FieldState.Focused) edge else Color.Transparent
+            assertEquals(expected, dropdownBorder(edge, it, inline = true), "$it")
+            assertEquals(edge, dropdownBorder(edge, it, inline = false), "$it")
+        }
     }
 
     @Test

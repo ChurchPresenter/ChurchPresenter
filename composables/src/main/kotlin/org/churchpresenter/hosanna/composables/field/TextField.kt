@@ -1,5 +1,6 @@
 package org.churchpresenter.hosanna.composables.field
 
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.fillMaxSize
@@ -335,7 +336,16 @@ private fun BoxScope.FieldScrollbar(scroll: ScrollState) {
     if (scroll.maxValue == 0) return
     VerticalScrollbar(
         adapter = rememberScrollbarAdapter(scroll),
-        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(FieldDefaults.ScrollbarInset),
+        modifier = Modifier.align(Alignment.CenterEnd)
+            // Asked for its size with no height to fill -- a row measuring its natural height -- the
+            // bar takes none: the platform scrollbar would report an endless one and fail the layout.
+            .layout { measurable, constraints ->
+                if (!constraints.hasBoundedHeight) return@layout layout(0, 0) {}
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            }
+            .fillMaxHeight()
+            .padding(FieldDefaults.ScrollbarInset),
         style = menuScrollbarStyle(),
     )
 }

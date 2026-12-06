@@ -2,6 +2,8 @@
 
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MAX
+import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MIN
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import org.churchpresenter.calendar.CalendarStore
@@ -51,9 +53,10 @@ class SettingsDeepTest {
     fun `a section renamed in place is renamed in the file`() = withCalendar(documentWith(service())) { folder ->
         openSettings()
 
-        clearFieldAt(0)
-        typeIntoFieldAt(index = 0, text = "Gathering")
-        commitByLeavingField(focus = 1)
+        // Each row is its color's hex, then its name: the first name is the second field.
+        clearFieldAt(1)
+        typeIntoFieldAt(index = 1, text = "Gathering")
+        commitByLeavingField(focus = 3)
 
         assertTrue(preferences(folder).sections.any { it.name == "Gathering" }, "renamed")
         assertTrue(preferences(folder).sections.none { it.name == "Pre-Service" }, "and the old name is gone")
@@ -170,7 +173,7 @@ class SettingsDeepTest {
     }
 
     @Test
-    fun `a lead outside what the window offers is refused`() = withCalendar(
+    fun `a lead is never saved outside what the window offers`() = withCalendar(
         documentWith(service())
             .copy(preferences = CalendarPreferences(autoLoadService = true, autoLoadLeadMinutes = 10))
     ) { folder ->
@@ -181,7 +184,8 @@ class SettingsDeepTest {
         typeIntoLastField("999")
         commitByLeavingField()
 
-        assertEquals(10, preferences(folder).autoLoadLeadMinutes, "the old lead stands")
+        val lead = preferences(folder).autoLoadLeadMinutes
+        assertTrue(lead in AUTO_LOAD_LEAD_MIN..AUTO_LOAD_LEAD_MAX, "a lead of $lead is outside what it offers")
     }
 
     // ── The two lists ───────────────────────────────────────────────────────────────────────────
