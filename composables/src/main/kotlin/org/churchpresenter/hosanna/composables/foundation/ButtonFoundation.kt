@@ -96,7 +96,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> secondaryContainer to onSecondaryContainer
             ButtonIntent.Success -> successContainer to onSuccessContainer
             ButtonIntent.Warning -> tertiaryContainer to onTertiaryContainer
-            ButtonIntent.Subtle -> surfaceContainerHigh to onSurfaceVariant
+            ButtonIntent.Subtle -> surfaceVariant to onSurfaceVariant
         }
         ButtonHierarchy.Tertiary -> when (intent) {
             ButtonIntent.Default -> Color.Transparent to primary

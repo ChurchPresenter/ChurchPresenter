@@ -3,6 +3,7 @@ package org.churchpresenter.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -24,7 +25,8 @@ class SemanticColorsTest {
     )
 
     /** The roles design tones to each theme's own surfaces; every other role is shared by its half. */
-    private val perTheme = setOf("onSurfaceFaint", "chordIntro", "chordVoice", "chordOther")
+    private val perTheme =
+        setOf("onSurfaceFaint", "chordIntro", "chordVoice", "chordOther", "disabledContainer", "onDisabled")
 
     private fun <T> underTheme(mode: ThemeMode, capture: @Composable () -> T): T {
         var captured: T? = null
@@ -59,6 +61,8 @@ class SemanticColorsTest {
         "live" to c.live,
         "onLive" to c.onLive,
         "onSurfaceFaint" to c.onSurfaceFaint,
+        "disabledContainer" to c.disabledContainer,
+        "onDisabled" to c.onDisabled,
         "chordIntro" to c.chordIntro,
         "chordVoice" to c.chordVoice,
         "chordOther" to c.chordOther,
@@ -80,6 +84,24 @@ class SemanticColorsTest {
     fun `each theme has the faint text tone made for its own surfaces`() {
         val faint = (lightModes + darkModes).map { semanticOf(it).onSurfaceFaint }
         assertEquals(faint.size, faint.toSet().size, "two themes share one faint tone")
+    }
+
+    @Test
+    fun `a disabled fill in a light theme is paler than the panel, so it reads washed out`() {
+        lightModes.forEach { mode ->
+            val fill = semanticOf(mode).disabledContainer.luminance()
+            assertTrue(fill > colorSchemeFor(mode).surface.luminance(), "$mode's disabled fill is not paler")
+        }
+    }
+
+    @Test
+    fun `disabled text is the panel text at 38 percent over the disabled fill`() {
+        (lightModes + darkModes).forEach { mode ->
+            val set = semanticOf(mode)
+            val expected = colorSchemeFor(mode).onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
+                .compositeOver(set.disabledContainer)
+            assertEquals(expected.luminance(), set.onDisabled.luminance(), 0.01f, "$mode's disabled text")
+        }
     }
 
     @Test
