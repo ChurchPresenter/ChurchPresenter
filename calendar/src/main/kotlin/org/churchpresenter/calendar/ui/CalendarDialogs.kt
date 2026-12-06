@@ -55,7 +55,6 @@ internal fun CalendarDialogs(
     state: CalendarState,
     host: CalendarHost,
     dialogs: CalendarDialogState,
-    colorPicker: (@Composable (ColorPickerRequest) -> Unit)?,
     songEditor: (@Composable (SongEditRequest) -> Unit)?,
     /** Called once a run of show has been put into the Schedule -- the window closes behind it. */
     onLoaded: () -> Unit,
@@ -76,7 +75,6 @@ internal fun CalendarDialogs(
             onRenameSection = state::renameSection,
             onSectionColor = state::setSectionColor,
             onRemoveSection = state::removeSection,
-            colorPicker = colorPicker,
             onInsertSection = { section ->
                 openService?.let { service ->
                     state.addItems(service.id, listOf(sectionItem(section.name, section.colorHex)))

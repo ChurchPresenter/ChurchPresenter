@@ -48,7 +48,6 @@ class ExportSettingsTest {
                         presets = emptyList(),
                         initialTab = SettingsTab.EXPORT,
                         canInsertSection = false,
-                        colorPicker = null,
                         onPreferencesChange = { heard.export = it.pdfExport },
                         onAddSection = { _, _ -> },
                         onRenameSection = { _, _ -> },

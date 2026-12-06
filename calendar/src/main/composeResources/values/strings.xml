@@ -331,4 +331,10 @@
     <string name="calendar_export_staff">Church staff</string>
     <string name="calendar_export_staff_sub">The full run of show with row times, lengths, cues and pre- and post-service items</string>
     <string name="calendar_export_choose">Choose which copy to export</string>
+    <string name="calendar_color_pick">Choose color</string>
+    <string name="calendar_color_none">None</string>
+    <string name="calendar_color_opacity">Opacity</string>
+    <string name="calendar_color_swatches">Section colors</string>
+    <string name="calendar_color_recent">Recent</string>
+    <string name="calendar_color_invalid">Not a valid color</string>
 </resources>
