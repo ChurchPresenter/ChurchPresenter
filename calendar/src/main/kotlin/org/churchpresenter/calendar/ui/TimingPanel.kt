@@ -1,10 +1,13 @@
 package org.churchpresenter.calendar.ui
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -24,7 +27,6 @@ import org.churchpresenter.calendar.generated.resources.calendar_timing_cued
 import org.churchpresenter.calendar.generated.resources.calendar_timing_times_hint_long
 import org.churchpresenter.calendar.generated.resources.calendar_timing_own_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_next_hint
-import org.churchpresenter.calendar.generated.resources.calendar_timing_minus_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_loop_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_hold_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_cued_hint
@@ -43,7 +45,6 @@ import org.churchpresenter.calendar.generated.resources.calendar_timing_own
 import org.churchpresenter.calendar.generated.resources.calendar_timing_repeats
 import org.churchpresenter.calendar.generated.resources.calendar_timing_runs
 import org.churchpresenter.calendar.generated.resources.calendar_timing_starts
-import org.churchpresenter.calendar.generated.resources.calendar_timing_times_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_usually_hint
 import org.churchpresenter.calendar.generated.resources.calendar_usually
 import org.churchpresenter.calendar.model.clockText
@@ -66,11 +67,16 @@ private val RUN_CHOICES = listOf(300, 900, 1800, 2700, 3600)
 private val REPEAT_CHOICES = listOf(1, 0, 2, 3)
 private val LABEL_COLUMN = 58.dp
 private val FIELD_WIDTH = 84.dp
-private val REPEATS_FIELD = 44.dp
+private val NUMBER_FIELD = 72.dp
+
+/** A line's height in a row with a field (the kit's compact field), and in one of chips only. */
+private val FIELD_LINE = 36.dp
+private val CHIP_LINE = 28.dp
 private const val DISABLED_ALPHA = 0.35f
 private const val SECONDS_PER_MINUTE = 60
 private const val SECONDS_PER_HOUR = 3600
-private const val MINUTES_FIELD_DIGITS = 3
+private const val MAX_MINUTES_BEFORE = 999.0
+private const val MAX_REPEATS = 99.0
 
 /**
  * The panel under the picker's list: **Starts**, **Runs**, **Repeats**, **At end** -- the design's
@@ -146,33 +152,30 @@ private fun StartRows(
                     )
                 }
                 // Any other offset, typed: the chips stop at 60 and step in fives.
-                TextField(
+                // Shows the picked offset; 0 is on time, as its chip says.
+                NumberField(
                     value = pickedStart
                         ?.let { start.toSecondOfDay() - it.toSecondOfDay() }
                         ?.takeIf { it >= 0 }
-                        ?.let { (it / SECONDS_PER_MINUTE).toString() }
-                        .orEmpty(),
-                    onValueChange = { text ->
-                        val typed = text.filter { it.isDigit() }.take(MINUTES_FIELD_DIGITS)
-                        val minutes = typed.toIntOrNull()
+                        ?.let { (it / SECONDS_PER_MINUTE).toDouble() }
+                        ?: 0.0,
+                    onValueChange = { minutes ->
                         onChange(
                             draft.copy(
-                                startText = if (minutes == null) {
-                                    ""
-                                } else {
-                                    clockText(start.minusMinutes(minutes.toLong()), use24Hour)
-                                }
+                                startText = clockText(start.minusMinutes(minutes.toLong()), use24Hour),
+                                followsPrevious = false,
                             )
                         )
                     },
-                    modifier = Modifier.width(REPEATS_FIELD),
-                    placeholder = stringResource(Res.string.calendar_timing_minus_hint),
+                    label = "",
+                    range = NumberRange(0.0, MAX_MINUTES_BEFORE),
+                    actions = countActions(),
+                    modifier = Modifier.width(NUMBER_FIELD),
                 )
                 Text(
                     text = stringResource(Res.string.calendar_timing_before),
                     style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 7.dp),
                 )
             }
             OrField(
@@ -247,15 +250,17 @@ private fun RepeatRows(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
                     },
                 )
             }
-            TextField(
-                value = draft.repeatsText,
-                onValueChange = { text ->
-                    val typed = text.filter { it.isDigit() }.take(2)
-                    val count = typed.toIntOrNull()?.takeIf { it > 1 } ?: draft.repeats
-                    onChange(draft.copy(repeatsText = typed, repeats = count))
+            // Loop (0) has its own chip; the field counts from once.
+            NumberField(
+                value = draft.repeats.coerceAtLeast(1).toDouble(),
+                onValueChange = { value ->
+                    val count = value.toInt()
+                    onChange(draft.copy(repeats = count, repeatsText = if (count > 1) count.toString() else ""))
                 },
-                modifier = Modifier.width(REPEATS_FIELD),
-                placeholder = stringResource(Res.string.calendar_timing_times_hint),
+                label = "",
+                range = NumberRange(1.0, MAX_REPEATS),
+                actions = countActions(),
+                modifier = Modifier.width(NUMBER_FIELD),
             )
         }
     }
@@ -264,7 +269,7 @@ private fun RepeatRows(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
 @Composable
 private fun EndRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TimingRow(label = stringResource(Res.string.calendar_timing_at_end)) {
+        TimingRow(label = stringResource(Res.string.calendar_timing_at_end), fields = false) {
             listOf(RowEnd.HOLD, RowEnd.NEXT, RowEnd.BLANK).forEach { end ->
                 TimingChip(
                     label = stringResource(
@@ -309,17 +314,25 @@ private fun runChipLabel(seconds: Int): String =
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TimingRow(label: String, chips: @Composable () -> Unit) {
+private fun TimingRow(label: String, fields: Boolean = true, chips: @Composable () -> Unit) {
     Row(verticalAlignment = Alignment.Top) {
-        Text(
-            text = label.uppercase(),
-            style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
-            modifier = Modifier.width(LABEL_COLUMN).padding(top = 7.dp),
-        )
+        // The label sits level with the first line: as tall as a field where the row has one,
+        // as a chip where it has only chips.
+        Box(
+            Modifier.width(LABEL_COLUMN).height(if (fields) FIELD_LINE else CHIP_LINE),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                text = label.uppercase(),
+                style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
+            )
+        }
+        // Chips and fields are different heights; each line centers them on one another.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(5.dp),
             verticalArrangement = Arrangement.spacedBy(5.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.weight(1f),
         ) {
             chips()
