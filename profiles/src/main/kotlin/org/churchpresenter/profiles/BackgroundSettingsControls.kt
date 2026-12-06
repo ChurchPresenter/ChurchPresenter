@@ -7,6 +7,8 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Slider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,7 +26,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,10 +34,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_required
@@ -58,7 +57,6 @@ import org.churchpresenter.strings.generated.resources.unit_px
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.sharedui.composables.RecentColors
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
@@ -406,7 +404,7 @@ private fun BackgroundLookSliders(config: BackgroundConfig, onConfigChange: (Bac
     }
 }
 
-/** A caption, its readout, and the track between them — the shape every slider here takes. */
+/** A caption over a kit slider that shows its readout at the end — the shape every slider here takes. */
 @Composable
 internal fun CaptionedSlider(
     caption: String,
@@ -415,24 +413,18 @@ internal fun CaptionedSlider(
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f
 ) {
+    val start = valueRange.start.toDouble()
+    val end = valueRange.endInclusive.toDouble()
+    val step = if (end - start <= 1.0) FRACTION_STEP else 1.0
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            PanelCaption(caption, Modifier.weight(1f))
-            Text(
-                text = readout,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.primary
-            )
-        }
-        SlimSlider(
-            value = value,
-            onValueChange = onValueChange,
-            valueRange = valueRange,
-            modifier = Modifier.fillMaxWidth()
+        PanelCaption(caption)
+        Slider(
+            value = value.toDouble(),
+            onValueChange = { onValueChange(it.toFloat()) },
+            contentDescription = caption,
+            modifier = Modifier.fillMaxWidth(),
+            range = NumberRange(start, end, step, decimals = if (step < 1.0) 2 else 0),
+            valueText = readout,
         )
     }
 }
@@ -450,5 +442,6 @@ private val ADJUSTABLE_TYPES = setOf(
 /** Dim is a percentage, like every other percentage in this tab. */
 private const val BACKGROUND_DIM_MAX = 100
 private const val PERCENT = 100f
+private const val FRACTION_STEP = 0.01
 private val COLOR_FIELD_WIDTH = 150.dp
 private val SWATCH_HEIGHT = 22.dp
