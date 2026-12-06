@@ -51,7 +51,7 @@ internal fun MainDesktopScope.BibleTabPane() {
         dialogDismissSignal = dialogDismissSignal,
         sttManager = sttManager,
         engineStatus = bibleEngineClient,
-        showBibleList = live.devMode,
+        showBibleList = true,
         outputVisible = presenterManager.showPresenterWindow.value,
     )
 }
