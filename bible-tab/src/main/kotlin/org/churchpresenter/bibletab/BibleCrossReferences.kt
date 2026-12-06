@@ -409,19 +409,28 @@ internal fun CrossReferencePopover(
                     CrossReferenceEmptyState(modifier = Modifier.fillMaxWidth().height(110.dp))
                 } else {
                     val scrollState = rememberScrollState()
-                    Column(
-                        modifier = Modifier
-                            .heightIn(max = CROSS_REF_POPOVER_MAX_HEIGHT)
-                            .verticalScroll(scrollState)
-                            .padding(vertical = 4.dp),
-                    ) {
-                        rows.forEachIndexed { idx, row ->
-                            CrossReferenceCard(
-                                row = row,
-                                selected = false,
-                                        onClick = { onOpen(row) },
-                                onDoubleClick = { onGoLive(row) },
-                                onAddToSchedule = { onAddToSchedule(row) },
+                    // The same scrollbar the docked panel has, so a long list says there is more.
+                    Box(Modifier.heightIn(max = CROSS_REF_POPOVER_MAX_HEIGHT)) {
+                        Column(
+                            modifier = Modifier
+                                .verticalScroll(scrollState)
+                                .padding(vertical = 4.dp),
+                        ) {
+                            rows.forEach { row ->
+                                CrossReferenceCard(
+                                    row = row,
+                                    selected = false,
+                                    onClick = { onOpen(row) },
+                                    onDoubleClick = { onGoLive(row) },
+                                    onAddToSchedule = { onAddToSchedule(row) },
+                                )
+                            }
+                        }
+                        // A box the list's own size, so the bar is as tall as the list and no wider than itself.
+                        Box(Modifier.matchParentSize()) {
+                            VerticalScrollbar(
+                                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                                adapter = rememberScrollbarAdapter(scrollState),
                             )
                         }
                     }
