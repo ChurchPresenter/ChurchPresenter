@@ -15,7 +15,6 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -367,26 +366,17 @@ class BibleSettingsTabTest {
     }
 
     @Test
-    fun `two rows line up without a placeholder holding space open`() = runComposeUiTest {
-        // Two rows are short of one reorder button each -- the first of "up", the second of "down" --
-        // so they align on their own. Padding them anyway would only open a gap nothing can ever
-        // fill, which is why the placeholder starts at three rows.
+    fun `two rows line up with delete right after the arrows`() = runComposeUiTest {
         showStackOf(count = 3, stacked = 2)
         waitForIdle()
 
         val lefts = deleteButtonEdges()
         assertEquals(2, lefts.size, "one delete button per translation")
-        assertEquals(lefts.first(), lefts.last(), 0.5f, "two rows must already share one edge: $lefts")
+        assertEquals(lefts.first(), lefts.last(), 0.5f, "two rows must share one edge: $lefts")
 
-        // Alignment alone cannot see a placeholder — padding both rows keeps them aligned, just
-        // wider. What it does change is the second row, where the missing button is the last one:
-        // its delete would sit a whole button further from "up" instead of the row's 6dp spacing.
-        val up = onNodeWithContentDescription("Move translation up").fetchSemanticsNode().boundsInRoot
-        val gap = lefts.last() - up.right
-        assertEquals(
-            true, gap < 34f,
-            "delete must follow the reorder button directly, not across a button-sized gap: $gap",
-        )
+        val down = onAllNodesWithContentDescription("Move translation down")[1].fetchSemanticsNode().boundsInRoot
+        val gap = lefts.last() - down.right
+        assertEquals(true, gap < 34f, "delete must follow the down arrow directly, not across a gap: $gap")
     }
 
     @Test

@@ -1,5 +1,11 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
+import androidx.compose.ui.graphics.painter.Painter
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -10,7 +16,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -47,7 +52,6 @@ import org.churchpresenter.strings.generated.resources.move_translation_up
 import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.scanning_directory
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
@@ -66,11 +70,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.ScanningRow
 import org.churchpresenter.theme.AppTheme
 
-/** [ActionIconButton]'s own default size, which the reorder buttons take and their gaps stand in for. */
+/** [RowIconButton]'s size, which the picker's width leaves room for. */
 private val REORDER_BUTTON_SIZE = 34.dp
 
-/** Past two translations every row keeps three button slots, a gap standing in for a missing one. */
-private const val REORDER_SLOTS_PADDED = 3
+/** Up, down and remove: every row's buttons once there is more than one translation. */
+private const val ROW_BUTTONS_WITH_ARROWS = 3
 
 /** A picker narrower than this is not worth showing a name in. */
 private val PICKER_MIN_WIDTH = 120.dp
@@ -166,11 +170,7 @@ private fun TranslationsSection(
         // One width for every picker in the stack, so the reorder and delete buttons beside them
         // form a straight column instead of stepping in and out with each Bible's name length.
         val measured = rememberDropdownWidthFor(bibleDisplayOptions + addTranslationLabel)
-        val buttonSlots = when {
-            translations.size > 2 -> REORDER_SLOTS_PADDED
-            translations.size > 1 -> 2
-            else -> 1
-        }
+        val buttonSlots = if (translations.size > 1) ROW_BUTTONS_WITH_ARROWS else 1
         val damaged = rememberDamagedCounts(settings.bibleSettings.storageDirectory, translations.map { it.fileName })
         val markRoom = if (damaged.isEmpty()) 0.dp else DamagedMarkSize + ROW_GAP
         val reserved = (REORDER_BUTTON_SIZE + ROW_GAP) * buttonSlots + markRoom
@@ -273,33 +273,29 @@ private fun TranslationRow(
                 }
             },
         )
-        // The first row has no "up" and the last no "down", so from three rows up a gap has to
-        // stand in for the missing button or the delete buttons step in and out along the column
-        // instead of forming one straight edge. One or two rows need no gap: every row is already
-        // short of the same one button, so they line up as they are.
-        val padsReorderButtons = translations.size > 2
-        if (index > 0) {
-            ActionIconButton(
+        // Every row shows both arrows, the end ones disabled, so the buttons form one straight
+        // column; a single translation has nothing to move and shows neither.
+        if (translations.size > 1) {
+            RowIconButton(
                 onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, -1) } },
-                tooltipText = stringResource(Res.string.move_translation_up),
-                painter = painterResource(IconRes.drawable.ic_arrow_up),
+                text = stringResource(Res.string.move_translation_up),
+                icon = painterResource(IconRes.drawable.ic_arrow_up),
+                intent = ButtonIntent.Subtle,
+                enabled = index > 0,
             )
-        } else if (padsReorderButtons) {
-            Spacer(modifier = Modifier.size(REORDER_BUTTON_SIZE))
-        }
-        if (index < translations.lastIndex) {
-            ActionIconButton(
+            RowIconButton(
                 onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, 1) } },
-                tooltipText = stringResource(Res.string.move_translation_down),
-                painter = painterResource(IconRes.drawable.ic_arrow_down),
+                text = stringResource(Res.string.move_translation_down),
+                icon = painterResource(IconRes.drawable.ic_arrow_down),
+                intent = ButtonIntent.Subtle,
+                enabled = index < translations.lastIndex,
             )
-        } else if (padsReorderButtons) {
-            Spacer(modifier = Modifier.size(REORDER_BUTTON_SIZE))
         }
-        ActionIconButton(
+        RowIconButton(
             onClick = { onSettingsChange { app -> app.removeBibleTranslation(index) } },
-            tooltipText = stringResource(Res.string.remove),
-            painter = painterResource(IconRes.drawable.ic_delete),
+            text = stringResource(Res.string.remove),
+            icon = painterResource(IconRes.drawable.ic_delete),
+            intent = ButtonIntent.Critical,
         )
         if (damagedCount > 0) DamagedVersesMark(damagedCount)
     }
@@ -427,5 +423,26 @@ private fun MiscellaneousSection(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
             )
         }
+    }
+}
+
+@Composable
+private fun RowIconButton(
+    onClick: () -> Unit,
+    text: String,
+    icon: Painter,
+    intent: ButtonIntent,
+    enabled: Boolean = true,
+) {
+    Tooltip(text = text) {
+        IconButton(
+            icon = icon,
+            contentDescription = text,
+            onClick = onClick,
+            size = IconButtonSize.Medium,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = intent,
+            enabled = enabled,
+        )
     }
 }
