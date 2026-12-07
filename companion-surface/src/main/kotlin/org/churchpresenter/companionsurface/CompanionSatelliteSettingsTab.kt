@@ -1,5 +1,17 @@
 package org.churchpresenter.companionsurface
 
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.strings.generated.resources.server_port
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.Key
+import kotlin.math.roundToInt
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.MutableState
 import androidx.compose.foundation.background
@@ -16,8 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.companionsatellite.CompanionSatelliteClient
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -34,8 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.companion_satellite_add_connection
@@ -82,7 +90,17 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import org.churchpresenter.theme.AppTheme
 
-private const val MIN_RECONNECT_DELAY_MS = 500
+private val RECONNECT_DELAY_RANGE = 500..600_000
+private val GRID_RANGE = 1..99
+private val BITMAP_RANGE = 1..1024
+private val MAX_BUTTON_RANGE = 0..1000
+private val PORT_FIELD_WIDTH = 110.dp
+
+// Wide enough for each uppercase label on one line beside the arrows.
+private val BITMAP_FIELD_WIDTH = 176.dp
+private val MAX_BUTTON_FIELD_WIDTH = 200.dp
+private val PLACEMENT_ROW_HEIGHT = 44.dp
+private val PLACEMENT_ROW_GAP = 12.dp
 
 @Composable
 fun CompanionSatelliteSettingsTab(
@@ -220,64 +238,48 @@ private fun CompanionConnectionCard(
  * separate Companion device registration, so its grid size is independent too. Which page it
  * starts on and which sub-rectangle of a larger page it shows are deliberately not configured
  * here — Companion's own per-surface settings already cover that reliably (see the note shown
- * above these blocks in [CompanionConnectionCard]). */
+ * above these blocks in [CompanionConnectionCard]). Sizes are at least 1, the button cap at least 0
+ * (no cap). */
 @Composable
-private fun CompanionPlacementBlock(
+private fun CompanionPlacement(
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    rowsText: String,
-    onRowsChange: (String) -> Unit,
-    columnsText: String,
-    onColumnsChange: (String) -> Unit,
-    bitmapSizeText: String,
-    onBitmapSizeChange: (String) -> Unit,
-    maxButtonSizeText: String,
-    onMaxButtonSizeChange: (String) -> Unit
+    shape: PlacementShape,
+    onShapeChange: (PlacementShape) -> Unit,
 ) {
     // A single Row (not a Column with fields wrapping below) so the checkbox, label and every
     // field for this placement stay on one line; horizontalScroll is the safety net if the
     // window is ever too narrow to fit all of them, rather than wrapping to a second line.
     Row(
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         LabeledCheckbox(
             checked = checked,
             onCheckedChange = onCheckedChange,
             label = label,
-            modifier = Modifier.width(156.dp),
+            modifier = Modifier.width(156.dp).height(PLACEMENT_ROW_HEIGHT),
         )
         if (checked) {
-            TextField(
-                value = rowsText,
-                onValueChange = onRowsChange,
-                label = stringResource(Res.string.companion_satellite_rows),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(96.dp)
+            CompanionNumberField(
+                stringResource(Res.string.companion_satellite_rows), shape.rows, GRID_RANGE,
+                { onShapeChange(shape.copy(rows = it)) }, Modifier.width(96.dp),
             )
-            TextField(
-                value = columnsText,
-                onValueChange = onColumnsChange,
-                label = stringResource(Res.string.companion_satellite_columns),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(96.dp)
+            CompanionNumberField(
+                stringResource(Res.string.companion_satellite_columns), shape.columns, GRID_RANGE,
+                { onShapeChange(shape.copy(columns = it)) }, Modifier.width(96.dp),
             )
-            TextField(
-                value = bitmapSizeText,
-                onValueChange = onBitmapSizeChange,
-                label = stringResource(Res.string.companion_satellite_bitmap_size),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(140.dp)
+            CompanionNumberField(
+                stringResource(Res.string.companion_satellite_bitmap_size), shape.bitmapSize, BITMAP_RANGE,
+                { onShapeChange(shape.copy(bitmapSize = it)) }, Modifier.width(BITMAP_FIELD_WIDTH),
             )
-            TextField(
-                value = maxButtonSizeText,
-                onValueChange = onMaxButtonSizeChange,
-                label = stringResource(Res.string.companion_satellite_max_button_size),
-                placeholder = stringResource(Res.string.companion_satellite_max_button_size_hint),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.width(156.dp)
+            CompanionNumberField(
+                stringResource(Res.string.companion_satellite_max_button_size), shape.maxButtonSizeDp,
+                MAX_BUTTON_RANGE, { onShapeChange(shape.copy(maxButtonSizeDp = it)) },
+                Modifier.width(MAX_BUTTON_FIELD_WIDTH),
+                helper = stringResource(Res.string.companion_satellite_max_button_size_hint),
             )
         }
     }
@@ -291,47 +293,28 @@ private fun rememberFieldText(key: String, value: Any): MutableState<String> =
 /** One placement's grid: rows, columns, the button bitmap size, and the largest a button is drawn. */
 private data class PlacementShape(val rows: Int, val columns: Int, val bitmapSize: Int, val maxButtonSizeDp: Int)
 
-/**
- * A placement's checkbox and grid fields over [shape]. Each field keeps its own text and reports a
- * whole new shape when it parses: sizes are at least 1, the button cap at least 0 (no cap).
- */
+/** A whole-number field over [range], its arrows named after [name] (the [label] when it has one). */
 @Composable
-private fun CompanionPlacement(
-    connectionId: String,
+private fun CompanionNumberField(
     label: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    shape: PlacementShape,
-    onShapeChange: (PlacementShape) -> Unit,
+    value: Int,
+    range: IntRange,
+    onChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    name: String = label,
+    helper: String? = null,
 ) {
-    var rowsText by rememberFieldText(connectionId, shape.rows)
-    var columnsText by rememberFieldText(connectionId, shape.columns)
-    var bitmapSizeText by rememberFieldText(connectionId, shape.bitmapSize)
-    var maxButtonSizeText by rememberFieldText(connectionId, shape.maxButtonSizeDp)
-    CompanionPlacementBlock(
+    NumberField(
+        value = value.toDouble(),
+        onValueChange = { onChange(it.roundToInt()) },
         label = label,
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        rowsText = rowsText,
-        onRowsChange = { v ->
-            rowsText = v
-            v.toIntOrNull()?.let { onShapeChange(shape.copy(rows = it.coerceAtLeast(1))) }
-        },
-        columnsText = columnsText,
-        onColumnsChange = { v ->
-            columnsText = v
-            v.toIntOrNull()?.let { onShapeChange(shape.copy(columns = it.coerceAtLeast(1))) }
-        },
-        bitmapSizeText = bitmapSizeText,
-        onBitmapSizeChange = { v ->
-            bitmapSizeText = v
-            v.toIntOrNull()?.let { onShapeChange(shape.copy(bitmapSize = it.coerceAtLeast(1))) }
-        },
-        maxButtonSizeText = maxButtonSizeText,
-        onMaxButtonSizeChange = { v ->
-            maxButtonSizeText = v
-            v.toIntOrNull()?.let { onShapeChange(shape.copy(maxButtonSizeDp = it.coerceAtLeast(0))) }
-        }
+        range = NumberRange(range.first.toDouble(), range.last.toDouble()),
+        actions = NumberFieldActions(
+            increase = stringResource(Res.string.timer_step_increase, name),
+            decrease = stringResource(Res.string.timer_step_decrease, name),
+        ),
+        modifier = modifier,
+        helper = helper,
     )
 }
 
@@ -405,17 +388,15 @@ private fun CompanionConnectionFields(
     onUpdate: (CompanionSatelliteSettings.() -> CompanionSatelliteSettings) -> Unit,
 ) {
     var hostText by rememberFieldText(connection.id, connection.host)
-    var portText by rememberFieldText(connection.id, connection.port)
+    var pendingPort by remember(connection.id, connection.port) { mutableStateOf(connection.port) }
     var portFocused by remember { mutableStateOf(false) }
+    var portEntered by remember { mutableStateOf(false) }
 
-    // Saved on Enter or on leaving the field, never per keystroke: each save reconnects, and typing
-    // 70000 used to save 7000 on the way -- a port nobody asked for. Anything unusable reverts.
+    // Saved on Enter, on leaving the field or from its arrows, never per keystroke: each save
+    // reconnects, and typing 70000 would otherwise save 7000 on the way -- a port nobody asked for.
     fun commitPort() {
-        val port = portText.trim().toIntOrNull()?.takeIf { it in CompanionSatelliteClient.VALID_PORTS }
-        if (port == null) portText = connection.port.toString()
-        else if (port != connection.port) onUpdate { copy(port = port) }
+        if (pendingPort != connection.port) onUpdate { copy(port = pendingPort) }
     }
-    var reconnectDelayText by rememberFieldText(connection.id, connection.reconnectDelayMs)
 
     CompanionTextRow(
         Res.string.companion_satellite_connection_name,
@@ -436,18 +417,28 @@ private fun CompanionConnectionFields(
                 placeholder = stringResource(Res.string.companion_satellite_host_hint),
                 modifier = Modifier.weight(1f)
             )
-            TextField(
-                value = portText,
-                onValueChange = { portText = it },
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done,
-                ),
-                keyboardActions = KeyboardActions(onDone = { commitPort() }),
-                modifier = Modifier.width(68.dp).onFocusChanged { state ->
-                    if (portFocused && !state.isFocused) commitPort()
-                    portFocused = state.isFocused
-                }
+            CompanionNumberField(
+                label = "",
+                value = pendingPort,
+                range = CompanionSatelliteClient.VALID_PORTS,
+                onChange = { port ->
+                    pendingPort = port
+                    // The arrows never take focus, and Enter's own clamp lands here after it.
+                    if (!portFocused || portEntered) commitPort()
+                },
+                modifier = Modifier.width(PORT_FIELD_WIDTH)
+                    .onFocusChanged { state ->
+                        if (portFocused && !state.hasFocus) commitPort()
+                        portFocused = state.hasFocus
+                    }
+                    .onPreviewKeyEvent { event ->
+                        if (event.type == KeyEventType.KeyDown) {
+                            portEntered = event.key == Key.Enter || event.key == Key.NumPadEnter
+                            if (portEntered) commitPort()
+                        }
+                        false
+                    },
+                name = stringResource(Res.string.server_port),
             )
         }
     }
@@ -475,16 +466,13 @@ private fun CompanionConnectionFields(
     ) { value -> onUpdate { copy(productName = value) } }
 
     SettingRow(label = Res.string.companion_satellite_reconnect_delay) {
-        TextField(
-            value = reconnectDelayText,
-            onValueChange = { v ->
-                reconnectDelayText = v
-                v.toIntOrNull()?.let {
-                    onUpdate { copy(reconnectDelayMs = it.coerceAtLeast(MIN_RECONNECT_DELAY_MS)) }
-                }
-            },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.width(120.dp)
+        CompanionNumberField(
+            label = "",
+            value = connection.reconnectDelayMs,
+            range = RECONNECT_DELAY_RANGE,
+            onChange = { onUpdate { copy(reconnectDelayMs = it) } },
+            modifier = Modifier.width(140.dp),
+            name = stringResource(Res.string.companion_satellite_reconnect_delay),
         )
     }
 }
@@ -505,48 +493,47 @@ private fun CompanionPlacements(
         style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
     )
-    Spacer(Modifier.height(4.dp))
+    Spacer(Modifier.height(12.dp))
 
-    CompanionPlacement(
-        connection.id,
-        stringResource(Res.string.companion_satellite_show_in_tab),
-        connection.showInTab,
-        { onUpdate { copy(showInTab = it) } },
-        PlacementShape(connection.tabRows, connection.tabColumns, connection.tabBitmapSize,
-            connection.tabMaxButtonSizeDp),
-    ) { shape ->
-        onUpdate {
-            copy(tabRows = shape.rows, tabColumns = shape.columns, tabBitmapSize = shape.bitmapSize,
-                tabMaxButtonSizeDp = shape.maxButtonSizeDp)
+    Column(verticalArrangement = Arrangement.spacedBy(PLACEMENT_ROW_GAP)) {
+        CompanionPlacement(
+            stringResource(Res.string.companion_satellite_show_in_tab),
+            connection.showInTab,
+            { onUpdate { copy(showInTab = it) } },
+            PlacementShape(connection.tabRows, connection.tabColumns, connection.tabBitmapSize,
+                connection.tabMaxButtonSizeDp),
+        ) { shape ->
+            onUpdate {
+                copy(tabRows = shape.rows, tabColumns = shape.columns, tabBitmapSize = shape.bitmapSize,
+                    tabMaxButtonSizeDp = shape.maxButtonSizeDp)
+            }
         }
-    }
 
-    CompanionPlacement(
-        connection.id,
-        stringResource(Res.string.companion_satellite_show_in_left_sidebar),
-        connection.showInLeftSidebar,
-        { onUpdate { copy(showInLeftSidebar = it) } },
-        PlacementShape(connection.leftSidebarRows, connection.leftSidebarColumns,
-            connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp),
-    ) { shape ->
-        onUpdate {
-            copy(leftSidebarRows = shape.rows, leftSidebarColumns = shape.columns,
-                leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+        CompanionPlacement(
+            stringResource(Res.string.companion_satellite_show_in_left_sidebar),
+            connection.showInLeftSidebar,
+            { onUpdate { copy(showInLeftSidebar = it) } },
+            PlacementShape(connection.leftSidebarRows, connection.leftSidebarColumns,
+                connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp),
+        ) { shape ->
+            onUpdate {
+                copy(leftSidebarRows = shape.rows, leftSidebarColumns = shape.columns,
+                    leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+            }
         }
-    }
 
-    CompanionPlacement(
-        connection.id,
-        stringResource(Res.string.companion_satellite_show_in_right_sidebar),
-        connection.showInRightSidebar,
-        { onUpdate { copy(showInRightSidebar = it) } },
-        PlacementShape(connection.rightSidebarRows, connection.rightSidebarColumns,
-            connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp),
-    ) { shape ->
-        onUpdate {
-            copy(rightSidebarRows = shape.rows, rightSidebarColumns = shape.columns,
-                rightSidebarBitmapSize = shape.bitmapSize,
-                rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+        CompanionPlacement(
+            stringResource(Res.string.companion_satellite_show_in_right_sidebar),
+            connection.showInRightSidebar,
+            { onUpdate { copy(showInRightSidebar = it) } },
+            PlacementShape(connection.rightSidebarRows, connection.rightSidebarColumns,
+                connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp),
+        ) { shape ->
+            onUpdate {
+                copy(rightSidebarRows = shape.rows, rightSidebarColumns = shape.columns,
+                    rightSidebarBitmapSize = shape.bitmapSize,
+                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+            }
         }
     }
 }
