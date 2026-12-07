@@ -2,6 +2,12 @@
 
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.lottiegen.ui.settle
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
@@ -103,9 +109,14 @@ class BandControlPanelTest {
         assertTrue(m.borderThickness > 0 && m.cornerRadiusPx > 0 && m.insetPx > 0 && m.paddingPx > 0)
         assertNotEquals(BibleLottieGenConfig().gradientPosition, m.gradientPosition)
         assertTrue(hasNode(Strings.bandBorderColor.uppercase()))
-        repeat(5) { tapRightOf(Strings.bandLookAlpha, 30.dp, it) }
+        // Every colour field, the border's included, takes its opacity as the hex's last byte.
+        colorFieldIndices().forEach {
+            onAllNodes(hasSetTextAction())[it].performTextReplacement("#1234561a")
+            settle()
+        }
         val a = vm.config
-        assertTrue(listOf(a.bgAlpha, a.secondAlpha, a.accentAlpha, a.tertiaryAlpha, a.borderAlpha).all { it < 100 })
+        val alphas = listOf(a.bgAlpha, a.secondAlpha, a.accentAlpha, a.tertiaryAlpha, a.borderAlpha)
+        assertTrue(alphas.all { it < 100 }, "every opacity was set: $alphas")
     }
 
     @Test
@@ -220,9 +231,6 @@ class BandControlPanelTest {
         assertEquals("Poppins", c.previewFontFamily)
         assertTrue(c.previewBold && c.previewItalic && c.previewShadow)
         assertEquals(TextShaping.WHOLE_LINES, c.textShaping)
-        tapBelow(Strings.bandLabel("text_opacity", kind), 13.dp, 0.1f)
-        tapBelow(Strings.bandLabel("reference_opacity", kind), 13.dp, 0.1f)
-        assertTrue(vm.config.textAlpha < 50 && vm.config.referenceAlpha < 50)
         for (i in 1..4) {
             click(Strings.bandLabel("preview_text_$i", kind))
             type(previewText(vm.config, i), "Verse $i")
@@ -235,9 +243,11 @@ class BandControlPanelTest {
         )
         assertEquals(listOf("Ref 1", "Ref 2", "Ref 3", "Ref 4"),
             listOf(t.previewReference1, t.previewReference2, t.previewReference3, t.previewReference4))
-        type(t.previewTextColor, "abcdef")
-        type(t.previewReferenceColor, "#fedcba")
+        // Each colour carries its opacity as the hex's last byte: 0x1A is a tenth.
+        type(t.previewTextColor, "abcdef1a")
+        type(t.previewReferenceColor, "#fedcba1a")
         assertEquals("#ABCDEF" to "#FEDCBA", vm.config.previewTextColor to vm.config.previewReferenceColor)
+        assertEquals(10 to 10, vm.config.textAlpha to vm.config.referenceAlpha)
     }
 
     @Test
@@ -320,4 +330,14 @@ class BandControlPanelTest {
 
     private fun previewReference(c: BibleLottieGenConfig, i: Int) =
         listOf(c.previewReference1, c.previewReference2, c.previewReference3, c.previewReference4)[i - 1]
+
+    /** Where the colour fields are among the text fields: the ones showing six hex digits. */
+    private fun ComposeUiTest.colorFieldIndices(): List<Int> =
+        onAllNodes(hasSetTextAction()).fetchSemanticsNodes().withIndex()
+            .filter { (_, node) ->
+                node.config.getOrNull(SemanticsProperties.EditableText)?.text?.matches(HEX) == true
+            }
+            .map { it.index }
 }
+
+private val HEX = Regex("#?[0-9A-Fa-f]{6}")

@@ -157,8 +157,8 @@ class BackgroundSettingsTabStructureTest {
         )
         backgroundTab(settings) { _ ->
             openSurface(Surface.BIBLE_LOWER_THIRD)
-            assertEquals(1, controlsCount("TOP COLOR:"), "a gradient has two ends")
-            assertEquals(1, controlsCount("BOTTOM COLOR:"), "and this is the other")
+            assertEquals(1, controlsCount("TOP"), "a gradient has two ends")
+            assertEquals(1, controlsCount("BOTTOM"), "and this is the other")
         }
     }
 }

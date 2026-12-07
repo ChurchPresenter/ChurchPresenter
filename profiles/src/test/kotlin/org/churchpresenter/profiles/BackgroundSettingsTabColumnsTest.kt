@@ -2,6 +2,9 @@
 
 package org.churchpresenter.profiles
 
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
+import kotlin.math.roundToInt
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -137,10 +140,10 @@ class BackgroundSettingsTabColumnsTest {
     )
 
     @Test
-    fun `the gradient sliders read back what is stored`() = backgroundTab(gradientFixture()) { _ ->
+    fun `the gradient controls read back what is stored`() = backgroundTab(gradientFixture()) { _ ->
         openSurface(Surface.BIBLE_LOWER_THIRD)
-        assertSliderShows("TOP OPACITY", 20, "the top opacity slider")
-        assertSliderShows("BOTTOM OPACITY", 70, "the bottom opacity slider")
+        onAllNodesWithText("20%").assertCountEquals(1)
+        onAllNodesWithText("70%").assertCountEquals(1)
         assertSliderShows("TRANSITION POSITION", 40, "the transition position slider")
     }
 
@@ -148,12 +151,12 @@ class BackgroundSettingsTabColumnsTest {
     fun `the gradient colour fields store the confirmed hex`() = backgroundTab(gradientFixture()) { settings ->
         openSurface(Surface.BIBLE_LOWER_THIRD)
         // The picker normalises what it stores to upper case, so compare on that footing.
-        recolor("#212223", "#aabbcc")
+        retypeColor("#212223", "#aabbcc")
         assertEquals(
             "#aabbcc",
             settings().backgroundSettings.bibleLowerThirdBackground.gradientTopColor.lowercase(),
         )
-        recolor("#242526", "#ddeeff")
+        retypeColor("#242526", "#ddeeff")
         assertEquals(
             "#ddeeff",
             settings().backgroundSettings.bibleLowerThirdBackground.gradientBottomColor.lowercase(),
@@ -161,12 +164,13 @@ class BackgroundSettingsTabColumnsTest {
     }
 
     @Test
-    fun `the gradient sliders store new values`() = backgroundTab(gradientFixture()) { settings ->
+    fun `the gradient opacity and position store new values`() = backgroundTab(gradientFixture()) { settings ->
         openSurface(Surface.BIBLE_LOWER_THIRD)
-        val top = dragSlider("TOP OPACITY", 0.5f)
+        // The top colour's opacity is the last byte of its hex: 0x80 is half.
+        retypeColor("#212223", "#21222380")
         assertEquals(
-            top,
-            (settings().backgroundSettings.bibleLowerThirdBackground.gradientTopOpacity * 100).toInt(),
+            50,
+            (settings().backgroundSettings.bibleLowerThirdBackground.gradientTopOpacity * 100).roundToInt(),
         )
         val position = dragSlider("TRANSITION POSITION", 0.75f)
         assertEquals(
@@ -178,7 +182,7 @@ class BackgroundSettingsTabColumnsTest {
     @Test
     fun `a surface's colour is stored against that surface only`() = backgroundTab { settings ->
         setSurfaceType(Surface.SONG, TypeLabel.COLOR)
-        recolor(BackgroundConfig().backgroundColor, "#272829")
+        retypeColor(BackgroundConfig().backgroundColor, "#272829")
         assertEquals("#272829", settings().backgroundSettings.songBackground.backgroundColor.lowercase())
         assertEquals(
             BackgroundConfig().backgroundColor,

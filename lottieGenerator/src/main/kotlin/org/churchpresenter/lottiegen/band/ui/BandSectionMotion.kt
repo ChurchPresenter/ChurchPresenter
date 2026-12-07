@@ -148,11 +148,11 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
     }
 }
 
-/** The five phases side by side, each as wide as it is long. */
+/** The five phases side by side, each as wide as it is long; the Motion section's and the preview's. */
 @Composable
-private fun PhaseBar(cfg: BibleLottieGenConfig) {
+internal fun PhaseBar(cfg: BibleLottieGenConfig, modifier: Modifier = Modifier) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .height(22.dp)
             .clip(FIELD_SHAPE)
