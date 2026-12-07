@@ -5,7 +5,6 @@
 
 package org.churchpresenter.slides.tabs
 
-import androidx.compose.ui.focus.focusProperties
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.CircularButton
@@ -122,8 +121,6 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel) {
                 icon = painterResource(IconRes.drawable.ic_skip_previous),
                 contentDescription = stringResource(Res.string.previous_image),
                 onClick = { viewModel.previousImage(onInstanceLinkSendPreviousPicture) },
-                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
-                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendPreviousPicture != null,
             )
         }
@@ -133,8 +130,6 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel) {
                 icon = painterResource(IconRes.drawable.ic_skip_next),
                 contentDescription = stringResource(Res.string.next_image),
                 onClick = { viewModel.nextImage(onInstanceLinkSendNextPicture) },
-                // Mouse only, like the arrow keys they stand for: no focus ring after a click.
-                modifier = Modifier.focusProperties { canFocus = false },
                 enabled = viewModel.images.isNotEmpty() || onInstanceLinkSendNextPicture != null,
             )
         }

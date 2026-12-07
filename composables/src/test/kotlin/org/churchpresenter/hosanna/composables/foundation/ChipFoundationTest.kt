@@ -101,14 +101,7 @@ class ChipFoundationTest {
 
     @Test
     fun `a disabled chip looks the same whatever its color`() {
-        val ink = c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
-        val expected = ChipColors(
-            c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER),
-            Color.Transparent,
-            ink,
-            ink,
-            null,
-        )
+        val expected = ChipColors(c.disabledContainer, Color.Transparent, c.onDisabled, c.onDisabled, null)
         ChipColor.entries.forEach { color ->
             assertEquals(expected, c.chipColors(color, false, ButtonState.Disabled))
             assertEquals(expected, c.chipColors(color, true, ButtonState.Disabled))

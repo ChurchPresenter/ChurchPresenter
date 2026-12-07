@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">نمایش QR روی صفحه</string>
     <string name="qa_admin_panel">تابلوی مدیریت</string>
     <string name="qa_server_hint">برای فعال شدن پرسش و پاسخ، سرور companion را راه بیندازید</string>
-    <string name="qa_cooldown_label">فاصلهٔ میان پرسش‌ها (ثانیه)</string>
+    <string name="qa_cooldown_label">فاصله (ثانیه)</string>
     <string name="qa_qr_message_label">پیام کد QR</string>
     <string name="qa_qr_message_default">برای پرسیدن، پویش کنید</string>
     <string name="qa_qr_message_reset">بازگرداندن به پیش‌فرض</string>

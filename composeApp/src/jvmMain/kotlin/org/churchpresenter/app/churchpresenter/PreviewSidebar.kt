@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -97,7 +99,6 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.size
 import org.churchpresenter.dialogs.LiveActionButton
 import org.churchpresenter.dialogs.LiveTool
-import org.churchpresenter.theme.AppTheme
 
 /**
  * A Companion surface drawn in one of the main screen's sidebars: the connection it shows and where.
@@ -476,6 +477,7 @@ private fun ClearLayersButton(
             label = stringResource(Res.string.tooltip_clear_layers),
             onClick = { menuOpen = true },
             modifier = Modifier.testTag(CLEAR_LAYERS_BUTTON_TAG),
+            chip = false,
         )
         Menu(
             expanded = menuOpen,
@@ -506,21 +508,21 @@ internal const val CLEAR_LAYERS_BUTTON_TAG = "preview_clear_layers"
 /**
  * Beside the gear: clears the words on air -- a song, Bible verses, a question, a dictionary entry --
  * and leaves the background up.
- * While they are off the key stays pressed in, with the accent dot, and turns into a "show text"
- * key -- pressed again, it puts them back.
+ * While they are off the icon turns accent and becomes "show text" -- pressed again, it puts them back.
  */
 @Composable
 private fun ClearTextButton(presenterManager: PresenterManager) {
     val cleared = presenterManager.textCleared
-    ToolbarKey(
-        painter = rememberVectorPainter(if (cleared) Icons.Outlined.TextFields else Icons.Outlined.FormatClear),
-        text = stringResource(if (cleared) Res.string.tooltip_restore_text else Res.string.tooltip_clear_text),
-        onClick = { if (cleared) presenterManager.restoreText() else presenterManager.clearTextOnly() },
-        style = ToolbarKeyStyle.PANEL_TOGGLE,
-        open = cleared,
-        buttonSize = 40.dp,
-        tint = if (cleared) AppTheme.colors.primary else AppTheme.colors.onSurface,
-    )
+    val name = stringResource(if (cleared) Res.string.tooltip_restore_text else Res.string.tooltip_clear_text)
+    Tooltip(text = name) {
+        FlatIconButton(
+            icon = rememberVectorPainter(if (cleared) Icons.Outlined.TextFields else Icons.Outlined.FormatClear),
+            contentDescription = name,
+            onClick = { if (cleared) presenterManager.restoreText() else presenterManager.clearTextOnly() },
+            modifier = Modifier.size(40.dp),
+            tone = if (cleared) IconTone.Accent else IconTone.Plain,
+        )
+    }
 }
 
 /** The gear beside the clear button: opens the editor for how the preview panel is arranged. */

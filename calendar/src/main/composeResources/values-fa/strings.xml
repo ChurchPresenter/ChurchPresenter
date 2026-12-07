@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">تیم کلیسا</string>
     <string name="calendar_export_staff_sub">ترتیب برنامه کامل با زمان ردیف‌ها، مدت‌ها، نشانه‌ها و موارد پیش و پس از مراسم</string>
     <string name="calendar_export_choose">انتخاب کنید کدام نسخه خروجی گرفته شود</string>
+    <string name="calendar_color_pick">گزینش رنگ</string>
+    <string name="calendar_color_none">هیچ</string>
+    <string name="calendar_color_opacity">شفافیت</string>
+    <string name="calendar_color_swatches">رنگ‌های بخش</string>
+    <string name="calendar_color_recent">اخیر</string>
+    <string name="calendar_color_invalid">رنگ نامعتبر</string>
 </resources>

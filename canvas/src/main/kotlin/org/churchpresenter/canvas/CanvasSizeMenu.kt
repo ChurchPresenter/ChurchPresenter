@@ -27,13 +27,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_transform_h
+import org.churchpresenter.strings.generated.resources.canvas_transform_w
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import kotlin.math.roundToInt
 import org.churchpresenter.strings.generated.resources.canvas_dual_layout
 import org.churchpresenter.strings.generated.resources.canvas_size
 import org.churchpresenter.strings.generated.resources.canvas_size_custom
 import org.churchpresenter.strings.generated.resources.canvas_size_match_output
 import org.churchpresenter.strings.generated.resources.canvas_size_set
 import org.churchpresenter.strings.generated.resources.canvas_size_tooltip
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -166,20 +170,22 @@ private fun CustomSizeRow(currentWidth: Int, currentHeight: Int, onChoose: (Int,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(Res.string.canvas_size_custom), style = AppTheme.typography.caption)
-        NumberSettingsTextField(
-            modifier = Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_WIDTH_TAG),
-            initialText = customWidth,
-            range = CANVAS_SIDE_RANGE,
-            onValueChange = { customWidth = it },
+        Text(
+            stringResource(Res.string.canvas_size_custom),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface,
         )
-        Text("×", style = AppTheme.typography.caption)
-        NumberSettingsTextField(
-            modifier = Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_HEIGHT_TAG),
-            initialText = customHeight,
-            range = CANVAS_SIDE_RANGE,
-            onValueChange = { customHeight = it },
-        )
+        SideField(
+            customWidth,
+            stringResource(Res.string.canvas_transform_w),
+            Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_WIDTH_TAG),
+        ) { customWidth = it }
+        Text("×", style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
+        SideField(
+            customHeight,
+            stringResource(Res.string.canvas_transform_h),
+            Modifier.width(CUSTOM_FIELD_WIDTH).testTag(CANVAS_SIZE_HEIGHT_TAG),
+        ) { customHeight = it }
         StandardButton(
             text = stringResource(Res.string.canvas_size_set),
             onClick = { onChoose(customWidth, customHeight) },
@@ -189,3 +195,18 @@ private fun CustomSizeRow(currentWidth: Int, currentHeight: Int, onChoose: (Int,
         )
     }
 }
+
+/** One side of a custom canvas size, in pixels, with no label of its own: the row says what it is. */
+@Composable
+private fun SideField(pixels: Int, side: String, modifier: Modifier, onChange: (Int) -> Unit) {
+    NumberField(
+        value = pixels.toDouble(),
+        onValueChange = { onChange(it.roundToInt()) },
+        label = "",
+        range = CANVAS_SIDE_NUMBERS,
+        actions = stepActions(side),
+        modifier = modifier,
+    )
+}
+
+private val CANVAS_SIDE_NUMBERS = NumberRange(CANVAS_SIDE_RANGE.first.toDouble(), CANVAS_SIDE_RANGE.last.toDouble())

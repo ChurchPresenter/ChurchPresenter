@@ -26,6 +26,7 @@ import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.ThemeMode
+import androidx.compose.ui.test.performTextReplacement
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -193,13 +194,13 @@ class EditSongOutputPaneTest {
 
         press(Label.LARGER)
         press(Label.LARGER)
-        onNodeWithText("120%").assertExists()
+        sizeField("120").assertExists()
         press(Label.SMALLER)
         tap(Label.SAVE)
         assertEquals(110, saved()?.textOverrides?.sizePercent)
 
         reset("size")
-        onNodeWithText("100%").assertExists()
+        sizeField("100").assertExists()
         tap(Label.SAVE)
         assertEquals(SongTextOverrides(), saved()?.textOverrides)
     }
@@ -208,16 +209,19 @@ class EditSongOutputPaneTest {
     fun `the size stops at the top of its range`() = editor(song = song(SongTextOverrides(sizePercent = 200))) {
         onNodeWithContentDescription(Label.LARGER).assertIsNotEnabled()
         press(Label.SMALLER)
-        onNodeWithText("190%").assertExists()
+        sizeField("190").assertExists()
         onNodeWithContentDescription(Label.LARGER).assertIsEnabled()
     }
 
     @Test
     fun `the size stops at the bottom of its range`() = editor(song = song(SongTextOverrides(sizePercent = 60))) {
         press(Label.SMALLER)
-        onNodeWithText("50%").assertExists()
+        sizeField("50").assertExists()
         onNodeWithContentDescription(Label.SMALLER).assertIsNotEnabled()
     }
+
+    /** The size field showing [percent]; the kit field shows the bare number. */
+    private fun ComposeUiTest.sizeField(percent: String) = onNode(hasSetTextAction() and hasText(percent))
 
     private val ownLook = SongTextOverrides(
         sizePercent = 90,
@@ -225,6 +229,17 @@ class EditSongOutputPaneTest {
         secondVoiceColor = "#FF8A65",
         thirdVoiceColor = "#4EA72E",
     )
+
+    @Test
+    fun `typing a color writes the song's own color and leaves the voices alone`() = editor(
+        song = song(ownLook),
+    ) { saved ->
+        onNode(hasSetTextAction() and hasText("#A8D8FF")).performTextReplacement("#112233")
+        waitForIdle()
+        tap(Label.SAVE)
+        assertEquals("#112233", saved()?.textOverrides?.color)
+        assertEquals("#FF8A65", saved()?.textOverrides?.secondVoiceColor)
+    }
 
     @Test
     fun `each of the song's own values has a reset, and each reset drops only its own`() = editor(

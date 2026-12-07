@@ -13,7 +13,6 @@ import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -67,6 +66,7 @@ import org.churchpresenter.hosanna.composables.model.sliderStepDots
 import org.churchpresenter.hosanna.composables.model.sliderValueAt
 import org.churchpresenter.hosanna.composables.model.snapToOrigin
 import org.churchpresenter.theme.tabular
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 
@@ -104,7 +104,7 @@ fun Slider(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.sliderColors(state)
     val shown = valueText ?: if (centered) signedText(value, range.decimals) else formatNumber(value, range.decimals)
@@ -202,7 +202,9 @@ private fun SliderTrack(
                     return if (centered) snapToOrigin(next, range) else next
                 }
                 awaitEachGesture {
-                    val down = awaitFirstDown()
+                    // A centered slider's double-click reset sees the press first and claims it, so
+                    // the drag takes the press whether or not it was claimed.
+                    val down = awaitFirstDown(requireUnconsumed = false)
                     val press = PressInteraction.Press(down.position)
                     interactionSource.tryEmit(press)
                     change(at(down.position.x))

@@ -189,7 +189,7 @@ private fun leadingFor(draw: (@Composable (key: String) -> Unit)?, key: String):
     draw?.let { { it(key) } }
 
 @Composable
-private fun menuScrollbarStyle(): ScrollbarStyle {
+internal fun menuScrollbarStyle(): ScrollbarStyle {
     val thumb = AppTheme.colors.onSurfaceFaint
     return ScrollbarStyle(
         minimalHeight = MenuDefaults.RowHeight,

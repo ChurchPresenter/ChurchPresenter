@@ -71,7 +71,10 @@ internal fun opensMenu(event: KeyEvent): Boolean = event.type == KeyEventType.Ke
     (event.key == Key.Enter || event.key == Key.Spacebar || event.key == Key.DirectionDown)
 
 internal fun dropdownContainer(container: Color, state: FieldState, inline: Boolean): Color =
-    if (inline && state == FieldState.Rest) Color.Transparent else container
+    if (inline && (state == FieldState.Rest || state == FieldState.Hovered)) Color.Transparent else container
+
+internal fun dropdownBorder(border: Color, state: FieldState, inline: Boolean): Color =
+    if (inline && state != FieldState.Focused) Color.Transparent else border
 
 internal fun labelOf(entries: List<MenuEntry>, selected: String?): String? =
     entries.firstNotNullOfOrNull { (it as? MenuEntry.Item)?.takeIf { item -> item.key == selected }?.label }
@@ -90,7 +93,8 @@ internal fun labelOf(entries: List<MenuEntry>, selected: String?): String? =
  * @param search turns on a search field at the top of the menu.
  * @param enabled whether the field can be used.
  * @param readOnly shows the pick but does not open the menu.
- * @param inline draws no fill at rest, so the field sits on whatever is under it, as in a table row.
+ * @param inline draws no fill or border until focused, so the field sits on whatever is
+ *   under it, as in a table row.
  * @param itemLeading a picture for an item, such as a thumbnail, drawn on its menu line.
  * @param fieldLeading a picture drawn in the field before the pick, such as a small thumbnail of it.
  * @param menuWidth the menu's width where it must be wider than its field.
@@ -121,7 +125,7 @@ fun Dropdown(
     val colors = AppTheme.colors.fieldColors(state, error != null)
     val spec = tween<Color>(FieldDefaults.TRANSITION_MILLIS, easing = EaseOut)
     val container by animateColorAsState(dropdownContainer(colors.container, state, inline), spec)
-    val border by animateColorAsState(colors.border, spec)
+    val border by animateColorAsState(dropdownBorder(colors.border, state, inline), spec)
     val turn by animateFloatAsState(if (expanded) 180f else 0f, tween(CHEVRON_MILLIS))
     val density = LocalDensity.current
     var fieldWidth by remember { mutableStateOf(0.dp) }

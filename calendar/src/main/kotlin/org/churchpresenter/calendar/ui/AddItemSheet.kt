@@ -67,7 +67,7 @@ import org.churchpresenter.theme.AppTheme
  * time; wrapped over two lines they stop reading as one choice of many. Still well inside the
  * 1280dp the Calendar Manager window opens at.
  */
-private val SHEET_WIDTH = 960.dp
+private val SHEET_WIDTH = 1080.dp
 private val BODY_HEIGHT = 230.dp
 
 /**

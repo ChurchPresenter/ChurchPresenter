@@ -7,6 +7,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 
 private const val DARK_LUMINANCE_THRESHOLD = 0.5f
@@ -54,6 +55,13 @@ data class SemanticColors(
     val onLive: Color,
     /** Text and marks quieter than [ColorScheme.onSurfaceVariant]: placeholders, ticks, a paused bar. */
     val onSurfaceFaint: Color,
+    /**
+     * A disabled filled or tonal button: [disabledContainer] its fill and [onDisabled] its text and
+     * icon. Solid, so it looks the same on any panel, and always the quietest button in the theme:
+     * lighter than every enabled one in a light theme, darker in a dark one.
+     */
+    val disabledContainer: Color,
+    val onDisabled: Color,
     /** The stripe marking the selected row in a list. */
     val marker: Color,
     /** Strong's original-language accents. */
@@ -124,3 +132,20 @@ val MaterialTheme.semantic: SemanticColors
     @Composable
     @ReadOnlyComposable
     get() = LocalSemanticColors.current
+
+/**
+ * A disabled button's fill and text on [scheme]: white at 55% over the surface in a light theme, the
+ * text colour at 5% over it in a dark one -- so the button is always the quietest in the theme --
+ * and the text colour at 38% over that fill.
+ */
+internal fun disabledColors(scheme: ColorScheme): Pair<Color, Color> {
+    val fill = if (isDarkScheme(scheme)) {
+        scheme.onSurface.copy(alpha = DARK_DISABLED_FILL).compositeOver(scheme.surface)
+    } else {
+        Color.White.copy(alpha = LIGHT_DISABLED_FILL).compositeOver(scheme.surface)
+    }
+    return fill to scheme.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT).compositeOver(fill)
+}
+
+private const val LIGHT_DISABLED_FILL = 0.55f
+private const val DARK_DISABLED_FILL = 0.05f

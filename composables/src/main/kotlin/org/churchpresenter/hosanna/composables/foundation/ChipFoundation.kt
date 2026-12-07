@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -94,10 +93,8 @@ internal fun ThemeColors.chipColors(color: ChipColor, selected: Boolean, state: 
             container = layer(StateAlpha.FOCUS),
             ring = primary.copy(alpha = StateAlpha.FOCUS_RING),
         )
-        ButtonState.Disabled -> {
-            val ink = onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
-            ChipColors(onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER), Color.Transparent, ink, ink, null)
-        }
+        // The theme's solid disabled pair, as a disabled button has.
+        ButtonState.Disabled -> ChipColors(disabledContainer, Color.Transparent, onDisabled, onDisabled, null)
     }
 }
 
@@ -119,13 +116,15 @@ internal fun ChipFrame(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val colors = AppTheme.colors.chipColors(color, selected, buttonState(enabled, false, hovered, pressed, focused))
+    val pressedSinceFocus by rememberPressedSinceFocus(interactionSource)
+    val ring = colors.ring.takeUnless { pressedSinceFocus }
     val container by animateColorAsState(colors.container, tween(ChipDefaults.TRANSITION_MILLIS, easing = EaseOut))
     val shape = RoundedCornerShape(ChipDefaults.Radius)
     Row(
         modifier = modifier
-            .then(colors.ring?.let { Modifier.focusRing(it, ChipDefaults.Radius) } ?: Modifier)
+            .then(ring?.let { Modifier.focusRing(it, ChipDefaults.Radius) } ?: Modifier)
             .height(ChipDefaults.metrics(size).height)
             .background(container, shape)
             .border(ChipDefaults.Edge, colors.edge, shape)
@@ -157,7 +156,7 @@ internal fun ChipCircleButton(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val active = enabled && (hovered || pressed || focused)
     Box(
         modifier = Modifier

@@ -28,11 +28,11 @@ import kotlin.test.assertEquals
  */
 class SourcePropertiesShapeTest {
 
-    /** With the stroke shown, the stroke width input is the panel's own first field. */
+    /** With the stroke shown: the stroke and fill hex, the stroke width, then the gradient's own. */
     private object Field {
-        const val STROKE_WIDTH = 6
-        const val GRADIENT_ANGLE = 7
-        const val GRADIENT_POSITION = 8
+        const val STROKE_WIDTH = 8
+        const val GRADIENT_ANGLE = 10
+        const val GRADIENT_POSITION = 11
     }
 
     private val strokeOnlyTypes = listOf("line", "arrow", "freehand")
@@ -45,8 +45,7 @@ class SourcePropertiesShapeTest {
     fun `the section is headed and every control of an enclosing shape captioned`() =
         sourcePanel(Fixture.shape()) { _ ->
             listOf(
-                "Show Stroke", "STROKE", "Stroke Opacity", "FILL", "Fill Opacity",
-                "Stroke Width", "Gradient",
+                "Show Stroke", "STROKE", "FILL", "Stroke Width", "Gradient",
             ).forEach { caption ->
                 onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the shape panel")
             }
@@ -54,12 +53,12 @@ class SourcePropertiesShapeTest {
         }
 
     @Test
-    fun `an enclosing shape offers two checkboxes and one field of its own`() =
+    fun `an enclosing shape offers two checkboxes and three fields of its own`() =
         sourcePanel(Fixture.shape()) { _ ->
-            // Show Stroke and Gradient; the stroke width input. The gradient is off, so its own
-            // controls are not counted here.
+            // Show Stroke and Gradient; the stroke and fill hex and the stroke width input. The
+            // gradient is off, so its own controls are not counted here.
             checkboxes().assertCountEquals(2)
-            textFields().assertCountEquals(7)
+            textFields().assertCountEquals(9)
         }
 
     @Test
@@ -77,10 +76,9 @@ class SourcePropertiesShapeTest {
     @Test
     fun `a line offers stroke controls and nothing that fills`() = sourcePanel(line()) { _ ->
         onNodeWithText("STROKE").assertExists("a line still has a stroke colour")
-        onNodeWithText("Stroke Opacity").assertExists()
         onNodeWithText("Stroke Width").assertExists()
 
-        listOf("Show Stroke", "FILL", "Fill Opacity", "Gradient").forEach { caption ->
+        listOf("Show Stroke", "FILL", "Gradient").forEach { caption ->
             assertEquals(0, countOf(caption), "\"$caption\" has nothing to act on for a line")
         }
         checkboxes().assertCountEquals(0)
@@ -124,7 +122,6 @@ class SourcePropertiesShapeTest {
             )
             checkboxes()[0].assertIsOff()
             assertEquals(0, countOf("STROKE"), "the stroke colour goes with it")
-            assertEquals(0, countOf("Stroke Opacity"))
             assertEquals(0, countOf("Stroke Width"))
         }
 
@@ -152,19 +149,20 @@ class SourcePropertiesShapeTest {
 
     @Test
     fun `recolouring the fill stores the new hex`() = sourcePanel(Fixture.shape()) { get ->
-        recolor(fromHex = "#00000000", toHex = "#0088FF")
+        // The default fill is black at full fill opacity, so it reads as solid black.
+        recolor(fromHex = "#000000", toHex = "#0088FF")
 
         val source = get() as SceneSource.ShapeSource
         assertEquals("#0088FF", source.fillColor, "the fill takes the new colour")
         assertEquals("#FFFFFF", source.strokeColor, "and the stroke is untouched")
     }
 
-    // ── Opacity sliders ───────────────────────────────────────────────────────
+    // ── Opacity, carried by each colour ───────────────────────────────────────
 
     @Test
-    fun `dragging stroke opacity to its near end makes the outline invisible`() =
+    fun `a fully see-through stroke makes the outline invisible`() =
         sourcePanel(Fixture.shape()) { get ->
-            tapSliderUnder("Stroke Opacity", fraction = 0f, gapDp = Gap.READOUT)
+            recolor(fromHex = "#FFFFFF", toHex = "#FFFFFF00")
 
             val source = get() as SceneSource.ShapeSource
             assertEquals(0f, source.strokeOpacity)
@@ -172,13 +170,24 @@ class SourcePropertiesShapeTest {
         }
 
     @Test
-    fun `dragging fill opacity to its near end makes the fill invisible`() = sourcePanel(Fixture.shape()) { get ->
-        tapSliderUnder("Fill Opacity", fraction = 0f, gapDp = Gap.READOUT)
+    fun `a fully see-through fill makes the fill invisible`() = sourcePanel(Fixture.shape()) { get ->
+        recolor(fromHex = "#000000", toHex = "#00000000")
 
         val source = get() as SceneSource.ShapeSource
         assertEquals(0f, source.fillOpacity)
         assertEquals(1f, source.strokeOpacity, "and leaves the stroke's own opacity alone")
     }
+
+    @Test
+    fun `choosing None for the fill hides it and keeps its colour`() =
+        sourcePanel(Fixture.shape().copy(fillColor = "#00FF00")) { get ->
+            clearColor(fromHex = "#00FF00")
+
+            val source = get() as SceneSource.ShapeSource
+            assertEquals(0f, source.fillOpacity, "None draws no fill")
+            assertEquals("#00FF00", source.fillColor, "so picking a colour again starts from the last one")
+            assertFieldShows("None", "the fill field")
+        }
 
     // ── Stroke width ──────────────────────────────────────────────────────────
 
@@ -215,7 +224,7 @@ class SourcePropertiesShapeTest {
     @Test
     fun `dragging the stroke width slider to its far end is the thickest stroke`() =
         sourcePanel(Fixture.shape()) { get ->
-            tapSliderUnder("Stroke Width", fraction = 1f, gapDp = Gap.INPUT)
+            tapSliderUnder("Stroke Width", fraction = 1f)
 
             assertEquals(20f, (get() as SceneSource.ShapeSource).strokeWidth)
             assertFieldShows("20", "the input beside the slider follows it")
@@ -246,7 +255,7 @@ class SourcePropertiesShapeTest {
         onNodeWithText("COLOR 2").assertExists()
         onNodeWithText("Angle").assertExists()
         onNodeWithText("Position").assertExists()
-        textFields().assertCountEquals(9) // the stroke width, plus the angle and position inputs
+        textFields().assertCountEquals(12) // plus the second colour's hex and the angle and position inputs
     }
 
     @Test
@@ -271,9 +280,10 @@ class SourcePropertiesShapeTest {
     }
 
     @Test
-    fun `dragging the second colour's opacity writes only that opacity`() {
-        sourcePanel(Fixture.shape().copy(isGradient = true, gradientColor2Opacity = 0.8f)) { get ->
-            tapSliderUnder("Color 2 Opacity", fraction = 0f, gapDp = Gap.READOUT)
+    fun `the second colour's opacity writes only that opacity`() {
+        val gradient = Fixture.shape().copy(isGradient = true, gradientColor2 = "#00FF00", gradientColor2Opacity = 0.8f)
+        sourcePanel(gradient) { get ->
+            recolor(fromHex = "#00FF00", toHex = "#00FF0000")
 
             val source = get() as SceneSource.ShapeSource
             assertEquals(0f, source.gradientColor2Opacity)

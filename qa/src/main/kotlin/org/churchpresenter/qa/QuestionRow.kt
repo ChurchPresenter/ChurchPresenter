@@ -28,6 +28,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -114,7 +117,9 @@ internal fun QuestionRow(
             .clip(BibleListRowShape)
             .background(bgColor)
             .hoverable(hover)
-            .padding(horizontal = rowPad(12.dp), vertical = rowPad(8.dp))
+            // The end stops 6dp short of the list's own 6dp, so the last action button's edge lines up
+            // with the History button above it, 12dp from the panel's edge.
+            .padding(start = rowPad(12.dp), end = 6.dp, top = rowPad(8.dp), bottom = rowPad(8.dp))
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))
@@ -144,6 +149,7 @@ internal fun QuestionRow(
                 SubmitterText(question, Modifier.weight(1f))
             } else {
                 Spacer(Modifier.width(12.dp))
+                EditField(state, Modifier.weight(1f).padding(end = 8.dp))
             }
 
             if (!isHistory) {
@@ -153,10 +159,6 @@ internal fun QuestionRow(
                     DeleteControl(state, onDelete)
                 }
             }
-        }
-
-        if (state.editing) {
-            EditField(state)
         }
     }
 }
@@ -311,11 +313,13 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
 
 /** The question's text, being edited in place. */
 @Composable
-private fun EditField(state: QuestionRowState) {
+private fun EditField(state: QuestionRowState, modifier: Modifier) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
     TextField(
         value = state.editText,
         onValueChange = { state.editText = it },
-        modifier = Modifier.fillMaxWidth().padding(start = 50.dp, top = 4.dp).tabMovesFocus(),
+        modifier = modifier.focusRequester(focus).tabMovesFocus(),
         placeholder = stringResource(Res.string.qa_edit_question_hint),
         multiline = true,
         compact = true,

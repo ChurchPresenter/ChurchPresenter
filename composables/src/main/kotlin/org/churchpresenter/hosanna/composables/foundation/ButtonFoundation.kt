@@ -13,7 +13,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -89,6 +88,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> secondary to onSecondary
             ButtonIntent.Success -> success to onSuccess
             ButtonIntent.Warning -> tertiary to onTertiary
+            ButtonIntent.Subtle -> surfaceVariant to onSurfaceVariant
         }
         ButtonHierarchy.Secondary -> when (intent) {
             ButtonIntent.Default -> primaryContainer to onPrimaryContainer
@@ -96,6 +96,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> secondaryContainer to onSecondaryContainer
             ButtonIntent.Success -> successContainer to onSuccessContainer
             ButtonIntent.Warning -> tertiaryContainer to onTertiaryContainer
+            ButtonIntent.Subtle -> surfaceVariant to onSurfaceVariant
         }
         ButtonHierarchy.Tertiary -> when (intent) {
             ButtonIntent.Default -> Color.Transparent to primary
@@ -103,6 +104,7 @@ internal fun ThemeColors.restColors(hierarchy: ButtonHierarchy, intent: ButtonIn
             ButtonIntent.Neutral -> Color.Transparent to secondary
             ButtonIntent.Success -> Color.Transparent to success
             ButtonIntent.Warning -> Color.Transparent to tertiary
+            ButtonIntent.Subtle -> Color.Transparent to onSurfaceVariant
         }
     }
 
@@ -123,15 +125,12 @@ internal fun ThemeColors.buttonColors(
             content,
             primary.copy(alpha = StateAlpha.FOCUS_RING),
         )
-        ButtonState.Disabled -> ButtonColors(
-            if (hierarchy == ButtonHierarchy.Tertiary) {
-                Color.Transparent
-            } else {
-                onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER)
-            },
-            onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT),
-            null,
-        )
+        // A text-only button stays see-through; a filled one takes the theme's solid disabled pair.
+        ButtonState.Disabled -> if (hierarchy == ButtonHierarchy.Tertiary) {
+            ButtonColors(Color.Transparent, onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT), null)
+        } else {
+            ButtonColors(disabledContainer, onDisabled, null)
+        }
     }
 }
 
@@ -171,7 +170,7 @@ internal fun ButtonFrame(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     // A flat button rings only for the keyboard, with the app's own ring, which its caller applies.
     val state = buttonState(enabled, loading, hovered, pressed, focused && look.ink == null)
     val colors = AppTheme.colors.buttonColors(look.hierarchy, look.intent, state, look.ink)

@@ -1623,7 +1623,7 @@
     <string name="qa_show_qr">Prikaži QR na zaslonu</string>
     <string name="qa_admin_panel">Upravljačka ploča</string>
     <string name="qa_server_hint">Pokrenite companion poslužitelj da biste omogućili pitanja</string>
-    <string name="qa_cooldown_label">Pauza između pitanja (s)</string>
+    <string name="qa_cooldown_label">Pauza (s)</string>
     <string name="qa_qr_message_label">Poruka uz QR kod</string>
     <string name="qa_qr_message_default">Skenirajte da biste postavili pitanje</string>
     <string name="qa_qr_message_reset">Vrati na zadano</string>

@@ -5,32 +5,34 @@ package org.churchpresenter.canvas
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
-import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import org.churchpresenter.sharedui.testing.confirmColorDialogWith
+import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.sharedui.utils.FontCatalog
 import org.churchpresenter.sharedui.utils.Utils
 import kotlin.test.assertEquals
 
-/** Opens the colour field showing [fromHex], types [toHex] and confirms -- the whole round trip. */
+/**
+ * Types [toHex] into the colour field showing [fromHex] (a hex, or "None"); the field applies a typed
+ * colour as it is typed.
+ */
 fun ComposeUiTest.recolor(fromHex: String, toHex: String) {
-    fun showingOldColour() = onAllNodes(hasClickAction() and hasText(fromHex, ignoreCase = true))
-        .fetchSemanticsNodes(atLeastOneRootRequired = false).size
-    val before = showingOldColour()
-    onAllNodes(hasClickAction() and hasText(fromHex))
+    fun showing(hex: String) = onAllNodes(hasSetTextAction() and hasText(hex, ignoreCase = true))
+    val before = showing(fromHex).fetchSemanticsNodes(atLeastOneRootRequired = false).size
+    showing(fromHex)
         .firstOrFail("no colour field is showing $fromHex")
         .performScrollTo()
-        .performClick()
+        .performTextReplacement(toHex)
     waitForIdle()
-    confirmColorDialogWith(toHex)
-    onAllNodes(hasClickAction() and hasText(toHex, ignoreCase = true))
-        .firstOrFail("the colour field just edited must display $toHex")
-        .assertExists("the colour field just edited must display $toHex")
+    showing(toHex).firstOrFail("the colour field just edited must display $toHex")
     // Counted rather than asserted absent: several controls share a default colour, and only the
     // one that was edited should have stopped showing it.
-    assertEquals(before - 1, showingOldColour(), "one fewer field must show $fromHex after the edit")
+    assertEquals(
+        before - 1,
+        showing(fromHex).fetchSemanticsNodes(atLeastOneRootRequired = false).size,
+        "one fewer field must show $fromHex after the edit",
+    )
 }
 
 private fun SemanticsNodeInteractionCollection.firstOrFail(message: String): SemanticsNodeInteraction {

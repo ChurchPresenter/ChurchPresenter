@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -59,6 +60,10 @@ private const val DEFINITION_PREVIEW_CHARS = 200
  * Takes [highlightedNumber] rather than the entry: the number is all the verse rows need, and
  * passing it keeps this section independent of the entry it was opened from.
  */
+
+private val BOOK_FILTER_WIDTH = 200.dp
+private val CHAPTER_FILTER_WIDTH = 120.dp
+
 @Composable
 internal fun InScriptureSection(
     highlightedNumber: String,
@@ -103,7 +108,7 @@ internal fun InScriptureSection(
                     availableBooks = cardAvailableBooks,
                     getBookName = getBookName,
                     onSelect = onFilterCardsByBook,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(BOOK_FILTER_WIDTH),
                 )
                 if (cardBookFilter != null && cardAvailableChapters.size > 1) {
                     InScriptureChapterDropdown(
@@ -111,7 +116,7 @@ internal fun InScriptureSection(
                         selectedChapter = cardChapterFilter,
                         availableChapters = cardAvailableChapters,
                         onSelect = onFilterCardsByChapter,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.width(CHAPTER_FILTER_WIDTH),
                     )
                 }
             }

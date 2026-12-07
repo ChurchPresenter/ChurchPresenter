@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">QR ni ekranda koʻrsatish</string>
     <string name="qa_admin_panel">Boshqaruv paneli</string>
     <string name="qa_server_hint">Savol-javobni yoqish uchun companion serverini ishga tushiring</string>
-    <string name="qa_cooldown_label">Savollar orasidagi tanaffus (son.)</string>
+    <string name="qa_cooldown_label">Tanaffus (son.)</string>
     <string name="qa_qr_message_label">QR kod xabari</string>
     <string name="qa_qr_message_default">Savol berish uchun skanerlang</string>
     <string name="qa_qr_message_reset">Standart holatga qaytarish</string>

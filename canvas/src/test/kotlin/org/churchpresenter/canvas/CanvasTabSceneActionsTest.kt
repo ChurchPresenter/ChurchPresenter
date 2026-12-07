@@ -2,10 +2,9 @@
 
 package org.churchpresenter.canvas
 
-import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
-import org.churchpresenter.sharedui.testing.confirmColorDialogWith
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import kotlin.test.Test
@@ -26,9 +25,8 @@ class CanvasTabSceneActionsTest {
 
     /** Recolours the drawing toolbar's field showing [fromHex]: the toolbar does not scroll, so no `recolor`. */
     private fun ComposeUiTest.recolorTool(fromHex: String, toHex: String) {
-        onAllNodes(hasClickAction() and hasText(fromHex, ignoreCase = true))[0].performClick()
+        onAllNodes(hasSetTextAction() and hasText(fromHex, ignoreCase = true))[0].performTextReplacement(toHex)
         waitForIdle()
-        confirmColorDialogWith(toHex)
     }
 
     @Test
@@ -70,12 +68,10 @@ class CanvasTabSceneActionsTest {
             onNodeWithText("□").performClick()
             waitForIdle()
 
-            onAllNodes(hasClickAction() and hasText("#FFFFFF", ignoreCase = true))[0].performClick()
-            waitForIdle()
-            confirmColorDialogWith("#FF0000")
+            recolorTool(fromHex = "#FFFFFF", toHex = "#FF0000")
 
             assertTrue(onAllNodes(hasText("#FF0000", ignoreCase = true)).fetchSemanticsNodes().isNotEmpty())
-            assertTrue(onAllNodes(hasText("#00000000", ignoreCase = true)).fetchSemanticsNodes().isNotEmpty())
+            assertTrue(onAllNodes(hasText("None")).fetchSemanticsNodes().isNotEmpty(), "the fill starts as None")
         }
 
     @Test
@@ -84,7 +80,7 @@ class CanvasTabSceneActionsTest {
             onNodeWithText("□").performClick()
             waitForIdle()
             recolorTool(fromHex = "#FFFFFF", toHex = "#FF0000")
-            recolorTool(fromHex = "#00000000", toHex = "#00FF00")
+            recolorTool(fromHex = "None", toHex = "#00FF00")
 
             onNodeWithTag(SCENE_CANVAS_TAG).performMouseInput {
                 moveTo(Offset(width * 0.2f, height * 0.2f))

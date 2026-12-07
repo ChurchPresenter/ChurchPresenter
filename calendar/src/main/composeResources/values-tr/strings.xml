@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Kilise ekibi</string>
     <string name="calendar_export_staff_sub">Satır saatleri, süreler, işaretler ve ibadet öncesi ve sonrası öğeleriyle tam akış planı</string>
     <string name="calendar_export_choose">Hangi kopyanın dışa aktarılacağını seçin</string>
+    <string name="calendar_color_pick">Renk seç</string>
+    <string name="calendar_color_none">Yok</string>
+    <string name="calendar_color_opacity">Opaklık</string>
+    <string name="calendar_color_swatches">Bölüm renkleri</string>
+    <string name="calendar_color_recent">Son kullanılanlar</string>
+    <string name="calendar_color_invalid">Geçersiz renk</string>
 </resources>

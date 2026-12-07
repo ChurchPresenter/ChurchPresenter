@@ -1,5 +1,7 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.background
@@ -11,13 +13,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,7 +34,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,7 +42,6 @@ import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.bibletab.BibleBookNames
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_search
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.book_names
@@ -262,19 +260,13 @@ private fun FilterBar(
                 filter == BookNameFilter.OVERRIDDEN,
             ) { onFilter(BookNameFilter.OVERRIDDEN) }
         }
-        SunkenField(
-            value = query,
-            onValueChange = onQuery,
+        SearchField(
+            query = query,
+            onQueryChange = onQuery,
             placeholder = stringResource(Res.string.book_names_find),
-            modifier = Modifier.fillMaxWidth().height(32.dp),
-            leading = {
-                Icon(
-                    painterResource(IconRes.drawable.ic_search),
-                    contentDescription = null,
-                    tint = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp),
-                )
-            },
+            clearContentDescription = stringResource(Res.string.clear),
+            modifier = Modifier.fillMaxWidth(),
+            compact = true,
         )
     }
 }

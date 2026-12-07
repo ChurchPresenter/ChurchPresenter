@@ -1,5 +1,9 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.shape.CircleShape
 import org.churchpresenter.lottiegen.render.rememberTextGrouping
 import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
 import androidx.compose.foundation.Canvas
@@ -175,7 +179,10 @@ private fun Stage(
     }
 }
 
-/** Play/pause, the scrubber with a tick where each phase begins, and the name of the phase at the head. */
+/**
+ * Play/pause, the scrubber over the Motion section's phase bar, and the
+ * phase at the head, named beside its colour.
+ */
 @Composable
 private fun Transport(
     viewModel: BibleLottieGenViewModel,
@@ -192,27 +199,35 @@ private fun Transport(
     ) {
         // The main generator's own transport key, so the two windows play from one control.
         PlayButton(isPlaying, onPlayPause)
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             LottieSlider(
                 value = seekValue,
                 onValueChange = onSeek,
                 valueRange = 0f..1f,
                 contentDescription = Strings.previewSeek,
             )
-            val tick = Tokens.LabelText.copy(alpha = GUIDE_ALPHA)
-            Canvas(Modifier.fillMaxWidth().height(9.dp)) {
-                BandPhase.entries.drop(1).forEach { phase ->
-                    val x = phase.startFraction(timeline) * size.width
-                    drawRect(tick, topLeft = Offset(x, 0f), size = Size(1.5f.dp.toPx(), size.height))
-                }
-            }
+            PhaseBar(viewModel.config)
         }
-        Text(
-            BandPhase.at(timeline, seekValue).label,
-            modifier = Modifier.widthIn(min = 52.dp),
-            fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-                color = Tokens.LabelText,
-            textAlign = TextAlign.End, maxLines = 1,
-        )
+        val phase = BandPhase.at(timeline, seekValue)
+        // As wide as the longest phase name, so the scrubber keeps one width as the name changes.
+        val labelStyle = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold)
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val labelWidth = remember(labelStyle, density) {
+            with(density) {
+                BandPhase.entries.maxOf { measurer.measure(it.label, labelStyle).size.width }.toDp()
+            } + PHASE_DOT + PHASE_DOT_GAP
+        }
+        Row(
+            modifier = Modifier.width(labelWidth),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(PHASE_DOT_GAP, Alignment.End),
+        ) {
+            Box(Modifier.size(PHASE_DOT).background(phase.color, CircleShape))
+            Text(phase.label, style = labelStyle, color = Tokens.LabelText, maxLines = 1)
+        }
     }
 }
+
+private val PHASE_DOT = 8.dp
+private val PHASE_DOT_GAP = 5.dp

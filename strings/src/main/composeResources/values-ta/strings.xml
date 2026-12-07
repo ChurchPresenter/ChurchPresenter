@@ -1627,7 +1627,7 @@
     <string name="qa_show_qr">காட்சியில் QR ஐக் காட்டு</string>
     <string name="qa_admin_panel">நிர்வாகப் பலகம்</string>
     <string name="qa_server_hint">கே&amp;ப ஐ இயக்க துணைச் சேவையகத்தைத் தொடங்கவும்</string>
-    <string name="qa_cooldown_label">கேள்விகளுக்கு இடையேயான இடைவெளி (வினாடி)</string>
+    <string name="qa_cooldown_label">இடைவெளி (வி)</string>
     <string name="qa_qr_message_label">QR குறியீட்டுச் செய்தி</string>
     <string name="qa_qr_message_default">கேள்வி கேட்க வருடவும்</string>
     <string name="qa_qr_message_reset">இயல்புக்கு மீட்டமை</string>

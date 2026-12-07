@@ -1,12 +1,14 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.TextStyleToggle
+import org.churchpresenter.hosanna.composables.button.TextStyleToggles
+import androidx.compose.ui.state.ToggleableState
 import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -16,8 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.band.BandFontPicker
@@ -29,10 +29,8 @@ import org.churchpresenter.lottiegen.model.LottieFont
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.theme.components.TextStyleToggleButton
 import org.churchpresenter.theme.AppTheme
 
-private const val MAX_ALPHA_PCT = 100f
 private const val MIN_PREVIEW_SIZE = 12f
 private const val MAX_PREVIEW_SIZE = 200f
 
@@ -59,42 +57,56 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
             )
         }
         // The app's style row, less what Lottie text cannot carry: no underline, no strikethrough.
-        TextStyleToggleButton(
-            label = Strings.bandStyleBold,
-            tooltip = Strings.bandPreviewBold,
-            isActive = cfg.previewBold,
-            fontWeight = FontWeight.Bold,
-            onClick = { viewModel.updateConfig { it.copy(previewBold = !it.previewBold) } },
+        val styleNames = mapOf(
+            TextStyleToggle.Bold to Strings.bandPreviewBold,
+            TextStyleToggle.Italic to Strings.bandPreviewItalic,
+            TextStyleToggle.Shadow to Strings.bandPreviewShadow,
         )
-        TextStyleToggleButton(
-            label = Strings.bandStyleItalic,
-            tooltip = Strings.bandPreviewItalic,
-            isActive = cfg.previewItalic,
-            fontStyle = FontStyle.Italic,
-            onClick = { viewModel.updateConfig { it.copy(previewItalic = !it.previewItalic) } },
-        )
-        TextStyleToggleButton(
-            label = Strings.bandStyleShadow,
-            tooltip = Strings.bandPreviewShadow,
-            isActive = cfg.previewShadow,
-            onClick = { viewModel.updateConfig { it.copy(previewShadow = !it.previewShadow) } },
+        TextStyleToggles(
+            states = mapOf(
+                TextStyleToggle.Bold to ToggleableState(cfg.previewBold),
+                TextStyleToggle.Italic to ToggleableState(cfg.previewItalic),
+                TextStyleToggle.Shadow to ToggleableState(cfg.previewShadow),
+            ),
+            onToggle = { toggled ->
+                viewModel.updateConfig {
+                    when (toggled) {
+                        TextStyleToggle.Bold -> it.copy(previewBold = !it.previewBold)
+                        TextStyleToggle.Italic -> it.copy(previewItalic = !it.previewItalic)
+                        TextStyleToggle.Shadow -> it.copy(previewShadow = !it.previewShadow)
+                        else -> it
+                    }
+                }
+            },
+            contentDescription = { styleNames.getValue(it) },
+            shown = styleNames.keys,
         )
     }
-    TextStyleRow(
-        label = Strings.bandLabel("preview_text_1", kind).substringBefore(' '),
-        color = cfg.previewTextColor,
-        onColor = { c -> viewModel.updateConfig { it.copy(previewTextColor = c) } },
-        size = cfg.previewTextSizePx,
-        onSize = { v -> viewModel.updateConfig { it.copy(previewTextSizePx = v) } },
+    // The two colours side by side, each with its opacity; only the opacity reaches the file, the
+    // colour is the preview's and the app's Bible settings supply the real one.
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        HexAlphaField(
+            Strings.bandLabel("preview_text_1", kind).substringBefore(' '), cfg.previewTextColor, cfg.textAlpha,
+            onChange = { c, a -> viewModel.updateConfig { it.copy(previewTextColor = c, textAlpha = a) } },
+            modifier = Modifier.weight(1f),
+        )
+        HexAlphaField(
+            Strings.bandLabel("reference", kind), cfg.previewReferenceColor, cfg.referenceAlpha,
+            onChange = { c, a -> viewModel.updateConfig { it.copy(previewReferenceColor = c, referenceAlpha = a) } },
+            modifier = Modifier.weight(1f),
+        )
+    }
+    SliderGrid(
+        listOf(
+            GridSlider(
+                Strings.bandLabel("text_size", kind), cfg.previewTextSizePx, MAX_PREVIEW_SIZE, MIN_PREVIEW_SIZE,
+            ) { v -> viewModel.updateConfig { it.copy(previewTextSizePx = v) } },
+            GridSlider(
+                Strings.bandLabel("reference_size", kind), cfg.previewReferenceSizePx, MAX_PREVIEW_SIZE,
+                MIN_PREVIEW_SIZE,
+            ) { v -> viewModel.updateConfig { it.copy(previewReferenceSizePx = v) } },
+        ),
     )
-    TextStyleRow(
-        label = Strings.bandLabel("reference", kind),
-        color = cfg.previewReferenceColor,
-        onColor = { c -> viewModel.updateConfig { it.copy(previewReferenceColor = c) } },
-        size = cfg.previewReferenceSizePx,
-        onSize = { v -> viewModel.updateConfig { it.copy(previewReferenceSizePx = v) } },
-    )
-    TextOpacityRow(viewModel, kind)
     EnumDropdown(
         Strings.textShaping, cfg.textShaping, TextShaping.entries, { Strings.bandEnumLabel("shaping", it.key) },
     ) { v -> viewModel.updateConfig { it.copy(textShaping = v) } }
@@ -169,47 +181,4 @@ private fun BibleLottieGenConfig.withPreviewReference(
     1 -> copy(previewReference2 = value)
     2 -> copy(previewReference3 = value)
     else -> copy(previewReference4 = value)
-}
-
-/**
- * How opaque the two text slots are.
- *
- * Opacity rather than a colour with an alpha channel: the band's text colour comes from the app's
- * own settings at run time, and only the layer's opacity is the template's to set.
- */
-@Composable
-private fun TextOpacityRow(viewModel: BibleLottieGenViewModel, kind: String) {
-    val cfg = viewModel.config
-    SliderGrid(
-        listOf(
-            GridSlider(
-                Strings.bandLabel("text_opacity", kind), cfg.textAlpha, MAX_ALPHA_PCT,
-                unit = Strings.bandUnitPercent,
-            ) { v -> viewModel.updateConfig { it.copy(textAlpha = v) } },
-            GridSlider(
-                Strings.bandLabel("reference_opacity", kind), cfg.referenceAlpha, MAX_ALPHA_PCT,
-                unit = Strings.bandUnitPercent,
-            ) { v -> viewModel.updateConfig { it.copy(referenceAlpha = v) } },
-        ),
-    )
-}
-
-/** A colour and a size on one line: the verse's, then the reference's. */
-@Composable
-private fun TextStyleRow(label: String, color: String, onColor: (String) -> Unit, size: Int, onSize: (Int) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        HexField(label, color, onColor)
-        Box(Modifier.weight(1f)) {
-            InlineSlider(
-                label = "",
-                value = size.toFloat(),
-                onValueChange = { onSize(it.toInt()) },
-                valueRange = MIN_PREVIEW_SIZE..MAX_PREVIEW_SIZE,
-                format = { it.toInt().toString() },
-                unit = Strings.bandUnitPx,
-                labelWidth = 0.dp,
-                contentDescription = label,
-            )
-        }
-    }
 }

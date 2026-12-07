@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Mitarbeitende</string>
     <string name="calendar_export_staff_sub">Der vollständige Ablauf mit Zeilenzeiten, Dauern, Markern sowie Punkten vor und nach dem Gottesdienst</string>
     <string name="calendar_export_choose">Wähle, welche Fassung exportiert werden soll</string>
+    <string name="calendar_color_pick">Farbe wählen</string>
+    <string name="calendar_color_none">Keine</string>
+    <string name="calendar_color_opacity">Deckkraft</string>
+    <string name="calendar_color_swatches">Abschnittsfarben</string>
+    <string name="calendar_color_recent">Zuletzt verwendet</string>
+    <string name="calendar_color_invalid">Keine gültige Farbe</string>
 </resources>

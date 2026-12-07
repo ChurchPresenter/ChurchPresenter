@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Koguduse meeskond</string>
     <string name="calendar_export_staff_sub">Täielik kava ridade aegade, kestuste, märkide ning enne ja pärast teenistust toimuvate punktidega</string>
     <string name="calendar_export_choose">Vali, millist koopiat eksportida</string>
+    <string name="calendar_color_pick">Vali värv</string>
+    <string name="calendar_color_none">Puudub</string>
+    <string name="calendar_color_opacity">Läbipaistmatus</string>
+    <string name="calendar_color_swatches">Osade värvid</string>
+    <string name="calendar_color_recent">Hiljutised</string>
+    <string name="calendar_color_invalid">Vigane värv</string>
 </resources>

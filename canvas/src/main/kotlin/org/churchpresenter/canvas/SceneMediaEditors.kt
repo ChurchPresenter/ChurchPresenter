@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -30,10 +31,9 @@ import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_bg_color
+import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.strings.generated.resources.canvas_color_1
 import org.churchpresenter.strings.generated.resources.canvas_color_2
-import org.churchpresenter.strings.generated.resources.canvas_font_color
 import org.churchpresenter.strings.generated.resources.canvas_gradient
 import org.churchpresenter.strings.generated.resources.canvas_angle
 import org.churchpresenter.strings.generated.resources.canvas_source_browser
@@ -52,8 +52,6 @@ import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
 import org.churchpresenter.strings.generated.resources.canvas_text_curve
 import org.churchpresenter.strings.generated.resources.canvas_font
-import org.churchpresenter.strings.generated.resources.canvas_align_horizontal
-import org.churchpresenter.strings.generated.resources.canvas_align_vertical
 import org.churchpresenter.strings.generated.resources.canvas_render_width
 import org.churchpresenter.strings.generated.resources.canvas_render_height
 import org.churchpresenter.strings.generated.resources.canvas_fps
@@ -81,17 +79,9 @@ import org.jetbrains.compose.resources.painterResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertyIntField
-import org.churchpresenter.sharedui.composables.PropertySlider
-import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.TextStyleButtons
-import org.churchpresenter.sharedui.composables.VerticalAlignmentButtons
-import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -103,7 +93,6 @@ import org.churchpresenter.theme.AppTheme
 private const val MAX_TEXT_CURVE = 200f
 
 /** The font name needs the room; its size is three digits. */
-private const val FONT_NAME_WEIGHT = 2f
 
 /** Tracking, as a percentage of the font size: tight enough to touch, wide enough to space out. */
 private const val MIN_LETTER_SPACING = -20f
@@ -115,6 +104,9 @@ private const val MAX_RENDER_WIDTH = 3840
 private const val MIN_RENDER_HEIGHT = 240
 private const val MAX_RENDER_HEIGHT = 2160
 private const val MAX_FPS = 60
+
+/** A text source with no background: fully see-through black, as the renderer reads it. */
+private const val NO_BACKGROUND = "#00000000"
 
 /**
  * The scene sources that come from a file, a URL or plain typing: image, text, colour, video
@@ -190,8 +182,6 @@ internal fun ImageProperties(
 
 @Composable
 internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSource) -> Unit) {
-    val isTransparentBg = source.backgroundColor.equals("#00000000", ignoreCase = true)
-
     val availableFonts = rememberSystemFonts()
 
     Text(
@@ -225,7 +215,7 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
             fonts = availableFonts,
             fillWidth = true,
             onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(FONT_NAME_WEIGHT)
+            modifier = Modifier.weight(1f)
         )
         PropertyIntField(
             stringResource(Res.string.canvas_clock_font_size),
@@ -234,43 +224,41 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
             Modifier.weight(1f)
         ) { onUpdate(source.copy(fontSize = it)) }
     }
-    TextStyleButtons(
-        bold = source.bold,
-        italic = source.italic,
-        underline = source.underline,
-        shadow = false,
-        onBoldChange = { onUpdate(source.copy(bold = it)) },
-        onItalicChange = { onUpdate(source.copy(italic = it)) },
-        onUnderlineChange = { onUpdate(source.copy(underline = it)) },
-        onShadowChange = {},
-        strikethrough = source.strikethrough,
-        onStrikethroughChange = { onUpdate(source.copy(strikethrough = it)) },
-        showShadow = false,
-        outline = source.outline,
-        onOutlineChange = { onUpdate(source.copy(outline = it)) },
+    val style = CanvasTextStyle(
+        source.bold,
+        source.italic,
+        source.underline,
+        source.strikethrough,
+        source.outline,
     )
-    TextAlignmentRow(source, onUpdate)
-    ColorPickerField(
-        color = source.fontColor,
-        onColorChange = { onUpdate(source.copy(fontColor = it)) },
-        label = stringResource(Res.string.canvas_font_color)
-    )
-    LabeledCheckbox(
-        checked = isTransparentBg,
-        onCheckedChange = { checked ->
-                onUpdate(source.copy(
-                    backgroundColor = if (checked) "#00000000" else "#000000"
-                ))
-            },
-        label = stringResource(Res.string.canvas_transparent_bg),
-    )
-    if (!isTransparentBg) {
-        ColorPickerField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            label = stringResource(Res.string.canvas_bg_color)
+    CanvasTextStyleButtons(style) {
+        onUpdate(
+            source.copy(
+                bold = it.bold,
+                italic = it.italic,
+                underline = it.underline,
+                strikethrough = it.strikethrough,
+                outline = it.outline,
+            )
         )
     }
+    TextAlignmentRow(source, onUpdate)
+    CanvasColorField(
+        color = source.fontColor,
+        onColorChange = { onUpdate(source.copy(fontColor = it)) },
+        label = stringResource(Res.string.canvas_font)
+    )
+    // One field for the background: None leaves it out, and a color may be see-through.
+    CanvasColorField(
+        color = source.backgroundColor,
+        onColorChange = { hex ->
+            val none = hex == Constants.COLOR_VALUE_TRANSPARENT
+            onUpdate(source.copy(backgroundColor = if (none) NO_BACKGROUND else hex))
+        },
+        label = stringResource(Res.string.background),
+        allowNone = true,
+        allowOpacity = true,
+    )
 }
 
 /** The text a text source shows: a short field, and a larger window for writing more. */
@@ -334,39 +322,12 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
 /** Where a text source sits in its box, across and down. */
 @Composable
 private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSource) -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Column {
-            Text(
-                stringResource(Res.string.canvas_align_horizontal),
-                style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
-            )
-            HorizontalAlignmentButtons(
-                selectedAlignment = source.horizontalAlignment,
-                onAlignmentChange = { onUpdate(source.copy(horizontalAlignment = it)) },
-                leftValue = "left",
-                centerValue = "center",
-                rightValue = "right"
-            )
-        }
-        Column {
-            Text(
-                stringResource(Res.string.canvas_align_vertical),
-                style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
-            )
-            VerticalAlignmentButtons(
-                selectedAlignment = source.verticalAlignment,
-                onAlignmentChange = { onUpdate(source.copy(verticalAlignment = it)) },
-                topValue = "top",
-                middleValue = "center",
-                bottomValue = "bottom"
-            )
-        }
-    }
+    CanvasAlignmentButtons(
+        horizontal = source.horizontalAlignment,
+        vertical = source.verticalAlignment,
+        onHorizontal = { onUpdate(source.copy(horizontalAlignment = it)) },
+        onVertical = { onUpdate(source.copy(verticalAlignment = it)) },
+    )
 }
 
 @Composable
@@ -376,27 +337,25 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant
     )
-    ColorPickerField(
-        color = source.color,
-        onColorChange = { onUpdate(source.copy(color = it)) },
-        label = stringResource(Res.string.canvas_color_1)
-    )
+    CanvasColorOpacityField(
+        source.color,
+        source.sourceOpacity,
+        stringResource(Res.string.canvas_color_1),
+    ) { hex, alpha ->
+        onUpdate(source.copy(color = hex, sourceOpacity = alpha))
+    }
     LabeledCheckbox(
         checked = source.isGradient,
         onCheckedChange = { onUpdate(source.copy(isGradient = it)) },
         label = stringResource(Res.string.canvas_gradient),
     )
-    PropertySlider(opacityLabel(Res.string.canvas_color_1), source.sourceOpacity, 0f, 1f) { v ->
-        onUpdate(source.copy(sourceOpacity = v))
-    }
     if (source.isGradient) {
-        ColorPickerField(
-            color = source.gradientColor2,
-            onColorChange = { onUpdate(source.copy(gradientColor2 = it)) },
-            label = stringResource(Res.string.canvas_color_2)
-        )
-        PropertySlider(opacityLabel(Res.string.canvas_color_2), source.gradientColor2Opacity, 0f, 1f) { v ->
-            onUpdate(source.copy(gradientColor2Opacity = v))
+        CanvasColorOpacityField(
+            source.gradientColor2,
+            source.gradientColor2Opacity,
+            stringResource(Res.string.canvas_color_2),
+        ) { hex, alpha ->
+            onUpdate(source.copy(gradientColor2 = hex, gradientColor2Opacity = alpha))
         }
         PropertySliderWithInput(
             stringResource(Res.string.canvas_angle),
@@ -507,27 +466,21 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PropertyTextField(
+        PropertyIntField(
             stringResource(Res.string.canvas_render_width),
-            source.renderWidth.toString(),
+            source.renderWidth,
+            MIN_RENDER_WIDTH..MAX_RENDER_WIDTH,
             Modifier.weight(1f)
-        ) { v ->
-            v.toIntOrNull()?.let {
-                onUpdate(source.copy(renderWidth = it.coerceIn(MIN_RENDER_WIDTH, MAX_RENDER_WIDTH)))
-            }
-        }
-        PropertyTextField(
+        ) { onUpdate(source.copy(renderWidth = it)) }
+        PropertyIntField(
             stringResource(Res.string.canvas_render_height),
-            source.renderHeight.toString(),
+            source.renderHeight,
+            MIN_RENDER_HEIGHT..MAX_RENDER_HEIGHT,
             Modifier.weight(1f)
-        ) { v ->
-            v.toIntOrNull()?.let {
-                onUpdate(source.copy(renderHeight = it.coerceIn(MIN_RENDER_HEIGHT, MAX_RENDER_HEIGHT)))
-            }
-        }
+        ) { onUpdate(source.copy(renderHeight = it)) }
     }
-    PropertyTextField(stringResource(Res.string.canvas_fps), source.fps.toString()) { v ->
-        v.toIntOrNull()?.let { onUpdate(source.copy(fps = it.coerceIn(1, MAX_FPS))) }
+    PropertyIntField(stringResource(Res.string.canvas_fps), source.fps, 1..MAX_FPS) {
+        onUpdate(source.copy(fps = it))
     }
     LabeledCheckbox(
         checked = source.forceTransparent,

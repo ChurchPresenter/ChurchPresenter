@@ -2,6 +2,10 @@
 
 package org.churchpresenter.canvas
 
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
@@ -36,6 +40,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
@@ -238,7 +243,7 @@ internal fun ComposeUiTest.fieldShowing(value: String): SemanticsNodeInteraction
     onNode(hasSetTextAction() and hasText(value))
 
 /** The style faces, which are toggles too but not the panel's checkboxes. */
-private val STYLE_FACES = listOf("Bold", "Italic", "Underline", "Strikethrough", "Shadow")
+private val STYLE_FACES = listOf("Bold", "Italic", "Underline", "Strikethrough", "Shadow", "Outline")
 
 /** Every checkbox on the panel, in composition order — not the B/I/U/S faces. */
 internal fun ComposeUiTest.checkboxes(): SemanticsNodeInteractionCollection =
@@ -253,7 +258,24 @@ internal fun ComposeUiTest.checkboxes(): SemanticsNodeInteractionCollection =
  * content description of their own, so this is the only handle on them.
  */
 internal fun ComposeUiTest.roleButtons(): SemanticsNodeInteractionCollection =
-    onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+    onAllNodes(
+        FIELD_CHROME.fold(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)) { matcher, name ->
+            matcher and !hasContentDescription(name, substring = true)
+        },
+    )
+
+/** The buttons a field carries inside itself: a number field's arrows, a colour field's swatch and palette. */
+private val FIELD_CHROME = listOf("Increase ", "Decrease ", "Choose Color", "Outline options")
+
+/** The six alignment segments, Left to Right then Top to Bottom. */
+internal fun ComposeUiTest.alignButtons(): SemanticsNodeInteractionCollection =
+    onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+
+/** Clicks the alignment segment named [name], e.g. "Align Left". */
+internal fun ComposeUiTest.clickAlign(name: String) {
+    onNodeWithContentDescription(name).performScrollTo().performClick()
+    waitForIdle()
+}
 
 /** A labelled button, e.g. `button("Insert Verse")`. */
 internal fun ComposeUiTest.button(label: String): SemanticsNodeInteraction =
@@ -284,8 +306,12 @@ internal fun ComposeUiTest.renderedText(): Set<String> {
  * [performTextReplacement] would assert nothing. Done is the half a test can drive deterministically.
  */
 internal fun ComposeUiTest.commitField(ordinal: Int, to: String) {
-    textFields()[ordinal].performScrollTo().performTextReplacement(to)
-    textFields()[ordinal].performImeAction()
+    val field = textFields()[ordinal].performScrollTo()
+    field.performTextReplacement(to)
+    // A kit number field commits on Enter; the other fields on their Done action.
+    field.performKeyInput { pressKey(Key.Enter) }
+    val ime = field.fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction)
+    if (ime != null && ime != ImeAction.Default) field.performImeAction()
     waitForIdle()
 }
 
@@ -309,6 +335,19 @@ internal fun ComposeUiTest.clickStyleButton(name: String, index: Int = 0) {
 /** How many controls are named [name] — the style faces, which carry a name rather than text. */
 internal fun ComposeUiTest.countNamed(name: String): Int =
     onAllNodesWithContentDescription(name).fetchSemanticsNodes(atLeastOneRootRequired = false).size
+
+/**
+ * Clears the colour field showing [fromHex] to None. The field takes None when it loses focus, so
+ * focus is moved to the Name field afterwards.
+ */
+internal fun ComposeUiTest.clearColor(fromHex: String) {
+    onAllNodes(hasSetTextAction() and hasText(fromHex, ignoreCase = true))[0]
+        .performScrollTo()
+        .performTextReplacement("None")
+    waitForIdle()
+    textFields()[0].requestFocus()
+    waitForIdle()
+}
 
 /** Clicks the checkbox at [ordinal], scrolling it into view first. */
 internal fun ComposeUiTest.toggleCheckbox(ordinal: Int) {
@@ -359,19 +398,18 @@ internal fun ComposeUiTest.chooseFont(showing: String, option: String) {
 }
 
 /**
- * Taps the `SlimSlider` captioned [caption] at [fraction] of its track width.
- *
- * The track is a bare `Box` with pointer input and no semantics of its own, so it cannot be matched
- * and must be tapped by position. Every position here is derived from the rendered tree, via the one
- * node that is reliably on the track's own row: the read-out or input the slider is paired with.
- * Scrolling *that* into view is what guarantees the track is on screen — scrolling the caption in is
- * not enough, because `performScrollTo` moves the least it can and will happily leave a caption flush
- * with the bottom edge and its slider off-screen beneath it.
- *
- * [gapDp] is the distance from the end of the track to the left edge of that anchor — see [Gap].
+ * Taps the slider captioned [caption] at [fraction] of its track. The kit slider is a node of its own,
+ * named for its caption, so it is found by that name and tapped across its own width.
  */
-internal fun ComposeUiTest.tapSliderUnder(caption: String, fraction: Float, gapDp: Float) =
-    tapSliderRow(caption, fraction, gapDp, besideCaption = false)
+internal fun ComposeUiTest.tapSliderUnder(caption: String, fraction: Float) {
+    waitForIdle()
+    val isSlider = SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)
+    val slider = onAllNodes(hasContentDescription(caption) and isSlider).onLast()
+    slider.performScrollTo()
+    waitForIdle()
+    slider.performTouchInput { click(Offset(left + (width - 1f) * fraction, centerY)) }
+    waitForIdle()
+}
 
 /**
  * Taps a `SlimSlider` that shares a line with its caption rather than sitting under it.
@@ -437,16 +475,10 @@ private fun ComposeUiTest.tapSliderRow(
     waitForIdle()
 }
 
-/** The gap between the end of a slider's track and the node the tap helpers anchor on. */
+/** The gap between the end of a slider's track and the node [tapSliderBeside] anchors on. */
 internal object Gap {
-    /** `PropertySlider`: `SlimSlider`'s own read-out, 10dp after the track. */
+    /** `SlimSlider`'s own read-out, 10dp after the track. */
     const val READOUT = 10f
-
-    /**
-     * `PropertySliderWithInput`: a `TextField` 4dp after the track, whose own text is inset a
-     * further 12dp by the field's padding.
-     */
-    const val INPUT = 16f
 }
 
 // ── Assertions ──────────────────────────────────────────────────────────────────────────────────

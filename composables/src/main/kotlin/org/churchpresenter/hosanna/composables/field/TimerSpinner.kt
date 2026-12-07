@@ -158,8 +158,15 @@ private fun UnitStepper(
     }
     val edge = when {
         editing -> colors.primary
-        hovered && enabled -> colors.onSurface.copy(alpha = StateAlpha.HOVER).compositeOver(colors.outline)
+        !enabled -> colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER)
+        hovered -> colors.onSurface.copy(alpha = StateAlpha.HOVER).compositeOver(colors.outline)
         else -> colors.outline
+    }
+    // Disabled, the box takes the theme's solid disabled pair, as a disabled field does.
+    val fill = when {
+        editing -> colors.surfaceContainerLowest
+        !enabled -> colors.disabledContainer
+        else -> colors.surfaceVariant
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         BasicText(label.asOverline(), style = AppTheme.typography.overline.copy(color = muted))
@@ -170,7 +177,7 @@ private fun UnitStepper(
                 .then(if (editing) Modifier.editRing(colors.primary) else Modifier)
                 .hoverable(interactionSource, enabled)
                 .clip(shape)
-                .background(if (editing) colors.surfaceContainerLowest else colors.surfaceVariant)
+                .background(fill)
                 .border(FieldDefaults.Border, edge, shape)
                 .onPointerEvent(PointerEventType.Scroll) { event ->
                     val delta = event.changes.firstOrNull()?.scrollDelta?.y ?: 0f
@@ -226,7 +233,7 @@ private fun StepButton(
     ) {
         FieldGlyph(
             painterResource(icon),
-            if (enabled) colors.onSurfaceVariant else colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT),
+            if (enabled) colors.onSurfaceVariant else colors.onDisabled,
             TimerSpinnerDefaults.Icon,
         )
     }
@@ -242,7 +249,7 @@ private fun NumberCell(
     onSecondsChange: (Int) -> Unit,
 ) {
     val colors = AppTheme.colors
-    val ink = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
+    val ink = if (enabled) colors.onSurface else colors.onDisabled
     val style = AppTheme.typography.display.tabular().copy(color = ink, textAlign = TextAlign.Center)
     Box(
         modifier = Modifier

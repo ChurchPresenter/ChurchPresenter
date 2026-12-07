@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,8 +40,9 @@ import org.churchpresenter.strings.generated.resources.tooltip_settings
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
-import org.churchpresenter.sharedui.composables.ToolbarKey
-import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.app.churchpresenter.tabs.TabSection
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.app.churchpresenter.tabs.getStringName
@@ -128,22 +130,23 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
             onTabSelected = actions.onTabSelected
         )
         TabVisibilityMenu(tabBar.hiddenTabs, actions.onToggleTabHidden)
-        ToolbarKey(
-            painter = rememberVectorPainter(Icons.Default.Wallpaper),
-            text = stringResource(Res.string.background),
-            onClick = actions.onShowBackgroundSettings,
-            style = ToolbarKeyStyle.PANEL_TOGGLE,
-            buttonSize = TOOLBAR_KEY_SIZE,
-            modifier = Modifier.guideTarget(GuideTargets.BACKGROUND_BUTTON),
-        )
-        ToolbarKey(
-            painter = painterResource(IconRes.drawable.ic_settings),
-            text = stringResource(Res.string.tooltip_settings),
-            onClick = actions.onShowSettings,
-            style = ToolbarKeyStyle.PANEL_TOGGLE,
-            buttonSize = TOOLBAR_KEY_SIZE,
-            modifier = Modifier.guideTarget(GuideTargets.SETTINGS_BUTTON),
-        )
+        Tooltip(text = stringResource(Res.string.background)) {
+            FlatIconButton(
+                icon = rememberVectorPainter(Icons.Default.Wallpaper),
+                // Written out: Wick's catalog reads a tagged control's label from its own call.
+                contentDescription = stringResource(Res.string.background),
+                onClick = actions.onShowBackgroundSettings,
+                modifier = Modifier.size(TOOLBAR_KEY_SIZE).guideTarget(GuideTargets.BACKGROUND_BUTTON),
+            )
+        }
+        Tooltip(text = stringResource(Res.string.tooltip_settings)) {
+            FlatIconButton(
+                icon = painterResource(IconRes.drawable.ic_settings),
+                contentDescription = stringResource(Res.string.tooltip_settings),
+                onClick = actions.onShowSettings,
+                modifier = Modifier.size(TOOLBAR_KEY_SIZE).guideTarget(GuideTargets.SETTINGS_BUTTON),
+            )
+        }
     }
 }
 
@@ -152,14 +155,17 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
 private fun TabVisibilityMenu(hiddenTabs: Set<String>, onToggleTabHidden: (Tabs) -> Unit) {
     var showTabVisibilityMenu by remember { mutableStateOf(false) }
     Box {
-        ToolbarKey(
-            painter = rememberVectorPainter(Icons.Default.Tune),
-            text = stringResource(Res.string.tab_visibility),
-            onClick = { showTabVisibilityMenu = true },
-            style = ToolbarKeyStyle.PANEL_TOGGLE,
-            open = showTabVisibilityMenu,
-            buttonSize = TOOLBAR_KEY_SIZE,
-        )
+        val name = stringResource(Res.string.tab_visibility)
+        Tooltip(text = name) {
+            FlatIconButton(
+                icon = rememberVectorPainter(Icons.Default.Tune),
+                contentDescription = name,
+                onClick = { showTabVisibilityMenu = true },
+                modifier = Modifier.size(TOOLBAR_KEY_SIZE),
+                // Accent while its menu is open, so the open one can still be told apart.
+                tone = if (showTabVisibilityMenu) IconTone.Accent else IconTone.Plain,
+            )
+        }
         ContextMenu(
             expanded = showTabVisibilityMenu,
             onDismissRequest = { showTabVisibilityMenu = false },

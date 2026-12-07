@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Draudzes komanda</string>
     <string name="calendar_export_staff_sub">Pilna norises kārtība ar rindu laikiem, ilgumiem, atzīmēm un punktiem pirms un pēc dievkalpojuma</string>
     <string name="calendar_export_choose">Izvēlieties, kuru kopiju eksportēt</string>
+    <string name="calendar_color_pick">Krāsas izvēle</string>
+    <string name="calendar_color_none">Nav</string>
+    <string name="calendar_color_opacity">Necaurredzamība</string>
+    <string name="calendar_color_swatches">Sadaļu krāsas</string>
+    <string name="calendar_color_recent">Nesenās</string>
+    <string name="calendar_color_invalid">Nederīga krāsa</string>
 </resources>

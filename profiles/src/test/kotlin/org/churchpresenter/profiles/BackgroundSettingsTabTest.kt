@@ -4,7 +4,6 @@ package org.churchpresenter.profiles
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import kotlinx.serialization.json.Json
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundSettings
@@ -58,6 +57,13 @@ class BackgroundSettingsTabTest {
      * way the Video one does rather than pinning an answer only some machines give.
      */
     @Test
+    fun `a swatch under the colour field stores its colour`() = backgroundTab { settings ->
+        openSurface(Surface.DEFAULT)
+        val picked = clickSwatch(AppSettings().backgroundSettings.defaultBackgroundColor, 2)
+        assertEquals(picked, settings().backgroundSettings.defaultBackgroundColor.lowercase())
+    }
+
+    @Test
     fun `choosing Camera stores it where this machine can capture`() = backgroundTab { settings ->
         openSurface(Surface.DEFAULT)
         assertEquals(1, controlsCount(TypeLabel.CAMERA), "the segment is always offered")
@@ -86,18 +92,8 @@ class BackgroundSettingsTabTest {
     @Test
     fun `the default colour picker stores the confirmed hex`() = backgroundTab { settings ->
         openSurface(Surface.DEFAULT)
-        recolor(AppSettings().backgroundSettings.defaultBackgroundColor, "#123456")
+        retypeColor(AppSettings().backgroundSettings.defaultBackgroundColor, "#123456")
         assertEquals("#123456", settings().backgroundSettings.defaultBackgroundColor)
-    }
-
-    @Test
-    fun `cancelling the colour dialog leaves the colour alone`() = backgroundTab { settings ->
-        val before = settings().backgroundSettings.defaultBackgroundColor
-        openSurface(Surface.DEFAULT)
-        openColorField(before)
-        onNodeWithText("Cancel").performClick()
-        waitForIdle()
-        assertEquals(before, settings().backgroundSettings.defaultBackgroundColor)
     }
 
     @Test
@@ -119,7 +115,7 @@ class BackgroundSettingsTabTest {
     fun `the lower-third default keeps its colour apart from the full-screen one`() =
         backgroundTab { settings ->
             setSurfaceType(Surface.DEFAULT_LOWER_THIRD, TypeLabel.COLOR)
-            recolor(AppSettings().backgroundSettings.defaultLowerThirdBackgroundColor, "#131415")
+            retypeColor(AppSettings().backgroundSettings.defaultLowerThirdBackgroundColor, "#131415")
             assertEquals("#131415", settings().backgroundSettings.defaultLowerThirdBackgroundColor)
             assertNotEquals(
                 "#131415",
@@ -229,7 +225,7 @@ class BackgroundSettingsTabTest {
     @Test
     fun `the values the controls write survive a settings json round trip`() = backgroundTab { settings ->
         setSurfaceType(Surface.DEFAULT, TypeLabel.COLOR)
-        recolor(AppSettings().backgroundSettings.defaultBackgroundColor, "#654321")
+        retypeColor(AppSettings().backgroundSettings.defaultBackgroundColor, "#654321")
         val dim = dragSlider(SliderCaption.DIM, 0.5f)
         setSurfaceType(Surface.DEFAULT_LOWER_THIRD, TypeLabel.TRANSPARENT)
 

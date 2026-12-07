@@ -63,6 +63,10 @@ internal fun AboveBandSection(
                 caption = stringResource(Res.string.background_above_band_fill),
                 color = config.aboveBandColor,
                 onColorChange = { onConfigChange(config.copy(aboveBandColor = it)) },
+                opacity = config.aboveBandOpacity,
+                onColorAndOpacityChange = { hex, alpha ->
+                    onConfigChange(config.copy(aboveBandColor = hex, aboveBandOpacity = alpha))
+                },
             )
         }
         aboveBandMediaCaption(config.aboveBandType)?.let { caption ->
@@ -72,7 +76,8 @@ internal fun AboveBandSection(
             }
         }
         if (config.aboveBandType.drawsAboveBand()) {
-            CaptionedSlider(
+            // A fill color carries its opacity in its own field; a picture or video keeps the slider.
+            if (config.aboveBandType != Constants.BACKGROUND_COLOR) CaptionedSlider(
                 caption = stringResource(Res.string.background_above_band_opacity),
                 readout = percentReadout(config.aboveBandOpacity),
                 value = config.aboveBandOpacity,

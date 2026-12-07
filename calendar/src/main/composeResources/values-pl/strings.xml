@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Zespół kościoła</string>
     <string name="calendar_export_staff_sub">Pełny przebieg nabożeństwa z godzinami wierszy, czasami trwania, znacznikami oraz punktami przed nabożeństwem i po nim</string>
     <string name="calendar_export_choose">Wybierz, którą kopię wyeksportować</string>
+    <string name="calendar_color_pick">Wybierz kolor</string>
+    <string name="calendar_color_none">Brak</string>
+    <string name="calendar_color_opacity">Przezroczystość</string>
+    <string name="calendar_color_swatches">Kolory sekcji</string>
+    <string name="calendar_color_recent">Ostatnie</string>
+    <string name="calendar_color_invalid">Nieprawidłowy kolor</string>
 </resources>

@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Kerkmedewerkers</string>
     <string name="calendar_export_staff_sub">Het volledige draaiboek met rijtijden, duur, markeringen en onderdelen voor en na de dienst</string>
     <string name="calendar_export_choose">Kies welke versie je wilt exporteren</string>
+    <string name="calendar_color_pick">Kleur kiezen</string>
+    <string name="calendar_color_none">Geen</string>
+    <string name="calendar_color_opacity">Dekking</string>
+    <string name="calendar_color_swatches">Sectiekleuren</string>
+    <string name="calendar_color_recent">Recent</string>
+    <string name="calendar_color_invalid">Geen geldige kleur</string>
 </resources>

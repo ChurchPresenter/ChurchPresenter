@@ -6,7 +6,6 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -110,16 +109,14 @@ class AppSmokeTest {
     }
 
     @Test
-    fun `the band generator renders standalone and embedded with a lent colour field`() =
+    fun `the band generator renders standalone and embedded`() =
         runDesktopComposeUiTest(1400, 1000) {
             var embedded by mutableStateOf(false)
             setContent {
                 Box(Modifier.size(1400.dp, 1000.dp)) {
                     if (embedded) {
                         MaterialTheme {
-                            BibleLottieGenApp(
-                                temp, {}, colorField = { label, color, _, _ -> Text("$label=$color") },
-                            )
+                            BibleLottieGenApp(temp, {})
                         }
                     } else {
                         BibleLottieGenApp(null, null, embedded = false)
@@ -131,6 +128,6 @@ class AppSmokeTest {
             dragDivider(378, 100)
             embedded = true
             waitForIdle()
-            assertTrue(hasNode("${Strings.bandColorBackground}=", substring = true))
+            assertTrue(hasNode(Strings.bandColorBackground.uppercase()))
         }
 }

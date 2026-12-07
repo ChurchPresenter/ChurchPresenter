@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -48,11 +49,8 @@ import org.churchpresenter.lottiegen.ui.Tokens
 import java.io.File
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieGenPickers
-import org.churchpresenter.lottiegen.ui.components.raisedKey
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
 
-private const val MAX_ALPHA = 100f
 private const val MAX_BLUR_PX = 60f
 private const val MAX_OFFSET_PERCENT = 100f
 private const val MIN_SCALE_PERCENT = 0f
@@ -60,6 +58,8 @@ private const val MAX_SCALE_PERCENT = 400f
 private const val MAX_ROTATION_DEGREES = 180f
 private const val DEFAULT_SCALE_PERCENT = 100
 private val POPOVER_WIDTH = 296.dp
+private val IMAGE_MARK_SIZE = 14.dp
+private val ROW_GAP = 8.dp
 private val POPOVER_SHAPE = DefaultAppShapes.section
 private const val POPOVER_OFFSET_PX = 34
 
@@ -98,20 +98,11 @@ internal fun LookPopover(
             Text(roleLabel(role), fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.Bold,
                 color = Tokens.TitleText)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                HexField(
-                    Strings.bandLookWash, look.washColor,
-                    onColorChange = { c -> viewModel.updateLook(role) { it.copy(washColor = c) } },
+                HexAlphaField(
+                    Strings.bandLookWash, look.washColor, look.washAlpha,
+                    onChange = { c, a -> viewModel.updateLook(role) { it.copy(washColor = c, washAlpha = a) } },
+                    modifier = Modifier.weight(1f),
                 )
-                Box(Modifier.weight(1f)) {
-                    InlineSlider(
-                        label = "",
-                        value = look.washAlpha.toFloat(),
-                        onValueChange = { a -> viewModel.updateLook(role) { it.copy(washAlpha = a.toInt()) } },
-                        valueRange = 0f..MAX_ALPHA,
-                        format = { it.toInt().toString() },
-                        labelWidth = 0.dp,
-                    )
-                }
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
@@ -236,37 +227,35 @@ internal fun ColorRoleRow(viewModel: BibleLottieGenViewModel, role: BandColorRol
     var lookOpen by remember { mutableStateOf(false) }
     val hasImage = cfg.images.containsKey(role)
     Box {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            HexField(roleLabel(role), cfg.colorOf(role), { c -> viewModel.updateConfig { it.withColor(role, c) } })
-            // On the row rather than inside the popover below: a colour's opacity is the first
-            // thing reached for on a band meant to sit over video, and behind the pencil nothing
-            // on screen said it existed at all.
-            Box(Modifier.weight(1f)) {
-                InlineSlider(
-                    label = Strings.bandLookAlpha,
-                    value = cfg.alphaOf(role).toFloat(),
-                    onValueChange = { a -> viewModel.updateConfig { it.withAlpha(role, a.toInt()) } },
-                    valueRange = 0f..MAX_ALPHA,
-                    format = { it.toInt().toString() },
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ROW_GAP)) {
+            // The colour's opacity is in its own field, on the row: it is the first thing reached
+            // for on a band meant to sit over video.
+            HexAlphaField(
+                roleLabel(role), cfg.colorOf(role), cfg.alphaOf(role),
+                onChange = { c, a -> viewModel.updateConfig { it.withColor(role, c).withAlpha(role, a) } },
+                // Only as wide as the field draws, so the pencil follows it by the row's gap.
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Tooltip(text = Strings.bandLookTooltip) {
+                IconButton(
+                    icon = Icons.Default.Edit,
+                    contentDescription = Strings.bandLookTooltip,
+                    onClick = { lookOpen = !lookOpen },
+                    size = IconButtonSize.Medium,
+                    hierarchy = ButtonHierarchy.Primary,
+                    // Filled while its popover is open, so the row it belongs to is plain.
+                    intent = if (lookOpen) ButtonIntent.Default else ButtonIntent.Subtle,
                 )
             }
-            val lookFill = if (lookOpen) elevationPalette().accent else elevationPalette().key
-            Box(
-                modifier = Modifier
-                    .size(FIELD_HEIGHT)
-                    .raisedKey(FIELD_SHAPE, lookFill) { lookOpen = !lookOpen },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    Icons.Default.Edit, contentDescription = Strings.bandLookTooltip,
-                    tint = lookFill.ink, modifier = Modifier.size(12.dp),
-                )
-            }
-            if (hasImage) {
-                Icon(
-                    Icons.Default.Image, contentDescription = cfg.images[role]?.name,
-                    tint = Tokens.Accent, modifier = Modifier.size(14.dp),
-                )
+            // The picture mark's slot is kept on every row, so each pencil sits beside its field
+            // at the same place down the column, picture or not.
+            Box(Modifier.size(IMAGE_MARK_SIZE), contentAlignment = Alignment.Center) {
+                if (hasImage) {
+                    Icon(
+                        Icons.Default.Image, contentDescription = cfg.images[role]?.name,
+                        tint = Tokens.Accent, modifier = Modifier.size(IMAGE_MARK_SIZE),
+                    )
+                }
             }
         }
         if (lookOpen) LookPopover(viewModel, role, pickImage, onDismiss = { lookOpen = false })

@@ -1352,7 +1352,7 @@
     <string name="qa_show_qr">Mostrar QR en la pantalla</string>
     <string name="qa_admin_panel">Panel de administración</string>
     <string name="qa_server_hint">Inicie el servidor complementario para habilitar P&amp;R</string>
-    <string name="qa_cooldown_label">Tiempo de espera entre preguntas (segundos)</string>
+    <string name="qa_cooldown_label">Espera (s)</string>
     <string name="qa_approve">Aprobar</string>
     <string name="qa_deny">Denegar</string>
     <string name="qa_mark_done">Marcar como hecha</string>

@@ -1,8 +1,16 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.calendar.generated.resources.calendar_color_invalid
+import org.churchpresenter.calendar.generated.resources.calendar_color_recent
+import org.churchpresenter.calendar.generated.resources.calendar_color_swatches
+import org.churchpresenter.calendar.generated.resources.calendar_color_opacity
+import org.churchpresenter.calendar.generated.resources.calendar_color_none
+import org.churchpresenter.calendar.generated.resources.calendar_color_pick
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.Color
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.hosanna.composables.field.ColorField
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,9 +18,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -59,8 +65,6 @@ import org.churchpresenter.calendar.model.SECTION_SWATCHES
 import org.churchpresenter.calendar.model.SectionStyle
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.calendar.model.clockText
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -76,10 +80,10 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 
-private val DIALOG_WIDTH = 640.dp
+private val DIALOG_WIDTH = 720.dp
 private val BODY_HEIGHT = 340.dp
-private val SWATCH_BUTTON = 26.dp
-private val HEX_FIELD = 82.dp
+private val COLOR_FIELD = 160.dp
+private const val RGB_MASK = 0xFFFFFF
 
 /**
  * Calendar-wide settings — everything that applies to every service rather than to today's.
@@ -95,7 +99,6 @@ fun CalendarSettingsDialog(
     presets: List<ItemPreset>,
     initialTab: SettingsTab = SettingsTab.SECTIONS,
     canInsertSection: Boolean,
-    colorPicker: (@Composable (ColorPickerRequest) -> Unit)?,
     onPreferencesChange: (CalendarPreferences) -> Unit,
     onAddSection: (name: String, colorHex: String) -> Unit,
     onRenameSection: (from: String, to: String) -> Unit,
@@ -142,7 +145,6 @@ fun CalendarSettingsDialog(
                     SettingsTab.SECTIONS -> SectionsTab(
                         sections = preferences.sections,
                         canInsert = canInsertSection,
-                        colorPicker = colorPicker,
                         onAdd = onAddSection,
                         onRename = onRenameSection,
                         onColor = onSectionColor,
@@ -251,159 +253,91 @@ private fun PresetsTab(presets: List<ItemPreset>, onRemove: (String) -> Unit) {
 private fun SectionsTab(
     sections: List<SectionStyle>,
     canInsert: Boolean,
-    colorPicker: (@Composable (ColorPickerRequest) -> Unit)?,
     onAdd: (String, String) -> Unit,
     onRename: (String, String) -> Unit,
     onColor: (String, String) -> Unit,
     onRemove: (String) -> Unit,
     onInsert: (SectionStyle) -> Unit,
 ) {
-    var paletteFor by remember { mutableStateOf<String?>(null) }
-    var pickingFor by remember { mutableStateOf<SectionStyle?>(null) }
-
     NoteLine(stringResource(Res.string.calendar_sections_note))
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         sections.forEach { section ->
             SectionRow(
                 section = section,
                 canInsert = canInsert,
-                paletteOpen = paletteFor == section.name,
-                // With a picker available the swatch and the hex both open it; without one they
-                // fall back to the eight-swatch row, which is all this module can offer alone.
-                onPickColor = if (colorPicker != null) {
-                    { pickingFor = section }
-                } else {
-                    { paletteFor = if (paletteFor == section.name) null else section.name }
-                },
                 onRename = { onRename(section.name, it) },
-                onColor = { onColor(section.name, it); paletteFor = null },
+                onColor = { onColor(section.name, it) },
                 onRemove = { onRemove(section.name) },
                 onInsert = { onInsert(section) },
             )
         }
     }
     AddSectionRow(existing = sections, onAdd = onAdd)
-
-    val picking = pickingFor
-    if (picking != null && colorPicker != null) {
-        colorPicker(
-            ColorPickerRequest(
-                initialHex = picking.colorHex,
-                onPicked = { hex -> onColor(picking.name, hex); pickingFor = null },
-                onDismiss = { pickingFor = null },
-            )
-        )
-    }
 }
 
 /**
- * One section: its swatch, its name, its hex, and what can be done with it.
+ * One section: its color, its name, and what can be done with it.
  *
- * The name and hex are editable in place, as the design has them — the name field is transparent
- * and borderless so the row reads as a list entry rather than as a form.
+ * The color is the kit's color field: its swatch opens the picker, with the eight section swatches
+ * offered first, and its hex can be typed.
  */
 @Composable
 private fun SectionRow(
     section: SectionStyle,
     canInsert: Boolean,
-    paletteOpen: Boolean,
-    onPickColor: () -> Unit,
     onRename: (String) -> Unit,
     onColor: (String) -> Unit,
     onRemove: () -> Unit,
     onInsert: () -> Unit,
 ) {
-    val scheme = AppTheme.colors
     var name by remember(section.name) { mutableStateOf(section.name) }
 
-    Column {
-        SettingCard(horizontalPadding = 10.dp, verticalPadding = 8.dp) {
-            Box(
-                Modifier
-                    .size(SWATCH_BUTTON)
-                    .clip(AppTheme.shapes.tile)
-                    .background(parseHex(section.colorHex))
-                    .border(1.dp, scheme.outlineVariant, AppTheme.shapes.tile)
-                    .clickable(onClick = onPickColor)
+    SettingCard(horizontalPadding = 10.dp, verticalPadding = 8.dp) {
+        ColorField(
+            color = parseHex(section.colorHex),
+            onColorChange = { picked -> picked?.let { onColor(hexOf(it)) } },
+            label = "",
+            labels = sectionColorLabels(),
+            modifier = Modifier.width(COLOR_FIELD),
+            themeColors = SECTION_SWATCHES.map(::parseHex),
+        )
+        TextField(
+            value = name,
+            onValueChange = { name = it },
+            modifier = Modifier.weight(1f).commitOnExit(name != section.name) { onRename(name) },
+        )
+        if (canInsert) {
+            StandardButton(
+                text = stringResource(Res.string.calendar_section_insert),
+                onClick = onInsert,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Default,
             )
-            TextField(
-                value = name,
-                onValueChange = { name = it },
-                modifier = Modifier.weight(1f).commitOnExit(name != section.name) { onRename(name) },
-            )
-            // The hex opens the picker rather than being typed into. It is a *readout* of the
-            // color: the swatch beside it and this both answer "what color is this section", and
-            // having one of them be a free-text field that silently rejects `#GGHHII` is worse than
-            // having both open the one control that cannot produce an invalid value.
-            HexReadout(hex = section.colorHex, onClick = onPickColor)
-            if (canInsert) {
-                StandardButton(
-                    text = stringResource(Res.string.calendar_section_insert),
-                    onClick = onInsert,
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Default,
-                )
-            }
-            Tooltip(stringResource(Res.string.calendar_section_remove)) {
-                IconButton(
-                    icon = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.calendar_section_remove),
-                    onClick = onRemove,
-                    size = IconButtonSize.Small,
-                    intent = ButtonIntent.Critical,
-                )
-            }
         }
-        if (paletteOpen) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                modifier = Modifier.padding(start = 8.dp, top = 5.dp),
-            ) {
-                SECTION_SWATCHES.forEach { swatch ->
-                    val on = swatch.equals(section.colorHex, ignoreCase = true)
-                    Box(
-                        Modifier
-                            .size(22.dp)
-                            .clip(AppTheme.shapes.chip)
-                            .background(parseHex(swatch))
-                            .border(
-                                width = 2.dp,
-                                color = if (on) scheme.onSurface else scheme.outlineVariant,
-                                shape = AppTheme.shapes.chip,
-                            )
-                            .clickable { onColor(swatch) }
-                    )
-                }
-            }
+        Tooltip(stringResource(Res.string.calendar_section_remove)) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.calendar_section_remove),
+                onClick = onRemove,
+                size = IconButtonSize.Small,
+                intent = ButtonIntent.Critical,
+            )
         }
     }
 }
 
-/** The section's color in words, as a control that opens the picker. */
+/** A section color as it is stored: `#RRGGBB`, upper case. */
+private fun hexOf(color: Color): String = "#%06X".format(color.toArgb() and RGB_MASK)
+
 @Composable
-private fun HexReadout(hex: String, onClick: () -> Unit) {
-    val scheme = AppTheme.colors
-    val shape = AppTheme.shapes.tile
-    Box(
-        Modifier
-            .width(HEX_FIELD)
-            .height(SWATCH_BUTTON)
-            .sunken(shape, elevationPalette())
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(
-            text = hex.uppercase(),
-            style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontFamily = AppTheme.typography.code.fontFamily,
-            ),
-            color = scheme.onSurfaceVariant,
-            maxLines = 1,
-        )
-    }
-}
+private fun sectionColorLabels() = ColorFieldLabels(
+    pick = stringResource(Res.string.calendar_color_pick),
+    none = stringResource(Res.string.calendar_color_none),
+    opacity = stringResource(Res.string.calendar_color_opacity),
+    theme = stringResource(Res.string.calendar_color_swatches),
+    recent = stringResource(Res.string.calendar_color_recent),
+    invalid = stringResource(Res.string.calendar_color_invalid),
+)
 
 @Composable
 private fun AddSectionRow(existing: List<SectionStyle>, onAdd: (String, String) -> Unit) {

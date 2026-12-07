@@ -1,5 +1,11 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.ui.platform.testTag
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.sharedui.composables.SegmentedButton
@@ -27,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
@@ -42,9 +49,6 @@ import org.churchpresenter.strings.generated.resources.canvas_transform_h
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.composables.PropertyFloatField
-import org.churchpresenter.sharedui.composables.PropertySlider
-import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.updateName
 import org.churchpresenter.sharedui.composables.updateTransform
@@ -53,6 +57,9 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 
 private const val MIN_SOURCE_SIZE = 0.01f
+private val SCROLLBAR_GUTTER = 14.dp
+internal const val DEFAULT_CANVAS_WIDTH = 1920
+internal const val DEFAULT_CANVAS_HEIGHT = 1080
 private const val MAX_ROTATION_DEGREES = 180f
 
 @Composable
@@ -65,12 +72,17 @@ fun SourcePropertiesPanel(
     cameraHost: CameraHost? = null,
     /** The scene's two layouts, when it has two: the transform shown is the one being edited. */
     layouts: SourceLayouts? = null,
+    /** The scene's main canvas, in pixels: the box is shown in its pixels, turned for the second layout. */
+    canvasSize: IntSize = IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
     onSourceUpdate: (SceneSource) -> Unit
-) {
+) = Box(modifier) {
+    val scroll = rememberScrollState()
     Column(
-        modifier = modifier
-            .padding(8.dp)
-            .verticalScroll(rememberScrollState()),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(scroll)
+            // Room on the right for the scrollbar, so it never sits over a field.
+            .padding(start = 8.dp, top = 8.dp, bottom = 8.dp, end = SCROLLBAR_GUTTER),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
@@ -85,7 +97,7 @@ fun SourcePropertiesPanel(
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
-        TransformSection(source, layouts, onSourceUpdate)
+        TransformSection(source, layouts, canvasSize, onSourceUpdate)
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
@@ -105,6 +117,10 @@ fun SourcePropertiesPanel(
             is SceneSource.BibleSource -> BibleProperties(source, onSourceUpdate, appSettings)
         }
     }
+    VerticalScrollbar(
+        adapter = rememberScrollbarAdapter(scroll),
+        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 8.dp),
+    )
 }
 
 /**
@@ -142,6 +158,7 @@ class LayoutActions(
 private fun TransformSection(
     source: SceneSource,
     layouts: SourceLayouts?,
+    canvasSize: IntSize,
     onSourceUpdate: (SceneSource) -> Unit,
 ) {
     Text(
@@ -158,19 +175,22 @@ private fun TransformSection(
     }
     if (layouts != null) LayoutSwitch(layouts)
 
+    // The second layout's canvas is the main one turned sideways.
+    val wide = if (alternate) canvasSize.height else canvasSize.width
+    val tall = if (alternate) canvasSize.width else canvasSize.height
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PropertyFloatField(stringResource(Res.string.canvas_transform_x), t.x, Modifier.weight(1f)) { v ->
+        PropertyPixelField(stringResource(Res.string.canvas_transform_x), t.x, wide, Modifier.weight(1f)) { v ->
             set(t.copy(x = v))
         }
-        PropertyFloatField(stringResource(Res.string.canvas_transform_y), t.y, Modifier.weight(1f)) { v ->
+        PropertyPixelField(stringResource(Res.string.canvas_transform_y), t.y, tall, Modifier.weight(1f)) { v ->
             set(t.copy(y = v))
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PropertyFloatField(stringResource(Res.string.canvas_transform_w), t.width, Modifier.weight(1f)) { v ->
+        PropertyPixelField(stringResource(Res.string.canvas_transform_w), t.width, wide, Modifier.weight(1f)) { v ->
             set(t.copy(width = v.coerceAtLeast(MIN_SOURCE_SIZE)))
         }
-        PropertyFloatField(stringResource(Res.string.canvas_transform_h), t.height, Modifier.weight(1f)) { v ->
+        PropertyPixelField(stringResource(Res.string.canvas_transform_h), t.height, tall, Modifier.weight(1f)) { v ->
             set(t.copy(height = v.coerceAtLeast(MIN_SOURCE_SIZE)))
         }
     }

@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">स्क्रीन पर QR दिखाएँ</string>
     <string name="qa_admin_panel">एडमिन पैनल</string>
     <string name="qa_server_hint">प्रश्नोत्तर चालू करने के लिए कंपैनियन सर्वर शुरू करें</string>
-    <string name="qa_cooldown_label">प्रश्नों के बीच प्रतीक्षा (सेकंड)</string>
+    <string name="qa_cooldown_label">प्रतीक्षा (सेकंड)</string>
     <string name="qa_qr_message_label">QR कोड का संदेश</string>
     <string name="qa_qr_message_default">प्रश्न पूछने के लिए स्कैन करें</string>
     <string name="qa_qr_message_reset">डिफ़ॉल्ट पर लौटाएँ</string>

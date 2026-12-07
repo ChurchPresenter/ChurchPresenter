@@ -6,7 +6,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -58,6 +57,7 @@ import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.theme.elevationShadow
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 
@@ -154,7 +154,7 @@ internal fun segmentShare(available: Int, gap: Int, widths: List<Int>): Int? {
 }
 
 internal fun ThemeColors.trackColor(enabled: Boolean): Color =
-    if (enabled) secondaryContainer else onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER)
+    if (enabled) secondaryContainer else disabledContainer
 
 internal fun ThemeColors.segmentColors(selected: Boolean, state: ButtonState): ButtonColors {
     val container = if (selected) primary else Color.Transparent
@@ -166,9 +166,14 @@ internal fun ThemeColors.segmentColors(selected: Boolean, state: ButtonState): B
         ButtonState.Hovered -> ButtonColors(layer(StateAlpha.HOVER), active, null)
         ButtonState.Pressed -> ButtonColors(layer(StateAlpha.PRESSED), active, null)
         ButtonState.Focused -> ButtonColors(container, content, primary.copy(alpha = StateAlpha.FOCUS_RING))
+        // On the disabled track, the chosen segment is a step off it so the choice still shows.
         ButtonState.Disabled -> ButtonColors(
-            if (selected) onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER) else Color.Transparent,
-            onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT),
+            if (selected) {
+                onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER).compositeOver(disabledContainer)
+            } else {
+                Color.Transparent
+            },
+            onDisabled,
             null,
         )
     }
@@ -192,7 +197,7 @@ private fun Segment(
     val metrics = SegmentedButtonDefaults.metrics(size)
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.segmentColors(selected, state)
     val container = remember(selected, controlEnabled) { Animatable(colors.container) }

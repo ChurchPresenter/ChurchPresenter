@@ -31,11 +31,9 @@ class SourcePropertiesQRCodeTest {
         const val WIFI_PASSWORD = 7
     }
 
-    /** Ordinals of the panel's checkboxes; WiFi inserts its own before the transparency box. */
+    /** Ordinals of the panel's checkboxes: WiFi's Hidden Network is the only one. */
     private object Check {
-        const val TRANSPARENT = 0
         const val WIFI_HIDDEN = 0
-        const val WIFI_TRANSPARENT = 1
     }
 
     /** Every payload type: the value stored, the label shown, and the content picking it prefills. */
@@ -57,7 +55,7 @@ class SourcePropertiesQRCodeTest {
 
     @Test
     fun `the section is headed and every control captioned`() = sourcePanel(Fixture.qr()) { _ ->
-        listOf("TYPE", "CONTENT", "FOREGROUND", "Transparent background", "BACKGROUND", "ERROR CORRECTION")
+        listOf("TYPE", "CONTENT", "FOREGROUND", "BACKGROUND", "ERROR CORRECTION")
             .forEach { caption ->
                 onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the QR panel")
             }
@@ -65,9 +63,9 @@ class SourcePropertiesQRCodeTest {
     }
 
     @Test
-    fun `a URL code adds one field and one checkbox to the header`() = sourcePanel(Fixture.qr()) { _ ->
-        textFields().assertCountEquals(7)
-        checkboxes().assertCountEquals(1)
+    fun `a URL code adds its content and two colours to the header`() = sourcePanel(Fixture.qr()) { _ ->
+        textFields().assertCountEquals(9)
+        checkboxes().assertCountEquals(0)
     }
 
     @Test
@@ -181,8 +179,8 @@ class SourcePropertiesQRCodeTest {
             onNodeWithText(caption).assertExists("\"$caption\" must caption a WiFi control")
         }
         assertEquals(0, countOf("CONTENT"), "and the content box is gone")
-        textFields().assertCountEquals(8)
-        checkboxes().assertCountEquals(2)
+        textFields().assertCountEquals(10)
+        checkboxes().assertCountEquals(1)
     }
 
     @Test
@@ -257,11 +255,11 @@ class SourcePropertiesQRCodeTest {
     }
 
     @Test
-    fun `the transparency box on a WiFi code is the second one, not the first`() = sourcePanel(wifi()) { get ->
-        toggleCheckbox(Check.WIFI_TRANSPARENT)
+    fun `a WiFi code's background can be made transparent too`() = sourcePanel(wifi()) { get ->
+        clearColor(fromHex = "#FFFFFF")
 
         val source = get() as SceneSource.QRCodeSource
-        assertEquals(true, source.transparentBackground, "the second box is transparency")
+        assertEquals(true, source.transparentBackground, "None is the transparent background")
         assertEquals(false, source.wifiHidden, "and the hidden-network flag is untouched")
     }
 
@@ -286,32 +284,32 @@ class SourcePropertiesQRCodeTest {
     }
 
     @Test
-    fun `transparency is off out of the box, so a background colour is offered`() =
+    fun `transparency is off out of the box, so the background shows its colour`() =
         sourcePanel(Fixture.qr()) { _ ->
-            checkboxes()[Check.TRANSPARENT].assertIsOff()
             onNodeWithText("BACKGROUND").assertExists()
+            assertFieldShows("#FFFFFF", "the background field")
         }
 
     @Test
-    fun `ticking transparency stores the flag and takes the background colour away`() =
+    fun `choosing None for the background stores transparency and keeps the colour`() =
         sourcePanel(Fixture.qr()) { get ->
-            toggleCheckbox(Check.TRANSPARENT)
+            clearColor(fromHex = "#FFFFFF")
 
             assertEquals(
                 Fixture.qr().copy(transparentBackground = true), get(),
-                "ticking the box may change only that flag",
+                "None may change only the transparency flag",
             )
-            checkboxes()[Check.TRANSPARENT].assertIsOn()
-            assertEquals(0, countOf("BACKGROUND"), "a transparent code has no background to colour")
+            assertFieldShows("None", "the background field")
         }
 
     @Test
-    fun `unticking transparency brings the background colour back`() {
+    fun `picking a colour for a transparent background turns transparency off`() {
         sourcePanel(Fixture.qr().copy(transparentBackground = true)) { get ->
-            toggleCheckbox(Check.TRANSPARENT)
+            recolor(fromHex = "None", toHex = "#FFEECC")
 
-            assertEquals(false, (get() as SceneSource.QRCodeSource).transparentBackground)
-            onNodeWithText("BACKGROUND").assertExists()
+            val source = get() as SceneSource.QRCodeSource
+            assertEquals(false, source.transparentBackground)
+            assertEquals("#FFEECC", source.backgroundColor)
         }
     }
 
