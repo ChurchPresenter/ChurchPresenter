@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +35,7 @@ import org.churchpresenter.hosanna.composables.foundation.checkboxColors
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.tabular
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A radio button with its label. The whole row selects it.
@@ -64,7 +64,7 @@ fun RadioButton(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val interaction = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.checkboxColors(
         if (selected) ToggleableState.On else ToggleableState.Off,
@@ -125,7 +125,7 @@ fun RadioControl(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val colors = AppTheme.colors.checkboxColors(
         if (selected) ToggleableState.On else ToggleableState.Off,
         buttonState(enabled, false, hovered, pressed, focused),

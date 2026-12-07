@@ -732,12 +732,10 @@ class EditSongContentTest {
         }
 
     @Test
-    fun `an unset tempo is an empty box, not a zero`() =
+    fun `an unset tempo and capo show zero, the off value`() =
         editor(tuning = SongTuning(), showTuningFields = true) { _ ->
-            // 0 is the "off" value, so showing it would read as a deliberate setting of zero rather
-            // than as nothing set.
-            assertEquals("", fieldText(Field.TEMPO))
-            assertEquals("", fieldText(Field.CAPO))
+            assertEquals("0", fieldText(Field.TEMPO))
+            assertEquals("0", fieldText(Field.CAPO))
         }
 
     @Test

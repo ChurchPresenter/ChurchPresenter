@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">पर्दामा QR देखाउनुहोस्</string>
     <string name="qa_admin_panel">प्रशासन प्यानल</string>
     <string name="qa_server_hint">प्रश्नोत्तर चलाउन companion सर्भर सुरु गर्नुहोस्</string>
-    <string name="qa_cooldown_label">प्रश्नबीचको अन्तराल (से)</string>
+    <string name="qa_cooldown_label">अन्तराल (से)</string>
     <string name="qa_qr_message_label">QR कोडको सन्देश</string>
     <string name="qa_qr_message_default">प्रश्न सोध्न स्क्यान गर्नुहोस्</string>
     <string name="qa_qr_message_reset">पूर्वनिर्धारितमा फर्काउनुहोस्</string>

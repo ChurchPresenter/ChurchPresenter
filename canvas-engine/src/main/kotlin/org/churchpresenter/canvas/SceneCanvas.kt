@@ -1,5 +1,7 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.ui.graphics.toArgb
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -248,8 +250,11 @@ internal fun drawnShape(
             else -> SourceTransform(x = x, y = y, width = w, height = h)
         },
         shapeType = tool,
-        strokeColor = stroke.color,
-        fillColor = stroke.fill,
+        // The toolbar's colors may be see-through; the shape keeps each color's opacity on its own.
+        strokeColor = solidHex(stroke.color),
+        strokeOpacity = parseHexColor(stroke.color).alpha,
+        fillColor = solidHex(stroke.fill),
+        fillOpacity = parseHexColor(stroke.fill).alpha,
         strokeWidth = stroke.width,
         points = if (tool == "line" || tool == "arrow") {
             // Store start/end as normalized points within bounding box
@@ -650,3 +655,8 @@ internal fun RotateHandle(
             }
     )
 }
+
+/** [hex] without its opacity, as `#RRGGBB`. */
+private fun solidHex(hex: String): String = "#%06X".format(parseHexColor(hex).toArgb() and RGB_MASK)
+
+private const val RGB_MASK = 0xFFFFFF

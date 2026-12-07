@@ -22,13 +22,24 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongTextOverrides
-import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_remove
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.songSettingsFor
-import org.churchpresenter.sharedui.composables.ColorPickerField
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.strings.generated.resources.color_field_invalid
+import org.churchpresenter.strings.generated.resources.color_field_recent
+import org.churchpresenter.strings.generated.resources.dialog_choose_color
+import org.churchpresenter.strings.generated.resources.none
+import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.theme
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import kotlin.math.roundToInt
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
@@ -117,10 +128,10 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
             onReset = { edit { it.copy(color = "") } },
             key = "color",
         ) {
-            ColorPickerField(
+            SongColorField(
                 color = own.color.ifBlank { if (lowerThird) song.lyricsLowerThirdColor else song.lyricsColor },
                 onColorChange = { v -> edit { it.copy(color = v) } },
-                modifier = Modifier.width(FIELD_WIDTH).height(FIELD_HEIGHT),
+                modifier = Modifier.width(FIELD_WIDTH),
             )
         }
         LookRow(
@@ -129,10 +140,10 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
             onReset = { edit { it.copy(secondVoiceColor = "") } },
             key = "voice2",
         ) {
-            ColorPickerField(
+            SongColorField(
                 color = own.secondVoiceColor.ifBlank { song.layoutExtras.secondVoiceColor },
                 onColorChange = { v -> edit { it.copy(secondVoiceColor = v) } },
-                modifier = Modifier.width(FIELD_WIDTH).height(FIELD_HEIGHT),
+                modifier = Modifier.width(FIELD_WIDTH),
             )
         }
         LookRow(
@@ -141,10 +152,10 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
             onReset = { edit { it.copy(thirdVoiceColor = "") } },
             key = "voice3",
         ) {
-            ColorPickerField(
+            SongColorField(
                 color = own.thirdVoiceColor.ifBlank { song.layoutExtras.thirdVoiceColor },
                 onColorChange = { v -> edit { it.copy(thirdVoiceColor = v) } },
-                modifier = Modifier.width(FIELD_WIDTH).height(FIELD_HEIGHT),
+                modifier = Modifier.width(FIELD_WIDTH),
             )
         }
     }
@@ -183,37 +194,63 @@ private fun LookRow(
     }
 }
 
-/** The size as a percentage of the profile's, a step at a time within the range a song may take. */
+/** A look color stored as `#RRGGBB`, edited with the kit's color field; its name sits in the row beside it. */
+@Composable
+private fun SongColorField(color: String, onColorChange: (String) -> Unit, modifier: Modifier) {
+    ColorField(
+        color = parseSongColor(color),
+        onColorChange = { picked -> picked?.let { onColorChange(songColorHex(it)) } },
+        label = "",
+        labels = ColorFieldLabels(
+            pick = stringResource(Res.string.dialog_choose_color),
+            none = stringResource(Res.string.none),
+            opacity = stringResource(Res.string.canvas_opacity),
+            theme = stringResource(Res.string.theme),
+            recent = stringResource(Res.string.color_field_recent),
+            invalid = stringResource(Res.string.color_field_invalid),
+        ),
+        modifier = modifier,
+    )
+}
+
+/** `#RRGGBB` or `#AARRGGBB` as a color, or null when it is neither. */
+internal fun parseSongColor(hex: String): Color? {
+    val digits = hex.trim().removePrefix("#")
+    val argb = when (digits.length) {
+        RGB_DIGITS -> digits.toLongOrNull(HEX_RADIX)?.or(OPAQUE)
+        ARGB_DIGITS -> digits.toLongOrNull(HEX_RADIX)
+        else -> null
+    }
+    return argb?.let { Color(it.toInt()) }
+}
+
+/** [color] as `#RRGGBB`. */
+internal fun songColorHex(color: Color): String = "#%06X".format(color.toArgb() and RGB_MASK)
+
+private const val RGB_DIGITS = 6
+private const val ARGB_DIGITS = 8
+private const val HEX_RADIX = 16
+private const val OPAQUE = 0xFF000000L
+private const val RGB_MASK = 0xFFFFFF
+
+/** The size as a percentage of the profile's, typed or stepped within the range a song may take. */
 @Composable
 private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
-    val range = SongTextOverrides.MIN_SIZE_PERCENT..SongTextOverrides.MAX_SIZE_PERCENT
-    Row(
+    NumberField(
+        value = percent.toDouble(),
+        onValueChange = { onChange(it.roundToInt()) },
+        label = "",
+        range = SIZE_RANGE,
+        actions = NumberFieldActions(
+            increase = stringResource(Res.string.song_look_size_up),
+            decrease = stringResource(Res.string.song_look_size_down),
+        ),
         modifier = Modifier.width(FIELD_WIDTH).testTag(SONG_LOOK_SIZE_TAG),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(
-            icon = painterResource(IconRes.drawable.ic_remove),
-            contentDescription = stringResource(Res.string.song_look_size_down),
-            onClick = { onChange((percent - SIZE_STEP).coerceIn(range)) },
-            enabled = percent > range.first,
-            size = IconButtonSize.Small,
-            hierarchy = ButtonHierarchy.Tertiary,
-            intent = ButtonIntent.Neutral,
-        )
-        Text(
-            text = "$percent%",
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 8.dp),
-        )
-        IconButton(
-            icon = painterResource(IconRes.drawable.ic_add),
-            contentDescription = stringResource(Res.string.song_look_size_up),
-            onClick = { onChange((percent + SIZE_STEP).coerceIn(range)) },
-            enabled = percent < range.last,
-            size = IconButtonSize.Small,
-            hierarchy = ButtonHierarchy.Tertiary,
-            intent = ButtonIntent.Neutral,
-        )
-    }
+    )
 }
+
+private val SIZE_RANGE = NumberRange(
+    SongTextOverrides.MIN_SIZE_PERCENT.toDouble(),
+    SongTextOverrides.MAX_SIZE_PERCENT.toDouble(),
+    step = SIZE_STEP.toDouble(),
+)

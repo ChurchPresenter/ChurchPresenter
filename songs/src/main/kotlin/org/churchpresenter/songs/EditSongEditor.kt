@@ -1,10 +1,11 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.hosanna.composables.chip.ActionChip
 import org.churchpresenter.hosanna.composables.model.ChipSize
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.GuideTargets
@@ -27,7 +28,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -68,8 +68,6 @@ import org.churchpresenter.strings.generated.resources.song_language_names_where
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
-private const val CHORD_PREVIEW_SCALE = 0.75f
-
 /**
  * The editor's left-hand column: the pane tabs with the background and chord controls, the section
  * markers, the lyrics box and the syntax legend.
@@ -103,14 +101,10 @@ internal fun EditSongEditorColumn(
             },
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)
                 .guideTarget(GuideTargets.SONG_LYRICS),
-            placeholder = {
-                Text(
-                    when (state.pane) {
-                        0 -> stringResource(Res.string.enter_lyrics_here)
-                        1 -> stringResource(Res.string.enter_secondary_lyrics_here)
-                        else -> stringResource(Res.string.enter_translation_lyrics_here, state.pane + 1)
-                    }
-                )
+            placeholder = when (state.pane) {
+                0 -> stringResource(Res.string.enter_lyrics_here)
+                1 -> stringResource(Res.string.enter_secondary_lyrics_here)
+                else -> stringResource(Res.string.enter_translation_lyrics_here, state.pane + 1)
             },
             visualTransformation = rememberLyricsHighlight(),
         )
@@ -259,30 +253,16 @@ private const val DEFAULT_MARK_COLOR = "#E91E63"
 /** The switch that decides whether the preview shows chords at all. */
 @Composable
 private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
-    HoverLabel(stringResource(Res.string.song_chords_toggle)) {
-        Row(
-            modifier = Modifier
-                .guideTarget(GuideTargets.SONG_CHORDS_SWITCH)
-                .toggleRowClick(onClick = onToggle)
-                .padding(start = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = stringResource(Res.string.song_chords),
-                fontSize = AppTheme.typography.caption.fontSize,
-                maxLines = 1,
-                softWrap = false,
-                fontWeight = FontWeight.SemiBold,
-                color = if (on) AppTheme.colors.onSurface
-                        else AppTheme.colors.onSurfaceVariant,
-            )
-            SwitchControl(
-                checked = on,
-                onCheckedChange = { onToggle() },
-                modifier = Modifier.scale(CHORD_PREVIEW_SCALE),
-            )
-        }
+    Tooltip(text = stringResource(Res.string.song_chords_toggle)) {
+        Switch(
+            checked = on,
+            onCheckedChange = { onToggle() },
+            // Written out: Wick's catalog reads a tagged control's label from its own call.
+            label = stringResource(Res.string.song_chords),
+            modifier = Modifier.guideTarget(GuideTargets.SONG_CHORDS_SWITCH).padding(start = 6.dp),
+            layout = SwitchLayout.Inline,
+            compact = true,
+        )
     }
 }
 

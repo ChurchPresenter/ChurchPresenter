@@ -20,8 +20,8 @@ import org.churchpresenter.core.models.songs.SongTextOverrides
 
 private const val BPM_MAX_DIGITS = 3
 private const val CAPO_MAX_DIGITS = 2
-private const val MAX_BPM = 300
-private const val MAX_CAPO = 12
+internal const val MAX_BPM = 300
+internal const val MAX_CAPO = 12
 
 /**
  * One language of the song as it is being typed.

@@ -1352,7 +1352,7 @@
     <string name="qa_show_qr">Mostrar QR na Tela</string>
     <string name="qa_admin_panel">Painel Admin</string>
     <string name="qa_server_hint">Inicie o servidor companion para habilitar P&amp;R</string>
-    <string name="qa_cooldown_label">Intervalo entre perguntas (segundos)</string>
+    <string name="qa_cooldown_label">Intervalo (s)</string>
     <string name="qa_approve">Aprovar</string>
     <string name="qa_deny">Negar</string>
     <string name="qa_mark_done">Marcar como Concluída</string>

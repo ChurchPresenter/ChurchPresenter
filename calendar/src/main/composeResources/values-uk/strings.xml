@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Служителі церкви</string>
     <string name="calendar_export_staff_sub">Повний порядок служіння з часом рядків, тривалостями, мітками та пунктами до і після служіння</string>
     <string name="calendar_export_choose">Виберіть, яку копію експортувати</string>
+    <string name="calendar_color_pick">Вибрати колір</string>
+    <string name="calendar_color_none">Немає</string>
+    <string name="calendar_color_opacity">Прозорість</string>
+    <string name="calendar_color_swatches">Кольори розділів</string>
+    <string name="calendar_color_recent">Нещодавні</string>
+    <string name="calendar_color_invalid">Неприпустимий колір</string>
 </resources>

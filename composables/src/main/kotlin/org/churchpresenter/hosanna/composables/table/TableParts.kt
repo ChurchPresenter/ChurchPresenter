@@ -10,7 +10,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +54,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.TableColumn
 import org.churchpresenter.hosanna.composables.model.TableRow
 import org.churchpresenter.hosanna.composables.selection.TriStateCheckbox
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -73,7 +73,7 @@ internal fun TableRowItem(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(true, false, hovered, pressed, focused)
     val colors = AppTheme.colors.listRowColors(selected, live = false, marker = false, state = state)
     val height = if (compact) TableDefaults.CompactRowHeight else TableDefaults.RowHeight

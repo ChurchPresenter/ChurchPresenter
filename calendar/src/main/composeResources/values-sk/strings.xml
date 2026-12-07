@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Tím zboru</string>
     <string name="calendar_export_staff_sub">Úplný priebeh bohoslužby s časmi riadkov, dĺžkami, značkami a bodmi pred bohoslužbou aj po nej</string>
     <string name="calendar_export_choose">Vyberte, ktorú kópiu exportovať</string>
+    <string name="calendar_color_pick">Vybrať farbu</string>
+    <string name="calendar_color_none">Žiadne</string>
+    <string name="calendar_color_opacity">Nepriehľadnosť</string>
+    <string name="calendar_color_swatches">Farby sekcií</string>
+    <string name="calendar_color_recent">Nedávne</string>
+    <string name="calendar_color_invalid">Neplatná farba</string>
 </resources>

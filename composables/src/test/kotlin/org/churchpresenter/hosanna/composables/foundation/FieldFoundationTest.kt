@@ -93,15 +93,14 @@ class FieldFoundationTest {
             ),
             c.fieldColors(FieldState.ReadOnly, error = true),
         )
-        val ink = c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTENT)
         assertEquals(
             FieldColors(
-                c.surfaceVariant,
+                c.disabledContainer,
                 c.onSurface.copy(alpha = StateAlpha.DISABLED_CONTAINER),
                 null,
-                ink,
-                ink,
-                ink,
+                c.onDisabled,
+                c.onDisabled,
+                c.onDisabled,
                 Color.Transparent,
             ),
             c.fieldColors(FieldState.Disabled, error = true),

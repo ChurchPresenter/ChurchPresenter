@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">சபைக் குழு</string>
     <string name="calendar_export_staff_sub">வரிசை நேரங்கள், கால அளவுகள், குறிகள் மற்றும் ஆராதனைக்கு முன்னும் பின்னும் உள்ள உருப்படிகளுடன் முழு ஆராதனை வரிசை</string>
     <string name="calendar_export_choose">எந்த நகலை ஏற்றுமதி செய்வது எனத் தேர்ந்தெடுக்கவும்</string>
+    <string name="calendar_color_pick">நிறத்தைத் தேர்ந்தெடு</string>
+    <string name="calendar_color_none">எதுவுமில்லை</string>
+    <string name="calendar_color_opacity">ஒளிபுகாநிலை</string>
+    <string name="calendar_color_swatches">பிரிவு வண்ணங்கள்</string>
+    <string name="calendar_color_recent">சமீபத்தியவை</string>
+    <string name="calendar_color_invalid">சரியான நிறம் இல்லை</string>
 </resources>

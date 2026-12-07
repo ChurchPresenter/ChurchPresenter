@@ -21,6 +21,7 @@ internal object FieldDefaults {
     val MultilineMaxHeight: Dp = 200.dp
     val HorizontalPadding: Dp = 12.dp
     val MultilineVerticalPadding: Dp = 10.dp
+    val ScrollbarInset: Dp = 2.dp
     val LabelGap: Dp = 2.dp
     val Icon: Dp = 16.dp
     val IconGap: Dp = 8.dp

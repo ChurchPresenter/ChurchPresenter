@@ -19,6 +19,14 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.Modifier
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.themeColorsFor
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -34,6 +42,8 @@ import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import org.churchpresenter.hosanna.composables.testing.testIcon
+
+private const val FILL_INSET = 4
 
 class ChipsTest {
 
@@ -114,6 +124,25 @@ class ChipsTest {
         onNodeWithText("Hymnal").assert(button).performClick()
         waitForIdle()
         assertEquals(1, clicks)
+    }
+
+    @Test
+    fun `a selected input chip takes the selected look, not an accent`() = runComposeUiTest {
+        setContent {
+            HosannaSurface {
+                Column {
+                    InputChip("Live", {}, "Remove", Modifier.testTag("selected"), selected = true)
+                    InputChip("Other", {}, "Remove", Modifier.testTag("rest"))
+                }
+            }
+        }
+        val light = themeColorsFor(ThemeMode.LIGHT)
+        fun fillOf(tag: String): Color {
+            val map = onNodeWithTag(tag).captureToImage().toPixelMap()
+            return map[FILL_INSET, map.height / 2]
+        }
+        assertEquals(light.primaryContainer, fillOf("selected"))
+        assertEquals(light.secondaryContainer, fillOf("rest"))
     }
 
     @Test

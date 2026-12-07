@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Staff ng iglesya</string>
     <string name="calendar_export_staff_sub">Ang buong takbo ng programa na may oras ng bawat hilera, tagal, marka at mga item bago at pagkatapos ng pagsamba</string>
     <string name="calendar_export_choose">Piliin kung aling kopya ang i-export</string>
+    <string name="calendar_color_pick">Pumili ng Kulay</string>
+    <string name="calendar_color_none">Wala</string>
+    <string name="calendar_color_opacity">Opacity</string>
+    <string name="calendar_color_swatches">Mga kulay ng seksyon</string>
+    <string name="calendar_color_recent">Kamakailan</string>
+    <string name="calendar_color_invalid">Hindi wastong kulay</string>
 </resources>

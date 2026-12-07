@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Pasukan gereja</string>
     <string name="calendar_export_staff_sub">Aturcara penuh dengan masa baris, tempoh, penanda serta item sebelum dan selepas ibadah</string>
     <string name="calendar_export_choose">Pilih salinan yang hendak dieksport</string>
+    <string name="calendar_color_pick">Pilih Warna</string>
+    <string name="calendar_color_none">Tiada</string>
+    <string name="calendar_color_opacity">Kelegapan</string>
+    <string name="calendar_color_swatches">Warna bahagian</string>
+    <string name="calendar_color_recent">Terkini</string>
+    <string name="calendar_color_invalid">Warna tidak sah</string>
 </resources>

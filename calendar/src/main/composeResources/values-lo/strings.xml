@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">ທີມງານຄຣິດຕະຈັກ</string>
     <string name="calendar_export_staff_sub">ລຳດັບລາຍການສະບັບເຕັມ ພ້ອມເວລາຂອງແຕ່ລະແຖວ ຄວາມຍາວ ເຄື່ອງໝາຍ ແລະ ລາຍການກ່ອນ ແລະ ຫຼັງການນະມັດສະການ</string>
     <string name="calendar_export_choose">ເລືອກສະບັບທີ່ຈະສົ່ງອອກ</string>
+    <string name="calendar_color_pick">ເລືອກສີ</string>
+    <string name="calendar_color_none">ບໍ່ມີ</string>
+    <string name="calendar_color_opacity">ຄວາມທຶບ</string>
+    <string name="calendar_color_swatches">ສີຂອງຫົວຂໍ້</string>
+    <string name="calendar_color_recent">ລ່າສຸດ</string>
+    <string name="calendar_color_invalid">ສີບໍ່ຖືກຕ້ອງ</string>
 </resources>

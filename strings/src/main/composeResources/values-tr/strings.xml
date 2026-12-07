@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">QR'ı ekranda göster</string>
     <string name="qa_admin_panel">Yönetim paneli</string>
     <string name="qa_server_hint">Soru-cevabı kullanmak için companion sunucusunu başlatın</string>
-    <string name="qa_cooldown_label">Sorular arası bekleme (sn)</string>
+    <string name="qa_cooldown_label">Bekleme (sn)</string>
     <string name="qa_qr_message_label">QR kodu mesajı</string>
     <string name="qa_qr_message_default">Soru sormak için tarayın</string>
     <string name="qa_qr_message_reset">Varsayılana döndür</string>

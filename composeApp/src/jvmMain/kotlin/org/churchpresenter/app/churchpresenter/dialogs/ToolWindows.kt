@@ -53,7 +53,6 @@ import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.calendar.CalendarHost
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.calendar.ui.CalendarApp
@@ -275,15 +274,6 @@ fun CalendarWindow(
                 storeFolder = appDataDirectory,
                 songFolder = File(songStorageDirectory).takeIf { it.isDirectory },
                 host = ownedHost,
-                // The app's own picker, so a section's color is chosen exactly the way every other
-                // color in the app is — one control, not a second one living in :calendar.
-                colorPicker = { request ->
-                    ColorPickerDialog(
-                        initialHex = request.initialHex,
-                        onDismiss = request.onDismiss,
-                        onColorSelected = request.onPicked,
-                    )
-                },
                 // The app's own Edit Song dialog, exactly as the Song Library Manager takes it —
                 // one editor for a song, whether it is reached from the Songs tab, that window, or
                 // a run of show being planned here. What it writes lands in the songs folder, which

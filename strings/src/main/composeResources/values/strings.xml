@@ -2206,7 +2206,7 @@
     <string name="qa_show_qr">Show QR on Display</string>
     <string name="qa_admin_panel">Admin Panel</string>
     <string name="qa_server_hint">Start the companion server to enable Q&amp;A</string>
-    <string name="qa_cooldown_label">Cooldown between questions (sec)</string>
+    <string name="qa_cooldown_label">Cooldown (sec)</string>
     <string name="qa_qr_message_label">QR Code Message</string>
     <string name="qa_qr_message_default">Scan to ask a question</string>
     <string name="qa_qr_message_reset">Reset to default</string>
