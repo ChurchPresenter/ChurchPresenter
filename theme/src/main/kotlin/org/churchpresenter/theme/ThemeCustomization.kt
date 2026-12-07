@@ -210,9 +210,15 @@ fun customColorScheme(custom: ThemeCustomization): ColorScheme {
 /**
  * [base] with the Custom theme's status colours swapped in — success and warning, which Material 3
  * has no role for. The chosen colour is used exactly; its text and container are derived from it.
+ * The disabled colours follow [scheme]'s own surface, by the same recipe the fixed themes' were made with.
  */
-internal fun customSemanticColors(base: SemanticColors, custom: ThemeCustomization): SemanticColors {
-    var colors = base
+internal fun customSemanticColors(
+    base: SemanticColors,
+    custom: ThemeCustomization,
+    scheme: ColorScheme,
+): SemanticColors {
+    val disabled = disabledColors(scheme)
+    var colors = base.copy(disabledContainer = disabled.first, onDisabled = disabled.second)
     custom.success?.let { picked ->
         val status = statusColors(picked, custom.dark)
         colors = colors.copy(
@@ -316,4 +322,4 @@ internal data class Hsl(val hue: Float, val saturation: Float, val lightness: Fl
 
 /** The status colours the Custom theme paints with for [custom] — for showing what "automatic" gives. */
 fun customSemanticColorsFor(custom: ThemeCustomization): SemanticColors =
-    customSemanticColors(semanticColorsFor(customColorScheme(custom)), custom)
+    customColorScheme(custom).let { scheme -> customSemanticColors(semanticColorsFor(scheme), custom, scheme) }

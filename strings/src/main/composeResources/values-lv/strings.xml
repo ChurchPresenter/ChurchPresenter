@@ -1623,7 +1623,7 @@
     <string name="qa_show_qr">Rādīt QR uz ekrāna</string>
     <string name="qa_admin_panel">Administratora panelis</string>
     <string name="qa_server_hint">Palaidiet companion serveri, lai ieslēgtu jautājumus</string>
-    <string name="qa_cooldown_label">Pauze starp jautājumiem (s)</string>
+    <string name="qa_cooldown_label">Pauze (s)</string>
     <string name="qa_qr_message_label">QR koda ziņojums</string>
     <string name="qa_qr_message_default">Skenējiet, lai uzdotu jautājumu</string>
     <string name="qa_qr_message_reset">Atjaunot noklusējumu</string>

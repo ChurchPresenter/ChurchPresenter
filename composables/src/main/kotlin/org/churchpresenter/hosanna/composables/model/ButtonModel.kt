@@ -11,9 +11,9 @@ enum class ButtonHierarchy { Primary, Secondary, Tertiary }
 
 /**
  * What a button does, which picks its colors: [Default] (primary), [Critical] (error), [Neutral] (secondary),
- * [Success] (success) and [Warning] (tertiary).
+ * [Success] (success), [Warning] (tertiary) and [Subtle] (the gray of the surface it sits on).
  */
-enum class ButtonIntent { Default, Critical, Neutral, Success, Warning }
+enum class ButtonIntent { Default, Critical, Neutral, Success, Warning, Subtle }
 
 /**
  * The side of an icon or circular button: [Large], [Medium], [Small], or [Compact] for the dense rows of a list.

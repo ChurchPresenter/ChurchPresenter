@@ -177,10 +177,10 @@ class SourcePropertiesScreenCaptureTest {
     }
 
     @Test
-    fun `a negative capture X is raised to the screen's edge`() = capturePanel { get ->
-        typeField(Field.X, "-50")
+    fun `a capture X takes no minus sign`() = capturePanel { get ->
+        commitField(Field.X, "-50")
 
-        assertEquals(0, (get() as SceneSource.ScreenCaptureSource).captureX, "capture cannot start off-screen")
+        assertEquals(50, (get() as SceneSource.ScreenCaptureSource).captureX, "capture cannot start off-screen")
     }
 
     @Test
@@ -191,10 +191,10 @@ class SourcePropertiesScreenCaptureTest {
     }
 
     @Test
-    fun `a negative capture Y is raised to the screen's edge`() = capturePanel { get ->
-        typeField(Field.Y, "-1")
+    fun `a capture Y takes no minus sign`() = capturePanel { get ->
+        commitField(Field.Y, "-1")
 
-        assertEquals(0, (get() as SceneSource.ScreenCaptureSource).captureY)
+        assertEquals(1, (get() as SceneSource.ScreenCaptureSource).captureY, "the minus is refused")
     }
 
     @Test
@@ -206,7 +206,7 @@ class SourcePropertiesScreenCaptureTest {
 
     @Test
     fun `a capture width of zero is raised to one pixel`() = capturePanel { get ->
-        typeField(Field.WIDTH, "0")
+        commitField(Field.WIDTH, "0")
 
         assertEquals(1, (get() as SceneSource.ScreenCaptureSource).captureWidth, "a capture must have area")
     }
@@ -220,7 +220,7 @@ class SourcePropertiesScreenCaptureTest {
 
     @Test
     fun `a capture height of zero is raised to one pixel`() = capturePanel { get ->
-        typeField(Field.HEIGHT, "0")
+        commitField(Field.HEIGHT, "0")
 
         assertEquals(1, (get() as SceneSource.ScreenCaptureSource).captureHeight)
     }
@@ -277,7 +277,7 @@ class SourcePropertiesScreenCaptureTest {
 
     @Test
     fun `dragging the interval slider to its far end is the slowest capture`() = capturePanel { get ->
-        tapSliderUnder("Capture Interval", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Capture Interval", fraction = 1f)
 
         assertEquals(1000, (get() as SceneSource.ScreenCaptureSource).captureInterval)
         assertFieldShows("1000", "the input beside the slider follows it")
@@ -286,7 +286,7 @@ class SourcePropertiesScreenCaptureTest {
     @Test
     fun `dragging the interval slider to its near end is the fastest capture`() {
         capturePanel(Fixture.capture().copy(captureInterval = 800)) { get ->
-            tapSliderUnder("Capture Interval", fraction = 0f, gapDp = Gap.INPUT)
+            tapSliderUnder("Capture Interval", fraction = 0f)
 
             assertEquals(33, (get() as SceneSource.ScreenCaptureSource).captureInterval)
         }
@@ -294,7 +294,7 @@ class SourcePropertiesScreenCaptureTest {
 
     @Test
     fun `the interval slider is offered in window mode too`() = capturePanel(windowMode()) { get ->
-        tapSliderUnder("Capture Interval", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Capture Interval", fraction = 1f)
 
         assertEquals(
             1000, (get() as SceneSource.ScreenCaptureSource).captureInterval,

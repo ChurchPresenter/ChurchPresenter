@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.scene.ClockModes
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.canvas_source_text
 import org.churchpresenter.strings.generated.resources.canvas_color_2
 import org.churchpresenter.strings.generated.resources.canvas_gradient
 import org.churchpresenter.strings.generated.resources.canvas_source_shape
@@ -45,8 +48,6 @@ import org.churchpresenter.strings.generated.resources.timer_minutes
 import org.churchpresenter.strings.generated.resources.timer_seconds
 import org.churchpresenter.strings.generated.resources.timer_target_time
 import org.churchpresenter.strings.generated.resources.timer_expired_text_label
-import org.churchpresenter.strings.generated.resources.text_color
-import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
 import org.churchpresenter.strings.generated.resources.canvas_text_curve
 import org.churchpresenter.strings.generated.resources.canvas_qr_type
@@ -70,21 +71,14 @@ import org.churchpresenter.strings.generated.resources.canvas_source_clock
 import org.churchpresenter.strings.generated.resources.canvas_clock_mode_countdown
 import org.churchpresenter.strings.generated.resources.canvas_clock_format_24h
 import org.churchpresenter.strings.generated.resources.canvas_clock_format_12h
-import org.churchpresenter.strings.generated.resources.canvas_transparent_bg
 import org.churchpresenter.strings.generated.resources.canvas_qr_default_text
 import org.churchpresenter.strings.generated.resources.timer_start
 import org.churchpresenter.strings.generated.resources.timer_reset
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertyIntField
-import org.churchpresenter.sharedui.composables.PropertySlider
-import org.churchpresenter.sharedui.composables.PropertySliderWithInput
 import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.mode
-import org.churchpresenter.sharedui.composables.opacityLabel
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -132,24 +126,23 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     }
 
     if (isStrokeOnly || source.showStroke) {
-        ColorPickerField(
-            color = source.strokeColor,
-            onColorChange = { onUpdate(source.copy(strokeColor = it)) },
-            label = stringResource(Res.string.canvas_shape_stroke_color)
-        )
-        PropertySlider(opacityLabel(Res.string.canvas_shape_stroke_color), source.strokeOpacity, 0f, 1f) { v ->
-            onUpdate(source.copy(strokeOpacity = v))
+        CanvasColorOpacityField(
+            source.strokeColor,
+            source.strokeOpacity,
+            stringResource(Res.string.canvas_shape_stroke_color),
+        ) { hex, alpha ->
+            onUpdate(source.copy(strokeColor = hex, strokeOpacity = alpha))
         }
     }
 
     if (!isStrokeOnly) {
-        ColorPickerField(
-            color = source.fillColor,
-            onColorChange = { onUpdate(source.copy(fillColor = it)) },
-            label = stringResource(Res.string.canvas_shape_fill_color)
-        )
-        PropertySlider(opacityLabel(Res.string.canvas_shape_fill_color), source.fillOpacity, 0f, 1f) { v ->
-            onUpdate(source.copy(fillOpacity = v))
+        CanvasColorOpacityField(
+            source.fillColor,
+            source.fillOpacity,
+            stringResource(Res.string.canvas_shape_fill_color),
+            allowNone = true,
+        ) { hex, alpha ->
+            onUpdate(source.copy(fillColor = hex, fillOpacity = alpha))
         }
     }
 
@@ -171,13 +164,12 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
             label = stringResource(Res.string.canvas_gradient),
         )
         if (source.isGradient) {
-            ColorPickerField(
-                color = source.gradientColor2,
-                onColorChange = { onUpdate(source.copy(gradientColor2 = it)) },
-                label = stringResource(Res.string.canvas_color_2)
-            )
-            PropertySlider(opacityLabel(Res.string.canvas_color_2), source.gradientColor2Opacity, 0f, 1f) { v ->
-                onUpdate(source.copy(gradientColor2Opacity = v))
+            CanvasColorOpacityField(
+                source.gradientColor2,
+                source.gradientColor2Opacity,
+                stringResource(Res.string.canvas_color_2),
+            ) { hex, alpha ->
+                onUpdate(source.copy(gradientColor2 = hex, gradientColor2Opacity = alpha))
             }
             PropertySliderWithInput(
                 stringResource(Res.string.canvas_angle),
@@ -240,21 +232,24 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
             label = stringResource(Res.string.canvas_clock_show_seconds),
         )
     }
-    TextStyleButtons(
-        bold = source.bold,
-        italic = source.italic,
-        underline = source.underline,
-        shadow = false,
-        onBoldChange = { onUpdate(source.copy(bold = it)) },
-        onItalicChange = { onUpdate(source.copy(italic = it)) },
-        onUnderlineChange = { onUpdate(source.copy(underline = it)) },
-        onShadowChange = {},
-        strikethrough = source.strikethrough,
-        onStrikethroughChange = { onUpdate(source.copy(strikethrough = it)) },
-        showShadow = false,
-        outline = source.outline,
-        onOutlineChange = { onUpdate(source.copy(outline = it)) },
+    val style = CanvasTextStyle(
+        source.bold,
+        source.italic,
+        source.underline,
+        source.strikethrough,
+        source.outline,
     )
+    CanvasTextStyleButtons(style) {
+        onUpdate(
+            source.copy(
+                bold = it.bold,
+                italic = it.italic,
+                underline = it.underline,
+                strikethrough = it.strikethrough,
+                outline = it.outline,
+            )
+        )
+    }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
         source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
@@ -263,34 +258,25 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
         stringResource(Res.string.canvas_text_curve),
         source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
     ) { v -> onUpdate(source.copy(curve = v)) }
-    // Half a row: a font size is three digits, and the panel is a narrow column.
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PropertyIntField(
-            stringResource(Res.string.canvas_clock_font_size),
-            source.fontSize,
-            MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
-        ) { onUpdate(source.copy(fontSize = it)) }
-        Spacer(Modifier.weight(1f))
-    }
-    Row(
+    PropertyIntField(
+        stringResource(Res.string.canvas_clock_font_size),
+        source.fontSize,
+        MIN_FONT_SIZE..MAX_FONT_SIZE,
+        Modifier.fillMaxWidth()
+    ) { onUpdate(source.copy(fontSize = it)) }
+    CanvasColorField(
+        color = source.fontColor,
+        onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        ColorPickerField(
-            color = source.fontColor,
-            onColorChange = { onUpdate(source.copy(fontColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.text_color)
-        )
-        ColorPickerField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            modifier = Modifier.weight(1f),
-            label = stringResource(Res.string.canvas_text_bg_color)
-        )
-    }
+        label = stringResource(Res.string.canvas_source_text)
+    )
+    CanvasColorField(
+        color = source.backgroundColor,
+        onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(Res.string.background),
+        allowNone = true
+    )
     when (source.mode) {
         ClockModes.COUNTDOWN -> ClockCountdownControls(source, onUpdate)
         ClockModes.COUNT_UP -> ClockCountUpControls(source)
@@ -409,9 +395,7 @@ private fun TimeFieldRow(fields: List<TimeField>) {
                     color = AppTheme.colors.onSurfaceVariant
                 )
             }
-            PropertyTextField(field.label, field.value.toString(), Modifier.weight(1f)) { typed ->
-                typed.toIntOrNull()?.let { field.onChange(it.coerceIn(0, field.max)) }
-            }
+            PropertyIntField(field.label, field.value, 0..field.max, Modifier.weight(1f)) { field.onChange(it) }
         }
     }
 }
@@ -536,23 +520,28 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
             onUpdate(source.copy(content = v))
         }
     }
-    ColorPickerField(
+    CanvasColorField(
         color = source.foregroundColor,
         onColorChange = { onUpdate(source.copy(foregroundColor = it)) },
         label = stringResource(Res.string.canvas_qr_foreground)
     )
-    LabeledCheckbox(
-        checked = source.transparentBackground,
-        onCheckedChange = { onUpdate(source.copy(transparentBackground = it)) },
-        label = stringResource(Res.string.canvas_transparent_bg),
+    // One field for the background: None is the transparent background, and a color may be see-through.
+    CanvasColorField(
+        color = if (source.transparentBackground) Constants.COLOR_VALUE_TRANSPARENT else source.backgroundColor,
+        onColorChange = { hex ->
+            val none = hex == Constants.COLOR_VALUE_TRANSPARENT
+            onUpdate(
+                if (none) {
+                    source.copy(transparentBackground = true)
+                } else {
+                    source.copy(transparentBackground = false, backgroundColor = hex)
+                }
+            )
+        },
+        label = stringResource(Res.string.canvas_qr_background),
+        allowNone = true,
+        allowOpacity = true,
     )
-    if (!source.transparentBackground) {
-        ColorPickerField(
-            color = source.backgroundColor,
-            onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
-            label = stringResource(Res.string.canvas_qr_background)
-        )
-    }
     Dropdown(
         entries = listOf("L", "M", "Q", "H").map { MenuEntry.Item(key = it, label = it) },
         selectedKey = source.errorCorrection,

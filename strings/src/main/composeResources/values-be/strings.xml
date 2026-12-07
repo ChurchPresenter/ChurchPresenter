@@ -1300,7 +1300,7 @@
     <string name="qa_show_qr">Паказаць QR на экране</string>
     <string name="qa_admin_panel">Панэль адміністратара</string>
     <string name="qa_server_hint">Запусціце companion-сервер для ўключэння Q&amp;A</string>
-    <string name="qa_cooldown_label">Паўза паміж пытаннямі (секунды)</string>
+    <string name="qa_cooldown_label">Паўза (с)</string>
     <string name="qa_qr_message_label">QR Code Message</string>
     <string name="qa_qr_message_reset">Reset to default</string>
     <string name="qa_admin_uses_api_key">Доступ адміністратара выкарыстоўвае API-ключ вашага сервера (Наладі сервера).</string>

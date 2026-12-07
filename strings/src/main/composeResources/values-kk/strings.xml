@@ -1300,7 +1300,7 @@
     <string name="qa_show_qr">QR-ды экранда көрсету</string>
     <string name="qa_admin_panel">Әкімші панелі</string>
     <string name="qa_server_hint">Q&amp;A қосу үшін companion серверін іске қосыңыз</string>
-    <string name="qa_cooldown_label">Сұрақтар арасындағы үзіліс (секунд)</string>
+    <string name="qa_cooldown_label">Үзіліс (с)</string>
     <string name="qa_qr_message_label">QR Code Message</string>
     <string name="qa_qr_message_reset">Reset to default</string>
     <string name="qa_admin_uses_api_key">Әкімші қатынасы сервердің API кілтін пайдаланады (Сервер параметрлері).</string>

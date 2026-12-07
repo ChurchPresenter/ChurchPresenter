@@ -1626,7 +1626,7 @@
     <string name="qa_show_qr">إظهار رمز QR على الشاشة</string>
     <string name="qa_admin_panel">لوحة الإشراف</string>
     <string name="qa_server_hint">شغّل خادم companion لتفعيل الأسئلة والأجوبة</string>
-    <string name="qa_cooldown_label">الفاصل بين الأسئلة (ثانية)</string>
+    <string name="qa_cooldown_label">الفاصل (ث)</string>
     <string name="qa_qr_message_label">رسالة رمز QR</string>
     <string name="qa_qr_message_default">امسح الرمز لطرح سؤال</string>
     <string name="qa_qr_message_reset">إعادة الضبط الافتراضي</string>

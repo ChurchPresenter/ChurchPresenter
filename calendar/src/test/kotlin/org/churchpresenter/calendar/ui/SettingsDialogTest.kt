@@ -2,14 +2,9 @@
 
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.foundation.clickable
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isToggleable
@@ -48,7 +43,6 @@ class SettingsDialogTest {
     private fun withDialog(
         initialTab: SettingsTab = SettingsTab.SECTIONS,
         canInsert: Boolean = false,
-        colorPicker: (@Composable (ColorPickerRequest) -> Unit)? = null,
         cloudSync: Boolean? = null,
         sections: List<SectionStyle> = CalendarPreferences().sections,
         body: ComposeUiTest.(Heard) -> Unit,
@@ -63,7 +57,6 @@ class SettingsDialogTest {
                         presets = emptyList(),
                         initialTab = initialTab,
                         canInsertSection = canInsert,
-                        colorPicker = colorPicker,
                         onPreferencesChange = { heard.preferences = it },
                         onAddSection = { name, hex -> heard.added = name to hex },
                         onRenameSection = { _, _ -> },
@@ -84,63 +77,8 @@ class SettingsDialogTest {
         }
     }
 
-    private fun ComposeUiTest.clickables(): List<Int> = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { it.id }
-
     /** Types into the last field on screen -- the one that just opened, past the section names. */
     private fun ComposeUiTest.lastField() = onAllNodes(hasSetTextAction()).let { it[it.fetchSemanticsNodes().size - 1] }
-
-    @Test
-    fun `without a picker the hex opens the swatch row, and a swatch recolors the section`() = withDialog { heard ->
-        val before = clickables()
-
-        onNodeWithText("#4FD3E8").performClick()
-        waitForIdle()
-
-        val after = clickables()
-        val swatches = after.withIndex().filter { (_, id) -> id !in before }.map { it.index }
-        assertEquals(SECTION_SWATCHES.size, swatches.size, "eight swatches appeared")
-        onAllNodes(hasClickAction())[swatches.last()].performClick()
-        waitForIdle()
-
-        assertEquals("Pre-Service" to SECTION_SWATCHES.last(), heard.colored)
-        assertEquals(before.size, clickables().size, "and the row closed")
-    }
-
-    @Test
-    fun `the hex clicked again closes the swatch row`() = withDialog {
-        val before = clickables()
-
-        onNodeWithText("#4FD3E8").performClick()
-        onNodeWithText("#4FD3E8").performClick()
-        waitForIdle()
-
-        assertEquals(before.size, clickables().size)
-    }
-
-    @Test
-    fun `with a picker the hex opens it, and what it picks recolors the section`() {
-        val picker: @Composable (ColorPickerRequest) -> Unit = { request ->
-            Text("Picking ${request.initialHex}")
-            Text("Choose", modifier = Modifier.clickable { request.onPicked("#123456") })
-            Text("Give up", modifier = Modifier.clickable { request.onDismiss() })
-        }
-        withDialog(colorPicker = picker) { heard ->
-            onNodeWithText("#5B9DF5").performClick()
-            waitForIdle()
-            assertTrue(onAllNodesWithText("Picking #5B9DF5").fetchSemanticsNodes().isNotEmpty())
-
-            onNodeWithText("Choose").performScrollTo().performClick()
-            waitForIdle()
-
-            assertEquals("Worship" to "#123456", heard.colored)
-            assertTrue(onAllNodesWithText("Picking").fetchSemanticsNodes().isEmpty(), "closed once picked")
-
-            onNodeWithText("#5B9DF5").performClick()
-            onNodeWithText("Give up").performScrollTo().performClick()
-            waitForIdle()
-            assertTrue(onAllNodesWithText("Picking").fetchSemanticsNodes().isEmpty(), "closed when dismissed")
-        }
-    }
 
     @Test
     fun `a section can be inserted into the open run of show`() = withDialog(canInsert = true) { heard ->

@@ -1,5 +1,7 @@
 package org.churchpresenter.calendar.ui
 
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,7 +36,6 @@ import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.calendar.model.parseClockText
 import org.churchpresenter.calendar.model.parseDuration
-import org.churchpresenter.calendar.model.parseLeadMinutes
 import org.churchpresenter.calendar.model.storedTime
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -109,17 +110,22 @@ internal fun DefaultsTab(
     // Only while it is on: a lead for a thing that does not happen is a control with nothing to
     // do, and the tab is read top to bottom.
     if (preferences.autoLoadService) {
-        PrefRow(
-            title = stringResource(Res.string.calendar_auto_load_lead),
-            subtitle = stringResource(
-                Res.string.calendar_auto_load_lead_sub, AUTO_LOAD_LEAD_MIN, AUTO_LOAD_LEAD_MAX,
-            ),
-            value = preferences.autoLoadLead().toString(),
-            isValid = { parseLeadMinutes(it) != null },
-            onCommit = { text ->
-                parseLeadMinutes(text)?.let { onChange(preferences.copy(autoLoadLeadMinutes = it)) }
-            },
-        )
+        SettingCard {
+            CardText(
+                title = stringResource(Res.string.calendar_auto_load_lead),
+                subtitle = stringResource(
+                    Res.string.calendar_auto_load_lead_sub, AUTO_LOAD_LEAD_MIN, AUTO_LOAD_LEAD_MAX,
+                ),
+            )
+            NumberField(
+                value = preferences.autoLoadLead().toDouble(),
+                onValueChange = { onChange(preferences.copy(autoLoadLeadMinutes = it.toInt())) },
+                label = "",
+                range = NumberRange(AUTO_LOAD_LEAD_MIN.toDouble(), AUTO_LOAD_LEAD_MAX.toDouble()),
+                actions = countActions(),
+                modifier = Modifier.width(PREF_FIELD),
+            )
+        }
     }
     if (cloudSync != null) {
         Switch(

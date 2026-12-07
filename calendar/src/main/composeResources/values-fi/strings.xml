@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Seurakunnan tiimi</string>
     <string name="calendar_export_staff_sub">Koko kulkusuunnitelma rivien aikoineen, kestoineen ja merkkeineen sekä tilaisuutta edeltävine ja sen jälkeisine kohtineen</string>
     <string name="calendar_export_choose">Valitse vietävä kopio</string>
+    <string name="calendar_color_pick">Valitse väri</string>
+    <string name="calendar_color_none">Ei mitään</string>
+    <string name="calendar_color_opacity">Peittävyys</string>
+    <string name="calendar_color_swatches">Osioiden värit</string>
+    <string name="calendar_color_recent">Viimeisimmät</string>
+    <string name="calendar_color_invalid">Virheellinen väri</string>
 </resources>

@@ -1,6 +1,12 @@
 package org.churchpresenter.stt
 
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +55,6 @@ import org.churchpresenter.strings.generated.resources.stt_status_reconnecting
 import org.churchpresenter.strings.generated.resources.obs_mode_stt
 import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.churchpresenter.strings.generated.resources.tooltip_stt_settings
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.core.models.stt.STTSegment
@@ -100,30 +105,29 @@ internal fun ConnectionBar(
         )
 
         if (connected) {
-            ActionIconButton(
-                onClick = { sttManager.disconnect() },
-                tooltipText = stringResource(Res.string.stt_disconnect),
+            BarButton(
                 icon = Icons.Default.Stop,
-                containerColor = AppTheme.colors.error,
-                contentColor = AppTheme.colors.onError
+                name = stringResource(Res.string.stt_disconnect),
+                onClick = { sttManager.disconnect() },
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Critical,
             )
         } else {
-            ActionIconButton(
+            BarButton(
+                icon = Icons.Default.PlayArrow,
+                name = stringResource(Res.string.stt_connect),
                 onClick = { onConnect(urlInput) },
                 enabled = !connecting && urlInput.isNotBlank(),
-                tooltipText = stringResource(Res.string.stt_connect),
-                icon = Icons.Default.PlayArrow,
-                containerColor = AppTheme.colors.success,
-                contentColor = AppTheme.colors.onSuccess
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Success,
             )
         }
 
-        ActionIconButton(
-            onClick = onOpenSettings,
-            tooltipText = stringResource(Res.string.tooltip_stt_settings),
+        BarButton(
             icon = Icons.Default.Tune,
-            containerColor = AppTheme.colors.secondaryContainer,
-            contentColor = AppTheme.colors.onSecondaryContainer
+            name = stringResource(Res.string.tooltip_stt_settings),
+            onClick = onOpenSettings,
+            intent = ButtonIntent.Neutral,
         )
 
         GoLiveButton(
@@ -131,6 +135,29 @@ internal fun ConnectionBar(
             enabled = connected && !isLive,
             tooltipText = stringResource(Res.string.stt_go_live),
             showsShortcut = true,
+        )
+    }
+}
+
+/** One of the bar's icon buttons, named by its tooltip. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun BarButton(
+    icon: ImageVector,
+    name: String,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    hierarchy: ButtonHierarchy = ButtonHierarchy.Secondary,
+    intent: ButtonIntent = ButtonIntent.Default,
+) {
+    Tooltip(text = name) {
+        IconButton(
+            icon = icon,
+            contentDescription = name,
+            onClick = onClick,
+            enabled = enabled,
+            hierarchy = hierarchy,
+            intent = intent,
         )
     }
 }

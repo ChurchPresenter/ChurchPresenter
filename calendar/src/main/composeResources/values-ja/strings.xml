@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">教会スタッフ</string>
     <string name="calendar_export_staff_sub">各行の時刻、長さ、キュー、礼拝前後の項目を含む完全な進行表</string>
     <string name="calendar_export_choose">書き出す版を選んでください</string>
+    <string name="calendar_color_pick">色を選択</string>
+    <string name="calendar_color_none">なし</string>
+    <string name="calendar_color_opacity">不透明度</string>
+    <string name="calendar_color_swatches">区切りの色</string>
+    <string name="calendar_color_recent">最近</string>
+    <string name="calendar_color_invalid">無効な色</string>
 </resources>

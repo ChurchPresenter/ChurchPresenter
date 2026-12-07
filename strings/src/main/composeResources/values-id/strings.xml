@@ -1621,7 +1621,7 @@
     <string name="qa_show_qr">Tampilkan QR di layar</string>
     <string name="qa_admin_panel">Panel admin</string>
     <string name="qa_server_hint">Jalankan server companion untuk mengaktifkan Tanya Jawab</string>
-    <string name="qa_cooldown_label">Jeda antar pertanyaan (dtk)</string>
+    <string name="qa_cooldown_label">Jeda (dtk)</string>
     <string name="qa_qr_message_label">Pesan kode QR</string>
     <string name="qa_qr_message_default">Pindai untuk mengajukan pertanyaan</string>
     <string name="qa_qr_message_reset">Kembalikan ke bawaan</string>

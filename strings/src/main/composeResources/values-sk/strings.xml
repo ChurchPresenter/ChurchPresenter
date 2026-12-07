@@ -1353,7 +1353,7 @@
     <string name="qa_show_qr">Zobraziť QR na displeji</string>
     <string name="qa_admin_panel">Administrátorský panel</string>
     <string name="qa_server_hint">Spustite sprievodný server na povolenie Q&amp;A</string>
-    <string name="qa_cooldown_label">Prestávka medzi otázkami (sekundy)</string>
+    <string name="qa_cooldown_label">Prestávka (s)</string>
     <string name="qa_approve">Schváliť</string>
     <string name="qa_deny">Zamietnuť</string>
     <string name="qa_mark_done">Označiť ako hotové</string>

@@ -1,6 +1,5 @@
 package org.churchpresenter.web.tabs
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,10 +60,15 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.web.presenter.rememberWebNavController
 import org.churchpresenter.web.WebOutput
 import org.churchpresenter.sharedui.utils.rememberScreenDevices
-import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.jetbrains.compose.resources.DrawableResource
 
 /** A 16:9 output, for a preview with no output to measure. */
 private const val DEFAULT_PREVIEW_ASPECT_RATIO = 16f / 9f
@@ -239,70 +242,39 @@ internal fun WebEngineUnavailable(
 @Composable
 internal fun WebTabScope.NavButtons() {
     val scope = rememberCoroutineScope()
-    ActionIconButton(
-        onClick = { goBack() },
-        tooltipText = stringResource(Res.string.web_back),
-        painter = painterResource(IconRes.drawable.ic_arrow_left),
-        containerColor = AppTheme.colors.surfaceVariant,
-        contentColor = AppTheme.colors.onSurfaceVariant
-    )
-    ActionIconButton(
-        onClick = { goForward() },
-        tooltipText = stringResource(Res.string.web_forward),
-        painter = painterResource(IconRes.drawable.ic_arrow_right),
-        containerColor = AppTheme.colors.surfaceVariant,
-        contentColor = AppTheme.colors.onSurfaceVariant
-    )
-    ActionIconButton(
-        onClick = { refresh() },
-        tooltipText = stringResource(Res.string.web_refresh),
-        painter = painterResource(IconRes.drawable.ic_refresh),
-        containerColor = AppTheme.colors.surfaceVariant,
-        contentColor = AppTheme.colors.onSurfaceVariant
-    )
-    ActionIconButton(
-        // Chromium's cache can be large: it is deleted off the event thread.
-        onClick = { scope.launch(Dispatchers.IO) { clearWebCache() } },
-        tooltipText = stringResource(Res.string.web_clear_cache),
-        painter = painterResource(IconRes.drawable.ic_clear_cache),
-        containerColor = AppTheme.colors.errorContainer,
-        contentColor = AppTheme.colors.onErrorContainer
-    )
-
-    // Zoom out
-    ActionIconButton(
-        onClick = { stepZoom(zoomIn = false) },
-        tooltipText = stringResource(Res.string.web_zoom_out),
-        painter = painterResource(IconRes.drawable.ic_arrow_down),
-        containerColor = AppTheme.colors.surfaceVariant,
-        contentColor = AppTheme.colors.onSurfaceVariant
-    )
-    // Zoom percentage
+    WebIconButton(IconRes.drawable.ic_arrow_left, stringResource(Res.string.web_back)) { goBack() }
+    WebIconButton(IconRes.drawable.ic_arrow_right, stringResource(Res.string.web_forward)) { goForward() }
+    WebIconButton(IconRes.drawable.ic_refresh, stringResource(Res.string.web_refresh)) { refresh() }
+    // Chromium's cache can be large: it is deleted off the event thread.
+    WebIconButton(IconRes.drawable.ic_clear_cache, stringResource(Res.string.web_clear_cache), ButtonIntent.Critical) {
+        scope.launch(Dispatchers.IO) { clearWebCache() }
+    }
+    WebIconButton(IconRes.drawable.ic_arrow_down, stringResource(Res.string.web_zoom_out)) { stepZoom(zoomIn = false) }
     Text(
         text = "${(Math.pow(ZOOM_FACTOR, zoomLevel) * PERCENT_SCALE).toInt()}%",
         style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant
     )
-    // Zoom in
-    ActionIconButton(
-        onClick = { stepZoom(zoomIn = true) },
-        tooltipText = stringResource(Res.string.web_zoom_in),
-        painter = painterResource(IconRes.drawable.ic_arrow_up),
-        containerColor = AppTheme.colors.surfaceVariant,
-        contentColor = AppTheme.colors.onSurfaceVariant
-    )
+    WebIconButton(IconRes.drawable.ic_arrow_up, stringResource(Res.string.web_zoom_in)) { stepZoom(zoomIn = true) }
     // Mobile / Desktop toggle
-    Panel(
-        shape = AppTheme.shapes.tag,
-        color = if (isMobileView) AppTheme.colors.tertiaryContainer
-                else AppTheme.colors.surfaceVariant,
-        modifier = Modifier.chipClick { onMobileToggle(!isMobileView) }
-    ) {
-        Text(
-            text = stringResource(if (isMobileView) Res.string.mobile_view else Res.string.desktop_view),
-            style = AppTheme.typography.captionSmall,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
-        )
+    FilterChip(
+        label = stringResource(if (isMobileView) Res.string.mobile_view else Res.string.desktop_view),
+        selected = isMobileView,
+        onSelectedChange = { onMobileToggle(it) },
+        size = ChipSize.Small,
+    )
+}
+
+/** A toolbar icon button with its name as a tooltip. */
+@Composable
+internal fun WebIconButton(
+    icon: DrawableResource,
+    name: String,
+    intent: ButtonIntent = ButtonIntent.Neutral,
+    onClick: () -> Unit,
+) {
+    Tooltip(text = name) {
+        IconButton(icon = painterResource(icon), contentDescription = name, onClick = onClick, intent = intent)
     }
 }
 

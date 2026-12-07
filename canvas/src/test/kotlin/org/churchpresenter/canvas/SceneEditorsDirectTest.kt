@@ -6,8 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -25,7 +24,7 @@ class SceneEditorsDirectTest {
     fun stopTimers() = clearSceneTimers()
 
     private fun ComposeUiTest.clickOutline(index: Int = 0) {
-        onAllNodes(hasText("O") and hasClickAction())[index].performScrollTo().performClick()
+        onAllNodesWithContentDescription("Outline")[index].performScrollTo().performClick()
         waitForIdle()
     }
 

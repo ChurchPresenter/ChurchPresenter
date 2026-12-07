@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Cherkov xodimlari</string>
     <string name="calendar_export_staff_sub">Qator vaqtlari, davomiyliklar, belgilar hamda xizmatdan oldingi va keyingi bandlar bilan to‘liq xizmat tartibi</string>
     <string name="calendar_export_choose">Qaysi nusxani eksport qilishni tanlang</string>
+    <string name="calendar_color_pick">Rang tanlash</string>
+    <string name="calendar_color_none">Yoʻq</string>
+    <string name="calendar_color_opacity">Shaffoflik</string>
+    <string name="calendar_color_swatches">Boʻlim ranglari</string>
+    <string name="calendar_color_recent">Soʻnggi</string>
+    <string name="calendar_color_invalid">Notoʻgʻri rang</string>
 </resources>

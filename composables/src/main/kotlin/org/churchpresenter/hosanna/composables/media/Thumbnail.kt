@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -43,6 +42,7 @@ import org.churchpresenter.hosanna.composables.model.ThumbnailSize
 import org.churchpresenter.hosanna.composables.model.ThumbnailStatus
 import org.churchpresenter.hosanna.composables.model.canGoLive
 import org.churchpresenter.hosanna.composables.model.showsHoverActions
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 private fun ThumbnailStatus.showsImage() = this == ThumbnailStatus.Ready || this == ThumbnailStatus.Offline
 
@@ -93,7 +93,7 @@ fun Thumbnail(
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(true, false, hovered, pressed, focused)
     val colors = AppTheme.colors.thumbnailColors(selected, live, state)
     val metrics = ThumbnailDefaults.metrics(size)

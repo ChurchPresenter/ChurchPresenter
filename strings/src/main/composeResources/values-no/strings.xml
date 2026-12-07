@@ -1622,7 +1622,7 @@
     <string name="qa_show_qr">Vis QR-koden på skjermen</string>
     <string name="qa_admin_panel">Administrasjonspanel</string>
     <string name="qa_server_hint">Start companion-serveren for å bruke Q&amp;A</string>
-    <string name="qa_cooldown_label">Ventetid mellom spørsmål (sek)</string>
+    <string name="qa_cooldown_label">Ventetid (sek)</string>
     <string name="qa_qr_message_label">Melding ved QR-koden</string>
     <string name="qa_qr_message_default">Skann for å stille et spørsmål</string>
     <string name="qa_qr_message_reset">Tilbakestill til standard</string>

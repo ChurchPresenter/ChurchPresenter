@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Служыцелі царквы</string>
     <string name="calendar_export_staff_sub">Поўны парадак служэння з часам радкоў, працягласцямі, меткамі і пунктамі да і пасля служэння</string>
     <string name="calendar_export_choose">Выберыце, якую копію экспартаваць</string>
+    <string name="calendar_color_pick">Выбраць колер</string>
+    <string name="calendar_color_none">Няма</string>
+    <string name="calendar_color_opacity">Празрыстасць</string>
+    <string name="calendar_color_swatches">Колеры раздзелаў</string>
+    <string name="calendar_color_recent">Нядаўнія</string>
+    <string name="calendar_color_invalid">Няправільны колер</string>
 </resources>

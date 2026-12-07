@@ -145,14 +145,14 @@ class SourcePropertiesBrowserTest {
 
     @Test
     fun `a render width below the minimum is raised to it`() = sourcePanel(Fixture.browser()) { get ->
-        typeField(Field.RENDER_WIDTH, "100")
+        commitField(Field.RENDER_WIDTH, "100")
 
         assertEquals(320, (get() as SceneSource.BrowserSource).renderWidth, "the width floor is 320")
     }
 
     @Test
     fun `a render width above the maximum is lowered to it`() = sourcePanel(Fixture.browser()) { get ->
-        typeField(Field.RENDER_WIDTH, "99999")
+        commitField(Field.RENDER_WIDTH, "99999")
 
         assertEquals(3840, (get() as SceneSource.BrowserSource).renderWidth, "the width ceiling is 3840")
     }
@@ -176,14 +176,14 @@ class SourcePropertiesBrowserTest {
 
     @Test
     fun `a render height below the minimum is raised to it`() = sourcePanel(Fixture.browser()) { get ->
-        typeField(Field.RENDER_HEIGHT, "10")
+        commitField(Field.RENDER_HEIGHT, "10")
 
         assertEquals(240, (get() as SceneSource.BrowserSource).renderHeight, "the height floor is 240")
     }
 
     @Test
     fun `a render height above the maximum is lowered to it`() = sourcePanel(Fixture.browser()) { get ->
-        typeField(Field.RENDER_HEIGHT, "5000")
+        commitField(Field.RENDER_HEIGHT, "5000")
 
         assertEquals(2160, (get() as SceneSource.BrowserSource).renderHeight, "the height ceiling is 2160")
     }
@@ -207,14 +207,14 @@ class SourcePropertiesBrowserTest {
 
     @Test
     fun `a frame rate of zero is raised to one`() = sourcePanel(Fixture.browser()) { get ->
-        typeField(Field.FPS, "0")
+        commitField(Field.FPS, "0")
 
         assertEquals(1, (get() as SceneSource.BrowserSource).fps, "a source must render at least one frame")
     }
 
     @Test
     fun `a frame rate above the maximum is lowered to it`() = sourcePanel(Fixture.browser()) { get ->
-        typeField(Field.FPS, "240")
+        commitField(Field.FPS, "240")
 
         assertEquals(60, (get() as SceneSource.BrowserSource).fps, "the frame rate ceiling is 60")
     }

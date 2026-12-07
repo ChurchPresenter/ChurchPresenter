@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,6 +36,7 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * The closed field of a dropdown whose panel the caller draws itself, such as a font picker or a list that
@@ -63,7 +63,7 @@ fun DropdownTrigger(
     content: @Composable () -> Unit,
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
+    val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = if (expanded) FieldState.Focused else fieldState(true, false, hovered, focused)
     val colors = AppTheme.colors.fieldColors(state, false)
     val turn by animateFloatAsState(if (expanded) 180f else 0f, tween(CHEVRON_MILLIS))

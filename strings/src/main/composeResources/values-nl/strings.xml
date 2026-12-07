@@ -1351,7 +1351,7 @@
     <string name="qa_show_qr">QR tonen op scherm</string>
     <string name="qa_admin_panel">Beheerderspaneel</string>
     <string name="qa_server_hint">Start de companion server om V&amp;A in te schakelen</string>
-    <string name="qa_cooldown_label">Wachttijd tussen vragen (seconden)</string>
+    <string name="qa_cooldown_label">Wachttijd (sec)</string>
     <string name="qa_approve">Goedkeuren</string>
     <string name="qa_deny">Weigeren</string>
     <string name="qa_mark_done">Markeren als klaar</string>

@@ -76,6 +76,8 @@ class ThemeColors(private val scheme: ColorScheme, private val semantic: Semanti
     val onLive get() = semantic.onLive
     val star get() = semantic.favorite
     val onSurfaceFaint get() = semantic.onSurfaceFaint
+    val disabledContainer get() = semantic.disabledContainer
+    val onDisabled get() = semantic.onDisabled
     val warning get() = semantic.warning
     val onWarning get() = semantic.onWarning
     val warningContainer get() = semantic.warningContainer

@@ -44,15 +44,16 @@ class SourcePropertiesClockTest {
         const val LETTER_SPACING = 6
         const val CURVE = 7
         const val FONT_SIZE = 8
-        const val TARGET_HOUR = 9
-        const val TARGET_MINUTE = 10
-        const val TARGET_SECOND = 11
-        const val EXPIRED_TEXT = 12
+        const val TARGET_HOUR = 11
+        const val TARGET_MINUTE = 12
+        const val TARGET_SECOND = 13
+        const val EXPIRED_TEXT = 14
 
-        // The time of day a Specific Time clock counts to takes the same three slots.
-        const val TIME_HOUR = 9
-        const val TIME_MINUTE = 10
-        const val TIME_SECOND = 11
+        // The time of day a Specific Time clock counts to takes the same three slots; the two colour
+        // fields come before them.
+        const val TIME_HOUR = 11
+        const val TIME_MINUTE = 12
+        const val TIME_SECOND = 13
     }
 
     /** Ordinals of the panel's checkboxes, in composition order. Bold is a button now, not a box. */
@@ -71,7 +72,7 @@ class SourcePropertiesClockTest {
     fun `the section is headed and every clock control captioned`() = sourcePanel(Fixture.clock("clk-caps")) { _ ->
         listOf(
             "MODE", "FORMAT", "Show Hours", "Show Seconds", "Letter Spacing", "Curve", "FONT SIZE",
-            "TEXT COLOR", "BACKGROUND COLOR",
+            "TEXT", "BACKGROUND",
         ).forEach { caption ->
             onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the clock panel")
         }
@@ -82,7 +83,7 @@ class SourcePropertiesClockTest {
     @Test
     fun `a wall clock offers three fields, two checkboxes and no timer`() =
         sourcePanel(Fixture.clock("clk-shape")) { _ ->
-            textFields().assertCountEquals(9)
+            textFields().assertCountEquals(11)
             checkboxes().assertCountEquals(Check.COUNT)
             listOf("HR", "MIN", "SEC", "Start", "Reset")
                 .forEach { assertEquals(0, countOf(it), "\"$it\" belongs to the countdown") }
@@ -136,7 +137,7 @@ class SourcePropertiesClockTest {
             onNodeWithText("SEC").assertExists()
             assertEquals(2, countOf(":"), "with a colon between each pair")
             onNodeWithText("TEXT WHEN TIMER EXPIRES").assertExists("and the message shown at zero")
-            textFields().assertCountEquals(13)
+            textFields().assertCountEquals(15)
         }
 
     @Test
@@ -146,7 +147,7 @@ class SourcePropertiesClockTest {
 
             assertEquals("clock", (get() as SceneSource.ClockSource).mode)
             assertEquals(0, countOf("HR"), "the duration fields go with it")
-            textFields().assertCountEquals(9)
+            textFields().assertCountEquals(11)
         }
     }
 
@@ -266,7 +267,7 @@ class SourcePropertiesClockTest {
 
     @Test
     fun `dragging the curve arches the read-out`() = sourcePanel(Fixture.clock("clk-curve")) { get ->
-        tapSliderUnder("Curve", fraction = 1f, gapDp = Gap.INPUT)
+        tapSliderUnder("Curve", fraction = 1f)
 
         assertEquals(200f, (get() as SceneSource.ClockSource).curve)
     }
@@ -332,7 +333,7 @@ class SourcePropertiesClockTest {
 
     @Test
     fun `recolouring the background stores the new hex`() = sourcePanel(Fixture.clock("clk-bg")) { get ->
-        recolor(fromHex = "#00000000", toHex = "#222222")
+        recolor(fromHex = "None", toHex = "#222222")
 
         val source = get() as SceneSource.ClockSource
         assertEquals("#222222", source.backgroundColor)
@@ -361,7 +362,7 @@ class SourcePropertiesClockTest {
 
     @Test
     fun `duration hours above the maximum are lowered to it`() = sourcePanel(countdown("clk-dur-h-max")) { get ->
-        typeField(Field.TARGET_HOUR, "500")
+        commitField(Field.TARGET_HOUR, "500")
 
         assertEquals(99, (get() as SceneSource.ClockSource).targetHour, "the longest countdown is 99 hours")
     }
@@ -376,7 +377,7 @@ class SourcePropertiesClockTest {
     @Test
     fun `duration minutes past the end of an hour are lowered to it`() =
         sourcePanel(countdown("clk-dur-m-max")) { get ->
-            typeField(Field.TARGET_MINUTE, "90")
+            commitField(Field.TARGET_MINUTE, "90")
 
             assertEquals(59, (get() as SceneSource.ClockSource).targetMinute, "minutes stop at 59")
         }
@@ -391,16 +392,19 @@ class SourcePropertiesClockTest {
     @Test
     fun `duration seconds past the end of a minute are lowered to it`() =
         sourcePanel(countdown("clk-dur-s-max")) { get ->
-            typeField(Field.TARGET_SECOND, "75")
+            commitField(Field.TARGET_SECOND, "75")
 
             assertEquals(59, (get() as SceneSource.ClockSource).targetSecond, "seconds stop at 59")
         }
 
     @Test
-    fun `a negative duration is raised to zero`() = sourcePanel(countdown("clk-dur-neg")) { get ->
-        typeField(Field.TARGET_MINUTE, "-5")
+    fun `a duration takes no minus sign`() = sourcePanel(countdown("clk-dur-neg", minutes = 7)) { get ->
+        commitField(Field.TARGET_MINUTE, "-5")
 
-        assertEquals(0, (get() as SceneSource.ClockSource).targetMinute)
+        assertEquals(
+            5, (get() as SceneSource.ClockSource).targetMinute,
+            "the minus is refused, so it never goes below zero",
+        )
     }
 
     @Test
@@ -543,7 +547,7 @@ class SourcePropertiesClockTest {
             chooseFromDropdown(showing = "Clock", option = "Count Up")
 
             assertEquals("count_up", (get() as SceneSource.ClockSource).mode)
-            textFields().assertCountEquals(9)
+            textFields().assertCountEquals(11)
             assertEquals(0, countOf("HR"), "a stopwatch counts from zero, not from a duration")
             roleButtons().assertCountEquals(2)
             onNodeWithText("00:00:00").assertExists("and it reads out at zero")
@@ -622,7 +626,7 @@ class SourcePropertiesClockTest {
             onNodeWithText("MIN").assertExists()
             onNodeWithText("SEC").assertExists()
             assertEquals(2, countOf(":"), "the time of day reads as one hr:min:sec row too")
-            textFields().assertCountEquals(12)
+            textFields().assertCountEquals(14)
         }
 
     @Test
@@ -656,7 +660,7 @@ class SourcePropertiesClockTest {
     @Test
     fun `a target hour past the end of the day is lowered to it`() {
         sourcePanel(Fixture.clock("clk-target-h-max").copy(mode = "target_time")) { get ->
-            typeField(Field.TIME_HOUR, "30")
+            commitField(Field.TIME_HOUR, "30")
 
             assertEquals(23, (get() as SceneSource.ClockSource).targetTimeHour, "a time of day stops at 23")
         }
@@ -677,8 +681,8 @@ class SourcePropertiesClockTest {
     @Test
     fun `target minutes and seconds past the end of an hour and a minute are lowered to them`() {
         sourcePanel(Fixture.clock("clk-target-ms-max").copy(mode = "target_time")) { get ->
-            typeField(Field.TIME_MINUTE, "90")
-            typeField(Field.TIME_SECOND, "75")
+            commitField(Field.TIME_MINUTE, "90")
+            commitField(Field.TIME_SECOND, "75")
 
             val source = get() as SceneSource.ClockSource
             assertEquals(59, source.targetTimeMinute)

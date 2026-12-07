@@ -60,7 +60,9 @@ import org.churchpresenter.strings.generated.resources.qa_approved
 import org.churchpresenter.strings.generated.resources.qa_denied
 import org.churchpresenter.strings.generated.resources.qa_done
 import org.churchpresenter.strings.generated.resources.qa_incoming_approved
-import org.churchpresenter.sharedui.composables.ActionIconButton
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
 import org.churchpresenter.sharedui.models.Presenting
@@ -106,10 +108,8 @@ internal fun QATabScope.TopBar() {
         Spacer(Modifier.width(16.dp))
         DisplayButtons()
 
-        Spacer(Modifier.width(16.dp))
-
-        // Clear all questions
-        ClearAllButton()
+        // Clear all questions; with none to clear, the toggles end at the edge, over History.
+        if (questions.isNotEmpty()) ClearAllButton()
     }
 }
 
@@ -151,70 +151,54 @@ private fun RowScope.SessionButtons(tab: QATabScope) = with(tab) {
 /** Remote access, the join QR code on screen, and voting on or off. */
 @Composable
 private fun QATabScope.DisplayButtons() {
-    ActionIconButton(
-        onClick = { showRemoteDialog = true },
-        tooltipText = stringResource(Res.string.tooltip_qa_remote),
-        modifier = Modifier.guideTarget(GuideTargets.QA_REMOTE),
-        icon = Icons.Default.SettingsRemote,
-        containerColor = AppTheme.colors.secondaryContainer,
-        contentColor = AppTheme.colors.onSecondaryContainer
+    val remoteName = stringResource(Res.string.tooltip_qa_remote)
+    Tooltip(text = remoteName) {
+        IconButton(
+            icon = Icons.Default.SettingsRemote,
+            // Written out, not remoteName: Wick's catalog reads a tagged control's label from its own call.
+            contentDescription = stringResource(Res.string.tooltip_qa_remote),
+            onClick = { showRemoteDialog = true },
+            modifier = Modifier.guideTarget(GuideTargets.QA_REMOTE),
+        )
+    }
+
+    val qrName = stringResource(if (showQROnDisplay) Res.string.qa_hide_qr else Res.string.qa_show_qr)
+    Tooltip(text = qrName) {
+        IconToggleButton(
+            icon = rememberVectorPainter(Icons.Default.Tv),
+            contentDescription = qrName,
+            checked = showQROnDisplay,
+            onCheckedChange = { toggleJoinInfoOnScreen() },
+            enabled = !(showQROnDisplay && isQALocked),
+        )
+    }
+
+    val votingName = stringResource(
+        if (qaSettings.votingEnabled) Res.string.qa_voting_enabled else Res.string.qa_voting_disabled
     )
-
-    Spacer(Modifier.width(8.dp))
-
-    ActionIconButton(
-        onClick = ::toggleJoinInfoOnScreen,
-        enabled = !(showQROnDisplay && isQALocked),
-        tooltipText = stringResource(if (showQROnDisplay) Res.string.qa_hide_qr else Res.string.qa_show_qr),
-        icon = Icons.Default.Tv,
-        containerColor = if (showQROnDisplay) {
-            AppTheme.colors.primary
-        } else {
-            AppTheme.colors.secondaryContainer
-        },
-        contentColor = if (showQROnDisplay) {
-            AppTheme.colors.onPrimary
-        } else {
-            AppTheme.colors.onSecondaryContainer
-        }
-    )
-
-    Spacer(Modifier.width(8.dp))
-
-    ActionIconButton(
-        onClick = {
-            onSettingsChange { s ->
-                s.copy(qaSettings = s.qaSettings.copy(votingEnabled = !s.qaSettings.votingEnabled))
-            }
-        },
-        tooltipText = stringResource(
-            if (qaSettings.votingEnabled) Res.string.qa_voting_enabled else Res.string.qa_voting_disabled
-        ),
-        icon = Icons.Default.HowToVote,
-        containerColor = if (qaSettings.votingEnabled) {
-            AppTheme.colors.primary
-        } else {
-            AppTheme.colors.secondaryContainer
-        },
-        contentColor = if (qaSettings.votingEnabled) {
-            AppTheme.colors.onPrimary
-        } else {
-            AppTheme.colors.onSecondaryContainer
-        }
-    )
+    Tooltip(text = votingName) {
+        IconToggleButton(
+            icon = rememberVectorPainter(Icons.Default.HowToVote),
+            contentDescription = votingName,
+            checked = qaSettings.votingEnabled,
+            onCheckedChange = {
+                onSettingsChange { s ->
+                    s.copy(qaSettings = s.qaSettings.copy(votingEnabled = !s.qaSettings.votingEnabled))
+                }
+            },
+        )
+    }
 }
 
 @Composable
 private fun QATabScope.ClearAllButton() {
-    if (questions.isNotEmpty()) {
-        StandardButton(
-            text = stringResource(Res.string.qa_clear_all_questions),
-            onClick = { showClearConfirm = true },
-            icon = painterResource(IconRes.drawable.ic_delete),
-            hierarchy = ButtonHierarchy.Secondary,
-            intent = ButtonIntent.Critical,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.qa_clear_all_questions),
+        onClick = { showClearConfirm = true },
+        icon = painterResource(IconRes.drawable.ic_delete),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Critical,
+    )
 }
 
 /** Which questions are listed and in what order, and the way into the history. */

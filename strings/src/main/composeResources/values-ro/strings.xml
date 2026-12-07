@@ -1397,7 +1397,7 @@
     <string name="qa_qr_message_default">Scanați pentru a adresa o întrebare</string>
     <string name="qa_qr_message_reset">Resetați la implicit</string>
     <string name="qa_admin_uses_api_key">Accesul de administrator folosește cheia API a serverului (Setări Server).</string>
-    <string name="qa_cooldown_label">Pauză între întrebări (secunde)</string>
+    <string name="qa_cooldown_label">Pauză (s)</string>
     <string name="qa_approve">Aprobă</string>
     <string name="qa_deny">Respinge</string>
     <string name="qa_mark_done">Marchează ca Rezolvată</string>

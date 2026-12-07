@@ -322,4 +322,10 @@
     <string name="calendar_export_staff">Équipe de l'église</string>
     <string name="calendar_export_staff_sub">Le déroulé complet avec les heures de ligne, les durées, les repères et les éléments d'avant et d'après le culte</string>
     <string name="calendar_export_choose">Choisissez la copie à exporter</string>
+    <string name="calendar_color_pick">Choisir une couleur</string>
+    <string name="calendar_color_none">Aucun</string>
+    <string name="calendar_color_opacity">Opacité</string>
+    <string name="calendar_color_swatches">Couleurs des sections</string>
+    <string name="calendar_color_recent">Récentes</string>
+    <string name="calendar_color_invalid">Couleur non valide</string>
 </resources>
