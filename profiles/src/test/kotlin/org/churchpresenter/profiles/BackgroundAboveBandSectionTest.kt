@@ -2,6 +2,11 @@
 
 package org.churchpresenter.profiles
 
+import kotlin.math.roundToInt
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import kotlin.test.assertTrue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -63,6 +68,44 @@ class BackgroundAboveBandSectionTest {
         openSurface(Surface.BIBLE_LOWER_THIRD)
         assertEquals(0, controlsCount(FILL_COLOR), "nothing to set while it follows the default")
         assertEquals(0, controlsCount(FILL_OPACITY))
+    }
+
+    private fun washOn(type: String, color: String = BackgroundConfig().aboveBandColor) = AppSettings(
+        backgroundSettings = BackgroundSettings(
+            bibleLowerThirdBackground = BackgroundConfig(aboveBandType = type, aboveBandColor = color),
+        ),
+    )
+
+    @Test
+    fun `a wash on a picture, a clip or a camera shows its picker and keeps the opacity slider`() {
+        mapOf(
+            Constants.BACKGROUND_IMAGE to "IMAGE FILE",
+            Constants.BACKGROUND_VIDEO to "VIDEO FILE",
+            Constants.BACKGROUND_CAMERA to "CAMERA",
+        ).forEach { (type, caption) ->
+            backgroundTab(washOn(type)) { _ ->
+                openSurface(Surface.BIBLE_LOWER_THIRD)
+                assertTrue(controlsCount(caption) >= 1, "$type shows its picker under \"$caption\"")
+                assertEquals(1, controlsCount(FILL_OPACITY), "$type keeps its opacity slider")
+                assertEquals(0, controlsCount(FILL_COLOR), "$type has no fill colour")
+            }
+        }
+    }
+
+    @Test
+    fun `a picture's wash opacity is stored from its slider`() =
+        backgroundTab(washOn(Constants.BACKGROUND_IMAGE)) { get ->
+            openSurface(Surface.BIBLE_LOWER_THIRD)
+            val shown = dragSlider(FILL_OPACITY, 0.3f)
+            val stored = get().backgroundSettings.bibleLowerThirdBackground.aboveBandOpacity
+            assertEquals(shown, (stored * 100).roundToInt())
+        }
+
+    @Test
+    fun `a wash swatch stores its colour`() = backgroundTab(washOn(Constants.BACKGROUND_COLOR, "#515253")) { get ->
+        openSurface(Surface.BIBLE_LOWER_THIRD)
+        val picked = clickSwatch("#515253", 1)
+        assertEquals(picked, get().backgroundSettings.bibleLowerThirdBackground.aboveBandColor.lowercase())
     }
 
     @Test

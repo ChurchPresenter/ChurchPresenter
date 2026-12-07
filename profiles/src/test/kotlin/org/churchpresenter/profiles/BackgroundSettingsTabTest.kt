@@ -57,6 +57,13 @@ class BackgroundSettingsTabTest {
      * way the Video one does rather than pinning an answer only some machines give.
      */
     @Test
+    fun `a swatch under the colour field stores its colour`() = backgroundTab { settings ->
+        openSurface(Surface.DEFAULT)
+        val picked = clickSwatch(AppSettings().backgroundSettings.defaultBackgroundColor, 2)
+        assertEquals(picked, settings().backgroundSettings.defaultBackgroundColor.lowercase())
+    }
+
+    @Test
     fun `choosing Camera stores it where this machine can capture`() = backgroundTab { settings ->
         openSurface(Surface.DEFAULT)
         assertEquals(1, controlsCount(TypeLabel.CAMERA), "the segment is always offered")

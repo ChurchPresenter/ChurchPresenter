@@ -2,6 +2,7 @@
 
 package org.churchpresenter.profiles
 
+import org.churchpresenter.sharedui.composables.RecentColors
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performSemanticsAction
@@ -249,6 +250,29 @@ internal fun ComposeUiTest.retypeColor(fromHex: String, toHex: String) {
     waitForIdle()
 }
 
+/**
+ * Clicks swatch [index] in the row under the colour field showing [fieldHex] and returns the colour
+ * it offers, lower case. The swatches carry no text, so they are found by place: the first row of
+ * at least six clickable nodes below the field.
+ */
+internal fun ComposeUiTest.clickSwatch(fieldHex: String, index: Int): String {
+    val field = onAllNodes(hasSetTextAction() and hasText(fieldHex, ignoreCase = true))[0].performScrollTo()
+    waitForIdle()
+    val below = field.fetchSemanticsNode().boundsInRoot.bottom
+    val clickable = onAllNodes(hasClickAction()).fetchSemanticsNodes()
+    val row = clickable.withIndex()
+        .filter { (_, node) -> node.boundsInRoot.top >= below }
+        .groupBy { it.value.boundsInRoot.top }
+        .toSortedMap()
+        .values
+        .firstOrNull { it.size >= SWATCH_COUNT }
+        ?.sortedBy { it.value.boundsInRoot.left }
+        ?: error("no swatch row under $fieldHex")
+    onAllNodes(hasClickAction())[row[index].index].performClick()
+    waitForIdle()
+    return backgroundSwatches(RecentColors.colors)[index].lowercase()
+}
+
 /** Asserts a slider's stored value and its on-screen readout agree. */
 internal fun ComposeUiTest.assertSliderShows(caption: String, stored: Int, what: String) {
     assertEquals(stored, readingOf(caption), "$what must read back the stored value")
@@ -260,3 +284,5 @@ internal fun assertBetween(what: String, value: Int, min: Int, max: Int) {
 
 internal fun SemanticsNodeInteraction.scrollThenClick(): SemanticsNodeInteraction =
     performScrollTo().performClick()
+
+private const val SWATCH_COUNT = 6
