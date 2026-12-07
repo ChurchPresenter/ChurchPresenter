@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.composables.HexColorField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +27,6 @@ import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.lottiegen.band.BandColorField
 import org.churchpresenter.lottiegen.band.BandContentKind
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.band.BibleLottieGenApp
@@ -173,16 +171,10 @@ internal fun BibleLottieGeneratorWindow(
                         selectDirectory = false,
                     )?.toFile()
                 },
-                colorField = hostColorField,
                 fontPicker = hostFontPicker(fonts, fontLabel),
             )
         }
     }
-}
-
-/** The app's kit color field, lent to the generator. */
-internal val hostColorField: BandColorField = { label, color, onColorChange, modifier ->
-    HexColorField(label = label, color = color, onColorChange = onColorChange, modifier = modifier)
 }
 
 /** The app's font picker, lent to the generator: the machine's [fonts], each shown in its own face. */

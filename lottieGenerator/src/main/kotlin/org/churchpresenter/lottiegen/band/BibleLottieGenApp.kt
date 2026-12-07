@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,27 +26,12 @@ import org.churchpresenter.lottiegen.ui.LottieGenTheme
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
 import org.churchpresenter.lottiegen.ui.paletteFrom
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.lottiegen.band.ui.OwnColorField
 import java.awt.Cursor
 import java.io.File
 import org.churchpresenter.theme.AppTheme
 
 /** A font picker a host lends the generator: the current family, where a pick goes, and the field's modifier. */
 typealias BandFontPicker = @Composable (value: String, onValueChange: (String) -> Unit, modifier: Modifier) -> Unit
-
-/**
- * A colour field a host lends the generator: the caption, the colour, where a pick goes and the
- * field's modifier — the whole control, so a click anywhere on it opens the host's own dialog.
- */
-typealias BandColorField =
-    @Composable (label: String, color: String, onColorChange: (String) -> Unit, modifier: Modifier) -> Unit
-
-/** The colour field the band generator draws; the host's, once it has lent one. */
-val LocalBandColorField = staticCompositionLocalOf<BandColorField> { ownColorField }
-
-internal val ownColorField: BandColorField = { label, color, onColorChange, modifier ->
-    OwnColorField(label, color, onColorChange, modifier)
-}
 
 private const val MIN_PANEL_WIDTH = 350f
 private const val MAX_PANEL_WIDTH = 800f
@@ -75,8 +58,6 @@ fun BibleLottieGenApp(
      * machine's fonts each in its own face; null falls back to a plain list of the bundled ones.
      */
     fontPicker: BandFontPicker? = null,
-    /** How a colour is shown and chosen: the host's own field, or the generator's when none is lent. */
-    colorField: BandColorField? = null,
 ) {
     val scope = rememberCoroutineScope()
     val viewModel = remember(scope) { BibleLottieGenViewModel(scope, outputDir, onFileSaved, seed) }
@@ -106,13 +87,10 @@ fun BibleLottieGenApp(
         }
     }
 
-    val themed: @Composable () -> Unit = {
-        CompositionLocalProvider(LocalBandColorField provides (colorField ?: ownColorField)) { content() }
-    }
     if (embedded) {
         // The host's own scheme, so the window is in whichever of the app's themes is on.
-        ProvideLottieGenPalette(paletteFrom(AppTheme.colors.materialScheme)) { themed() }
+        ProvideLottieGenPalette(paletteFrom(AppTheme.colors.materialScheme)) { content() }
     } else {
-        LottieGenTheme { themed() }
+        LottieGenTheme { content() }
     }
 }

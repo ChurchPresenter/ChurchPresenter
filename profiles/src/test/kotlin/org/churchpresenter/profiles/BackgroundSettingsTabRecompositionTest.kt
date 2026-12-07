@@ -141,9 +141,9 @@ class BackgroundSettingsTabRecompositionTest {
     @Test
     fun `the editor adds and drops its gradient controls as the type changes`() = backgroundTab { _ ->
         setSurfaceType(Surface.BIBLE_LOWER_THIRD, TypeLabel.GRADIENT)
-        assertEquals(1, controlsCount("TOP OPACITY"), "a gradient brings its own sliders")
+        assertEquals(1, controlsCount("TRANSITION POSITION"), "a gradient brings its own controls")
         chooseBackgroundType(TypeLabel.COLOR)
-        assertEquals(0, controlsCount("TOP OPACITY"), "and takes them away again")
+        assertEquals(0, controlsCount("TRANSITION POSITION"), "and takes them away again")
         assertEquals(1, controlsCount("COLOR"), "leaving the colour field behind")
     }
 

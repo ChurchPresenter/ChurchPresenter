@@ -1,7 +1,6 @@
 package org.churchpresenter.lottiegen.band.ui
 
 import kotlin.math.roundToInt
-import org.churchpresenter.lottiegen.band.ownColorField
 import org.churchpresenter.lottiegen.ui.components.colorHex
 import org.churchpresenter.lottiegen.ui.components.hexColor
 import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
@@ -32,7 +31,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.lottiegen.band.LocalBandColorField
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.theme.AppTheme
 
@@ -142,33 +140,6 @@ internal fun InlineSlider(
     }
 }
 
-/** A colour control: the host's own field when the generator is inside the app, [OwnColorField] otherwise. */
-@Composable
-internal fun HexField(
-    label: String,
-    color: String,
-    onColorChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    fillWidth: Boolean = false,
-) {
-    val field = LocalBandColorField.current
-    // The generator's own field carries a swatch and a picker button as well as the hex, so it needs more room.
-    val width = if (field === ownColorField) OWN_COLOR_FIELD_WIDTH else HEX_FIELD_WIDTH
-    field(label, color, onColorChange, if (fillWidth) modifier else modifier.width(width))
-}
-
-/** The generator's own color field, for the standalone window, where no host lends one. */
-@Composable
-internal fun OwnColorField(label: String, color: String, onColorChange: (String) -> Unit, modifier: Modifier) {
-    ColorField(
-        color = hexColor(color),
-        onColorChange = { picked -> picked?.let { onColorChange(colorHex(it)) } },
-        label = label,
-        labels = colorFieldLabels(),
-        modifier = modifier,
-    )
-}
-
 /**
  * A colour whose opacity is stored apart from it (0–100), edited in one kit colour field with its
  * opacity control; [onChange] gets the opaque `#RRGGBB` and the opacity.
@@ -194,9 +165,6 @@ internal fun HexAlphaField(
 }
 
 private const val FULL_PERCENT = 100
-
-internal val HEX_FIELD_WIDTH = 128.dp
-private val OWN_COLOR_FIELD_WIDTH = 168.dp
 
 /** A check with its label, the full width of the pane. */
 @Composable

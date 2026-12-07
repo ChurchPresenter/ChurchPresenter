@@ -66,12 +66,12 @@ class BackgroundAboveBandSectionTest {
     }
 
     @Test
-    fun `choosing Color reveals the colour field and the opacity slider`() = backgroundTab { get ->
+    fun `choosing Color reveals the colour field, which carries the opacity`() = backgroundTab { get ->
         openSurface(Surface.BIBLE_LOWER_THIRD)
         washSegment(TypeLabel.COLOR).performScrollTo().performClick()
         waitForIdle()
         assertEquals(1, controlsCount(FILL_COLOR), "the wash's colour field arrives")
-        assertEquals(1, controlsCount(FILL_OPACITY), "and its opacity")
+        assertEquals(0, controlsCount(FILL_OPACITY), "its opacity is in the field, not a slider")
         assertEquals(
             Constants.BACKGROUND_COLOR,
             get().backgroundSettings.bibleLowerThirdBackground.aboveBandType,

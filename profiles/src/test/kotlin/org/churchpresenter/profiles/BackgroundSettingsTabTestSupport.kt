@@ -2,26 +2,27 @@
 
 package org.churchpresenter.profiles
 
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.media.composables.isVlcAvailable
@@ -212,56 +213,40 @@ internal fun ComposeUiTest.setSurfaceType(surface: Surface, label: String) {
     chooseBackgroundType(label)
 }
 
-/**
- * Bounds of the slider captioned [caption], and of the readout that belongs to it.
- *
- * `SlimSlider` draws its track on a bare `Canvas` and publishes no semantics, so there is no node
- * to address; the caption above it and the readout to its right are all there is. Only one surface
- * is open at a time now, so each caption is unique and the readout that belongs to it is simply the
- * nearest one at or below the caption's own top edge.
- */
-private fun ComposeUiTest.sliderGeometry(caption: String): Pair<Rect, Rect> {
-    val captionBounds = nodesReading(caption).firstOrNull()
-        ?: error("no slider captioned \"$caption\" is on screen")
-    val readout = sliderReadouts().fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .map { it.boundsInRoot }
-        .filter { it.top >= captionBounds.top - 1f && it.left >= captionBounds.left }
-        .minWithOrNull(compareBy({ it.top }, { it.left }))
-        ?: error("no readout found beside \"$caption\"")
-    return captionBounds to readout
-}
-
-/** How far under its caption a slider's track is drawn. */
-private const val SLIDER_TRACK_DROP = 15f
+/** The kit slider whose screen-reader name is [caption] (any case). */
+private fun ComposeUiTest.sliderNamed(caption: String): SemanticsNodeInteraction =
+    onNode(
+        hasContentDescription(caption, ignoreCase = true) and
+            SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo),
+    )
 
 /**
- * Clicks the slider captioned [caption] at [fraction] along its track and returns what its readout
+ * Moves the slider captioned [caption] to [fraction] of its range and returns what its readout
  * then shows, as a bare number — "45%" and "6px" both come back as their digits.
  */
 internal fun ComposeUiTest.dragSlider(caption: String, fraction: Float): Int {
-    inControls(caption).performScrollTo()
-    waitForIdle()
-    val (captionBounds, readoutBounds) = sliderGeometry(caption)
-    // The caption carries `weight(1f)`, so it starts where the track starts; the readout beside it
-    // ends where the track ends. The track itself is the row underneath the two of them.
-    val trackStart = captionBounds.left
-    val trackEnd = readoutBounds.right
-    onRoot().performMouseInput {
-        click(Offset(trackStart + (trackEnd - trackStart) * fraction, captionBounds.bottom + SLIDER_TRACK_DROP))
+    val slider = sliderNamed(caption).performScrollTo()
+    val range = slider.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].range
+    slider.performSemanticsAction(SemanticsActions.SetProgress) {
+        it(range.start + (range.endInclusive - range.start) * fraction)
     }
     waitForIdle()
     return readingOf(caption)
 }
 
-/** The number shown by the readout belonging to the slider captioned [caption]. */
+/** The number shown by the readout of the slider captioned [caption]. */
 internal fun ComposeUiTest.readingOf(caption: String): Int {
-    val (_, readoutBounds) = sliderGeometry(caption)
-    val readout = sliderReadouts().fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .first { it.boundsInRoot == readoutBounds }
-    val shown = readout.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
-        ?: error("\"$caption\" published no readout text")
+    val shown = sliderNamed(caption).fetchSemanticsNode().config[SemanticsProperties.StateDescription]
     return shown.removeSuffix("%").removeSuffix("px").toIntOrNull()
         ?: error("could not read a number out of \"$shown\"")
+}
+
+/** Types [toHex] into the kit colour field now showing [fromHex], as an operator retypes it. */
+internal fun ComposeUiTest.retypeColor(fromHex: String, toHex: String) {
+    onAllNodes(hasSetTextAction() and hasText(fromHex, ignoreCase = true))[0]
+        .performScrollTo()
+        .performTextReplacement(toHex)
+    waitForIdle()
 }
 
 /** Asserts a slider's stored value and its on-screen readout agree. */
