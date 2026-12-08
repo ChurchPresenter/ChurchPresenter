@@ -316,7 +316,9 @@ private fun RemoteTabSelectionEffects(
     LaunchedEffect(remoteSelectSongFlow) {
         remoteSelectSongFlow?.collect { selection ->
             onSongItemSelected(selection)
-            onSelectTab(Tabs.SONGS)
+            // A song only added to the schedule from a phone is not on the output: leave the
+            // operator on the tab they are working in.
+            if (selection.goLive) onSelectTab(Tabs.SONGS)
         }
     }
     LaunchedEffect(remoteSelectPictureFlow) {

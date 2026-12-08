@@ -164,7 +164,7 @@ class RemoteCommandFlowLifecycleTest {
             song = flowOf(
                 RemoteSongSelection(
                     ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"),
-                    goLive = false,
+                    goLive = true,
                     source = "remote",
                 ),
             ),
@@ -284,7 +284,7 @@ class RemoteCommandFlowLifecycleTest {
             song = later(
                 RemoteSongSelection(
                     ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"),
-                    goLive = false,
+                    goLive = true,
                     source = "remote",
                 ),
             ),
@@ -339,7 +339,7 @@ class RemoteCommandFlowLifecycleTest {
         lastGeneration = -1
         val selection = RemoteSongSelection(
             ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"),
-            goLive = false,
+            goLive = true,
             source = "remote",
         )
         assertTrue(song.tryEmit(selection))
