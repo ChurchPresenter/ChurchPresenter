@@ -78,7 +78,7 @@ import org.churchpresenter.hosanna.composables.button.IconButton
 
 @Composable
 internal fun AnnouncementsTabScope.AnnouncementsLeftColumn(viewModel: AnnouncementsViewModel) {
-    Column(modifier = Modifier.width(with(density) { leftPanelPx.toDp() }).fillMaxHeight()) {
+    Column(modifier = Modifier.width(with(density) { shownLeftPanelPx.toDp() }).fillMaxHeight()) {
         AnnouncementsTextCard(viewModel)
         // Drag down to give the text box more lines; the settings card below keeps at least
         // ANNOUNCEMENT_MIN_SETTINGS_HEIGHT so the timer stays reachable.
@@ -94,6 +94,32 @@ internal fun AnnouncementsTabScope.AnnouncementsLeftColumn(viewModel: Announceme
         AnnouncementsSettingsCard(viewModel, Modifier.fillMaxWidth().weight(1f))
     }
 }
+
+/**
+ * The left column's width as drawn: the width the operator dragged it to, held back so the right
+ * column keeps [ANNOUNCEMENT_RIGHT_COLUMN_MIN] in a narrow tab (a small window, with the schedule and
+ * preview panels open) rather than being squeezed until its fields collapse. The saved width is not
+ * changed, so the column opens at it again once there is room.
+ */
+private val AnnouncementsTabScope.shownLeftPanelPx: Float
+    get() {
+        if (twoColWidthPx <= 0) return leftPanelPx
+        val width = maxOf(twoColWidthPx.toFloat(), with(density) { ANNOUNCEMENT_TWO_COLUMN_MIN.toPx() })
+        val room = width - with(density) { ANNOUNCEMENT_RIGHT_COLUMN_MIN.toPx() }
+        return leftPanelPx.coerceAtMost(room.coerceAtLeast(with(density) { ANNOUNCEMENT_LEFT_COLUMN_MIN.toPx() }))
+    }
+
+/** The least width the right column (preview, position, animation) keeps beside the left one. */
+internal val ANNOUNCEMENT_RIGHT_COLUMN_MIN = 260.dp
+
+/** The least width the left column (text and timer) is held back to. */
+internal val ANNOUNCEMENT_LEFT_COLUMN_MIN = 240.dp
+
+/**
+ * The room both columns need side by side. A narrower tab scrolls sideways rather than squeezing
+ * either one until its controls clip or break across lines.
+ */
+internal val ANNOUNCEMENT_TWO_COLUMN_MIN = ANNOUNCEMENT_LEFT_COLUMN_MIN + ANNOUNCEMENT_RIGHT_COLUMN_MIN
 
 @Composable
 private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: AnnouncementsViewModel) {
