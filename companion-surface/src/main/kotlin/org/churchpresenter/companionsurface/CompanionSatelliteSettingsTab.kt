@@ -100,6 +100,8 @@ private val PORT_FIELD_WIDTH = 110.dp
 private val BITMAP_FIELD_WIDTH = 176.dp
 private val MAX_BUTTON_FIELD_WIDTH = 200.dp
 private val PLACEMENT_ROW_HEIGHT = 44.dp
+private val PLACEMENT_LABEL_WIDTH = 156.dp
+private val PLACEMENT_FIELD_INDENT = PLACEMENT_LABEL_WIDTH + 8.dp
 private val PLACEMENT_ROW_GAP = 12.dp
 
 @Composable
@@ -248,39 +250,50 @@ private fun CompanionPlacement(
     shape: PlacementShape,
     onShapeChange: (PlacementShape) -> Unit,
 ) {
-    // A single Row (not a Column with fields wrapping below) so the checkbox, label and every
-    // field for this placement stay on one line; horizontalScroll is the safety net if the
-    // window is ever too narrow to fit all of them, rather than wrapping to a second line.
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        LabeledCheckbox(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            label = label,
-            modifier = Modifier.width(156.dp).height(PLACEMENT_ROW_HEIGHT),
-        )
+    // The checkbox, rows and columns share the first line; bitmap size and the button cap share a
+    // second line, lined up under the fields. horizontalScroll is the safety net if the window is
+    // ever too narrow for either line.
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LabeledCheckbox(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                label = label,
+                modifier = Modifier.width(PLACEMENT_LABEL_WIDTH).height(PLACEMENT_ROW_HEIGHT),
+            )
+            if (checked) {
+                CompanionNumberField(
+                    stringResource(Res.string.companion_satellite_rows), shape.rows, GRID_RANGE,
+                    { onShapeChange(shape.copy(rows = it)) }, Modifier.width(96.dp),
+                )
+                CompanionNumberField(
+                    stringResource(Res.string.companion_satellite_columns), shape.columns, GRID_RANGE,
+                    { onShapeChange(shape.copy(columns = it)) }, Modifier.width(96.dp),
+                )
+            }
+        }
         if (checked) {
-            CompanionNumberField(
-                stringResource(Res.string.companion_satellite_rows), shape.rows, GRID_RANGE,
-                { onShapeChange(shape.copy(rows = it)) }, Modifier.width(96.dp),
-            )
-            CompanionNumberField(
-                stringResource(Res.string.companion_satellite_columns), shape.columns, GRID_RANGE,
-                { onShapeChange(shape.copy(columns = it)) }, Modifier.width(96.dp),
-            )
-            CompanionNumberField(
-                stringResource(Res.string.companion_satellite_bitmap_size), shape.bitmapSize, BITMAP_RANGE,
-                { onShapeChange(shape.copy(bitmapSize = it)) }, Modifier.width(BITMAP_FIELD_WIDTH),
-            )
-            CompanionNumberField(
-                stringResource(Res.string.companion_satellite_max_button_size), shape.maxButtonSizeDp,
-                MAX_BUTTON_RANGE, { onShapeChange(shape.copy(maxButtonSizeDp = it)) },
-                Modifier.width(MAX_BUTTON_FIELD_WIDTH),
-                helper = stringResource(Res.string.companion_satellite_max_button_size_hint),
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                    .padding(start = PLACEMENT_FIELD_INDENT),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                CompanionNumberField(
+                    stringResource(Res.string.companion_satellite_bitmap_size), shape.bitmapSize, BITMAP_RANGE,
+                    { onShapeChange(shape.copy(bitmapSize = it)) }, Modifier.width(BITMAP_FIELD_WIDTH),
+                )
+                CompanionNumberField(
+                    stringResource(Res.string.companion_satellite_max_button_size), shape.maxButtonSizeDp,
+                    MAX_BUTTON_RANGE, { onShapeChange(shape.copy(maxButtonSizeDp = it)) },
+                    Modifier.width(MAX_BUTTON_FIELD_WIDTH),
+                    helper = stringResource(Res.string.companion_satellite_max_button_size_hint),
+                )
+            }
         }
     }
 }
