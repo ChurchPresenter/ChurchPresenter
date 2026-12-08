@@ -18,7 +18,7 @@ class LiveVerseSplitMarkGuardTest {
     private lateinit var dir: File
     private lateinit var vm: BibleViewModel
     private val longVerse = (1..60).joinToString(" ") { "word$it" }
-    private val firstHalf get() = splitAtWordMidpoint(longVerse).first
+    private val firstHalf get() = splitIntoPages(longVerse, 2)[0]
 
     @BeforeTest
     fun setUp() {

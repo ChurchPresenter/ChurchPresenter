@@ -6,7 +6,7 @@ fun BibleViewModel.navigatePreviousVerse(): Boolean {
         _selectedVerseIndices.clear()
         _multiVerseEnabled.value = false
         _selectedVerseIndex.value--
-        // Backwards through a split verse means its second half first, not its first.
+        // Backwards through a split verse means its last page first, not its first.
         publishLandingPage(
             selectedVersesUnsplit().firstOrNull()?.verseText.orEmpty(), fromBehind = true,
         )
@@ -15,7 +15,7 @@ fun BibleViewModel.navigatePreviousVerse(): Boolean {
     return false
 }
 
-/** Moves to the other half of the live verse, when it is split and there is a half to move to. */
+/** Moves to the next or previous page of the live verse, when it is split and there is one to move to. */
 internal fun BibleViewModel.stepSelectedVersePage(forward: Boolean): Boolean =
     stepVersePage(selectedVersesUnsplit().firstOrNull()?.verseText ?: return false, forward)
 

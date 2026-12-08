@@ -303,7 +303,7 @@ internal class BibleTabScope(
                 .firstOrNull { verseNumberOf(it) == verseNumber }
                 ?.let { verseTextOf(it) }
                 .orEmpty()
-            // A split verse's other half comes before the next verse does, in either direction.
+            // A split verse's other pages come before the next verse does, in either direction.
             if (viewModel.stepVersePage(liveVerseText(refVerse), forward = movingDown)) {
                 liveNavTargetVerse = refVerse
                 liveNavPageStep = true
@@ -342,7 +342,7 @@ internal class BibleLiveNavState {
     var liveNavTargetVerse by mutableStateOf(0)
     var liveNavToken       by mutableStateOf(0)
 
-    // Set when the step was to the other half of a split verse rather than to another verse, so the
+    // Set when the step was to another page of a split verse rather than to another verse, so the
     // same verse is not counted twice in the statistics it is already recorded in.
     var liveNavPageStep    by mutableStateOf(false)
 }
