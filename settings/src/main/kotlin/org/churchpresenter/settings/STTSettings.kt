@@ -110,6 +110,12 @@ data class CaptionReading(
     /** Never bring words on faster than [readingSpeedCps] characters a second. */
     val readingSpeedLimit: Boolean = false,
     val readingSpeedCps: Int = 17,
+    /** What the limit is measured in: [READING_UNIT_CPS] (the default) or [READING_UNIT_WPM]. */
+    val readingSpeedUnit: String = READING_UNIT_CPS,
+    /** The limit in words a minute, when [readingSpeedUnit] is [READING_UNIT_WPM]. */
+    val readingSpeedWpm: Int = 150,
+    /** Bring words on a whole word at a time instead of typing them out letter by letter. */
+    val readingWholeWords: Boolean = false,
     /** Slide the lines up when a new one arrives instead of jumping. */
     val rollUp: Boolean = false,
     val rollUpMillis: Int = 250,
@@ -137,6 +143,12 @@ data class CaptionReading(
      */
     val bionicReading: Boolean = false,
 )
+
+/** [CaptionReading.readingSpeedUnit]: the limit is a number of characters a second. */
+const val READING_UNIT_CPS = "cps"
+
+/** [CaptionReading.readingSpeedUnit]: the limit is a number of words a minute. */
+const val READING_UNIT_WPM = "wpm"
 
 /** [CaptionReading.rsvpWordsPerFlash] for a natural phrase per flash rather than a set number of words. */
 const val RSVP_FLASH_PHRASE = 0

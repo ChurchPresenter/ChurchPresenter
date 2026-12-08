@@ -3385,7 +3385,10 @@
     <string name="profile_caption_clear_sub">Fades the captions out when nothing new has been said for this long.</string>
     <string name="profile_caption_clear_fade">Fade-out time</string>
     <string name="profile_caption_reading_speed">Reading speed limit</string>
-    <string name="profile_caption_reading_speed_sub">Words never arrive faster than this many characters a second, so each line stays up long enough to read.</string>
+    <string name="profile_caption_reading_speed_sub">Words never arrive faster than this, so each line stays up long enough to read.</string>
+    <string name="profile_caption_reading_speed_measured">Measured in</string>
+    <string name="profile_caption_whole_words">Show whole words</string>
+    <string name="profile_caption_whole_words_sub">Each word appears at once instead of being typed out letter by letter.</string>
     <string name="profile_caption_reading_speed_unit">chars/s</string>
     <string name="profile_caption_roll_up">Slide lines up</string>
     <string name="profile_caption_roll_up_sub">A new line pushes the older ones up smoothly instead of jumping.</string>
@@ -5349,6 +5352,9 @@
     <string name="setting_field_qr_foreground_color">Qr foreground color</string>
     <string name="setting_field_rate_limit_cooldown_seconds">Rate limit cooldown seconds</string>
     <string name="setting_field_reading_speed_cps">Reading speed cps</string>
+    <string name="setting_field_reading_speed_unit">Reading speed unit</string>
+    <string name="setting_field_reading_speed_wpm">Reading speed wpm</string>
+    <string name="setting_field_reading_whole_words">Reading whole words</string>
     <string name="setting_field_reference_bold">Reference bold</string>
     <string name="setting_field_reference_font_type">Reference font type</string>
     <string name="setting_field_reference_horizontal_alignment">Reference horizontal alignment</string>
