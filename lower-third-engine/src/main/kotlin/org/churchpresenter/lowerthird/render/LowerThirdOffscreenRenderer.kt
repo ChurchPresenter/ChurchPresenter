@@ -125,7 +125,6 @@ class LowerThirdOffscreenRenderer(
                     composition = composition,
                     progress = { currentProgress },
                     fontManager = LottieFonts,
-                    enableTextGrouping = groupsText,
                 )
                 // Loaded means the painter is: it fetches the fonts after the parse, and until they
                 // arrive it draws nothing, so a frame taken on the parse alone could be blank

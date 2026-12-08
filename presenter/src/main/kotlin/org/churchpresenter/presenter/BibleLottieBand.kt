@@ -67,7 +67,7 @@ private const val NANOS_PER_SECOND = 1_000_000_000f
 private const val WRAP_SAFETY = 0.97f
 
 /** What one text layer is told to draw this frame. */
-private data class SlotRender(
+internal data class SlotRender(
     val text: String,
     val fontSize: Float,
     val color: Color,
@@ -86,12 +86,6 @@ private data class SlotRender(
     val shadowOffset: Offset,
     /** Where each other voice's words sit, and its colour — empty when the slot has none to colour. */
     val voices: List<BandVoice> = emptyList(),
-    /**
-     * What goes before each of the lines in [text] when they are drawn as whole lines: the player
-     * is told to draw them from the left, and this puts each where [justify] would (see
-     * [ShapedLines]). Empty when the player places the lines itself.
-     */
-    val pads: List<String> = emptyList(),
 )
 
 /** What a slot draws with — one content type's lower-third typography, resolved for the key role. */
@@ -333,7 +327,6 @@ private fun BandLayer(
         progress = progress,
         fontManager = LottieFonts,
         dynamicProperties = dynamic,
-        enableTextGrouping = groupsText,
     )
     BoxWithConstraints(modifier) {
         val contentScale = bandContentScale(maxWidth / maxHeight, template.width / template.height)
@@ -395,7 +388,6 @@ private fun VoicePass(scene: VoicePassScene, voice: VoiceKey, contentScale: Cont
         progress = progress,
         fontManager = LottieFonts,
         dynamicProperties = dynamic,
-        enableTextGrouping = scene.groupsText,
     )
     Image(
         painter = painter,
@@ -427,7 +419,7 @@ private fun rememberBandTextMeasurer(): TextMeasurer {
 }
 
 /** Where a slot sits and how it moves: everything about it that is not its text or its style. */
-private data class SlotGeometry(
+internal data class SlotGeometry(
     val box: LottieSlotBox,
     val pxPerPoint: Float,
     val singleLine: Boolean,
@@ -439,7 +431,7 @@ private data class SlotGeometry(
 )
 
 /** The fitted, centred layout of one slot, from its text and style alone. */
-private fun layoutSlot(slot: BandSlotText, geometry: SlotGeometry, measurer: TextMeasurer): SlotRender {
+internal fun layoutSlot(slot: BandSlotText, geometry: SlotGeometry, measurer: TextMeasurer): SlotRender {
     val (text, style) = slot
     val box = geometry.box
     val pxPerPoint = geometry.pxPerPoint
@@ -471,9 +463,6 @@ private fun layoutSlot(slot: BandSlotText, geometry: SlotGeometry, measurer: Tex
     val measure = if (shaped == null) perCharMeasure(trackingPx, charWidth) else shapedMeasure(shaped)
     val fitted = fitLottieSlot(SlotFitRequest(text, fitBox, baseSize, trackingPx, singleLine && !isTicker), measure)
     val scale = fitted.fontSize / baseSize
-    // A ticker is one line drawn from the left already; anything else drawn as whole lines is
-    // placed by the band, line by line (see SlotRender.pads).
-    val placed = if (shaped == null || isTicker) null else placeLines(shaped, fitted.lines, box, style.justify, scale)
     val lineHeight = fitted.fontSize * LINE_HEIGHT_FACTOR
     val blockHeight = fitted.lines.size * lineHeight
     // The player draws the first line's top at `ps.y - fontSize * (1 - ascent)`, the ascent being
@@ -498,7 +487,6 @@ private fun layoutSlot(slot: BandSlotText, geometry: SlotGeometry, measurer: Tex
                 box = box,
                 top = top,
                 lineHeight = lineHeight,
-                lineLefts = placed?.lefts,
             ),
             runWidth,
         )
@@ -508,8 +496,8 @@ private fun layoutSlot(slot: BandSlotText, geometry: SlotGeometry, measurer: Tex
         fontSize = fitted.fontSize,
         color = style.color,
         tracking = (fitted.fontSize / baseSize) * trackingPx * TRACKING_SCALE,
-        justify = playerJustify(style.justify, isTicker, placed),
-        box = playerBox(box, isTicker, placed, fitted.lineWidthPx),
+        justify = if (isTicker) TextJustify.Left else style.justify,
+        box = if (isTicker) box.copy(w = fitted.lineWidthPx + box.w) else box,
         slot = box,
         position = Offset(box.x, top + fitted.fontSize * (1f - geometry.ascent)),
         lineWidth = fitted.lineWidthPx,
@@ -519,7 +507,6 @@ private fun layoutSlot(slot: BandSlotText, geometry: SlotGeometry, measurer: Tex
         shadowColor = style.shadowColor.copy(alpha = style.shadowOpacityPercent / PERCENT),
         shadowOffset = Offset(shadowPx, shadowPx),
         voices = voices,
-        pads = placed?.pads.orEmpty(),
     )
 }
 
@@ -536,7 +523,7 @@ private fun io.github.alexzhirkevich.compottie.dynamic.DynamicTextLayer.bindSlot
     val textOut = template.segment(BibleLottieTemplate.SEGMENT_TEXT_OUT)
     text {
         val r = state.value
-        ShapedLines.applyPadding(revealedText(template, r.text, frame), r.pads)
+        revealedText(template, r.text, frame)
     }
     fontSize { state.value.fontSize }
     lineHeight { state.value.fontSize * LINE_HEIGHT_FACTOR }

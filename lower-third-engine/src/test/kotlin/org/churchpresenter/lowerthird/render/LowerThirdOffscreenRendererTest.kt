@@ -1,6 +1,5 @@
 package org.churchpresenter.lowerthird.render
 
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
@@ -55,7 +54,7 @@ class LowerThirdOffscreenRendererTest {
     }
 
     @Test
-    fun `a lower third in Tamil is drawn whole, and as whole lines when its file asks for them`() = runBlocking {
+    fun `a lower third in Tamil is drawn, the same whichever shaping its file asks for`() = runBlocking {
         val tamil = LottieGenConfig(
             canvasW = 640, canvasH = 360, fontFamily = "Noto Sans Tamil", nameTransform = "none",
             nameText = "கர்த்தர் நல்லவர் என்பதை ருசித்துப்பாருங்கள்", baseSize = 40,
@@ -66,9 +65,9 @@ class LowerThirdOffscreenRendererTest {
             return runBlocking { LowerThirdOffscreenRenderer(640, 360).renderStill(json, progress = 0.5f) }
         }
         val lines = render("auto")
-        val letters = render("letters")
         // The renderer waits for the fonts as well as the parse, so the first frame is never blank
         assertTrue(lines.count { (it ushr 24) != 0 } > 0, "the band and its text are drawn")
-        assertFalse(lines.contentEquals(letters), "auto draws Tamil as whole lines, not letter by letter")
+        // Compottie 2.4 shapes every script itself, so the setting no longer changes the picture.
+        assertTrue(lines.contentEquals(render("letters")), "letter by letter reads like whole lines")
     }
 }
