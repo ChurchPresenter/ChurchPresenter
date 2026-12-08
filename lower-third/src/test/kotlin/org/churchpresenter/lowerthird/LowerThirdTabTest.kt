@@ -22,6 +22,10 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowState
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -298,6 +302,45 @@ class LowerThirdTabTest {
                 waitForIdle()
 
                 assertTrue(showsContainingText("Welcome"), "the preset is still open: ${renderedText()}")
+            }
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `dragging the list divider in a floating window remembers the windowed width`() {
+        val folder = lottieFolder("Welcome")
+        try {
+            runComposeUiTest {
+                var saved = AppSettings(streamingSettings = StreamingSettings(lowerThirdFolder = folder.absolutePath))
+                setContent {
+                    CompositionLocalProvider(LocalMainWindowState provides WindowState(WindowPlacement.Floating)) {
+                        LowerThirdTab(
+                            appSettings = saved,
+                            onSettingsChange = { transform -> saved = transform(saved) },
+                            preRender = { _, _ -> },
+                        )
+                    }
+                }
+                awaitPresetScan()
+                onNodeWithTag(LOWER_THIRD_LIST_DIVIDER_TAG).performTouchInput {
+                    down(center)
+                    moveBy(Offset(LIST_DRAG_PX, 0f))
+                    up()
+                }
+                waitForIdle()
+
+                val windowed = saved.windowedLayout.lowerThirdListWidthDp
+                assertTrue(
+                    windowed > WindowLayoutSettings().lowerThirdListWidthDp,
+                    "the windowed width is kept: $windowed",
+                )
+                assertEquals(
+                    WindowLayoutSettings().lowerThirdListWidthDp,
+                    saved.maximizedLayout.lowerThirdListWidthDp,
+                    "and the maximized one is left alone",
+                )
             }
         } finally {
             folder.deleteRecursively()

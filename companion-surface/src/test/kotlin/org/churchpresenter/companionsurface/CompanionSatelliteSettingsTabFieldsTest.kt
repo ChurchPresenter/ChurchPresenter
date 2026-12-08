@@ -6,8 +6,11 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
@@ -64,9 +67,14 @@ class CompanionSatelliteSettingsTabFieldsTest {
         }
     }
 
-    /** The port shares its row with the host; it is the box named Port. */
-    private fun ComposeUiTest.portBox() =
-        onNode(hasSetTextAction() and hasContentDescription(SatLabel.PORT))
+    /** The port shares its row with the host; it is the rightmost box beside the Host caption. */
+    private fun ComposeUiTest.portBox(): SemanticsNodeInteraction {
+        val host = onNode(hasText(SatLabel.HOST) and !hasSetTextAction()).fetchSemanticsNode().boundsInRoot
+        val port = satelliteBoxes().fetchSemanticsNodes()
+            .filter { it.boundsInRoot.top < host.bottom && it.boundsInRoot.bottom > host.top }
+            .maxBy { it.boundsInRoot.left }
+        return onNode(SemanticsMatcher("port box") { it.id == port.id })
+    }
 
     /** Types [typed] over the port box and presses Enter. */
     private fun ComposeUiTest.enterPort(typed: String) {
@@ -89,6 +97,46 @@ class CompanionSatelliteSettingsTabFieldsTest {
             val c = get().onlyConnection()
             assertEquals(22222, c.port, "the typed port must be stored")
             assertEquals("10.0.0.1", c.host, "and the host must be untouched")
+        }
+    }
+
+    @Test
+    fun `the port arrows store at once`() {
+        satelliteTab(initial = satelliteSettings(distinct())) { get ->
+            onNodeWithContentDescription("Increase ${SatLabel.PORT}").performScrollTo().performClick()
+            waitForIdle()
+            assertEquals(11112, get().onlyConnection().port, "an arrow press must be stored without Enter")
+
+            onNodeWithContentDescription("Decrease ${SatLabel.PORT}").performClick()
+            onNodeWithContentDescription("Decrease ${SatLabel.PORT}").performClick()
+            waitForIdle()
+            assertEquals(11110, get().onlyConnection().port)
+        }
+    }
+
+    @Test
+    fun `a typed port is stored when focus leaves the box`() {
+        satelliteTab(initial = satelliteSettings(distinct())) { get ->
+            portBox().requestFocus()
+            portBox().performTextReplacement("4444")
+            portBox().performKeyInput { pressKey(Key.DirectionLeft) }
+            waitForIdle()
+            assertEquals(11111, get().onlyConnection().port, "a key other than Enter must not store")
+
+            boxFor(SatLabel.HOST).requestFocus()
+            waitForIdle()
+            assertEquals(4444, get().onlyConnection().port, "leaving the box must store what was typed")
+        }
+    }
+
+    @Test
+    fun `the keypad Enter stores the port too`() {
+        satelliteTab(initial = satelliteSettings(distinct())) { get ->
+            portBox().requestFocus()
+            portBox().performTextReplacement("5555")
+            portBox().performKeyInput { pressKey(Key.NumPadEnter) }
+            waitForIdle()
+            assertEquals(5555, get().onlyConnection().port)
         }
     }
 
