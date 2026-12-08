@@ -75,6 +75,7 @@ class FocusRingVisibleTest : MainDesktopComposeHarness() {
         var farthest: BufferedImage? = null
         var farthestStop: Stop? = null
         var wrapped = false
+        var previousId: Int? = null
         while (!wrapped && stops.size < MAX_PRESSES) {
             press(Key.Tab)
             val node = focused()
@@ -82,8 +83,11 @@ class FocusRingVisibleTest : MainDesktopComposeHarness() {
             // row can bring a second chip of a name to where the first one stood.
             wrapped = node != null && stops.isNotEmpty() && stops.take(1).indexOf(node) == 0
             if (node != null && !wrapped) {
-                // A field that keeps the key is a trap: Tab must always move focus somewhere else.
-                val stuck = stops.size > 1 && stops.takeLast(1).indexOf(node) == 0
+                // A field that keeps the key is a trap: Tab must always move focus somewhere else. It is the
+                // same field when it is the same node, not when it shares a name and a place with the last
+                // one: two unnamed inputs laid out at no size read alike and are still two stops.
+                val stuck = node.id == previousId
+                previousId = node.id
                 assertTrue(!stuck, "on $tab, Tab is stuck on ${node.name()}: it never moves focus on")
                 val stop = Stop(node.name(), node.boundsInRoot)
                 val picture = shot()

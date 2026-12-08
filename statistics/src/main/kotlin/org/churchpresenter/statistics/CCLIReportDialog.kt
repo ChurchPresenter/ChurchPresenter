@@ -31,7 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.obs_mode_bible
 import org.churchpresenter.strings.generated.resources.ccli_export_csv
@@ -87,7 +87,7 @@ fun CCLIReportDialog(
 
     val mainWindowState = LocalMainWindowState.current
 
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 1140.dp, 820.dp),
         title = stringResource(Res.string.ccli_report_title),

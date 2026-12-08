@@ -63,8 +63,9 @@ internal fun MainWindowScope.AppMenuBar() {
                 converterInitialTab = ConverterTab.BIBLES
                 converterInitialSource = null
                 showConverterWindow = true
+                converterRaise++
             },
-            onSongLibrary = { showSongLibraryWindow = true },
+            onSongLibrary = ::openSongLibrary,
             onCalendar = { showCalendarWindow = true },
             onHelp = { UrlOpener.launch("https://churchpresenter.org/wiki") },
             onHowToBlog = { UrlOpener.launch("https://churchpresenter.org/blog") },
@@ -123,8 +124,8 @@ internal fun MainWindowScope.AppMenuBar() {
                 )
                 settingsManager.saveSettings(appSettings)
             },
-            onOpenStyleEditor = { showStyleEditorWindow = true },
-            onOpenMemoryMonitor = { showMemoryMonitorWindow = true },
+            onOpenStyleEditor = ::openStyleEditor,
+            onOpenMemoryMonitor = ::openMemoryMonitor,
             onOpenStoryPrompt = { showStoryPrompt = true },
             // Shows it whether or not it has been seen, like Replay intro.
             onOpenWickIntro = { helperState.replayIntro = true },

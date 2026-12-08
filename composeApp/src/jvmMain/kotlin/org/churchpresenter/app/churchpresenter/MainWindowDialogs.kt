@@ -220,6 +220,7 @@ internal fun MainWindowScope.ToolWindows() {
                 theme = theme,
                 initialTab = converterInitialTab,
                 initialSongSource = converterInitialSource,
+                raiseKey = converterRaise,
                 onClose = { showConverterWindow = false }
             )
         }
@@ -229,6 +230,7 @@ internal fun MainWindowScope.ToolWindows() {
                 songStorageDirectory = appSettings.songSettings.storageDirectory,
                 typicalSongSeconds = { song -> liveDurationLog.median(song.asDurationRow()) },
                 appSettings = appSettings,
+                raiseKey = songLibraryRaise,
                 // What it writes lands in the songs folder, which SongsViewModel
                 // already watches -- so the list behind this window reloads on
                 // its own rather than on close.
@@ -262,6 +264,7 @@ internal fun MainWindowScope.MoreToolWindows() {
         MemoryMonitorWindow(
             isVisible = showMemoryMonitorWindow,
             theme = theme,
+            raiseKey = memoryMonitorRaise,
             onClose = { showMemoryMonitorWindow = false }
         )
         if (showBibleEditorWindow) {
@@ -290,6 +293,7 @@ internal fun MainWindowScope.MoreToolWindows() {
         if (showStyleEditorWindow) {
             StyleEditorWindow(
                 theme = theme,
+                raiseKey = styleEditorRaise,
                 onClose = { showStyleEditorWindow = false }
             )
         }

@@ -73,7 +73,7 @@ import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import org.jetbrains.compose.resources.painterResource
 import javax.swing.filechooser.FileNameExtensionFilter
@@ -283,7 +283,7 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
         modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = 2.dp)
     )
     if (showTextDialog) {
-        DialogWindow(
+        OwnedDialogWindow(
             onCloseRequest = { showTextDialog = false },
             state = rememberDialogState(size = uiScaledWindowSize(600.dp, 450.dp)),
             title = stringResource(Res.string.canvas_text_content),
