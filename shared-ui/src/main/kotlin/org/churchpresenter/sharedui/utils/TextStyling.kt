@@ -4,8 +4,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.em
+import org.churchpresenter.core.models.bible.TextSpan
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.songchords.SecondVoice
 
@@ -75,24 +77,32 @@ fun spacingEm(spacing: Int, fontSize: Int): Float =
  * has to be passed in here too rather than left to the `TextStyle` alone.
  *
  * With no word spacing asked for there is nothing to annotate, and the plain string is returned.
+ *
+ * [italic] marks stretches of [raw] to draw in italics -- a module's bracketed words. They are
+ * skipped when [transform] changed the text's length, since their positions no longer line up.
  */
 fun styledDisplayText(
     raw: String,
     transform: String,
     letterSpacingEm: Float,
     wordSpacingEm: Float,
+    italic: List<TextSpan> = emptyList(),
 ): AnnotatedString {
     val text = applyTextTransform(raw, transform)
-    if (wordSpacingEm == 0f) return AnnotatedString(text)
+    val italicSpans = italic.takeIf { text.length == raw.length }.orEmpty()
+    if (wordSpacingEm == 0f && italicSpans.isEmpty()) return AnnotatedString(text)
     val spaceTracking = letterSpacingEm + wordSpacingEm
     return buildAnnotatedString {
         append(text)
-        var index = 0
-        while (index < text.length) {
-            if (text[index] == ' ') {
-                addStyle(SpanStyle(letterSpacing = spaceTracking.em), index, index + 1)
+        if (wordSpacingEm != 0f) {
+            text.forEachIndexed { index, character ->
+                if (character == ' ') addStyle(SpanStyle(letterSpacing = spaceTracking.em), index, index + 1)
             }
-            index++
+        }
+        italicSpans.forEach { span ->
+            val start = span.start.coerceIn(0, text.length)
+            val end = span.end.coerceIn(start, text.length)
+            if (end > start) addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
         }
     }
 }

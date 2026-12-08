@@ -15,5 +15,7 @@ data class SelectedVerse(
     val verseText: String = "",
     val verseRange: String = "",
     /** Canonical (bible-agnostic) book id for [bookName] within the bible it was resolved from. */
-    val bookId: Int = 0
+    val bookId: Int = 0,
+    /** The stretches of [verseText] drawn in italics, from a module that marks them with brackets. */
+    val italicSpans: List<TextSpan> = emptyList(),
 )

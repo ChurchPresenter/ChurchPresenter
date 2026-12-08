@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.settings.BracketMarkupFeature
 import org.churchpresenter.strings.generated.resources.bible_no_match_inside_words
 import org.churchpresenter.strings.generated.resources.bible_no_match_body_exact
 import androidx.compose.foundation.layout.Arrangement
@@ -146,6 +147,7 @@ internal fun ColumnScope.BibleTabContent(
                 query = searchQuery,
                 scopeBook = scopeBook,
                 highlightedIndex = ui.highlightedResult,
+                italicBrackets = appSettings.bibleSettings.italicBrackets && BracketMarkupFeature.italic,
                 onResultChosen = { result ->
                     viewModel.selectSearchResult(result)
                     viewModel.clearSearch()
@@ -360,7 +362,9 @@ private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabSco
 
         // Provided rather than passed: the verse row that draws it is five levels down.
         CompositionLocalProvider(
-            LocalVerseSplitMark provides viewModel.liveVerseSplitMark(displayedVerses.firstOrNull())
+            LocalVerseSplitMark provides viewModel.liveVerseSplitMark(displayedVerses.firstOrNull()),
+            // The setting is read too, so turning it on or off recomposes the list.
+            LocalItalicBrackets provides (appSettings.bibleSettings.italicBrackets && BracketMarkupFeature.italic),
         ) {
             BibleBrowserPane(
                 books = books,

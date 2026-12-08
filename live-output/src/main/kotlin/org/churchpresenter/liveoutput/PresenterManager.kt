@@ -92,7 +92,7 @@ class PresenterManager private constructor(
      * under a hold are not on air, so they leave them up.
      */
     override fun setSelectedVerses(verses: List<SelectedVerse>) {
-        val turned = verses != selectedVerses.value && !bibleHold.value
+        val turned = verses.withBracketMarkup() != selectedVerses.value && !bibleHold.value
         bible.setSelectedVerses(verses)
         if (turned) slidePageTurned(Presenting.BIBLE)
     }

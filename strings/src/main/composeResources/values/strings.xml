@@ -586,6 +586,7 @@
     <string name="position">Position</string>
     <string name="bible_custom_name">Name</string>
     <string name="bible_abbreviation_short">Abbrev.</string>
+    <string name="bible_italic_brackets">Italicize words in [brackets]</string>
     <string name="book_names">Book names</string>
     <string name="book_names_from_file">From file</string>
     <string name="book_names_edited">%1$d edited</string>

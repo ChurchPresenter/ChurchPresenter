@@ -1,6 +1,7 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.bible.unbracket
 
 /**
  * Telling the operator which half of a split verse is the one on screen. The split itself, and the
@@ -43,7 +44,10 @@ internal fun BibleViewModel.liveVerseSplitMark(live: SelectedVerse?): VerseSplit
     val text = verseTextOf(line)
     val pages = versePageCount(text, longVerseWordCount)
     if (pages <= 1) return null
-    val livePage = splitIntoPages(text, pages).indexOf(live.verseText).takeIf { it >= 0 } ?: return null
+    // Compared without brackets: the output takes them out when the translation asks it to.
+    val shown = unbracket(live.verseText).first
+    val livePage = splitIntoPages(text, pages).indexOfFirst { unbracket(it).first == shown }
+        .takeIf { it >= 0 } ?: return null
     val prefix = line.length - text.length
     return VerseSplitMark(
         verseNumber = live.verseNumber,

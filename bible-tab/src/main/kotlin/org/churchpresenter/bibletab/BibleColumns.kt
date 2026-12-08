@@ -478,7 +478,9 @@ private fun VerseRow(
     ) {
         VerseDragSlop(Modifier.weight(1f)) {
             Text(
-                text = styledVerseLine(verseStr, mark, offScreenPage, numberInk),
+                text = styledVerseLine(verseStr, mark, offScreenPage, numberInk).let {
+                    if (LocalItalicBrackets.current) it.withItalicBrackets() else it
+                },
                 style = AppTheme.typography.body.copy(
                     lineHeight = AppTheme.typography.body.fontSize * 1.55f,
                 ),

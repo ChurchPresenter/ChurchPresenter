@@ -55,6 +55,8 @@ internal fun ColumnScope.BibleSearchResults(
     onResultChosen: (BibleSearch) -> Unit,
     /** The result the arrow keys reached from the search box; -1 for none. */
     highlightedIndex: Int = -1,
+    /** Whether bracketed words are shown in italics with the brackets taken out, as the outputs do. */
+    italicBrackets: Boolean = false,
 ) {
         Column(
             modifier = Modifier.fillMaxWidth().weight(1f)
@@ -92,7 +94,11 @@ internal fun ColumnScope.BibleSearchResults(
                     itemsIndexed(results) { index, result ->
 
                         val resultText = result.verseText
-                        val highlightedText = highlightedText(resultText, query)
+                        val highlightedText = if (italicBrackets) {
+                            italicHighlightedText(resultText, query)
+                        } else {
+                            highlightedText(resultText, query)
+                        }
                         val (hover, hovered) = rememberRowHover()
                         Text(
                             text = highlightedText,

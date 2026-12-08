@@ -27,11 +27,11 @@ internal fun isLongVerse(text: String, wordThreshold: Int): Boolean = versePageC
 
 /**
  * Where [text], trimmed, is broken to show it as [pages] pages: the word boundary closest to each
- * equal share of its length, in order. Fewer than `pages - 1` when it runs out of boundaries.
+ * equal share of its length, in order, never inside brackets. Fewer than `pages - 1` when it runs out of boundaries.
  */
 internal fun versePageBreaks(text: String, pages: Int): List<Int> {
     val trimmed = text.trim()
-    val spaces = trimmed.indices.filter { trimmed[it].isWhitespace() }
+    val spaces = breakableSpaces(trimmed)
     val breaks = mutableListOf<Int>()
     for (share in 1 until pages) {
         val target = trimmed.length * share / pages
@@ -39,6 +39,21 @@ internal fun versePageBreaks(text: String, pages: Int): List<Int> {
         breaks += spaces.filter { it > after }.minByOrNull { abs(it - target) } ?: break
     }
     return breaks
+}
+
+/**
+ * The whitespace in [text] a page may break at: not inside a `[`...`]` run, so a bracketed phrase
+ * stays on one page and its brackets can still be resolved there.
+ */
+private fun breakableSpaces(text: String): List<Int> {
+    var depth = 0
+    return text.indices.filter { index ->
+        when (text[index]) {
+            '[' -> depth++
+            ']' -> depth = (depth - 1).coerceAtLeast(0)
+        }
+        depth == 0 && text[index].isWhitespace()
+    }
 }
 
 /**
