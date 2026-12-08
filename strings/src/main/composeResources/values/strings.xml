@@ -3440,6 +3440,7 @@
     <string name="profile_card_color">Card color</string>
     <string name="profile_card_opacity">Card opacity</string>
     <string name="profile_caption_type_out_sub">The speed is in milliseconds per letter.</string>
+    <string name="profile_caption_type_out_sub_wpm">The speed is in words per minute.</string>
     <string name="profile_caption_show_speed">Show speed</string>
     <string name="profile_caption_speed_fixed">Fixed</string>
     <string name="profile_caption_speed_speaker">Match the speaker</string>
@@ -5086,6 +5087,8 @@
     <string name="setting_field_dim_step_percent">Dim step percent</string>
     <string name="setting_field_drip_feed_enabled">Drip feed enabled</string>
     <string name="setting_field_drip_feed_speed">Drip feed speed</string>
+    <string name="setting_field_drip_feed_unit">Drip feed unit</string>
+    <string name="setting_field_drip_feed_wpm">Drip feed wpm</string>
     <string name="setting_field_editor_show_chords">Editor show chords</string>
     <string name="setting_field_element_shifts">Element shifts</string>
     <string name="setting_field_enabled">Enabled</string>

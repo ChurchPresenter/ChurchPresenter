@@ -6,7 +6,9 @@ import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import org.churchpresenter.settings.READING_UNIT_WPM
 import org.churchpresenter.settings.RSVP_FLASH_PHRASE
+import org.churchpresenter.settings.CHARS_PER_WORD
 import org.churchpresenter.settings.CaptionReading
+import org.churchpresenter.settings.dripFeedMsPerChar
 import org.churchpresenter.settings.STTSettings
 import kotlin.math.roundToLong
 
@@ -38,8 +40,6 @@ private val RSVP_WORDS_RANGE = 1..3
 
 private const val READING_MS_PER_SECOND = 1000L
 
-/** A word and the space after it, for turning a words-a-minute limit into characters a second. */
-private const val CHARS_PER_WORD = 6L
 private val READING_WPM_RANGE = 30..600
 
 /** The milliseconds a character of a limited reveal takes: the reading-speed limit in either unit, 0 when off. */
@@ -83,7 +83,7 @@ internal fun revealPace(s: STTSettings, speakerMsPerChar: Long? = null): RevealP
         // A ticker adds what is new as one piece, so it types nothing either: the limit paces words
         reading.style == CAPTION_STYLE_TICKER -> RevealPace(limitMs, RevealUnit.WORD).takeIf { limitMs > 0 }
         s.dripFeedEnabled -> {
-            val typing = speaker ?: s.dripFeedSpeed.toLong().coerceAtLeast(1L)
+            val typing = speaker ?: s.dripFeedMsPerChar()
             // Whole words: the same pace, but a word lands at once instead of being typed out
             val unit = if (reading.readingWholeWords) RevealUnit.WORD else RevealUnit.LETTER
             RevealPace(maxOf(typing, limitMs), unit)

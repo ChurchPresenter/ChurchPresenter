@@ -27,6 +27,13 @@ data class STTSettings(
     val dripFeedEnabled: Boolean = true,
     val dripFeedSpeed: Int = 25, // ms per character
     /**
+     * What the typing speed is set in: [DRIP_UNIT_MS] (the default, [dripFeedSpeed]) or
+     * [DRIP_UNIT_WPM] ([dripFeedWpm]).
+     */
+    val dripFeedUnit: String = DRIP_UNIT_MS,
+    /** The typing speed in words a minute, when [dripFeedUnit] is [DRIP_UNIT_WPM]. */
+    val dripFeedWpm: Int = 400,
+    /**
      * Reveal new words at the pace the speaker is talking -- measured from the audio timings of the
      * newest segments -- instead of at [dripFeedSpeed]: slower when they slow down, faster when they
      * speed up. Until enough timed speech has arrived to measure, [dripFeedSpeed] stands in for the
@@ -199,3 +206,23 @@ data class STTTabView(
         val FONT_SIZES = 10..40
     }
 }
+
+/** [STTSettings.dripFeedUnit]: the typing speed is milliseconds per letter. */
+const val DRIP_UNIT_MS = "ms"
+
+/** [STTSettings.dripFeedUnit]: the typing speed is words a minute. */
+const val DRIP_UNIT_WPM = "wpm"
+
+/** A word and the space after it, for turning words a minute into milliseconds per letter. */
+const val CHARS_PER_WORD = 6L
+
+private const val MS_PER_MINUTE = 60_000L
+private val DRIP_WPM_RANGE = 30..2000
+
+/** The typing speed in milliseconds per letter, whichever unit it is set in. */
+fun STTSettings.dripFeedMsPerChar(): Long =
+    if (dripFeedUnit == DRIP_UNIT_WPM) {
+        (MS_PER_MINUTE / (dripFeedWpm.coerceIn(DRIP_WPM_RANGE) * CHARS_PER_WORD)).coerceAtLeast(1L)
+    } else {
+        dripFeedSpeed.toLong().coerceAtLeast(1L)
+    }
