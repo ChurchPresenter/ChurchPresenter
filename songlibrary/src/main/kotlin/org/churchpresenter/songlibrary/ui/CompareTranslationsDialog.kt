@@ -38,7 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.songs.SongItem
@@ -98,7 +98,7 @@ fun CompareTranslationsDialog(
     onDismiss: () -> Unit,
     onSave: (SongItem) -> Unit,
 ) {
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberDialogState(size = DpSize(COMPARE_WINDOW_WIDTH, COMPARE_WINDOW_HEIGHT)),
         title = stringResource(Res.string.compare_window_title),
@@ -110,7 +110,7 @@ fun CompareTranslationsDialog(
 
 /**
  * What the comparison window holds, apart from the window itself — which is also what the
- * screenshot suite shoots, since a headless run has no window to put a [DialogWindow] in.
+ * screenshot suite shoots, since a headless run has no window to put a [OwnedDialogWindow] in.
  */
 @Composable
 fun CompareTranslationsContent(song: SongItem, onDismiss: () -> Unit, onSave: (SongItem) -> Unit) {

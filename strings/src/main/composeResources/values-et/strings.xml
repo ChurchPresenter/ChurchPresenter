@@ -1053,7 +1053,6 @@
     <string name="server_running">Töötab</string>
     <string name="server_stopped">Peatatud</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Muuda porti enne serveri käivitamist.</string>
     <string name="api_key_protection">API-võtme kaitse</string>
     <string name="browser_source_note_in_server_settings">Iga brauseriallika väljund (projektsiooni seaded) võib seda võtit sõltumatult nõuda.</string>
@@ -1733,7 +1732,6 @@
     <string name="atem_render_resolution">Renderdamise eraldusvõime</string>
     <string name="atem_render_width">Laius</string>
     <string name="atem_render_height">Kõrgus</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 või 60</string>
     <string name="atem_capacity_equal">Klipi maht: %1$d panka, igaüks kuni %2$d kaadrit (≈%3$s s) kiirusel %4$s fps</string>
     <string name="atem_capacity_mixed">Klipi maht: %1$d panka, kuni %2$s kaadrit kiirusel %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d kaadrit määramata</string>

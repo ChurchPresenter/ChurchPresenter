@@ -300,6 +300,7 @@ internal class AppHelperExecutor(private val root: AppRootState) : HelperActionE
             root.converterInitialTab = ConverterTab.SONGS
             root.converterInitialSource = action.sourceId
             root.showConverterWindow = true
+            root.converterRaise++
             ActionOutcome.Done(message = action.describe())
         }
         is HelperAction.OpenCalendar -> {
@@ -320,7 +321,7 @@ internal class AppHelperExecutor(private val root: AppRootState) : HelperActionE
             ActionOutcome.Done(message = action.describe())
         }
         is HelperAction.OpenSongLibrary -> {
-            root.showSongLibraryWindow = true
+            root.openSongLibrary()
             ActionOutcome.Done(message = action.describe())
         }
         HelperAction.OpenKeyboardShortcuts -> {

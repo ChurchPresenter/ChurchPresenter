@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
@@ -74,7 +74,7 @@ internal fun RowActionsDialog(
 ) {
     val dialogState = rememberCenteredDialogState(LocalMainWindowState.current, ROW_ACTIONS_WIDTH, ROW_ACTIONS_HEIGHT)
     val title = stringResource(Res.string.row_actions_title)
-    DialogWindow(onCloseRequest = onDismiss, state = dialogState, title = title) {
+    OwnedDialogWindow(onCloseRequest = onDismiss, state = dialogState, title = title) {
         ProvideUiScale {
             RowActionsDialogContent(row, actions, rows, LocalActionChoices.current, onSave, onDismiss)
         }

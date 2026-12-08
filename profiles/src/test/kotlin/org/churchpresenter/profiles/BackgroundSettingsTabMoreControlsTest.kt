@@ -2,6 +2,7 @@
 
 package org.churchpresenter.profiles
 
+import kotlin.math.roundToInt
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
@@ -23,6 +24,7 @@ class BackgroundSettingsTabMoreControlsTest {
             bibleLowerThirdBackground = BackgroundConfig(
                 backgroundType = Constants.BACKGROUND_GRADIENT,
                 gradientEnabled = true,
+                gradientBottomColor = "#343536",
                 gradientBottomOpacity = 0.7f,
                 aboveBandType = Constants.BACKGROUND_COLOR,
                 aboveBandColor = "#313233",
@@ -36,18 +38,18 @@ class BackgroundSettingsTabMoreControlsTest {
     @Test
     fun `the gradient's bottom opacity is stored`() = backgroundTab(bandFixture()) { settings ->
         openSurface(Surface.BIBLE_LOWER_THIRD)
-        val bottom = dragSlider("BOTTOM OPACITY", 0.25f)
-        assertEquals(bottom, (settings().band().gradientBottomOpacity * 100).toInt())
+        // The opacity is the last byte of the hex: 0x40 is a quarter.
+        retypeColor("#343536", "#34353640")
+        assertEquals(25, (settings().band().gradientBottomOpacity * 100).roundToInt())
     }
 
     @Test
     fun `the wash above the band takes a color, an opacity and whether it fills behind`() =
         backgroundTab(bandFixture()) { settings ->
             openSurface(Surface.BIBLE_LOWER_THIRD)
-            recolor("#313233", "#414243")
+            retypeColor("#313233", "#414243CC")
             assertEquals("#414243", settings().band().aboveBandColor.lowercase())
-            val opacity = dragSlider("FILL OPACITY", 0.8f)
-            assertEquals(opacity, (settings().band().aboveBandOpacity * 100).toInt())
+            assertEquals(80, (settings().band().aboveBandOpacity * 100).roundToInt())
             inControls("Fill behind the band too").scrollThenClick()
             waitForIdle()
             assertFalse(settings().band().aboveBandFillsBehindBand)

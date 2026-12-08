@@ -1,5 +1,10 @@
 package org.churchpresenter.media.viewmodel
 
+import org.jetbrains.skia.Image as SkiaImage
+import kotlinx.coroutines.withContext
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -37,6 +42,27 @@ class StockMediaViewModel(
         private set
     var downloadError by mutableStateOf<StockDownloadError?>(null)
         private set
+
+    // Decoded thumbnails by URL, kept for the dialog's life: the grid drops a tile that scrolls
+    // away, and without this every scroll back downloaded and decoded it again.
+    private val thumbnails = mutableStateMapOf<String, ImageBitmap>()
+
+    /** The decoded thumbnail at [url], or null until [loadThumbnail] has fetched it. */
+    fun thumbnail(url: String): ImageBitmap? = thumbnails[url]
+
+    /** Fetches and decodes the thumbnail at [url] off the event thread, once. */
+    suspend fun loadThumbnail(url: String) {
+        if (url in thumbnails) return
+        val bytes = StockMediaClient.fetchThumbnailBytes(url) ?: return
+        val bitmap = withContext(Dispatchers.IO) {
+            try {
+                SkiaImage.makeFromEncoded(bytes).toComposeImageBitmap()
+            } catch (_: Exception) {
+                null
+            }
+        } ?: return
+        thumbnails[url] = bitmap
+    }
 
     private var currentPage = 1
     var hasMore by mutableStateOf(false)

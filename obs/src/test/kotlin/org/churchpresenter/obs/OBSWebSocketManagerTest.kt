@@ -344,6 +344,23 @@ class OBSWebSocketManagerTest {
         assertFalse(changesSceneList("""{"op":7,"d":{"eventType":"SceneRemoved"}}"""))
     }
 
+    @Test
+    fun `a malformed scene list answer yields no list, and malformed entries are skipped`() {
+        assertEquals(null, sceneListIn("""{"op":7,"d":{"responseData":{"scenes":[]}}}"""))
+        assertEquals(null, sceneListIn("""{"op":7,"d":{"requestType":"GetSceneList","responseData":[]}}"""))
+        assertEquals(null, sceneListIn("""{"op":7,"d":{"requestType":"GetSceneList","responseData":{"scenes":{}}}}"""))
+        assertEquals(null, sceneListIn("""{"op":{},"d":{"requestType":"GetSceneList"}}"""))
+        assertEquals(null, sceneListIn("""{"op":"x","d":{"requestType":"GetSceneList"}}"""))
+        assertEquals(null, sceneListIn("""{"op":7,"d":[]}"""))
+        assertEquals(
+            listOf("A"),
+            sceneListIn(
+                """{"op":7,"d":{"requestType":"GetSceneList",""" +
+                    """"responseData":{"scenes":[1,{"sceneIndex":0},{"sceneName":"A"}]}}}""",
+            ),
+        )
+    }
+
     /** OBS's answer to GetSceneList for [names], bottom of its list first as OBS sends it. */
     private fun sceneList(vararg names: String): String {
         val scenes = names.mapIndexed { i, name -> """{"sceneIndex":$i,"sceneName":"$name"}""" }.joinToString(",")

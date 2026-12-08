@@ -149,14 +149,26 @@ jobs:
           ./gradlew :composeApp:jvmTestClasses
           pkill -f KotlinCompileDaemon || true
 
+      # The benchmark JVM now and then dies in skiko's native code before it has written anything
+      # (a SIGSEGV in FontCollection's face cache, #1160). That is not a slowdown, so a run that
+      # wrote no report is tried once more; the crash's hs_err log is kept in the report artifact
+      # either way, for whoever looks at it.
       - name: Check render times against the CI baseline
         id: check
         if: steps.baseline.outputs.record != 'true'
-        run: ./gradlew :composeApp:renderBenchmark -PcheckRenderRegression
+        run: |
+          ./gradlew :composeApp:renderBenchmark -PcheckRenderRegression && exit 0
+          if [ -f composeApp/build/reports/render-benchmark/results.md ]; then exit 1; fi
+          echo "::warning::The benchmark JVM died before it wrote a report; trying once more."
+          ./gradlew :composeApp:renderBenchmark -PcheckRenderRegression
 
       - name: Record the CI baseline
         if: steps.baseline.outputs.record == 'true'
-        run: ./gradlew :composeApp:renderBenchmark -PrecordCiRenderBaseline
+        run: |
+          ./gradlew :composeApp:renderBenchmark -PrecordCiRenderBaseline && exit 0
+          if [ -f composeApp/build/reports/render-benchmark/results.md ]; then exit 1; fi
+          echo "::warning::The benchmark JVM died before it wrote a report; trying once more."
+          ./gradlew :composeApp:renderBenchmark -PrecordCiRenderBaseline
 
       - name: Summary
         if: ${{ !cancelled() }}
@@ -175,6 +187,7 @@ jobs:
           path: |
             composeApp/build/reports/render-benchmark/
             composeApp/build/test-results/renderBenchmark/
+            composeApp/hs_err_pid*.log
           retention-days: 30
           if-no-files-found: warn
 
@@ -189,9 +202,10 @@ jobs:
 
       # A scheduled run that regressed files it, so a slowdown on main is noticed without anyone
       # reading the run. One open issue per regression stretch: a later failing week comments on it
-      # rather than opening another. Only the check failing does this -- a broken build does not.
+      # rather than opening another. Only the check failing does this -- a broken build does not,
+      # and neither does a benchmark that died before it wrote a report: that run just stays red.
       - name: Report a regression as an issue
-        if: ${{ failure() && github.event_name == 'schedule' && steps.check.outcome == 'failure' }}
+        if: ${{ failure() && github.event_name == 'schedule' && steps.check.outcome == 'failure' && hashFiles('composeApp/build/reports/render-benchmark/results.md') != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -206,11 +220,7 @@ jobs:
             echo
             echo "Run: $RUN_URL (report in the \`render-benchmark\` artifact)."
             echo
-            if [ -f "$REPORT" ]; then
-              sed -n '/^## Compared with/,$p' "$REPORT"
-            else
-              echo "The benchmark wrote no report; see the run log."
-            fi
+            sed -n '/^## Compared with/,$p' "$REPORT"
             echo
             echo "If the slowdown is intended, re-record the baseline: dispatch this workflow with \`record_baseline\` and commit its \`ci-render-baseline\` artifact to \`composeApp/benchmarks/ci/\`."
           } > issue.md

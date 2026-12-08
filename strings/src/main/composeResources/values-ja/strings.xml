@@ -1189,7 +1189,6 @@
     <string name="server_running">稼働中</string>
     <string name="server_stopped">停止中</string>
     <string name="server_port">ポート</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">ポートはサーバーを起動する前に変更してください。</string>
     <string name="api_key_protection">API キーによる保護</string>
     <string name="browser_source_note_in_server_settings">個々のブラウザーソース出力（投影設定）でも、このキーを個別に必須にできます。</string>
@@ -1926,7 +1925,6 @@
     <string name="atem_render_resolution">レンダリング解像度</string>
     <string name="atem_render_width">幅</string>
     <string name="atem_render_height">高さ</string>
-    <string name="atem_clip_fps_hint">25、30、50 または 60</string>
     <string name="atem_capacity_equal">クリップ容量: %1$d バンク、各バンク最大 %2$d フレーム（約 %3$s 秒）／%4$s fps</string>
     <string name="atem_capacity_mixed">クリップ容量: %1$d バンク、最大 %2$s フレーム／%3$s fps</string>
     <string name="atem_capacity_unassigned">、%1$d フレーム未割り当て</string>

@@ -1194,7 +1194,6 @@
     <string name="server_running">இயங்குகிறது</string>
     <string name="server_stopped">நிறுத்தப்பட்டது</string>
     <string name="server_port">துறை</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">சேவையகத்தைத் தொடங்குவதற்கு முன் துறையை மாற்றவும்.</string>
     <string name="api_key_protection">API விசைப் பாதுகாப்பு</string>
     <string name="browser_source_note_in_server_settings">தனிப்பட்ட Browser Source வெளியீடுகள் (காட்சிப்படுத்தல் அமைப்புகள்) இந்த விசையைத் தனித்தனியாகக் கோரலாம்.</string>
@@ -1932,7 +1931,6 @@
     <string name="atem_render_resolution">வழங்கல் தெளிவுத்திறன்</string>
     <string name="atem_render_width">அகலம்</string>
     <string name="atem_render_height">உயரம்</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 அல்லது 60</string>
     <string name="atem_capacity_equal">துணுக்குக் கொள்ளளவு: %1$d வங்கிகள், ஒவ்வொன்றும் %4$s fps இல் %2$d சட்டகங்கள் வரை (≈%3$s வி)</string>
     <string name="atem_capacity_mixed">துணுக்குக் கொள்ளளவு: %1$d வங்கிகள், %3$s fps இல் %2$s சட்டகங்கள் வரை</string>
     <string name="atem_capacity_unassigned">, %1$d சட்டகங்கள் ஒதுக்கப்படவில்லை</string>

@@ -1194,7 +1194,6 @@
     <string name="server_running">مشغّل</string>
     <string name="server_stopped">متوقف</string>
     <string name="server_port">المنفذ</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">غيّر المنفذ قبل بدء تشغيل الخادم.</string>
     <string name="api_key_protection">الحماية بمفتاح API</string>
     <string name="browser_source_note_in_server_settings">يمكن لكل خرج من مخارج Browser Source (في إعدادات الإسقاط) أن يطلب هذا المفتاح بشكل مستقل.</string>
@@ -1931,7 +1930,6 @@
     <string name="atem_render_resolution">دقة التصيير</string>
     <string name="atem_render_width">العرض</string>
     <string name="atem_render_height">الارتفاع</string>
-    <string name="atem_clip_fps_hint">25 أو 30 أو 50 أو 60</string>
     <string name="atem_capacity_equal">سعة المقاطع: %1$d مجموعة، كل منها حتى %2$d إطارًا (≈%3$s ث) عند %4$s fps</string>
     <string name="atem_capacity_mixed">سعة المقاطع: %1$d مجموعة، حتى %2$s إطارًا عند %3$s fps</string>
     <string name="atem_capacity_unassigned">، %1$d إطارًا غير مخصص</string>

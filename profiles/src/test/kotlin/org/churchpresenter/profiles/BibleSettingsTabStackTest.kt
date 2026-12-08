@@ -13,7 +13,6 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -179,9 +178,8 @@ class BibleSettingsTabStackTest {
         val dir = bibleFolder("kjv.spb" to "King James", "syn.spb" to "Synodal")
         val harness = showTab(stackOf(dir, "kjv.spb", "syn.spb"))
 
-        // The first row has no "up", so the one button carrying that description is the second
-        // row's -- which is the one that moves Synodal above King James.
-        onNodeWithContentDescription("Move translation up").performClick()
+        // The second row's "up" moves Synodal above King James; the first row's is disabled.
+        onAllNodesWithContentDescription("Move translation up")[1].performClick()
         waitForIdle()
 
         assertEquals(listOf("syn.spb", "kjv.spb"), files(harness))
@@ -192,8 +190,8 @@ class BibleSettingsTabStackTest {
         val dir = bibleFolder("kjv.spb" to "King James", "syn.spb" to "Synodal")
         val harness = showTab(stackOf(dir, "kjv.spb", "syn.spb"))
 
-        // Likewise the last row has no "down", so this is the first row's.
-        onNodeWithContentDescription("Move translation down").performClick()
+        // The first row's "down"; the last row's is disabled.
+        onAllNodesWithContentDescription("Move translation down")[0].performClick()
         waitForIdle()
 
         assertEquals(listOf("syn.spb", "kjv.spb"), files(harness))

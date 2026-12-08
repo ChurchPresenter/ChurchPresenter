@@ -127,21 +127,6 @@ internal fun ColumnScope.SwitchBlock(
     }
 }
 
-/** A small label over a field, with an optional faint note after it. */
-@Composable
-internal fun FieldLabel(text: String, note: String = "") {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(text, style = AppTheme.typography.captionStrong, color = AppTheme.colors.onSurfaceVariant)
-        if (note.isNotEmpty()) {
-            Text(
-                "· $note",
-                style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant.copy(alpha = FAINT_ALPHA),
-            )
-        }
-    }
-}
-
 /**
  * Two keys joined into one: [first] and, after a hairline, [second] -- "Go Live | + Key". [secondName]
  * is what a screen reader calls the second, whose own label is only its half of the phrase.
@@ -231,5 +216,4 @@ internal fun CardTab(
     }
 }
 
-private const val FAINT_ALPHA = 0.7f
 private const val COUNT_ALPHA = 0.18f

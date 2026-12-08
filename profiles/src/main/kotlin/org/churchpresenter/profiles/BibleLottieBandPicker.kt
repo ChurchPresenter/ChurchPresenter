@@ -15,7 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_lottie_gen_window_title
 import org.churchpresenter.strings.generated.resources.bible_font
@@ -24,11 +24,9 @@ import org.churchpresenter.strings.generated.resources.lower_third_animation_fil
 import org.churchpresenter.strings.generated.resources.lower_third_animation_generate
 import org.churchpresenter.strings.generated.resources.lower_third_animation_none
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.lottiegen.band.BandColorField
 import org.churchpresenter.lottiegen.band.BandContentKind
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.band.BibleLottieGenApp
@@ -151,7 +149,7 @@ internal fun BibleLottieGeneratorWindow(
     val imageFilter = stringResource(Res.string.image_files_filter)
     val fonts = rememberSystemFonts()
     val fontLabel = stringResource(Res.string.bible_font)
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onClose,
         state = dialogState,
         title = stringResource(Res.string.bible_lottie_gen_window_title),
@@ -173,16 +171,10 @@ internal fun BibleLottieGeneratorWindow(
                         selectDirectory = false,
                     )?.toFile()
                 },
-                colorField = hostColorField,
                 fontPicker = hostFontPicker(fonts, fontLabel),
             )
         }
     }
-}
-
-/** The app's colour field, lent to the generator: a click anywhere on it opens the app's Choose Color dialog. */
-internal val hostColorField: BandColorField = { label, color, onColorChange, modifier ->
-    ColorPickerField(color = color, onColorChange = onColorChange, modifier = modifier, label = label)
 }
 
 /** The app's font picker, lent to the generator: the machine's [fonts], each shown in its own face. */

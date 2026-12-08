@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ThemeMode
@@ -139,7 +139,7 @@ internal fun CalendarDialog(
     val isDark = AppTheme.colors.background.luminance() < DARK_LUMINANCE
     val mainWindowState = LocalMainWindowState.current
     val state = rememberCenteredDialogState(mainWindowState, width, INITIAL_HEIGHT)
-    DialogWindow(onCloseRequest = onDismiss, state = state, title = title, resizable = false) {
+    OwnedDialogWindow(onCloseRequest = onDismiss, state = state, title = title, resizable = false) {
         val density = LocalDensity.current
         AppWindowRoot(theme = if (isDark) ThemeMode.DARK else ThemeMode.LIGHT) {
             Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surfaceContainer) {

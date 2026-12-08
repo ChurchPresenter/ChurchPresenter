@@ -1,27 +1,21 @@
 package org.churchpresenter.lottiegen.band.ui
 
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.band.BandTextAlign
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.band.ReferencePlacement
 import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.ui.Strings
-import org.churchpresenter.lottiegen.ui.components.raisedKey
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.AppTheme
 
 private const val PERCENT = 100
 private const val MIN_REFERENCE_FRACTION = 0.1f
@@ -62,7 +56,13 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
     Hairline()
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Caption(Strings.bandTextArea, Modifier.weight(1f))
-        LinkToggle(viewModel.linkTextArea) { viewModel.linkTextArea = it }
+        // Linked, one margin slider moves all four.
+        FilterChip(
+            label = Strings.bandTextAreaLink,
+            selected = viewModel.linkTextArea,
+            onSelectedChange = { viewModel.linkTextArea = it },
+            size = ChipSize.Small,
+        )
     }
     // Room off each edge, or given back when negative, as far as the band's edge: all the way
     // down on both sides is the band's full width. Half the canvas either way keeps a slot.
@@ -115,24 +115,4 @@ internal fun <T : Enum<T>> EnumDropdown(
         modifier = modifier,
         label = label,
     )
-}
-
-/** The small pill that makes one margin slider move all four. */
-@Composable
-private fun LinkToggle(linked: Boolean, onChange: (Boolean) -> Unit) {
-    // A raised key, lit in the accent while linked -- the app's toggle key.
-    val palette = elevationPalette()
-    val fill = if (linked) palette.accent else palette.key
-    Box(
-        modifier = Modifier
-            .height(20.dp)
-            .raisedKey(FIELD_SHAPE, fill) { onChange(!linked) }
-            .padding(horizontal = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            Strings.bandTextAreaLink, fontSize = AppTheme.typography.overline.fontSize, fontWeight = FontWeight.Bold,
-            color = fill.ink,
-        )
-    }
 }

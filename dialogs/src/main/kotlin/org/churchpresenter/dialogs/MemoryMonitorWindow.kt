@@ -102,6 +102,8 @@ fun MemoryMonitorWindow(
     isVisible: Boolean,
     theme: ThemeMode,
     onClose: () -> Unit,
+    /** Goes up each time the window is asked for, so an open one comes to the front. */
+    raiseKey: Int = 0,
     /** The window it opens in -- see [ToolWindowFrame]. */
     frame: ToolWindowFrame = appToolWindowFrame,
 ) {
@@ -114,6 +116,7 @@ fun MemoryMonitorWindow(
             // `DialogSizes.kt`, which records why it is 500dp and not the 440dp that shipped clipped.
             size = DpSize(MEMORY_MONITOR_WINDOW_WIDTH, MEMORY_MONITOR_WINDOW_HEIGHT),
             onClose = onClose,
+            raiseKey = raiseKey,
         ),
     ) {
         AppWindowRoot(theme = theme) {

@@ -3,15 +3,16 @@ package org.churchpresenter.lowerthird
 import org.churchpresenter.atem.AtemState
 import org.churchpresenter.atem.formatAtemFps
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.KeyboardOptions
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.runtime.Composable
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 import androidx.compose.ui.Modifier
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.input.KeyboardType
 
 /** The switcher's video mode and frame rate, and how much clip memory it holds, in one line. */
 internal fun describeAtemState(state: AtemState): String = buildString {
@@ -30,10 +31,13 @@ internal fun describeAtemState(state: AtemState): String = buildString {
     }
 }
 
+/** The highest slot, M/E or keyer number the field takes before the switcher has been detected. */
+private const val UNDETECTED_SLOT_MAX = 99
+
 /**
  * A slot, M/E or keyer number. Stored 0-based (protocol) but displayed 1-based like ATEM Software
- * Control; once the switcher has been [detected] to have that many, the label gives the range and a
- * number outside it shows as an error. [onSlot] receives the 0-based value.
+ * Control; once the switcher has been [detected] to have that many, the label gives the range and
+ * the field keeps to it. [onSlot] receives the 0-based value.
  */
 @Composable
 internal fun AtemSlotField(
@@ -43,32 +47,35 @@ internal fun AtemSlotField(
     modifier: Modifier = Modifier,
     onSlot: (Int) -> Unit,
 ) {
-    var text by remember(slot) { mutableStateOf((slot + 1).toString()) }
-    TextField(
-        value = text,
-        onValueChange = { v ->
-            text = v
-            v.toIntOrNull()?.let { onSlot((it - 1).coerceAtLeast(0)) }
-        },
-        label = if (detected > 0) "$baseLabel (1–$detected)" else baseLabel,
+    val label = if (detected > 0) "$baseLabel (1–$detected)" else baseLabel
+    AtemNumberField(
+        value = slot + 1,
+        label = label,
+        range = NumberRange(1.0, (if (detected > 0) detected else UNDETECTED_SLOT_MAX).toDouble()),
         modifier = modifier,
-        invalid = detected > 0 && text.toIntOrNull()?.let { it !in 1..detected } != false,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-    )
+        name = baseLabel,
+    ) { onSlot((it - 1).coerceAtLeast(0)) }
 }
 
-/** A whole-number setting, saved whenever its text parses. */
+/** A whole-number setting over [range], its arrows named after [name] (the [label] by default). */
 @Composable
-internal fun AtemNumberField(value: Int, label: String, modifier: Modifier = Modifier, onValue: (Int) -> Unit) {
-    var text by remember(value) { mutableStateOf(value.toString()) }
-    TextField(
-        value = text,
-        onValueChange = { v ->
-            text = v
-            v.toIntOrNull()?.let(onValue)
-        },
+internal fun AtemNumberField(
+    value: Int,
+    label: String,
+    range: NumberRange,
+    modifier: Modifier = Modifier,
+    name: String = label,
+    onValue: (Int) -> Unit,
+) {
+    NumberField(
+        value = value.toDouble(),
+        onValueChange = { onValue(it.roundToInt()) },
         label = label,
+        range = range,
+        actions = NumberFieldActions(
+            increase = stringResource(Res.string.timer_step_increase, name),
+            decrease = stringResource(Res.string.timer_step_decrease, name),
+        ),
         modifier = modifier,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     )
 }

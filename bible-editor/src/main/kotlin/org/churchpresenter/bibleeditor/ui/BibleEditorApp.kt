@@ -28,6 +28,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import org.churchpresenter.bibleeditor.BibleEditorState
+import org.churchpresenter.bibleeditor.pickPreferred
 import org.churchpresenter.bibleeditor.chapterRows
 import org.churchpresenter.bibleeditor.openMissing
 import org.churchpresenter.strings.generated.resources.Res
@@ -73,6 +74,12 @@ fun BibleEditorApp(
         BibleEditorState(bibleFolder, preferred, BibleEditsStore(dataFolder), scope, io, onSaved, clock)
     }
     LaunchedEffect(state) { state.start() }
+    val wanted = preferred.firstOrNull()
+    LaunchedEffect(wanted, state.loadingShelf) {
+        if (wanted != null && !state.loadingShelf) {
+            pickPreferred(listOf(wanted), state.shelf)?.let { state.selectBible(it) }
+        }
+    }
     var now by remember { mutableLongStateOf(clock()) }
     LaunchedEffect(tickClock) {
         while (tickClock) {

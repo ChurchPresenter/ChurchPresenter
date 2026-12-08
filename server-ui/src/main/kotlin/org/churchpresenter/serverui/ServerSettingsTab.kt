@@ -2,6 +2,11 @@ package org.churchpresenter.serverui
 
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,7 +50,7 @@ import org.churchpresenter.server.updateDisplayHost
 import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updateMaxMediaUploadMb
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.serverPortOrNull
+import org.churchpresenter.settings.SERVER_PORTS
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
@@ -73,7 +78,6 @@ import org.churchpresenter.strings.generated.resources.server_host_hint
 import org.churchpresenter.strings.generated.resources.server_host_label
 import org.churchpresenter.strings.generated.resources.server_host_note
 import org.churchpresenter.strings.generated.resources.server_port
-import org.churchpresenter.strings.generated.resources.server_port_hint
 import org.churchpresenter.strings.generated.resources.server_port_note
 import org.churchpresenter.strings.generated.resources.server_restart
 import org.churchpresenter.strings.generated.resources.server_running
@@ -205,9 +209,6 @@ private fun ServerCard(
     serverUrl: String,
     copyText: (String) -> Unit,
 ) {
-    var portText by remember(settings.serverSettings.port) {
-        mutableStateOf(settings.serverSettings.port.toString())
-    }
     var hostText by remember(settings.serverSettings.serverHost) {
         mutableStateOf(settings.serverSettings.serverHost)
     }
@@ -215,7 +216,7 @@ private fun ServerCard(
         mutableStateOf(settings.serverSettings.apiKey)
     }
     val onEnable: (Boolean) -> Unit = { enable ->
-        val port = serverPortOrNull(portText) ?: Constants.SERVER_DEFAULT_PORT
+        val port = settings.serverSettings.port
         // Off the event thread: a stop waits on Netty for over a second. The switch and the status
         // pill follow isRunning when the request has run.
         if (enable) {
@@ -263,18 +264,12 @@ private fun ServerCard(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ServerPortField(
-                    portText = portText,
+                    port = settings.serverSettings.port,
                     isRunning = isRunning,
-                    onPortText = { v ->
-                        portText = v
-                        serverPortOrNull(v)?.let { port ->
-                            onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(port = port)) }
-                        }
+                    onPort = { port ->
+                        onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(port = port)) }
                     },
-                    onRestart = {
-                        val port = serverPortOrNull(portText) ?: Constants.SERVER_DEFAULT_PORT
-                        companionServer.requestRestart(port, hostText.trim())
-                    },
+                    onRestart = { companionServer.requestRestart(settings.serverSettings.port, hostText.trim()) },
                 )
                 ServerHostField(
                     hostText = hostText,
@@ -307,29 +302,32 @@ private fun ServerCard(
 
 @Composable
 private fun ServerPortField(
-    portText: String,
+    port: Int,
     isRunning: Boolean,
-    onPortText: (String) -> Unit,
+    onPort: (Int) -> Unit,
     onRestart: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        FieldLabel(stringResource(Res.string.server_port))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            TextField(
-                value = portText,
-                onValueChange = { v -> if (v.length <= PORT_DIGITS && v.all(Char::isDigit)) onPortText(v) },
-                modifier = Modifier.width(88.dp),
-                enabled = !isRunning,
-                placeholder = stringResource(Res.string.server_port_hint),
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val portLabel = stringResource(Res.string.server_port)
+        NumberField(
+            value = port.toDouble(),
+            onValueChange = { onPort(it.roundToInt()) },
+            label = portLabel,
+            range = NumberRange(SERVER_PORTS.first.toDouble(), SERVER_PORTS.last.toDouble()),
+            actions = NumberFieldActions(
+                increase = stringResource(Res.string.timer_step_increase, portLabel),
+                decrease = stringResource(Res.string.timer_step_decrease, portLabel),
+            ),
+            modifier = Modifier.width(110.dp),
+            enabled = !isRunning,
+        )
+        if (isRunning) {
+            TooltipIconButton(
+                painter = rememberVectorPainter(Icons.Outlined.Refresh),
+                text = stringResource(Res.string.server_restart),
+                onClick = onRestart,
+                size = FlatIconButtonSize.Row,
             )
-            if (isRunning) {
-                TooltipIconButton(
-                    painter = rememberVectorPainter(Icons.Outlined.Refresh),
-                    text = stringResource(Res.string.server_restart),
-                    onClick = onRestart,
-                    size = FlatIconButtonSize.Row,
-                )
-            }
         }
     }
 }
@@ -342,12 +340,12 @@ private fun ServerHostField(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        FieldLabel(stringResource(Res.string.server_host_label))
         TextField(
             value = hostText,
             onValueChange = onHostText,
             modifier = Modifier.fillMaxWidth(),
             enabled = !isRunning,
+            label = stringResource(Res.string.server_host_label),
             placeholder = stringResource(Res.string.server_host_hint),
         )
         // Under the field, not beside its label: a note that wraps there pushes the field below the Port one.
@@ -444,27 +442,25 @@ private fun ColumnScope.FileUploadSection(
             onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(fileUploadEnabled = enabled)) }
         },
     ) {
-        var maxMbText by remember(settings.serverSettings.maxMediaUploadMb) {
-            mutableStateOf(settings.serverSettings.maxMediaUploadMb.toString())
-        }
+        val maxMb = settings.serverSettings.maxMediaUploadMb
+        val maxMbLabel = stringResource(Res.string.max_media_upload_label)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DimText(stringResource(Res.string.max_media_upload_label))
-            TextField(
-                value = maxMbText,
+            NumberField(
+                value = maxMb.toDouble(),
                 onValueChange = { v ->
-                    if (v.length <= PORT_DIGITS && v.all(Char::isDigit)) {
-                        maxMbText = v
-                        v.toIntOrNull()?.takeIf { it > 0 }?.let { mb ->
-                            onSettingsChange { s ->
-                                s.copy(serverSettings = s.serverSettings.copy(maxMediaUploadMb = mb))
-                            }
-                        }
+                    onSettingsChange { s ->
+                        s.copy(serverSettings = s.serverSettings.copy(maxMediaUploadMb = v.roundToInt()))
                     }
                 },
-                modifier = Modifier.width(88.dp),
-                placeholder = Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(),
+                label = maxMbLabel,
+                range = MAX_UPLOAD_MB_RANGE,
+                actions = NumberFieldActions(
+                    increase = stringResource(Res.string.timer_step_increase, maxMbLabel),
+                    decrease = stringResource(Res.string.timer_step_decrease, maxMbLabel),
+                ),
+                modifier = Modifier.width(200.dp),
             )
-            val minutes = hdVideoMinutes(maxMbText.toIntOrNull() ?: 0)
+            val minutes = hdVideoMinutes(maxMb)
             DimText(
                 if (minutes < 1) {
                     stringResource(Res.string.max_media_upload_under_minute)
@@ -495,7 +491,7 @@ private fun FieldHeightKey(text: String, onClick: () -> Unit) {
 /** About how many minutes of HD video [mb] megabytes hold, at roughly 140 MB a minute. */
 internal fun hdVideoMinutes(mb: Int): Int = (mb / MB_PER_HD_MINUTE).roundToInt()
 
-private const val PORT_DIGITS = 5
+private val MAX_UPLOAD_MB_RANGE = NumberRange(1.0, 99999.0, step = 100.0)
 
 private const val MB_PER_HD_MINUTE = 140.0
 private val TWO_COLUMNS_FROM = 1100.dp

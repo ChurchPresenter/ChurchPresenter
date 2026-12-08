@@ -164,10 +164,8 @@ class BackgroundSettingsTabLabelsTest {
         }
         backgroundTab(settings) { _ ->
             openSurface(Surface.BIBLE_LOWER_THIRD)
-            onAllNodesWithText("TOP COLOR:").assertCountEquals(1)
-            onAllNodesWithText("BOTTOM COLOR:").assertCountEquals(1)
-            onAllNodesWithText("TOP OPACITY").assertCountEquals(1)
-            onAllNodesWithText("BOTTOM OPACITY").assertCountEquals(1)
+            onAllNodesWithText("TOP").assertCountEquals(1)
+            onAllNodesWithText("BOTTOM").assertCountEquals(1)
             onAllNodesWithText("TRANSITION POSITION").assertCountEquals(1)
             onAllNodesWithText("80%").assertCountEquals(1)
             onAllNodesWithText("50%").assertCountEquals(1)

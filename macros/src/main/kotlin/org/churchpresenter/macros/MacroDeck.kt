@@ -1,5 +1,9 @@
 package org.churchpresenter.macros
 
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -12,13 +16,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
-import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -255,9 +257,14 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
 private fun BuilderKey(onClick: () -> Unit) {
     val builder = stringResource(Res.string.macros_deck_open_builder)
     Tooltip(text = builder) {
-        SmallKey(onClick = onClick, height = 28.dp, description = builder, modifier = Modifier.width(28.dp)) {
-            Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
-        }
+        IconButton(
+            icon = Icons.Outlined.Edit,
+            contentDescription = builder,
+            onClick = onClick,
+            size = IconButtonSize.Small,
+            hierarchy = ButtonHierarchy.Primary,
+            intent = ButtonIntent.Subtle,
+        )
     }
 }
 

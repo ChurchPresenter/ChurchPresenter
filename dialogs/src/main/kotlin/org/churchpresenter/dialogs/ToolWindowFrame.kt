@@ -1,14 +1,16 @@
 package org.churchpresenter.dialogs
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.WindowPlacement
-import androidx.compose.ui.window.rememberWindowState
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_app_icon
 import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
+import org.churchpresenter.sharedui.utils.usableScreenArea
 
 /**
  * The window a tool asks for: its title, its opening size, and what closing it does. A [maximized]
@@ -19,6 +21,8 @@ data class ToolWindowSpec(
     val size: DpSize,
     val onClose: () -> Unit,
     val maximized: Boolean = false,
+    /** The window comes to the front whenever this changes, and when it first opens. */
+    val raiseKey: Any? = null,
 )
 
 /**
@@ -27,15 +31,19 @@ data class ToolWindowSpec(
  */
 typealias ToolWindowFrame = @Composable (spec: ToolWindowSpec, content: @Composable () -> Unit) -> Unit
 
-/** The app's tool windows: real windows with the app icon. */
+/** The app's tool windows: real windows with the app icon, owned by the main window -- see [OwnedDialogWindow]. */
 val appToolWindowFrame: ToolWindowFrame = { spec, content ->
-    Window(
+    val area = if (spec.maximized) usableScreenArea(null) else null
+    val size = uiScaledWindowSize(spec.size.width, spec.size.height)
+    val state = rememberDialogState(
+        position = area?.let { WindowPosition(it.x, it.y) } ?: WindowPosition(Alignment.Center),
+        size = area?.let { DpSize(it.width, it.height) } ?: size,
+    )
+    OwnedDialogWindow(
         onCloseRequest = spec.onClose,
+        state = state,
         title = spec.title,
         icon = painterResource(IconRes.drawable.ic_app_icon),
-        state = rememberWindowState(
-            placement = if (spec.maximized) WindowPlacement.Maximized else WindowPlacement.Floating,
-            size = uiScaledWindowSize(spec.size.width, spec.size.height),
-        ),
+        raiseKey = spec.raiseKey,
     ) { content() }
 }

@@ -1190,7 +1190,6 @@
     <string name="server_running">Igång</string>
     <string name="server_stopped">Stoppad</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Ändra porten innan du startar servern.</string>
     <string name="api_key_protection">Skydd med API-nyckel</string>
     <string name="browser_source_note_in_server_settings">Enskilda Browser Source-utgångar (i projektionsinställningarna) kan var för sig kräva den här nyckeln.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">Renderingsupplösning</string>
     <string name="atem_render_width">Bredd</string>
     <string name="atem_render_height">Höjd</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 eller 60</string>
     <string name="atem_capacity_equal">Klippkapacitet: %1$d bankar, var och en upp till %2$d bildrutor (≈%3$s s) vid %4$s fps</string>
     <string name="atem_capacity_mixed">Klippkapacitet: %1$d bankar, upp till %2$s bildrutor vid %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d bildrutor är inte tilldelade</string>

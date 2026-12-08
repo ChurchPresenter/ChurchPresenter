@@ -1189,7 +1189,6 @@
     <string name="server_running">กำลังทำงาน</string>
     <string name="server_stopped">หยุดแล้ว</string>
     <string name="server_port">พอร์ต</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">เปลี่ยนพอร์ตก่อนเริ่มเซิร์ฟเวอร์</string>
     <string name="api_key_protection">การป้องกันด้วยคีย์ API</string>
     <string name="browser_source_note_in_server_settings">แต่ละช่องสัญญาณ Browser Source (การตั้งค่าการฉายภาพ) สามารถกำหนดให้ต้องใช้คีย์นี้แยกกันได้</string>
@@ -1926,7 +1925,6 @@
     <string name="atem_render_resolution">ความละเอียดการเรนเดอร์</string>
     <string name="atem_render_width">ความกว้าง</string>
     <string name="atem_render_height">ความสูง</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 หรือ 60</string>
     <string name="atem_capacity_equal">ความจุคลิป: %1$d ชุด แต่ละชุดได้ถึง %2$d เฟรม (≈%3$s วิ) ที่ %4$s fps</string>
     <string name="atem_capacity_mixed">ความจุคลิป: %1$d ชุด ได้ถึง %2$s เฟรม ที่ %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d เฟรมยังไม่ได้จัดสรร</string>

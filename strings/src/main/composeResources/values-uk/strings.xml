@@ -742,7 +742,6 @@
     <string name="screen_number">Екран %1$d</string>
     <string name="server_description">Дозволяє мобільним пристроям та віддаленим клієнтам отримувати дані пісень і Біблії з цієї програми.</string>
     <string name="server_port">Порт</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Змініть порт перед запуском сервера.</string>
     <string name="server_restart">Перезапустити</string>
     <string name="server_running">Запущено</string>
@@ -1685,7 +1684,6 @@
     <string name="atem_render_resolution">Роздільна здатність рендерингу</string>
     <string name="atem_render_width">Ширина</string>
     <string name="atem_render_height">Висота</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 або 60</string>
     <string name="atem_send_to_atem">Надіслати на ATEM</string>
     <string name="atem_upload_mode">Режим завантаження</string>
     <string name="atem_mode_still">Нерухоме зображення (один кадр)</string>

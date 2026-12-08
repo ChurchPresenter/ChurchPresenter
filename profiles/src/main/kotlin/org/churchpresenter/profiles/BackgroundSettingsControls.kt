@@ -7,6 +7,9 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.sharedui.composables.HexColorField
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Slider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,7 +27,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,10 +35,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_required
@@ -45,20 +45,16 @@ import org.churchpresenter.strings.generated.resources.background_image_file
 import org.churchpresenter.strings.generated.resources.customize_background_opacity
 import org.churchpresenter.strings.generated.resources.customize_background_type
 import org.churchpresenter.strings.generated.resources.background_video_file
-import org.churchpresenter.strings.generated.resources.gradient_bottom_color
-import org.churchpresenter.strings.generated.resources.gradient_bottom_opacity
+import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.gradient_position
-import org.churchpresenter.strings.generated.resources.gradient_top_color
-import org.churchpresenter.strings.generated.resources.gradient_top_opacity
+import org.churchpresenter.strings.generated.resources.top
 import org.churchpresenter.strings.generated.resources.media_vlc_required
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
 import org.churchpresenter.strings.generated.resources.song_background_look
 import org.churchpresenter.strings.generated.resources.unit_px
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.sharedui.composables.RecentColors
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
@@ -291,14 +287,31 @@ private fun BackgroundColorSection(config: BackgroundConfig, onConfigChange: (Ba
 
 /** A captioned color field over the six one-click solids — the band's, and the wash's above it. */
 @Composable
-internal fun BackgroundColorPicker(caption: String, color: String, onColorChange: (String) -> Unit) {
+internal fun BackgroundColorPicker(
+    caption: String,
+    color: String,
+    onColorChange: (String) -> Unit,
+    opacity: Float? = null,
+    onColorAndOpacityChange: (String, Float) -> Unit = { hex, _ -> onColorChange(hex) },
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         PanelCaption(caption)
-        ColorPickerField(
-            color = color,
-            onColorChange = onColorChange,
-            modifier = Modifier.width(COLOR_FIELD_WIDTH)
-        )
+        if (opacity == null) {
+            HexColorField(
+                label = "",
+                color = color,
+                onColorChange = onColorChange,
+                modifier = Modifier.width(COLOR_FIELD_WIDTH)
+            )
+        } else {
+            OpacityColorField(
+                label = "",
+                color = color,
+                opacity = opacity,
+                onChange = onColorAndOpacityChange,
+                modifier = Modifier.width(COLOR_FIELD_WIDTH),
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
             backgroundSwatches(RecentColors.colors).forEach { hex ->
                 val selected = color.equals(hex, ignoreCase = true)
@@ -326,31 +339,25 @@ internal fun BackgroundColorPicker(caption: String, color: String, onColorChange
 private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: (BackgroundConfig) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ColorPickerField(
-                label = stringResource(Res.string.gradient_top_color),
+            OpacityColorField(
+                label = stringResource(Res.string.top),
                 color = config.gradientTopColor,
-                onColorChange = { onConfigChange(config.copy(gradientTopColor = it)) },
+                opacity = config.gradientTopOpacity,
+                onChange = { hex, alpha ->
+                    onConfigChange(config.copy(gradientTopColor = hex, gradientTopOpacity = alpha))
+                },
                 modifier = Modifier.weight(1f)
             )
-            ColorPickerField(
-                label = stringResource(Res.string.gradient_bottom_color),
+            OpacityColorField(
+                label = stringResource(Res.string.bottom),
                 color = config.gradientBottomColor,
-                onColorChange = { onConfigChange(config.copy(gradientBottomColor = it)) },
+                opacity = config.gradientBottomOpacity,
+                onChange = { hex, alpha ->
+                    onConfigChange(config.copy(gradientBottomColor = hex, gradientBottomOpacity = alpha))
+                },
                 modifier = Modifier.weight(1f)
             )
         }
-        CaptionedSlider(
-            caption = stringResource(Res.string.gradient_top_opacity),
-            readout = percentReadout(config.gradientTopOpacity),
-            value = config.gradientTopOpacity,
-            onValueChange = { onConfigChange(config.copy(gradientTopOpacity = it)) }
-        )
-        CaptionedSlider(
-            caption = stringResource(Res.string.gradient_bottom_opacity),
-            readout = percentReadout(config.gradientBottomOpacity),
-            value = config.gradientBottomOpacity,
-            onValueChange = { onConfigChange(config.copy(gradientBottomOpacity = it)) }
-        )
         CaptionedSlider(
             caption = stringResource(Res.string.gradient_position),
             readout = percentReadout(config.gradientPosition),
@@ -406,7 +413,7 @@ private fun BackgroundLookSliders(config: BackgroundConfig, onConfigChange: (Bac
     }
 }
 
-/** A caption, its readout, and the track between them — the shape every slider here takes. */
+/** A caption over a kit slider that shows its readout at the end — the shape every slider here takes. */
 @Composable
 internal fun CaptionedSlider(
     caption: String,
@@ -415,24 +422,18 @@ internal fun CaptionedSlider(
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f
 ) {
+    val start = valueRange.start.toDouble()
+    val end = valueRange.endInclusive.toDouble()
+    val step = if (end - start <= 1.0) FRACTION_STEP else 1.0
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            PanelCaption(caption, Modifier.weight(1f))
-            Text(
-                text = readout,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.primary
-            )
-        }
-        SlimSlider(
-            value = value,
-            onValueChange = onValueChange,
-            valueRange = valueRange,
-            modifier = Modifier.fillMaxWidth()
+        PanelCaption(caption)
+        Slider(
+            value = value.toDouble(),
+            onValueChange = { onValueChange(it.toFloat()) },
+            contentDescription = caption,
+            modifier = Modifier.fillMaxWidth(),
+            range = NumberRange(start, end, step, decimals = if (step < 1.0) 2 else 0),
+            valueText = readout,
         )
     }
 }
@@ -450,5 +451,6 @@ private val ADJUSTABLE_TYPES = setOf(
 /** Dim is a percentage, like every other percentage in this tab. */
 private const val BACKGROUND_DIM_MAX = 100
 private const val PERCENT = 100f
-private val COLOR_FIELD_WIDTH = 150.dp
+private const val FRACTION_STEP = 0.01
+private val COLOR_FIELD_WIDTH = 160.dp
 private val SWATCH_HEIGHT = 22.dp

@@ -146,8 +146,9 @@ class StockMediaBrowserContentTest {
     }
 
     @Test
-    fun `typing an api key reveals the search box`() = dialog { _, _ ->
+    fun `an api key confirmed with Save reveals the search box`() = dialog { _, _ ->
         onAllNodes(hasSetTextAction())[0].performTextInput("a-key")
+        onNodeWithText("Save").performClick()
         waitForIdle()
 
         onNodeWithText("Search for photos…").assertExists()

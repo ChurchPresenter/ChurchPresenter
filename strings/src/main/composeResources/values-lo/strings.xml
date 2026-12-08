@@ -1189,7 +1189,6 @@
     <string name="server_running">ກຳລັງເຮັດວຽກ</string>
     <string name="server_stopped">ຢຸດແລ້ວ</string>
     <string name="server_port">ພອດ</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">ປ່ຽນພອດກ່ອນເລີ່ມເຊີບເວີ.</string>
     <string name="api_key_protection">ການປ້ອງກັນດ້ວຍ API ຄີ</string>
     <string name="browser_source_note_in_server_settings">ແຕ່ລະຊ່ອງອອກ Browser Source (ການຕັ້ງຄ່າການສາຍພາບ) ສາມາດຮຽກຮ້ອງຄີນີ້ແຍກຕ່າງຫາກ.</string>
@@ -1926,7 +1925,6 @@
     <string name="atem_render_resolution">ຄວາມລະອຽດການເຣັນເດີ</string>
     <string name="atem_render_width">ຄວາມກວ້າງ</string>
     <string name="atem_render_height">ຄວາມສູງ</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 ຫຼື 60</string>
     <string name="atem_capacity_equal">ຄວາມຈຸຄລິບ: %1$d ຊຸດ, ແຕ່ລະຊຸດເຖິງ %2$d ເຟຣມ (≈%3$s ວິ) ທີ່ %4$s fps</string>
     <string name="atem_capacity_mixed">ຄວາມຈຸຄລິບ: %1$d ຊຸດ, ເຖິງ %2$s ເຟຣມ ທີ່ %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d ເຟຣມຍັງບໍ່ໄດ້ຈັດສັນ</string>
