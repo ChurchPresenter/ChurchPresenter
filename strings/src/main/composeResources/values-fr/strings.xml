@@ -5477,4 +5477,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANEVAS</string>
     <string name="macro_group_outputs">SORTIES</string>
     <string name="macro_group_lower_third">BANDEAU INFÉRIEUR</string>
+    <string name="bible_italic_brackets">Mettre en italique les mots entre [crochets]</string>
 </resources>

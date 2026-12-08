@@ -5450,4 +5450,5 @@
     <string name="macro_group_web_canvas">WWW I PŁÓTNO</string>
     <string name="macro_group_outputs">WYJŚCIA</string>
     <string name="macro_group_lower_third">DOLNA TERCJA</string>
+    <string name="bible_italic_brackets">Kursywa dla słów w [nawiasach kwadratowych]</string>
 </resources>

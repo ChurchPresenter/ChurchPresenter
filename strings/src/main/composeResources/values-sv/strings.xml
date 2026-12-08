@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">WEBB &amp; CANVAS</string>
     <string name="macro_group_outputs">UTGÅNGAR</string>
     <string name="macro_group_lower_third">NAMNSKYLT</string>
+    <string name="bible_italic_brackets">Visa ord inom [hakparentes] i kursiv</string>
 </resources>

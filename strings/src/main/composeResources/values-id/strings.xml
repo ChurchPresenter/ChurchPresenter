@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">WEB &amp; KANVAS</string>
     <string name="macro_group_outputs">OUTPUT</string>
     <string name="macro_group_lower_third">LOWER THIRD</string>
+    <string name="bible_italic_brackets">Miringkan kata dalam [kurung siku]</string>
 </resources>

@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">वेब और कैनवास</string>
     <string name="macro_group_outputs">आउटपुट</string>
     <string name="macro_group_lower_third">लोअर थर्ड</string>
+    <string name="bible_italic_brackets">[कोष्ठक] में लिखे शब्दों को तिरछा करें</string>
 </resources>

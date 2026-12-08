@@ -5497,4 +5497,5 @@
     <string name="macro_group_web_canvas">الويب و اللوحة</string>
     <string name="macro_group_outputs">المخرجات</string>
     <string name="macro_group_lower_third">الثلث السفلي</string>
+    <string name="bible_italic_brackets">اجعل الكلمات بين [الأقواس] مائلة</string>
 </resources>

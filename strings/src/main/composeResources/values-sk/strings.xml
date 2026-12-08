@@ -5480,4 +5480,5 @@
     <string name="macro_group_web_canvas">WEB A CANVAS</string>
     <string name="macro_group_outputs">VÝSTUPY</string>
     <string name="macro_group_lower_third">DOLNÁ TRETINA</string>
+    <string name="bible_italic_brackets">Slová v [hranatých zátvorkách] kurzívou</string>
 </resources>

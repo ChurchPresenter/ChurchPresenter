@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">网页与 画布</string>
     <string name="macro_group_outputs">输出</string>
     <string name="macro_group_lower_third">字幕条</string>
+    <string name="bible_italic_brackets">将[方括号]中的词显示为斜体</string>
 </resources>

@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">Web と キャンバス</string>
     <string name="macro_group_outputs">出力</string>
     <string name="macro_group_lower_third">ローワーサード</string>
+    <string name="bible_italic_brackets">[角かっこ]内の語を斜体にする</string>
 </resources>

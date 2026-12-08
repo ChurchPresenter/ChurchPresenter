@@ -5449,4 +5449,5 @@
     <string name="macro_group_web_canvas">ВЕБ ЖӘНЕ КЕНЕП</string>
     <string name="macro_group_outputs">ШЫҒЫСТАР</string>
     <string name="macro_group_lower_third">ТӨМЕНГІ ҮШТЕН БІР</string>
+    <string name="bible_italic_brackets">[Төртбұрышты жақшадағы] сөздерді курсивпен көрсету</string>
 </resources>

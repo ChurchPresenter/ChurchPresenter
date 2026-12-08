@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">เว็บและ ผืนผ้าใบ</string>
     <string name="macro_group_outputs">เอาต์พุต</string>
     <string name="macro_group_lower_third">แถบล่าง</string>
+    <string name="bible_italic_brackets">แสดงคำใน [วงเล็บเหลี่ยม] เป็นตัวเอียง</string>
 </resources>
