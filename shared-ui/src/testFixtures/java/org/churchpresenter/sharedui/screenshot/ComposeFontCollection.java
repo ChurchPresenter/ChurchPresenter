@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.SkiaFontLoader;
 import androidx.compose.ui.text.platform.FontCache;
 import androidx.compose.ui.text.platform.PlatformFont_skikoKt;
 import org.jetbrains.skia.FontMgr;
+import org.jetbrains.skia.paragraph.FontCollection;
 
 /**
  * A Compose font resolver whose font collection asks {@code fonts} for a family before the system,
@@ -25,8 +26,9 @@ final class ComposeFontCollection {
         FontCache cache = new FontCache();
         // The collection belongs to the cache, so the resolver made over the same cache uses it.
         // The dynamic manager is the first one a Skia paragraph asks for a family.
-        new SkiaFontLoader(cache).getFontCollection().setDynamicFontManager(fonts);
-        return FontFamilyResolver_sikioKt.createFontFamilyResolver(cache);
+        SkiaFontLoader loader = new SkiaFontLoader(cache);
+        ((FontCollection) loader.getFontCollection()).setDynamicFontManager(fonts);
+        return FontFamilyResolver_sikioKt.createPlatformFontFamilyResolver(loader);
     }
 
     /** The first name Compose looks {@code family} up by here: {@code .AppleSystemUIFont} on macOS. */
