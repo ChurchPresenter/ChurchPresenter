@@ -17,7 +17,7 @@ suspend fun BibleViewModel.getChapterVerses(bookName: String, chapter: Int): Lis
     }
 }
 
-fun BibleViewModel.loadChapter(bookIndex: Int, chapter: Int) {
+fun BibleViewModel.loadChapter(bookIndex: Int, chapter: Int, landOnLastVerse: Boolean = false) {
     _primaryBible.value?.let { bible ->
         val bookCount = minOf(bible.getBookCount(), CANONICAL_BOOK_COUNT)
         if (bookCount > 0) {
@@ -33,7 +33,13 @@ fun BibleViewModel.loadChapter(bookIndex: Int, chapter: Int) {
                 }
                 _verses.value = chapterResult.verses
                 refreshFilteredLists()
-                _verseSelectionToken.value++
+                val last = chapterResult.verses.lastOrNull()
+                if (landOnLastVerse && last != null) {
+                    _selectedVerseIndex.value = chapterResult.verses.size - 1
+                    publishLandingPage(verseTextOf(last), fromBehind = true)
+                } else {
+                    _verseSelectionToken.value++
+                }
             }
         }
     }

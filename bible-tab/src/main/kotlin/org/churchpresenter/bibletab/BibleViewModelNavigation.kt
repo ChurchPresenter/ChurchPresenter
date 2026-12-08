@@ -12,7 +12,24 @@ fun BibleViewModel.navigatePreviousVerse(): Boolean {
         )
         return true
     }
-    return false
+    return navigateToEndOfPreviousChapter()
+}
+
+/** Loads the chapter before this one, across a book boundary, on its last verse. False at Genesis 1. */
+private fun BibleViewModel.navigateToEndOfPreviousChapter(): Boolean {
+    val bible = _primaryBible.value ?: return false
+    var previousBookIndex = _selectedBookIndex.value
+    var previousChapter = _selectedChapter.value - 1
+    if (previousChapter < 1) {
+        previousBookIndex -= 1
+        if (previousBookIndex < 0) return false
+        previousChapter = bible.getChapterCount(previousBookIndex)
+    }
+    _sequentialChapterAdvance = true
+    _selectedVerseIndices.clear()
+    _multiVerseEnabled.value = false
+    loadChapter(previousBookIndex, previousChapter, landOnLastVerse = true)
+    return true
 }
 
 /** Moves to the next or previous page of the live verse, when it is split and there is one to move to. */
