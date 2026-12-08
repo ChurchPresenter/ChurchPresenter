@@ -51,7 +51,7 @@
     <string name="shadow_opacity">Интенсивность (%)</string>
     <string name="hold_live">Удержать эфир</string>
     <string name="bible_split_browse_mode">Режим раздельного просмотра</string>
-    <string name="bible_split_long_verses">Разделять длинные стихи на два слайда</string>
+    <string name="bible_split_long_verses">Разделять длинные стихи на слайды</string>
     <string name="bible_split_long_verses_off">Выкл</string>
     <string name="words_suffix">слов</string>
     <string name="bible_cross_references">Перекрёстные ссылки</string>
@@ -2952,7 +2952,7 @@
     <string name="profile_ref_above">Над стихом</string>
     <string name="profile_translation_divider">Разделитель между переводами</string>
     <string name="profile_space_between_translations">Расстояние между переводами</string>
-    <string name="profile_split_words">Делить стихи длиннее этого числа слов.</string>
+    <string name="profile_split_words">Наибольшее число слов на одном слайде. Более длинные стихи делятся на несколько слайдов.</string>
     <string name="profile_group_slides">Слайды</string>
     <string name="profile_title_slide">Титульный слайд</string>
     <string name="profile_title_slide_sub">Начинает каждую песню с её названия и авторов.</string>

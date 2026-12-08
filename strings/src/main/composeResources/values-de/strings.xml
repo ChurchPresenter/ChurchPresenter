@@ -1568,7 +1568,7 @@
     <string name="dictionary_entry_count">%1$d Einträge</string>
     <string name="copy_verse">Vers kopieren</string>
     <string name="bible_split_browse_mode">Geteilter Browsemodus</string>
-    <string name="bible_split_long_verses">Lange Verse auf zwei Folien aufteilen</string>
+    <string name="bible_split_long_verses">Lange Verse auf Folien aufteilen</string>
     <string name="bible_split_long_verses_off">Aus</string>
     <string name="words_suffix">Wörter</string>
     <string name="bible_cross_references">Querverweise</string>
@@ -2948,7 +2948,7 @@
     <string name="profile_ref_above">Über dem Vers</string>
     <string name="profile_translation_divider">Trennlinie zwischen Übersetzungen</string>
     <string name="profile_space_between_translations">Abstand zwischen Übersetzungen</string>
-    <string name="profile_split_words">Verse mit mehr als dieser Anzahl Wörter teilen.</string>
+    <string name="profile_split_words">Die meisten Wörter auf einer Folie. Längere Verse werden auf mehrere Folien aufgeteilt.</string>
     <string name="profile_group_slides">Folien</string>
     <string name="profile_title_slide">Titelfolie</string>
     <string name="profile_title_slide_sub">Beginnt jedes Lied mit seinem Titel und den Urheberangaben.</string>

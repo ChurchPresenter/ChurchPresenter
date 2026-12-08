@@ -1570,7 +1570,7 @@
     <string name="dictionary_entry_count">%1$d wpisów</string>
     <string name="copy_verse">Kopiuj werset</string>
     <string name="bible_split_browse_mode">Tryb podzielonego przeglądania</string>
-    <string name="bible_split_long_verses">Dziel długie wersety na dwa slajdy</string>
+    <string name="bible_split_long_verses">Dziel długie wersety na slajdy</string>
     <string name="bible_split_long_verses_off">Wyłączone</string>
     <string name="words_suffix">słów</string>
     <string name="bible_cross_references">Odsyłacze</string>
@@ -2949,7 +2949,7 @@
     <string name="profile_ref_above">Nad wersetem</string>
     <string name="profile_translation_divider">Separator między przekładami</string>
     <string name="profile_space_between_translations">Odstęp między przekładami</string>
-    <string name="profile_split_words">Dziel wersety dłuższe niż tyle słów.</string>
+    <string name="profile_split_words">Najwięcej słów na jednym slajdzie. Dłuższe wersety są dzielone na kilka slajdów.</string>
     <string name="profile_group_slides">Slajdy</string>
     <string name="profile_title_slide">Slajd tytułowy</string>
     <string name="profile_title_slide_sub">Rozpoczyna każdą pieśń jej tytułem i autorami.</string>

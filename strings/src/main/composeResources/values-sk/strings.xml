@@ -1595,7 +1595,7 @@
     <string name="dictionary_entry_count">%1$d záznamov</string>
     <string name="copy_verse">Kopírovať verš</string>
     <string name="bible_split_browse_mode">Rozdelený režim prehliadania</string>
-    <string name="bible_split_long_verses">Rozdeliť dlhé verše na dva snímky</string>
+    <string name="bible_split_long_verses">Rozdeliť dlhé verše na snímky</string>
     <string name="bible_split_long_verses_off">Vypnuté</string>
     <string name="words_suffix">slov</string>
     <string name="bible_cross_references">Krížové odkazy</string>
@@ -2979,7 +2979,7 @@
     <string name="profile_ref_above">Nad veršom</string>
     <string name="profile_translation_divider">Oddeľovač medzi prekladmi</string>
     <string name="profile_space_between_translations">Medzera medzi prekladmi</string>
-    <string name="profile_split_words">Rozdeliť verše dlhšie ako tento počet slov.</string>
+    <string name="profile_split_words">Najviac slov na jednej snímke. Dlhšie verše sa rozdelia na viac snímok.</string>
     <string name="profile_group_slides">Snímky</string>
     <string name="profile_title_slide">Titulný snímok</string>
     <string name="profile_title_slide_sub">Začne každú pieseň jej názvom a autormi.</string>

@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Intensitet (%)</string>
     <string name="hold_live">Hold live</string>
     <string name="bible_split_browse_mode">Delt visning</string>
-    <string name="bible_split_long_verses">Del lange vers over to lysbilder</string>
+    <string name="bible_split_long_verses">Del lange vers over flere lysbilder</string>
     <string name="bible_split_long_verses_off">Av</string>
     <string name="words_suffix">ord</string>
     <string name="bible_cross_references">Kryssreferanser</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">Over verset</string>
     <string name="profile_translation_divider">Skillelinje mellom oversettelser</string>
     <string name="profile_space_between_translations">Avstand mellom oversettelser</string>
-    <string name="profile_split_words">Del vers som er lengre enn så mange ord.</string>
+    <string name="profile_split_words">Flest ord på ett lysbilde. Lengre vers deles over flere lysbilder.</string>
     <string name="profile_group_slides">Lysbilder</string>
     <string name="profile_title_slide">Tittellysbilde</string>
     <string name="profile_title_slide_sub">Åpner hver sang med tittel og kreditering.</string>

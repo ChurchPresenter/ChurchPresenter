@@ -400,7 +400,7 @@ class BibleTabScreenshotTest {
         waitForIdle()
     }
 
-    // -- A long verse shown as two halves ---------------------------------------
+    // -- A long verse shown as pages ---------------------------------------------
 
     /** 60 words, past the count that makes a verse worth splitting. */
     private val longVerse =
@@ -450,6 +450,19 @@ class BibleTabScreenshotTest {
         settings = ::splitting,
         content = longVerseFixture(),
         presenter = { showing(splitIntoPages(longVerse, 2)[1]) },
+    ) { vm ->
+        vm.selectVerse(1)
+        waitForIdle()
+    }
+
+    @Test
+    fun `the middle page of a verse split in three is live`() = shoot(
+        "split_verse_middle_page",
+        settings = { app ->
+            app.withBibleEverywhere(app.bibleSettings.copy(splitLongVerses = true, longVerseWordCount = 25))
+        },
+        content = longVerseFixture(),
+        presenter = { showing(splitIntoPages(longVerse, 3)[1]) },
     ) { vm ->
         vm.selectVerse(1)
         waitForIdle()

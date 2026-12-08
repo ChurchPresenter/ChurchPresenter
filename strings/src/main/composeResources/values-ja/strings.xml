@@ -66,7 +66,7 @@
     <string name="shadow_opacity">濃さ（%）</string>
     <string name="hold_live">ライブを保持</string>
     <string name="bible_split_browse_mode">分割ブラウズモード</string>
-    <string name="bible_split_long_verses">長い聖句を2枚のスライドに分割</string>
+    <string name="bible_split_long_verses">長い節をスライドに分割</string>
     <string name="bible_split_long_verses_off">オフ</string>
     <string name="words_suffix">単語</string>
     <string name="bible_cross_references">引照</string>
@@ -2991,7 +2991,7 @@
     <string name="profile_ref_above">節の上</string>
     <string name="profile_translation_divider">訳の間の区切り線</string>
     <string name="profile_space_between_translations">訳の間のスペース</string>
-    <string name="profile_split_words">この語数より長い節を分割します。</string>
+    <string name="profile_split_words">1枚のスライドの最大語数。これより長い節は複数のスライドに分割されます。</string>
     <string name="profile_group_slides">スライド</string>
     <string name="profile_title_slide">タイトルスライド</string>
     <string name="profile_title_slide_sub">各賛美歌をタイトルとクレジットで始めます。</string>

@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Jačina (%)</string>
     <string name="hold_live">Zadrži uživo</string>
     <string name="bible_split_browse_mode">Odvojeno pregledavanje</string>
-    <string name="bible_split_long_verses">Podijeli duge stihove na dva slajda</string>
+    <string name="bible_split_long_verses">Podijeli duge retke na slajdove</string>
     <string name="bible_split_long_verses_off">Isključeno</string>
     <string name="words_suffix">riječi</string>
     <string name="bible_cross_references">Usporedna mjesta</string>
@@ -2993,7 +2993,7 @@
     <string name="profile_ref_above">Iznad stiha</string>
     <string name="profile_translation_divider">Razdjelnik između prijevoda</string>
     <string name="profile_space_between_translations">Razmak između prijevoda</string>
-    <string name="profile_split_words">Podijeli stihove dulje od ovoliko riječi.</string>
+    <string name="profile_split_words">Najviše riječi na jednom slajdu. Duži reci dijele se na više slajdova.</string>
     <string name="profile_group_slides">Slajdovi</string>
     <string name="profile_title_slide">Naslovni slajd</string>
     <string name="profile_title_slide_sub">Otvara svaku pjesmu njezinim naslovom i zaslugama.</string>

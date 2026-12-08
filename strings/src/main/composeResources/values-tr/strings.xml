@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Yoğunluk (%)</string>
     <string name="hold_live">Yayında Tut</string>
     <string name="bible_split_browse_mode">Ayrık Gözatma Modu</string>
-    <string name="bible_split_long_verses">Uzun ayetleri iki slayta böl</string>
+    <string name="bible_split_long_verses">Uzun ayetleri slaytlara böl</string>
     <string name="bible_split_long_verses_off">Kapalı</string>
     <string name="words_suffix">kelime</string>
     <string name="bible_cross_references">Çapraz Referanslar</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">Ayetin üstünde</string>
     <string name="profile_translation_divider">Çeviriler arası ayırıcı</string>
     <string name="profile_space_between_translations">Çeviriler arası boşluk</string>
-    <string name="profile_split_words">Bu kadar kelimeden uzun ayetleri böl.</string>
+    <string name="profile_split_words">Bir slayttaki en fazla kelime sayısı. Daha uzun ayetler birden çok slayta bölünür.</string>
     <string name="profile_group_slides">Slaytlar</string>
     <string name="profile_title_slide">Başlık slaytı</string>
     <string name="profile_title_slide_sub">Her şarkıyı başlığı ve künyesiyle açar.</string>

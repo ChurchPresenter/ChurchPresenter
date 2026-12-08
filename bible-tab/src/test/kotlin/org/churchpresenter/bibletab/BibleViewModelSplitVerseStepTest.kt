@@ -10,7 +10,8 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class BibleViewModelSplitVerseStepTest {
@@ -58,30 +59,82 @@ class BibleViewModelSplitVerseStepTest {
     }
 
     @Test
-    fun `after a split verse's first half the next thing up is its second half`() {
+    fun `after a split verse's first page the next thing up is its second page`() {
         val next = vm.getNextVerses().first()
 
         assertEquals(1, next.verseNumber)
-        assertNotEquals(LONG_VERSE, next.verseText)
-        assertTrue(LONG_VERSE.endsWith(next.verseText.trim()))
+        assertEquals(splitIntoPages(LONG_VERSE, PAGES)[1], next.verseText)
     }
 
     @Test
-    fun `down steps to a split verse's second half before the next verse`() {
-        assertTrue(vm.navigateNextVerse())
-        assertEquals(0, vm.selectedVerseIndex.value, "still verse one, now its second half")
+    fun `on a split verse's last page the next thing up is the next verse`() {
+        repeat(PAGES - 1) { assertTrue(vm.navigateNextVerse()) }
+
+        assertEquals(2, vm.getNextVerses().first().verseNumber)
+    }
+
+    @Test
+    fun `down steps through every page of a split verse before the next verse`() {
+        val pages = splitIntoPages(LONG_VERSE, PAGES)
+        assertEquals(pages[0], vm.getSelectedVerses().first().verseText)
+        for (page in 1 until PAGES) {
+            assertTrue(vm.navigateNextVerse())
+            assertEquals(0, vm.selectedVerseIndex.value, "still verse one, now page ${page + 1}")
+            assertEquals(pages[page], vm.getSelectedVerses().first().verseText)
+        }
 
         assertTrue(vm.navigateNextVerse())
         assertEquals(1, vm.selectedVerseIndex.value)
     }
 
     @Test
-    fun `up from a verse lands on the previous verse's second half`() {
+    fun `up from a verse lands on the previous verse's last page and climbs through the rest`() {
+        val pages = splitIntoPages(LONG_VERSE, PAGES)
         vm.selectVerse(1)
 
         assertTrue(vm.navigatePreviousVerse())
         assertEquals(0, vm.selectedVerseIndex.value)
-        assertTrue(vm.navigatePreviousVerse(), "the first half is still above")
+        assertEquals(pages.last(), vm.getSelectedVerses().first().verseText)
+        assertTrue(vm.navigatePreviousVerse())
+        assertEquals(pages[1], vm.getSelectedVerses().first().verseText)
+        assertTrue(vm.navigatePreviousVerse())
+        assertEquals(pages[0], vm.getSelectedVerses().first().verseText)
+    }
+
+    @Test
+    fun `the verse list marks the page on screen and every break`() {
+        repeat(2) { vm.navigateNextVerse() }
+
+        val mark = assertNotNull(vm.liveVerseSplitMark(vm.getSelectedVerses().first()))
+        assertEquals(2, mark.livePage)
+        assertEquals(PAGES - 1, mark.breakOffsets.size)
+    }
+
+    @Test
+    fun `up on a chapter's first verse opens the previous chapter on its last verse`() {
+        vm.loadChapter(0, 2)
+        assertEquals(2, vm.selectedChapter.value)
+
+        assertTrue(vm.navigatePreviousVerse())
+        assertEquals(1, vm.selectedChapter.value)
+        assertEquals(2, vm.selectedVerseIndex.value)
+        assertEquals(3, vm.getSelectedVerses().first().verseNumber)
+    }
+
+    @Test
+    fun `up on a book's first chapter opens the previous book's last chapter`() {
+        vm.loadChapter(1, 1)
+
+        assertTrue(vm.navigatePreviousVerse())
+        assertEquals(0, vm.selectedBookIndex.value)
+        assertEquals(2, vm.selectedChapter.value)
+        assertEquals(0, vm.selectedVerseIndex.value)
+    }
+
+    @Test
+    fun `up at the first verse of the Bible stays put`() {
+        assertFalse(vm.navigatePreviousVerse())
+        assertEquals(1, vm.selectedChapter.value)
         assertEquals(0, vm.selectedVerseIndex.value)
     }
 
@@ -97,5 +150,6 @@ class BibleViewModelSplitVerseStepTest {
 
     private companion object {
         val LONG_VERSE = List(60) { "word$it" }.joinToString(" ")
+        const val PAGES = 3
     }
 }

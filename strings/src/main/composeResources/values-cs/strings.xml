@@ -51,7 +51,7 @@
     <string name="shadow_opacity">Intenzita (%)</string>
     <string name="hold_live">Podržet živě</string>
     <string name="bible_split_browse_mode">Režim rozděleného prohlížení</string>
-    <string name="bible_split_long_verses">Rozdělit dlouhé verše na dva snímky</string>
+    <string name="bible_split_long_verses">Rozdělit dlouhé verše na snímky</string>
     <string name="bible_split_long_verses_off">Vypnuto</string>
     <string name="words_suffix">slov</string>
     <string name="bible_cross_references">Křížové odkazy</string>
@@ -2959,7 +2959,7 @@
     <string name="profile_ref_above">Nad veršem</string>
     <string name="profile_translation_divider">Oddělovač mezi překlady</string>
     <string name="profile_space_between_translations">Mezera mezi překlady</string>
-    <string name="profile_split_words">Rozdělit verše delší než tento počet slov.</string>
+    <string name="profile_split_words">Nejvíce slov na jednom snímku. Delší verše se rozdělí na více snímků.</string>
     <string name="profile_group_slides">Snímky</string>
     <string name="profile_title_slide">Titulní snímek</string>
     <string name="profile_title_slide_sub">Každou píseň zahájí jejím názvem a autory.</string>
