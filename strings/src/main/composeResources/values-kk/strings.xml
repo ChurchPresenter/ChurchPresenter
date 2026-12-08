@@ -742,7 +742,6 @@
     <string name="screen_number">Экран %1$d</string>
     <string name="server_description">Мобильді құрылғылар мен қашықтағы клиенттерге осы қосымшадан ән мен Киелі Кітап деректерін алуға мүмкіндік береді.</string>
     <string name="server_port">Порт</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Серверді іске қоспас бұрын портты өзгертіңіз.</string>
     <string name="server_restart">Қайта іске қосу</string>
     <string name="server_running">Жұмыс істеуде</string>
@@ -1683,7 +1682,6 @@
     <string name="atem_render_resolution">Рендерлеу ажыратымдылығы</string>
     <string name="atem_render_width">Ені</string>
     <string name="atem_render_height">Биіктігі</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 немесе 60</string>
     <string name="atem_send_to_atem">ATEM-ге жіберу</string>
     <string name="atem_upload_mode">Жүктеу режимі</string>
     <string name="atem_mode_still">Тұрақты сурет (бір кадр)</string>

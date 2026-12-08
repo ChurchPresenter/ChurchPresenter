@@ -8,8 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -18,12 +17,10 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isToggleable
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
@@ -38,22 +35,18 @@ import kotlin.test.assertEquals
  * The tab is **thirteen text boxes, three switches and one button** spread over three cards, and the
  * boxes are what makes it awkward to address: eleven of them hold a bare number, several hold the
  * same number out of the box, and none carries a test tag. So every fixture here gives each box a
- * value no other box holds, and boxes are found by the caption printed above them — see
- * [atemFieldUnder]. The two boxes on the IP-address row have no caption of their own (they sit in a
- * `SettingRow` that captions the pair), so they are found by position on that row instead.
+ * value no other box holds, and number boxes are found by the name they carry, which is their
+ * caption — see [atemFieldUnder]. The two boxes on the IP-address row have no caption of their own
+ * (they sit in a `SettingRow` that captions the pair), so they are found by position on that row.
  *
  * Two conventions the tab follows that the tests lean on:
  *
  *  * **Slots, M/E, keyers and DSK are stored 0-based and shown 1-based**, matching ATEM Software
  *    Control. A box reading "5" is a stored 4. Every slot assertion checks both halves, because the
  *    off-by-one is the whole point of the conversion.
- *  * **A box keeps whatever is typed, but only what parses reaches the settings.** `remember(key)` is
- *    keyed on the stored value, so a parse that lands re-formats the box (typing `0` into a slot
- *    snaps it back to `1`, the coerced minimum) while a parse that fails leaves the typed text alone.
- *
- * The one thing a `SettingsTextField` publishes nowhere in the semantics tree is its **error state** —
- * `isError` only recolours the border. [fieldBorderColour] reads that pixel so the range checks can be
- * asserted as what an operator actually sees, following `SongSettingsTabTestSupport.renderedPixels`.
+ *  * **A number box stores what is typed while it is in range, and clamps on commit.** Typing filters
+ *    out anything that is not a digit; a number outside the box's range is held back until Enter or
+ *    focus loss clamps it into range — see [commit].
  *
  * Known gaps — what these tests do not reach, and why:
  *
@@ -118,8 +111,8 @@ internal fun atemAllDistinct(): AppSettings =
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────
 
 /**
- * `SettingsTextField` upper-cases the label it is given, so the box captions are shouted here while
- * the card titles, switch captions and hints are not.
+ * `NumberField` draws its label upper-cased, so the box captions are shouted here while the card
+ * titles, switch captions and hints are not.
  */
 internal object AtemLabel {
     const val SECTION_CONNECTION = "Blackmagic ATEM"
@@ -140,7 +133,6 @@ internal object AtemLabel {
     const val WIDTH = "WIDTH"
     const val HEIGHT = "HEIGHT"
     const val FPS = "FPS"
-    const val FPS_HINT = "25, 30, 50 or 60"
     const val STILL_SLOT = "STILL SLOT"
     const val CLIP_SLOT = "CLIP SLOT"
     const val BACKGROUND_SLOT_1 = "BACKGROUND SLOT 1"
@@ -174,38 +166,35 @@ internal fun ComposeUiTest.atemSwitches(): SemanticsNodeInteractionCollection = 
 /**
  * The box captioned [base].
  *
- * A caption grows a detected range once a Test Connection has run — "STILL SLOT" becomes
- * "STILL SLOT (1–20)" — so it is matched as the base name with or without that suffix, which also
- * keeps "KEY" from matching "KEY PRE-ROLL (MS)". The box itself is the first one below the caption
- * sharing its left edge, which is how `SettingsTextField` stacks the two.
+ * A `NumberField` names its text box after its label (as given, not upper-cased as drawn), so the
+ * box is found by that name, compared upper-cased. A caption grows a detected range once a Test
+ * Connection has run — "STILL SLOT" becomes "STILL SLOT (1–20)" — so it is matched as the base name
+ * with or without that suffix, which also keeps "KEY" from matching "KEY PRE-ROLL (MS)".
  */
 internal fun ComposeUiTest.atemFieldUnder(base: String): SemanticsNodeInteraction {
     check(hasFieldUnder(base)) { "no box captioned \"$base\" on screen" }
-    return onAllNodes(hasSetTextAction() and captionMatcher(base))[0]
+    val named = SemanticsMatcher("box named \"$base\"") { captionIn(it, base) != null }
+    return onAllNodes(hasSetTextAction() and named)[0]
 }
 
-private fun captionMatcher(base: String) = SemanticsMatcher("field caption \"$base\"") { node ->
-    node.config.getOrNull(SemanticsProperties.Text).orEmpty()
-        .any { it.text == base || it.text.startsWith("$base (1–") }
-}
+private fun captionIn(node: SemanticsNode, base: String): String? =
+    node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+        .map { it.uppercase() }
+        .firstOrNull { it == base || it.startsWith("$base (1–") }
 
 /** True when the tab is currently drawing a box captioned [base]. */
 internal fun ComposeUiTest.hasFieldUnder(base: String): Boolean = captionedBox(base) != null
 
-/** The caption a box carries right now, detected-range suffix and all. */
+/** The caption a box carries right now, detected-range suffix and all, upper-cased as drawn. */
 internal fun ComposeUiTest.captionOf(base: String): String {
     val node = captionedBox(base) ?: error("no box captioned \"$base\" on screen")
-    return node.config.getOrNull(SemanticsProperties.Text).orEmpty()
-        .first { it.text == base || it.text.startsWith("$base (1–") }.text
+    return checkNotNull(captionIn(node, base))
 }
 
-/** The topmost box whose own label is [base], or [base] with a detected range after it; null if none. */
+/** The topmost box named [base], or [base] with a detected range after it; null if none. */
 private fun ComposeUiTest.captionedBox(base: String): SemanticsNode? =
     atemBoxes().fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .filter { node ->
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty()
-                .any { it.text == base || it.text.startsWith("$base (1–") }
-        }
+        .filter { captionIn(it, base) != null }
         .minByOrNull { it.boundsInRoot.top }
 
 /** The IP address box — the leftmost of the two on the [AtemLabel.HOST_ROW] row. */
@@ -259,53 +248,16 @@ internal fun ComposeUiTest.type(field: SemanticsNodeInteraction, text: String) {
     waitForIdle()
 }
 
+/** Presses Enter in a number box, which clamps what it holds into range and stores it. */
+internal fun ComposeUiTest.commit(field: SemanticsNodeInteraction) {
+    field.performKeyInput { pressKey(Key.Enter) }
+    waitForIdle()
+}
+
 /** Asserts a box is displaying [value] — its half of every settings assertion. */
 internal fun SemanticsNodeInteraction.assertShows(value: String, what: String) {
     val shown = fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text
     assertEquals(value, shown, "$what must display \"$value\"")
-}
-
-/**
- * The colour of the outline drawn around [field].
- *
- * A field publishes its invalid state nowhere in the semantics tree — the only thing that changes is
- * the border, drawn in the theme's error colour instead of its outline colour. So it is read off the
- * rendered page.
- *
- * The border is *outside* every node that has bounds: the field insets its text from the border, so
- * the box's semantics bounds are the padded interior and the stroke is some pixels further left.
- * Rather than bake that inset in, this walks left from the interior — mid-height, where the corner
- * radius cannot interfere — until the fill gives way to something else, and returns that. It
- * therefore keeps working if the padding is ever retuned.
- */
-internal fun ComposeUiTest.fieldBorderColour(field: SemanticsNodeInteraction): Int {
-    field.performScrollTo()
-    waitForIdle()
-    val bounds = field.fetchSemanticsNode().boundsInRoot
-    val pixels = onRoot().captureToImage().toPixelMap()
-    val y = ((bounds.top + bounds.bottom) / 2).toInt()
-    val edge = bounds.left.toInt() - 1                 // one pixel into the padding, clear of the text
-    val fill = pixels[edge, y].toArgb()
-    for (x in edge - 1 downTo maxOf(0, edge - 24)) {
-        val pixel = pixels[x, y].toArgb()
-        if (pixel != fill) return pixel
-    }
-    error("no border drawn to the left of the box at $bounds")
-}
-
-/**
- * The outline colour of [field] with the field focused.
- *
- * The border carries two states, not one: `SettingsTextField` also draws it in the accent colour while
- * it holds focus, so that a keyboard user can see which of a screenful of boxes they are typing into.
- * A baseline read before a field is typed into is therefore unfocused, and comparing it with a reading
- * taken after typing would differ on focus alone — passing whether or not the error state being tested
- * does anything. Anything comparing a field against itself across an edit takes its baseline here.
- */
-internal fun ComposeUiTest.focusedFieldBorderColour(field: SemanticsNodeInteraction): Int {
-    field.performClick()
-    waitForIdle()
-    return fieldBorderColour(field)
 }
 
 /**

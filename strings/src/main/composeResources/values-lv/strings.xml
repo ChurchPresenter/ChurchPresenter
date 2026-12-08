@@ -1191,7 +1191,6 @@
     <string name="server_running">Darbojas</string>
     <string name="server_stopped">Apturēts</string>
     <string name="server_port">Ports</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Mainiet portu pirms servera palaišanas.</string>
     <string name="api_key_protection">Aizsardzība ar API atslēgu</string>
     <string name="browser_source_note_in_server_settings">Katra Browser Source izvade (projekcijas iestatījumos) var atsevišķi pieprasīt šo atslēgu.</string>
@@ -1928,7 +1927,6 @@
     <string name="atem_render_resolution">Renderēšanas izšķirtspēja</string>
     <string name="atem_render_width">Platums</string>
     <string name="atem_render_height">Augstums</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 vai 60</string>
     <string name="atem_capacity_equal">Klipu ietilpība: %1$d bankas, katrā līdz %2$d kadriem (≈%3$s s) pie %4$s fps</string>
     <string name="atem_capacity_mixed">Klipu ietilpība: %1$d bankas, līdz %2$s kadriem pie %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d kadri nav piešķirti</string>

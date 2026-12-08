@@ -1190,7 +1190,6 @@
     <string name="server_running">Çalışıyor</string>
     <string name="server_stopped">Durduruldu</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Portu sunucuyu başlatmadan önce değiştirin.</string>
     <string name="api_key_protection">API Anahtarı Koruması</string>
     <string name="browser_source_note_in_server_settings">Her Browser Source çıkışı (Projeksiyon ayarları) bu anahtarı ayrı ayrı isteyebilir.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">İşleme çözünürlüğü</string>
     <string name="atem_render_width">Genişlik</string>
     <string name="atem_render_height">Yükseklik</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 ya da 60</string>
     <string name="atem_capacity_equal">Klip kapasitesi: %1$d banka, her biri %4$s fps'de en çok %2$d kare (≈%3$s sn)</string>
     <string name="atem_capacity_mixed">Klip kapasitesi: %1$d banka, %3$s fps'de en çok %2$s kare</string>
     <string name="atem_capacity_unassigned">, %1$d kare atanmamış</string>

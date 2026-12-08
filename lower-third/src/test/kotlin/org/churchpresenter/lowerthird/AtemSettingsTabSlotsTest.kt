@@ -4,7 +4,6 @@ package org.churchpresenter.lowerthird
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 
 /**
  * The four media-pool slot boxes: the still and clip slots a lower third is uploaded to, and the two
@@ -18,11 +17,11 @@ import kotlin.test.assertNotEquals
  * Two behaviours are shared and asserted per box:
  *
  *  * **1-based on screen, 0-based in the file**, matching ATEM Software Control. Typing 5 stores 4.
- *  * **A slot cannot go below the first one.** Typing 0 coerces to the first slot, and because the
- *    box is keyed on the stored value it re-renders as `1` — the operator sees the correction.
+ *  * **A slot stays within range.** A number outside it is clamped when the box is committed, and the
+ *    box shows the slot it settled on.
  *
- * The range shown in a caption and the error border are only possible once a Test Connection has
- * reported how many slots the switcher actually has; both states are driven here.
+ * The range shown in a caption is only known once a Test Connection has reported how many slots the
+ * switcher actually has; until then a slot is held to 1–99. Both states are driven here.
  */
 class AtemSettingsTabSlotsTest {
 
@@ -42,23 +41,14 @@ class AtemSettingsTabSlotsTest {
     }
 
     @Test
-    fun `a still slot below the first one is corrected on screen`() = atemTab(
+    fun `a still slot below the first one is clamped when committed`() = atemTab(
         initial = atemSettings { copy(defaultStillSlot = 4) },
     ) { get ->
         type(atemFieldUnder(AtemLabel.STILL_SLOT), "0")
+        commit(atemFieldUnder(AtemLabel.STILL_SLOT))
 
         assertEquals(0, get().atemSettings.defaultStillSlot, "0 must clamp to the first slot, not go negative")
         atemFieldUnder(AtemLabel.STILL_SLOT).assertShows("1", "the box must show the slot it settled on")
-    }
-
-    @Test
-    fun `a still slot that is not a number leaves the stored slot alone`() = atemTab(
-        initial = atemSettings { copy(defaultStillSlot = 4) },
-    ) { get ->
-        type(atemFieldUnder(AtemLabel.STILL_SLOT), "first")
-
-        assertEquals(4, get().atemSettings.defaultStillSlot, "nonsense must not reach the stored slot")
-        atemFieldUnder(AtemLabel.STILL_SLOT).assertShows("first", "the box, which does keep what was typed")
     }
 
     // ── Clip slot ───────────────────────────────────────────────────────────────────────────────
@@ -75,23 +65,14 @@ class AtemSettingsTabSlotsTest {
     }
 
     @Test
-    fun `a clip slot below the first one is corrected on screen`() = atemTab(
+    fun `a clip slot below the first one is clamped when committed`() = atemTab(
         initial = atemSettings { copy(defaultClipSlot = 3) },
     ) { get ->
         type(atemFieldUnder(AtemLabel.CLIP_SLOT), "0")
+        commit(atemFieldUnder(AtemLabel.CLIP_SLOT))
 
         assertEquals(0, get().atemSettings.defaultClipSlot, "0 must clamp to the first slot")
         atemFieldUnder(AtemLabel.CLIP_SLOT).assertShows("1", "the box must show the slot it settled on")
-    }
-
-    @Test
-    fun `a clip slot that is not a number leaves the stored slot alone`() = atemTab(
-        initial = atemSettings { copy(defaultClipSlot = 3) },
-    ) { get ->
-        type(atemFieldUnder(AtemLabel.CLIP_SLOT), "last")
-
-        assertEquals(3, get().atemSettings.defaultClipSlot, "nonsense must not reach the stored slot")
-        atemFieldUnder(AtemLabel.CLIP_SLOT).assertShows("last", "the box, which does keep what was typed")
     }
 
     // ── Background slots ────────────────────────────────────────────────────────────────────────
@@ -126,20 +107,12 @@ class AtemSettingsTabSlotsTest {
     }
 
     @Test
-    fun `a background slot below the first one is corrected on screen`() = atemTab { get ->
+    fun `a background slot below the first one is clamped when committed`() = atemTab { get ->
         type(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1), "0")
+        commit(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1))
 
         assertEquals(0, get().atemSettings.backgroundSlot1, "0 must clamp to the first slot")
         atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1).assertShows("1", "the box must show the slot it settled on")
-    }
-
-    @Test
-    fun `a background slot that is not a number leaves the stored slot alone`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_2), "the other one")
-
-        assertEquals(2, get().atemSettings.backgroundSlot2, "nonsense must not reach the stored slot")
-        atemFieldUnder(AtemLabel.BACKGROUND_SLOT_2)
-            .assertShows("the other one", "the box, which does keep what was typed")
     }
 
     // ── What a Test Connection teaches the slot boxes ───────────────────────────────────────────
@@ -166,89 +139,49 @@ class AtemSettingsTabSlotsTest {
         assertEquals("${AtemLabel.BACKGROUND_SLOT_2} (1–20)", captionOf(AtemLabel.BACKGROUND_SLOT_2))
     }
 
-    /**
-     * The only thing a `SettingsTextField` changes when it is in error is its border colour, so that
-     * is what is asserted — see `fieldBorderColour`. Typing a slot the switcher does not have has to
-     * show, or the upload fails later with nothing on screen having warned about it.
-     */
+    /** Uploading to a slot the switcher does not have would fail later with nothing on screen to warn. */
     @Test
-    fun `a slot the switcher does not have is marked in error`() = atemTab(
+    fun `a slot the switcher does not have is clamped to its last one`() = atemTab(
         initial = atemSettings { copy(defaultStillSlot = 4, detectedStillSlots = 20) },
-    ) { _ ->
-        val ok = focusedFieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT))
-
+    ) { get ->
         type(atemFieldUnder(AtemLabel.STILL_SLOT), "99")
-        val bad = fieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT))
-        assertNotEquals(ok, bad, "slot 99 on a 20-slot switcher must recolour the border")
+        assertEquals(4, get().atemSettings.defaultStillSlot, "an out-of-range slot must not be stored while typed")
 
-        type(atemFieldUnder(AtemLabel.STILL_SLOT), "3")
-        assertEquals(ok, fieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT)), "a slot in range must clear it")
+        commit(atemFieldUnder(AtemLabel.STILL_SLOT))
+
+        assertEquals(19, get().atemSettings.defaultStillSlot, "slot 99 on a 20-slot switcher must clamp to 20")
+        atemFieldUnder(AtemLabel.STILL_SLOT).assertShows("20", "the box must show the slot it settled on")
     }
 
     @Test
-    fun `a slot that is not a number is marked in error too`() = atemTab(
-        initial = atemSettings { copy(defaultStillSlot = 4, detectedStillSlots = 20) },
-    ) { _ ->
-        val ok = focusedFieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT))
+    fun `a slot is held to 99 before a Test Connection has run`() = atemTab { get ->
+        type(atemFieldUnder(AtemLabel.STILL_SLOT), "150")
+        commit(atemFieldUnder(AtemLabel.STILL_SLOT))
 
-        type(atemFieldUnder(AtemLabel.STILL_SLOT), "first")
-
-        assertNotEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT)),
-            "a slot that cannot be parsed is no more uploadable than one out of range",
-        )
-    }
-
-    /** With nothing detected there is no range to judge against, so nothing is flagged. */
-    @Test
-    fun `no slot is flagged before a Test Connection has run`() = atemTab { _ ->
-        val ok = focusedFieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT))
-
-        type(atemFieldUnder(AtemLabel.STILL_SLOT), "99")
-
-        assertEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.STILL_SLOT)),
-            "an unknown switcher cannot be said to lack slot 99",
-        )
+        assertEquals(98, get().atemSettings.defaultStillSlot, "an unknown switcher is held to 99 slots")
+        atemFieldUnder(AtemLabel.STILL_SLOT).assertShows("99", "the box must show the slot it settled on")
     }
 
     @Test
-    fun `a background slot outside the still store is marked in error`() = atemTab(
+    fun `a background slot outside the still store is clamped to its last one`() = atemTab(
         initial = atemSettings { copy(backgroundSlot1 = 1, detectedStillSlots = 20) },
-    ) { _ ->
-        // Slot 2 is never touched, so its baseline is a resting one; slot 1's is taken focused
-        // because it is read again after being typed into.
-        val restingNeighbour = fieldBorderColour(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_2))
-        val ok = focusedFieldBorderColour(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1))
-
+    ) { get ->
         type(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1), "40")
+        commit(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1))
 
-        assertNotEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1)),
-            "a background upload to a slot the still store does not have must be flagged",
-        )
-        assertEquals(
-            restingNeighbour,
-            fieldBorderColour(atemFieldUnder(AtemLabel.BACKGROUND_SLOT_2)),
-            "and its neighbour, still in range, must not be",
-        )
+        assertEquals(19, get().atemSettings.backgroundSlot1, "background uploads share the still store's range")
+        assertEquals(2, get().atemSettings.backgroundSlot2, "and its neighbour must be untouched")
+        atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1).assertShows("20", "the box must show the slot it settled on")
     }
 
     @Test
-    fun `a clip slot outside the clip banks is marked in error`() = atemTab(
+    fun `a clip slot outside the clip banks is clamped to the last bank`() = atemTab(
         initial = atemSettings { copy(defaultClipSlot = 0, detectedClipSlots = 2) },
-    ) { _ ->
-        val ok = focusedFieldBorderColour(atemFieldUnder(AtemLabel.CLIP_SLOT))
-
+    ) { get ->
         type(atemFieldUnder(AtemLabel.CLIP_SLOT), "5")
+        commit(atemFieldUnder(AtemLabel.CLIP_SLOT))
 
-        assertNotEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.CLIP_SLOT)),
-            "a two-bank switcher has no clip slot 5",
-        )
+        assertEquals(1, get().atemSettings.defaultClipSlot, "a two-bank switcher has no clip slot 5")
+        atemFieldUnder(AtemLabel.CLIP_SLOT).assertShows("2", "the box must show the slot it settled on")
     }
 }

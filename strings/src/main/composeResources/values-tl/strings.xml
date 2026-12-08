@@ -1190,7 +1190,6 @@
     <string name="server_running">Tumatakbo</string>
     <string name="server_stopped">Nakatigil</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Palitan ang port bago simulan ang server.</string>
     <string name="api_key_protection">Proteksyon ng API Key</string>
     <string name="browser_source_note_in_server_settings">Ang bawat Browser Source output (mga setting ng Projection) ay puwedeng humingi ng key na ito nang hiwalay.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">Resolusyon ng render</string>
     <string name="atem_render_width">Lapad</string>
     <string name="atem_render_height">Taas</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 o 60</string>
     <string name="atem_capacity_equal">Kapasidad ng clip: %1$d bangko, bawat isa hanggang %2$d frame (≈%3$s s) sa %4$s fps</string>
     <string name="atem_capacity_mixed">Kapasidad ng clip: %1$d bangko, hanggang %2$s frame sa %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d frame ang walang takda</string>

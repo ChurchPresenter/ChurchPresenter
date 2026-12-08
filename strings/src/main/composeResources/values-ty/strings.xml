@@ -1634,7 +1634,6 @@
     <string name="server_running">Te ohipa nei</string>
     <string name="server_stopped">Ua faʻaea</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Taui i te port hou a haʻamata ai i te serveur.</string>
     <string name="api_key_protection">Pāruru Tāviri API</string>
     <string name="browser_source_note_in_server_settings">E nehenehe te mau sortie Browser Source tātaʻitahi (faʻanahoraʻa Projection) e titau i teie tāviri ma te taʻa ʻē.</string>
@@ -2420,7 +2419,6 @@
     <string name="atem_render_resolution">Résolution rendu</string>
     <string name="atem_render_width">ʻĀano</string>
     <string name="atem_render_height">Teitei</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 ʻaore rā 60</string>
     <string name="atem_capacity_equal">Faito clip: %1$d banque, e tae atu i te %2$d hōhoʻa te mea tātaʻitahi (≈%3$s s) i te %4$s fps</string>
     <string name="atem_capacity_mixed">Faito clip: %1$d banque, e tae atu i te %2$s hōhoʻa i te %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d hōhoʻa ʻaita i hōroʻahia</string>

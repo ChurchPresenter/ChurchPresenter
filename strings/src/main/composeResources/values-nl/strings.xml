@@ -970,7 +970,6 @@
     <string name="server_running">Actief</string>
     <string name="server_stopped">Gestopt</string>
     <string name="server_port">Poort</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Wijzig de poort voordat u de server start.</string>
     <string name="api_key_protection">API-sleutelbeveiliging</string>
     <string name="browser_source_note_in_server_settings">Individuele Browser Source-uitvoeren (Projectie-instellingen) kunnen deze sleutel onafhankelijk vereisen.</string>
@@ -1708,7 +1707,6 @@
     <string name="atem_render_resolution">Renderresolutie</string>
     <string name="atem_render_width">Breedte</string>
     <string name="atem_render_height">Hoogte</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 of 60</string>
     <string name="atem_send_to_atem">Sturen naar ATEM</string>
     <string name="atem_upload_mode">Uploadmodus</string>
     <string name="atem_mode_still">Stilstaand beeld (enkel frame)</string>

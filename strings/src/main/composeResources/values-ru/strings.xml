@@ -777,7 +777,6 @@
     <string name="screen_number">Экран %1$d</string>
     <string name="server_description">Позволяет мобильным устройствам и удалённым клиентам получать данные песен и Библии из этого приложения.</string>
     <string name="server_port">Порт</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Измените порт перед запуском сервера.</string>
     <string name="server_restart">Перезапустить</string>
     <string name="server_running">Запущен</string>
@@ -1688,7 +1687,6 @@
     <string name="atem_render_resolution">Разрешение рендеринга</string>
     <string name="atem_render_width">Ширина</string>
     <string name="atem_render_height">Высота</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 или 60</string>
     <string name="atem_send_to_atem">Отправить на ATEM</string>
     <string name="atem_upload_mode">Режим загрузки</string>
     <string name="atem_mode_still">Статичное изображение (один кадр)</string>

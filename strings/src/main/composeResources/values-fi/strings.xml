@@ -1190,7 +1190,6 @@
     <string name="server_running">Käynnissä</string>
     <string name="server_stopped">Pysäytetty</string>
     <string name="server_port">Portti</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Vaihda portti ennen palvelimen käynnistämistä.</string>
     <string name="api_key_protection">API-avaimen suojaus</string>
     <string name="browser_source_note_in_server_settings">Yksittäiset Browser Source -ulostulot (projisointiasetukset) voivat vaatia tämän avaimen erikseen.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">Renderöintitarkkuus</string>
     <string name="atem_render_width">Leveys</string>
     <string name="atem_render_height">Korkeus</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 tai 60</string>
     <string name="atem_capacity_equal">Klippikapasiteetti: %1$d pankkia, kussakin enintään %2$d ruutua (≈%3$s s) nopeudella %4$s fps</string>
     <string name="atem_capacity_mixed">Klippikapasiteetti: %1$d pankkia, enintään %2$s ruutua nopeudella %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d ruutua kohdentamatta</string>

@@ -741,7 +741,6 @@
     <string name="screen_number">Ekran %1$d</string>
     <string name="server_description">Umożliwia urządzeniom mobilnym i zdalnym klientom odbieranie danych pieśni i Biblii z tej aplikacji.</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Zmień port przed uruchomieniem serwera.</string>
     <string name="server_restart">Uruchom ponownie</string>
     <string name="server_running">Uruchomiony</string>
@@ -1685,7 +1684,6 @@
     <string name="atem_render_resolution">Rozdzielczość renderowania</string>
     <string name="atem_render_width">Szerokość</string>
     <string name="atem_render_height">Wysokość</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 lub 60</string>
     <string name="atem_send_to_atem">Wyślij do ATEM</string>
     <string name="atem_upload_mode">Tryb przesyłania</string>
     <string name="atem_mode_still">Nieruchomy obraz (pojedyncza klatka)</string>

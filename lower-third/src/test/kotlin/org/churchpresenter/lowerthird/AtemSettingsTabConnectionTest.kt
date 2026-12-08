@@ -21,10 +21,8 @@ import org.churchpresenter.atem.FakeAtemSwitcher
  * Test Connection button beside them.
  *
  * Each box gets its own test because each guards its input differently — the address takes any text,
- * the two size boxes only store what parses as a whole number, and fps is the only one that takes a
- * decimal. The rule they all share is that **a box keeps what was typed even when the setting does
- * not**, so a rejected value stays visible instead of being silently reverted; that is asserted
- * alongside every guard.
+ * the port and size boxes take whole numbers within their range, and fps is the only one that takes a
+ * decimal. A number out of range is clamped into it when the box is committed.
  *
  * The button is driven three ways: against a [FakeAtemSwitcher] that answers (connected), against a
  * socket that never does (in flight), and at a port no socket can be opened on (failed).
@@ -81,14 +79,14 @@ class AtemSettingsTabConnectionTest {
     }
 
     @Test
-    fun `a port that is not a number leaves the stored port alone`() = atemTab { get ->
-        type(atemPortBox(), "nine-nine-one-zero")
+    fun `a port beyond the last one is clamped when committed`() = atemTab { get ->
+        type(atemPortBox(), "70000")
+        assertEquals(9910, get().atemSettings.port, "an out-of-range port must not be stored while typed")
 
-        assertEquals(9910, get().atemSettings.port, "nonsense must not reach the stored port")
-        atemPortBox().assertShows("nine-nine-one-zero", "the box, which does keep what was typed")
+        commit(atemPortBox())
 
-        type(atemPortBox(), "9920")
-        assertEquals(9920, get().atemSettings.port, "and a real port must still land afterwards")
+        assertEquals(65535, get().atemSettings.port, "committing must clamp to the highest port")
+        atemPortBox().assertShows("65535", "the port box")
     }
 
     // ── Render size ─────────────────────────────────────────────────────────────────────────────
@@ -105,14 +103,6 @@ class AtemSettingsTabConnectionTest {
     }
 
     @Test
-    fun `a render width that is not a number leaves the stored width alone`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.WIDTH), "wide")
-
-        assertEquals(1920, get().atemSettings.renderWidth, "nonsense must not reach the stored width")
-        atemFieldUnder(AtemLabel.WIDTH).assertShows("wide", "the box, which does keep what was typed")
-    }
-
-    @Test
     fun `the render height box stores what is typed`() = atemTab { get ->
         assertEquals(1080, get().atemSettings.renderHeight, "1080p is the default")
 
@@ -124,11 +114,12 @@ class AtemSettingsTabConnectionTest {
     }
 
     @Test
-    fun `a render height that is not a number leaves the stored height alone`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.HEIGHT), "tall")
+    fun `a render size of nothing is clamped to one pixel when committed`() = atemTab { get ->
+        type(atemFieldUnder(AtemLabel.HEIGHT), "0")
+        commit(atemFieldUnder(AtemLabel.HEIGHT))
 
-        assertEquals(1080, get().atemSettings.renderHeight, "nonsense must not reach the stored height")
-        atemFieldUnder(AtemLabel.HEIGHT).assertShows("tall", "the box, which does keep what was typed")
+        assertEquals(1, get().atemSettings.renderHeight, "the smallest height is one pixel")
+        atemFieldUnder(AtemLabel.HEIGHT).assertShows("1", "the render height box")
     }
 
     // ── Clip fps ────────────────────────────────────────────────────────────────────────────────
@@ -140,7 +131,10 @@ class AtemSettingsTabConnectionTest {
         type(atemFieldUnder(AtemLabel.FPS), "50")
 
         assertEquals(50.0, get().atemSettings.clipFps, "the typed rate must be stored")
-        atemFieldUnder(AtemLabel.FPS).assertShows("50", "the fps box, with no decimal point on a whole rate")
+        atemFieldUnder(AtemLabel.FPS).assertShows("50", "the fps box, as typed")
+
+        commit(atemFieldUnder(AtemLabel.FPS))
+        atemFieldUnder(AtemLabel.FPS).assertShows("50.00", "the fps box, to two decimals once committed")
     }
 
     /**
@@ -153,24 +147,6 @@ class AtemSettingsTabConnectionTest {
 
         assertEquals(59.94, get().atemSettings.clipFps, "the fractional rate must be stored unrounded")
         atemFieldUnder(AtemLabel.FPS).assertShows("59.94", "the fps box")
-    }
-
-    @Test
-    fun `a clip fps that is not a number leaves the stored rate alone`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.FPS), "fast")
-
-        assertEquals(30.0, get().atemSettings.clipFps, "nonsense must not reach the stored rate")
-        atemFieldUnder(AtemLabel.FPS).assertShows("fast", "the box, which does keep what was typed")
-    }
-
-    @Test
-    fun `an emptied clip fps box suggests the usual rates`() = atemTab { get ->
-        onNodeWithText(AtemLabel.FPS_HINT).assertDoesNotExist() // a rate is always set to begin with
-
-        type(atemFieldUnder(AtemLabel.FPS), "")
-
-        assertEquals(30.0, get().atemSettings.clipFps, "an empty box must not wipe the stored rate")
-        onNodeWithText(AtemLabel.FPS_HINT).assertExists("the placeholder shown while the box is empty")
     }
 
     // ── Test Connection ─────────────────────────────────────────────────────────────────────────
@@ -304,11 +280,8 @@ class AtemSettingsTabConnectionTest {
      */
     @Test
     fun `a failed Test Connection reports the error and releases the button`() = atemTab(
-        initial = atemSettings { copy(host = "127.0.0.1") },
-    ) { get ->
-        type(atemPortBox(), "70000")
-        assertEquals(70000, get().atemSettings.port, "the out-of-range port must have been stored")
-
+        initial = atemSettings { copy(host = "127.0.0.1", port = 70000) },
+    ) { _ ->
         testButton().performClick()
         waitUntil(timeoutMillis = 5_000) {
             onAllNodes(hasText("Error:", substring = true)).fetchSemanticsNodes().isNotEmpty()

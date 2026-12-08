@@ -1190,7 +1190,6 @@
     <string name="server_running">در حال اجرا</string>
     <string name="server_stopped">متوقف</string>
     <string name="server_port">درگاه</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">پیش از راه‌اندازی سرور، درگاه را تغییر دهید.</string>
     <string name="api_key_protection">محافظت با کلید API</string>
     <string name="browser_source_note_in_server_settings">هر خروجی Browser Source (تنظیمات نمایش) می‌تواند جداگانه این کلید را الزامی کند.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">تفکیک‌پذیری پردازش</string>
     <string name="atem_render_width">پهنا</string>
     <string name="atem_render_height">بلندا</string>
-    <string name="atem_clip_fps_hint">۲۵، ۳۰، ۵۰ یا ۶۰</string>
     <string name="atem_capacity_equal">گنجایش کلیپ: %1$d بانک، هر کدام تا %2$d فریم (≈%3$s ث) با %4$s fps</string>
     <string name="atem_capacity_mixed">گنجایش کلیپ: %1$d بانک، تا %2$s فریم با %3$s fps</string>
     <string name="atem_capacity_unassigned">، %1$d فریم اختصاص‌نیافته</string>

@@ -2,15 +2,18 @@
 
 package org.churchpresenter.companionsurface
 
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import org.churchpresenter.settings.CompanionSatelliteSettings
@@ -61,14 +64,15 @@ class CompanionSatelliteSettingsTabFieldsTest {
         }
     }
 
-    /** The port shares its row with the host; it is the box showing [text]. */
-    private fun ComposeUiTest.portBox(text: String) =
-        onNode(hasSetTextAction() and hasText(text))
+    /** The port shares its row with the host; it is the box named Port. */
+    private fun ComposeUiTest.portBox() =
+        onNode(hasSetTextAction() and hasContentDescription(SatLabel.PORT))
 
-    /** Types [typed] over the port box currently showing [showing] and presses Enter. */
-    private fun ComposeUiTest.enterPort(showing: String, typed: String) {
-        portBox(showing).performTextReplacement(typed)
-        portBox(typed).performImeAction()
+    /** Types [typed] over the port box and presses Enter. */
+    private fun ComposeUiTest.enterPort(typed: String) {
+        portBox().requestFocus()
+        portBox().performTextReplacement(typed)
+        portBox().performKeyInput { pressKey(Key.Enter) }
         waitForIdle()
     }
 
@@ -76,11 +80,12 @@ class CompanionSatelliteSettingsTabFieldsTest {
     fun `the port box stores what is typed, on Enter`() {
         satelliteTab(initial = satelliteSettings(distinct())) { get ->
             boxFor(SatLabel.HOST).performScrollTo()
-            portBox("11111").performTextReplacement("2222")
+            portBox().requestFocus()
+            portBox().performTextReplacement("2222")
             waitForIdle()
             assertEquals(11111, get().onlyConnection().port, "nothing is stored halfway through typing")
 
-            enterPort(showing = "2222", typed = "22222")
+            enterPort(typed = "22222")
             val c = get().onlyConnection()
             assertEquals(22222, c.port, "the typed port must be stored")
             assertEquals("10.0.0.1", c.host, "and the host must be untouched")
@@ -90,13 +95,13 @@ class CompanionSatelliteSettingsTabFieldsTest {
     @Test
     fun `a port that will not parse leaves the stored port alone`() {
         satelliteTab(initial = satelliteSettings(distinct())) { get ->
-            enterPort(showing = "11111", typed = "not-a-port")
+            enterPort(typed = "not-a-port")
             assertEquals(11111, get().onlyConnection().port, "nonsense must not reach the stored port")
 
-            enterPort(showing = "11111", typed = "70000")
-            assertEquals(11111, get().onlyConnection().port, "nor a number no socket can use")
+            enterPort(typed = "70000")
+            assertEquals(65_535, get().onlyConnection().port, "a number no socket can use is clamped to the last port")
 
-            enterPort(showing = "11111", typed = "33333")
+            enterPort(typed = "33333")
             assertEquals(33333, get().onlyConnection().port, "a real port must still land")
         }
     }
