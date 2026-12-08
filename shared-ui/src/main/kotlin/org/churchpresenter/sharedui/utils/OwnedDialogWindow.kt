@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.window.DialogState
 import androidx.compose.ui.window.DialogWindowScope
 import androidx.compose.ui.window.WindowPosition
+import kotlinx.coroutines.flow.Flow
 import java.awt.Dialog
 import java.awt.Window
 import java.awt.event.ComponentAdapter
@@ -68,13 +69,13 @@ fun OwnedDialogWindow(
                 addWindowListener(object : WindowAdapter() {
                     override fun windowClosing(e: WindowEvent) = currentOnClose()
                 })
-                place(state, owner)
+                DialogPlacement(this, owner).place(state)
                 addComponentListener(StateWriter(state))
             }
         },
         dispose = ComposeDialog::dispose,
     ) {
-        FollowState(window, state)
+        FollowState(DialogPlacement(window, owner), state)
         LaunchedEffect(raiseKey) {
             window.toFront()
             window.requestFocus()
@@ -85,25 +86,53 @@ fun OwnedDialogWindow(
 
 /** Moves and resizes the window when [state] is changed from the code. */
 @Composable
-private fun FollowState(window: Window, state: DialogState) {
+internal fun FollowState(window: PlaceableWindow, state: DialogState) {
     LaunchedEffect(window, state) {
-        snapshotFlow { state.size }.collect { size ->
-            if (size.isSpecified && (window.width != size.width.value.toInt() || window.height != size.height.value.toInt())) {
-                window.setSize(size.width.value.toInt(), size.height.value.toInt())
-            }
-        }
+        followSize(snapshotFlow { state.size }, { window.width }, { window.height }, window::resizeTo)
     }
     LaunchedEffect(window, state) {
-        snapshotFlow { state.position }.collect { position ->
-            if (position is WindowPosition.Absolute && (window.x != position.x.value.toInt() || window.y != position.y.value.toInt())) {
-                window.setLocation(position.x.value.toInt(), position.y.value.toInt())
-            }
+        followPosition(snapshotFlow { state.position }, { window.x }, { window.y }, window::moveTo)
+    }
+}
+
+/** Whether a window [width] by [height] must be resized to follow [size]. */
+internal fun needsResize(size: DpSize, width: Int, height: Int): Boolean =
+    size.isSpecified && (width != size.width.value.toInt() || height != size.height.value.toInt())
+
+/** Whether a window at [x], [y] must be moved to follow [position]. */
+internal fun needsMove(position: WindowPosition.Absolute, x: Int, y: Int): Boolean =
+    x != position.x.value.toInt() || y != position.y.value.toInt()
+
+/** Resizes through [resize] each time [sizes] asks for a size the window is not already. */
+internal suspend fun followSize(
+    sizes: Flow<DpSize>,
+    currentWidth: () -> Int,
+    currentHeight: () -> Int,
+    resize: (width: Int, height: Int) -> Unit,
+) {
+    sizes.collect { size ->
+        if (needsResize(size, currentWidth(), currentHeight())) {
+            resize(size.width.value.toInt(), size.height.value.toInt())
+        }
+    }
+}
+
+/** Moves through [move] each time [positions] asks for a place the window is not already at. */
+internal suspend fun followPosition(
+    positions: Flow<WindowPosition>,
+    currentX: () -> Int,
+    currentY: () -> Int,
+    move: (x: Int, y: Int) -> Unit,
+) {
+    positions.collect { position ->
+        if (position is WindowPosition.Absolute && needsMove(position, currentX(), currentY())) {
+            move(position.x.value.toInt(), position.y.value.toInt())
         }
     }
 }
 
 /** Writes the window's size and place back to the [DialogState] when the person changes them. */
-private class StateWriter(private val state: DialogState) : ComponentAdapter() {
+internal class StateWriter(private val state: DialogState) : ComponentAdapter() {
     override fun componentResized(e: ComponentEvent) {
         state.size = DpSize(e.component.width.dp, e.component.height.dp)
     }
@@ -113,12 +142,38 @@ private class StateWriter(private val state: DialogState) : ComponentAdapter() {
     }
 }
 
-private fun ComposeDialog.place(state: DialogState, owner: Window?) {
+/** What placing a window needs of it, so the choice of where is made without a window to ask. */
+internal interface PlaceableWindow {
+    val width: Int
+    val height: Int
+    val x: Int
+    val y: Int
+    fun resizeTo(width: Int, height: Int)
+    fun packToContent()
+    fun moveTo(x: Int, y: Int)
+    fun centerOnOwner()
+    fun letPlatformChoose()
+}
+
+/** Gives the window [state]'s size and place: packed if it has no size, centered on its owner if aligned. */
+internal fun PlaceableWindow.place(state: DialogState) {
     val size = state.size
-    if (size.isSpecified) setSize(size.width.value.toInt(), size.height.value.toInt()) else pack()
+    if (size.isSpecified) resizeTo(size.width.value.toInt(), size.height.value.toInt()) else packToContent()
     when (val position = state.position) {
-        is WindowPosition.Absolute -> setLocation(position.x.value.toInt(), position.y.value.toInt())
-        is WindowPosition.Aligned -> setLocationRelativeTo(owner)
-        else -> setLocationByPlatform(true)
+        is WindowPosition.Absolute -> moveTo(position.x.value.toInt(), position.y.value.toInt())
+        is WindowPosition.Aligned -> centerOnOwner()
+        else -> letPlatformChoose()
     }
+}
+
+private class DialogPlacement(private val dialog: Window, private val owner: Window?) : PlaceableWindow {
+    override val width get() = dialog.width
+    override val height get() = dialog.height
+    override val x get() = dialog.x
+    override val y get() = dialog.y
+    override fun resizeTo(width: Int, height: Int) = dialog.setSize(width, height)
+    override fun packToContent() = dialog.pack()
+    override fun moveTo(x: Int, y: Int) = dialog.setLocation(x, y)
+    override fun centerOnOwner() = dialog.setLocationRelativeTo(owner)
+    override fun letPlatformChoose() = dialog.setLocationByPlatform(true)
 }
