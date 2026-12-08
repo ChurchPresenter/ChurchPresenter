@@ -42,7 +42,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
@@ -302,7 +302,7 @@ private fun RowIconButton(
 internal fun ConnectionQrDialog(serverUrl: String, apiKey: String?, onDismiss: () -> Unit) {
     val isDark = AppTheme.colors.background.luminance() < 0.5f
     val mainWindowState = LocalMainWindowState.current
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 400.dp, 500.dp),
         title = stringResource(Res.string.connection_qr_title),
@@ -317,7 +317,7 @@ internal fun ConnectionQrDialog(serverUrl: String, apiKey: String?, onDismiss: (
 /**
  * What the connection dialog draws: the QR itself, the deep link it encodes, and a Close button.
  *
- * Separate from [ConnectionQrDialog] because that one is a [DialogWindow] — a real AWT window, which
+ * Separate from [ConnectionQrDialog] because that one is a [OwnedDialogWindow] — a real AWT window, which
  * throws `HeadlessException` under a headless JVM, so nothing inside it could be rendered by a test
  * or photographed for the screenshot set. The same split as `BibleCatalogBrowserDialogContent` and
  * `LocalLibraryDialogContent`.

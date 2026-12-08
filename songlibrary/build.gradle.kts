@@ -15,6 +15,7 @@ dependencies {
     implementation(projects.coreModels)
     implementation(projects.songChords)
     implementation(projects.theme)
+    implementation(projects.sharedUi)
     implementation(projects.composables)
     implementation(projects.icons)
 

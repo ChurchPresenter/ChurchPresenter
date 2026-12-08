@@ -13,6 +13,7 @@ dependencies {
     // use them without depending on this Compose application module.
     implementation(projects.bibleFormats)
     implementation(projects.theme)
+    implementation(projects.sharedUi)
     implementation(projects.composables)
     // The chord grammar songs are written in, shared with the app rather than repeated here.
     implementation(projects.songChords)

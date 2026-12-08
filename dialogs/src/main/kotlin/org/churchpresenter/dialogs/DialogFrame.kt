@@ -2,7 +2,7 @@ package org.churchpresenter.dialogs
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.window.DialogState
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 
 /** The window a dialog asks for: its title, where and how big, and what closing it does. */
 data class DialogFrameSpec(
@@ -21,9 +21,9 @@ data class DialogFrameSpec(
  */
 typealias DialogFrame = @Composable (spec: DialogFrameSpec, content: @Composable () -> Unit) -> Unit
 
-/** The app's dialogs: real `DialogWindow`s. */
+/** The app's dialogs: real windows, owned by the window they open from -- see [OwnedDialogWindow]. */
 val appDialogFrame: DialogFrame = { spec, content ->
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = spec.onClose,
         state = spec.state,
         title = spec.title,

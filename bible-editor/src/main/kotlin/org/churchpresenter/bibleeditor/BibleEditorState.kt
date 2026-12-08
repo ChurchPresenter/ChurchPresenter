@@ -106,9 +106,7 @@ class BibleEditorState(
             history.reset(saved)
             shelf = found
             loadingShelf = false
-            val first = preferred.firstNotNullOfOrNull { p -> found.firstOrNull { it.file == p } }
-                ?: found.firstOrNull()
-            first?.let { selectBible(it) }
+            (pickPreferred(preferred, found) ?: found.firstOrNull())?.let { selectBible(it) }
         }
     }
 
@@ -188,3 +186,9 @@ class BibleEditorState(
 }
 
 private fun loadBible(file: File): Bible = Bible().apply { loadFromSpb(file.absolutePath) }
+
+/** The first of [wanted] that is on [found], matched by normalized path. */
+internal fun pickPreferred(wanted: List<File>, found: List<ShelfBible>): ShelfBible? =
+    wanted.firstNotNullOfOrNull { p ->
+        found.firstOrNull { it.file == p || it.file.absoluteFile.normalize() == p.absoluteFile.normalize() }
+    }

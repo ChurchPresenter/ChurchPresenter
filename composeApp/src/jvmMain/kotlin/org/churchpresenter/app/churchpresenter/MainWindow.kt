@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.sharedui.utils.LocalToolWindowOwner
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
 import org.churchpresenter.web.offscreen.OffscreenPage
@@ -394,38 +395,40 @@ private fun AppRootState.MainWindowContent(
             serviceAutoLoader = serviceAutoLoader,
         )
     }
-    with(scope) {
-        RemoteAddRequests()
-        RemoteEnrollRequests()
-        RemoteRemoveRequests()
-        RemoteProjectRequests()
-        RemoteDrawingRequests()
-        CalendarAutomationWiring()
-        ShowControlEffects()
-        ControlInEffects()
-        ServerCommandWiring()
-        QaAndPresentationConnectRequests()
-        AdminAndMusicianConnectRequests()
-        ServerBroadcastWiring()
+    CompositionLocalProvider(LocalToolWindowOwner provides scope.window) {
+        with(scope) {
+            RemoteAddRequests()
+            RemoteEnrollRequests()
+            RemoteRemoveRequests()
+            RemoteProjectRequests()
+            RemoteDrawingRequests()
+            CalendarAutomationWiring()
+            ShowControlEffects()
+            ControlInEffects()
+            ServerCommandWiring()
+            QaAndPresentationConnectRequests()
+            AdminAndMusicianConnectRequests()
+            ServerBroadcastWiring()
 
-        AppMenuBar()
-        frame.ThemedMenuBar()
-        ThemedTitleBars()
-        MainDesktopHost()
-        // After MainDesktop, not before it: siblings in a Box draw in order and
-        // MainDesktop's root is an opaque fillMaxSize surface, so a banner
-        // emitted above this line is painted over and never seen.
-        CrashGuardBanner(bannerModifier)
-        SettingsDialogs()
-        MacroWindows()
-        InfoDialogs()
-        ToolWindows()
-        CalendarManagerWindow()
-        MoreToolWindows()
+            AppMenuBar()
+            frame.ThemedMenuBar()
+            ThemedTitleBars()
+            MainDesktopHost()
+            // After MainDesktop, not before it: siblings in a Box draw in order and
+            // MainDesktop's root is an opaque fillMaxSize surface, so a banner
+            // emitted above this line is painted over and never seen.
+            CrashGuardBanner(bannerModifier)
+            SettingsDialogs()
+            MacroWindows()
+            InfoDialogs()
+            ToolWindows()
+            CalendarManagerWindow()
+            MoreToolWindows()
 
-        RemoteApprovalDialog()
-        ActivityToasts()
-        root.HelperHost(helperModifier)
+            RemoteApprovalDialog()
+            ActivityToasts()
+            root.HelperHost(helperModifier)
+        }
     }
 }
 
@@ -470,6 +473,7 @@ private fun AppRootState.FirstRunDialogs() {
                 converterInitialTab = ConverterTab.SONGS
                 converterInitialSource = null
                 showConverterWindow = true
+                converterRaise++
             },
             onDismiss = {
                 UsageEvents.record(UsageEvent.SETUP_WIZARD_SKIPPED)

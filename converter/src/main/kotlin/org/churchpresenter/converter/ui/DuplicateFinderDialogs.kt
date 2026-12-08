@@ -32,7 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.converter.library.DuplicateFinder
 import org.churchpresenter.converter.library.DuplicateGroup
@@ -155,7 +155,7 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
 internal fun DuplicateFinderState.DuplicateCompareWindow() {
     if (compareGroup == null) return
     val cg = compareGroup!!
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = { compareGroup = null },
         title = Strings.compareTitle(cg.songs.first().title),
         resizable = true,

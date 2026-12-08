@@ -21,7 +21,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_body
 import org.churchpresenter.strings.generated.resources.calendar_enroll_invite_failed
@@ -43,7 +43,7 @@ import org.churchpresenter.theme.AppTheme
 fun CalendarEnrollQrDialog(invite: CalendarInvite, onDismiss: () -> Unit) {
     val isDark = AppTheme.colors.background.luminance() < DARK_LUMINANCE
     val mainWindowState = LocalMainWindowState.current
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, DIALOG_WIDTH, DIALOG_HEIGHT),
         title = stringResource(Res.string.calendar_enroll_qr_title),
