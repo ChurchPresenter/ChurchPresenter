@@ -42,11 +42,6 @@ internal data class BandVoiceLayout(
     /** The first line's top, in template pixels. */
     val top: Float,
     val lineHeight: Float,
-    /**
-     * Each line's left edge when the band places the lines itself (whole-line text, see
-     * SlotRender.pads); null when the player places them by [justify].
-     */
-    val lineLefts: List<Float>? = null,
 )
 
 /**
@@ -71,7 +66,7 @@ internal fun secondVoiceRuns(layout: BandVoiceLayout, runWidth: (String) -> Floa
         val start = layout.text.indexOf(line, cursor).takeIf { it >= 0 } ?: return@forEachIndexed
         cursor = start + line.length
         val box = layout.box
-        val left = layout.lineLefts?.getOrNull(row) ?: when (layout.justify) {
+        val left = when (layout.justify) {
             TextJustify.Left -> box.x
             TextJustify.Right -> box.x + box.w - runWidth(line)
             else -> box.x + (box.w - runWidth(line)) / 2f

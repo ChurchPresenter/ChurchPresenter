@@ -26,7 +26,6 @@ fun rememberShapedLottiePainter(
     progress = progress,
     fontManager = if (grouped) GeneratorLottieFonts else null,
     dynamicProperties = dynamicProperties,
-    enableTextGrouping = grouped,
 )
 
 /** [LottieTextShaping.groupsText] for [json], worked out once per file. */

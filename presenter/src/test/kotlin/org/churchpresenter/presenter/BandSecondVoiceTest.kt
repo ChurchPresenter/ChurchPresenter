@@ -70,15 +70,6 @@ class BandSecondVoiceTest {
     }
 
     @Test
-    fun `lines the band placed itself start where it put them, whatever the justification says`() {
-        val text = "aa bb"
-        val placed = layout(text, listOf(3..4), listOf("aa", "bb"), TextJustify.Center)
-            .copy(lineLefts = listOf(150f, 170f))
-
-        assertEquals(listOf(Rect(170f, 50f, 190f, 80f)), secondVoiceRects(placed, tenEach))
-    }
-
-    @Test
     fun `a run measured shaped is cut at its shaped edges`() {
         val text = "aa bb"
         val shaped = layout(text, listOf(3..4), listOf(text), TextJustify.Left)

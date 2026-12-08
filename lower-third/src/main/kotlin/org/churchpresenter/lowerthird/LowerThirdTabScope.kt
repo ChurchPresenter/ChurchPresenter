@@ -22,7 +22,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.lottiegen.lottie.LottieTextShaping
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.atem.AtemClient
 import org.churchpresenter.lowerthird.render.LottieRenderCache
@@ -199,8 +198,6 @@ internal class LowerThirdTabScope(inputs: LowerThirdTabInputs, state: LowerThird
     val atemConfigured get() = appSettings.atemSettings.host.isNotBlank()
     val canPlay get() = composition != null && jsonContent.isNotBlank()
 
-    /** Whether the file's text is drawn as whole lines, as its generator's Text shaping asked. */
-    val groupsText by lazy { LottieTextShaping.groupsText(jsonContent) }
     val animatedProgress get() = ui.animatedProgress
     var refreshKey
         get() = ui.refreshKey

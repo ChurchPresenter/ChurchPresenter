@@ -142,7 +142,6 @@ internal fun LowerThirdCue(surface: OutputSurface) {
             composition = composition,
             progress = { presenterManager.lottieProgress.value },
             frame = frame?.imageBitmap,
-            groupsText = presenterManager.lottieGroupsText.value,
         )
     }
 }

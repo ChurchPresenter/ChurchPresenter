@@ -24,9 +24,6 @@ import org.churchpresenter.lowerthird.render.LottieFonts
  *
  * Animation progress is driven centrally by main.kt's playback clock so all presenter
  * displays stay in perfect sync.
- *
- * [groupsText] draws the file's text as whole lines rather than letter by letter — what its
- * generator's Text shaping asked for ([PresenterManager.lottieGroupsText]).
  */
 @Composable
 fun LowerThirdPresenter(
@@ -34,7 +31,6 @@ fun LowerThirdPresenter(
     progress: () -> Float,
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     frame: ImageBitmap? = null,
-    groupsText: Boolean = false,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     if (frame == null && composition == null) return
@@ -62,7 +58,6 @@ fun LowerThirdPresenter(
                 composition = composition,
                 progress = progress,
                 fontManager = LottieFonts,
-                enableTextGrouping = groupsText,
             )
             if (frame != null) {
                 Image(

@@ -136,7 +136,7 @@ private fun Stage(
         val composition by rememberLottieComposition(jsonString) { LottieCompositionSpec.JsonString(jsonString) }
         // The typewriter and the ticker are the player's to drive; the preview drives them the same way.
         val grouped = rememberTextGrouping(jsonString)
-        val textMotion = rememberPreviewTextMotion(viewModel.config, viewModel.timeline, jsonString, grouped)
+        val textMotion = rememberPreviewTextMotion(viewModel.config, viewModel.timeline, jsonString)
         val progress by animateLottieCompositionAsState(
             composition = composition, isPlaying = isPlaying, iterations = Int.MAX_VALUE,
         )
