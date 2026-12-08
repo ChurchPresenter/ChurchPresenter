@@ -1190,7 +1190,6 @@
     <string name="server_running">Ishlamoqda</string>
     <string name="server_stopped">Toʻxtatilgan</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Serverni ishga tushirishdan oldin portni oʻzgartiring.</string>
     <string name="api_key_protection">API kalit bilan himoya</string>
     <string name="browser_source_note_in_server_settings">Har bir Browser Source chiqishi (proyeksiya sozlamalarida) bu kalitni alohida talab qilishi mumkin.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">Render aniqligi</string>
     <string name="atem_render_width">Eni</string>
     <string name="atem_render_height">Boʻyi</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 yoki 60</string>
     <string name="atem_capacity_equal">Klip sigʻimi: %1$d ta bank, har biri %4$s fps da %2$d kadrgacha (≈%3$s son.)</string>
     <string name="atem_capacity_mixed">Klip sigʻimi: %1$d ta bank, %3$s fps da %2$s kadrgacha</string>
     <string name="atem_capacity_unassigned">, %1$d kadr taqsimlanmagan</string>

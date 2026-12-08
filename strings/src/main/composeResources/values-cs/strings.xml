@@ -788,7 +788,6 @@
     <string name="screen_number">Obrazovka %1$d</string>
     <string name="server_description">Umožňuje mobilním zařízením a vzdáleným klientům přijímat data písní a Bible z této aplikace.</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Změňte port před spuštěním serveru.</string>
     <string name="server_restart">Restartovat</string>
     <string name="server_running">Běží</string>
@@ -1695,7 +1694,6 @@
     <string name="atem_render_resolution">Rozlišení vykreslování</string>
     <string name="atem_render_width">Šířka</string>
     <string name="atem_render_height">Výška</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 nebo 60</string>
     <string name="atem_send_to_atem">Odeslat do ATEM</string>
     <string name="atem_upload_mode">Režim nahrávání</string>
     <string name="atem_mode_still">Statický obraz (jeden snímek)</string>

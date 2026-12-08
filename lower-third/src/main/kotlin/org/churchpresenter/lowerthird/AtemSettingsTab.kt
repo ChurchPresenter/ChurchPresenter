@@ -19,11 +19,16 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.strings.generated.resources.atem_downstream_keyer
 import org.churchpresenter.strings.generated.resources.atem_downstream_keyer_hint
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.strings.generated.resources.server_port
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,14 +38,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.atem_capacity_equal
 import org.churchpresenter.strings.generated.resources.atem_capacity_mixed
 import org.churchpresenter.strings.generated.resources.atem_capacity_unassigned
 import org.churchpresenter.strings.generated.resources.atem_capacity_unknown
-import org.churchpresenter.strings.generated.resources.atem_clip_fps_hint
 import org.churchpresenter.strings.generated.resources.atem_clip_fps_unit
 import org.churchpresenter.strings.generated.resources.atem_default_clip_slot
 import org.churchpresenter.strings.generated.resources.atem_default_still_slot
@@ -86,8 +89,10 @@ import org.churchpresenter.sharedui.composables.LabeledSwitch
 import java.io.IOException
 import org.churchpresenter.theme.AppTheme
 
-/** The port the ATEM listens on, used when the field does not hold a number. */
-private const val DEFAULT_ATEM_PORT = 9910
+private val PORT_RANGE = NumberRange(1.0, 65535.0)
+private val RENDER_SIZE_RANGE = NumberRange(1.0, 7680.0)
+private val CLIP_FPS_RANGE = NumberRange(1.0, 240.0, decimals = 2)
+private val ROLL_RANGE = NumberRange(0.0, 10000.0, step = 100.0)
 
 @Composable
 fun AtemSettingsTab(
@@ -132,8 +137,6 @@ fun AtemSettingsTab(
 @Composable
 private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> AtemSettings) -> Unit) {
     var hostText by remember(atem.host) { mutableStateOf(atem.host) }
-    var portText by remember(atem.port) { mutableStateOf(atem.port.toString()) }
-    var clipFpsText by remember(atem.clipFps) { mutableStateOf(formatAtemFps(atem.clipFps)) }
     SettingsSection(
         title = stringResource(Res.string.atem_section_connection),
         modifier = Modifier.fillMaxWidth().widthIn(max = 600.dp)
@@ -159,15 +162,10 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                     placeholder = stringResource(Res.string.atem_host_hint),
                     modifier = Modifier.weight(1f)
                 )
-                TextField(
-                    value = portText,
-                    onValueChange = { v ->
-                        portText = v
-                        v.toIntOrNull()?.let { update { copy(port = it) } }
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.width(68.dp)
-                )
+                AtemNumberField(
+                    atem.port, "", PORT_RANGE, Modifier.width(110.dp),
+                    name = stringResource(Res.string.server_port),
+                ) { update { copy(port = it) } }
             }
         }
 
@@ -183,26 +181,27 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             AtemNumberField(
-                atem.renderWidth, stringResource(Res.string.atem_render_width),
+                atem.renderWidth, stringResource(Res.string.atem_render_width), RENDER_SIZE_RANGE,
                 Modifier.weight(1f),
             ) {
                 update { copy(renderWidth = it) }
             }
             AtemNumberField(
-                atem.renderHeight, stringResource(Res.string.atem_render_height),
+                atem.renderHeight, stringResource(Res.string.atem_render_height), RENDER_SIZE_RANGE,
                 Modifier.weight(1f),
             ) {
                 update { copy(renderHeight = it) }
             }
-            TextField(
-                value = clipFpsText,
-                onValueChange = { v ->
-                    clipFpsText = v
-                    v.toDoubleOrNull()?.let { update { copy(clipFps = it) } }
-                },
-                label = stringResource(Res.string.atem_clip_fps_unit),
-                placeholder = stringResource(Res.string.atem_clip_fps_hint),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            val fpsLabel = stringResource(Res.string.atem_clip_fps_unit)
+            NumberField(
+                value = atem.clipFps,
+                onValueChange = { update { copy(clipFps = it) } },
+                label = fpsLabel,
+                range = CLIP_FPS_RANGE,
+                actions = NumberFieldActions(
+                    increase = stringResource(Res.string.timer_step_increase, fpsLabel),
+                    decrease = stringResource(Res.string.timer_step_decrease, fpsLabel),
+                ),
                 modifier = Modifier.weight(1f),
             )
         }
@@ -215,8 +214,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         )
         Spacer(Modifier.height(8.dp))
 
-        AtemTestConnectionRow(hostText, portText.toIntOrNull() ?: DEFAULT_ATEM_PORT) { state ->
-            clipFpsText = formatAtemFps(state.fps)
+        AtemTestConnectionRow(hostText, atem.port) { state ->
             update {
                 copy(
                     clipFps = state.fps,
@@ -431,13 +429,13 @@ private fun AtemKeyFields(atem: AtemSettings, update: (AtemSettings.() -> AtemSe
             ) { update { copy(keyIndex = it) } }
         }
         AtemNumberField(
-            atem.keyPreRollMs, stringResource(Res.string.atem_key_preroll),
+            atem.keyPreRollMs, stringResource(Res.string.atem_key_preroll), ROLL_RANGE,
             Modifier.weight(ROLL_WEIGHT),
         ) {
             update { copy(keyPreRollMs = it.coerceAtLeast(0)) }
         }
         AtemNumberField(
-            atem.keyPostRollMs, stringResource(Res.string.atem_key_postroll),
+            atem.keyPostRollMs, stringResource(Res.string.atem_key_postroll), ROLL_RANGE,
             Modifier.weight(ROLL_WEIGHT),
         ) {
             update { copy(keyPostRollMs = it.coerceAtLeast(0)) }

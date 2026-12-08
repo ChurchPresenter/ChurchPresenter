@@ -971,7 +971,6 @@
     <string name="server_running">En cours d'exécution</string>
     <string name="server_stopped">Arrêté</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Changez le port avant de démarrer le serveur.</string>
     <string name="api_key_protection">Protection par clé API</string>
     <string name="browser_source_note_in_server_settings">Les sorties Browser Source individuelles (paramètres de Projection) peuvent exiger cette clé indépendamment.</string>
@@ -1709,7 +1708,6 @@
     <string name="atem_render_resolution">Résolution de rendu</string>
     <string name="atem_render_width">Largeur</string>
     <string name="atem_render_height">Hauteur</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 ou 60</string>
     <string name="atem_send_to_atem">Envoyer vers ATEM</string>
     <string name="atem_upload_mode">Mode de téléchargement</string>
     <string name="atem_mode_still">Image fixe (image unique)</string>

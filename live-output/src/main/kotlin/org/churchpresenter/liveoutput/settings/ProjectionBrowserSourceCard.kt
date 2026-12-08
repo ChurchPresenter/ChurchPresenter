@@ -167,6 +167,7 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
 private val OPTION_CELL_WIDTH = 95.dp
 private val FPS_CELL_WIDTH = 82.dp
 private val OPTION_LABEL_HEIGHT = 32.dp
+private val OPTION_CONTROL_HEIGHT = 34.dp
 
 /** An output's on switch, its name, its address, and the copy, identify and remove buttons. */
 @Composable
@@ -398,13 +399,19 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Tooltip(text = stringResource(Res.string.browser_source_uses_server_api_key)) {
-            CheckboxControl(
-                checked = output.browserSourceApiKeyRequired,
-                onCheckedChange = { checked ->
-                    update(output.copy(browserSourceApiKeyRequired = checked))
-                }
-            )
+        // As tall as the buttons beside it, so the checkbox sits on their center line.
+        Box(
+            modifier = Modifier.fillMaxWidth().height(OPTION_CONTROL_HEIGHT),
+            contentAlignment = Alignment.Center
+        ) {
+            Tooltip(text = stringResource(Res.string.browser_source_uses_server_api_key)) {
+                CheckboxControl(
+                    checked = output.browserSourceApiKeyRequired,
+                    onCheckedChange = { checked ->
+                        update(output.copy(browserSourceApiKeyRequired = checked))
+                    }
+                )
+            }
         }
     }
 }

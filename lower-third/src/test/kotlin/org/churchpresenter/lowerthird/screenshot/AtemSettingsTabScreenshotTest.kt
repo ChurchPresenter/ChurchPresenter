@@ -57,7 +57,7 @@ class AtemSettingsTabScreenshotTest {
 
     @Test
     fun `a field with focus`() = shoot("field_focused") {
-        onAllNodes(hasSetTextAction() and hasText("30"))[0].performClick()
+        onAllNodes(hasSetTextAction() and hasText("30.00"))[0].performClick()
     }
 
     /** A host typed in, which is all it takes to arm Test Connection. */

@@ -4,6 +4,7 @@ package org.churchpresenter.lowerthird
 
 import kotlinx.coroutines.CompletableDeferred
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -157,5 +158,17 @@ class LowerThirdAtemDialogExtraTest {
             waitForIdle()
 
             assertFalse(hasLtButton(ATEM_UPLOAD_LABEL), "quick upload replaces the single dialog-opening button")
+        }
+
+    @Test
+    fun `an unnamed slot in use is labelled as in use`() =
+        lowerThirdTab(
+            atemReachable = true,
+            queryAtemState = { _, _ -> state(stills = listOf(AtemMediaSlot(index = 0, name = "", isUsed = true))) },
+        ) { _ ->
+            openAtemDialog()
+            waitUntil(timeoutMillis = 5_000) {
+                onAllNodes(hasText("Slot 1 (in use)")).fetchSemanticsNodes().isNotEmpty()
+            }
         }
 }

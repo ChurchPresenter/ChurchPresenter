@@ -1191,7 +1191,6 @@
     <string name="server_running">Pokrenut</string>
     <string name="server_stopped">Zaustavljen</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Promijenite port prije pokretanja poslužitelja.</string>
     <string name="api_key_protection">Zaštita API ključem</string>
     <string name="browser_source_note_in_server_settings">Pojedini Browser Source izlazi (postavke Projekcija) mogu neovisno zahtijevati ovaj ključ.</string>
@@ -1928,7 +1927,6 @@
     <string name="atem_render_resolution">Razlučivost renderiranja</string>
     <string name="atem_render_width">Širina</string>
     <string name="atem_render_height">Visina</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 ili 60</string>
     <string name="atem_capacity_equal">Kapacitet isječaka: %1$d banaka, svaki do %2$d sličica (≈%3$s s) pri %4$s fps</string>
     <string name="atem_capacity_mixed">Kapacitet isječaka: %1$d banaka, do %2$s sličica pri %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d sličica nije dodijeljeno</string>

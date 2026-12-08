@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
@@ -14,10 +15,14 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CompanionSatelliteSettings
@@ -79,6 +84,7 @@ internal fun AppSettings.onlyConnection(): CompanionSatelliteSettings =
 internal object SatLabel {
     const val NAME = "Name"
     const val HOST = "Host"
+    const val PORT = "Port"
     const val TAB_DEVICE_ID = "Tab device ID"
     const val LEFT_DEVICE_ID = "Left sidebar device ID"
     const val RIGHT_DEVICE_ID = "Right sidebar device ID"
@@ -164,9 +170,10 @@ internal fun ComposeUiTest.placementBox(
     card: Int = 0,
 ): SemanticsNodeInteraction {
     val ordinal = card * Placement.entries.size + placement.ordinal
-    // The caption is the field's own label, drawn inside the field, so the field itself carries it; the
-    // fields come in the tree in the order the blocks run down the card.
-    val boxes = onAllNodes(hasSetTextAction() and hasText(caption))
+    // The caption is drawn above the input as uppercased text, while the input itself is named by
+    // the same words as its content description; the fields come in the tree in the order the
+    // blocks run down the card.
+    val boxes = onAllNodes(hasSetTextAction() and hasContentDescription(caption, ignoreCase = true))
     val count = boxes.fetchSemanticsNodes(atLeastOneRootRequired = false).size
     check(ordinal in 0 until count) {
         "wanted \"$caption\" #$ordinal but only $count are on screen — is the placement switched on?"
@@ -195,7 +202,10 @@ internal fun ComposeUiTest.typeIntoPlacement(
     text: String,
     card: Int = 0,
 ) {
-    placementBox(placement, caption, card).performTextReplacement(text)
+    val box = placementBox(placement, caption, card)
+    box.requestFocus()
+    box.performTextReplacement(text)
+    box.performKeyInput { pressKey(Key.Enter) }
     waitForIdle()
 }
 

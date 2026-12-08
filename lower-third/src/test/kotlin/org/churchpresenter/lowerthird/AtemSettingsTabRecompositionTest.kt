@@ -20,8 +20,8 @@ import kotlin.test.assertTrue
  * Drives the page from its **input** rather than from its controls: the settings object is replaced
  * from outside and the rendered page must follow.
  *
- * This is the direction the behaviour tests cannot cover. The address, port and slot boxes each keep
- * a `remember(...)`-keyed copy of their setting, so a box showing what was typed proves only that it
+ * This is the direction the behaviour tests cannot cover. Every box keeps its own copy of the text it
+ * shows, so a box showing what was typed proves only that it
  * echoed a keystroke — it says nothing about the box re-seeding when the settings change underneath,
  * which is what a settings import does while the dialog is open.
  *

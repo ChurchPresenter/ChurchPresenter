@@ -6,7 +6,6 @@ import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /**
@@ -37,38 +36,25 @@ class AtemSettingsTabKeyTest {
     }
 
     @Test
-    fun `an M-E below the first one is corrected on screen`() = atemTab(
+    fun `an M-E below the first one is clamped when committed`() = atemTab(
         initial = atemSettings { copy(keyMixEffect = 2) },
     ) { get ->
         type(atemFieldUnder(AtemLabel.ME), "0")
+        commit(atemFieldUnder(AtemLabel.ME))
 
         assertEquals(0, get().atemSettings.keyMixEffect, "0 must clamp to the first M/E")
         atemFieldUnder(AtemLabel.ME).assertShows("1", "the box must show the bus it settled on")
     }
 
     @Test
-    fun `an M-E that is not a number leaves the stored bus alone`() = atemTab(
-        initial = atemSettings { copy(keyMixEffect = 1) },
-    ) { get ->
-        type(atemFieldUnder(AtemLabel.ME), "program")
-
-        assertEquals(1, get().atemSettings.keyMixEffect, "nonsense must not reach the stored bus")
-        atemFieldUnder(AtemLabel.ME).assertShows("program", "the box, which does keep what was typed")
-    }
-
-    @Test
-    fun `an M-E the switcher does not have is marked in error`() = atemTab(
+    fun `an M-E the switcher does not have is clamped to its last one`() = atemTab(
         initial = atemSettings { copy(detectedMixEffects = 2) },
-    ) { _ ->
-        val ok = fieldBorderColour(atemFieldUnder(AtemLabel.ME))
-
+    ) { get ->
         type(atemFieldUnder(AtemLabel.ME), "4")
+        commit(atemFieldUnder(AtemLabel.ME))
 
-        assertNotEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.ME)),
-            "a two-M/E switcher has no M/E 4",
-        )
+        assertEquals(1, get().atemSettings.keyMixEffect, "a two-M/E switcher has no M/E 4")
+        atemFieldUnder(AtemLabel.ME).assertShows("2", "the box must show the bus it settled on")
     }
 
     // ── Upstream keyer ──────────────────────────────────────────────────────────────────────────
@@ -85,23 +71,14 @@ class AtemSettingsTabKeyTest {
     }
 
     @Test
-    fun `a keyer below the first one is corrected on screen`() = atemTab(
+    fun `a keyer below the first one is clamped when committed`() = atemTab(
         initial = atemSettings { copy(keyIndex = 3) },
     ) { get ->
         type(atemFieldUnder(AtemLabel.KEY), "0")
+        commit(atemFieldUnder(AtemLabel.KEY))
 
         assertEquals(0, get().atemSettings.keyIndex, "0 must clamp to the first keyer")
         atemFieldUnder(AtemLabel.KEY).assertShows("1", "the box must show the keyer it settled on")
-    }
-
-    @Test
-    fun `a keyer that is not a number leaves the stored keyer alone`() = atemTab(
-        initial = atemSettings { copy(keyIndex = 2) },
-    ) { get ->
-        type(atemFieldUnder(AtemLabel.KEY), "upstream")
-
-        assertEquals(2, get().atemSettings.keyIndex, "nonsense must not reach the stored keyer")
-        atemFieldUnder(AtemLabel.KEY).assertShows("upstream", "the box, which does keep what was typed")
     }
 
     /**
@@ -120,20 +97,16 @@ class AtemSettingsTabKeyTest {
     }
 
     @Test
-    fun `a keyer the selected M-E does not have is marked in error`() = atemTab(
+    fun `a keyer the selected M-E does not have is clamped to its last one`() = atemTab(
         initial = atemSettings {
-            copy(keyIndex = 2, detectedMixEffects = 2, detectedKeyersPerMe = listOf(4, 1))
+            copy(keyMixEffect = 1, detectedMixEffects = 2, detectedKeyersPerMe = listOf(4, 1))
         },
-    ) { _ ->
-        val ok = fieldBorderColour(atemFieldUnder(AtemLabel.KEY))
+    ) { get ->
+        type(atemFieldUnder(AtemLabel.KEY), "3")
+        commit(atemFieldUnder(AtemLabel.KEY))
 
-        type(atemFieldUnder(AtemLabel.ME), "2") // M/E 2 has one keyer; the selected key 3 is now invalid
-
-        assertNotEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.KEY)),
-            "moving to an M/E with fewer keyers must flag the keyer left behind",
-        )
+        assertEquals(0, get().atemSettings.keyIndex, "M/E 2 carries a single keyer")
+        atemFieldUnder(AtemLabel.KEY).assertShows("1", "the box must show the keyer it settled on")
     }
 
     @Test
@@ -177,23 +150,14 @@ class AtemSettingsTabKeyTest {
     }
 
     @Test
-    fun `a DSK below the first one is corrected on screen`() = atemTab(
+    fun `a DSK below the first one is clamped when committed`() = atemTab(
         initial = atemSettings { copy(useDownstreamKey = true, dskIndex = 2) },
     ) { get ->
         type(atemFieldUnder(AtemLabel.DSK), "0")
+        commit(atemFieldUnder(AtemLabel.DSK))
 
         assertEquals(0, get().atemSettings.dskIndex, "0 must clamp to the first DSK")
         atemFieldUnder(AtemLabel.DSK).assertShows("1", "the box must show the keyer it settled on")
-    }
-
-    @Test
-    fun `a DSK that is not a number leaves the stored keyer alone`() = atemTab(
-        initial = atemSettings { copy(useDownstreamKey = true, dskIndex = 1) },
-    ) { get ->
-        type(atemFieldUnder(AtemLabel.DSK), "downstream")
-
-        assertEquals(1, get().atemSettings.dskIndex, "nonsense must not reach the stored keyer")
-        atemFieldUnder(AtemLabel.DSK).assertShows("downstream", "the box, which does keep what was typed")
     }
 
     @Test
@@ -211,18 +175,14 @@ class AtemSettingsTabKeyTest {
     }
 
     @Test
-    fun `a DSK the switcher does not have is marked in error`() = atemTab(
+    fun `a DSK the switcher does not have is clamped to its last one`() = atemTab(
         initial = atemSettings { copy(useDownstreamKey = true, detectedDownstreamKeyers = 2) },
-    ) { _ ->
-        val ok = fieldBorderColour(atemFieldUnder(AtemLabel.DSK))
-
+    ) { get ->
         type(atemFieldUnder(AtemLabel.DSK), "3")
+        commit(atemFieldUnder(AtemLabel.DSK))
 
-        assertNotEquals(
-            ok,
-            fieldBorderColour(atemFieldUnder(AtemLabel.DSK)),
-            "a two-DSK switcher has no DSK 3",
-        )
+        assertEquals(1, get().atemSettings.dskIndex, "a two-DSK switcher has no DSK 3")
+        atemFieldUnder(AtemLabel.DSK).assertShows("2", "the box must show the keyer it settled on")
     }
 
     // ── Roll margins ────────────────────────────────────────────────────────────────────────────
@@ -238,21 +198,15 @@ class AtemSettingsTabKeyTest {
         atemFieldUnder(AtemLabel.PRE_ROLL).assertShows("150", "the pre-roll box")
     }
 
-    /** A negative margin would order the key on air after the animation had already started. */
     @Test
-    fun `a negative pre-roll is corrected to none`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.PRE_ROLL), "-200")
+    fun `a pre-roll beyond ten seconds is clamped when committed`() = atemTab { get ->
+        type(atemFieldUnder(AtemLabel.PRE_ROLL), "20000")
+        assertEquals(300, get().atemSettings.keyPreRollMs, "an out-of-range delay must not be stored while typed")
 
-        assertEquals(0, get().atemSettings.keyPreRollMs, "a negative delay must clamp to none")
-        atemFieldUnder(AtemLabel.PRE_ROLL).assertShows("0", "the box must show the delay it settled on")
-    }
+        commit(atemFieldUnder(AtemLabel.PRE_ROLL))
 
-    @Test
-    fun `a pre-roll that is not a number leaves the stored delay alone`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.PRE_ROLL), "instant")
-
-        assertEquals(300, get().atemSettings.keyPreRollMs, "nonsense must not reach the stored delay")
-        atemFieldUnder(AtemLabel.PRE_ROLL).assertShows("instant", "the box, which does keep what was typed")
+        assertEquals(10000, get().atemSettings.keyPreRollMs, "committing must clamp to the longest delay")
+        atemFieldUnder(AtemLabel.PRE_ROLL).assertShows("10000", "the box must show the delay it settled on")
     }
 
     @Test
@@ -266,20 +220,13 @@ class AtemSettingsTabKeyTest {
         atemFieldUnder(AtemLabel.POST_ROLL).assertShows("450", "the post-roll box")
     }
 
+    /** A negative margin would order the key off air before the animation had finished. */
     @Test
-    fun `a negative post-roll is corrected to none`() = atemTab { get ->
+    fun `a post-roll box takes no minus sign`() = atemTab { get ->
         type(atemFieldUnder(AtemLabel.POST_ROLL), "-1")
 
-        assertEquals(0, get().atemSettings.keyPostRollMs, "a negative delay must clamp to none")
-        atemFieldUnder(AtemLabel.POST_ROLL).assertShows("0", "the box must show the delay it settled on")
-    }
-
-    @Test
-    fun `a post-roll that is not a number leaves the stored delay alone`() = atemTab { get ->
-        type(atemFieldUnder(AtemLabel.POST_ROLL), "later")
-
-        assertEquals(300, get().atemSettings.keyPostRollMs, "nonsense must not reach the stored delay")
-        atemFieldUnder(AtemLabel.POST_ROLL).assertShows("later", "the box, which does keep what was typed")
+        assertEquals(1, get().atemSettings.keyPostRollMs, "the minus sign must be dropped")
+        atemFieldUnder(AtemLabel.POST_ROLL).assertShows("1", "the box must show the delay it kept")
     }
 
     /** The roll margins apply to whichever keyer is driven, so they survive the shape swap. */

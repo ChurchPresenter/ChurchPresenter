@@ -74,23 +74,34 @@ class OBSSettingsTabConnectionTest {
 
     // ── The port box's own guard ────────────────────────────────────────────────────────────────
 
-    /**
-     * The port box takes any text but only stores what parses. Unlike the server tab's, it does not
-     * filter keystrokes — the text stays on screen while the setting keeps its last good value, so
-     * both halves are asserted.
-     */
     @Test
-    fun `a port that is not a number leaves the stored port alone`() {
+    fun `the port box drops anything that is not a digit`() {
+        obsTab(initial = obsEnabled()) { get, _ ->
+            obsFieldShowing("4455").performTextReplacement("9a0b0c1")
+            waitForIdle()
+
+            assertEquals(9001, get().obsSettings.port, "only the digits must reach the stored port")
+            assertObsFieldShows("9001", "the box, which keeps only the digits")
+        }
+    }
+
+    @Test
+    fun `a port with no digits at all leaves the stored port alone`() {
         obsTab(initial = obsEnabled()) { get, _ ->
             obsFieldShowing("4455").performTextReplacement("not-a-port")
             waitForIdle()
 
             assertEquals(4455, get().obsSettings.port, "nonsense must not reach the stored port")
-            assertObsFieldShows("not-a-port", "the box itself, which does show what was typed")
+        }
+    }
 
-            obsFieldShowing("not-a-port").performTextReplacement("9001")
+    @Test
+    fun `a port past the last one is not stored`() {
+        obsTab(initial = obsEnabled()) { get, _ ->
+            obsFieldShowing("4455").performTextReplacement("70000")
             waitForIdle()
-            assertEquals(9001, get().obsSettings.port, "a real port must still land")
+
+            assertEquals(4455, get().obsSettings.port, "70000 is no port and must not be stored")
         }
     }
 
@@ -201,12 +212,8 @@ class OBSSettingsTabConnectionTest {
         }
     }
 
-    /**
-     * A port box left unparseable falls back to 4455 rather than refusing to connect — the tab would
-     * otherwise be stuck with no way to dial while the box holds junk.
-     */
     @Test
-    fun `Connect falls back to the default port when the box will not parse`() {
+    fun `Connect dials the stored port when the box holds no number`() {
         val manager = OBSWebSocketManager()
         try {
             obsTab(initial = obsEnabled { copy(host = "127.0.0.1") }, manager = manager) { get, obs ->
@@ -218,7 +225,7 @@ class OBSSettingsTabConnectionTest {
 
                 assertTrue(
                     obs.status.value == OBSWebSocketManager.ConnectionStatus.CONNECTING,
-                    "an unparseable box must not stop the attempt",
+                    "an emptied box must not stop the attempt",
                 )
             }
         } finally {

@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -18,10 +19,14 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -213,6 +218,10 @@ internal fun ComposeUiTest.serverTextFields(): SemanticsNodeInteractionCollectio
 internal fun ComposeUiTest.fieldShowing(value: String): SemanticsNodeInteraction =
     onNode(hasSetTextAction() and hasText(value))
 
+/** The number field named [label], e.g. `numberField(ServerLabel.PORT)`, whatever it shows. */
+internal fun ComposeUiTest.numberField(label: String): SemanticsNodeInteraction =
+    onNode(hasSetTextAction() and hasContentDescription(label))
+
 /** A labelled button, e.g. `serverButton(ServerLabel.RESTART)`. */
 internal fun ComposeUiTest.serverButton(label: String): SemanticsNodeInteraction =
     onNode(hasClickAction() and hasText(label))
@@ -222,6 +231,12 @@ internal fun ComposeUiTest.serverButton(label: String): SemanticsNodeInteraction
 /** Replaces the text of the field currently showing [showing] with [to]. */
 internal fun ComposeUiTest.retypeField(showing: String, to: String) {
     fieldShowing(showing).performTextReplacement(to)
+    waitForIdle()
+}
+
+/** Presses Enter in the number field named [label], which clamps what it holds into range. */
+internal fun ComposeUiTest.commitField(label: String) {
+    numberField(label).performKeyInput { pressKey(Key.Enter) }
     waitForIdle()
 }
 
@@ -249,6 +264,10 @@ internal fun ComposeUiTest.showBlockedClients() {
     onNode(hasClickAction() and hasText(ServerLabel.BLOCKED)).performScrollTo().performClick()
     waitForIdle()
 }
+
+/** How many nodes are named exactly [name] for a screen reader. */
+internal fun ComposeUiTest.countNamed(name: String): Int =
+    onAllNodesWithContentDescription(name).fetchSemanticsNodes(atLeastOneRootRequired = false).size
 
 /** How many times [text] is rendered. */
 internal fun ComposeUiTest.countOf(text: String): Int =
