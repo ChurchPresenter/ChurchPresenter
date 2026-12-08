@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.Flow
 
@@ -67,11 +68,13 @@ internal fun RemoteCommandEffects(
     uploadPresentationFlow: Flow<File>? = null,
     statisticsManager: StatisticsManager? = null,
 ) {
+    val openTabOnDeckUpload by rememberUpdatedState(appSettings.serverSettings.openTabOnDeckUpload)
     RemotePresentationEffects(
         presentationViewModel = presentationViewModel,
         presenterManager = presenterManager,
         onSettingsChange = onSettingsChange,
-        onSelectTab = onSelectTab,
+        // A deck a phone uploads is added without moving the operator, unless Server settings say so
+        onSelectTab = { tab -> if (openTabOnDeckUpload) onSelectTab(tab) },
         pushCurrentSlideIfLive = pushCurrentSlideIfLive,
         remotePresentationPlayPauseFlow = remotePresentationPlayPauseFlow,
         remotePresentationLoopToggleFlow = remotePresentationLoopToggleFlow,

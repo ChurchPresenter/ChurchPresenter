@@ -1707,6 +1707,8 @@
     <string name="api_key_protection">API Key Protection</string>
     <string name="browser_source_note_in_server_settings">Individual Browser Source outputs (Projection settings) can independently require this key.</string>
     <string name="allow_file_upload">Allow File Upload</string>
+    <string name="open_tab_on_deck_upload">Open the Presentation tab after a deck is uploaded</string>
+    <string name="open_tab_on_deck_upload_description">Off, an uploaded deck is added to the Presentation tab without moving you off the tab you are working in.</string>
     <string name="allow_file_upload_description">Allow mobile devices to upload files (photos and presentations) to this computer.</string>
     <string name="max_media_upload_label">Max media upload (MB)</string>
     <string name="max_media_upload_description">Media files larger than this are rejected. Default %1$d MB (about a 5-minute HD clip) — enough for bumpers and countdowns, not full movies.</string>
@@ -5294,6 +5296,7 @@
     <string name="setting_field_moves_background">Moves background</string>
     <string name="setting_field_multi_translation_divider">Multi translation divider</string>
     <string name="setting_field_multi_translation_spacing">Multi translation spacing</string>
+    <string name="setting_field_open_tab_on_deck_upload">Open tab on deck upload</string>
     <string name="setting_field_override_style">Override style</string>
     <string name="setting_field_overrides">Overrides</string>
     <string name="setting_field_own_background_type">Own background type</string>

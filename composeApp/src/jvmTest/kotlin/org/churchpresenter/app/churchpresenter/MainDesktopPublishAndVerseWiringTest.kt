@@ -97,7 +97,10 @@ class MainDesktopPublishAndVerseWiringTest : MainDesktopComposeHarness() {
     @Test
     fun `a loaded deck reports its slide, and is handed to the phones once remote control is on`() =
         runComposeUiTest {
-            val settings = mutableStateOf(settings())
+            // Opening the Presentation tab is what loads the deck here, and it is off by default
+            val settings = mutableStateOf(
+                settings().let { it.copy(serverSettings = it.serverSettings.copy(openTabOnDeckUpload = true)) },
+            )
             val published = Published()
             val upload = MutableSharedFlow<File>(extraBufferCapacity = 4)
             compose(settings, published, upload)
