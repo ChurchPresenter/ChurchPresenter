@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.band
 
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,6 +21,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
+@OptIn(InternalComposeUiApi::class)
 class BibleLottieGenViewModelTest {
 
     private lateinit var temp: File
@@ -27,6 +30,9 @@ class BibleLottieGenViewModelTest {
 
     @BeforeTest
     fun isolateHome() {
+        // Compottie parses into Compose paths, which 1.13 allows only once a graphics
+        // implementation is registered; no window is open here to do it.
+        registerSkikoComposeImplementation()
         temp = Files.createTempDirectory("band-vm-test").toFile()
         savedHome = System.getProperty("user.home")
         System.setProperty("user.home", temp.absolutePath)

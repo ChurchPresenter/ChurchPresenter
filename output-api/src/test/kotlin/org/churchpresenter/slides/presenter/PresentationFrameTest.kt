@@ -1,6 +1,8 @@
 package org.churchpresenter.slides.presenter
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import org.churchpresenter.presentationengine.model.Direction
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.LayerState
@@ -12,7 +14,13 @@ import kotlin.test.assertNull
 import kotlin.test.assertSame
 
 /** The frame every output window draws a deck from, as the player hands it over. */
+@OptIn(InternalComposeUiApi::class)
 class PresentationFrameTest {
+
+    // Compose 1.13 makes a bitmap only once a graphics implementation is registered.
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val bitmap = ImageBitmap(4, 4)
     private val layer = PlacedLayer(
