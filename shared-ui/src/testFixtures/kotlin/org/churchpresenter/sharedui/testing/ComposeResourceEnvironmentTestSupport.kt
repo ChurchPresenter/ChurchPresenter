@@ -1,8 +1,5 @@
 package org.churchpresenter.sharedui.testing
 
-import kotlin.reflect.ExperimentalCompanionExtensions
-import kotlin.reflect.KClass
-import kotlin.reflect.KDeclarationContainer
 import kotlin.reflect.KFunction
 import kotlin.reflect.KParameter
 import kotlin.reflect.KType
@@ -70,10 +67,6 @@ object ComposeResourceEnvironmentTestSupport {
         override val isOpen: Boolean = false
         override val isAbstract: Boolean = false
         override val isSuspend: Boolean = false
-
-        @OptIn(ExperimentalCompanionExtensions::class)
-        override val companionExtensionClass: KClass<*>? = null
-        override val container: KDeclarationContainer? = null
         override val isInline: Boolean = false
         override val isExternal: Boolean = false
         override val isOperator: Boolean = false
