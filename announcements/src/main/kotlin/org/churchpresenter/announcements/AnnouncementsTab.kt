@@ -30,10 +30,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import org.churchpresenter.sharedui.utils.PreviewOutput
@@ -176,13 +173,7 @@ fun AnnouncementsTab(
                 twoColHeightPx = it.height
                 twoColWidthPx = it.width
             }) {
-                Row(
-                    modifier = Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .width(maxOf(with(density) { twoColWidthPx.toDp() }, ANNOUNCEMENT_TWO_COLUMN_MIN))
-                        .fillMaxHeight()
-                        .padding(start = 4.dp, end = 4.dp, bottom = 4.dp),
-                ) {
+                Row(modifier = Modifier.fillMaxSize().padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
                     // ── LEFT: text + timer ──────────────
                     AnnouncementsLeftColumn(viewModel)
 
