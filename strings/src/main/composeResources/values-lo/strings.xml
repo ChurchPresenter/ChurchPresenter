@@ -66,7 +66,7 @@
     <string name="shadow_opacity">ຄວາມເຂັ້ມ (%)</string>
     <string name="hold_live">ຄ້າງຈໍສົດ</string>
     <string name="bible_split_browse_mode">ໂໝດເບິ່ງແບບແຍກ</string>
-    <string name="bible_split_long_verses">ແບ່ງຂໍ້ພຣະຄຳຍາວອອກເປັນສອງສະໄລ້</string>
+    <string name="bible_split_long_verses">ແບ່ງຂໍ້ທີ່ຍາວອອກເປັນຫຼາຍສະໄລ</string>
     <string name="bible_split_long_verses_off">ປິດ</string>
     <string name="words_suffix">ຄຳ</string>
     <string name="bible_cross_references">ຂໍ້ອ້າງອີງໂຢງ</string>
@@ -2991,7 +2991,7 @@
     <string name="profile_ref_above">ເໜືອຂໍ້</string>
     <string name="profile_translation_divider">ເສັ້ນແບ່ງລະຫວ່າງສະບັບແປ</string>
     <string name="profile_space_between_translations">ໄລຍະຫ່າງລະຫວ່າງສະບັບແປ</string>
-    <string name="profile_split_words">ແບ່ງຂໍ້ທີ່ຍາວກວ່າຈຳນວນຄຳນີ້.</string>
+    <string name="profile_split_words">ຈຳນວນຄຳສູງສຸດໃນໜຶ່ງສະໄລ. ຂໍ້ທີ່ຍາວກວ່ານີ້ຈະຖືກແບ່ງເປັນຫຼາຍສະໄລ.</string>
     <string name="profile_group_slides">ສະໄລ້</string>
     <string name="profile_title_slide">ສະໄລ້ຫົວຂໍ້</string>
     <string name="profile_title_slide_sub">ເປີດແຕ່ລະເພງດ້ວຍຊື່ ແລະ ເຄຣດິດຂອງມັນ.</string>

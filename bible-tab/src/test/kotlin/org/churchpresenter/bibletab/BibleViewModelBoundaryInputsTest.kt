@@ -170,7 +170,7 @@ class BibleViewModelBoundaryInputsTest {
 
     @Test
     fun `an empty selection has no page to cut`() {
-        assertEquals(emptyList(), emptyList<SelectedVerse>().versePage(VERSE_PAGE_SECOND, true, 25))
+        assertEquals(emptyList(), emptyList<SelectedVerse>().versePage(1, true, 25))
     }
 
     @Test

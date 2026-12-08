@@ -66,7 +66,7 @@
     <string name="shadow_opacity">तीव्रता (%)</string>
     <string name="hold_live">लाइव होल्ड करें</string>
     <string name="bible_split_browse_mode">स्प्लिट ब्राउज़ मोड</string>
-    <string name="bible_split_long_verses">लंबी आयतों को दो स्लाइड में विभाजित करें</string>
+    <string name="bible_split_long_verses">लंबी आयतों को स्लाइडों में बाँटें</string>
     <string name="bible_split_long_verses_off">बंद</string>
     <string name="words_suffix">शब्द</string>
     <string name="bible_cross_references">क्रॉस-संदर्भ</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">वचन के ऊपर</string>
     <string name="profile_translation_divider">अनुवादों के बीच विभाजक</string>
     <string name="profile_space_between_translations">अनुवादों के बीच जगह</string>
-    <string name="profile_split_words">इतने शब्दों से लंबे वचनों को बाँटें।</string>
+    <string name="profile_split_words">एक स्लाइड पर अधिकतम शब्द। लंबी आयतें कई स्लाइडों में बाँटी जाती हैं।</string>
     <string name="profile_group_slides">स्लाइड</string>
     <string name="profile_title_slide">शीर्षक स्लाइड</string>
     <string name="profile_title_slide_sub">हर गीत को उसके शीर्षक और श्रेय के साथ शुरू करता है।</string>

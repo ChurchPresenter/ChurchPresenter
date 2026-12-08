@@ -1570,7 +1570,7 @@
     <string name="dictionary_entry_count">%1$d запісаў</string>
     <string name="copy_verse">Капіраваць верш</string>
     <string name="bible_split_browse_mode">Рэжым раздзеленага прагляду</string>
-    <string name="bible_split_long_verses">Дзяліць доўгія вершы на два слайды</string>
+    <string name="bible_split_long_verses">Дзяліць доўгія вершы на слайды</string>
     <string name="bible_split_long_verses_off">Выкл.</string>
     <string name="words_suffix">слоў</string>
     <string name="bible_cross_references">Перакрыжаваныя спасылкі</string>
@@ -2949,7 +2949,7 @@
     <string name="profile_ref_above">Над вершам</string>
     <string name="profile_translation_divider">Падзяляльнік паміж перакладамі</string>
     <string name="profile_space_between_translations">Прамежак паміж перакладамі</string>
-    <string name="profile_split_words">Дзяліць вершы, даўжэйшыя за гэтую колькасць слоў.</string>
+    <string name="profile_split_words">Найбольшая колькасць слоў на адным слайдзе. Даўжэйшыя вершы дзеляцца на слайды.</string>
     <string name="profile_group_slides">Слайды</string>
     <string name="profile_title_slide">Тытульны слайд</string>
     <string name="profile_title_slide_sub">Пачынае кожную песню з назвы і звестак пра аўтараў.</string>

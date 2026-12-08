@@ -60,7 +60,7 @@
     <string name="shadow_opacity">Intensiivsus (%)</string>
     <string name="hold_live">Hoia eetris</string>
     <string name="bible_split_browse_mode">Jagatud sirvimisrežiim</string>
-    <string name="bible_split_long_verses">Jaga pikad salmid kahele slaidile</string>
+    <string name="bible_split_long_verses">Jaga pikad salmid slaididele</string>
     <string name="bible_split_long_verses_off">Väljas</string>
     <string name="words_suffix">sõna</string>
     <string name="bible_cross_references">Ristviited</string>
@@ -2980,7 +2980,7 @@
     <string name="profile_ref_above">Salmi kohal</string>
     <string name="profile_translation_divider">Eraldaja tõlgete vahel</string>
     <string name="profile_space_between_translations">Vahe tõlgete vahel</string>
-    <string name="profile_split_words">Jaga salmid, mis on pikemad kui nii mitu sõna.</string>
+    <string name="profile_split_words">Kõige rohkem sõnu ühel slaidil. Pikemad salmid jagatakse mitmele slaidile.</string>
     <string name="profile_group_slides">Slaidid</string>
     <string name="profile_title_slide">Pealkirjaslaid</string>
     <string name="profile_title_slide_sub">Alustab iga laulu selle pealkirja ja autoritega.</string>

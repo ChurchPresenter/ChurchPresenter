@@ -35,7 +35,7 @@ import org.churchpresenter.bibletab.bibleTab
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.bibletab.bibleFixture
-import org.churchpresenter.bibletab.splitAtWordMidpoint
+import org.churchpresenter.bibletab.splitIntoPages
 import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.stt.STTManager
 import kotlin.test.AfterTest
@@ -400,7 +400,7 @@ class BibleTabScreenshotTest {
         waitForIdle()
     }
 
-    // -- A long verse shown as two halves ---------------------------------------
+    // -- A long verse shown as pages ---------------------------------------------
 
     /** 60 words, past the count that makes a verse worth splitting. */
     private val longVerse =
@@ -438,7 +438,7 @@ class BibleTabScreenshotTest {
         "split_verse_first_half",
         settings = ::splitting,
         content = longVerseFixture(),
-        presenter = { showing(splitAtWordMidpoint(longVerse).first) },
+        presenter = { showing(splitIntoPages(longVerse, 2)[0]) },
     ) { vm ->
         vm.selectVerse(1)
         waitForIdle()
@@ -449,7 +449,20 @@ class BibleTabScreenshotTest {
         "split_verse_second_half",
         settings = ::splitting,
         content = longVerseFixture(),
-        presenter = { showing(splitAtWordMidpoint(longVerse).second) },
+        presenter = { showing(splitIntoPages(longVerse, 2)[1]) },
+    ) { vm ->
+        vm.selectVerse(1)
+        waitForIdle()
+    }
+
+    @Test
+    fun `the middle page of a verse split in three is live`() = shoot(
+        "split_verse_middle_page",
+        settings = { app ->
+            app.withBibleEverywhere(app.bibleSettings.copy(splitLongVerses = true, longVerseWordCount = 25))
+        },
+        content = longVerseFixture(),
+        presenter = { showing(splitIntoPages(longVerse, 3)[1]) },
     ) { vm ->
         vm.selectVerse(1)
         waitForIdle()

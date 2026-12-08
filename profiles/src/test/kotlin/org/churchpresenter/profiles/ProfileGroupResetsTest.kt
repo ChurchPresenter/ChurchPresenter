@@ -54,7 +54,7 @@ class ProfileGroupResetsTest {
     fun `long verses split at a word count, and the translations group resets`() =
         profilesTab(profileDocument(bible = BibleSettings(splitLongVerses = true))) { get ->
             openCustomizePane(CustomizePane.BIBLE)
-            stepUp("Split long verses across two slides")
+            stepUp("Split long verses across slides")
             assertTrue(get().bible().longVerseWordCount > BibleSettings().longVerseWordCount)
             pressReset()
             assertEquals(BibleSettings().splitLongVerses, get().bible().splitLongVerses)

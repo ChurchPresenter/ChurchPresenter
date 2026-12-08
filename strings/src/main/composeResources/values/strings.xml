@@ -111,7 +111,7 @@
     <string name="shadow_opacity">Intensity (%)</string>
     <string name="hold_live">Hold Live</string>
     <string name="bible_split_browse_mode">Split Browse Mode</string>
-    <string name="bible_split_long_verses">Split long verses across two slides</string>
+    <string name="bible_split_long_verses">Split long verses across slides</string>
     <string name="bible_split_long_verses_off">Off</string>
     <string name="words_suffix">words</string>
     <string name="bible_cross_references">Cross References</string>
@@ -3253,7 +3253,7 @@
     <string name="profile_ref_above">Above verse</string>
     <string name="profile_translation_divider">Divider between translations</string>
     <string name="profile_space_between_translations">Space between translations</string>
-    <string name="profile_split_words">Split verses longer than this many words.</string>
+    <string name="profile_split_words">The most words on one slide. Longer verses are split across slides.</string>
     <string name="profile_group_slides">Slides</string>
     <string name="profile_title_slide">Title slide</string>
     <string name="profile_title_slide_sub">Opens each song with its title and credits.</string>

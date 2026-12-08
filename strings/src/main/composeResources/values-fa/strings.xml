@@ -66,7 +66,7 @@
     <string name="shadow_opacity">شدت (%)</string>
     <string name="hold_live">نگه‌داشتن زنده</string>
     <string name="bible_split_browse_mode">حالت مرور جداگانه</string>
-    <string name="bible_split_long_verses">تقسیم آیات طولانی به دو اسلاید</string>
+    <string name="bible_split_long_verses">تقسیم آیات طولانی بین اسلایدها</string>
     <string name="bible_split_long_verses_off">خاموش</string>
     <string name="words_suffix">کلمه</string>
     <string name="bible_cross_references">ارجاعات متقابل</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">بالای آیه</string>
     <string name="profile_translation_divider">جداکننده بین ترجمه‌ها</string>
     <string name="profile_space_between_translations">فاصله بین ترجمه‌ها</string>
-    <string name="profile_split_words">آیه‌های طولانی‌تر از این تعداد واژه تقسیم شوند.</string>
+    <string name="profile_split_words">بیشترین تعداد کلمات در یک اسلاید. آیات طولانی‌تر بین چند اسلاید تقسیم می‌شوند.</string>
     <string name="profile_group_slides">اسلایدها</string>
     <string name="profile_title_slide">اسلاید عنوان</string>
     <string name="profile_title_slide_sub">هر سرود را با عنوان و اعتبارهایش آغاز می‌کند.</string>
