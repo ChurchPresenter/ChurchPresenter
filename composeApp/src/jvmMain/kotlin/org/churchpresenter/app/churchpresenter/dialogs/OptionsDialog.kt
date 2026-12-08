@@ -99,6 +99,10 @@ import androidx.compose.runtime.collectAsState
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
 
+/** The Options dialog's size when the screen has not reported a real one. */
+private val FALLBACK_WIDTH = 1400.dp
+private val FALLBACK_HEIGHT = 900.dp
+
 // Values must equal each tab's own position in SettingsTabStrip's row: PrimaryScrollableTabRow's
 // selectedTabIndex/tabIndicatorOffset key off *position*, so a value that outruns its row slot
 // draws the selection indicator over a different tab than the one whose content is showing.
@@ -153,13 +157,17 @@ fun OptionsDialog(
     if (!isVisible) return
 
     val mainWindowState = LocalMainWindowState.current
-    // 1400x900 is bigger than a 1366x768 laptop panel in both directions, so on one this dialog
-    // opened with its own edges — and the Save/Cancel row along the bottom — off the screen, with no
-    // window edge left to drag it back by. It is resizable and every tab scrolls, so giving it less
-    // room costs a scroll; giving it more than the display has costs the controls.
+    // As large as the screen allows, less the margin that keeps its edges — and the Save/Cancel row
+    // along the bottom — on the display. 1400x900 is only the fallback for a screen that has not
+    // reported a real size.
     val size = remember {
         val screen = primaryScreenSizeDp()
-        dialogSizeWithin(1400.dp, 900.dp, screen.width, screen.height)
+        dialogSizeWithin(
+            maxOf(screen.width, FALLBACK_WIDTH),
+            maxOf(screen.height, FALLBACK_HEIGHT),
+            screen.width,
+            screen.height,
+        )
     }
     frame(
         DialogFrameSpec(

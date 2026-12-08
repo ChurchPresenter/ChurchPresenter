@@ -1190,7 +1190,6 @@
     <string name="server_running">Inaendeshwa</string>
     <string name="server_stopped">Imesimamishwa</string>
     <string name="server_port">Mlango</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Badilisha mlango kabla ya kuanzisha seva.</string>
     <string name="api_key_protection">Ulinzi kwa ufunguo wa API</string>
     <string name="browser_source_note_in_server_settings">Kila towe la Browser Source (mipangilio ya makadirio) linaweza kuhitaji ufunguo huu kivyake.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">Ubora wa uchoraji</string>
     <string name="atem_render_width">Upana</string>
     <string name="atem_render_height">Kimo</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 au 60</string>
     <string name="atem_capacity_equal">Uwezo wa klipu: benki %1$d, kila moja hadi fremu %2$d (≈%3$s s) kwa %4$s fps</string>
     <string name="atem_capacity_mixed">Uwezo wa klipu: benki %1$d, hadi fremu %2$s kwa %3$s fps</string>
     <string name="atem_capacity_unassigned">, fremu %1$d hazijagawiwa</string>

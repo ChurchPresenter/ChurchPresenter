@@ -1189,7 +1189,6 @@
     <string name="server_running">运行中</string>
     <string name="server_stopped">已停止</string>
     <string name="server_port">端口</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">请在启动服务器前更改端口。</string>
     <string name="api_key_protection">API 密钥保护</string>
     <string name="browser_source_note_in_server_settings">各个 Browser Source 输出（投影设置）可单独要求使用此密钥。</string>
@@ -1926,7 +1925,6 @@
     <string name="atem_render_resolution">渲染分辨率</string>
     <string name="atem_render_width">宽度</string>
     <string name="atem_render_height">高度</string>
-    <string name="atem_clip_fps_hint">25、30、50 或 60</string>
     <string name="atem_capacity_equal">片段容量：%1$d 组，每组在 %4$s fps 下最多 %2$d 帧（约 %3$s 秒）</string>
     <string name="atem_capacity_mixed">片段容量：%1$d 组，在 %3$s fps 下最多 %2$s 帧</string>
     <string name="atem_capacity_unassigned">，%1$d 帧未分配</string>

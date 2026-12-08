@@ -1189,7 +1189,6 @@
     <string name="server_running">Berjalan</string>
     <string name="server_stopped">Berhenti</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Ubah port sebelum menjalankan server.</string>
     <string name="api_key_protection">Perlindungan Kunci API</string>
     <string name="browser_source_note_in_server_settings">Setiap keluaran Browser Source (pengaturan Proyeksi) dapat mewajibkan kunci ini secara terpisah.</string>
@@ -1926,7 +1925,6 @@
     <string name="atem_render_resolution">Resolusi render</string>
     <string name="atem_render_width">Lebar</string>
     <string name="atem_render_height">Tinggi</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 atau 60</string>
     <string name="atem_capacity_equal">Kapasitas klip: %1$d bank, masing-masing hingga %2$d bingkai (≈%3$s d) pada %4$s fps</string>
     <string name="atem_capacity_mixed">Kapasitas klip: %1$d bank, hingga %2$s bingkai pada %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d bingkai belum dialokasikan</string>

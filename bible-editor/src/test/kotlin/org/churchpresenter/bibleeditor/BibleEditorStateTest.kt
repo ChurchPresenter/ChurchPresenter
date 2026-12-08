@@ -50,6 +50,21 @@ class BibleEditorStateTest {
     }
 
     @Test
+    fun `a preferred Bible spelled with a different path still opens`() {
+        val roundabout = File(fixture.bibles, "../bibles/./rst.spb")
+        assertEquals("rst.spb", state(preferred = listOf(roundabout)).selected?.key)
+    }
+
+    @Test
+    fun `pickPreferred takes the first wanted Bible on the shelf and nothing when none is there`() {
+        val shelf = state(preferred = emptyList()).shelf
+        val elsewhere = File(fixture.root, "elsewhere/other.spb")
+        assertEquals("rst.spb", pickPreferred(listOf(elsewhere, fixture.rst, fixture.kjv), shelf)?.key)
+        assertNull(pickPreferred(listOf(elsewhere), shelf))
+        assertNull(pickPreferred(emptyList(), shelf))
+    }
+
+    @Test
     fun `with nothing preferred it opens the first Bible, and an empty folder opens none`() {
         assertEquals("kjv.spb", state(preferred = emptyList()).selected?.key)
         val empty = state(folder = File(fixture.root, "none"))

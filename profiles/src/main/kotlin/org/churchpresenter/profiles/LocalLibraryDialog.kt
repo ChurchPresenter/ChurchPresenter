@@ -45,7 +45,7 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.profiles.generated.resources.Res as BundledRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
@@ -168,7 +168,7 @@ fun LocalLibraryDialog(
     val mainWindowState = LocalMainWindowState.current
     val dialogState = rememberCenteredDialogState(mainWindowState, 1100.dp, 800.dp)
 
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(titleRes),

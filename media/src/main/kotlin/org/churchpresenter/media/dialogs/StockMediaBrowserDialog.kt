@@ -60,7 +60,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.stock_photo_browse_photos_title
@@ -151,7 +151,7 @@ fun StockMediaBrowserDialog(
     val mainWindowState = LocalMainWindowState.current
     val dialogState = rememberCenteredDialogState(mainWindowState, 1100.dp, 800.dp)
 
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(titleRes),

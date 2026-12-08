@@ -1425,7 +1425,12 @@ class CompanionServerRemoteControlTest {
 
         assertEquals(
             listOf(11, 0),
-            runBlocking { withTimeoutOrNull(2_000) { while (jumps.size < 2) delay(10); jumps.toList() } },
+            runBlocking {
+                withTimeoutOrNull<List<Int>>(2_000) {
+                    while (jumps.size < 2) delay(10)
+                    jumps.toList()
+                }
+            },
             "a stale phone asking for a slide the deck no longer has must not crash the deck",
         )
     }

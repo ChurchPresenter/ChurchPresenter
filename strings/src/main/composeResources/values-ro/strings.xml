@@ -1010,7 +1010,6 @@
     <string name="server_running">Rulează</string>
     <string name="server_stopped">Oprit</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Schimbați portul înainte de a porni serverul.</string>
     <string name="api_key_protection">Protecție prin Cheie API</string>
     <string name="browser_source_note_in_server_settings">Ieșirile individuale Browser Source (setările de Proiecție) pot solicita această cheie în mod independent.</string>
@@ -1714,7 +1713,6 @@
     <string name="atem_render_resolution">Rezoluție de randare</string>
     <string name="atem_render_width">Lățime</string>
     <string name="atem_render_height">Înălțime</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 sau 60</string>
     <string name="atem_send_to_atem">Trimite la ATEM</string>
     <string name="atem_upload_mode">Mod de încărcare</string>
     <string name="atem_mode_still">Imagine statică (un singur cadru)</string>

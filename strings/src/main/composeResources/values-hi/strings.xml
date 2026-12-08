@@ -1190,7 +1190,6 @@
     <string name="server_running">चल रहा है</string>
     <string name="server_stopped">बंद है</string>
     <string name="server_port">पोर्ट</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">सर्वर शुरू करने से पहले पोर्ट बदलें।</string>
     <string name="api_key_protection">API की से सुरक्षा</string>
     <string name="browser_source_note_in_server_settings">हर Browser Source आउटपुट (प्रोजेक्शन सेटिंग्स) अलग से इस की की माँग कर सकता है।</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">रेंडर रिज़ॉल्यूशन</string>
     <string name="atem_render_width">चौड़ाई</string>
     <string name="atem_render_height">ऊँचाई</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 या 60</string>
     <string name="atem_capacity_equal">क्लिप क्षमता: %1$d बैंक, प्रत्येक %4$s fps पर अधिकतम %2$d फ़्रेम (≈%3$s से)</string>
     <string name="atem_capacity_mixed">क्लिप क्षमता: %1$d बैंक, %3$s fps पर अधिकतम %2$s फ़्रेम</string>
     <string name="atem_capacity_unassigned">, %1$d फ़्रेम अनिर्दिष्ट</string>

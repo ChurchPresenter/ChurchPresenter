@@ -302,6 +302,30 @@ internal class AppRootState(
     /** Goes up each time the Bible editor saves, for the Bible tab to load the corrections. */
     var bibleEditsRevision by mutableIntStateOf(0)
     var showMemoryMonitorWindow by mutableStateOf(false)
+
+    // Each goes up when its window is asked for, open or not, so one already open comes to the front.
+    var converterRaise by mutableIntStateOf(0)
+    var songLibraryRaise by mutableIntStateOf(0)
+    var styleEditorRaise by mutableIntStateOf(0)
+    var memoryMonitorRaise by mutableIntStateOf(0)
+
+    /** Opens the Song Library Manager, or brings it to the front if it is open. */
+    fun openSongLibrary() {
+        showSongLibraryWindow = true
+        songLibraryRaise++
+    }
+
+    /** Opens the style editor, or brings it to the front if it is open. */
+    fun openStyleEditor() {
+        showStyleEditorWindow = true
+        styleEditorRaise++
+    }
+
+    /** Opens the memory monitor, or brings it to the front if it is open. */
+    fun openMemoryMonitor() {
+        showMemoryMonitorWindow = true
+        memoryMonitorRaise++
+    }
     var developerMenuUnlocked by mutableStateOf(false)
 
     /** Signage's controller, made the first time the Signage tab is shown -- see `SignageEffect`. */

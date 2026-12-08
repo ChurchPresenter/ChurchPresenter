@@ -2,11 +2,14 @@ package org.churchpresenter.theme
 
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.unit.dp
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -17,7 +20,12 @@ import kotlin.test.assertIs
  *
  * Outlines are built at density 1, so a dp is a pixel and the numbers read directly.
  */
+@OptIn(InternalComposeUiApi::class)
 class AppShapeTest {
+
+    /** Compose 1.13 makes a [androidx.compose.ui.graphics.Path] only once a graphics implementation is registered. */
+    @BeforeTest
+    fun registerGraphics() = registerSkikoComposeImplementation()
 
     private val density = Density(1f)
     private val card = Size(200f, 100f)

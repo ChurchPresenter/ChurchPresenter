@@ -47,7 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.converter.library.DuplicateFinder
 import kotlinx.coroutines.Dispatchers
@@ -379,7 +379,7 @@ fun BulkRenameTab() {
                 try { DuplicateFinder.readFileWithFallback(f) } catch (_: Exception) { "" }
             }
         }
-        DialogWindow(
+        OwnedDialogWindow(
             onCloseRequest = { renameCompareFiles = null },
             title = Strings.compareTitle(cFiles.first().nameWithoutExtension),
             resizable = true,

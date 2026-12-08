@@ -87,7 +87,7 @@ class AtemSettingsTabTest {
         atemPortBox().assertShows("9911", "the port box")
         atemFieldUnder(AtemLabel.WIDTH).assertShows("1280", "the render width box")
         atemFieldUnder(AtemLabel.HEIGHT).assertShows("720", "the render height box")
-        atemFieldUnder(AtemLabel.FPS).assertShows("25", "the clip fps box")
+        atemFieldUnder(AtemLabel.FPS).assertShows("25.00", "the clip fps box, to two decimals")
         atemFieldUnder(AtemLabel.PRE_ROLL).assertShows("150", "the key pre-roll box")
         atemFieldUnder(AtemLabel.POST_ROLL).assertShows("250", "the key post-roll box")
 
@@ -106,7 +106,7 @@ class AtemSettingsTabTest {
         atemPortBox().assertShows("9910", "the ATEM control port")
         atemFieldUnder(AtemLabel.WIDTH).assertShows("1920", "the default render width")
         atemFieldUnder(AtemLabel.HEIGHT).assertShows("1080", "the default render height")
-        atemFieldUnder(AtemLabel.FPS).assertShows("30", "the default clip fps, formatted without a decimal")
+        atemFieldUnder(AtemLabel.FPS).assertShows("30.00", "the default clip fps, to two decimals")
         atemFieldUnder(AtemLabel.STILL_SLOT).assertShows("1", "still slot 0, shown 1-based")
         atemFieldUnder(AtemLabel.CLIP_SLOT).assertShows("1", "clip slot 0, shown 1-based")
         atemFieldUnder(AtemLabel.BACKGROUND_SLOT_1).assertShows("2", "background slot 1, shown 1-based")

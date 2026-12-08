@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -52,33 +53,31 @@ class ServerSettingsTabTest {
         }
     }
 
-    /**
-     * The field refuses non-digits at the keystroke rather than accepting and then discarding them:
-     * `onValueChange` only takes the text when it is all digits, so nonsense never reaches the box
-     * at all. Asserted on the box as well as on the setting, because those are two different claims.
-     */
     @Test
-    fun `the port field refuses anything that is not digits`() = serverTab { get, _ ->
-        retypeField(Constants.SERVER_DEFAULT_PORT.toString(), "not-a-port")
-        assertFieldShows(
-            Constants.SERVER_DEFAULT_PORT.toString(),
-            "the port field after nonsense was typed into it",
-        )
-        assertEquals(Constants.SERVER_DEFAULT_PORT, get().serverSettings.port, "and the stored port is untouched")
+    fun `the port field drops anything that is not a digit`() = serverTab { get, _ ->
+        retypeField(Constants.SERVER_DEFAULT_PORT.toString(), "9a1b2c5")
+        assertFieldShows("9125", "the port field, which keeps only the digits")
+        assertEquals(9125, get().serverSettings.port, "and the digits are stored")
+    }
 
-        // The accepted value proves the field was live for the rejected one too.
-        retypeField(Constants.SERVER_DEFAULT_PORT.toString(), "9125")
+    @Test
+    fun `a port with no digits at all leaves the stored port alone`() = serverTab { get, _ ->
+        retypeField(Constants.SERVER_DEFAULT_PORT.toString(), "not-a-port")
+        assertEquals(Constants.SERVER_DEFAULT_PORT, get().serverSettings.port, "the stored port is untouched")
+
+        numberField(ServerLabel.PORT).performTextReplacement("9125")
+        waitForIdle()
         assertEquals(9125, get().serverSettings.port, "a real port must still land")
     }
 
-    /** Five digits is the cap, so a six-digit port is refused the same way. */
     @Test
-    fun `the port field refuses more than five digits`() = serverTab { get, _ ->
+    fun `a port past the last one is clamped to it on Enter`() = serverTab { get, _ ->
         retypeField(Constants.SERVER_DEFAULT_PORT.toString(), "123456")
-        assertEquals(Constants.SERVER_DEFAULT_PORT, get().serverSettings.port, "six digits must be refused")
+        assertEquals(Constants.SERVER_DEFAULT_PORT, get().serverSettings.port, "not stored while typing")
 
-        retypeField(Constants.SERVER_DEFAULT_PORT.toString(), "65535")
-        assertEquals(65535, get().serverSettings.port, "five digits must be accepted")
+        commitField(ServerLabel.PORT)
+        assertEquals(65535, get().serverSettings.port, "Enter clamps it to the last port")
+        assertFieldShows("65535", "the port field after Enter")
     }
 
     /** Five digits past the last port fit the field but are no port, so they are never stored. */
@@ -218,12 +217,12 @@ class ServerSettingsTabTest {
     /** The size cap only exists once uploads are allowed. */
     @Test
     fun `switching uploads on reveals the size cap`() = serverTab { get, _ ->
-        assertEquals(0, countOf(ServerLabel.MAX_UPLOAD), "no cap while uploads are off")
+        assertEquals(0, countNamed(ServerLabel.MAX_UPLOAD), "no cap while uploads are off")
 
         serverSwitch(Switch.FILE_UPLOAD).performScrollTo().performClick()
         waitForIdle()
 
-        assertEquals(1, countOf(ServerLabel.MAX_UPLOAD), "the cap must appear")
+        assertEquals(1, countNamed(ServerLabel.MAX_UPLOAD), "the cap must appear")
         assertFieldShows(
             Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(),
             "the cap on its default",
@@ -244,37 +243,34 @@ class ServerSettingsTabTest {
     }
 
     @Test
-    fun `the upload cap refuses anything that is not digits`() {
+    fun `the upload cap drops anything that is not a digit`() {
         serverTab(initial = serverSettings { copy(fileUploadEnabled = true) }) { get, _ ->
             retypeField(Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(), "lots")
-            assertFieldShows(
-                Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(),
-                "the cap field after nonsense was typed into it",
-            )
             assertEquals(
                 Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB,
                 get().serverSettings.maxMediaUploadMb,
-                "and the stored cap is untouched",
+                "no digits leaves the stored cap untouched",
             )
 
-            retypeField(Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(), "256")
-            assertEquals(256, get().serverSettings.maxMediaUploadMb, "a real number must still land")
+            numberField(ServerLabel.MAX_UPLOAD).performTextReplacement("2x5y6")
+            waitForIdle()
+            assertFieldShows("256", "the cap field, which keeps only the digits")
+            assertEquals(256, get().serverSettings.maxMediaUploadMb, "and the digits are stored")
         }
     }
 
-    /** The same five-digit ceiling the port has. */
     @Test
-    fun `the upload cap refuses more than five digits`() {
+    fun `an upload cap past the largest is clamped to it on Enter`() {
         serverTab(initial = serverSettings { copy(fileUploadEnabled = true) }) { get, _ ->
             retypeField(Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(), "123456")
             assertEquals(
                 Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB,
                 get().serverSettings.maxMediaUploadMb,
-                "six digits must be refused",
+                "not stored while typing",
             )
 
-            retypeField(Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB.toString(), "99999")
-            assertEquals(99999, get().serverSettings.maxMediaUploadMb, "five digits must be accepted")
+            commitField(ServerLabel.MAX_UPLOAD)
+            assertEquals(99999, get().serverSettings.maxMediaUploadMb, "Enter clamps it to the largest cap")
         }
     }
 

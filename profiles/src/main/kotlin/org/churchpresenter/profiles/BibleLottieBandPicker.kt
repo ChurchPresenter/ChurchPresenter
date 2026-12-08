@@ -15,7 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_lottie_gen_window_title
 import org.churchpresenter.strings.generated.resources.bible_font
@@ -149,7 +149,7 @@ internal fun BibleLottieGeneratorWindow(
     val imageFilter = stringResource(Res.string.image_files_filter)
     val fonts = rememberSystemFonts()
     val fontLabel = stringResource(Res.string.bible_font)
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onClose,
         state = dialogState,
         title = stringResource(Res.string.bible_lottie_gen_window_title),

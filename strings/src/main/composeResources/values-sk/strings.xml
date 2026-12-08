@@ -972,7 +972,6 @@
     <string name="server_running">Beží</string>
     <string name="server_stopped">Zastavený</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Zmeňte port pred spustením servera.</string>
     <string name="api_key_protection">Ochrana API kľúčom</string>
     <string name="browser_source_note_in_server_settings">Jednotlivé výstupy Browser Source (nastavenia Projekcie) môžu tento kľúč vyžadovať nezávisle.</string>
@@ -1710,7 +1709,6 @@
     <string name="atem_render_resolution">Rozlíšenie vykreslenia</string>
     <string name="atem_render_width">Šírka</string>
     <string name="atem_render_height">Výška</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 alebo 60</string>
     <string name="atem_send_to_atem">Odoslať do ATEM</string>
     <string name="atem_upload_mode">Režim nahrávania</string>
     <string name="atem_mode_still">Statický obrázok (jeden snímok)</string>

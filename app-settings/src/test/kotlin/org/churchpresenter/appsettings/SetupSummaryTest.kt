@@ -161,4 +161,20 @@ class SetupSummaryTest {
         assertEquals(3, countSongs(root.absolutePath))
         assertEquals(1, countSongBooks(root.absolutePath))
     }
+
+    @Test
+    fun `a path to a file rather than a folder counts as nothing`() {
+        val file = File(temp.root, "not-a-folder.song").apply { writeText("x") }.absolutePath
+        assertEquals(0, countBibleTranslations(file))
+        assertEquals(0, countSongs(file))
+        assertEquals(0, countSongBooks(file))
+    }
+
+    @Test
+    fun `a loose file that is not a song beside a book adds no book`() {
+        val folder = dir("songs-notes")
+        dir("songs-notes/Hymns").song("one")
+        File(folder, "notes.txt").writeText("x")
+        assertEquals(1, countSongBooks(folder.absolutePath), "only the Hymns folder is a book")
+    }
 }

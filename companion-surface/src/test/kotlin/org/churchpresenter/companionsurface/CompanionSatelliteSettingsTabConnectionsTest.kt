@@ -10,6 +10,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
+private const val DEFAULT_TITLE = "Companion Satellite"
+
 /**
  * Drives the list itself: adding connections, removing them, and keeping several apart.
  *
@@ -183,6 +185,40 @@ class CompanionSatelliteSettingsTabConnectionsTest {
             val remaining = get().companionSatelliteConnections.single()
             assertEquals("First", remaining.name)
             assertEquals("10.0.0.1", remaining.host, "the survivor must keep its own values")
+        }
+    }
+
+    @Test
+    fun `Remove with a view model also drops the connection's surfaces`() {
+        val fixture = satelliteSettings(
+            connection { copy(name = "First", showInTab = true) },
+            connection { copy(name = "Second", showInTab = true) },
+        )
+        val viewModel = CompanionSatelliteViewModel()
+        try {
+            satelliteTab(initial = fixture, viewModel = viewModel) { get ->
+                val removedId = get().companionSatelliteConnections.first().id
+                removeButtons()[0].performScrollTo().performClick()
+                waitForIdle()
+
+                assertEquals("Second", get().companionSatelliteConnections.single().name)
+                assertTrue(
+                    viewModel.connectionStates.keys.none { it.connectionId == removedId },
+                    "the removed connection must leave no surface behind",
+                )
+            }
+        } finally {
+            viewModel.dispose()
+        }
+    }
+
+    @Test
+    fun `a card with a blank name is titled with the default caption`() {
+        satelliteTab(initial = satelliteSettings(connection { copy(name = "") })) { _ ->
+            onNodeWithText(DEFAULT_TITLE).assertExists("a blank name must fall back to the default title")
+        }
+        satelliteTab(initial = satelliteSettings(connection { copy(name = "Booth") })) { _ ->
+            onNodeWithText(DEFAULT_TITLE).assertDoesNotExist()
         }
     }
 }

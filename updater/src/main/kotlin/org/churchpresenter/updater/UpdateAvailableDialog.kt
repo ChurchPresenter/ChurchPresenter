@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.update_dialog_check_interval
 import org.churchpresenter.strings.generated.resources.update_dialog_title
@@ -136,7 +136,7 @@ fun UpdateAvailableDialog(
     val hasUpdate = result is UpdateCheckResult.Available
     val dialogHeight = updateDialogHeight(hasUpdate, isManualCheck)
 
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, UPDATE_DIALOG_WIDTH, dialogHeight),
         title = stringResource(

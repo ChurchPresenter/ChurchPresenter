@@ -1703,7 +1703,6 @@
     <string name="server_running">Running</string>
     <string name="server_stopped">Stopped</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Change port before starting the server.</string>
     <string name="api_key_protection">API Key Protection</string>
     <string name="browser_source_note_in_server_settings">Individual Browser Source outputs (Projection settings) can independently require this key.</string>
@@ -2530,7 +2529,6 @@
     <string name="atem_render_resolution">Render Resolution</string>
     <string name="atem_render_width">Width</string>
     <string name="atem_render_height">Height</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 or 60</string>
     <string name="atem_capacity_equal">Clip capacity: %1$d banks, each up to %2$d frames (≈%3$s s) at %4$s fps</string>
     <string name="atem_capacity_mixed">Clip capacity: %1$d banks, up to %2$s frames at %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d frames unassigned</string>

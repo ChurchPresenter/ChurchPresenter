@@ -41,7 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_attribution
 import org.churchpresenter.strings.generated.resources.bible_catalog_done
@@ -95,7 +95,7 @@ fun BibleCatalogBrowserDialog(
     val mainWindowState = LocalMainWindowState.current
     val dialogState = rememberCenteredDialogState(mainWindowState, 860.dp, 780.dp)
 
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(Res.string.bible_catalog_title),

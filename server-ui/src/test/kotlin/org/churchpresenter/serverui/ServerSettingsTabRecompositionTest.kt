@@ -165,7 +165,7 @@ class ServerSettingsTabRecompositionTest {
         serverSwitch(Switch.API_KEY).assertIsOn()
         serverSwitch(Switch.FILE_UPLOAD).assertIsOn()
         onNodeWithText(ServerLabel.API_KEY).assertExists("and the key row must appear with it")
-        onNodeWithText(ServerLabel.MAX_UPLOAD).assertExists("as must the upload cap")
+        onNodeWithContentDescription(ServerLabel.MAX_UPLOAD).assertExists("as must the upload cap")
     }
 
     @Test

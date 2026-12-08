@@ -15,12 +15,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.strings.generated.resources.server_port
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import kotlin.math.roundToInt
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
@@ -74,8 +79,8 @@ import org.churchpresenter.settings.OBSSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.jetbrains.compose.resources.stringResource
 
-/** OBS WebSocket's own default port, used when the field does not hold a number. */
-private const val DEFAULT_OBS_PORT = 4455
+private const val MIN_PORT = 1
+private const val MAX_PORT = 65535
 private const val TRAILING_SPACER_WEIGHT = 3f
 
 @Composable
@@ -90,7 +95,6 @@ fun OBSSettingsTab(
     }
 
     var hostText by remember(obs.host) { mutableStateOf(obs.host) }
-    var portText by remember(obs.port) { mutableStateOf(obs.port.toString()) }
     var passwordText by remember(obs.password) { mutableStateOf(obs.password) }
 
     val status by obsManager.status
@@ -147,14 +151,17 @@ fun OBSSettingsTab(
                                 placeholder = stringResource(Res.string.obs_host_hint),
                                 modifier = Modifier.weight(1f)
                             )
-                            TextField(
-                                value = portText,
-                                onValueChange = { v ->
-                                    portText = v
-                                    v.toIntOrNull()?.let { update { copy(port = it) } }
-                                },
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                modifier = Modifier.width(68.dp)
+                            val portName = stringResource(Res.string.server_port)
+                            NumberField(
+                                value = obs.port.toDouble(),
+                                label = "",
+                                onValueChange = { v -> update { copy(port = v.roundToInt()) } },
+                                range = NumberRange(MIN_PORT.toDouble(), MAX_PORT.toDouble()),
+                                actions = NumberFieldActions(
+                                    increase = stringResource(Res.string.timer_step_increase, portName),
+                                    decrease = stringResource(Res.string.timer_step_decrease, portName),
+                                ),
+                                modifier = Modifier.width(110.dp)
                             )
                         }
                     }
@@ -181,7 +188,7 @@ fun OBSSettingsTab(
                         status = status,
                         errorMessage = errorMessage,
                         onConnect = {
-                            obsManager.connect(hostText, portText.toIntOrNull() ?: DEFAULT_OBS_PORT, passwordText)
+                            obsManager.connect(hostText, obs.port, passwordText)
                         },
                         onDisconnect = { obsManager.disconnect() },
                     )

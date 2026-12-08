@@ -1190,7 +1190,6 @@
     <string name="server_running">Kjører</string>
     <string name="server_stopped">Stoppet</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Endre porten før du starter serveren.</string>
     <string name="api_key_protection">Beskyttelse med API-nøkkel</string>
     <string name="browser_source_note_in_server_settings">Enkelte Browser Source-utganger (projeksjonsinnstillingene) kan kreve denne nøkkelen uavhengig av dette.</string>
@@ -1927,7 +1926,6 @@
     <string name="atem_render_resolution">Renderoppløsning</string>
     <string name="atem_render_width">Bredde</string>
     <string name="atem_render_height">Høyde</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 eller 60</string>
     <string name="atem_capacity_equal">Klippkapasitet: %1$d banker, hver på inntil %2$d bilder (≈%3$s s) ved %4$s fps</string>
     <string name="atem_capacity_mixed">Klippkapasitet: %1$d banker, inntil %2$s bilder ved %3$s fps</string>
     <string name="atem_capacity_unassigned">, %1$d bilder ikke tildelt</string>

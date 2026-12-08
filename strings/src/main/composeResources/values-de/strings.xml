@@ -742,7 +742,6 @@
     <string name="screen_number">Bildschirm %1$d</string>
     <string name="server_description">Ermöglicht Mobilgeräten und Remote-Clients, Lied- und Bibeldaten von dieser App zu empfangen.</string>
     <string name="server_port">Port</string>
-    <string name="server_port_hint">8765</string>
     <string name="server_port_note">Ändern Sie den Port, bevor Sie den Server starten.</string>
     <string name="server_restart">Neustart</string>
     <string name="server_running">Läuft</string>
@@ -1683,7 +1682,6 @@
     <string name="atem_render_resolution">Render-Auflösung</string>
     <string name="atem_render_width">Breite</string>
     <string name="atem_render_height">Höhe</string>
-    <string name="atem_clip_fps_hint">25, 30, 50 oder 60</string>
     <string name="atem_send_to_atem">An ATEM senden</string>
     <string name="atem_upload_mode">Upload-Modus</string>
     <string name="atem_mode_still">Standbild (Einzelbild)</string>
