@@ -13,7 +13,9 @@ import org.churchpresenter.sharedui.models.Presenting
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import io.github.alexzhirkevich.compottie.LottieComposition
 import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
 import org.churchpresenter.presenter.BiblePresenter
@@ -65,7 +67,12 @@ object BenchmarkScenarios {
      * The lower third's Lottie file is parsed here, once, as the app parses one before it goes live
      * rather than inside the output. [sizes] are the output sizes the scenarios will be drawn at.
      */
+    @OptIn(InternalComposeUiApi::class)
     fun all(photo: File, sizes: List<Pair<Int, Int>> = emptyList()): List<Scenario> {
+        // Compottie builds Compose paths as it parses, which Compose 1.13 allows only once its
+        // graphics are registered; the app's window does that before anything goes live, and here
+        // no scene exists yet.
+        registerSkikoComposeImplementation()
         val lowerThird = LottieComposition.parse(lowerThirdJson())
         return listOf(
             "song verse" to { frame ->
