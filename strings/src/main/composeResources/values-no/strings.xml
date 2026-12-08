@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">NETT &amp; LERRET</string>
     <string name="macro_group_outputs">UTGANGER</string>
     <string name="macro_group_lower_third">NEDRE TREDJEDEL</string>
+    <string name="bible_italic_brackets">Vis ord i [hakeparentes] i kursiv</string>
 </resources>

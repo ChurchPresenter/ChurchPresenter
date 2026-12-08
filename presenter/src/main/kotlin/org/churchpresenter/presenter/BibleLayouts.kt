@@ -84,7 +84,7 @@ internal fun BoxWithConstraintsScope.BibleFullScreenStack(
             val textSize = (item.textFontSize * scaleFactor * scale).sp
             val textFont = systemFontFamilyOrDefault(item.textFontType)
             return textMeasurer.measure(
-                itemText(item, verse.verseText),
+                itemText(item, verse.verseText, verse.italicSpans),
                 textStyle(item).copy(fontFamily = textFont, fontSize = textSize),
                 constraints = Constraints(maxWidth = itemWidth(scale)),
             ).size.height
@@ -222,7 +222,7 @@ internal fun BoxWithConstraintsScope.BibleLowerThirdGrid(slide: BibleSlide) {
             val textSize = (item.textFontSize * scaleFactor * scale).sp
             val textFont = systemFontFamilyOrDefault(item.textFontType)
             return textMeasurer.measure(
-                itemText(item, verse.verseText),
+                itemText(item, verse.verseText, verse.italicSpans),
                 textStyle(item).copy(fontFamily = textFont, fontSize = textSize),
                 constraints = Constraints(maxWidth = cellWidth(scale)),
             ).size.height
@@ -344,7 +344,7 @@ internal fun BoxWithConstraintsScope.BibleBandSplit(slide: BibleSlide, sec: Sele
                 textAlign = primaryBibleHorizontalAlignment,
                 fontFamily = primaryBibleFontStyle,
                 fontSize = matchedBibleSize,
-                text = pText(primary.verseText),
+                text = pText(primary.verseText, primary.italicSpans),
                 color = primaryBibleTextColor,
                 style = primaryBibleTextStyleScaled,
                 onTextLayout = pTextPainter::onTextLayout,
@@ -378,7 +378,7 @@ internal fun BoxWithConstraintsScope.BibleBandSplit(slide: BibleSlide, sec: Sele
                 textAlign = secondaryBibleHorizontalAlignment,
                 fontFamily = secondaryBibleFontStyle,
                 fontSize = matchedBibleSize,
-                text = sText(sec.verseText),
+                text = sText(sec.verseText, sec.italicSpans),
                 color = secondaryBibleTextColor,
                 style = secondaryBibleTextStyleScaled,
                 onTextLayout = sTextPainter::onTextLayout,
@@ -424,7 +424,7 @@ private fun BibleSlide.bandSplitFit(constraints: Constraints, sec: SelectedVerse
         constraints = halfConstraint,
     ).size.height
     val initialPH = textMeasurer.measure(
-        pText(primary.verseText),
+        pText(primary.verseText, primary.italicSpans),
         primaryBibleTextStyle.copy(
             fontFamily = primaryBibleFontStyle,
             fontSize = scaledPrimaryBibleSize,
@@ -432,7 +432,7 @@ private fun BibleSlide.bandSplitFit(constraints: Constraints, sec: SelectedVerse
         constraints = halfConstraint,
     ).size.height
     val initialSH = textMeasurer.measure(
-        sText(sec.verseText),
+        sText(sec.verseText, sec.italicSpans),
         secondaryBibleTextStyle.copy(
             fontFamily = secondaryBibleFontStyle,
             fontSize = scaledSecondaryBibleSize,
@@ -465,7 +465,7 @@ private fun BibleSlide.bandSplitFit(constraints: Constraints, sec: SelectedVerse
                 constraints = halfConstraint,
             ).size.height
             val pH = textMeasurer.measure(
-                pText(primary.verseText),
+                pText(primary.verseText, primary.italicSpans),
                 primaryBibleTextStyle.copy(
                     fontFamily = primaryBibleFontStyle,
                     fontSize = scaledPrimaryBibleSize * scale,
@@ -473,7 +473,7 @@ private fun BibleSlide.bandSplitFit(constraints: Constraints, sec: SelectedVerse
                 constraints = halfConstraint,
             ).size.height
             val sH = textMeasurer.measure(
-                sText(sec.verseText),
+                sText(sec.verseText, sec.italicSpans),
                 secondaryBibleTextStyle.copy(
                     fontFamily = secondaryBibleFontStyle,
                     fontSize = scaledSecondaryBibleSize * scale,
@@ -541,7 +541,7 @@ internal fun BoxWithConstraintsScope.BibleBandStack(slide: BibleSlide) {
                 textAlign = primaryBibleHorizontalAlignment,
                 fontFamily = primaryBibleFontStyle,
                 fontSize = matchedFittedSize,
-                text = pText(primary.verseText),
+                text = pText(primary.verseText, primary.italicSpans),
                 color = primaryBibleTextColor,
                 style = primaryBibleTextStyleScaled,
                 onTextLayout = pTextPainter::onTextLayout,
@@ -605,7 +605,7 @@ private fun BibleSlide.bandStackFit(constraints: Constraints): BandFit {
             constraints = widthConstraint,
         ).size.height
         val pH = textMeasurer.measure(
-            pText(primary.verseText),
+            pText(primary.verseText, primary.italicSpans),
             primaryBibleTextStyle.copy(
                 fontFamily = primaryBibleFontStyle,
                 fontSize = scaledPrimaryBibleSize * scale,
@@ -624,7 +624,7 @@ private fun BibleSlide.bandStackFit(constraints: Constraints): BandFit {
         } else 0
         val sH = if (showSecondary) {
             textMeasurer.measure(
-                sText(secondary?.verseText.orEmpty()),
+                sText(secondary?.verseText.orEmpty(), secondary?.italicSpans.orEmpty()),
                 secondaryBibleTextStyle.copy(
                     fontFamily = secondaryBibleFontStyle,
                     fontSize = scaledSecondaryBibleSize * scale,
@@ -709,7 +709,7 @@ private fun BibleSlide.bandStackSecondaryElements(
             textAlign = secondaryBibleHorizontalAlignment,
             fontFamily = secondaryBibleFontStyle,
             fontSize = matchedFittedSize,
-            text = sText(secondary?.verseText.orEmpty()),
+            text = sText(secondary?.verseText.orEmpty(), secondary?.italicSpans.orEmpty()),
             color = secondaryBibleTextColor,
             style = secondaryBibleTextStyleScaled,
             onTextLayout = sTextPainter::onTextLayout,

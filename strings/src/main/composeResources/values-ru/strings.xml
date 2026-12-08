@@ -5453,4 +5453,5 @@
     <string name="macro_group_web_canvas">ВЕБ И ХОЛСТ</string>
     <string name="macro_group_outputs">ВЫВОДЫ</string>
     <string name="macro_group_lower_third">НИЖНИЙ ТИТР</string>
+    <string name="bible_italic_brackets">Курсив для слов в [квадратных скобках]</string>
 </resources>

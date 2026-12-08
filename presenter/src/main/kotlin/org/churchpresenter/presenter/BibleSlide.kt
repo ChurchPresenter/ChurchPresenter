@@ -1,5 +1,6 @@
 package org.churchpresenter.presenter
 
+import org.churchpresenter.core.models.bible.TextSpan
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -82,9 +83,9 @@ internal class BibleSlide(val frame: BibleFrame, val verses: List<SelectedVerse>
     val density get() = frame.density
     val textMeasurer get() = frame.textMeasurer
 
-    fun pText(raw: String) = frame.pText(raw)
+    fun pText(raw: String, italic: List<TextSpan> = emptyList()) = frame.pText(raw, italic)
     fun prText(raw: String) = frame.prText(raw)
-    fun sText(raw: String) = frame.sText(raw)
+    fun sText(raw: String, italic: List<TextSpan> = emptyList()) = frame.sText(raw, italic)
     fun srText(raw: String) = frame.srText(raw)
     fun scaleElementShadow(color: String, size: Int, opacity: Int): Shadow =
         frame.scaleElementShadow(color, size, opacity)
@@ -150,12 +151,14 @@ internal class BibleSlide(val frame: BibleFrame, val verses: List<SelectedVerse>
     // The stack's equivalent of the pText/prText helpers above: this path styles
     // every translation from its own profile rather than from t0/t1, so the
     // transform and word spacing have to be read per item.
-    fun itemText(item: BibleTranslationSettings, raw: String) = styledDisplayText(
-        raw,
-        item.textTransform,
-        spacingEm(item.textLetterSpacing, item.textFontSize),
-        spacingEm(item.textWordSpacing, item.textFontSize),
-    )
+    fun itemText(item: BibleTranslationSettings, raw: String, italic: List<TextSpan> = emptyList()) =
+        styledDisplayText(
+            raw,
+            item.textTransform,
+            spacingEm(item.textLetterSpacing, item.textFontSize),
+            spacingEm(item.textWordSpacing, item.textFontSize),
+            italic,
+        )
     fun itemRefText(item: BibleTranslationSettings, raw: String) = styledDisplayText(
         raw,
         item.referenceTransform,
@@ -333,7 +336,7 @@ internal fun BibleSlide.TranslationBlock(verse: SelectedVerse, item: BibleTransl
     }
     val verseText: @Composable (Boolean) -> Unit = { fill ->
         OutlinedText(
-            text = itemText(item, verse.verseText),
+            text = itemText(item, verse.verseText, verse.italicSpans),
             fillWidth = fill,
             modifier = (if (fill) Modifier.fillMaxWidth() else Modifier)
                 .backdropRoom(item.textBackdropFor(isLowerThird)).then(itemTextPainter.modifier),

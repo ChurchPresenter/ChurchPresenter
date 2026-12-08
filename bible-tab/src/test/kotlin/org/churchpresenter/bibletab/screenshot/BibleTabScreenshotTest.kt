@@ -2,6 +2,7 @@
 
 package org.churchpresenter.bibletab.screenshot
 
+import org.churchpresenter.settings.BracketMarkupFeature
 import org.churchpresenter.bibletab.onEngineScripture
 import org.churchpresenter.bibletab.EngineScripture
 import org.churchpresenter.bibletab.ctrlClickVerse
@@ -59,6 +60,7 @@ class BibleTabScreenshotTest {
 
     @AfterTest
     fun cleanUp() {
+        BracketMarkupFeature.italic = false
         managers.forEach { runCatching { it.dispose() } }
         managers.clear()
         sweep.sweep()
@@ -477,6 +479,55 @@ class BibleTabScreenshotTest {
         vm.selectVerse(1)
         waitForIdle()
     }
+
+    /** Genesis 1 as a module that marks its added words with brackets, the way the KJV prints them in italics. */
+    private fun bracketedFixture() = SpbFixture.buildContent(
+        title = "Test Bible",
+        books = listOf(SpbFixture.Book(1, "Genesis", 1)),
+        verses = listOf(
+            SpbFixture.Verse(1, 1, 1, "In the beginning God created the heaven and the earth."),
+            SpbFixture.Verse(
+                1, 1, 2,
+                "And the earth was without form, and void; and darkness [was] upon the face of the deep. " +
+                    "And the Spirit of God moved upon the face of the waters.",
+            ),
+            SpbFixture.Verse(1, 1, 3, "And God said, Let there be light: and there was light."),
+            SpbFixture.Verse(
+                1, 1, 4,
+                "And God saw the light, that [it was] good: and God divided the light from the darkness.",
+            ),
+            SpbFixture.Verse(
+                1, 1, 5,
+                "And God called the light Day, and the darkness he called Night. " +
+                    "And the evening and the morning were the first day.",
+            ),
+        ),
+    )
+
+    private fun italicBrackets(app: AppSettings): AppSettings {
+        BracketMarkupFeature.italic = true
+        return app.withBibleEverywhere(app.bibleSettings.copy(italicBrackets = true))
+    }
+
+    @Test
+    fun `bracketed words in italics`() = shoot(
+        "italic_brackets_verses",
+        settings = ::italicBrackets,
+        content = bracketedFixture(),
+    )
+
+    @Test
+    fun `search results with bracketed words in italics`() = shoot(
+        "italic_brackets_search",
+        settings = ::italicBrackets,
+        content = bracketedFixture(),
+    ) { runSearch("light") }
+
+    @Test
+    fun `brackets as written while italics are off`() = shoot(
+        "italic_brackets_off",
+        content = bracketedFixture(),
+    )
 
     private companion object {
         const val SECTION = "bibleTab"

@@ -5479,4 +5479,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANVAS</string>
     <string name="macro_group_outputs">IEȘIRI</string>
     <string name="macro_group_lower_third">TREIMEA INFERIOARĂ</string>
+    <string name="bible_italic_brackets">Cuvintele din [paranteze drepte] cu italice</string>
 </resources>

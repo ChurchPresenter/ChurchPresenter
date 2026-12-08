@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">ເວັບ ແລະ ຜ້າໃບ</string>
     <string name="macro_group_outputs">ຜົນອອກ</string>
     <string name="macro_group_lower_third">ແຖບລຸ່ມ</string>
+    <string name="bible_italic_brackets">ສະແດງຄຳໃນ [ວົງເລັບ] ເປັນຕົວເອນ</string>
 </resources>

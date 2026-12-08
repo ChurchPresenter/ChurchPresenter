@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.settings.BracketMarkupFeature
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -54,12 +55,20 @@ internal fun BibleViewModel.launchSearch(debounceMs: Long) {
     val isExactMatch = _selectedModeIndex.value == 1
     val scopeIndex = _selectedScopeIndex.value
     val bookIndex = _selectedBookIndex.value
+    // A translation that marks italic words with brackets has one at any word gap: "это сие" is
+    // written "[это] сие", so the gaps in the query let a bracket sit on either side.
+    val acrossBrackets = appSettings.bibleSettings.italicBrackets && BracketMarkupFeature.italic
+    val escaped = if (acrossBrackets) {
+        query.split(WHITESPACE_RUN).joinToString("\\]?\\s+\\[?") { Regex.escape(it) }
+    } else {
+        Regex.escape(query)
+    }
 
     searchJob = viewModelScope.launch {
         if (debounceMs > 0) delay(debounceMs)
         val results = withContext(ioDispatcher) {
             try {
-                val pattern = if (isExactMatch) "\\b${Regex.escape(query)}\\b" else Regex.escape(query)
+                val pattern = if (isExactMatch) "\\b$escaped\\b" else escaped
                 val searchRegex = Regex(pattern, RegexOption.IGNORE_CASE)
                 if (scopeIndex == SCOPE_CURRENT_BOOK) {
                     bible.searchBible(allWords = false, searchExp = searchRegex, book = bible.getBookId(bookIndex))
@@ -89,3 +98,5 @@ fun BibleViewModel.cycleSearchMode() {
     }
     onSmartQueryChanged(_searchQuery.value)
 }
+
+private val WHITESPACE_RUN = Regex("\\s+")

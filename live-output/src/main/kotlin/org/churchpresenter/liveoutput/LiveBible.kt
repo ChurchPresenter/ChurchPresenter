@@ -4,6 +4,8 @@ import org.churchpresenter.bibletab.BibleOutput
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.bible.unbracketed
+import org.churchpresenter.settings.BracketMarkupFeature
 import org.churchpresenter.sharedui.models.Presenting
 
 /** The verse the operator chose, and the verses the outputs are fading between. Part of [PresenterManager]. */
@@ -65,24 +67,25 @@ internal class LiveBibleState(private val context: PresenterContext) : LiveBible
     override val bibleHold: State<Boolean> = _bibleHold
 
     override fun setSelectedVerse(verse: SelectedVerse) {
-        _selectedVerse.value = verse
+        _selectedVerse.value = verse.withBracketMarkup()
         context.notify(Presenting.BIBLE)
     }
 
     override fun setSelectedVerses(verses: List<SelectedVerse>) {
-        _selectedVerses.value = verses
-        if (verses.isNotEmpty()) {
-            _selectedVerse.value = verses.first()
+        val resolved = verses.withBracketMarkup()
+        _selectedVerses.value = resolved
+        if (resolved.isNotEmpty()) {
+            _selectedVerse.value = resolved.first()
         }
         context.notify(Presenting.BIBLE)
     }
 
     override fun setDisplayedVerses(verses: List<SelectedVerse>) {
-        _displayedVerses.value = verses
+        _displayedVerses.value = verses.withBracketMarkup()
     }
 
     override fun setNextVerses(verses: List<SelectedVerse>) {
-        _nextVerses.value = verses
+        _nextVerses.value = verses.withBracketMarkup()
     }
 
     override fun setBibleTransitionAlpha(alpha: Float) {
@@ -108,3 +111,13 @@ internal class LiveBibleState(private val context: PresenterContext) : LiveBible
         _displayedVerses.value = snapshot.displayedVerses
     }
 }
+
+/**
+ * [this] with its square brackets turned into italics while [BracketMarkupFeature] asks for it, and
+ * as written otherwise. Every verse reaches the outputs through here, whichever tab, remote or
+ * preview sent it.
+ */
+internal fun SelectedVerse.withBracketMarkup(): SelectedVerse =
+    if (BracketMarkupFeature.italic) unbracketed() else this
+
+internal fun List<SelectedVerse>.withBracketMarkup(): List<SelectedVerse> = map { it.withBracketMarkup() }

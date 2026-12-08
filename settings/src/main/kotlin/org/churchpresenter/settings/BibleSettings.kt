@@ -359,6 +359,8 @@ data class BibleSettings(
     val splitBrowseMode: Boolean = false,
     val splitLivePanelWidth: Int = 300,
     val crossReferencesEnabled: Boolean = true,
+    /** Whether a module's `[`...`]` words are drawn in italics with the brackets taken out. */
+    val italicBrackets: Boolean = false,
     val crossReferencesPanel: Boolean = false,
 
     /** Whether the Bible tab shows the "Left off" note above the verses. One per install. */

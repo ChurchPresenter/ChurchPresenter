@@ -5499,4 +5499,5 @@
     <string name="macro_group_web_canvas">இணையம் &amp; கித்தான்</string>
     <string name="macro_group_outputs">வெளியீடுகள்</string>
     <string name="macro_group_lower_third">கீழ்ப்பட்டை</string>
+    <string name="bible_italic_brackets">[அடைப்புக்குறிக்குள்] உள்ள சொற்களைச் சாய்வாகக் காட்டு</string>
 </resources>

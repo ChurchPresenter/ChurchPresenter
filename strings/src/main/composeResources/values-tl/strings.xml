@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANVAS</string>
     <string name="macro_group_outputs">MGA OUTPUT</string>
     <string name="macro_group_lower_third">LOWER THIRD</string>
+    <string name="bible_italic_brackets">Gawing italic ang mga salita sa [bracket]</string>
 </resources>

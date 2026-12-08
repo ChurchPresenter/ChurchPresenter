@@ -5494,4 +5494,5 @@
     <string name="macro_group_web_canvas">WEB &amp; PLATNO</string>
     <string name="macro_group_outputs">IZLAZI</string>
     <string name="macro_group_lower_third">DONJA TRAKA</string>
+    <string name="bible_italic_brackets">Riječi u [uglatim zagradama] u kurzivu</string>
 </resources>

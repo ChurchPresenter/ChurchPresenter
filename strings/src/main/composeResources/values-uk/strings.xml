@@ -5450,4 +5450,5 @@
     <string name="macro_group_web_canvas">ВЕБ І ПОЛОТНО</string>
     <string name="macro_group_outputs">ВИВОДИ</string>
     <string name="macro_group_lower_third">НИЖНЯ ТРЕТИНА</string>
+    <string name="bible_italic_brackets">Курсив для слів у [квадратних дужках]</string>
 </resources>

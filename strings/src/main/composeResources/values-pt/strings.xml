@@ -5478,4 +5478,5 @@
     <string name="macro_group_web_canvas">WEB E CANVAS</string>
     <string name="macro_group_outputs">SAÍDAS</string>
     <string name="macro_group_lower_third">TERÇO INFERIOR</string>
+    <string name="bible_italic_brackets">Colocar em itálico as palavras entre [colchetes]</string>
 </resources>

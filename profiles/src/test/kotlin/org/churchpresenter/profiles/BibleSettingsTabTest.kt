@@ -166,6 +166,7 @@ class BibleSettingsTabTest {
         const val CROSS_REFERENCES = 1
         const val VERSE_AUTO_SCROLL = 2
         const val LEFT_OFF_NOTE = 3
+        const val ITALIC_BRACKETS = 4
     }
 
     /** Clicks checkbox [index] and returns the bible settings that produced. */
@@ -224,6 +225,19 @@ class BibleSettingsTabTest {
 
         assertEquals(false, after.verseAutoScroll, "scrolling ahead starts on and turns off")
         assertEquals(before.copy(verseAutoScroll = false), after)
+    }
+
+    @Test
+    fun `italic brackets starts off and toggles only its own flag`() = runComposeUiTest {
+        val harness = showTab()
+        val before = harness.current.bibleSettings
+        onAllNodes(isToggleable())[Box.ITALIC_BRACKETS].assertIsOff()
+
+        val after = toggle(Box.ITALIC_BRACKETS, harness)
+
+        onAllNodes(isToggleable())[Box.ITALIC_BRACKETS].assertIsOn()
+        assertEquals(before.copy(italicBrackets = true), after)
+        assertEquals(false, toggle(Box.ITALIC_BRACKETS, harness).italicBrackets)
     }
 
     // ── A slot cannot be pointed at a bible another slot already holds ─────────
