@@ -184,7 +184,7 @@ fun AnnouncementsTab(
                     ) { delta ->
                         leftPanelPx = (leftPanelPx + delta).coerceIn(
                             with(density) { 150.dp.toPx() },
-                            (twoColWidthPx - with(density) { 100.dp.toPx() }).coerceAtLeast(
+                            (twoColWidthPx - with(density) { ANNOUNCEMENT_RIGHT_COLUMN_MIN.toPx() }).coerceAtLeast(
                                 with(density) { 150.dp.toPx() },
                             )
                         )

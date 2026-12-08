@@ -76,6 +76,8 @@ fun ConverterWindow(
     theme: ThemeMode,
     initialTab: Int = ConverterTab.BIBLES,
     initialSongSource: String? = null,
+    /** Goes up each time the window is asked for, so an open one comes to the front. */
+    raiseKey: Int = 0,
     onClose: () -> Unit,
     /** The window it opens in -- see [ToolWindowFrame]. */
     frame: ToolWindowFrame = appToolWindowFrame,
@@ -87,7 +89,8 @@ fun ConverterWindow(
     // chosen in the app. Set before the window composes, so the first frame is already right;
     // keyed on the language, so changing it while the window is open redraws it.
     remember(language) { ConverterStrings.setLocale(Locale.forLanguageTag(language.code)) }
-    frame(ToolWindowSpec(stringResource(Res.string.converter_window_title), DpSize(1100.dp, 800.dp), onClose)) {
+    val title = stringResource(Res.string.converter_window_title)
+    frame(ToolWindowSpec(title, DpSize(1100.dp, 800.dp), onClose, raiseKey = raiseKey)) {
         AppWindowRoot(theme = theme) {
             ConverterApp(
                 initialTab = initialTab,
@@ -115,7 +118,9 @@ fun BibleEditorWindow(
     onSaved: () -> Unit = {},
     frame: ToolWindowFrame = appToolWindowFrame,
 ) {
-    frame(ToolWindowSpec(stringResource(Res.string.bible_editor_window_title), DpSize(1240.dp, 820.dp), onClose)) {
+    val title = stringResource(Res.string.bible_editor_window_title)
+    // Asking again for another Bible ("Fix now") raises a window that is already open.
+    frame(ToolWindowSpec(title, DpSize(1240.dp, 820.dp), onClose, raiseKey = preferred.firstOrNull())) {
         AppWindowRoot(theme = theme) {
             BibleEditorApp(
                 bibleFolder = File(bibleFolder),
@@ -143,6 +148,8 @@ fun SongLibraryWindow(
     typicalSongSeconds: (SongItem) -> Int? = { null },
     /** The settings the outputs draw by, for the song editor's Output tab -- null leaves it out. */
     appSettings: AppSettings? = null,
+    /** Goes up each time the window is asked for, so an open one comes to the front. */
+    raiseKey: Int = 0,
     onClose: () -> Unit,
     /** The window it opens in -- see [ToolWindowFrame]. */
     frame: ToolWindowFrame = appToolWindowFrame,
@@ -151,7 +158,7 @@ fun SongLibraryWindow(
     // sets the JVM default locale when the language changes — which is what picks values-xx.
     LaunchedEffect(Unit) { UsageEvents.recordOncePerRun(UsageEvent.SONG_LIBRARY_OPENED) }
     val title = stringResource(Res.string.open_song_library)
-    frame(ToolWindowSpec(title, DpSize(1420.dp, 880.dp), onClose, maximized = true)) {
+    frame(ToolWindowSpec(title, DpSize(1420.dp, 880.dp), onClose, maximized = true, raiseKey = raiseKey)) {
         AppWindowRoot(theme = theme) {
             SongLibraryApp(
                 libraryFolder = File(songStorageDirectory),
@@ -352,11 +359,14 @@ fun LottieGenWindow(
 @Composable
 fun StyleEditorWindow(
     theme: ThemeMode,
+    /** Goes up each time the window is asked for, so an open one comes to the front. */
+    raiseKey: Int = 0,
     onClose: () -> Unit,
     /** The window it opens in -- see [ToolWindowFrame]. */
     frame: ToolWindowFrame = appToolWindowFrame,
 ) {
-    frame(ToolWindowSpec(stringResource(Res.string.style_editor_window_title), DpSize(1500.dp, 950.dp), onClose)) {
+    val title = stringResource(Res.string.style_editor_window_title)
+    frame(ToolWindowSpec(title, DpSize(1500.dp, 950.dp), onClose, raiseKey = raiseKey)) {
         AppWindowRoot(theme = theme) {
             StyleEditorApp(standalone = false)
         }

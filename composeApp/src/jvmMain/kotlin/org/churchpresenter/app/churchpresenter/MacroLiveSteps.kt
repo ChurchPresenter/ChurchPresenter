@@ -49,7 +49,7 @@ private fun AppRootState.present(mode: Presenting) {
 internal fun AppRootState.openMacroWindow(window: String): Boolean {
     when (window.trim().uppercase()) {
         "SETTINGS" -> showOptionsDialog = true
-        "SONG_LIBRARY" -> showSongLibraryWindow = true
+        "SONG_LIBRARY" -> openSongLibrary()
         "CALENDAR" -> showCalendarWindow = true
         "STATISTICS" -> showStatisticsDialog = true
         "SHORTCUTS" -> showKeyboardShortcutsDialog = true

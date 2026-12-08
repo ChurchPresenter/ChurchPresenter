@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.konami_dialog_blessings
 import org.churchpresenter.strings.generated.resources.konami_dialog_button
@@ -71,7 +71,7 @@ fun KonamiEasterEggDialog(
     if (!isVisible) return
 
     val mainWindowState = LocalMainWindowState.current
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, KONAMI_DIALOG_WIDTH, KONAMI_DIALOG_HEIGHT),
         title = stringResource(Res.string.konami_dialog_title),

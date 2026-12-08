@@ -26,7 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.api_key_hint
 import org.churchpresenter.strings.generated.resources.api_key_label
@@ -108,7 +108,7 @@ fun InstanceLinkDialog(
     val mainWindowState = LocalMainWindowState.current
     val dialogState = rememberCenteredDialogState(mainWindowState, 760.dp, 620.dp)
 
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(Res.string.instance_link_title),

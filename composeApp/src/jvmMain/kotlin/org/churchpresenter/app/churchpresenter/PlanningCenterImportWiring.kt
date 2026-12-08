@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.DialogWindow
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.dialogs.songEditorBackgroundButton
 import org.churchpresenter.app.churchpresenter.utils.countDeckSlides
 import org.churchpresenter.bibletab.BibleBookAbbreviations
@@ -152,7 +152,7 @@ private fun withPlanningCenterTokens(
 /** The import's windows: dialogs centred on the main window, in the app's [theme]. */
 private fun planningCenterWindow(theme: ThemeMode): PlanningCenterWindow = { spec, content ->
     val mainWindowState = LocalMainWindowState.current
-    DialogWindow(
+    OwnedDialogWindow(
         onCloseRequest = spec.onClose,
         state = rememberCenteredDialogState(mainWindowState, spec.width, spec.height),
         title = spec.title,
