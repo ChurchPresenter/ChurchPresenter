@@ -199,6 +199,20 @@ live-safe:
       - '**/src/main/**'
       - '**/src/jvmMain/**'
 
+# User-facing text is a string resource: HardcodedUserText fails on a literal handed to Text, or to a
+# contentDescription, placeholder, supportingText or tooltip argument, in main code. :crossword stays English.
+user-text:
+  active: true
+  HardcodedUserText:
+    active: true
+    includes:
+      - '**/src/main/**'
+      - '**/src/jvmMain/**'
+    excludes:
+      - '**/crossword/src/**'
+      # "Aa" is a type sample on a color swatch, the same in every language.
+      - '**/sharedui/composables/LabelColors.kt'
+
 # Looks come from the theme: ThemeTokensOnly fails on a Material import, or a color, corner shape,
 # corner radius, text size or font family literal, in main code. What is excluded below is excluded on purpose.
 theme-tokens:

@@ -44,6 +44,7 @@ object Strings {
 
     // Common buttons/actions
     val selectFolder: String get() = bundle.getString("select_folder")
+    val compare: String get() = bundle.getString("compare")
     val preview: String get() = bundle.getString("preview")
     val convert: String get() = bundle.getString("convert")
     val back: String get() = bundle.getString("back")

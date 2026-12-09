@@ -330,7 +330,7 @@ fun BulkRenameTab() {
                                     if (sameNameFiles.isNotEmpty()) {
                                         IconButton(
                                             icon = rememberVectorPainter(Icons.AutoMirrored.Filled.CompareArrows),
-                                            contentDescription = "Compare",
+                                            contentDescription = Strings.compare,
                                             onClick = {
                                                 val allFiles = listOf(entry.file) + sameNameFiles.map { it.file }
                                                 renameCompareFiles = allFiles

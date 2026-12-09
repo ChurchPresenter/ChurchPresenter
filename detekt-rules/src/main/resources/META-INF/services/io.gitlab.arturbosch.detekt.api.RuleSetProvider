@@ -1,2 +1,3 @@
 org.churchpresenter.detektrules.LiveSafeRuleSetProvider
 org.churchpresenter.detektrules.ThemeTokensRuleSetProvider
+org.churchpresenter.detektrules.UserTextRuleSetProvider

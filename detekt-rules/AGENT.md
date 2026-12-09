@@ -4,9 +4,12 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 ## What it is
 
-**The build's own detekt rules**, as the `live-safe` rule set: `BlockingCallOnEventThread`, which
+**The build's own detekt rules**: `BlockingCallOnEventThread` (the `live-safe` rule set), which
 keeps file, network, decode and sleep calls out of composition on the output paths (root AGENT.md,
-"Live-safe output paths"). A real Gradle module of this build, `include(":detekt-rules")`, on no
+"Live-safe output paths"); `ThemeTokensOnly` (`theme-tokens`); and `HardcodedUserText` (`user-text`),
+which fails on a string literal handed to `Text`, or to a `contentDescription`, `placeholder`,
+`supportingText` or `tooltip` argument (CODING_STANDARDS.md, "User-facing text"). `:crossword` is
+excluded in `config/detekt/detekt.yml`; a literal that is right in every language gets a file line there. A real Gradle module of this build, `include(":detekt-rules")`, on no
 classpath of the app: `cp.detekt` hands its jar to every module's detekt as a plugin, not
 transitively, and the module lints itself with its own jar.
 
@@ -17,6 +20,7 @@ transitively, and the module lints itself with its own jar.
 | `BlockingCallOnEventThread.kt` | The rule: which call names block, which functions are composables, which lambdas leave the event thread |
 | `LiveSafeAllowlist.kt` | Reading `config/architecture/live-safe-allowed.txt`, found in the nearest directory above the file being linted |
 | `LiveSafeRuleSetProvider.kt` | The `live-safe` rule set, registered in `META-INF/services` |
+| `HardcodedUserText.kt`, `UserTextRuleSetProvider.kt` | The rule and its `user-text` rule set |
 | `resources/config/config.yml` | The rule set's defaults, so detekt's config validation knows its keys |
 
 ## Rules
