@@ -16,7 +16,7 @@ class FakeBibleOutput : BibleOutput {
         this.hold.value = hold
     }
 
-    fun setDisplayedVerses(verses: List<SelectedVerse>) {
+    override fun setDisplayedVerses(verses: List<SelectedVerse>) {
         displayed.value = verses
     }
 }

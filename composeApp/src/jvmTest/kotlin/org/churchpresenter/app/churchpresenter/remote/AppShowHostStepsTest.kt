@@ -8,6 +8,11 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.MessageTemplate
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.cycleBibleTranslations
+import org.churchpresenter.settings.orderBibleTranslations
+import org.churchpresenter.settings.swapBibleTranslations
 import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.utils.Constants
@@ -109,6 +114,42 @@ class AppShowHostStepsTest {
         assertEquals(listOf("kjv.spb", "ukr.spb"), stack())
         run(Action.BibleOrder(emptyList()))
         assertEquals(listOf("kjv.spb", "ukr.spb"), stack(), "nothing named leaves it as it is")
+    }
+
+    @Test
+    fun `the macro actions edit the stack as the Bible tab does, every profile's looks going with their places`() {
+        val profile = OutputProfile(
+            id = "p1",
+            bibleSettings = BibleSettings(
+                looksFollowPosition = true,
+                translations = listOf(
+                    BibleTranslationSettings("kjv.spb", textFontSize = 70),
+                    BibleTranslationSettings("rst.spb", textFontSize = 40),
+                ),
+            ),
+        )
+        // The stack as the app saves it, with the legacy primary and secondary names a stack edit keeps current
+        settings = settings.copy(
+            bibleSettings = settings.bibleSettings.withTranslations(settings.bibleSettings.translationList()),
+            projectionSettings = ProjectionSettings(outputProfiles = listOf(profile)),
+        )
+        val start = settings
+
+        run(Action.SwapBibles)
+        assertEquals(start.swapBibleTranslations(), settings)
+        val sizes = settings.projectionSettings.outputProfiles.single().bibleSettings.translations
+        assertEquals(listOf("rst.spb" to 70, "kjv.spb" to 40), sizes.map { it.fileName to it.textFontSize })
+
+        run(Action.SwapBibles)
+        assertEquals(start, settings, "swapped again, everything is back where it was")
+
+        run(Action.CycleBible(forward = true))
+        assertEquals(start.cycleBibleTranslations(forward = true), settings)
+        run(Action.CycleBible(forward = false))
+        assertEquals(start, settings)
+
+        run(Action.BibleOrder(listOf("ukr.spb", "kjv.spb")))
+        assertEquals(start.orderBibleTranslations(listOf("ukr.spb", "kjv.spb")), settings)
     }
 
     @Test

@@ -12,4 +12,11 @@ interface BibleOutput {
     val bibleHold: State<Boolean>
 
     fun setBibleHold(hold: Boolean)
+
+    /**
+     * Redraws the verses on screen as [verses] without sending anything: for the same passage in
+     * another order of Bibles, which a hold has to follow although it keeps what is chosen off the
+     * outputs.
+     */
+    fun setDisplayedVerses(verses: List<SelectedVerse>)
 }

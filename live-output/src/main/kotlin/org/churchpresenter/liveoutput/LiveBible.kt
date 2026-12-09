@@ -32,7 +32,7 @@ interface LiveBible : BibleOutput {
 
     fun setSelectedVerse(verse: SelectedVerse)
     fun setSelectedVerses(verses: List<SelectedVerse>)
-    fun setDisplayedVerses(verses: List<SelectedVerse>)
+    override fun setDisplayedVerses(verses: List<SelectedVerse>)
     fun setNextVerses(verses: List<SelectedVerse>)
     fun setBibleTransitionAlpha(alpha: Float)
     fun setPreviousDisplayedVerses(verses: List<SelectedVerse>)

@@ -176,6 +176,17 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
         )
     }
 
+    // A swap or reorder of the stack moves what is on air into the new order of Bibles
+    val loadedStack = viewModel.loadedTranslations.value.map { it.fileName }
+    val stackSeen = remember { mutableStateOf(loadedStack) }
+    LaunchedEffect(loadedStack) {
+        // Empty while a reload is under way: the stack that comes after it is compared with the one before
+        if (loadedStack.isEmpty()) return@LaunchedEffect
+        val before = stackSeen.value
+        stackSeen.value = loadedStack
+        if (before.isNotEmpty() && before != loadedStack) resendOnAirInStackOrder(viewModel)
+    }
+
     LaunchedEffect(verseSelectionToken) {
         if (viewModel.multiVerseEnabled.value && currentIsPresenting) return@LaunchedEffect
 
@@ -236,3 +247,19 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
 
 /** The verse the schedule handed over, the hand-over's count, and whether it is to go live. */
 internal data class ScheduleVerse(val item: ScheduleItem.BibleVerseItem?, val version: Int, val goLive: Boolean)
+
+/**
+ * Puts the verses on air again in the order the stack now has, where the selection effect does not:
+ * in Split Browse, in a multi-verse selection that is live, and under a hold -- which stays on, with
+ * the held verse redrawn in the new order. Everywhere else the selection effect pushes the verse
+ * itself when the stack changes.
+ */
+internal suspend fun BibleTabScope.resendOnAirInStackOrder(viewModel: BibleViewModel) {
+    val onAir = displayedVerses
+    if (!currentIsPresenting || onAir.isEmpty()) return
+    val held = bibleOutput?.bibleHold?.value == true
+    if (!held && !splitBrowseMode && !viewModel.multiVerseEnabled.value) return
+    val reordered = viewModel.versesOnAirInStackOrder(onAir)
+    if (reordered.isEmpty() || reordered == onAir) return
+    if (held) bibleOutput?.setDisplayedVerses(reordered) else onVerseSelected(reordered)
+}
