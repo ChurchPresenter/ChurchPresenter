@@ -101,6 +101,7 @@ internal fun <T> RowSegmented(
                         SegmentedButtonItem(
                             value = option.value,
                             label = option.label,
+                            tooltip = option.tooltip,
                             testTag = option.testTag,
                             guideTarget = option.guideTarget,
                             width = width(option.label),

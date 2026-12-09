@@ -1708,6 +1708,8 @@
     <string name="api_key_protection">API Key Protection</string>
     <string name="browser_source_note_in_server_settings">Individual Browser Source outputs (Projection settings) can independently require this key.</string>
     <string name="allow_file_upload">Allow File Upload</string>
+    <string name="open_tab_on_deck_upload">Open the Presentation tab after a deck is uploaded</string>
+    <string name="open_tab_on_deck_upload_description">Off, an uploaded deck is added to the Presentation tab without moving you off the tab you are working in.</string>
     <string name="allow_file_upload_description">Allow mobile devices to upload files (photos and presentations) to this computer.</string>
     <string name="max_media_upload_label">Max media upload (MB)</string>
     <string name="max_media_upload_description">Media files larger than this are rejected. Default %1$d MB (about a 5-minute HD clip) — enough for bumpers and countdowns, not full movies.</string>
@@ -3386,7 +3388,10 @@
     <string name="profile_caption_clear_sub">Fades the captions out when nothing new has been said for this long.</string>
     <string name="profile_caption_clear_fade">Fade-out time</string>
     <string name="profile_caption_reading_speed">Reading speed limit</string>
-    <string name="profile_caption_reading_speed_sub">Words never arrive faster than this many characters a second, so each line stays up long enough to read.</string>
+    <string name="profile_caption_reading_speed_sub">Words never arrive faster than this, so each line stays up long enough to read.</string>
+    <string name="profile_caption_reading_speed_measured">Measured in</string>
+    <string name="profile_caption_whole_words">Show whole words</string>
+    <string name="profile_caption_whole_words_sub">Each word appears at once instead of being typed out letter by letter.</string>
     <string name="profile_caption_reading_speed_unit">chars/s</string>
     <string name="profile_caption_roll_up">Slide lines up</string>
     <string name="profile_caption_roll_up_sub">A new line pushes the older ones up smoothly instead of jumping.</string>
@@ -3438,6 +3443,7 @@
     <string name="profile_card_color">Card color</string>
     <string name="profile_card_opacity">Card opacity</string>
     <string name="profile_caption_type_out_sub">The speed is in milliseconds per letter.</string>
+    <string name="profile_caption_type_out_sub_wpm">The speed is in words per minute.</string>
     <string name="profile_caption_show_speed">Show speed</string>
     <string name="profile_caption_speed_fixed">Fixed</string>
     <string name="profile_caption_speed_speaker">Match the speaker</string>
@@ -5084,6 +5090,8 @@
     <string name="setting_field_dim_step_percent">Dim step percent</string>
     <string name="setting_field_drip_feed_enabled">Drip feed enabled</string>
     <string name="setting_field_drip_feed_speed">Drip feed speed</string>
+    <string name="setting_field_drip_feed_unit">Drip feed unit</string>
+    <string name="setting_field_drip_feed_wpm">Drip feed wpm</string>
     <string name="setting_field_editor_show_chords">Editor show chords</string>
     <string name="setting_field_element_shifts">Element shifts</string>
     <string name="setting_field_enabled">Enabled</string>
@@ -5289,6 +5297,7 @@
     <string name="setting_field_moves_background">Moves background</string>
     <string name="setting_field_multi_translation_divider">Multi translation divider</string>
     <string name="setting_field_multi_translation_spacing">Multi translation spacing</string>
+    <string name="setting_field_open_tab_on_deck_upload">Open tab on deck upload</string>
     <string name="setting_field_override_style">Override style</string>
     <string name="setting_field_overrides">Overrides</string>
     <string name="setting_field_own_background_type">Own background type</string>
@@ -5350,6 +5359,9 @@
     <string name="setting_field_qr_foreground_color">Qr foreground color</string>
     <string name="setting_field_rate_limit_cooldown_seconds">Rate limit cooldown seconds</string>
     <string name="setting_field_reading_speed_cps">Reading speed cps</string>
+    <string name="setting_field_reading_speed_unit">Reading speed unit</string>
+    <string name="setting_field_reading_speed_wpm">Reading speed wpm</string>
+    <string name="setting_field_reading_whole_words">Reading whole words</string>
     <string name="setting_field_reference_bold">Reference bold</string>
     <string name="setting_field_reference_font_type">Reference font type</string>
     <string name="setting_field_reference_horizontal_alignment">Reference horizontal alignment</string>

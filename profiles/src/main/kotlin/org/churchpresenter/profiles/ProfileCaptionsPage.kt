@@ -48,6 +48,9 @@ import org.churchpresenter.strings.generated.resources.profile_group_text
 import org.churchpresenter.strings.generated.resources.profile_line_spacing
 import org.churchpresenter.strings.generated.resources.profile_margins
 import org.churchpresenter.strings.generated.resources.profile_ms
+import org.churchpresenter.strings.generated.resources.profile_caption_rsvp_wpm
+import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed_measured
+import org.churchpresenter.strings.generated.resources.profile_caption_type_out_sub_wpm
 import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.stt.presenter.LAYOUT_INTERLEAVED
 import org.churchpresenter.settings.AppSettings
@@ -57,6 +60,8 @@ import org.churchpresenter.settings.CAPTION_TRANSCRIPT_BOX
 import org.churchpresenter.settings.CAPTION_TRANSLATION_BOX
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
+import org.churchpresenter.settings.DRIP_UNIT_MS
+import org.churchpresenter.settings.DRIP_UNIT_WPM
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.TextBox
 import org.jetbrains.compose.resources.stringResource
@@ -71,6 +76,8 @@ private val LINE_SPACING_RANGE = 80..300
 private const val LINE_SPACING_STEP = 10
 private val TYPE_SPEED_RANGE = 1..1000
 private const val TYPE_SPEED_STEP = 10
+private val TYPE_WPM_RANGE = 30..2000
+private const val TYPE_WPM_STEP = 10
 
 /** [STTSettings]' text look, as the shared overlay rows edit it. */
 internal fun STTSettings.displayStyle() = DisplayTextStyle(
@@ -227,21 +234,58 @@ private fun CaptionShowGroup(stt: STTSettings, update: ((STTSettings) -> STTSett
             Res.string.profile_caption_type_out,
             stt.dripFeedEnabled,
             { v -> update { it.copy(dripFeedEnabled = v) } },
-            sub = if (typedAtFixedSpeed) stringResource(Res.string.profile_caption_type_out_sub) else null,
-            paths = listOf("$STT.dripFeedEnabled", "$STT.dripFeedSpeed"),
+            sub = if (typedAtFixedSpeed) {
+                stringResource(
+                    if (stt.dripFeedUnit == DRIP_UNIT_WPM) {
+                        Res.string.profile_caption_type_out_sub_wpm
+                    } else {
+                        Res.string.profile_caption_type_out_sub
+                    },
+                )
+            } else {
+                null
+            },
+            paths = listOf("$STT.dripFeedEnabled", "$STT.dripFeedSpeed", "$STT.dripFeedWpm"),
             extra = {
                 if (typedAtFixedSpeed) {
-                    RowStepper(
-                        stt.dripFeedSpeed,
-                        { v -> update { it.copy(dripFeedSpeed = v) } },
-                        TYPE_SPEED_RANGE,
-                        step = TYPE_SPEED_STEP,
-                        unit = stringResource(Res.string.profile_ms),
-                        fieldWidth = 76.dp,
-                    )
+                    if (stt.dripFeedUnit == DRIP_UNIT_WPM) {
+                        RowStepper(
+                            stt.dripFeedWpm,
+                            { v -> update { it.copy(dripFeedWpm = v) } },
+                            TYPE_WPM_RANGE,
+                            step = TYPE_WPM_STEP,
+                            unit = stringResource(Res.string.profile_caption_rsvp_wpm),
+                            fieldWidth = 76.dp,
+                        )
+                    } else {
+                        RowStepper(
+                            stt.dripFeedSpeed,
+                            { v -> update { it.copy(dripFeedSpeed = v) } },
+                            TYPE_SPEED_RANGE,
+                            step = TYPE_SPEED_STEP,
+                            unit = stringResource(Res.string.profile_ms),
+                            fieldWidth = 76.dp,
+                        )
+                    }
                 }
             },
         )
+        if (typedAtFixedSpeed) {
+            SettingsRow(
+                Res.string.profile_caption_reading_speed_measured,
+                advanced = true,
+                paths = listOf("$STT.dripFeedUnit"),
+            ) {
+                RowSegmented(
+                    options = listOf(
+                        RowOption(DRIP_UNIT_MS, stringResource(Res.string.profile_ms)),
+                        RowOption(DRIP_UNIT_WPM, stringResource(Res.string.profile_caption_rsvp_wpm)),
+                    ),
+                    selected = stt.dripFeedUnit,
+                    onSelect = { v -> update { it.copy(dripFeedUnit = v) } },
+                )
+            }
+        }
         ShowSpeedRow(stt, update)
     }
 }

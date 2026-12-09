@@ -95,9 +95,31 @@ class MainDesktopPublishAndVerseWiringTest : MainDesktopComposeHarness() {
     }
 
     @Test
-    fun `a loaded deck reports its slide, and is handed to the phones once remote control is on`() =
+    fun `an uploaded deck loads without opening the Presentation tab unless the setting says so`() =
         runComposeUiTest {
             val settings = mutableStateOf(settings())
+            val published = Published()
+            val upload = MutableSharedFlow<File>(extraBufferCapacity = 4)
+            compose(settings, published, upload)
+
+            val file = deck(slides = 2)
+            upload.tryEmit(file)
+            waitUntil(timeoutMillis = 10_000) { stableFileId(file) to 2 in published.slideChanges }
+            waitForIdle()
+            assertEquals(
+                emptyList(),
+                published.slidesLoaded,
+                "the tab, which reports a loaded deck, was never opened",
+            )
+        }
+
+    @Test
+    fun `a loaded deck reports its slide, and is handed to the phones once remote control is on`() =
+        runComposeUiTest {
+            // Opening the Presentation tab is what loads the deck here, and it is off by default
+            val settings = mutableStateOf(
+                settings().let { it.copy(serverSettings = it.serverSettings.copy(openTabOnDeckUpload = true)) },
+            )
             val published = Published()
             val upload = MutableSharedFlow<File>(extraBufferCapacity = 4)
             compose(settings, published, upload)

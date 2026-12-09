@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -88,6 +90,11 @@ class MainDesktopAnnouncementAndCueTest {
     private fun ComposeUiTest.scheduleRows(): Int =
         onAllNodesWithTag(SCHEDULE_ROW_CARD_TAG).fetchSemanticsNodes(atLeastOneRootRequired = false).size
 
+    /** Every "Add to Schedule" button on screen -- where it is and whether it is enabled -- for a failure message. */
+    private fun ComposeUiTest.addButtons(): String =
+        onAllNodesWithContentDescription("Add to Schedule").fetchSemanticsNodes(atLeastOneRootRequired = false)
+            .joinToString { "${it.boundsInRoot} enabled=${SemanticsProperties.Disabled !in it.config}" }
+
     private fun ComposeUiTest.addAnnouncementFromTab() {
         annButton("Add to Schedule").performClick()
         waitForIdle()
@@ -118,7 +125,7 @@ class MainDesktopAnnouncementAndCueTest {
         root(base.copy(announcementsSettings = clock)) { seen ->
             addAnnouncementFromTab()
 
-            assertEquals(1, scheduleRows())
+            assertEquals(1, scheduleRows(), "Add to Schedule buttons: ${addButtons()}")
         }
     }
 

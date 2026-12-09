@@ -36,6 +36,7 @@ import org.churchpresenter.strings.generated.resources.profile_caption_dim
 import org.churchpresenter.strings.generated.resources.profile_caption_line_breaks
 import org.churchpresenter.strings.generated.resources.profile_caption_max_chars
 import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed
+import org.churchpresenter.strings.generated.resources.profile_caption_whole_words
 import org.churchpresenter.strings.generated.resources.profile_caption_roll_up
 import org.churchpresenter.strings.generated.resources.profile_caption_shape_band
 import org.churchpresenter.strings.generated.resources.profile_caption_style
@@ -158,7 +159,8 @@ private fun ProfilePage.searchTerms(): List<StringResource> = when (this) {
             Res.string.profile_group_reading, Res.string.profile_caption_style,
             Res.string.profile_caption_style_ticker, Res.string.profile_caption_style_pop_on,
             Res.string.profile_caption_shape_band, Res.string.profile_caption_clear,
-            Res.string.profile_caption_reading_speed, Res.string.profile_caption_roll_up,
+            Res.string.profile_caption_reading_speed, Res.string.profile_caption_whole_words,
+            Res.string.profile_caption_roll_up,
             Res.string.profile_caption_dim, Res.string.profile_caption_line_breaks,
             Res.string.profile_caption_max_chars, Res.string.profile_caption_all_caps,
             Res.string.profile_caption_translation_size, Res.string.profile_margins,

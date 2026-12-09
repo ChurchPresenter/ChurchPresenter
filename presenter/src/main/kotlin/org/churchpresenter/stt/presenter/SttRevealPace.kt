@@ -4,7 +4,11 @@ import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
+import org.churchpresenter.settings.READING_UNIT_WPM
 import org.churchpresenter.settings.RSVP_FLASH_PHRASE
+import org.churchpresenter.settings.CHARS_PER_WORD
+import org.churchpresenter.settings.CaptionReading
+import org.churchpresenter.settings.dripFeedMsPerChar
 import org.churchpresenter.settings.STTSettings
 import kotlin.math.roundToLong
 
@@ -36,6 +40,16 @@ private val RSVP_WORDS_RANGE = 1..3
 
 private const val READING_MS_PER_SECOND = 1000L
 
+private val READING_WPM_RANGE = 30..600
+
+/** The milliseconds a character of a limited reveal takes: the reading-speed limit in either unit, 0 when off. */
+private fun readingLimitMs(reading: CaptionReading): Long = when {
+    !reading.readingSpeedLimit -> 0L
+    reading.readingSpeedUnit == READING_UNIT_WPM ->
+        MS_PER_MINUTE / (reading.readingSpeedWpm.coerceIn(READING_WPM_RANGE) * CHARS_PER_WORD)
+    else -> READING_MS_PER_SECOND / reading.readingSpeedCps.coerceAtLeast(1)
+}
+
 /**
  * The pace [s] reveals its captions at, or null when they appear all at once.
  *
@@ -44,15 +58,16 @@ private const val READING_MS_PER_SECOND = 1000L
  * speaker brings the words a word at a time at that pace, starting at [TYPICAL_SPEECH_MS_PER_CHAR]
  * until it can be measured. The reading-speed limit never lets words
  * arrive faster than that many characters a second: on its own it brings them a word at a time, and
- * otherwise it slows the reveal down to it when the reveal is faster. RSVP always paces: a flash of
+ * otherwise it slows the reveal down to it when the reveal is faster -- measured in characters a second
+ * or in words a minute (see [readingLimitMs]). Whole words brings each word on at once rather than
+ * typing it out. RSVP always paces: a flash of
  * words at a time, at the speaker's pace or none, never past its words a minute. Pop-on never types -- its words
  * arrive in whole segments -- so there the limit holds each segment back instead; the ticker keeps
  * its own scroll speed, and both ignore the speaker's.
  */
 internal fun revealPace(s: STTSettings, speakerMsPerChar: Long? = null): RevealPace? {
     val reading = s.reading
-    val cps = reading.readingSpeedCps.coerceAtLeast(1)
-    val limitMs = if (reading.readingSpeedLimit) READING_MS_PER_SECOND / cps else 0L
+    val limitMs = readingLimitMs(reading)
     val speaker = speakerMsPerChar?.takeIf { s.matchSpeakerPace }
     return when {
         reading.style == CAPTION_STYLE_RSVP -> RevealPace(
@@ -68,8 +83,10 @@ internal fun revealPace(s: STTSettings, speakerMsPerChar: Long? = null): RevealP
         // A ticker adds what is new as one piece, so it types nothing either: the limit paces words
         reading.style == CAPTION_STYLE_TICKER -> RevealPace(limitMs, RevealUnit.WORD).takeIf { limitMs > 0 }
         s.dripFeedEnabled -> {
-            val typing = speaker ?: s.dripFeedSpeed.toLong().coerceAtLeast(1L)
-            RevealPace(maxOf(typing, limitMs), RevealUnit.LETTER)
+            val typing = speaker ?: s.dripFeedMsPerChar()
+            // Whole words: the same pace, but a word lands at once instead of being typed out
+            val unit = if (reading.readingWholeWords) RevealUnit.WORD else RevealUnit.LETTER
+            RevealPace(maxOf(typing, limitMs), unit)
         }
         s.matchSpeakerPace -> RevealPace(maxOf(speaker ?: TYPICAL_SPEECH_MS_PER_CHAR, limitMs), RevealUnit.WORD)
         limitMs > 0 -> RevealPace(limitMs, RevealUnit.WORD)
