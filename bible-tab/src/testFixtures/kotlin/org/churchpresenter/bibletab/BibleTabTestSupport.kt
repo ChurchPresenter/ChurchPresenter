@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -210,6 +211,16 @@ fun bibleTab(
     selectedVerseItemGoLive: Boolean = false,
     /** Bumped to rebuild the tab, as switching away from it and back does in the app. */
     tabVisit: MutableState<Int> = mutableStateOf(0),
+    /**
+     * Composes the app's own follower of the stack beside the tab (`BibleOnAirFollowsStack`), which
+     * needs a [presenter]. What it sends is recorded as the tab's sends are, and shown on that output
+     * as the live output's driver shows it: not while a hold is on.
+     */
+    followStack: Boolean = false,
+    /** Whether the tab is on screen. False leaves it out of the composition, as another open tab does. */
+    tabShown: MutableState<Boolean> = mutableStateOf(true),
+    /** A change to the settings made from outside the tab -- a macro's; set one and it is applied once. */
+    settingsEdit: MutableState<((AppSettings) -> AppSettings)?> = mutableStateOf(null),
     /** Bumped as the app does when one of its dialogs closes over the tab. */
     dialogDismissSignal: MutableState<Int> = mutableStateOf(0),
     engineStatus: BibleEngineStatus? = null,
@@ -259,10 +270,14 @@ fun bibleTab(
                     // test drive a settings change through to its effect on the tab: a swap, for
                     // instance, has to reach BibleViewModel.updateSettings to reload anything.
                     var appSettings by remember { mutableStateOf(initialSettings) }
+                    AppSideOfTheStack(
+                        vm, appSettings, { appSettings = it }, settingsEdit,
+                        followStack, presenter, isPresenting, reports,
+                    )
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
                         key(tabVisit.value) {
-                        BibleTab(
+                        if (tabShown.value) BibleTab(
                             viewModel = vm,
                             appSettings = appSettings,
                             onOpenBibleSettings = onOpenBibleSettings,
@@ -389,4 +404,37 @@ fun ComposeUiTest.hasActionButton(label: String): Boolean =
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
     if (themeMode == null) MaterialTheme(content = content)
     else ChurchPresenterTheme(themeMode = themeMode, content = content)
+}
+
+/** What the app composes beside the tab: a settings change from outside it, and the follower of the stack. */
+@Composable
+private fun AppSideOfTheStack(
+    vm: BibleViewModel,
+    appSettings: AppSettings,
+    setSettings: (AppSettings) -> Unit,
+    settingsEdit: MutableState<((AppSettings) -> AppSettings)?>,
+    followStack: Boolean,
+    presenter: BibleOutput?,
+    isPresenting: Boolean,
+    reports: BibleReports,
+) {
+    val edit = settingsEdit.value
+    LaunchedEffect(edit) {
+        if (edit != null) {
+            setSettings(edit(appSettings))
+            settingsEdit.value = null
+        }
+    }
+    if (followStack && presenter != null) {
+        BibleOnAirFollowsStack(
+            viewModel = vm,
+            appSettings = appSettings,
+            output = presenter,
+            isPresenting = isPresenting,
+            onVerseSelected = { verses ->
+                reports.selectedVerses += verses
+                if (!presenter.bibleHold.value) presenter.setDisplayedVerses(verses)
+            },
+        )
+    }
 }

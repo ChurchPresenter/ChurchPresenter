@@ -66,3 +66,9 @@ private fun BibleViewModel.pageOnAir(passage: List<SelectedVerse>, anchor: Selec
         asWas.versePage(page, enabled = true, wordThreshold = longVerseWordCount).first().verseText == anchor.verseText
     } ?: VERSE_PAGE_FIRST
 }
+
+/** Publishes the selection again because the stack changed, and says so: see [BibleViewModel.stackChangeToken]. */
+internal fun BibleViewModel.bumpSelectionForStackChange() {
+    _verseSelectionToken.value++
+    stackChangeToken = _verseSelectionToken.value
+}

@@ -13,7 +13,6 @@ import org.churchpresenter.sharedui.composables.rememberTokenGate
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.settings.operatorBibleSettings
 
 /** Reloads on a settings change, resolves a scheduled verse, and takes focus back after a dialog. */
 @Composable
@@ -25,21 +24,7 @@ internal fun BibleTabScope.BibleTabEffects(
     val selectedVerseItem = schedule.item
     val selectedVerseItemVersion = schedule.version
     val isFirstComposition = remember { mutableStateOf(true) }
-    LaunchedEffect(
-        appSettings.bibleSettings.storageDirectory,
-        translationSelectionKey,
-        // A rename changes neither the folder nor the selection, so without it here the view model
-        // never hears about one: the modules in memory keep the name they were loaded under, and
-        // the verse on screen keeps the abbreviation it was built with until something else forces
-        // a reload. That is what made a cleared abbreviation stay on the presentation screen.
-        appSettings.bibleSettings.customNameKey(),
-        // Likewise: splitting changes neither the folder nor the selection nor a name, so without
-        // it here the view model keeps the snapshot it was constructed with and the setting does
-        // nothing until the app is restarted. The threshold is a key for the same reason -- moving
-        // the slider without crossing its Off stop changes only this number.
-        appSettings.operatorBibleSettings().splitLongVerses,
-        appSettings.operatorBibleSettings().longVerseWordCount,
-    ) {
+    LaunchedEffect(appSettings.bibleFollowKey()) {
         if (isFirstComposition.value) {
             isFirstComposition.value = false
         } else {
@@ -176,19 +161,18 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
         )
     }
 
-    // A swap or reorder of the stack moves what is on air into the new order of Bibles
-    val loadedStack = viewModel.loadedTranslations.value.map { it.fileName }
-    val stackSeen = remember { mutableStateOf(loadedStack) }
-    LaunchedEffect(loadedStack) {
-        // Empty while a reload is under way: the stack that comes after it is compared with the one before
-        if (loadedStack.isEmpty()) return@LaunchedEffect
-        val before = stackSeen.value
-        stackSeen.value = loadedStack
-        if (before.isNotEmpty() && before != loadedStack) resendOnAirInStackOrder(viewModel)
-    }
-
+    // Opening the tab is not selecting anything: while the Bible is presenting, what the tab has
+    // selected -- another verse of the chapter, say, after a swap or a visit -- must not replace what is on air
+    val tokenOnEntry = remember { verseSelectionToken }
     LaunchedEffect(verseSelectionToken) {
         if (viewModel.multiVerseEnabled.value && currentIsPresenting) return@LaunchedEffect
+        if (verseSelectionToken == tokenOnEntry && currentIsPresenting) return@LaunchedEffect
+        // A change to the stack is not a change of selection. What is on air follows it from what is
+        // on air (BibleOnAirFollowsStack); the selection browsed may be another verse, and sending it
+        // would put a verse nobody picked on the output. Held, it is only staged, as it always was.
+        if (verseSelectionToken == viewModel.stackChangeToken && currentIsPresenting &&
+            bibleOutput?.bibleHold?.value != true
+        ) return@LaunchedEffect
 
         if (splitBrowseMode) return@LaunchedEffect
         if (verses.isNotEmpty() && selectedVerseIndex >= 0 && selectedVerseIndex < verses.size) {
@@ -196,7 +180,10 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
             if (selectedVerses.isNotEmpty()) {
                 onVerseSelected(selectedVerses)
 
-                if (currentIsPresenting && autoFollowLiveToken == autoFollowTokenGate.lastHandled) {
+                // A change to the stack only stages the selection, under a hold: nothing was put live
+                if (currentIsPresenting && autoFollowLiveToken == autoFollowTokenGate.lastHandled &&
+                    verseSelectionToken != viewModel.stackChangeToken
+                ) {
                     val primary = selectedVerses.first()
                     viewModel.logLiveReference(LiveReference(
                         displayBookIndex = viewModel.selectedBookIndex.value,
@@ -247,19 +234,3 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
 
 /** The verse the schedule handed over, the hand-over's count, and whether it is to go live. */
 internal data class ScheduleVerse(val item: ScheduleItem.BibleVerseItem?, val version: Int, val goLive: Boolean)
-
-/**
- * Puts the verses on air again in the order the stack now has, where the selection effect does not:
- * in Split Browse, in a multi-verse selection that is live, and under a hold -- which stays on, with
- * the held verse redrawn in the new order. Everywhere else the selection effect pushes the verse
- * itself when the stack changes.
- */
-internal suspend fun BibleTabScope.resendOnAirInStackOrder(viewModel: BibleViewModel) {
-    val onAir = displayedVerses
-    if (!currentIsPresenting || onAir.isEmpty()) return
-    val held = bibleOutput?.bibleHold?.value == true
-    if (!held && !splitBrowseMode && !viewModel.multiVerseEnabled.value) return
-    val reordered = viewModel.versesOnAirInStackOrder(onAir)
-    if (reordered.isEmpty() || reordered == onAir) return
-    if (held) bibleOutput?.setDisplayedVerses(reordered) else onVerseSelected(reordered)
-}

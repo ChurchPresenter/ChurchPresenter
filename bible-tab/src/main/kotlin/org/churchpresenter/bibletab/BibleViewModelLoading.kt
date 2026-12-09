@@ -89,7 +89,7 @@ internal fun BibleViewModel.applyTranslationOrder() {
 
     _secondaryBible.value = reordered.getOrNull(1)?.bible
 
-    if (_verses.value.isNotEmpty()) _verseSelectionToken.value++
+    if (_verses.value.isNotEmpty()) bumpSelectionForStackChange()
 }
 
 private val cacheFileMoveLock = Any()
@@ -386,9 +386,7 @@ private suspend fun BibleViewModel.applyLoadedPrimary(primary: Bible, previousBo
         _selectedVerseIndex.value.coerceIn(0, (chapterResult.verses.size - 1).coerceAtLeast(0))
     refreshFilteredLists()
 
-    if (previousBookId != null && _verses.value.isNotEmpty()) {
-        _verseSelectionToken.value++
-    }
+    if (previousBookId != null && _verses.value.isNotEmpty()) bumpSelectionForStackChange()
 }
 
 /** Every configured module read off disk, with the primary/secondary picked out of them. */
