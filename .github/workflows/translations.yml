@@ -1,0 +1,26 @@
+name: Translations
+
+# Advisory only: reports locales that lag behind the English strings, or whose placeholders differ.
+# The step is continue-on-error and this check is not a required context, so it can never block a
+# merge. The translations are managed separately (see "Translations" in AGENT.md); this only makes
+# the gap visible.
+on:
+  pull_request:
+    paths:
+      - "strings/src/main/composeResources/**"
+      - "config/translations/check_translations.py"
+      - ".github/workflows/translations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Report translation gaps
+        continue-on-error: true
+        run: python3 -I config/translations/check_translations.py | tee -a "$GITHUB_STEP_SUMMARY"

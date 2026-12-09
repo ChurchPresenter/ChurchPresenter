@@ -163,7 +163,7 @@ private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: Dupl
             }
             IconButton(
                 icon = rememberVectorPainter(Icons.AutoMirrored.Filled.CompareArrows),
-                contentDescription = "Compare",
+                contentDescription = Strings.compare,
                 onClick = { compareLeft = 0; compareRight = minOf(1, group.songs.size - 1); compareGroup = group },
                 intent = ButtonIntent.Neutral,
             )
