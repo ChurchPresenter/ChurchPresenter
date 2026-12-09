@@ -28,7 +28,10 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 private fun ComposeUiTest.buttonsByRow(label: String) =
     onAllNodesWithContentDescription(label)
         .fetchSemanticsNodes(atLeastOneRootRequired = false)
-        .sortedBy { it.boundsInRoot.top }
+        // A button with no bounds yet -- not laid out when this looks, as the timer's can be on a slow
+        // machine -- reports a top of 0, which would make it "the row above" and take the announcement's
+        // place; it sorts last instead, where only the timer's lookup reaches it.
+        .sortedWith(compareBy({ it.boundsInRoot.isEmpty }, { it.boundsInRoot.top }))
 
 fun ComposeUiTest.annButton(label: String): SemanticsNodeInteraction {
     val index = buttonsByRow(label).indices.firstOrNull()
