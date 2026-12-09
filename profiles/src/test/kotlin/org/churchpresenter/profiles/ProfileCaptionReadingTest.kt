@@ -13,7 +13,9 @@ import org.churchpresenter.settings.CAPTION_BREAK_SENTENCE
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import org.churchpresenter.settings.CaptionReading
+import org.churchpresenter.settings.DRIP_UNIT_MS
 import org.churchpresenter.settings.DRIP_UNIT_WPM
+import org.churchpresenter.settings.READING_UNIT_CPS
 import org.churchpresenter.settings.READING_UNIT_WPM
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.STTSettings
@@ -169,6 +171,9 @@ class ProfileCaptionReadingTest {
         assertEquals(READING_UNIT_WPM, r.readingSpeedUnit)
         assertEquals(d.readingSpeedWpm + 10, r.readingSpeedWpm)
         assertEquals(d.readingSpeedCps, r.readingSpeedCps, "the characters-a-second value is left alone")
+        segment("chars/s").performScrollTo().performClick()
+        waitForIdle()
+        assertEquals(READING_UNIT_CPS, get().profile().sttSettings.reading.readingSpeedUnit)
     }
 
     @Test
@@ -176,6 +181,9 @@ class ProfileCaptionReadingTest {
         openCustomizePane(CustomizePane.CAPTIONS)
         toggleCheckbox("Show whole words")
         assertTrue(get().profile().sttSettings.reading.readingWholeWords)
+        toggleCheckbox("Show whole words")
+        assertFalse(get().profile().sttSettings.reading.readingWholeWords)
+        toggleCheckbox("Show whole words")
         segment("Pop-on").performScrollTo().performClick()
         waitForIdle()
         assertFalse(isShown("Show whole words"), "pop-on never types letters")
@@ -193,6 +201,12 @@ class ProfileCaptionReadingTest {
         assertEquals(DRIP_UNIT_WPM, stt.dripFeedUnit)
         assertEquals(STTSettings().dripFeedWpm + 10, stt.dripFeedWpm)
         assertEquals(STTSettings().dripFeedSpeed, stt.dripFeedSpeed, "the milliseconds value is left alone")
+        segment("ms").performScrollTo().performClick()
+        waitForIdle()
+        stepUp("Type words out as they arrive")
+        val back = get().profile().sttSettings
+        assertEquals(DRIP_UNIT_MS, back.dripFeedUnit)
+        assertEquals(STTSettings().dripFeedSpeed + 10, back.dripFeedSpeed)
     }
 
     @Test
