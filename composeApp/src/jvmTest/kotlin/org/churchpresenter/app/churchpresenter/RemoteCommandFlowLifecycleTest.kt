@@ -349,4 +349,23 @@ class RemoteCommandFlowLifecycleTest {
         waitUntil { lastGeneration != -1 }
         assertEquals(Tabs.SONGS, tabs.single())
     }
+
+    @Test
+    fun `a song only added from a phone does not move the operator off their tab`() = runComposeUiTest {
+        val song = MutableSharedFlow<RemoteSongSelection>(extraBufferCapacity = 2)
+        compose({ Wired(song = song) }, resolve = { _, _ -> null })
+        waitUntil { song.subscriptionCount.value == 1 }
+        val item = ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B")
+
+        assertTrue(song.tryEmit(RemoteSongSelection(item, goLive = false, source = "remote")))
+        waitUntil { lastGeneration != -1 }
+        waitForIdle()
+        assertTrue(tabs.isEmpty(), "an add opens no tab: $tabs")
+
+        lastGeneration = -1
+        assertTrue(song.tryEmit(RemoteSongSelection(item, goLive = true, source = "remote")))
+        waitUntil { lastGeneration != -1 }
+        waitForIdle()
+        assertEquals(listOf(Tabs.SONGS), tabs, "putting it live still brings its tab up")
+    }
 }
