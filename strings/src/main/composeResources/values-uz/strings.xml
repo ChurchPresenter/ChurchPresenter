@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Quyuqlik (%)</string>
     <string name="hold_live">Ekranni ushlab turish</string>
     <string name="bible_split_browse_mode">Alohida koʻrib chiqish rejimi</string>
-    <string name="bible_split_long_verses">Uzun oyatlarni ikkita slaydga boʻlish</string>
+    <string name="bible_split_long_verses">Uzun oyatlarni slaydlarga bo‘lish</string>
     <string name="bible_split_long_verses_off">Oʻchiq</string>
     <string name="words_suffix">soʻz</string>
     <string name="bible_cross_references">Parallel oyatlar</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">Oyat ustida</string>
     <string name="profile_translation_divider">Tarjimalar orasidagi ajratgich</string>
     <string name="profile_space_between_translations">Tarjimalar orasidagi masofa</string>
-    <string name="profile_split_words">Shuncha soʻzdan uzun oyatlarni boʻlish.</string>
+    <string name="profile_split_words">Bitta slayddagi eng ko‘p so‘z soni. Uzunroq oyatlar bir nechta slaydga bo‘linadi.</string>
     <string name="profile_group_slides">Slaydlar</string>
     <string name="profile_title_slide">Sarlavha slaydi</string>
     <string name="profile_title_slide_sub">Har bir qoʻshiqni uning nomi va mualliflari bilan boshlaydi.</string>
@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">VEB &amp; KANVAS</string>
     <string name="macro_group_outputs">CHIQISHLAR</string>
     <string name="macro_group_lower_third">PASTKI TITR</string>
+    <string name="bible_italic_brackets">[Kvadrat qavs] ichidagi soʻzlarni kursivda koʻrsatish</string>
 </resources>

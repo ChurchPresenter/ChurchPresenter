@@ -6,16 +6,33 @@ fun BibleViewModel.navigatePreviousVerse(): Boolean {
         _selectedVerseIndices.clear()
         _multiVerseEnabled.value = false
         _selectedVerseIndex.value--
-        // Backwards through a split verse means its second half first, not its first.
+        // Backwards through a split verse means its last page first, not its first.
         publishLandingPage(
             selectedVersesUnsplit().firstOrNull()?.verseText.orEmpty(), fromBehind = true,
         )
         return true
     }
-    return false
+    return navigateToEndOfPreviousChapter()
 }
 
-/** Moves to the other half of the live verse, when it is split and there is a half to move to. */
+/** Loads the chapter before this one, across a book boundary, on its last verse. False at Genesis 1. */
+private fun BibleViewModel.navigateToEndOfPreviousChapter(): Boolean {
+    val bible = _primaryBible.value ?: return false
+    var previousBookIndex = _selectedBookIndex.value
+    var previousChapter = _selectedChapter.value - 1
+    if (previousChapter < 1) {
+        previousBookIndex -= 1
+        if (previousBookIndex < 0) return false
+        previousChapter = bible.getChapterCount(previousBookIndex)
+    }
+    _sequentialChapterAdvance = true
+    _selectedVerseIndices.clear()
+    _multiVerseEnabled.value = false
+    loadChapter(previousBookIndex, previousChapter, landOnLastVerse = true)
+    return true
+}
+
+/** Moves to the next or previous page of the live verse, when it is split and there is one to move to. */
 internal fun BibleViewModel.stepSelectedVersePage(forward: Boolean): Boolean =
     stepVersePage(selectedVersesUnsplit().firstOrNull()?.verseText ?: return false, forward)
 

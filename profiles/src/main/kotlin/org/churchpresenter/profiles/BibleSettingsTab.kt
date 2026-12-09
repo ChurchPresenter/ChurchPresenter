@@ -39,6 +39,7 @@ import org.churchpresenter.strings.generated.resources.bible_left_off_show
 import org.churchpresenter.strings.generated.resources.bible_verse_auto_scroll
 import org.churchpresenter.strings.generated.resources.bible_abbreviation_short
 import org.churchpresenter.strings.generated.resources.bible_custom_name
+import org.churchpresenter.strings.generated.resources.bible_italic_brackets
 import org.churchpresenter.strings.generated.resources.bible_miscellaneous
 import org.churchpresenter.strings.generated.resources.bible_split_browse_mode
 import org.churchpresenter.strings.generated.resources.bible_translation
@@ -420,6 +421,14 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(showLeftOffNote = enabled)) }
                 },
                 label = stringResource(Res.string.bible_left_off_show),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+            )
+            LabeledCheckbox(
+                checked = settings.bibleSettings.italicBrackets,
+                onCheckedChange = { enabled ->
+                    onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(italicBrackets = enabled)) }
+                },
+                label = stringResource(Res.string.bible_italic_brackets),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
             )
         }

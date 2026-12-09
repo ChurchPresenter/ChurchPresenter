@@ -1568,7 +1568,7 @@
     <string name="dictionary_entry_count">%1$d жазба</string>
     <string name="copy_verse">Өлеңді көшіру</string>
     <string name="bible_split_browse_mode">Бөлінген шолу режимі</string>
-    <string name="bible_split_long_verses">Ұзын аяттарды екі слайдқа бөлу</string>
+    <string name="bible_split_long_verses">Ұзын тармақтарды слайдтарға бөлу</string>
     <string name="bible_split_long_verses_off">Өшірулі</string>
     <string name="words_suffix">сөз</string>
     <string name="bible_cross_references">Айқас сілтемелер</string>
@@ -2948,7 +2948,7 @@
     <string name="profile_ref_above">Аяттың үстінде</string>
     <string name="profile_translation_divider">Аудармалар арасындағы бөлгіш</string>
     <string name="profile_space_between_translations">Аудармалар арасындағы аралық</string>
-    <string name="profile_split_words">Осынша сөзден ұзын аяттарды бөлу.</string>
+    <string name="profile_split_words">Бір слайдтағы ең көп сөз саны. Ұзынырақ тармақтар бірнеше слайдқа бөлінеді.</string>
     <string name="profile_group_slides">Слайдтар</string>
     <string name="profile_title_slide">Атау слайды</string>
     <string name="profile_title_slide_sub">Әр әнді оның атауы мен авторларымен ашады.</string>
@@ -5449,4 +5449,5 @@
     <string name="macro_group_web_canvas">ВЕБ ЖӘНЕ КЕНЕП</string>
     <string name="macro_group_outputs">ШЫҒЫСТАР</string>
     <string name="macro_group_lower_third">ТӨМЕНГІ ҮШТЕН БІР</string>
+    <string name="bible_italic_brackets">[Төртбұрышты жақшадағы] сөздерді курсивпен көрсету</string>
 </resources>

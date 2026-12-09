@@ -66,7 +66,7 @@
     <string name="shadow_opacity">强度 (%)</string>
     <string name="hold_live">保持上屏</string>
     <string name="bible_split_browse_mode">分屏浏览模式</string>
-    <string name="bible_split_long_verses">将长经文拆分为两张幻灯片</string>
+    <string name="bible_split_long_verses">将长经文分成多张幻灯片</string>
     <string name="bible_split_long_verses_off">关闭</string>
     <string name="words_suffix">词</string>
     <string name="bible_cross_references">串珠</string>
@@ -2991,7 +2991,7 @@
     <string name="profile_ref_above">在经文上方</string>
     <string name="profile_translation_divider">译本之间的分隔线</string>
     <string name="profile_space_between_translations">译本间距</string>
-    <string name="profile_split_words">拆分超过此字数的经文。</string>
+    <string name="profile_split_words">每张幻灯片最多的字数。更长的经文会分成多张幻灯片。</string>
     <string name="profile_group_slides">幻灯片</string>
     <string name="profile_title_slide">标题幻灯片</string>
     <string name="profile_title_slide_sub">每首歌以其标题和版权信息开始。</string>
@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">网页与 画布</string>
     <string name="macro_group_outputs">输出</string>
     <string name="macro_group_lower_third">字幕条</string>
+    <string name="bible_italic_brackets">将[方括号]中的词显示为斜体</string>
 </resources>

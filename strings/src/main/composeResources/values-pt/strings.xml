@@ -1594,7 +1594,7 @@
     <string name="dictionary_entry_count">%1$d entradas</string>
     <string name="copy_verse">Copiar versículo</string>
     <string name="bible_split_browse_mode">Modo de navegação dividida</string>
-    <string name="bible_split_long_verses">Dividir versículos longos em dois slides</string>
+    <string name="bible_split_long_verses">Dividir versículos longos em slides</string>
     <string name="bible_split_long_verses_off">Desativado</string>
     <string name="words_suffix">palavras</string>
     <string name="bible_cross_references">Referências cruzadas</string>
@@ -2977,7 +2977,7 @@
     <string name="profile_ref_above">Acima do versículo</string>
     <string name="profile_translation_divider">Divisor entre traduções</string>
     <string name="profile_space_between_translations">Espaço entre traduções</string>
-    <string name="profile_split_words">Dividir versículos com mais palavras que isto.</string>
+    <string name="profile_split_words">O máximo de palavras num slide. Versículos mais longos são divididos em vários slides.</string>
     <string name="profile_group_slides">Slides</string>
     <string name="profile_title_slide">Slide de título</string>
     <string name="profile_title_slide_sub">Abre cada música com o título e os créditos.</string>
@@ -5478,4 +5478,5 @@
     <string name="macro_group_web_canvas">WEB E CANVAS</string>
     <string name="macro_group_outputs">SAÍDAS</string>
     <string name="macro_group_lower_third">TERÇO INFERIOR</string>
+    <string name="bible_italic_brackets">Colocar em itálico as palavras entre [colchetes]</string>
 </resources>

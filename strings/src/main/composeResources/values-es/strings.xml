@@ -1594,7 +1594,7 @@
     <string name="dictionary_entry_count">%1$d entradas</string>
     <string name="copy_verse">Copiar versículo</string>
     <string name="bible_split_browse_mode">Modo de navegación dividida</string>
-    <string name="bible_split_long_verses">Dividir versículos largos en dos diapositivas</string>
+    <string name="bible_split_long_verses">Dividir versículos largos en diapositivas</string>
     <string name="bible_split_long_verses_off">Apagado</string>
     <string name="words_suffix">palabras</string>
     <string name="bible_cross_references">Referencias cruzadas</string>
@@ -2976,7 +2976,7 @@
     <string name="profile_ref_above">Encima del versículo</string>
     <string name="profile_translation_divider">Separador entre traducciones</string>
     <string name="profile_space_between_translations">Espacio entre traducciones</string>
-    <string name="profile_split_words">Dividir los versículos con más de esta cantidad de palabras.</string>
+    <string name="profile_split_words">Máximo de palabras en una diapositiva. Los versículos más largos se dividen en varias diapositivas.</string>
     <string name="profile_group_slides">Diapositivas</string>
     <string name="profile_title_slide">Diapositiva de título</string>
     <string name="profile_title_slide_sub">Abre cada canto con su título y créditos.</string>
@@ -5477,4 +5477,5 @@
     <string name="macro_group_web_canvas">WEB Y LIENZO</string>
     <string name="macro_group_outputs">SALIDAS</string>
     <string name="macro_group_lower_third">RÓTULO INFERIOR</string>
+    <string name="bible_italic_brackets">Poner en cursiva las palabras entre [corchetes]</string>
 </resources>

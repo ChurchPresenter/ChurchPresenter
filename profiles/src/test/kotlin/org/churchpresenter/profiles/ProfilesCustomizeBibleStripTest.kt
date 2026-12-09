@@ -221,7 +221,7 @@ class ProfilesCustomizeBibleStripTest {
         profilesTab(output()) { get ->
             openCustomizePane(CustomizePane.BIBLE)
             val before = get().bible().splitLongVerses
-            toggleCheckbox("Split long verses across two slides")
+            toggleCheckbox("Split long verses across slides")
 
             assertEquals(!before, get().bible().splitLongVerses)
         }

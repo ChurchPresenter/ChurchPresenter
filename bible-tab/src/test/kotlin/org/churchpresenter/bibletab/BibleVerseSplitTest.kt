@@ -94,7 +94,7 @@ class BibleVerseSplitTest {
 
     @Test
     fun `halves balance by character count, not word count`() {
-        val (first, second) = splitAtWordMidpoint(longVerse)
+        val (first, second) = splitIntoPages(longVerse, 2)
         assertEquals(longVerse, "$first $second", "no word is lost or duplicated")
         assertTrue(
             kotlin.math.abs(first.length - second.length) <= lastWord(first).length,
@@ -110,7 +110,7 @@ class BibleVerseSplitTest {
 
     @Test
     fun `text with no space at all stays whole`() {
-        val (first, second) = splitAtWordMidpoint("Alleluia")
+        val (first, second) = splitIntoPages("Alleluia", 2)
         assertEquals("Alleluia", first)
         assertEquals("", second)
     }
@@ -181,12 +181,12 @@ class BibleVerseSplitTest {
         vm.selectVerse(1)
         val mark = vm.liveVerseSplitMark(vm.getSelectedVerses().first())!!
         assertEquals(2, mark.verseNumber)
-        assertFalse(mark.secondHalfLive)
+        assertEquals(0, mark.livePage)
         val line = vm.verses.value[1]
-        assertEquals(lastWord(splitAtWordMidpoint(longVerse).first), lastWord(line.take(mark.breakOffset)))
+        assertEquals(lastWord(splitIntoPages(longVerse, 2)[0]), lastWord(line.take(mark.breakOffsets.first())))
 
         vm.navigateNextVerse()
-        assertTrue(vm.liveVerseSplitMark(vm.getSelectedVerses().first())!!.secondHalfLive)
+        assertEquals(1, vm.liveVerseSplitMark(vm.getSelectedVerses().first())!!.livePage)
     }
 
     @Test
@@ -227,7 +227,7 @@ class BibleVerseSplitTest {
         val split = viewModel(split = true, words = 30)
         openChapter(split)
         split.selectVerse(3)
-        val (first, second) = splitAtWordMidpoint(tamilLengthVerse)
+        val (first, second) = splitIntoPages(tamilLengthVerse, 2)
         assertEquals(first, liveText(split), "at 30 the same verse opens on its first half")
         assertTrue(split.navigateNextVerse())
         assertEquals(second, liveText(split), "and the next-verse key steps to the second")
@@ -252,7 +252,7 @@ class BibleVerseSplitTest {
     fun `dropping the handle snaps to a stop and only the Off stop turns splitting off`() {
         assertEquals(true to 35, longVerseSliderStop(34.4f, currentWordCount = 45))
         assertEquals(true to 35, longVerseSliderStop(35.6f, currentWordCount = 45))
-        assertEquals(true to LONG_VERSE_WORDS_MIN, longVerseSliderStop(24.9f, currentWordCount = 45))
+        assertEquals(true to LONG_VERSE_WORDS_MIN, longVerseSliderStop(9.9f, currentWordCount = 45))
         assertEquals(true to LONG_VERSE_WORDS_MAX, longVerseSliderStop(60f, currentWordCount = 45))
     }
 

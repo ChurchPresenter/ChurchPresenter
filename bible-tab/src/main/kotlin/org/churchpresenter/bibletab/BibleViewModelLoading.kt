@@ -33,7 +33,7 @@ internal fun BibleViewModel.updateSettings(newSettings: AppSettings) {
     applyTranslationOrder()
 
     // Turning splitting on or off -- or moving the threshold across what is on screen -- re-cuts
-    // whatever is already up, from its first half.
+    // whatever is already up, from its first page.
     if (previous.operatorBibleSettings().splitLongVerses != newSettings.operatorBibleSettings().splitLongVerses ||
         previous.operatorBibleSettings().longVerseWordCount != newSettings.operatorBibleSettings().longVerseWordCount
     ) {

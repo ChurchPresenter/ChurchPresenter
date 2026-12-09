@@ -490,6 +490,7 @@ private fun ApplicationScope.ChurchPresenterApp(
         val tunnelUrl by companionServer.tunnelManager.tunnelUrl.collectAsState()
         CompanionServerWiring(tunnelStatus)
         WallFeatureEffect()
+        BracketMarkupEffect()
         VirtualOutputs(effectiveAppSettings)
         StartupEffect()
         SignageEffect()

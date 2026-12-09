@@ -215,7 +215,7 @@ class AddBibleDemoTour {
         panelNote(
             "How long is too long",
             "Split verses longer than this many words",
-            middleReveal(hasText("Split verses longer", substring = true)),
+            middleReveal(hasText("The most words on one slide", substring = true)),
         )
         closePanel()
     }

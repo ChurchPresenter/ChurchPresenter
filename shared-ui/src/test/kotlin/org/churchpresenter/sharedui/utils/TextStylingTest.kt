@@ -1,8 +1,10 @@
 package org.churchpresenter.sharedui.utils
 
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.em
+import org.churchpresenter.core.models.bible.TextSpan
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -125,5 +127,40 @@ class TextStylingTest {
 
         assertEquals("A B", text.text)
         assertEquals(listOf(1 to 2), text.spanStyles.map { it.start to it.end })
+    }
+
+    @Test
+    fun `italic stretches are drawn italic`() {
+        val text = styledDisplayText("God is love", Constants.TEXT_TRANSFORM_NONE, 0f, 0f, listOf(TextSpan(4, 6)))
+
+        assertEquals(listOf(SpanStyle(fontStyle = FontStyle.Italic)), text.spanStyles.map { it.item })
+        assertEquals(listOf(4 to 6), text.spanStyles.map { it.start to it.end })
+    }
+
+    @Test
+    fun `italics sit beside widened spaces`() {
+        val text = styledDisplayText("a b", Constants.TEXT_TRANSFORM_UPPERCASE, 0f, 0.5f, listOf(TextSpan(2, 3)))
+
+        assertEquals(
+            listOf(SpanStyle(letterSpacing = 0.5f.em) to (1 to 2), SpanStyle(fontStyle = FontStyle.Italic) to (2 to 3)),
+            text.spanStyles.map { it.item to (it.start to it.end) },
+        )
+    }
+
+    @Test
+    fun `a stretch past the end is cut to the text and an empty one is skipped`() {
+        val spans = listOf(TextSpan(1, 9), TextSpan(5, 7))
+        val text = styledDisplayText("abc", Constants.TEXT_TRANSFORM_NONE, 0f, 0f, spans)
+
+        assertEquals(listOf(1 to 3), text.spanStyles.map { it.start to it.end })
+    }
+
+    @Test
+    fun `italics are dropped when the transform changes the length`() {
+        // "ß" uppercases to "SS", so the stretches no longer point at the same letters.
+        val text = styledDisplayText("ß a", Constants.TEXT_TRANSFORM_UPPERCASE, 0f, 0f, listOf(TextSpan(2, 3)))
+
+        assertEquals("SS A", text.text)
+        assertTrue(text.spanStyles.isEmpty())
     }
 }

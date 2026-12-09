@@ -101,7 +101,7 @@
     <string name="shadow_opacity">Pūai (%)</string>
     <string name="hold_live">Vaiiho i te faʻaʻiteraʻa</string>
     <string name="bible_split_browse_mode">Huru hiʻoraʻa vāhihia</string>
-    <string name="bible_split_long_verses">Vāhi i te mau ʻirava roa i niʻa e piti hōhoʻa</string>
+    <string name="bible_split_long_verses">Vāhi i te mau ʼirava roa i ni\'a i te mau hōho\'a</string>
     <string name="bible_split_long_verses_off">ʻOpani</string>
     <string name="words_suffix">parau</string>
     <string name="bible_cross_references">Te mau ʻirava tūʻati</string>
@@ -2973,7 +2973,7 @@
     <string name="profile_ref_above">I nia i te ʻirava</string>
     <string name="profile_translation_divider">Rēni vāhi i rotopū i te mau ʻiritiraʻa</string>
     <string name="profile_space_between_translations">Ātea i rotopū i te mau ʻiritiraʻa</string>
-    <string name="profile_split_words">Vāhi i te mau ʻirava e hau atu te parau i teie numera.</string>
+    <string name="profile_split_words">Te rahira\'a parau i ni\'a i te hō\'ē hōho\'a. E vāhihia te mau ʼirava roa a\'e i ni\'a i te tahi mau hōho\'a.</string>
     <string name="profile_group_slides">Diapositive</string>
     <string name="profile_title_slide">Diapositive upoʻo parau</string>
     <string name="profile_title_slide_sub">E iriti i te hīmene tātaʻitahi ma tōna upoʻo parau e tōna mau iʻoa pāpaʻi.</string>
@@ -5611,4 +5611,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANEVAS</string>
     <string name="macro_group_outputs">MAU SORTIE</string>
     <string name="macro_group_lower_third">BANDEAU I RARO</string>
+    <string name="bible_italic_brackets">Italique i te mau ta’o i roto i te [tāpe’a]</string>
 </resources>

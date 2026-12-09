@@ -55,7 +55,7 @@
     <string name="shadow_opacity">Intensitate (%)</string>
     <string name="hold_live">Menține Proiectat</string>
     <string name="bible_split_browse_mode">Mod Navigare Divizat</string>
-    <string name="bible_split_long_verses">Împarte versetele lungi pe două diapozitive</string>
+    <string name="bible_split_long_verses">Împarte versetele lungi pe diapozitive</string>
     <string name="bible_split_long_verses_off">Dezactivat</string>
     <string name="words_suffix">cuvinte</string>
     <string name="bible_cross_references">Referințe încrucișate</string>
@@ -2978,7 +2978,7 @@
     <string name="profile_ref_above">Deasupra versetului</string>
     <string name="profile_translation_divider">Separator între traduceri</string>
     <string name="profile_space_between_translations">Spațiu între traduceri</string>
-    <string name="profile_split_words">Împarte versetele mai lungi decât acest număr de cuvinte.</string>
+    <string name="profile_split_words">Numărul maxim de cuvinte pe un diapozitiv. Versetele mai lungi sunt împărțite pe mai multe diapozitive.</string>
     <string name="profile_group_slides">Slide-uri</string>
     <string name="profile_title_slide">Slide de titlu</string>
     <string name="profile_title_slide_sub">Deschide fiecare cântare cu titlul și autorii ei.</string>
@@ -5479,4 +5479,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANVAS</string>
     <string name="macro_group_outputs">IEȘIRI</string>
     <string name="macro_group_lower_third">TREIMEA INFERIOARĂ</string>
+    <string name="bible_italic_brackets">Cuvintele din [paranteze drepte] cu italice</string>
 </resources>

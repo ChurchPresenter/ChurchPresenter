@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Intensitāte (%)</string>
     <string name="hold_live">Noturēt ekrānā</string>
     <string name="bible_split_browse_mode">Dalītās pārlūkošanas režīms</string>
-    <string name="bible_split_long_verses">Sadalīt garus pantus divos slaidos</string>
+    <string name="bible_split_long_verses">Sadalīt garus pantus pa slaidiem</string>
     <string name="bible_split_long_verses_off">Izslēgts</string>
     <string name="words_suffix">vārdi</string>
     <string name="bible_cross_references">Paralēlvietas</string>
@@ -2993,7 +2993,7 @@
     <string name="profile_ref_above">Virs panta</string>
     <string name="profile_translation_divider">Atdalītājs starp tulkojumiem</string>
     <string name="profile_space_between_translations">Atstarpe starp tulkojumiem</string>
-    <string name="profile_split_words">Sadalīt pantus, kas garāki par šo vārdu skaitu.</string>
+    <string name="profile_split_words">Lielākais vārdu skaits vienā slaidā. Garāki panti tiek sadalīti vairākos slaidos.</string>
     <string name="profile_group_slides">Slaidi</string>
     <string name="profile_title_slide">Titulslaids</string>
     <string name="profile_title_slide_sub">Sāk katru dziesmu ar tās nosaukumu un autoriem.</string>
@@ -5494,4 +5494,5 @@
     <string name="macro_group_web_canvas">TĪMEKLIS &amp; AUDEKLS</string>
     <string name="macro_group_outputs">IZVADES</string>
     <string name="macro_group_lower_third">APAKŠJOSLA</string>
+    <string name="bible_italic_brackets">Rādīt vārdus [kvadrātiekavās] slīprakstā</string>
 </resources>

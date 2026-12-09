@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Intensidad (%)</string>
     <string name="hold_live">Panatilihing Live</string>
     <string name="bible_split_browse_mode">Mode ng Split Browse</string>
-    <string name="bible_split_long_verses">Hatiin ang mahahabang talata sa dalawang slide</string>
+    <string name="bible_split_long_verses">Hatiin ang mahahabang talata sa mga slide</string>
     <string name="bible_split_long_verses_off">Off</string>
     <string name="words_suffix">salita</string>
     <string name="bible_cross_references">Mga Cross Reference</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">Sa itaas ng talata</string>
     <string name="profile_translation_divider">Divider sa pagitan ng mga salin</string>
     <string name="profile_space_between_translations">Espasyo sa pagitan ng mga salin</string>
-    <string name="profile_split_words">Hatiin ang mga talatang mas mahaba sa ganitong dami ng salita.</string>
+    <string name="profile_split_words">Pinakamaraming salita sa isang slide. Hinahati sa ilang slide ang mas mahahabang talata.</string>
     <string name="profile_group_slides">Mga slide</string>
     <string name="profile_title_slide">Title slide</string>
     <string name="profile_title_slide_sub">Sinisimulan ang bawat awit sa pamagat at credits nito.</string>
@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANVAS</string>
     <string name="macro_group_outputs">MGA OUTPUT</string>
     <string name="macro_group_lower_third">LOWER THIRD</string>
+    <string name="bible_italic_brackets">Gawing italic ang mga salita sa [bracket]</string>
 </resources>

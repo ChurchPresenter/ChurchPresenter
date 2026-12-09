@@ -1593,7 +1593,7 @@
     <string name="dictionary_entry_count">%1$d vermeldingen</string>
     <string name="copy_verse">Vers kopiëren</string>
     <string name="bible_split_browse_mode">Gesplitste bladermodus</string>
-    <string name="bible_split_long_verses">Lange verzen over twee dia's verdelen</string>
+    <string name="bible_split_long_verses">Lange verzen over dia\'s verdelen</string>
     <string name="bible_split_long_verses_off">Uit</string>
     <string name="words_suffix">woorden</string>
     <string name="bible_cross_references">Kruisverwijzingen</string>
@@ -2975,7 +2975,7 @@
     <string name="profile_ref_above">Boven vers</string>
     <string name="profile_translation_divider">Scheidingslijn tussen vertalingen</string>
     <string name="profile_space_between_translations">Ruimte tussen vertalingen</string>
-    <string name="profile_split_words">Verzen splitsen die langer zijn dan dit aantal woorden.</string>
+    <string name="profile_split_words">Het maximale aantal woorden op één dia. Langere verzen worden over meerdere dia\'s verdeeld.</string>
     <string name="profile_group_slides">Dia's</string>
     <string name="profile_title_slide">Titeldia</string>
     <string name="profile_title_slide_sub">Opent elk lied met de titel en credits.</string>
@@ -5476,4 +5476,5 @@
     <string name="macro_group_web_canvas">WEB &amp; CANVAS</string>
     <string name="macro_group_outputs">UITVOER</string>
     <string name="macro_group_lower_third">LOWER THIRD</string>
+    <string name="bible_italic_brackets">Woorden tussen [haken] cursief weergeven</string>
 </resources>

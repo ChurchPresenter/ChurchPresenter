@@ -151,8 +151,8 @@ private fun BibleViewModel.singleVerseSelection(bookId: Int): List<SelectedVerse
 internal fun BibleViewModel.getNextVerses(): List<SelectedVerse> {
     if (_verses.value.isEmpty()) return emptyList()
 
-    // The second half of the live verse is what comes next, before the next verse does.
-    secondHalfOfLiveVerse()?.let { return it }
+    // The next page of the live verse is what comes next, before the next verse does.
+    nextPageOfLiveVerse()?.let { return it }
 
     val referenceIndex = if (_multiVerseEnabled.value && _selectedVerseIndices.isNotEmpty()) {
         _selectedVerseIndices.max()
@@ -170,21 +170,17 @@ internal fun BibleViewModel.getNextVerses(): List<SelectedVerse> {
     } else {
         firstVersesOfNextChapter()
     }
-    // The verse after this one is looked ahead to at its own first half, for the same reason.
+    // The verse after this one is looked ahead to at its own first page, for the same reason.
     return next.versePage(VERSE_PAGE_FIRST, splitLongVersesEnabled, longVerseWordCount)
 }
 
-/** The other half of the verse on screen, when it is split and its first half is what is showing. */
-private fun BibleViewModel.secondHalfOfLiveVerse(): List<SelectedVerse>? {
+/** The next page of the verse on screen, when it is split and its last page is not what is showing. */
+private fun BibleViewModel.nextPageOfLiveVerse(): List<SelectedVerse>? {
     if (!splitLongVersesEnabled) return null
     val current = selectedVersesUnsplit()
-    val onFirstHalf = currentVersePage() == VERSE_PAGE_FIRST
-    val splits = current.firstOrNull()?.let { isLongVerse(it.verseText, longVerseWordCount) } == true
-    return if (onFirstHalf && splits) {
-        current.versePage(VERSE_PAGE_SECOND, enabled = true, wordThreshold = longVerseWordCount)
-    } else {
-        null
-    }
+    val pages = current.firstOrNull()?.let { versePageCount(it.verseText, longVerseWordCount) } ?: return null
+    val next = currentVersePage() + 1
+    return if (next < pages) current.versePage(next, enabled = true, wordThreshold = longVerseWordCount) else null
 }
 
 private fun BibleViewModel.firstVersesOfNextChapter(): List<SelectedVerse> {

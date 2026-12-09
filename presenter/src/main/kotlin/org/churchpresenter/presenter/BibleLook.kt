@@ -1,5 +1,6 @@
 package org.churchpresenter.presenter
 
+import org.churchpresenter.core.models.bible.TextSpan
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -220,9 +221,11 @@ internal class BibleStyle(
     // What actually goes on screen for each of the four elements: the transform applied and the word
     // breaks widened. Named per element so the call sites below stay one line each, and used for the
     // fit measurements too -- an uppercased verse is wider than the one it came from.
-    fun pText(raw: String) = styledDisplayText(raw, pTransform, pLsEm, pWsEm)
+    fun pText(raw: String, italic: List<TextSpan> = emptyList()) =
+        styledDisplayText(raw, pTransform, pLsEm, pWsEm, italic)
     fun prText(raw: String) = styledDisplayText(raw, prTransform, prLsEm, prWsEm)
-    fun sText(raw: String) = styledDisplayText(raw, sTransform, sLsEm, sWsEm)
+    fun sText(raw: String, italic: List<TextSpan> = emptyList()) =
+        styledDisplayText(raw, sTransform, sLsEm, sWsEm, italic)
     fun srText(raw: String) = styledDisplayText(raw, srTransform, srLsEm, srWsEm)
 
     // Per-element shadow helpers

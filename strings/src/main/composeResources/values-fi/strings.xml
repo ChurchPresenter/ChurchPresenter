@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Voimakkuus (%)</string>
     <string name="hold_live">Pidä livenä</string>
     <string name="bible_split_browse_mode">Jaettu selaustila</string>
-    <string name="bible_split_long_verses">Jaa pitkät jakeet kahdelle dialle</string>
+    <string name="bible_split_long_verses">Jaa pitkät jakeet dioille</string>
     <string name="bible_split_long_verses_off">Pois</string>
     <string name="words_suffix">sanaa</string>
     <string name="bible_cross_references">Ristiviitteet</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">Jakeen yläpuolella</string>
     <string name="profile_translation_divider">Erotin käännösten välillä</string>
     <string name="profile_space_between_translations">Väli käännösten välillä</string>
-    <string name="profile_split_words">Jaa jakeet, jotka ovat pidempiä kuin tämä sanamäärä.</string>
+    <string name="profile_split_words">Enimmäissanamäärä yhdellä dialla. Pidemmät jakeet jaetaan useammalle dialle.</string>
     <string name="profile_group_slides">Diat</string>
     <string name="profile_title_slide">Otsikkodia</string>
     <string name="profile_title_slide_sub">Aloittaa jokaisen laulun sen otsikolla ja tekijätiedoilla.</string>
@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">WEB &amp; KANVAS</string>
     <string name="macro_group_outputs">LÄHDÖT</string>
     <string name="macro_group_lower_third">ALAPALKKI</string>
+    <string name="bible_italic_brackets">Näytä [hakasulkeissa] olevat sanat kursiivilla</string>
 </resources>

@@ -461,7 +461,7 @@ private fun VerseRow(
     onPointerAction: (VerseRowAction) -> Unit,
 ) {
     val mark = LocalVerseSplitMark.current?.takeIf { verseNumberOf(verseStr) == it.verseNumber }
-    val offScreenHalf = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.38f)
+    val offScreenPage = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.38f)
     val (hover, hovered) = rememberRowHover()
     val colors = bibleRowColors(isSelected, hovered)
     val numberInk = if (isSelected) colors.ink else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
@@ -478,7 +478,9 @@ private fun VerseRow(
     ) {
         VerseDragSlop(Modifier.weight(1f)) {
             Text(
-                text = styledVerseLine(verseStr, mark, offScreenHalf, numberInk),
+                text = styledVerseLine(verseStr, mark, offScreenPage, numberInk).let {
+                    if (LocalItalicBrackets.current) it.withItalicBrackets() else it
+                },
                 style = AppTheme.typography.body.copy(
                     lineHeight = AppTheme.typography.body.fontSize * 1.55f,
                 ),
@@ -503,14 +505,14 @@ private fun VerseRow(
     }
 }
 
-/** [line] with its leading `"N."` drawn bold in [numberInk], and the off-screen half of a split dimmed. */
+/** [line] with its leading `"N."` drawn bold in [numberInk], and the off-screen pages of a split dimmed. */
 private fun styledVerseLine(
     line: String,
     mark: VerseSplitMark?,
-    offScreenHalf: Color,
+    offScreenPage: Color,
     numberInk: Color,
 ): AnnotatedString {
-    val base = if (mark == null) AnnotatedString(line) else verseWithLiveHalf(line, mark, offScreenHalf)
+    val base = if (mark == null) AnnotatedString(line) else verseWithLivePage(line, mark, offScreenPage)
     val numberEnd = line.indexOf(". ").takeIf { it > 0 && verseNumberOf(line) != null } ?: return base
     return buildAnnotatedString {
         append(base)
@@ -519,21 +521,18 @@ private fun styledVerseLine(
 }
 
 /**
- * [line] with the half that is not on screen drawn in [offScreenHalf].
+ * [line] with the pages that are not on screen drawn in [offScreenPage].
  *
- * Dimming rather than a badge: it says *where* the break fell as well as which side is live, which
- * is the question being asked when the same list row stays highlighted for both halves.
+ * Dimming rather than a badge: it says *where* the breaks fell as well as which page is live, which
+ * is the question being asked when the same list row stays highlighted for every page.
  */
-private fun verseWithLiveHalf(line: String, mark: VerseSplitMark, offScreenHalf: Color): AnnotatedString {
-    val breakAt = mark.breakOffset.coerceIn(0, line.length)
-    val dimmed = SpanStyle(color = offScreenHalf)
+private fun verseWithLivePage(line: String, mark: VerseSplitMark, offScreenPage: Color): AnnotatedString {
+    val bounds = listOf(0) + mark.breakOffsets.map { it.coerceIn(0, line.length) } + line.length
+    val dimmed = SpanStyle(color = offScreenPage)
     return buildAnnotatedString {
-        if (mark.secondHalfLive) {
-            withStyle(dimmed) { append(line.substring(0, breakAt)) }
-            append(line.substring(breakAt))
-        } else {
-            append(line.substring(0, breakAt))
-            withStyle(dimmed) { append(line.substring(breakAt)) }
+        bounds.zipWithNext().forEachIndexed { page, (start, end) ->
+            val part = line.substring(start, end.coerceAtLeast(start))
+            if (page == mark.livePage) append(part) else withStyle(dimmed) { append(part) }
         }
     }
 }

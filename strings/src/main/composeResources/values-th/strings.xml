@@ -66,7 +66,7 @@
     <string name="shadow_opacity">ความเข้ม (%)</string>
     <string name="hold_live">คงไว้บนจอ</string>
     <string name="bible_split_browse_mode">โหมดดูแยก</string>
-    <string name="bible_split_long_verses">แบ่งข้อพระคัมภีร์ที่ยาวเป็นสองสไลด์</string>
+    <string name="bible_split_long_verses">แบ่งข้อพระคัมภีร์ยาวเป็นหลายสไลด์</string>
     <string name="bible_split_long_verses_off">ปิด</string>
     <string name="words_suffix">คำ</string>
     <string name="bible_cross_references">ข้ออ้างอิงโยง</string>
@@ -2991,7 +2991,7 @@
     <string name="profile_ref_above">เหนือข้อ</string>
     <string name="profile_translation_divider">เส้นคั่นระหว่างฉบับแปล</string>
     <string name="profile_space_between_translations">ระยะห่างระหว่างฉบับแปล</string>
-    <string name="profile_split_words">แบ่งข้อที่ยาวกว่าจำนวนคำนี้</string>
+    <string name="profile_split_words">จำนวนคำสูงสุดในหนึ่งสไลด์ ข้อที่ยาวกว่านี้จะถูกแบ่งเป็นหลายสไลด์</string>
     <string name="profile_group_slides">สไลด์</string>
     <string name="profile_title_slide">สไลด์ชื่อเพลง</string>
     <string name="profile_title_slide_sub">เปิดแต่ละเพลงด้วยชื่อเพลงและเครดิต</string>
@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">เว็บและ ผืนผ้าใบ</string>
     <string name="macro_group_outputs">เอาต์พุต</string>
     <string name="macro_group_lower_third">แถบล่าง</string>
+    <string name="bible_italic_brackets">แสดงคำใน [วงเล็บเหลี่ยม] เป็นตัวเอียง</string>
 </resources>

@@ -1,5 +1,6 @@
 package org.churchpresenter.presenter
 
+import org.churchpresenter.core.models.bible.TextSpan
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -102,9 +103,9 @@ internal class BibleFrame(
     val effectiveOpacity get() = backdrop.effectiveOpacity
     val bgModifier get() = backdrop.bgModifier
 
-    fun pText(raw: String) = style.pText(raw)
+    fun pText(raw: String, italic: List<TextSpan> = emptyList()) = style.pText(raw, italic)
     fun prText(raw: String) = style.prText(raw)
-    fun sText(raw: String) = style.sText(raw)
+    fun sText(raw: String, italic: List<TextSpan> = emptyList()) = style.sText(raw, italic)
     fun srText(raw: String) = style.srText(raw)
     fun slotStyle(slot: Int): BibleTranslationSettings = style.look.slotStyle(slot)
 

@@ -359,6 +359,8 @@ data class BibleSettings(
     val splitBrowseMode: Boolean = false,
     val splitLivePanelWidth: Int = 300,
     val crossReferencesEnabled: Boolean = true,
+    /** Whether a module's `[`...`]` words are drawn in italics with the brackets taken out. */
+    val italicBrackets: Boolean = false,
     val crossReferencesPanel: Boolean = false,
 
     /** Whether the Bible tab shows the "Left off" note above the verses. One per install. */
@@ -379,17 +381,17 @@ data class BibleSettings(
     val looksFollowPosition: Boolean = true,
 
     /**
-     * Whether a very long verse is shown as two halves rather than shrunk to fit in one.
+     * Whether a very long verse is shown as several pages rather than shrunk to fit in one.
      *
      * The presenter never cuts scripture off -- it scales the whole verse down until it fits -- so
      * the longest verses arrive on screen too small to read over a background image. With this on,
-     * one past the length threshold is broken at the word boundary nearest its middle and the
-     * next/previous-verse keys step through both halves before moving on.
+     * one past the length threshold is broken at word boundaries into as many pages as keep each
+     * within it, and the next/previous-verse keys step through every page before moving on.
      */
     val splitLongVerses: Boolean = false,
 
     /**
-     * How many words a verse must exceed before [splitLongVerses] breaks it in two.
+     * The most words one page of a verse holds once [splitLongVerses] splits it.
      *
      * Tunable rather than fixed because the number is only meaningful against a language. At the
      * default of 45 the rule fires on 5.5% of KJV verses and on 0.02% of the Tamil BSI -- five

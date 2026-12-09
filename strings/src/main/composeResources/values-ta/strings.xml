@@ -66,7 +66,7 @@
     <string name="shadow_opacity">செறிவு (%)</string>
     <string name="hold_live">நேரலையில் நிறுத்து</string>
     <string name="bible_split_browse_mode">பிரித்து உலாவும் பயன்முறை</string>
-    <string name="bible_split_long_verses">நீண்ட வசனங்களை இரண்டு ஸ்லைடுகளாகப் பிரிக்கவும்</string>
+    <string name="bible_split_long_verses">நீண்ட வசனங்களை ஸ்லைடுகளாகப் பிரி</string>
     <string name="bible_split_long_verses_off">நிறுத்தம்</string>
     <string name="words_suffix">சொற்கள்</string>
     <string name="bible_cross_references">குறுக்குக் குறிப்புகள்</string>
@@ -2998,7 +2998,7 @@
     <string name="profile_ref_above">வசனத்திற்கு மேல்</string>
     <string name="profile_translation_divider">மொழிபெயர்ப்புகளுக்கு இடையே பிரிப்பான்</string>
     <string name="profile_space_between_translations">மொழிபெயர்ப்புகளுக்கு இடையே இடம்</string>
-    <string name="profile_split_words">இத்தனை சொற்களுக்கு மேல் உள்ள வசனங்களைப் பிரி.</string>
+    <string name="profile_split_words">ஒரு ஸ்லைடில் அதிகபட்ச சொற்கள். இதைவிட நீளமான வசனங்கள் பல ஸ்லைடுகளாகப் பிரிக்கப்படும்.</string>
     <string name="profile_group_slides">படவில்லைகள்</string>
     <string name="profile_title_slide">தலைப்புப் படவில்லை</string>
     <string name="profile_title_slide_sub">ஒவ்வொரு பாடலையும் அதன் தலைப்பு மற்றும் நன்றிக்குறிப்புகளுடன் தொடங்கும்.</string>
@@ -5499,4 +5499,5 @@
     <string name="macro_group_web_canvas">இணையம் &amp; கித்தான்</string>
     <string name="macro_group_outputs">வெளியீடுகள்</string>
     <string name="macro_group_lower_third">கீழ்ப்பட்டை</string>
+    <string name="bible_italic_brackets">[அடைப்புக்குறிக்குள்] உள்ள சொற்களைச் சாய்வாகக் காட்டு</string>
 </resources>

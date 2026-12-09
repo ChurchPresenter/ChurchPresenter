@@ -180,7 +180,7 @@ class ProfilesCustomizeStripExtrasTest {
     // ── Long verses, and the crossfade ──────────────────────────────────────────────────────────
 
     /**
-     * Splitting a long verse across two slides, and the word count that decides what "long" is.
+     * Splitting a long verse across slides, and the word count that decides how many words a slide holds.
      *
      * The count only appears once the split is on, which is the part worth pinning: a threshold
      * shown beside a switch that is off reads as a setting in force, and there is nothing on the
@@ -193,7 +193,7 @@ class ProfilesCustomizeStripExtrasTest {
             assertFalse(get().bible().splitLongVerses, "it starts off")
             onNodeWithText("words").assertDoesNotExist()
 
-            toggleCheckbox("Split long verses across two slides")
+            toggleCheckbox("Split long verses across slides")
 
             assertTrue(get().bible().splitLongVerses)
             onNodeWithText("words").assertExists()

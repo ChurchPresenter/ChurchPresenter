@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Intensitas (%)</string>
     <string name="hold_live">Tahan Tayangan</string>
     <string name="bible_split_browse_mode">Mode Telusur Terpisah</string>
-    <string name="bible_split_long_verses">Bagi ayat panjang menjadi dua slide</string>
+    <string name="bible_split_long_verses">Bagi ayat panjang ke beberapa slide</string>
     <string name="bible_split_long_verses_off">Mati</string>
     <string name="words_suffix">kata</string>
     <string name="bible_cross_references">Referensi Silang</string>
@@ -2991,7 +2991,7 @@
     <string name="profile_ref_above">Di atas ayat</string>
     <string name="profile_translation_divider">Pemisah antar terjemahan</string>
     <string name="profile_space_between_translations">Jarak antar terjemahan</string>
-    <string name="profile_split_words">Pecah ayat yang lebih panjang dari jumlah kata ini.</string>
+    <string name="profile_split_words">Jumlah kata terbanyak dalam satu slide. Ayat yang lebih panjang dibagi ke beberapa slide.</string>
     <string name="profile_group_slides">Slide</string>
     <string name="profile_title_slide">Slide judul</string>
     <string name="profile_title_slide_sub">Membuka setiap lagu dengan judul dan kreditnya.</string>
@@ -5492,4 +5492,5 @@
     <string name="macro_group_web_canvas">WEB &amp; KANVAS</string>
     <string name="macro_group_outputs">OUTPUT</string>
     <string name="macro_group_lower_third">LOWER THIRD</string>
+    <string name="bible_italic_brackets">Miringkan kata dalam [kurung siku]</string>
 </resources>

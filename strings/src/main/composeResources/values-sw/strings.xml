@@ -66,7 +66,7 @@
     <string name="shadow_opacity">Ukolezi (%)</string>
     <string name="hold_live">Shikilia Live</string>
     <string name="bible_split_browse_mode">Hali ya Kuvinjari Iliyogawanywa</string>
-    <string name="bible_split_long_verses">Gawanya mistari mirefu katika slaidi mbili</string>
+    <string name="bible_split_long_verses">Gawanya mistari mirefu katika slaidi</string>
     <string name="bible_split_long_verses_off">Zima</string>
     <string name="words_suffix">maneno</string>
     <string name="bible_cross_references">Marejeleo Mtambuka</string>
@@ -2992,7 +2992,7 @@
     <string name="profile_ref_above">Juu ya mstari</string>
     <string name="profile_translation_divider">Kigawanyi kati ya tafsiri</string>
     <string name="profile_space_between_translations">Nafasi kati ya tafsiri</string>
-    <string name="profile_split_words">Gawanya mistari yenye maneno mengi kuliko haya.</string>
+    <string name="profile_split_words">Idadi kubwa zaidi ya maneno kwenye slaidi moja. Mistari mirefu zaidi hugawanywa katika slaidi kadhaa.</string>
     <string name="profile_group_slides">Slaidi</string>
     <string name="profile_title_slide">Slaidi ya kichwa</string>
     <string name="profile_title_slide_sub">Hufungua kila wimbo kwa kichwa chake na wahusika.</string>
@@ -5493,4 +5493,5 @@
     <string name="macro_group_web_canvas">WAVUTI &amp; CANVAS</string>
     <string name="macro_group_outputs">MATOLEO</string>
     <string name="macro_group_lower_third">LOWER THIRD</string>
+    <string name="bible_italic_brackets">Laza maneno yaliyo ndani ya [mabano]</string>
 </resources>

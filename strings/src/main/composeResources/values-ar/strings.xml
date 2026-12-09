@@ -66,7 +66,7 @@
     <string name="shadow_opacity">الشدة (%)</string>
     <string name="hold_live">تثبيت المباشر</string>
     <string name="bible_split_browse_mode">وضع التصفح المنفصل</string>
-    <string name="bible_split_long_verses">تقسيم الآيات الطويلة على شريحتين</string>
+    <string name="bible_split_long_verses">قسّم الآيات الطويلة على عدة شرائح</string>
     <string name="bible_split_long_verses_off">إيقاف</string>
     <string name="words_suffix">كلمة</string>
     <string name="bible_cross_references">المراجع المتقابلة</string>
@@ -2996,7 +2996,7 @@
     <string name="profile_ref_above">فوق الآية</string>
     <string name="profile_translation_divider">فاصل بين الترجمات</string>
     <string name="profile_space_between_translations">المسافة بين الترجمات</string>
-    <string name="profile_split_words">تقسيم الآيات الأطول من هذا العدد من الكلمات.</string>
+    <string name="profile_split_words">أقصى عدد من الكلمات في شريحة واحدة. تُقسَّم الآيات الأطول على عدة شرائح.</string>
     <string name="profile_group_slides">الشرائح</string>
     <string name="profile_title_slide">شريحة العنوان</string>
     <string name="profile_title_slide_sub">تبدأ كل ترنيمة بعنوانها وبيانات حقوقها.</string>
@@ -5497,4 +5497,5 @@
     <string name="macro_group_web_canvas">الويب و اللوحة</string>
     <string name="macro_group_outputs">المخرجات</string>
     <string name="macro_group_lower_third">الثلث السفلي</string>
+    <string name="bible_italic_brackets">اجعل الكلمات بين [الأقواس] مائلة</string>
 </resources>

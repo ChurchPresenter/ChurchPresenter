@@ -1570,7 +1570,7 @@
     <string name="dictionary_entry_count">%1$d записів</string>
     <string name="copy_verse">Копіювати вірш</string>
     <string name="bible_split_browse_mode">Режим розділеного перегляду</string>
-    <string name="bible_split_long_verses">Розділяти довгі вірші на два слайди</string>
+    <string name="bible_split_long_verses">Розділяти довгі вірші на слайди</string>
     <string name="bible_split_long_verses_off">Вимк.</string>
     <string name="words_suffix">слів</string>
     <string name="bible_cross_references">Перехресні посилання</string>
@@ -2949,7 +2949,7 @@
     <string name="profile_ref_above">Над віршем</string>
     <string name="profile_translation_divider">Розділювач між перекладами</string>
     <string name="profile_space_between_translations">Відстань між перекладами</string>
-    <string name="profile_split_words">Розділяти вірші, довші за стільки слів.</string>
+    <string name="profile_split_words">Найбільша кількість слів на одному слайді. Довші вірші розділяються на кілька слайдів.</string>
     <string name="profile_group_slides">Слайди</string>
     <string name="profile_title_slide">Титульний слайд</string>
     <string name="profile_title_slide_sub">Відкриває кожну пісню її назвою та авторами.</string>
@@ -5450,4 +5450,5 @@
     <string name="macro_group_web_canvas">ВЕБ І ПОЛОТНО</string>
     <string name="macro_group_outputs">ВИВОДИ</string>
     <string name="macro_group_lower_third">НИЖНЯ ТРЕТИНА</string>
+    <string name="bible_italic_brackets">Курсив для слів у [квадратних дужках]</string>
 </resources>

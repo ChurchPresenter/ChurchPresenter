@@ -1,6 +1,7 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.bible.unbracket
 
 /**
  * Telling the operator which half of a split verse is the one on screen. The split itself, and the
@@ -8,18 +9,19 @@ import org.churchpresenter.core.models.bible.SelectedVerse
  */
 
 /**
- * Where the break falls in a split verse's line in the browser, and which side of it is on screen.
+ * Where the breaks fall in a split verse's line in the browser, and which page is on screen.
  *
- * The operator otherwise has no way to tell the two halves apart: the verse list highlights the same
- * row for both, so "which part is projected right now" is answerable only by reading the output.
+ * The operator otherwise has no way to tell the pages apart: the verse list highlights the same
+ * row for all of them, so "which part is projected right now" is answerable only by reading the
+ * output.
  *
- * [breakOffset] is an index into the `"N. text"` line as the list draws it, not into the verse text,
- * so the number prefix is already accounted for.
+ * [breakOffsets] are indices into the `"N. text"` line as the list draws it, not into the verse
+ * text, so the number prefix is already accounted for. [livePage] counts from 0.
  */
 internal data class VerseSplitMark(
     val verseNumber: Int,
-    val breakOffset: Int,
-    val secondHalfLive: Boolean,
+    val breakOffsets: List<Int>,
+    val livePage: Int,
 )
 
 /** The chapter line [live] came from, when it is a single verse of the chapter being browsed. */
@@ -31,25 +33,25 @@ private fun BibleViewModel.liveVerseLine(live: SelectedVerse): String? {
 }
 
 /**
- * How the verse list should mark [live], or null when what is on screen is not half of a verse.
+ * How the verse list should mark [live], or null when what is on screen is not part of a split verse.
  *
- * Which half is read off the projected text itself rather than from the page state, so it cannot
- * disagree with the output -- including while Bible Hold has the projector on one half and the
+ * Which page is read off the projected text itself rather than from the page state, so it cannot
+ * disagree with the output -- including while Bible Hold has the projector on one page and the
  * operator has already browsed elsewhere.
  */
 internal fun BibleViewModel.liveVerseSplitMark(live: SelectedVerse?): VerseSplitMark? {
     val line = live?.takeIf { splitLongVersesEnabled }?.let { liveVerseLine(it) } ?: return null
     val text = verseTextOf(line)
-    if (!isLongVerse(text, longVerseWordCount)) return null
-    val (first, second) = splitAtWordMidpoint(text)
-    val secondHalfLive = when (live.verseText) {
-        second -> true
-        first -> false
-        else -> return null
-    }
+    val pages = versePageCount(text, longVerseWordCount)
+    if (pages <= 1) return null
+    // Compared without brackets: the output takes them out when the translation asks it to.
+    val shown = unbracket(live.verseText).first
+    val livePage = splitIntoPages(text, pages).indexOfFirst { unbracket(it).first == shown }
+        .takeIf { it >= 0 } ?: return null
+    val prefix = line.length - text.length
     return VerseSplitMark(
         verseNumber = live.verseNumber,
-        breakOffset = (line.length - text.length) + first.length,
-        secondHalfLive = secondHalfLive,
+        breakOffsets = versePageBreaks(text, pages).map { prefix + it },
+        livePage = livePage,
     )
 }
