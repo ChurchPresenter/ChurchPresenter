@@ -33,7 +33,7 @@ class HardcodedUserText(config: Config = Config.empty) : Rule(config) {
 
     override fun visitCallExpression(expression: KtCallExpression) {
         super.visitCallExpression(expression)
-        val callee = expression.calleeExpression?.text ?: return
+        val callee = expression.calleeExpression?.text.orEmpty()
         // `Frame.Text("...")` is a WebSocket frame, not the composable.
         if (expression.parent is KtDotQualifiedExpression) return
         expression.valueArguments.forEachIndexed { index, argument ->
