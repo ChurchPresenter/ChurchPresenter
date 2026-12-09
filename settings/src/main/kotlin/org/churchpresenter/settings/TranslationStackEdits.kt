@@ -102,7 +102,7 @@ fun AppSettings.moveSongLanguageAmong(available: Int, index: Int, offset: Int): 
  * Rewrites every profile's stored positions through [newPositionOf]; null means that translation is
  * gone.
  */
-private fun AppSettings.remapOutputTranslations(newPositionOf: (Int) -> Int?): AppSettings =
+internal fun AppSettings.remapOutputTranslations(newPositionOf: (Int) -> Int?): AppSettings =
     copy(
         projectionSettings = projectionSettings.copy(
             outputProfiles = projectionSettings.outputProfiles.map { it.remapped(newPositionOf) },

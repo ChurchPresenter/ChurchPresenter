@@ -128,7 +128,7 @@ class PreviewBus internal constructor(internal val program: PresenterManager) {
         val target = when {
             forNewItem(Presenting.BIBLE) === program -> program
             program.isLive(Presenting.BIBLE) &&
-                chapterOf(verses.firstOrNull()) == chapterOf(program.selectedVerses.value.firstOrNull()) -> program
+                samePassage(verses, program.selectedVerses.value.firstOrNull()) -> program
             else -> manager
         }
         verseTarget = target
@@ -274,9 +274,6 @@ private fun PresenterManager.goLive(mode: Presenting) {
     if (mode in TEXT_MODES) restoreText()
     setPresentingMode(mode)
 }
-
-/** Which chapter [verse] is from, as far as telling one passage from another goes. */
-private fun chapterOf(verse: SelectedVerse?): Pair<String, Int>? = verse?.let { it.bookName to it.chapter }
 
 /** Which song [section] is from, as far as telling one song from another goes. */
 private fun songOf(section: LyricSection?): Pair<Int, String>? = section?.let { it.songNumber to it.title }

@@ -18,6 +18,7 @@ import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.swapBibleTranslations
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.LocalShortcuts
@@ -48,6 +49,7 @@ class MainDesktopPublishAndVerseWiringTest : MainDesktopComposeHarness() {
         published: Published,
         upload: MutableSharedFlow<File> = MutableSharedFlow(extraBufferCapacity = 4),
         onActions: (ScheduleActions) -> Unit = {},
+        presenter: PresenterManager = PresenterManager(),
     ) {
         setContent {
             CompositionLocalProvider(
@@ -57,7 +59,7 @@ class MainDesktopPublishAndVerseWiringTest : MainDesktopComposeHarness() {
                 MaterialTheme {
                     MainDesktop(
                         appSettings = settings.value,
-                        presenterManager = PresenterManager(),
+                        presenterManager = presenter,
                         companionSatelliteViewModel = CompanionSatelliteViewModel(),
                         live = LiveOutputCallbacks(
                             presenting = { published.presented += it },
@@ -176,6 +178,52 @@ class MainDesktopPublishAndVerseWiringTest : MainDesktopComposeHarness() {
         waitUntil(timeoutMillis = 10_000) { published.versesLive.isNotEmpty() }
         assertEquals(2, published.versesLive.last().first().verseNumber)
         assertEquals(listOf(Presenting.BIBLE), published.presented, "and the output switched to it, once")
+    }
+
+    @Test
+    fun `a swap made while the Bible tab is hidden puts the verse on air in the new order`() = runComposeUiTest {
+        listOf("test.spb" to "first", "second.spb" to "second").forEach { (name, text) ->
+            SpbFixture.spbFile(
+                dir,
+                name = name,
+                content = SpbFixture.buildContent(
+                    title = text,
+                    books = listOf(SpbFixture.Book(1, "Genesis", 1)),
+                    verses = (1..3).map { SpbFixture.Verse(1, 1, it, "$text verse $it") },
+                ),
+            )
+        }
+        val settings = mutableStateOf(
+            settings().copy(
+                bibleSettings = BibleSettings(storageDirectory = dir.absolutePath)
+                    .withTranslations(listOf("test.spb", "second.spb").map { BibleTranslationSettings(fileName = it) }),
+                hiddenTabs = setOf(Tabs.BIBLE.name),
+            ),
+        )
+        val published = Published()
+        val presenter = PresenterManager()
+        var actions = ScheduleActions()
+        compose(settings, published, onActions = { actions = it }, presenter = presenter)
+
+        // Genesis 1:2 on air: resolved by the root, which also waits for the Bibles to be read
+        actions.addBibleVerse("Genesis", 1, 2, "first verse 2", "", 1)
+        waitForIdle()
+        takeLive("Genesis")
+        waitUntil(timeoutMillis = 10_000) { published.versesLive.isNotEmpty() }
+        val onAir = published.versesLive.last()
+        presenter.setSelectedVerses(onAir)
+        presenter.setDisplayedVerses(onAir)
+        presenter.setPresentingMode(Presenting.BIBLE)
+        waitForIdle()
+        val before = published.versesLive.size
+
+        settings.value = settings.value.swapBibleTranslations()
+        waitUntil(timeoutMillis = 10_000) { published.versesLive.size > before }
+
+        val sent = published.versesLive.last()
+        assertEquals(listOf("second.spb", "test.spb"), sent.map { it.translationFileName })
+        assertEquals(setOf(2), sent.map { it.verseNumber }.toSet(), "the verse that was on air, and no other")
+        assertEquals(listOf("second verse 2", "first verse 2"), sent.map { it.verseText })
     }
 
     @Test

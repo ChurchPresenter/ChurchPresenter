@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.bibletab.BibleOnAirFollowsStack
 import org.churchpresenter.bibletab.EngineStart
 import org.churchpresenter.bibletab.resolveVerseSelection
 import org.churchpresenter.bibletab.LiveReference
@@ -17,7 +18,8 @@ import org.churchpresenter.diagnostics.CrashReporter
 
 /**
  * The Bible work that has to go on while the Bible tab is not composed: the Lookup Engine's
- * lifecycle, the Stage Monitor's next verse, auto-follow while live, and schedule verses.
+ * lifecycle, the Stage Monitor's next verse, auto-follow while live, schedule verses, and the stack of
+ * Bibles being changed from another tab.
  */
 @Composable
 internal fun MainDesktopScope.BibleWiring() {
@@ -67,6 +69,24 @@ internal fun MainDesktopScope.BibleWiring() {
 
     AutoFollowWiring()
     ScheduleVerseWiring()
+    BibleStackWiring()
+}
+
+/**
+ * The view model and what is on air following a change to the stack of Bibles made from any tab -- a
+ * macro's, a remote's, the Bible tab's own. BibleTab is composed only while it is the open tab, so
+ * without this a swap run from another tab leaves the view model, the output and the tab on the old
+ * order.
+ */
+@Composable
+private fun MainDesktopScope.BibleStackWiring() {
+    BibleOnAirFollowsStack(
+        viewModel = bibleViewModel,
+        appSettings = appSettings,
+        output = presenterManager,
+        isPresenting = slideContent == Presenting.BIBLE,
+        onVerseSelected = live.onVerseSelected,
+    )
 }
 
 /**

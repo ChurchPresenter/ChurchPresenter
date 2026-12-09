@@ -28,7 +28,9 @@ import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.cycleBibleTranslations
+import org.churchpresenter.settings.orderBibleTranslations
+import org.churchpresenter.settings.swapBibleTranslations
 import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.songs.SongCommand
@@ -302,17 +304,16 @@ internal class AppShowHost(
             val folder = settings().bibleSettings.storageDirectory
             translations.filter { File(folder, it).isFile }
         }
-        changeBibles { it.orderedAs(present) }
+        changeBibles { it.orderBibleTranslations(present) }
     }
 
-    override suspend fun cycleBible(forward: Boolean) = changeBibles { it.cycled(forward) }
+    override suspend fun cycleBible(forward: Boolean) = changeBibles { it.cycleBibleTranslations(forward) }
 
-    override suspend fun swapBibles() = changeBibles { it.topTwoSwapped() }
+    override suspend fun swapBibles() = changeBibles { it.swapBibleTranslations() }
 
-    private fun changeBibles(change: (BibleSettings) -> BibleSettings) =
-        require(outlets.changeSettings { it.copy(bibleSettings = change(it.bibleSettings)) }) {
-            "The Settings window is open"
-        }
+    /** Edits the stack as the Bible tab's own buttons do, so every profile's looks go with their places. */
+    private fun changeBibles(change: (AppSettings) -> AppSettings) =
+        require(outlets.changeSettings(change)) { "The Settings window is open" }
 
     override suspend fun searchBible(query: String) {
         require(query.isNotBlank()) { "Nothing to search for" }

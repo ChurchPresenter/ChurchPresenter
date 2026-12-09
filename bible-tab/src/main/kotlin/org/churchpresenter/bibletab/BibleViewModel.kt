@@ -151,6 +151,13 @@ class BibleViewModel(
 
     internal val _verseSelectionToken = mutableStateOf(0)
 
+    /**
+     * The value of [_verseSelectionToken] a change to the stack last set, or -1. The tab does not
+     * send what it has selected for that one: the stack moved, not the selection, and what is on air
+     * is put in the new order from what is on air -- see `BibleOnAirFollowsStack`.
+     */
+    internal var stackChangeToken = -1
+
     val verseSelectionToken: State<Int> = _verseSelectionToken
 
     internal val _multiVerseEnabled = mutableStateOf(false)
