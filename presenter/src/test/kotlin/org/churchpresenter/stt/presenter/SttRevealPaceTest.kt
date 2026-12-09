@@ -4,7 +4,10 @@ import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
+import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CaptionReading
+import org.churchpresenter.settings.DRIP_UNIT_WPM
+import org.churchpresenter.settings.READING_UNIT_WPM
 import org.churchpresenter.settings.RSVP_FLASH_PHRASE
 import org.churchpresenter.settings.STTSettings
 import kotlin.test.Test
@@ -97,6 +100,54 @@ class SttRevealPaceTest {
             reading = CaptionReading(readingSpeedLimit = true, readingSpeedCps = 10),
         )
         assertEquals(RevealPace(100, RevealUnit.LETTER), revealPace(limited, speakerMsPerChar = 40))
+    }
+
+    @Test
+    fun `the reading-speed limit in words a minute holds typing back at six characters a word`() {
+        // 100 words a minute is 600 characters a minute: 100 ms a character
+        val limited = typing.copy(
+            reading = CaptionReading(
+                readingSpeedLimit = true,
+                readingSpeedUnit = READING_UNIT_WPM,
+                readingSpeedWpm = 100,
+                readingSpeedCps = 40,
+            ),
+        )
+        assertEquals(RevealPace(100, RevealUnit.LETTER), revealPace(limited))
+    }
+
+    @Test
+    fun `a words-a-minute limit faster than the typing leaves the typing alone`() {
+        val limited = typing.copy(
+            reading = CaptionReading(
+                readingSpeedLimit = true,
+                readingSpeedUnit = READING_UNIT_WPM,
+                readingSpeedWpm = 600,
+            ),
+        )
+        assertEquals(RevealPace(25, RevealUnit.LETTER), revealPace(limited))
+    }
+
+    @Test
+    fun `whole words bring each word on at once instead of typing it`() {
+        val whole = typing.copy(
+            reading = CaptionReading(style = CAPTION_STYLE_ROLL_UP, readingWholeWords = true),
+        )
+        assertEquals(RevealPace(25, RevealUnit.WORD), revealPace(whole))
+    }
+
+    @Test
+    fun `whole words still wait for the reading-speed limit`() {
+        val whole = typing.copy(
+            reading = CaptionReading(readingSpeedLimit = true, readingSpeedCps = 10, readingWholeWords = true),
+        )
+        assertEquals(RevealPace(100, RevealUnit.WORD), revealPace(whole))
+    }
+
+    @Test
+    fun `typing set in words a minute types at six characters a word`() {
+        val wpm = STTSettings(dripFeedEnabled = true, dripFeedUnit = DRIP_UNIT_WPM, dripFeedWpm = 400)
+        assertEquals(RevealPace(25, RevealUnit.LETTER), revealPace(wpm))
     }
 
     @Test

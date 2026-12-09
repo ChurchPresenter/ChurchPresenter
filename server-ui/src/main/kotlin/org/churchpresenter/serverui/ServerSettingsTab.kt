@@ -60,6 +60,8 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.allow_file_upload
+import org.churchpresenter.strings.generated.resources.open_tab_on_deck_upload
+import org.churchpresenter.strings.generated.resources.open_tab_on_deck_upload_description
 import org.churchpresenter.strings.generated.resources.allow_file_upload_description
 import org.churchpresenter.strings.generated.resources.api_key_hint
 import org.churchpresenter.strings.generated.resources.api_key_label
@@ -291,6 +293,16 @@ private fun ServerCard(
             copyText = copyText,
         )
         FileUploadSection(settings = settings, onSettingsChange = onSettingsChange)
+        if (settings.serverSettings.fileUploadEnabled) {
+            SwitchBlock(
+                title = stringResource(Res.string.open_tab_on_deck_upload),
+                description = stringResource(Res.string.open_tab_on_deck_upload_description),
+                checked = settings.serverSettings.openTabOnDeckUpload,
+                onCheckedChange = { open ->
+                    onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(openTabOnDeckUpload = open)) }
+                },
+            )
+        }
         ScheduleViewSection(
             settings = settings,
             onSettingsChange = onSettingsChange,

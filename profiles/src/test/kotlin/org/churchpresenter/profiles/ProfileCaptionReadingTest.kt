@@ -3,6 +3,8 @@ package org.churchpresenter.profiles
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasTextExactly
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.settings.CAPTION_BOX_BAND
@@ -11,6 +13,10 @@ import org.churchpresenter.settings.CAPTION_BREAK_SENTENCE
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import org.churchpresenter.settings.CaptionReading
+import org.churchpresenter.settings.DRIP_UNIT_MS
+import org.churchpresenter.settings.DRIP_UNIT_WPM
+import org.churchpresenter.settings.READING_UNIT_CPS
+import org.churchpresenter.settings.READING_UNIT_WPM
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.STTSettings
 import kotlin.test.Test
@@ -149,5 +155,69 @@ class ProfileCaptionReadingTest {
         openCustomizePane(CustomizePane.CAPTIONS)
         assertFalse(isShown("Translation size"))
         assertFalse(isShown("Show first"))
+    }
+
+    @Test
+    fun `the reading-speed limit can be set in words a minute`() = profilesTab(
+        captions(STTSettings(dripFeedEnabled = false)),
+    ) { get ->
+        openCustomizePane(CustomizePane.CAPTIONS)
+        assertFalse(isShown("Measured in"), "only offered once the limit is on")
+        toggleCheckbox("Reading speed limit")
+        segment("words/min").performScrollTo().performClick()
+        waitForIdle()
+        stepUp("Reading speed limit")
+        val r = get().profile().sttSettings.reading
+        assertEquals(READING_UNIT_WPM, r.readingSpeedUnit)
+        assertEquals(d.readingSpeedWpm + 10, r.readingSpeedWpm)
+        assertEquals(d.readingSpeedCps, r.readingSpeedCps, "the characters-a-second value is left alone")
+        segment("chars/s").performScrollTo().performClick()
+        waitForIdle()
+        assertEquals(READING_UNIT_CPS, get().profile().sttSettings.reading.readingSpeedUnit)
+    }
+
+    @Test
+    fun `whole words is offered to a running transcript only`() = profilesTab(captions()) { get ->
+        openCustomizePane(CustomizePane.CAPTIONS)
+        toggleCheckbox("Show whole words")
+        assertTrue(get().profile().sttSettings.reading.readingWholeWords)
+        toggleCheckbox("Show whole words")
+        assertFalse(get().profile().sttSettings.reading.readingWholeWords)
+        toggleCheckbox("Show whole words")
+        segment("Pop-on").performScrollTo().performClick()
+        waitForIdle()
+        assertFalse(isShown("Show whole words"), "pop-on never types letters")
+    }
+
+    @Test
+    fun `typing out can be set in words a minute`() = profilesTab(
+        captions(STTSettings(dripFeedEnabled = true)),
+    ) { get ->
+        openCustomizePane(CustomizePane.CAPTIONS)
+        segment("words/min").performScrollTo().performClick()
+        waitForIdle()
+        stepUp("Type words out as they arrive")
+        val stt = get().profile().sttSettings
+        assertEquals(DRIP_UNIT_WPM, stt.dripFeedUnit)
+        assertEquals(STTSettings().dripFeedWpm + 10, stt.dripFeedWpm)
+        assertEquals(STTSettings().dripFeedSpeed, stt.dripFeedSpeed, "the milliseconds value is left alone")
+        segment("ms").performScrollTo().performClick()
+        waitForIdle()
+        stepUp("Type words out as they arrive")
+        val back = get().profile().sttSettings
+        assertEquals(DRIP_UNIT_MS, back.dripFeedUnit)
+        assertEquals(STTSettings().dripFeedSpeed + 10, back.dripFeedSpeed)
+    }
+
+    @Test
+    fun `resting on a presentation style says how it brings words on`() = profilesTab(captions()) { _ ->
+        openCustomizePane(CustomizePane.CAPTIONS)
+        val tip = "The lines fill from the top, then clear and start again, so nothing moves while it is read."
+        assertEquals(0, onAllNodesWithText(tip).fetchSemanticsNodes().size)
+        segment("Pop-on").performScrollTo()
+        segment("Pop-on").performMouseInput { moveTo(center) }
+        waitUntil(timeoutMillis = 5_000) {
+            onAllNodesWithText(tip).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
     }
 }

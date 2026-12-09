@@ -21,6 +21,9 @@ import org.churchpresenter.strings.generated.resources.profile_caption_max_chars
 import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed
 import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed_sub
 import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed_unit
+import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed_measured
+import org.churchpresenter.strings.generated.resources.profile_caption_whole_words
+import org.churchpresenter.strings.generated.resources.profile_caption_whole_words_sub
 import org.churchpresenter.strings.generated.resources.profile_caption_roll_up
 import org.churchpresenter.strings.generated.resources.profile_caption_roll_up_sub
 import org.churchpresenter.strings.generated.resources.profile_caption_roll_up_time
@@ -54,6 +57,8 @@ import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
+import org.churchpresenter.settings.READING_UNIT_CPS
+import org.churchpresenter.settings.READING_UNIT_WPM
 import org.churchpresenter.settings.RSVP_FLASH_PHRASE
 import org.churchpresenter.settings.CaptionReading
 import org.jetbrains.compose.resources.stringResource
@@ -63,6 +68,8 @@ private val CLEAR_SECONDS_RANGE = 1..120
 private val FADE_MS_RANGE = 0..5000
 private const val FADE_MS_STEP = 100
 private val READING_CPS_RANGE = 5..40
+private val READING_WPM_RANGE = 30..600
+private const val READING_WPM_STEP = 10
 private val SLIDE_MS_RANGE = 50..2000
 private const val SLIDE_MS_STEP = 50
 private const val PERCENT_STEP = 5
@@ -240,10 +247,26 @@ private fun StyleRows(
     ) {
         RowSegmented(
             options = listOf(
-                RowOption(CAPTION_STYLE_ROLL_UP, stringResource(Res.string.profile_caption_style_roll_up)),
-                RowOption(CAPTION_STYLE_POP_ON, stringResource(Res.string.profile_caption_style_pop_on)),
-                RowOption(CAPTION_STYLE_TICKER, stringResource(Res.string.profile_caption_style_ticker)),
-                RowOption(CAPTION_STYLE_RSVP, stringResource(Res.string.profile_caption_style_rsvp)),
+                RowOption(
+                    CAPTION_STYLE_ROLL_UP,
+                    stringResource(Res.string.profile_caption_style_roll_up),
+                    tooltip = stringResource(Res.string.profile_caption_style_roll_up_sub),
+                ),
+                RowOption(
+                    CAPTION_STYLE_POP_ON,
+                    stringResource(Res.string.profile_caption_style_pop_on),
+                    tooltip = stringResource(Res.string.profile_caption_style_pop_on_sub),
+                ),
+                RowOption(
+                    CAPTION_STYLE_TICKER,
+                    stringResource(Res.string.profile_caption_style_ticker),
+                    tooltip = stringResource(Res.string.profile_caption_style_ticker_sub),
+                ),
+                RowOption(
+                    CAPTION_STYLE_RSVP,
+                    stringResource(Res.string.profile_caption_style_rsvp),
+                    tooltip = stringResource(Res.string.profile_caption_style_rsvp_sub),
+                ),
             ),
             selected = reading.style,
             onSelect = { v -> update { it.copy(style = v) } },
@@ -309,19 +332,56 @@ private fun TimingRows(
         reading.readingSpeedLimit,
         { v -> update { it.copy(readingSpeedLimit = v) } },
         sub = stringResource(Res.string.profile_caption_reading_speed_sub),
-        paths = path("readingSpeedLimit") + path("readingSpeedCps"),
+        paths = path("readingSpeedLimit") + path("readingSpeedCps") + path("readingSpeedWpm"),
         extra = {
             if (reading.readingSpeedLimit) {
-                RowStepper(
-                    reading.readingSpeedCps,
-                    { v -> update { it.copy(readingSpeedCps = v) } },
-                    READING_CPS_RANGE,
-                    unit = stringResource(Res.string.profile_caption_reading_speed_unit),
-                    fieldWidth = 76.dp,
-                )
+                if (reading.readingSpeedUnit == READING_UNIT_WPM) {
+                    RowStepper(
+                        reading.readingSpeedWpm,
+                        { v -> update { it.copy(readingSpeedWpm = v) } },
+                        READING_WPM_RANGE,
+                        step = READING_WPM_STEP,
+                        unit = stringResource(Res.string.profile_caption_rsvp_wpm),
+                        fieldWidth = 76.dp,
+                    )
+                } else {
+                    RowStepper(
+                        reading.readingSpeedCps,
+                        { v -> update { it.copy(readingSpeedCps = v) } },
+                        READING_CPS_RANGE,
+                        unit = stringResource(Res.string.profile_caption_reading_speed_unit),
+                        fieldWidth = 76.dp,
+                    )
+                }
             }
         },
     )
+    if (reading.readingSpeedLimit) {
+        SettingsRow(
+            Res.string.profile_caption_reading_speed_measured,
+            advanced = true,
+            paths = path("readingSpeedUnit"),
+        ) {
+            RowSegmented(
+                options = listOf(
+                    RowOption(READING_UNIT_CPS, stringResource(Res.string.profile_caption_reading_speed_unit)),
+                    RowOption(READING_UNIT_WPM, stringResource(Res.string.profile_caption_rsvp_wpm)),
+                ),
+                selected = reading.readingSpeedUnit,
+                onSelect = { v -> update { it.copy(readingSpeedUnit = v) } },
+            )
+        }
+    }
+    // Pop-on, the ticker and RSVP never type letters, so only a running transcript has a choice
+    if (reading.style == CAPTION_STYLE_ROLL_UP) {
+        SettingsSwitchRow(
+            Res.string.profile_caption_whole_words,
+            reading.readingWholeWords,
+            { v -> update { it.copy(readingWholeWords = v) } },
+            sub = stringResource(Res.string.profile_caption_whole_words_sub),
+            paths = path("readingWholeWords"),
+        )
+    }
 }
 
 /** Where lines break: a new line per phrase or sentence, a blank line between, and a width in characters. */
