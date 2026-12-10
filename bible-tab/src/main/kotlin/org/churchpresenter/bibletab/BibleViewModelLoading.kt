@@ -377,6 +377,7 @@ private fun BibleViewModel.resolveTranslationSources(
 /** Points the book list, selection and verses at a freshly loaded primary module. */
 private suspend fun BibleViewModel.applyLoadedPrimary(primary: Bible, previousBookId: Int?) {
     _books.value = primary.getCanonicalBooks()
+    placeDetectionsIn(primary)
 
     val bookCount = minOf(primary.getBookCount(), BibleViewModel.CANONICAL_BOOK_COUNT)
     val fallbackIndex = _selectedBookIndex.value.coerceIn(0, (bookCount - 1).coerceAtLeast(0))

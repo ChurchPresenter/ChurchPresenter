@@ -59,7 +59,11 @@ internal fun BibleViewModel.logOperatorFlag(
 }
 
 internal fun BibleViewModel.logDetectionOutcome(ref: DetectedReference, action: String, correctedRef: String? = null) {
-    val canonical = canonicalRefForDisplay(ref.bookIndex, ref.chapter, ref.verseStart)
+    // What the engine sent is the reference itself; the display position is only where it sits in the
+    // primary Bible loaded now.
+    val canonical = ref.origin?.canonicalCodeStart?.let { _primaryBible.value?.parseVerseCode(it) }
+        ?.let { code -> Triple(code.first, code.second, ref.verseStart?.let { code.third }) }
+        ?: canonicalRefForDisplay(ref.bookIndex, ref.chapter, ref.verseStart)
     TrainingDataLogger.logSuggestionOutcome(
         suggestedBook    = canonical?.first ?: canonicalBookIdForDisplayIndex(ref.bookIndex),
         suggestedChapter = canonical?.second ?: ref.chapter,
