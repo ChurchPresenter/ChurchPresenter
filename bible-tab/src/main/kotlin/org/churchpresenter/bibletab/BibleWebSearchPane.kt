@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -56,8 +58,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.PaneTab
 import org.churchpresenter.sharedui.composables.PaneTabRow
+import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.bible_web_about_gateway
+import org.churchpresenter.strings.generated.resources.bible_web_about_google
 import org.churchpresenter.strings.generated.resources.bible_web_found_in
+import org.churchpresenter.strings.generated.resources.bible_web_hint_gateway
+import org.churchpresenter.strings.generated.resources.bible_web_hint_google
 import org.churchpresenter.strings.generated.resources.bible_web_hint_topic
 import org.churchpresenter.strings.generated.resources.bible_web_hint_words
 import org.churchpresenter.strings.generated.resources.bible_web_none
@@ -66,6 +73,9 @@ import org.churchpresenter.strings.generated.resources.bible_web_offline
 import org.churchpresenter.strings.generated.resources.bible_web_search_button
 import org.churchpresenter.strings.generated.resources.bible_web_source_topic
 import org.churchpresenter.strings.generated.resources.bible_web_source_words
+import org.churchpresenter.strings.generated.resources.bible_web_tab_gateway
+import org.churchpresenter.strings.generated.resources.bible_web_tab_google
+import org.churchpresenter.strings.generated.resources.bible_web_tab_verses
 import org.churchpresenter.strings.generated.resources.bible_web_topic
 import org.churchpresenter.strings.generated.resources.bible_web_words
 import org.churchpresenter.theme.AppShape
@@ -77,6 +87,9 @@ val LocalWebVerseSearcher = compositionLocalOf { WebVerseSearcher() }
 
 /** Test handles for the web search panel. */
 internal const val WEB_SEARCH_FIELD_TAG = "bible_web_search_field"
+
+/** Opens a web page in the operator's browser; a test provides its own to see what was opened. */
+internal val LocalWebPageOpener = staticCompositionLocalOf<(String) -> Unit> { { url -> UrlOpener.launch(url) } }
 internal const val WEB_RESULT_TAG = "bible_web_result_"
 
 private val FieldShape = AppShape(8.dp)
@@ -88,6 +101,7 @@ internal data class WebVerseLabel(val reference: String, val localText: String?)
 /** What the panel holds between searches -- the query, the kind, what came back -- for as long as the tab is open. */
 @Stable
 internal class WebSearchState {
+    var source by mutableStateOf(WebSearchSource.VERSES)
     var kind by mutableStateOf(WebSearchKind.TOPIC)
     var query by mutableStateOf("")
     var results by mutableStateOf<List<WebVerse>>(emptyList())
@@ -116,9 +130,14 @@ internal fun BibleWebSearchPane(
 ) {
     val searcher = LocalWebVerseSearcher.current
     val scope = rememberCoroutineScope()
+    val openPage = LocalWebPageOpener.current
     fun search() {
         val query = state.query.trim()
         if (query.isEmpty()) return
+        state.source.browserUrl(query)?.let { url ->
+            openPage(url)
+            return
+        }
         state.job?.cancel()
         state.searching = true
         state.offline = false
@@ -140,14 +159,30 @@ internal fun BibleWebSearchPane(
         }
     }
     Column(modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PaneTabRow {
+            PaneTab(stringResource(Res.string.bible_web_tab_verses), state.source == WebSearchSource.VERSES) {
+                state.source = WebSearchSource.VERSES
+            }
+            PaneTab(stringResource(Res.string.bible_web_tab_google), state.source == WebSearchSource.GOOGLE) {
+                state.source = WebSearchSource.GOOGLE
+            }
+            PaneTab(stringResource(Res.string.bible_web_tab_gateway), state.source == WebSearchSource.BIBLE_GATEWAY) {
+                state.source = WebSearchSource.BIBLE_GATEWAY
+            }
+        }
         WebSearchBar(state, ::search)
-        WebResults(state, bibleName, label, onOpen, Modifier.weight(1f))
+        if (state.source == WebSearchSource.VERSES) {
+            WebResults(state, bibleName, label, onOpen, Modifier.weight(1f))
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
         Text(
             text = stringResource(
-                if (state.kind == WebSearchKind.TOPIC) {
-                    Res.string.bible_web_source_topic
-                } else {
-                    Res.string.bible_web_source_words
+                when {
+                    state.source == WebSearchSource.GOOGLE -> Res.string.bible_web_about_google
+                    state.source == WebSearchSource.BIBLE_GATEWAY -> Res.string.bible_web_about_gateway
+                    state.kind == WebSearchKind.TOPIC -> Res.string.bible_web_source_topic
+                    else -> Res.string.bible_web_source_words
                 },
             ),
             style = MaterialTheme.typography.labelSmall,
@@ -159,15 +194,23 @@ internal fun BibleWebSearchPane(
 @Composable
 private fun WebSearchBar(state: WebSearchState, onSearch: () -> Unit) {
     val hint = stringResource(
-        if (state.kind == WebSearchKind.TOPIC) Res.string.bible_web_hint_topic else Res.string.bible_web_hint_words,
+        when {
+            state.source == WebSearchSource.GOOGLE -> Res.string.bible_web_hint_google
+            state.source == WebSearchSource.BIBLE_GATEWAY -> Res.string.bible_web_hint_gateway
+            state.kind == WebSearchKind.TOPIC -> Res.string.bible_web_hint_topic
+            else -> Res.string.bible_web_hint_words
+        },
     )
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PaneTabRow {
-            PaneTab(stringResource(Res.string.bible_web_topic), state.kind == WebSearchKind.TOPIC) {
-                state.kind = WebSearchKind.TOPIC
-            }
-            PaneTab(stringResource(Res.string.bible_web_words), state.kind == WebSearchKind.QUOTE) {
-                state.kind = WebSearchKind.QUOTE
+        // Topic and Words are how the in-panel search reads the query; a browser search needs neither.
+        if (state.source == WebSearchSource.VERSES) {
+            PaneTabRow {
+                PaneTab(stringResource(Res.string.bible_web_topic), state.kind == WebSearchKind.TOPIC) {
+                    state.kind = WebSearchKind.TOPIC
+                }
+                PaneTab(stringResource(Res.string.bible_web_words), state.kind == WebSearchKind.QUOTE) {
+                    state.kind = WebSearchKind.QUOTE
+                }
             }
         }
         Box(

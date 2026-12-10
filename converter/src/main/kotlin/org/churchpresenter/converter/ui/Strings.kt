@@ -71,6 +71,8 @@ object Strings {
     // Conversion steps
     val stepSourceFiles: String get() = bundle.getString("step_source_files")
     val stepDestination: String get() = bundle.getString("step_destination")
+    val bibleStepFiles: String get() = bundle.getString("bible_step_files")
+    val bibleStepOutput: String get() = bundle.getString("bible_step_output")
     val selectFiles: String get() = bundle.getString("select_files")
 
     // EasyWorship import

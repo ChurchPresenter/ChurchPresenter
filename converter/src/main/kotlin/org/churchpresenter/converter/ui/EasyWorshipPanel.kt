@@ -46,6 +46,9 @@ import java.io.File
 /** ChurchPresenter's song library folder when the converter runs inside the app; blank standalone. */
 val LocalSongLibraryDirectory = compositionLocalOf { "" }
 
+/** ChurchPresenter's Bibles folder, where the Bible converter writes by default; blank standalone. */
+val LocalBibleLibraryDirectory = compositionLocalOf { "" }
+
 /** The song book an EasyWorship import is written into, inside the song library. */
 private const val EASYWORSHIP_SONG_BOOK = "EasyWorship"
 
@@ -132,8 +135,21 @@ internal fun EasyWorshipPanel(source: SongSource, onConverted: (sourceId: String
             }
         }
         if (all.isNotEmpty()) {
+            // The output folder comes before the list: the list can be long, and the folder is easy
+            // to miss below it.
             item {
-                StepHeader(index = 2, complete = selected.isNotEmpty(), label = Strings.ewStepPick)
+                Column {
+                    StepHeader(index = 2, complete = outputDir != null, label = Strings.ewStepDestination)
+                    DestinationRow(
+                        path = outputDir?.absolutePath ?: Strings.chooseOutputFolder,
+                        chosen = outputDir != null,
+                        warning = null,
+                        onBrowse = { pickers.directory()?.let { outputDir = it } },
+                    )
+                }
+            }
+            item {
+                StepHeader(index = 3, complete = selected.isNotEmpty(), label = Strings.ewStepPick)
                 PickerBar(
                     query = query,
                     onQuery = { query = it },
@@ -145,17 +161,6 @@ internal fun EasyWorshipPanel(source: SongSource, onConverted: (sourceId: String
             items(shown, key = { it }) { index ->
                 SongRow(all[index], index in selected) { on ->
                     selected = if (on) selected + index else selected - index
-                }
-            }
-            item {
-                Column {
-                    StepHeader(index = 3, complete = outputDir != null, label = Strings.ewStepDestination)
-                    DestinationRow(
-                        path = outputDir?.absolutePath ?: Strings.chooseOutputFolder,
-                        chosen = outputDir != null,
-                        warning = null,
-                        onBrowse = { pickers.directory()?.let { outputDir = it } },
-                    )
                 }
             }
             item {

@@ -42,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.exact_match
 import org.churchpresenter.strings.generated.resources.bible_no_results_bible
 import org.churchpresenter.strings.generated.resources.bible_no_results_book
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
+import org.churchpresenter.sharedui.composables.DockLayout
 import org.churchpresenter.sharedui.composables.FocusLostBanner
 import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
 import org.churchpresenter.sharedui.composables.SearchNotFoundBanner
@@ -390,6 +391,8 @@ private fun ColumnScope.BibleBrowser(
                 onLiveVerseDoubleClicked = liveDoubleClick(viewModel),
                 verseHeader = { showLabel -> BibleTabVerseHeader(viewModel, showLabel) },
                 leadingColumn = bibleListColumn(viewModel, showBibleList),
+                dockLayout = DockLayout(appSettings.bibleDockOrder, appSettings.bibleDockFloating.toSet()),
+                onDockLayoutChange = { saveBibleDockLayout(it) },
             ) {
                 BibleTabHistory(viewModel)
             }
@@ -480,7 +483,8 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
 private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
     // Kept with the tab, so a search's results are still there after the panel is folded or switched.
     val webSearch = remember { WebSearchState() }
-    var showWebSearch by remember { mutableStateOf(false) }
+    // Web search is the panel's first tab and the one it opens on; History is second.
+    var showWebSearch by remember { mutableStateOf(true) }
     // Followed while the edge is dragged, saved when it is let go, so a drag is not a stream of saves.
     val savedHeight = appSettings.bibleBottomPanelHeightDp
     var panelHeight by remember(savedHeight) { mutableStateOf(savedHeight) }

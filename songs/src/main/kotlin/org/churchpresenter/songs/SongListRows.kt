@@ -64,6 +64,7 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import org.churchpresenter.strings.generated.resources.songs_indexing
 import androidx.compose.ui.unit.DpOffset
@@ -307,7 +308,12 @@ private fun SongListScope.SongDataCell(
             } else {
                 AnnotatedString(cellText)
             },
-            style = MaterialTheme.typography.bodySmall,
+            // The title is what an operator scans for: bold and a size up from the other columns.
+            style = if (colId == SongColumnId.TITLE) {
+                MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
+            } else {
+                MaterialTheme.typography.bodySmall
+            },
             textAlign = if (colId == SongColumnId.PLAY_COUNT) TextAlign.End
                         else TextAlign.Start,
             modifier = Modifier

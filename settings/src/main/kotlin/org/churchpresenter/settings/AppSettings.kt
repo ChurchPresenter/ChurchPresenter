@@ -189,6 +189,15 @@ data class AppSettings(
     val songBpm: Map<String, Int> = emptyMap(), // songId -> metronome BPM (0 = off), not stored in the .song file
     val songCapo: Map<String, Int> = emptyMap(), // songId -> capo fret (0 = none), not stored in the .song file
     val songColOrder: List<String> = emptyList(),
+    /**
+     * The Bible and Songs tabs' columns, left to right, and the ones popped out into windows of
+     * their own. Empty is the built-in order with everything docked; ids it does not name are
+     * appended, so a column added later still shows.
+     */
+    val bibleDockOrder: List<String> = emptyList(),
+    val bibleDockFloating: List<String> = emptyList(),
+    val songDockOrder: List<String> = emptyList(),
+    val songDockFloating: List<String> = emptyList(),
     // The song list's Order column width, in dp. Here rather than in SongSettings, which is at the
     // JVM's limit on constructor parameters.
     val songColWidthOrder: Int = 150,

@@ -40,6 +40,29 @@ data class WebVerse(
 enum class WebSearchKind { TOPIC, QUOTE }
 
 /**
+ * Where the web search panel looks. [VERSES] lists the verses in the panel itself; the others are
+ * sites with no feed an app may read, so a search there opens the site in the browser.
+ */
+enum class WebSearchSource {
+    VERSES,
+    GOOGLE,
+    BIBLE_GATEWAY;
+
+    /** The page [query] is searched on, for a source that opens in the browser; null for [VERSES]. */
+    fun browserUrl(query: String): String? {
+        val q = query.trim()
+        if (q.isEmpty()) return null
+        return when (this) {
+            VERSES -> null
+            // "bible verse" in front keeps the answers to scripture, not to whatever else the words mean.
+            GOOGLE -> "https://www.google.com/search?q=" + URLEncoder.encode("bible verse $q", Charsets.UTF_8)
+            BIBLE_GATEWAY -> "https://www.biblegateway.com/quicksearch/?quicksearch=" +
+                URLEncoder.encode(q, Charsets.UTF_8)
+        }
+    }
+}
+
+/**
  * Searches the web for verses. Topics come from OpenBible.info, whose topical Bible ranks verses
  * by how many people found them helpful; a remembered wording is searched in several translations
  * at once on bolls.life, so a quote is found whichever translation it was learned from, and a verse

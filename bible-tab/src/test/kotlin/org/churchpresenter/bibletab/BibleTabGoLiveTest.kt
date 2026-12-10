@@ -24,6 +24,7 @@ class BibleTabGoLiveTest {
 
     @Test
     fun `the history panel is there from the start, saying what it will list`() = bibleTab { _, _ ->
+        openHistoryTab()
         assertTrue(showsExactly(BibleLabel.HISTORY), "the History tab, beside Web search")
         assertTrue(showsExactly(BibleLabel.HISTORY_EMPTY), "with nothing in it yet")
     }
@@ -86,6 +87,7 @@ class BibleTabGoLiveTest {
 
     @Test
     fun `clicking a history entry navigates back to that passage`() = bibleTab { vm, _ ->
+        openHistoryTab()
         actionButton(BibleLabel.GO_LIVE).performClick()   // Genesis 1:1, the opening selection
         waitForIdle()
         onNodeWithText("John").performClick()
@@ -103,6 +105,7 @@ class BibleTabGoLiveTest {
 
     @Test
     fun `double-clicking a history entry takes it live again`() = bibleTab { vm, reports ->
+        openHistoryTab()
         actionButton(BibleLabel.GO_LIVE).performClick()
         waitForIdle()
         onNodeWithText("John").performClick()
@@ -125,6 +128,7 @@ class BibleTabGoLiveTest {
 
     @Test
     fun `clearing the history empties the panel`() = bibleTab { vm, _ ->
+        openHistoryTab()
         actionButton(BibleLabel.GO_LIVE).performClick()
         waitForIdle()
         assertTrue(showsExactly(BibleLabel.HISTORY), "history is there to clear")

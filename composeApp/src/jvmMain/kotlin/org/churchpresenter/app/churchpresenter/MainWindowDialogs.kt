@@ -213,6 +213,7 @@ internal fun MainWindowScope.ToolWindows() {
                 initialSongSource = converterInitialSource,
                 onClose = { showConverterWindow = false },
                 songsDirectory = appSettings.songSettings.storageDirectory,
+                biblesDirectory = appSettings.bibleSettings.storageDirectory,
             )
         }
         if (showSongLibraryWindow) {

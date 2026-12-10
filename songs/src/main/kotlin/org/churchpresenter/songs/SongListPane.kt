@@ -66,6 +66,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
+import org.churchpresenter.sharedui.composables.selectAllOnFirstClick
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -75,6 +76,7 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import java.awt.Cursor
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -413,6 +415,7 @@ private fun SongListScope.SongSearchField(modifier: Modifier) {
                     if (it.text != searchQuery) onSearchQueryChange(it.text)
                 },
                 modifier = Modifier.fillMaxWidth()
+                    .selectAllOnFirstClick(searchFocus)
                     .focusRequester(searchFocus.requester)
                     .onFocusChanged { onSearchFocusChanged(it.isFocused) }
                     // Go Live and the arrow keys are the tab's (SongsTabKeys). Enter still hands the
@@ -593,7 +596,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     ) {
         Text(
             text = if (song.number.isNotBlank()) "${song.number}. ${song.title}" else song.title,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

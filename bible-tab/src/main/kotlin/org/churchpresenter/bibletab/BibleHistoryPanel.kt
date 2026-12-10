@@ -173,8 +173,8 @@ private fun PanelHeader(
         if (tabs) {
             Box(Modifier.padding(start = 6.dp)) {
                 PaneTabRow {
-                    PaneTab(stringResource(Res.string.bible_history), !showWeb) { onShowWeb(false) }
                     PaneTab(stringResource(Res.string.bible_web_search), showWeb) { onShowWeb(true) }
+                    PaneTab(stringResource(Res.string.bible_history), !showWeb) { onShowWeb(false) }
                 }
             }
         } else {

@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTextReplacement
@@ -373,6 +375,12 @@ fun ComposeUiTest.bibleSearch(query: String) {
  * The action-row buttons, addressed by the content description [ActionIconButton] gives them —
  * which is the tooltip text, so the label a user would see is also the test's selector.
  */
+/** Switches the pane under the verses to History; Web search is the one that opens first. */
+fun ComposeUiTest.openHistoryTab() {
+    onAllNodes(hasText(BibleLabel.HISTORY), useUnmergedTree = true)[0].performClick()
+    waitForIdle()
+}
+
 fun ComposeUiTest.actionButton(label: String) = onNodeWithContentDescription(label)
 
 fun ComposeUiTest.hasActionButton(label: String): Boolean =

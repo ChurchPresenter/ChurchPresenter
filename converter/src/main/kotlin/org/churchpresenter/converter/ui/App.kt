@@ -74,6 +74,8 @@ fun App(
     onConverted: (sourceId: String) -> Unit = {},
     /** ChurchPresenter's song library folder, where an import offers to put its song book; blank standalone. */
     songsDirectory: String = "",
+    /** ChurchPresenter's Bibles folder, where the Bible converter writes by default; blank standalone. */
+    biblesDirectory: String = "",
 ) {
     var selectedTab by remember { mutableStateOf(initialTab) }
     val tabs = listOf(Strings.tabBibles, Strings.tabSongs, Strings.tabDuplicates, Strings.tabRename, Strings.tabAlias)
@@ -84,7 +86,9 @@ fun App(
             ConverterTabRow(tabs, selectedTab) { selectedTab = it }
 
             when (selectedTab) {
-                0 -> BibleConverterTab(onConverted)
+                0 -> CompositionLocalProvider(LocalBibleLibraryDirectory provides biblesDirectory) {
+                    BibleConverterTab(onConverted)
+                }
                 1 -> CompositionLocalProvider(LocalSongLibraryDirectory provides songsDirectory) {
                     SongsTab(onConverted, initialSongSource)
                 }

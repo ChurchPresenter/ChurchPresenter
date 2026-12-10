@@ -53,8 +53,10 @@ fun BibleConverterTab(
     onConverted: (sourceId: String) -> Unit = {},
 ) {
     val pickers = LocalConverterPickers.current
+    val bibleLibrary = LocalBibleLibraryDirectory.current
     var inputFiles by remember { mutableStateOf<List<File>>(emptyList()) }
-    var outputDir by remember { mutableStateOf<File?>(null) }
+    // The app's own Bibles folder, when it has one, so a converted Bible is ready to use there.
+    var outputDir by remember(bibleLibrary) { mutableStateOf(bibleLibrary.takeIf { it.isNotBlank() }?.let(::File)) }
     var logMessages by remember { mutableStateOf<List<String>>(emptyList()) }
     var state by remember { mutableStateOf(ConvertState.SELECT) }
     var previewItems by remember { mutableStateOf<List<PreviewItem>>(emptyList()) }
@@ -73,6 +75,7 @@ fun BibleConverterTab(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
       SectionCard(Strings.bibleTitle, Strings.bibleDesc) {
+        StepHeader(index = 1, complete = inputFiles.isNotEmpty(), label = Strings.bibleStepFiles)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RaisedButton(shape = ButtonShape, onClick = {
                 val files = pickers.files(Strings.xmlBibleFiles, "xml", EasyWorshipBible.EXTENSION, multiSelection = true)
@@ -96,17 +99,29 @@ fun BibleConverterTab(
                 Icon(Icons.Default.Folder, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                 Text(Strings.selectFolder)
             }
-            if (inputFiles.isNotEmpty()) {
-                Text(Strings.fileCount(inputFiles.size), style = MaterialTheme.typography.bodySmall)
-            }
         }
 
+        // The output folder is its own step, ahead of the list of Bibles chosen.
+        StepHeader(index = 2, complete = outputDir != null, label = Strings.bibleStepOutput)
         DestinationRow(
             path = outputDir?.absolutePath ?: Strings.sameAsInput,
             chosen = outputDir != null,
             warning = null,
             onBrowse = { pickers.directory()?.let { outputDir = it } }
         )
+        if (inputFiles.isNotEmpty()) {
+            SelectedFilesCard(
+                summary = Strings.fileCount(inputFiles.size),
+                entries = rememberSelectedEntries(inputFiles),
+                onChange = {
+                    val files = pickers.files(Strings.xmlBibleFiles, "xml", EasyWorshipBible.EXTENSION, multiSelection = true)
+                    if (files.isNotEmpty()) {
+                        inputFiles = files; state = ConvertState.SELECT; previewItems = emptyList(); logMessages = emptyList()
+                    }
+                },
+                onClear = { inputFiles = emptyList(); state = ConvertState.SELECT; previewItems = emptyList(); logMessages = emptyList() },
+            )
+        }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state) {

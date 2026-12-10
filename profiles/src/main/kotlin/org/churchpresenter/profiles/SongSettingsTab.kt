@@ -53,10 +53,19 @@ import org.churchpresenter.strings.generated.resources.song_number_offset_y
 import org.churchpresenter.theme.components.DropdownSelector
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.LabeledControl
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.strings.generated.resources.song_title_credits_size
+import org.churchpresenter.strings.generated.resources.song_title_credits_font
+import org.churchpresenter.strings.generated.resources.song_title_credits
+import org.churchpresenter.strings.generated.resources.composer
+import org.churchpresenter.strings.generated.resources.author
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongNumberOffset
+import org.churchpresenter.settings.SongTitleCredits
 import org.churchpresenter.settings.SongTitleSlideNumber
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
@@ -365,8 +374,77 @@ private fun SongAppearanceRow(
                 modifier = Modifier.testTag("song_songNumberBeforeTitle"),
             )
         }
+        if (element == SongStyleElement.TITLE) {
+            TitleCreditsControls(settings, onSettingsChange)
+        }
     }
 }
+
+/**
+ * The smaller line under the title: which of the song's author and composer it names, and the face
+ * and size it is drawn in. A blank face means the title's own.
+ */
+@Composable
+private fun TitleCreditsControls(
+    settings: AppSettings,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+) {
+    val songs = settings.songSettings
+    val credits = songs.layoutExtras.titleCredits
+    LabeledControl(stringResource(Res.string.song_title_credits)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            LabeledCheckbox(
+                checked = credits.showAuthor,
+                onCheckedChange = { on ->
+                    editTitleCredits(onSettingsChange) { it.copy(showAuthor = on) }
+                },
+                label = stringResource(Res.string.author),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.testTag("song_titleCreditsAuthor"),
+            )
+            LabeledCheckbox(
+                checked = credits.showComposer,
+                onCheckedChange = { on ->
+                    editTitleCredits(onSettingsChange) { it.copy(showComposer = on) }
+                },
+                label = stringResource(Res.string.composer),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.testTag("song_titleCreditsComposer"),
+            )
+        }
+    }
+    if (!credits.showAuthor && !credits.showComposer) return
+    LabeledControl(stringResource(Res.string.song_title_credits_font)) {
+        FontSettingsDropdown(
+            value = credits.fontType.ifBlank { songs.titleFontType },
+            fonts = rememberSystemFonts(),
+            onValueChange = { font ->
+                editTitleCredits(onSettingsChange) { it.copy(fontType = font) }
+            },
+            modifier = Modifier.width(CREDITS_FONT_WIDTH).testTag("song_titleCreditsFont"),
+        )
+    }
+    LabeledControl(stringResource(Res.string.song_title_credits_size)) {
+        NumberSettingsTextField(
+            initialText = credits.fontSize,
+            range = CREDITS_FONT_SIZES,
+            onValueChange = { size ->
+                editTitleCredits(onSettingsChange) { it.copy(fontSize = size) }
+            },
+        )
+    }
+}
+
+private fun editTitleCredits(
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+    edit: (SongTitleCredits) -> SongTitleCredits,
+) = onSettingsChange { s ->
+    val extras = s.songSettings.layoutExtras
+    s.copy(songSettings = s.songSettings.copy(layoutExtras = extras.copy(titleCredits = edit(extras.titleCredits))))
+}
+
+private val CREDITS_FONT_WIDTH = 180.dp
+private val CREDITS_FONT_SIZES = 8..200
 
 /**
  * A free nudge on top of [SongAppearanceRow]'s corner, so the number can be walked into wherever a

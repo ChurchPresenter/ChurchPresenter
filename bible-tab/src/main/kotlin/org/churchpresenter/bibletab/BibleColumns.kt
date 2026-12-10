@@ -52,6 +52,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
+import org.churchpresenter.sharedui.composables.selectAllOnFirstClick
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -289,6 +290,7 @@ internal fun BibleSearchField(
                     if (it.text != value) onValueChange(it.text)
                 },
                 modifier = Modifier.fillMaxWidth()
+                    .selectAllOnFirstClick(focus)
                     .focusRequester(focus.requester)
                     .onFocusChanged { onFocusChanged(it.isFocused) }
                     .onPreviewKeyEvent { e ->

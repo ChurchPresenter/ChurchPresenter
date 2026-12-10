@@ -39,6 +39,8 @@ data class SongLayoutExtras(
      * [SongTitleSlideNumber].
      */
     val titleSlideNumber: SongTitleSlideNumber = SongTitleSlideNumber(),
+    /** The smaller credits line under the title on lyric pages -- see [SongTitleCredits]. */
+    val titleCredits: SongTitleCredits = SongTitleCredits(),
     /**
      * Where the title slide's other five elements sit -- see [SongTitleSlideOffsets].
      *
@@ -259,4 +261,21 @@ val DEFAULT_HOLY_NAMES: List<String> = listOf(
     "God", "Jesus", "Christ", "Lord", "Holy Spirit", "Holy Ghost", "Messiah", "Savior", "Saviour",
     "Redeemer", "Emmanuel", "Immanuel", "Yahweh", "Jehovah", "Almighty", "Lamb of God",
     "King of Kings", "Lord of Lords", "Prince of Peace", "Alpha and Omega", "Calvary", "Zion",
+)
+
+/** The credits line's default size: about half the title's 70. */
+const val TITLE_CREDITS_FONT_SIZE = 36
+
+/**
+ * The credits drawn on a second, smaller line under the title on lyric pages, as the title slide
+ * draws them: the author, the composer. Off by default, so a profile looks as it did.
+ */
+@Serializable
+data class SongTitleCredits(
+    val showAuthor: Boolean = false,
+    val showComposer: Boolean = false,
+    /** The line's face; blank draws it in the title's. */
+    val fontType: String = "",
+    /** The line's size, in the title's own points. */
+    val fontSize: Int = TITLE_CREDITS_FONT_SIZE,
 )
