@@ -51,6 +51,33 @@ class SongsTabCommandsTest {
         }
 
     @Test
+    fun `an advance steps through the song, then hands over to the schedule at either end`() {
+        val pastEnd = mutableListOf<Boolean>()
+        songsTab(
+            songs = listOf(twoSections),
+            songSettings = verseMode(),
+            commands = commands,
+            onAdvancePastEnd = { pastEnd += it },
+        ) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.Advance(forward = true))
+            waitForIdle()
+            assertEquals(1, reports.sectionIndex)
+            assertTrue(pastEnd.isEmpty(), "a section was left to step to")
+            commands.tryEmit(SongCommand.Advance(forward = true))
+            waitForIdle()
+            assertEquals(listOf(true), pastEnd, "the last section is the end of the song")
+            commands.tryEmit(SongCommand.Advance(forward = false))
+            waitForIdle()
+            assertEquals(0, reports.sectionIndex)
+            commands.tryEmit(SongCommand.Advance(forward = false))
+            waitForIdle()
+            assertEquals(listOf(true, false), pastEnd, "the first section is the start of the song")
+        }
+    }
+
+    @Test
     fun `the title step puts the selected song's title slide up, and does nothing without one`() {
         songsTab(
             songs = listOf(twoSections),

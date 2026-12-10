@@ -91,7 +91,8 @@ class MacroBuilderAsideTest {
     @Test
     fun `steps that need nothing more say so`() {
         val bare = listOf(
-            Action.ClearAll, Action.NextItem, Action.PreviousItem, Action.CycleBible(), Action.SwapBibles,
+            Action.ClearAll, Action.NextItem, Action.PreviousItem, Action.Advance, Action.Retreat,
+            Action.CycleBible(), Action.SwapBibles,
             Action.SongSection(), Action.SongTitle, Action.CycleSongLanguage(), Action.StepPicture(),
             Action.StepSlide(), Action.PauseSlideshow, Action.ToggleSlideshow, Action.PausePresentation,
             Action.TogglePresentation, Action.ClearPresentation, Action.WaitForMediaEnd,
