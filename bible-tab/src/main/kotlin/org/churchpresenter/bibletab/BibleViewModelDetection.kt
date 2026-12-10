@@ -32,31 +32,19 @@ fun BibleViewModel.onEngineScripture(scripture: EngineScripture) {
     }
 
     val bible = _primaryBible.value ?: return
-    val codeStart = canonicalCodeStart?.let { bible.parseVerseCode(it) }
-    val codeBook = codeStart?.first ?: bookId
-    val bookIndex = bible.getDisplayIndexForBookId(codeBook).takeIf { it in _books.value.indices } ?: return
-    val (dispChapter, dispVerseStart) = bible.displayPositionOf(codeStart, chapter, verseStart)
-    val dispVerseEnd = canonicalCodeEnd?.let { bible.parseVerseCode(it) }
-        ?.let { bible.getVerseDetailsByCode(it.first, it.second, it.third)?.displayVerse }
-        ?: verseEnd
+    val origin = DetectionOrigin(bookId, chapter, verseStart, verseEnd, canonicalCodeStart, canonicalCodeEnd)
+    val placed = placedIn(bible, origin) ?: return
+    val bookIndex = placed.bookIndex
+    val dispChapter = placed.chapter
+    val dispVerseStart = placed.verseStart
 
     val source = detectionSourceOf(matchType)
     val trackSet = detectionTracksOf(tracks)
-    val vEnd = dispVerseEnd?.takeIf { it > dispVerseStart }
-    val label = buildDetectionLabel(bookIndex, dispChapter, dispVerseStart, vEnd)
-    val key = "$bookIndex|$dispChapter|$dispVerseStart|$vEnd"
     val added = addDetection(
-        DetectedReference(
-            bookIndex = bookIndex,
-            chapter = dispChapter,
-            verseStart = dispVerseStart,
-            verseEnd = vEnd,
-            label = label,
-            key = key,
+        placed.copy(
             sources = setOf(source),
             tracks = trackSet,
-
-            verseText = verseTextFor(bookIndex, dispChapter, dispVerseStart) ?: verseText.ifBlank { null },
+            verseText = placed.verseText ?: verseText.ifBlank { null },
             detectedVersion = detectedVersion,
         )
     )
@@ -167,6 +155,65 @@ private fun detectionTracksOf(tracks: List<String>): Set<DetectionTrack> = track
         else -> null
     }
 }.toSet()
+
+/**
+ * [origin] placed in [bible]: its position in the book list, its own chapter and verse numbering, the
+ * label and key that follow from them, and the verse text. Null when [bible] has no such book.
+ */
+private fun BibleViewModel.placedIn(bible: Bible, origin: DetectionOrigin): DetectedReference? {
+    val codeStart = origin.canonicalCodeStart?.let { bible.parseVerseCode(it) }
+    val codeBook = codeStart?.first ?: origin.bookId
+    val bookIndex = bible.getDisplayIndexForBookId(codeBook).takeIf { it in _books.value.indices } ?: return null
+    val (chapter, verseStart) = bible.displayPositionOf(codeStart, origin.chapter, origin.verseStart)
+    val verseEnd = (
+        origin.canonicalCodeEnd?.let { bible.parseVerseCode(it) }
+            ?.let { bible.getVerseDetailsByCode(it.first, it.second, it.third)?.displayVerse }
+            ?: origin.verseEnd
+        )?.takeIf { it > verseStart }
+    return DetectedReference(
+        bookIndex = bookIndex,
+        chapter = chapter,
+        verseStart = verseStart,
+        verseEnd = verseEnd,
+        label = buildDetectionLabel(bookIndex, chapter, verseStart, verseEnd),
+        key = "$bookIndex|$chapter|$verseStart|$verseEnd",
+        verseText = verseTextFor(bookIndex, chapter, verseStart),
+        origin = origin,
+    )
+}
+
+/**
+ * Places every listed suggestion in [bible], the primary Bible just loaded. Each one stores a position
+ * in the old primary's book list, which in a Bible with another book order is another book. A
+ * suggestion [bible] has no place for is dropped; one with no [DetectedReference.origin] is kept as
+ * it is.
+ */
+internal fun BibleViewModel.placeDetectionsIn(bible: Bible) {
+    val list = _detectedReferences.value
+    if (list.isEmpty()) return
+    val newKeys = HashMap<String, String>()
+    val placed = list.mapNotNull { ref ->
+        val origin = ref.origin ?: return@mapNotNull ref
+        val moved = placedIn(bible, origin) ?: return@mapNotNull null
+        newKeys[ref.key] = moved.key
+        ref.copy(
+            bookIndex = moved.bookIndex,
+            chapter = moved.chapter,
+            verseStart = moved.verseStart,
+            verseEnd = moved.verseEnd,
+            label = moved.label,
+            key = moved.key,
+            verseText = moved.verseText ?: ref.verseText,
+        )
+    }.distinctBy { it.key }
+    val acted = actedDetectionKeys.map { newKeys[it] ?: it }
+    actedDetectionKeys.clear()
+    actedDetectionKeys.addAll(acted)
+    val recent = recentDetectionKeys.map { newKeys[it] ?: it }
+    recentDetectionKeys.clear()
+    recentDetectionKeys.addAll(recent)
+    if (placed != list) _detectedReferences.value = placed
+}
 
 /** The module's own chapter/verse for a canonical code, falling back to what the engine sent. */
 private fun Bible.displayPositionOf(

@@ -30,6 +30,27 @@ data class DetectedReference(
     val verseText: String? = null,
 
     val detectedVersion: String? = null,
+    /** What the engine sent, so the reference can be placed again when the primary Bible changes. */
+    val origin: DetectionOrigin? = null,
+)
+
+/**
+ * A detection as the engine reported it, independent of any one Bible's book order or numbering.
+ * [bookIndex][DetectedReference.bookIndex] is a position in the primary Bible's book list, and the
+ * Synodal order puts James–Jude straight after Acts, so a suggestion kept across a swap from KJV to
+ * RST pointed at a different book (1 Peter 5:8 became 2 Thessalonians 5:8). This is what it is
+ * placed from again.
+ *
+ * [canonicalCodeStart]/[canonicalCodeEnd] are the engine's `BXXXCXXXVXXX` codes, when it sent them;
+ * otherwise [bookId], [chapter], [verseStart] and [verseEnd] are used as they came.
+ */
+data class DetectionOrigin(
+    val bookId: Int,
+    val chapter: Int,
+    val verseStart: Int,
+    val verseEnd: Int?,
+    val canonicalCodeStart: String?,
+    val canonicalCodeEnd: String?,
 )
 
 internal fun DetectionSource.toMatchTypeLabel(): String = when (this) {

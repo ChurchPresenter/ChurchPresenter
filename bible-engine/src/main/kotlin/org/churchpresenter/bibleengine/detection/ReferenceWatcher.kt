@@ -1,6 +1,7 @@
 package org.churchpresenter.bibleengine.detection
 
 import org.churchpresenter.bibleengine.Config
+import kotlin.math.sign
 
 /**
  * Stateful explicit-reference detector. Replaced the older single-string ExplicitParser for the live
@@ -91,6 +92,13 @@ object ReferenceWatcher {
     private val EPISTLE_MARKER_STEMS = listOf("послани", "письм", "книг") // послание/письмо/книга…
     private val EPISTLE_CONNECTORS = setOf("к", "ко")
 
+    // The English nouns that introduce a book by name on the translation track ("the book of
+    // Revelation", "the letter to the Romans").
+    private val ENGLISH_BOOK_MARKERS = setOf("book", "letter", "epistle", "gospel")
+
+    // How far after a gated name a chapter/verse keyword still makes it a citation.
+    private const val KEYWORD_AHEAD = 4
+
     // How far past a book name to look for a trailing "в первом послании", and the words allowed to
     // sit in between (verbs of speaking are what actually occur: "Иоанн ГОВОРИТ в первом послании").
     private const val AHEAD_WINDOW = 4
@@ -114,6 +122,8 @@ object ReferenceWatcher {
         put("царств", NumberedBookSpec(9, 4, markerAloneDefaultsToFirst = false))
         put("царство", NumberedBookSpec(9, 4, markerAloneDefaultsToFirst = false))
         put("паралипоменон", NumberedBookSpec(13, 2, markerAloneDefaultsToFirst = false))
+        // How the speech recognizer heard it: "В 1 Параллелепоменон, 21 глава, с 1 по 3 стих".
+        put("параллелепоменон", NumberedBookSpec(13, 2, markerAloneDefaultsToFirst = false))
         put("коринфянам", NumberedBookSpec(46, 2, markerAloneDefaultsToFirst = false))
         put("фессалоникийцам", NumberedBookSpec(52, 2, markerAloneDefaultsToFirst = false))
         put("солунян", NumberedBookSpec(52, 2, markerAloneDefaultsToFirst = false))
@@ -155,12 +165,40 @@ object ReferenceWatcher {
         "judas" to 65,
         // "Число их было тьмы тем" — "number" as a word is also the stem of "Числа" (Numbers).
         "число" to 4, "числе" to 4, "числу" to 4, "числом" to 4,
+        // English book names that are ordinary words on the translation track: "a revelation from
+        // God", "a dozen numbers", "the one who judges", "acts of kindness".
+        "revelation" to 66, "numbers" to 4, "judges" to 7, "acts" to 44,
     )
+
+    // People a sermon narrates by the name their book carries: "Иоанн говорит…", "Даниил был
+    // подростком…", "Неемия не хотел…", "Иисус Навин и Халев" (shown as Joshua 13:32 in a Numbers 13
+    // sermon). Across 34 replayed services John was the book most often switched to with nothing the
+    // operator ever showed. The English names arrive on the translation track of the same sentences,
+    // and an ungated English name would undo the Russian gate ("john" is gated already, as a short
+    // alias). Nominative only; the citation forms (Иоанна, Даниила, Иисуса Навина) are untouched.
+    //
+    // Unlike AMBIGUOUS_BOOK_FORMS, a name only needs corroboration to take over a DIFFERENT book that
+    // is being read: with nothing held it may start one, because a sermon on Daniel names Daniel
+    // ("Вы знаете, что делал Даниил") and the passage it then reads follows from there. And a chapter
+    // or verse keyword shortly after it counts ("пророк Исаия также в 4 стихе" cites Isaiah).
+    private val NARRATED_NAMES: Map<String, Int> = mapOf(
+        "иоанн" to 43, "даниил" to 27, "исаия" to 23, "исайя" to 23, "неемия" to 16, "иисус навин" to 6,
+        "daniel" to 27, "isaiah" to 23, "jeremiah" to 24, "nehemiah" to 16, "jonah" to 32, "joshua" to 6,
+    )
+
+    // Singular «притча» is "a parable". Only the plural names the book (Притчи, Притчей, Притчах,
+    // Притчам), so the singular forms never reach it: "Он говорит одну притчу", followed by a
+    // reference, was shown as Proverbs 11:24.
+    private val NEVER_BOOK_WORDS: Set<String> = setOf("притча", "притчу", "притче", "притчею")
 
     // "откр" abbreviates Откровение and also opens a family of verbs (открой, откройте, открываем —
     // "to open"), which are spoken right beside a chapter number or another book's name. The
     // abbreviation is therefore taken only as written; the spelled-out name has its own longer stem.
-    private val ABBREVIATION_ONLY_STEMS: Set<String> = setOf(BookResolver.stemOf("откр"))
+    // "втор" (Deuteronomy) is also the start of «вторник» — "во вторник в 2 часа" announced a funeral
+    // and switched to Deuteronomy, the clock time standing in for a chapter. "прит" (Proverbs) opens
+    // «притом» ("moreover"). Both are taken only as written, like "откр".
+    private val ABBREVIATION_ONLY_STEMS: Set<String> =
+        setOf("откр", "втор", "прит").map(BookResolver::stemOf).toSet()
 
     // Some ambiguous words are ambiguous in EVERY inflected form — "бытие"/"бытия"/"бытием"/"бытии"
     // all mean "being/existence" as ordinary vocabulary exactly as often as they cite Genesis, no
@@ -174,6 +212,15 @@ object ReferenceWatcher {
     // being") slipped through the exact-token gate and cleared a sticky chapter mid-sermon.
     internal val AMBIGUOUS_BOOK_STEMS: Map<String, Int> = mapOf(
         BookResolver.stemOf("бытие") to 1,
+        // «исход» is "outcome", and «исходит»/«исходя» are everyday verbs on the same stem. "Такой
+        // именно исход" switched a Philippians 2 sermon to Exodus, and every verse number after it
+        // became an Exodus verse (Exodus 1:12, 1:15, 1:18) until another book was named.
+        BookResolver.stemOf("исход") to 2,
+        // Jacob the patriarch is «Иаков»/«Яков» in every case, and the letter of James is the same
+        // name: "Исаак и Иаков", "посмотрите на Исава и Якова", "А ты, Яков" (Isaiah 43) all switched to
+        // James. The letter is cited with its numbers or as «послание Иакова», both of which pass.
+        BookResolver.stemOf("иакова") to 59,
+        BookResolver.stemOf("якова") to 59,
     )
 
     /** A word that reaches a book only through the stem it happens to share with it. */
@@ -213,7 +260,7 @@ object ReferenceWatcher {
         }
         val tokens = tokenize(text)
         if (tokens.isEmpty()) return emptyList()
-        val atoms = BookMatcher.classify(tokens)
+        val atoms = BookMatcher(sticky.watchBook).classify(tokens)
         return Interpreter(sticky, now).interpret(atoms)
     }
 
@@ -240,18 +287,19 @@ object ReferenceWatcher {
         now: Long = System.currentTimeMillis(),
         isMusic: Boolean = false,
     ): List<Ref> {
-        val transcriptBook = lastBookMentioned(transcript)
-        val translationBook = lastBookMentioned(translation)
+        val held = sticky.watchBook.takeUnless { sticky.watchExpiresAt != 0L && now > sticky.watchExpiresAt }
+        val transcriptBook = lastBookMentioned(transcript, held)
+        val translationBook = lastBookMentioned(translation, held)
         val disagree = transcriptBook != null && translationBook != null && transcriptBook != translationBook
         val combined = if (disagree) transcript.trim() else "$transcript $translation".trim()
         return process(combined, sticky, now, isMusic)
     }
 
     /** The last book [text] names, or null if it names none. Read-only — does not touch sticky. */
-    private fun lastBookMentioned(text: String): Int? {
+    private fun lastBookMentioned(text: String, heldBook: Int?): Int? {
         val tokens = tokenize(text)
         if (tokens.isEmpty()) return null
-        return BookMatcher.classify(tokens).filterIsInstance<Atom.Book>().lastOrNull()?.num
+        return BookMatcher(heldBook).classify(tokens).filterIsInstance<Atom.Book>().lastOrNull()?.num
     }
 
     // ── tokenization ──────────────────────────────────────────────────────────
@@ -358,7 +406,7 @@ object ReferenceWatcher {
     }
 
     /** Turning tokens into atoms, trying each way a book can be named before the plain readings. */
-    private object BookMatcher {
+    private class BookMatcher(private val heldBook: Int?) {
 
         fun classify(tokens: List<String>): List<Atom> {
             val atoms = ArrayList<Atom>(tokens.size)
@@ -410,10 +458,11 @@ object ReferenceWatcher {
             // halves are inflected differently than the alias table spells them ("Плача
             // Иеремия" for "плач иеремии"). Tried inside the same longest-first loop so a
             // 2-word stem hit still beats the 1-word exact alias for its second word, which
-            // is the whole point: otherwise "иеремия" wins on its own and names Jeremiah.
-            if (len == 1) return null
-            return BookResolver.resolveStemPhrase(tokens.subList(i, i + len))
-                ?.let { AliasJoin.Matched(Match(Atom.Book(it), len)) }
+            // is the whole point: otherwise "иеремия" wins on its own and names Jeremiah. (A single
+            // token never stems to a phrase, so a one-token join ends here with null.)
+            val named = BookResolver.resolveStemPhrase(tokens.subList(i, i + len)) ?: return null
+            val narrated = Gates.isNarration(tokens, i, len, named, heldBook)
+            return if (narrated) AliasJoin.Refused else AliasJoin.Matched(Match(Atom.Book(named), len))
         }
 
         private fun exactJoin(tokens: List<String>, i: Int, len: Int, phrase: String, bookNum: Int): AliasJoin {
@@ -423,12 +472,14 @@ object ReferenceWatcher {
             // marker — or they're just ordinary vocabulary/narration, not a book being
             // named. A genuine spoken citation via a short alias essentially always has
             // the number within reach ("Job chapter 3"), so recall survives the gate.
-            val ordinaryWord = AMBIGUOUS_BOOK_FORMS[phrase] != null || Gates.isShortAlias(phrase, bookNum)
+            val ordinaryWord = AMBIGUOUS_BOOK_FORMS[phrase] != null || Gates.isShortAlias(phrase, bookNum) ||
+                AMBIGUOUS_BOOK_STEMS[BookResolver.stemOf(phrase)] == bookNum
             return when {
                 // A version name is not a citation: "New King James version" names the module the
                 // speaker is reading FROM. Real trace: it flipped the sticky book to James in the
                 // middle of Psalm 14 (S09).
                 len == 1 && Gates.isVersionNamePart(tokens, i) -> AliasJoin.NoMatch
+                Gates.isNarration(tokens, i, len, bookNum, heldBook) -> AliasJoin.Refused
                 len == 1 && ordinaryWord && !Gates.hasAmbiguousBookCorroboration(tokens, i) -> AliasJoin.Refused
                 else -> AliasJoin.Matched(Match(Atom.Book(bookNum), len))
             }
@@ -444,7 +495,7 @@ object ReferenceWatcher {
             val keyword = isChapKw(tok) || isVerseKw(tok)
             val connective = tok in RANGE_WORDS || tok in LIST_WORDS
             val structural = separator || keyword || connective
-            if (structural || isNumberRatherThanBook(tok)) return null
+            if (structural || tok in NEVER_BOOK_WORDS || isNumberRatherThanBook(tok)) return null
             val match = BookResolver.resolveStem(tok)?.takeUnless { isOrdinaryStemWord(tok, it.stem) }
                 ?: return null
             // Over-extension gate: a token much longer than the alias stem it matched is
@@ -538,6 +589,17 @@ object ReferenceWatcher {
     /** The checks that decide whether a word may be read as naming a book. */
     private object Gates {
 
+        /**
+         * True when the [len] tokens at [i] are a person's name ([NARRATED_NAMES]) that would replace
+         * [heldBook], a different book being read, with nothing to show it is cited.
+         */
+        fun isNarration(tokens: List<String>, i: Int, len: Int, bookNum: Int, heldBook: Int?): Boolean {
+            val phrase = tokens.subList(i, i + len).joinToString(" ")
+            if (NARRATED_NAMES[phrase] != bookNum || heldBook == null || heldBook == bookNum) return false
+            return !hasAmbiguousBookCorroboration(tokens, i, keywordAhead = true) &&
+                !hasAmbiguousBookCorroboration(tokens, i + len - 1, keywordAhead = true)
+        }
+
         /** [tok] as an ordinal that selects one of [spec]'s numbered books, or null. */
         fun ordinalFor(tok: String, spec: NumberedBookSpec): Int? =
             NumberWords.parseToken(tok)?.takeIf { it in 1..spec.count }
@@ -555,14 +617,18 @@ object ReferenceWatcher {
          * it to a noun — "Two songs", "Job's first trial", "Два пения" — which used to satisfy this gate
          * exactly like a real citation and was the longest-standing false-positive shape in the gap table.
          */
-        private fun isCitationNumber(tokens: List<String>, at: Int): Boolean {
+        private fun isCitationNumber(tokens: List<String>, at: Int, bookAt: Int): Boolean {
             val tok = tokens.getOrNull(at)
             if (tok == null || NumberWords.parseToken(tok) == null) return false
             if (tok.any { it.isDigit() }) return true
-            // Spelled out: only a chapter/verse keyword on either side makes it a citation number.
+            // Spelled out: only a chapter/verse keyword on either side makes it a citation number — a
+            // keyword on the same side as the number, never one across the word being judged: in
+            // "16 стиха При первом моем ответе" the «стиха» before «при» belongs to the citation that
+            // just ended, not to "первом" after it.
+            val sameSide = { p: Int -> (p - bookAt).sign == (at - bookAt).sign }
             return (1..2).any { d ->
-                val after = tokens.getOrNull(at + d)
-                val before = tokens.getOrNull(at - d)
+                val after = tokens.getOrNull(at + d)?.takeIf { sameSide(at + d) }
+                val before = tokens.getOrNull(at - d)?.takeIf { sameSide(at - d) }
                 (after != null && (isChapKw(after) || isVerseKw(after))) ||
                     (before != null && (isChapKw(before) || isVerseKw(before)))
             }
@@ -592,10 +658,17 @@ object ReferenceWatcher {
 
         /**
          * True when `tokens[i]` (one of [AMBIGUOUS_BOOK_FORMS]) has corroborating context: a
-         * chapter/verse digit within 2 tokens either side, or an explicit book/epistle/gospel marker
-         * noun within the preceding 2 tokens.
+         * chapter/verse number within 2 tokens either side, an explicit book/epistle/gospel marker noun
+         * within the preceding 2 tokens, or, with [keywordAhead], a chapter/verse keyword within
+         * [KEYWORD_AHEAD] tokens after it.
          */
-        fun hasAmbiguousBookCorroboration(tokens: List<String>, i: Int): Boolean {
+        fun hasAmbiguousBookCorroboration(tokens: List<String>, i: Int, keywordAhead: Boolean = false): Boolean {
+            // [keywordAhead]: for a person's name, a keyword shortly after it makes it a citation even
+            // with the number further on or unsaid: "пророк Исаия также в 4 стихе" cites Isaiah. Not
+            // for ordinary words: "how the devil acts. In … chapter 21" is not Acts.
+            val keywordFollows = keywordAhead && (1..KEYWORD_AHEAD).any { d ->
+                tokens.getOrNull(i + d)?.let { isChapKw(it) || isVerseKw(it) } == true
+            }
             val numberNearby = (1..2).any { d ->
                 // A number introduced by "с"/"from" opens a VERSE span inside the book already being
                 // read ("Если мы прочитаем с 22 стиха…") — the same binding interpret()'s fromMark
@@ -604,12 +677,20 @@ object ReferenceWatcher {
                 // "Иеремия описывает" claim the sticky off Lamentations, and the drift produced the
                 // wrong-book Jeremiah 18:18 two utterances later. A number reached by an ordinary
                 // preposition ("в 3 главе Бытие") is untouched.
-                isCitationNumber(tokens, i + d) ||
-                    (isCitationNumber(tokens, i - d) && tokens.getOrNull(i - d - 1) !in FROM_WORDS)
+                //
+                // A number before the word with a verse keyword between them closed the citation
+                // before it: "4 глава 16 стиха При первом моем ответе" read 2 Timothy 4:16 and then
+                // gave its numbers to «при», showing Proverbs 4:16. A chapter keyword between them
+                // still binds ("в 3 главе Бытие") — Russian names the chapter before the book.
+                isCitationNumber(tokens, i + d, i) ||
+                    (
+                        isCitationNumber(tokens, i - d, i) && tokens.getOrNull(i - d - 1) !in FROM_WORDS &&
+                            (1 until d).none { k -> isVerseKw(tokens[i - k]) }
+                        )
             }
-            return numberNearby || (1..2).any { d ->
+            return keywordFollows || numberNearby || (1..2).any { d ->
                 val back = tokens.getOrNull(i - d)
-                back != null && (isEpistleMarker(back) || back.startsWith("евангели"))
+                back != null && (isEpistleMarker(back) || back.startsWith("евангели") || back in ENGLISH_BOOK_MARKERS)
             }
         }
     }
@@ -646,6 +727,13 @@ object ReferenceWatcher {
 
         // numbers buffered since the last keyword/colon, each tagged whether a range preceded it
         private val recent = ArrayList<Pair<Int, Boolean>>()
+
+        // A single number spoken before a verse keyword after a book name: "Psalm 10, verse 13" makes
+        // it the chapter, but only once the verse number follows. Russian puts the verse's own number
+        // before its keyword, so with nothing after it ("пророк Исаия также в 4 стихе говорит") it is
+        // the verse. Reading it as the chapter showed Isaiah 4:4 once the translation supplied
+        // "verse 4". Held here until the next token decides.
+        private var loneBeforeVerseKw: Int? = null
 
         fun interpret(atoms: List<Atom>): List<Ref> {
             for (a in atoms) {
@@ -693,6 +781,11 @@ object ReferenceWatcher {
             val bareChapterFirst = chapter == null && curBook != null && recent.isNotEmpty() &&
                 fromMark.let { it == null || it > 0 }
             when {
+                bareChapterFirst && recent.size == 1 -> {
+                    loneBeforeVerseKw = recent.first().first
+                    recent.clear()
+                    pendingVerseKw = true
+                }
                 bareChapterFirst -> {
                     chapter = recent.first().first
                     val rest = recent.drop(1)
@@ -710,6 +803,8 @@ object ReferenceWatcher {
             when {
                 pendingChapKw -> { chapter = value; pendingChapKw = false; rangeArmed = false }
                 pendingVerseKw && verseStart == null -> {
+                    loneBeforeVerseKw?.let { chapter = it }
+                    loneBeforeVerseKw = null
                     verseStart = value; pendingVerseKw = false; rangeArmed = false
                 }
                 else -> { recent.add(value to rangeArmed); rangeArmed = false }
@@ -717,6 +812,9 @@ object ReferenceWatcher {
         }
 
         private fun onFiller() {
+            // No verse number followed the keyword, so the number before it was the verse.
+            if (verseStart == null) verseStart = loneBeforeVerseKw
+            loneBeforeVerseKw = null
             // A colon already bound these numbers to the reference ("Исайя 26:3 написано
             // «…»", "Isaiah 26:3 says …") — trailing prose must not wipe the buffered
             // verse. Without a colon, numbers followed by prose are likely counts
@@ -743,6 +841,8 @@ object ReferenceWatcher {
         }
 
         private fun flush() {
+            if (verseStart == null) verseStart = loneBeforeVerseKw
+            loneBeforeVerseKw = null
             // leftover buffered numbers with no trailing keyword
             if (recent.isNotEmpty()) {
                 // The bare "book N" convention only applies while nothing has claimed a verse yet.
