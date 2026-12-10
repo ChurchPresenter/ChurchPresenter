@@ -11,6 +11,7 @@ import org.churchpresenter.strings.generated.resources.presentation
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.tab_canvas
 import org.churchpresenter.strings.generated.resources.tab_companion_surface
+import org.churchpresenter.strings.generated.resources.tab_custom_layout
 import org.churchpresenter.strings.generated.resources.tab_dictionary
 import org.churchpresenter.strings.generated.resources.tab_qa
 import org.churchpresenter.strings.generated.resources.tab_signage
@@ -36,4 +37,5 @@ val Tabs.labelRes: StringResource
         Tabs.DICTIONARY -> Res.string.tab_dictionary
         Tabs.COMPANION_SURFACE -> Res.string.tab_companion_surface
         Tabs.SIGNAGE -> Res.string.tab_signage
+        Tabs.CUSTOM_LAYOUT -> Res.string.tab_custom_layout
     }

@@ -6,12 +6,17 @@ import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ScheduleTabActions
 
+// A suspend lambda is a new object each time it is written, so the defaults are shared: two
+// instances built alike must stay equal.
+private val NO_LIBRARY_COPIES: suspend () -> Int = { 0 }
+private val NO_LIBRARY_COPY: suspend () -> Unit = {}
+
 // Kept for NavigationTopBar / menu — wraps ScheduleTabActions
 data class ScheduleActions(
     /** How many of the schedule's files are outside the Media and Pictures folders. */
-    val libraryCopiesPending: suspend () -> Int = { 0 },
+    val libraryCopiesPending: suspend () -> Int = NO_LIBRARY_COPIES,
     /** Copies them into those folders -- offered when the app closes. */
-    val copyMediaIntoLibrary: suspend () -> Unit = {},
+    val copyMediaIntoLibrary: suspend () -> Unit = NO_LIBRARY_COPY,
     val newSchedule: () -> Unit = {},
     val openSchedule: () -> Unit = {},
     val saveSchedule: () -> Unit = {},

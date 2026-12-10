@@ -2,7 +2,8 @@ package org.churchpresenter.bibletab
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Box
-import org.churchpresenter.sharedui.composables.DockLayout
+import org.churchpresenter.settings.PanelLayout
+import org.churchpresenter.settings.PanelLayoutStyle
 import org.churchpresenter.sharedui.composables.DockPanel
 import org.churchpresenter.sharedui.composables.DockPanels
 import org.churchpresenter.strings.generated.resources.bible_list_title
@@ -135,8 +136,9 @@ internal fun ColumnScope.BibleBrowserPane(
     /** Drawn left of the books, with its own drag handle -- the Bibles list, when it is on. */
     leadingColumn: (@Composable () -> Unit)? = null,
     /** Where the columns sit and which are popped out, and where a change to that goes. */
-    dockLayout: DockLayout = DockLayout(),
-    onDockLayoutChange: (DockLayout) -> Unit = {},
+    dockLayout: PanelLayout = PanelLayout(),
+    dockStyle: PanelLayoutStyle = PanelLayoutStyle.SIMPLE,
+    onDockLayoutChange: (PanelLayout) -> Unit = {},
     /** Drawn under the verse pane, inside the same column — the history panel. */
     footer: @Composable () -> Unit,
 ) {
@@ -243,7 +245,9 @@ internal fun ColumnScope.BibleBrowserPane(
                     verseHeader = verseHeader,
                 ),
                 layout = dockLayout,
+                style = dockStyle,
                 onLayoutChange = onDockLayoutChange,
+                modifier = Modifier.fillMaxSize(),
             )
         }
 }

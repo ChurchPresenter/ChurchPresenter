@@ -3,10 +3,9 @@ package org.churchpresenter.songs
 import org.churchpresenter.strings.generated.resources.live_preview_title
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.song_pane_lyrics
-import org.churchpresenter.sharedui.composables.resolveDockOrder
+import org.churchpresenter.sharedui.composables.resolved
 import org.churchpresenter.sharedui.composables.DockPanels
 import org.churchpresenter.sharedui.composables.DockPanel
-import org.churchpresenter.sharedui.composables.DockLayout
 import kotlinx.coroutines.launch
 import org.churchpresenter.settings.withPanelLanguageShown
 import org.churchpresenter.sharedui.models.Presenting
@@ -192,9 +191,10 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
             .onPreviewKeyEvent { keyEvent -> handleKey(keyEvent, shortcuts) }
     ) {
         val ids = listOfNotNull(SONG_DOCK_LIST, SONG_DOCK_LYRICS, SONG_DOCK_LIVE.takeIf { showsLiveColumn })
-        val order = resolveDockOrder(ids, appSettings.songDockOrder)
+        val columns = appSettings.songLayout.resolved(ids).columns
         // The handle sits on the lyrics panel's side facing the list, wherever the two have been put.
-        val lyricsFirst = order.indexOf(SONG_DOCK_LYRICS) < order.indexOf(SONG_DOCK_LIST)
+        val lyricsFirst =
+            columns.indexOfFirst { SONG_DOCK_LYRICS in it } < columns.indexOfFirst { SONG_DOCK_LIST in it }
         val handle: @Composable () -> Unit = {
             DragHandle(onDragEnd = { saveLyricsPanelWidth() }) { delta ->
                 lyricsPanelPx = (lyricsPanelPx + if (lyricsFirst) delta else -delta)
@@ -219,12 +219,10 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
                     null
                 },
             ),
-            layout = DockLayout(order = appSettings.songDockOrder, floating = appSettings.songDockFloating.toSet()),
-            onLayoutChange = { layout ->
-                onSettingsChange { s ->
-                    s.copy(songDockOrder = layout.order, songDockFloating = layout.floating.toList())
-                }
-            },
+            layout = appSettings.songLayout,
+            style = appSettings.panelLayoutStyle,
+            onLayoutChange = { layout -> onSettingsChange { s -> s.copy(songLayout = layout) } },
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }

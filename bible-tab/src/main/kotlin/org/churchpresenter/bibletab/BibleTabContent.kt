@@ -42,7 +42,6 @@ import org.churchpresenter.strings.generated.resources.exact_match
 import org.churchpresenter.strings.generated.resources.bible_no_results_bible
 import org.churchpresenter.strings.generated.resources.bible_no_results_book
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
-import org.churchpresenter.sharedui.composables.DockLayout
 import org.churchpresenter.sharedui.composables.FocusLostBanner
 import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
 import org.churchpresenter.sharedui.composables.SearchNotFoundBanner
@@ -391,7 +390,8 @@ private fun ColumnScope.BibleBrowser(
                 onLiveVerseDoubleClicked = liveDoubleClick(viewModel),
                 verseHeader = { showLabel -> BibleTabVerseHeader(viewModel, showLabel) },
                 leadingColumn = bibleListColumn(viewModel, showBibleList),
-                dockLayout = DockLayout(appSettings.bibleDockOrder, appSettings.bibleDockFloating.toSet()),
+                dockLayout = appSettings.bibleLayout,
+                dockStyle = appSettings.panelLayoutStyle,
                 onDockLayoutChange = { saveBibleDockLayout(it) },
             ) {
                 BibleTabHistory(viewModel)

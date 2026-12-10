@@ -1,7 +1,7 @@
 package org.churchpresenter.bibletab
 
 import androidx.compose.runtime.getValue
-import org.churchpresenter.sharedui.composables.DockLayout
+import org.churchpresenter.settings.PanelLayout
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
 import org.churchpresenter.strings.generated.resources.book
@@ -137,6 +137,6 @@ internal fun BibleTabScope.toggleStt() {
 }
 
 /** Saves where the tab's columns sit and which are popped out. */
-internal fun BibleTabScope.saveBibleDockLayout(layout: DockLayout) = onSettingsChange { s ->
-    s.copy(bibleDockOrder = layout.order, bibleDockFloating = layout.floating.toList())
+internal fun BibleTabScope.saveBibleDockLayout(layout: PanelLayout) = onSettingsChange { s ->
+    s.copy(bibleLayout = layout)
 }

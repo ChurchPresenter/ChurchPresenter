@@ -1,5 +1,6 @@
 package org.churchpresenter.appsettings
 
+import org.churchpresenter.settings.PanelLayout
 import org.churchpresenter.settings.isWickAvailable
 import androidx.compose.material3.TextButton
 import org.churchpresenter.strings.generated.resources.settings_helper_title
@@ -358,6 +359,13 @@ private fun GeneralCard(
                 margin = settings.tabLabelMargin,
                 onStyleChange = { style -> onSettingsChange { s -> s.copy(tabLabelStyle = style) } },
                 onMarginChange = { margin -> onSettingsChange { s -> s.copy(tabLabelMargin = margin) } },
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            PanelLayoutRow(
+                style = settings.panelLayoutStyle,
+                onStyleChange = { style -> onSettingsChange { s -> s.copy(panelLayoutStyle = style) } },
+                onResetBible = { onSettingsChange { s -> s.copy(bibleLayout = PanelLayout()) } },
+                onResetSongs = { onSettingsChange { s -> s.copy(songLayout = PanelLayout()) } },
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(

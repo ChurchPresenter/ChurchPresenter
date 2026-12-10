@@ -148,6 +148,8 @@ class FocusRingVisibleTest : MainDesktopComposeHarness() {
 
     @Test fun `the DICTIONARY tab shows focus`() = assertEveryStopShowsFocus(Tabs.DICTIONARY)
 
+    @Test fun `the CUSTOM_LAYOUT tab shows focus`() = assertEveryStopShowsFocus(Tabs.CUSTOM_LAYOUT)
+
     @Test fun `the COMPANION_SURFACE tab shows focus`() = assertEveryStopShowsFocus(Tabs.COMPANION_SURFACE)
 
     private companion object {
