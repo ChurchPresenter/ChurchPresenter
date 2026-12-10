@@ -8,6 +8,8 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -167,6 +169,8 @@ class BibleSettingsTabTest {
         const val VERSE_AUTO_SCROLL = 2
         const val LEFT_OFF_NOTE = 3
         const val ITALIC_BRACKETS = 4
+        const val SEARCH_IN = 5
+        const val SEARCH_MATCH_ONLY = 6
     }
 
     /** Clicks checkbox [index] and returns the bible settings that produced. */
@@ -238,6 +242,32 @@ class BibleSettingsTabTest {
         onAllNodes(isToggleable())[Box.ITALIC_BRACKETS].assertIsOn()
         assertEquals(before.copy(italicBrackets = true), after)
         assertEquals(false, toggle(Box.ITALIC_BRACKETS, harness).italicBrackets)
+    }
+
+    @Test
+    fun `Search in starts off and toggles only its own flag`() = runComposeUiTest {
+        val harness = showTab()
+        val before = harness.current.bibleSettings
+        onAllNodes(isToggleable())[Box.SEARCH_IN].assertIsOff()
+
+        val after = toggle(Box.SEARCH_IN, harness)
+
+        onAllNodes(isToggleable())[Box.SEARCH_IN].assertIsOn()
+        assertEquals(before.copy(searchInEnabled = true), after)
+        assertEquals(false, toggle(Box.SEARCH_IN, harness).searchInEnabled)
+    }
+
+    @Test
+    fun `listing only the matched verse can be set only while Search in is on`() = runComposeUiTest {
+        val harness = showTab()
+        onAllNodes(isToggleable())[Box.SEARCH_MATCH_ONLY].assertIsNotEnabled()
+
+        toggle(Box.SEARCH_IN, harness)
+        onAllNodes(isToggleable())[Box.SEARCH_MATCH_ONLY].assertIsEnabled().assertIsOff()
+        val after = toggle(Box.SEARCH_MATCH_ONLY, harness)
+
+        assertEquals(true, after.searchResultsShowMatchOnly)
+        assertEquals(false, toggle(Box.SEARCH_MATCH_ONLY, harness).searchResultsShowMatchOnly)
     }
 
     // ── A slot cannot be pointed at a bible another slot already holds ─────────

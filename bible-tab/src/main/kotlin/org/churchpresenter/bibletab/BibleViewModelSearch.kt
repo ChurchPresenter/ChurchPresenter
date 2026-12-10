@@ -55,6 +55,7 @@ internal fun BibleViewModel.launchSearch(debounceMs: Long) {
     val isExactMatch = _selectedModeIndex.value == 1
     val scopeIndex = _selectedScopeIndex.value
     val bookIndex = _selectedBookIndex.value
+    val searchFile = appSettings.bibleSettings.let { if (it.searchInEnabled) it.searchTranslationFile else "" }
     // A translation that marks italic words with brackets has one at any word gap: "это сие" is
     // written "[это] сие", so the gaps in the query let a bracket sit on either side.
     val acrossBrackets = appSettings.bibleSettings.italicBrackets && BracketMarkupFeature.italic
@@ -70,11 +71,16 @@ internal fun BibleViewModel.launchSearch(debounceMs: Long) {
             try {
                 val pattern = if (isExactMatch) "\\b$escaped\\b" else escaped
                 val searchRegex = Regex(pattern, RegexOption.IGNORE_CASE)
-                if (scopeIndex == SCOPE_CURRENT_BOOK) {
-                    bible.searchBible(allWords = false, searchExp = searchRegex, book = bible.getBookId(bookIndex))
-                } else {
-                    bible.searchBible(allWords = false, searchExp = searchRegex)
+                // Books share their ids across translations, so the current book is the same id there.
+                val scopeBookId = if (scopeIndex == SCOPE_CURRENT_BOOK) bible.getBookId(bookIndex) else null
+                val found = searchBiblesFor(searchFile, bible).map { searched ->
+                    searched to if (scopeBookId != null) {
+                        searched.searchBible(allWords = false, searchExp = searchRegex, book = scopeBookId)
+                    } else {
+                        searched.searchBible(allWords = false, searchExp = searchRegex)
+                    }
                 }
+                mergedResults(bible, found)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: IllegalArgumentException) {

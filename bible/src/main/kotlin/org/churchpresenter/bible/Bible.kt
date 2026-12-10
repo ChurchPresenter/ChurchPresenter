@@ -492,7 +492,11 @@ class Bible {
             book = bookName,
             chapter = chapter,
             verse = verse,
-            verseText = "$bookName $chapter:$verse ${bv.verseText}"
+            verseText = "$bookName $chapter:$verse ${bv.verseText}",
+            bookId = bv.book,
+            chapterNumber = bv.chapter,
+            verseNumber = bv.verseNumber,
+            matchedText = bv.verseText,
         ))
     }
 

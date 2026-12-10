@@ -373,6 +373,26 @@ data class BibleSettings(
     val verseAutoScroll: Boolean = true,
 
     /**
+     * Whether the Bible tab offers Search in, so a text search can look in a translation other than
+     * the primary. Off, every search looks in the primary whatever [searchTranslationFile] holds.
+     */
+    val searchInEnabled: Boolean = false,
+
+    /**
+     * The translation a text search on the Bible tab looks in, as a file name relative to
+     * [storageDirectory]; blank searches the primary, [SEARCH_ALL_TRANSLATIONS] every installed
+     * one. Lets an operator type in a language that is not on screen. A file that is no longer
+     * there falls back to the primary. Read only while [searchInEnabled] is on.
+     */
+    val searchTranslationFile: String = "",
+
+    /**
+     * Whether a search in another translation lists only the verse it matched there. False lists
+     * the primary's verse with the matched line under it. Read only while [searchInEnabled] is on.
+     */
+    val searchResultsShowMatchOnly: Boolean = false,
+
+    /**
      * Whether this profile's translation looks stay with their place in the stack rather than with
      * the Bible: true, putting NIV where KJV was gives NIV the look KJV had, and a swap leaves each
      * place looking as it did; false, every Bible keeps its own look wherever it moves. One per
@@ -631,6 +651,9 @@ data class BibleSettings(
      */
     fun swapped() = moveTranslation(0, 1)
 }
+
+/** [BibleSettings.searchTranslationFile] for a search in every installed translation at once. */
+const val SEARCH_ALL_TRANSLATIONS = "*"
 
 /** The item name a translation's verse text box is stored under -- see [BibleSettings.textBoxes]. */
 const val BIBLE_TEXT_BOX = "TEXT"

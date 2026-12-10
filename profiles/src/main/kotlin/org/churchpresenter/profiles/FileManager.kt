@@ -1,8 +1,7 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.bible.MAX_BIBLE_SCAN_DEPTH
 import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.utils.isSystemArtifact
+import org.churchpresenter.sharedui.utils.bibleFilesIn
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.BibleSettings
 import java.io.File
@@ -75,31 +74,10 @@ class FileManager {
 
     /**
      * Get Bible files (*.spb) from a directory **and its subfolders**, as paths relative to
-     * [directory] with `/` separators (e.g. `ENG/King James/kjv.spb`).
-     *
-     * Bible collections ship as nested folders — one directory per language, often one per
-     * translation under that — so a flat listing finds nothing but whatever happens to sit at the
-     * top level. Relative rather than bare names because a collection can easily carry two files of
-     * the same name in different folders, and the returned string is the identity everything else
-     * keys on ([BibleSettings.primaryBible],
-     * the display-name map, the engine's file list).
-     *
-     * Callers resolve with `File(storageDirectory, value)`, which handles the embedded separators on
-     * every platform — so previously stored bare filenames keep resolving unchanged.
+     * [directory] with `/` separators (e.g. `ENG/King James/kjv.spb`). See [bibleFilesIn]; the
+     * returned string is what [BibleSettings.primaryBible] and the display-name map key on.
      */
-    fun getBibleFilesInDirectory(directory: String): List<String> {
-        if (directory.isEmpty()) return emptyList()
-
-        val dir = File(directory)
-        if (!dir.exists() || !dir.isDirectory) return emptyList()
-
-        // Bounded depth so a symlink cycle or a stray deep tree can't hang the settings dialog.
-        return dir.walkTopDown().maxDepth(MAX_BIBLE_SCAN_DEPTH)
-            .filter { it.isFile && it.extension.lowercase() == Constants.EXTENSION_SPB && !isSystemArtifact(it.name) }
-            .map { it.toRelativeString(dir).replace('\\', '/') }
-            .sorted()
-            .toList()
-    }
+    fun getBibleFilesInDirectory(directory: String): List<String> = bibleFilesIn(directory)
 
     /**
      * Show directory chooser dialog and return selected directory path

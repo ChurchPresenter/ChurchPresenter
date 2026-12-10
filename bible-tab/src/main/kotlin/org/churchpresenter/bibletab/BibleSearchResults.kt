@@ -30,6 +30,12 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_found_results_bible
 import org.churchpresenter.strings.generated.resources.bible_found_results_book
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import org.churchpresenter.strings.generated.resources.bible_search_matched_in
 import org.churchpresenter.sharedui.composables.initialPassClickable
 import org.churchpresenter.sharedui.utils.highlightedText
 import org.jetbrains.compose.resources.stringResource
@@ -57,6 +63,11 @@ internal fun ColumnScope.BibleSearchResults(
     highlightedIndex: Int = -1,
     /** Whether bracketed words are shown in italics with the brackets taken out, as the outputs do. */
     italicBrackets: Boolean = false,
+    /**
+     * For a search in another translation: true lists only the verse it matched there, false the
+     * primary's verse with the matched line under it.
+     */
+    showMatchOnly: Boolean = false,
 ) {
         Column(
             modifier = Modifier.fillMaxWidth().weight(1f)
@@ -93,15 +104,8 @@ internal fun ColumnScope.BibleSearchResults(
                 ) {
                     itemsIndexed(results) { index, result ->
 
-                        val resultText = result.verseText
-                        val highlightedText = if (italicBrackets) {
-                            italicHighlightedText(resultText, query)
-                        } else {
-                            highlightedText(resultText, query)
-                        }
                         val (hover, hovered) = rememberRowHover()
-                        Text(
-                            text = highlightedText,
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(BibleVerseRowShape)
@@ -114,11 +118,9 @@ internal fun ColumnScope.BibleSearchResults(
                                     start = rowPad(12.dp), top = rowPad(8.dp),
                                     end = rowPad(10.dp), bottom = rowPad(8.dp),
                                 ),
-                            style = AppTheme.typography.body.copy(
-                                lineHeight = AppTheme.typography.body.fontSize * 1.55f,
-                            ),
-                            color = AppTheme.colors.onSurface
-                        )
+                        ) {
+                            SearchResultText(result, query, italicBrackets, showMatchOnly)
+                        }
                     }
                 }
                 VerticalScrollbar(
@@ -128,3 +130,41 @@ internal fun ColumnScope.BibleSearchResults(
             }
         }
 }
+
+/**
+ * One result's text. A verse the primary was searched for is its own line, as it always was. A
+ * verse found in another translation is the primary's verse with the matched line under it, or the
+ * matched line alone when [showMatchOnly] is on or the primary does not have that verse.
+ */
+@Composable
+private fun SearchResultText(result: BibleSearch, query: String, italicBrackets: Boolean, showMatchOnly: Boolean) {
+    val bodyStyle = AppTheme.typography.body.copy(lineHeight = AppTheme.typography.body.fontSize * 1.55f)
+    val primaryLine = markedText(result.verseText, query, italicBrackets)
+    if (result.matchedIn.isEmpty()) {
+        Text(text = primaryLine, style = bodyStyle, color = AppTheme.colors.onSurface)
+        return
+    }
+    val matchedPrefix = stringResource(Res.string.bible_search_matched_in, result.matchedIn, result.matchedReference)
+    val matchedText = markedText(result.matchedText, query, italicBrackets)
+    val matchedLine = buildAnnotatedString {
+        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(matchedPrefix) }
+        append(" ")
+        append(matchedText)
+    }
+    if (showMatchOnly || result.bookId == 0) {
+        Text(text = matchedLine, style = bodyStyle, color = AppTheme.colors.onSurface)
+        return
+    }
+    Text(text = primaryLine, style = bodyStyle, color = AppTheme.colors.onSurface)
+    Text(
+        text = matchedLine,
+        modifier = Modifier.padding(top = 2.dp),
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurfaceVariant,
+    )
+}
+
+/** [text] with [query] picked out, in italics where it is bracketed when [italicBrackets] is on. */
+@Composable
+private fun markedText(text: String, query: String, italicBrackets: Boolean): AnnotatedString =
+    if (italicBrackets) italicHighlightedText(text, query) else highlightedText(text, query)

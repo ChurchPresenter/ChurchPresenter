@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.BibleLoadError
@@ -345,6 +346,15 @@ class BibleViewModel(
     internal var scheduleSeen: Pair<ScheduleItem.BibleVerseItem?, Int>? = null
 
     internal var searchJob: kotlinx.coroutines.Job? = null
+
+    /**
+     * The translations the search box looks in that are not in the stack, by file name, read off
+     * disk the first time each is searched and kept until the Bibles reload.
+     */
+    internal val searchOnlyTranslations = mutableMapOf<String, Bible>()
+
+    /** Holds a second search from reading the same module while the first is still reading it. */
+    internal val searchOnlyTranslationLock = Mutex()
 
     internal var lastChapterSelectTime = 0L
 
