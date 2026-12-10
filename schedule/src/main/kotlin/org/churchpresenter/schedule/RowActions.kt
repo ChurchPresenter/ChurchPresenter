@@ -23,10 +23,12 @@ import org.churchpresenter.strings.generated.resources.action_go_live
 import org.churchpresenter.strings.generated.resources.action_lower_third
 import org.churchpresenter.strings.generated.resources.action_macro
 import org.churchpresenter.strings.generated.resources.action_message
+import org.churchpresenter.strings.generated.resources.action_advance
 import org.churchpresenter.strings.generated.resources.action_next
 import org.churchpresenter.strings.generated.resources.action_obs_scene
 import org.churchpresenter.strings.generated.resources.action_preview
 import org.churchpresenter.strings.generated.resources.action_previous
+import org.churchpresenter.strings.generated.resources.action_retreat
 import org.churchpresenter.strings.generated.resources.action_select_tab
 import org.churchpresenter.strings.generated.resources.action_bible_order
 import org.churchpresenter.strings.generated.resources.action_next_bible
@@ -249,6 +251,8 @@ enum class ActionKind(val label: StringResource) {
     TAKE(Res.string.action_take),
     NEXT(Res.string.action_next),
     PREVIOUS(Res.string.action_previous),
+    ADVANCE(Res.string.action_advance),
+    RETREAT(Res.string.action_retreat),
     SELECT_TAB(Res.string.action_select_tab),
     BIBLE_ORDER(Res.string.action_bible_order),
     NEXT_BIBLE(Res.string.action_next_bible),
@@ -374,6 +378,8 @@ fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>
     ActionKind.TAKE -> Action.Take()
     ActionKind.NEXT -> Action.NextItem
     ActionKind.PREVIOUS -> Action.PreviousItem
+    ActionKind.ADVANCE -> Action.Advance
+    ActionKind.RETREAT -> Action.Retreat
     ActionKind.SELECT_TAB -> Action.SelectTab(Tabs.BIBLE.name)
     ActionKind.BIBLE_ORDER -> Action.BibleOrder(choices.bibles.take(2).map { it.fileName })
     ActionKind.NEXT_BIBLE -> Action.CycleBible(forward = true)
@@ -549,6 +555,8 @@ val Action.kind: ActionKind?
         is Action.Take -> ActionKind.TAKE
         Action.NextItem -> ActionKind.NEXT
         Action.PreviousItem -> ActionKind.PREVIOUS
+        Action.Advance -> ActionKind.ADVANCE
+        Action.Retreat -> ActionKind.RETREAT
         is Action.SelectTab -> ActionKind.SELECT_TAB
         is Action.BibleOrder -> ActionKind.BIBLE_ORDER
         is Action.CycleBible -> if (forward) ActionKind.NEXT_BIBLE else ActionKind.PREVIOUS_BIBLE

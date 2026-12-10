@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import org.churchpresenter.app.churchpresenter.remote.SlideshowSettings
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
@@ -28,6 +29,7 @@ internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
             if (command.forward) picturesViewModel.nextImage() else picturesViewModel.previousImage()
             picturesViewModel.syncWithPresenter(presenterManager.slidesOutput)
         }
+        is SlideCommand.Advance -> advanceSlides(command.forward)
         is SlideCommand.Slideshow -> when {
             command.play != false && !picturesViewModel.isPlaying -> playSlideshow()
             command.play != true && picturesViewModel.isPlaying -> picturesViewModel.togglePlayPause()
@@ -60,6 +62,34 @@ internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
                 s.copy(presentationSettings = s.presentationSettings.copy(isLooping = on))
             }
         }
+    }
+}
+
+/**
+ * Steps the pictures or the deck that is on air one on or back; at its end -- the index did not move --
+ * the schedule goes on instead. A looping deck wraps, so it never reaches the end.
+ */
+private suspend fun MainDesktopScope.advanceSlides(forward: Boolean) {
+    when {
+        presenterManager.isLive(Presenting.PICTURES) -> {
+            val before = picturesViewModel.selectedImageIndex
+            if (forward) picturesViewModel.nextImage() else picturesViewModel.previousImage()
+            if (picturesViewModel.selectedImageIndex == before) {
+                live.onAdvancePastEnd(forward)
+            } else {
+                picturesViewModel.syncWithPresenter(presenterManager.slidesOutput)
+            }
+        }
+        presenterManager.isLive(Presenting.PRESENTATION) -> {
+            val before = presentationViewModel.selectedSlideIndex
+            if (forward) presentationViewModel.nextSlide() else presentationViewModel.previousSlide()
+            if (presentationViewModel.selectedSlideIndex == before) {
+                live.onAdvancePastEnd(forward)
+            } else {
+                pushCurrentSlideIfLive()
+            }
+        }
+        else -> live.onAdvancePastEnd(forward)
     }
 }
 

@@ -58,6 +58,8 @@ internal class MainDesktopKeyActions(
     val clearGroup: (ClearGroup) -> Unit = {},
     /** Preview mode's Take. */
     val take: () -> Unit = {},
+    /** Steps what is on air, or goes to the schedule's next row ([forward]) or previous one. */
+    val advance: (forward: Boolean) -> Unit = {},
     /** Holds every screen on its last frame, or releases them all (`null`). */
     val holdAllScreens: (ScreenHold?) -> Unit = {},
     /** One clicker press, forward or back, on the live presentation. */
@@ -103,6 +105,16 @@ private fun handleMacroKey(keyEvent: KeyEvent, context: MainDesktopKeyContext): 
 }
 
 /** Holds or releases every screen when [keyEvent] is the key for it; whether it was one. */
+private fun handleAdvanceKey(shortcuts: ShortcutMap, keyEvent: KeyEvent, actions: MainDesktopKeyActions): Boolean {
+    val forward = when {
+        shortcuts.matches(ShortcutAction.SCHEDULE_STEP_NEXT, keyEvent) -> true
+        shortcuts.matches(ShortcutAction.SCHEDULE_STEP_PREVIOUS, keyEvent) -> false
+        else -> return false
+    }
+    actions.advance(forward)
+    return true
+}
+
 private fun handleScreenHoldKey(shortcuts: ShortcutMap, keyEvent: KeyEvent, actions: MainDesktopKeyActions): Boolean {
     val hold = when {
         shortcuts.matches(ShortcutAction.HOLD_ALL_SCREENS, keyEvent) -> ScreenHold.HOLD
@@ -161,6 +173,7 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
             actions.take(); true
         }
         handleScreenHoldKey(shortcuts, keyEvent, actions) -> true
+        handleAdvanceKey(shortcuts, keyEvent, actions) -> true
         // Presentation clickers (Logitech/Kensington etc.) are HID keyboards
         // sending Page Down/Up. Handled here in the preview pass so a live
         // presentation responds no matter which tab or control has focus —

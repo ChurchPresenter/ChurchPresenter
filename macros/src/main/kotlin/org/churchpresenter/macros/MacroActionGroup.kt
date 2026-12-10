@@ -83,6 +83,7 @@ enum class MacroActionGroup(
         MacroPalette.scheduleBadge,
         listOf(
             ActionKind.GO_LIVE, ActionKind.PREVIEW, ActionKind.TAKE, ActionKind.NEXT, ActionKind.PREVIOUS,
+            ActionKind.ADVANCE, ActionKind.RETREAT,
             ActionKind.SELECT_ROW, ActionKind.ADD_TO_SCHEDULE, ActionKind.LOAD_SCHEDULE,
         ),
     ),

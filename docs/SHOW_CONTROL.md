@@ -114,7 +114,8 @@ HTTP/WebSocket API, Companion and MIDI/OSC:
 | `atemKey` | key, on/off | Puts an ATEM keyer on or off air |
 | `atemMacro` | macro index | Runs an ATEM macro (a new `:atem` command) |
 | `companion` | connection, button, placement | Presses a button on a Companion Satellite surface |
-| `next` / `previous` | -- | Goes live with the next or previous schedule row |
+| `next` / `previous` | -- | Goes live with the next or previous schedule row, skipping the steps left in the one on air |
+| `advance` / `retreat` | -- | Steps the song, pictures or deck on air a section, picture or slide on or back; at its end, or for anything else, goes live with the next or previous schedule row. Next step or scheduled item in the builder; also two Shortcuts with no default key |
 | `tab` | tab | Shows that tab of the main window |
 | `bibleOrder` | translations, in order | Sets the Bible stack to those translations, in that order |
 | `bibleCycle` | forward or back | Turns the Bible stack a place: the next or previous translation on top |

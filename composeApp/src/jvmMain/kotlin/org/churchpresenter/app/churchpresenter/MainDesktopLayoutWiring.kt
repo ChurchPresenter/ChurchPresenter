@@ -102,6 +102,7 @@ internal fun MainDesktopScope.keyContext() = MainDesktopKeyContext(
         clearText = { presenterManager.clearTextOnly() },
         clearTextAndBackground = { presenterManager.clearLayer(Layer.SLIDE) },
         runMacro = live.onRunMacro,
+        advance = live.onAdvance,
         stopMacro = live.macroHooks.onStop,
         continueMacro = live.macroHooks.onContinue,
         openMacroBuilder = { live.macroHooks.onOpenBuilder(false) },

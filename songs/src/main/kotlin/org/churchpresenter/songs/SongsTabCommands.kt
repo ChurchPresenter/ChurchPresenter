@@ -3,9 +3,17 @@ package org.churchpresenter.songs
 import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.settings.languageDisplayOrder
 
-/** Carries out [command]: what pushes to the output is held back while another song is browsed, as the keys are. */
-internal fun SongsTabController.run(command: SongCommand) {
+/**
+ * Carries out [command]: what pushes to the output is held back while another song is browsed, as the keys are.
+ * [onAdvancePastEnd] is told, with the direction, when an Advance finds the song at its end.
+ */
+internal fun SongsTabController.run(command: SongCommand, onAdvancePastEnd: (forward: Boolean) -> Unit = {}) {
     when (command) {
+        is SongCommand.Advance -> when {
+            browsingAwayFromLive -> browsePausedHint = true
+            advanceSection(command.forward) -> sendToPresenter(goLive = isPresenting)
+            else -> onAdvancePastEnd(command.forward)
+        }
         is SongCommand.Section -> when {
             browsingAwayFromLive -> browsePausedHint = true
             command.forward -> nextSectionKey()
@@ -29,6 +37,14 @@ internal fun SongsTabController.run(command: SongCommand) {
         }
     }
 }
+
+/** Steps a section on or back, as the section keys do; false when the song is at that end. */
+private fun SongsTabController.advanceSection(forward: Boolean): Boolean =
+    if (forward) {
+        leaveTitleSlide() || viewModel.navigateNextSection()
+    } else {
+        !live.titleSlideSelected && (viewModel.navigatePreviousSection() || backToTitleSlide())
+    }
 
 private fun SongsTabController.goTo(label: String) {
     val index = sectionLabelled(label) ?: return

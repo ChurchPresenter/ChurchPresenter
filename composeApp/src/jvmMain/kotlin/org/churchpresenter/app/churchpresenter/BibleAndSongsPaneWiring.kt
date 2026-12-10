@@ -97,5 +97,6 @@ internal fun MainDesktopScope.SongsTabPane() {
         playCounts = remember(statisticsManager) { statisticsManager?.let { SongPlayCounts(it::getSongPlayCount) } },
         dialogDismissSignal = dialogDismissSignal,
         commands = flows.songCommandFlow,
+        onAdvancePastEnd = live.onAdvancePastEnd,
     )
 }

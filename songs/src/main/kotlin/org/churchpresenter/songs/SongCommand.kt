@@ -5,6 +5,12 @@ sealed interface SongCommand {
     /** Steps to the next section of the song, or the previous one. */
     data class Section(val forward: Boolean) : SongCommand
 
+    /**
+     * Steps to the next section of the song, or the previous one, and -- at the end of the song --
+     * hands over to the schedule: the next row goes live, or the previous one.
+     */
+    data class Advance(val forward: Boolean) : SongCommand
+
     /** Puts the section labelled [label] up -- `Chorus`, `Verse 2` -- matched by its name, any case. */
     data class GoTo(val label: String) : SongCommand
 

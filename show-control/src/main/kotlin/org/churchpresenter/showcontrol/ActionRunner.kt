@@ -187,6 +187,8 @@ internal suspend fun ShowHost.dispatch(action: Action) {
         is Action.CompanionPress -> companion(action)
         Action.NextItem -> next()
         Action.PreviousItem -> previous()
+        Action.Advance -> advance(forward = true)
+        Action.Retreat -> advance(forward = false)
         is Action.SelectTab -> selectTab(action.tab)
         is Action.BibleOrder -> bibleOrder(action.translations)
         is Action.CycleBible -> cycleBible(action.forward)

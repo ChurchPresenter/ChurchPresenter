@@ -29,6 +29,12 @@ sealed interface SlideCommand {
     data class GoToSlide(val index: Int) : SlideCommand
     data class StepSlide(val forward: Boolean) : SlideCommand
 
+    /**
+     * Steps the live pictures or deck a picture or slide on, or back, and -- when it is at its end --
+     * hands over to the schedule's next or previous row.
+     */
+    data class Advance(val forward: Boolean) : SlideCommand
+
     /** Plays, pauses, or -- null -- toggles the deck. */
     data class Play(val play: Boolean?) : SlideCommand
 

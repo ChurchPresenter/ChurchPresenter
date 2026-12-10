@@ -54,6 +54,13 @@ interface ShowHost {
     suspend fun companion(action: Action.CompanionPress)
     suspend fun next()
     suspend fun previous()
+
+    /**
+     * Steps within what is on air -- a song's sections, a folder's pictures, a deck's slides -- and goes
+     * live with the next schedule row ([forward]) or the previous one when it is at its end, or is
+     * something that has no steps.
+     */
+    suspend fun advance(forward: Boolean)
     suspend fun selectTab(tab: String)
     suspend fun bibleOrder(translations: List<String>)
     suspend fun cycleBible(forward: Boolean)

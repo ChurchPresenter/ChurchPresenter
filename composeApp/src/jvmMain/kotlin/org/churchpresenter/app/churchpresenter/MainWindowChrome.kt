@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
 import org.churchpresenter.schedule.LocalShowControlEnabled
+import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.schedule.LocalShowControlDevMode
 import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.schedule.LocalActionChoices
@@ -214,6 +215,8 @@ private fun MainWindowScope.liveOutputCallbacks(): LiveOutputCallbacks = with(ro
         },
         onRowActions = { item, actions -> runRowActions(item, actions) },
         onRunMacro = ::runMacro,
+        onAdvance = { forward -> showRunner.run(listOf(if (forward) Action.Advance else Action.Retreat)) },
+        onAdvancePastEnd = { forward -> showRunner.run(listOf(if (forward) Action.NextItem else Action.PreviousItem)) },
         controlHub = controlHub,
         macroHooks = macroHooks(),
         devMode = devMode,

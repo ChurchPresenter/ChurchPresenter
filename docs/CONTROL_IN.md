@@ -128,6 +128,8 @@ this build does not know is kept and skipped.
 | `companion` | `connection`, `button`, `placement` (`TAB`, `LEFT_SIDEBAR`, `RIGHT_SIDEBAR`, or blank for any) | Presses a button on a Companion Satellite surface |
 | `next` | -- | Goes live with the next schedule row |
 | `previous` | -- | Goes live with the previous schedule row |
+| `advance` | -- | Steps the song, pictures or deck on air one section, picture or slide on; at its end, or for anything else, goes live with the next schedule row |
+| `retreat` | -- | Steps back the same way, then goes live with the previous schedule row |
 | `tab` | `tab` (`BIBLE`, `SONGS`, …) | Shows that tab of the main window |
 | `bibleOrder` | `translations` (file names, in order) | Sets the Bible stack to those translations, in that order |
 | `bibleCycle` | `forward` (true or false) | Turns the Bible stack a place: the next or previous translation on top |

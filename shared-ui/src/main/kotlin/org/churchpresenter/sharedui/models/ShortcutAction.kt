@@ -105,6 +105,8 @@ import org.churchpresenter.strings.generated.resources.shortcut_description_save
 import org.churchpresenter.strings.generated.resources.shortcut_description_save_schedule_as
 import org.churchpresenter.strings.generated.resources.shortcut_description_settings
 import org.churchpresenter.strings.generated.resources.shortcut_description_hold_all_screens
+import org.churchpresenter.strings.generated.resources.shortcut_description_schedule_step_next
+import org.churchpresenter.strings.generated.resources.shortcut_description_schedule_step_previous
 import org.churchpresenter.strings.generated.resources.shortcut_description_release_all_screens
 import org.churchpresenter.strings.generated.resources.shortcut_description_take
 import org.churchpresenter.strings.generated.resources.shortcut_description_undo
@@ -231,6 +233,10 @@ enum class ShortcutAction(
 
     // Screen hold: freeze every screen on its last frame, or let them all go. Unbound until someone picks a key.
     HOLD_ALL_SCREENS(ShortcutScope.GLOBAL, Res.string.shortcut_description_hold_all_screens, emptyList()),
+
+    // Steps what is on air, then the schedule: unbound, so nothing takes the clicker's or the arrow keys' place.
+    SCHEDULE_STEP_NEXT(ShortcutScope.GLOBAL, Res.string.shortcut_description_schedule_step_next, emptyList()),
+    SCHEDULE_STEP_PREVIOUS(ShortcutScope.GLOBAL, Res.string.shortcut_description_schedule_step_previous, emptyList()),
     RELEASE_ALL_SCREENS(ShortcutScope.GLOBAL, Res.string.shortcut_description_release_all_screens, emptyList()),
     UNDO(ShortcutScope.GLOBAL, Res.string.shortcut_description_undo,
         listOf(KeyChord.of(Key.Z, ctrl = true))),

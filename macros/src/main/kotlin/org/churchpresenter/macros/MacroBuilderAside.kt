@@ -118,6 +118,8 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
         val hasFields = action.kind != null && action !is Action.ClearAll &&
             action !is Action.NextItem &&
             action !is Action.PreviousItem &&
+            action !is Action.Advance &&
+            action !is Action.Retreat &&
             action !is Action.CycleBible &&
             action !is Action.SwapBibles &&
             action !is Action.SongSection &&

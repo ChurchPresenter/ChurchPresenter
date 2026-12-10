@@ -4194,8 +4194,10 @@
     <string name="action_atem_key">ATEM key</string>
     <string name="action_atem_macro">Run an ATEM macro</string>
     <string name="action_companion">Press a Companion button</string>
-    <string name="action_next">Next row</string>
-    <string name="action_previous">Previous row</string>
+    <string name="action_next">Jump to next scheduled item</string>
+    <string name="action_previous">Jump to previous scheduled item</string>
+    <string name="action_advance">Next step or scheduled item</string>
+    <string name="action_retreat">Previous step or scheduled item</string>
     <string name="action_select_tab">Switch tab</string>
     <string name="action_bible_order">Set Bible order</string>
     <string name="action_next_bible">Next Bible</string>
@@ -4319,8 +4321,10 @@
     <string name="action_hint_go_live">Puts a schedule row live, as if clicked in the Schedule.</string>
     <string name="action_hint_preview">Cues a schedule row on Preview without putting it live (preview mode).</string>
     <string name="action_hint_take">Takes what is on Preview live.</string>
-    <string name="action_hint_next">Puts the next schedule row live.</string>
-    <string name="action_hint_previous">Puts the previous schedule row live.</string>
+    <string name="action_hint_next">Puts the next scheduled item live, skipping the steps left in the one on air.</string>
+    <string name="action_hint_advance">Steps to the next section, picture or slide of what is on air, then puts the next scheduled item live.</string>
+    <string name="action_hint_retreat">Steps back a section, picture or slide, then puts the previous scheduled item live.</string>
+    <string name="action_hint_previous">Puts the previous scheduled item live, skipping the steps left in the one on air.</string>
     <string name="action_hint_select_tab">Switches the main window to the tab you pick.</string>
     <string name="action_hint_bible_order">Sets which Bibles are shown and in what order. Pick one to show only that one.</string>
     <string name="action_hint_next_bible">Moves the next Bible to the top of the stack.</string>
@@ -5011,6 +5015,8 @@
     <string name="action_field_screen">Screen (number or all)</string>
     <string name="action_hold_mode_freeze">Freeze last frame</string>
     <string name="action_hold_mode_black">Black</string>
+    <string name="shortcut_description_schedule_step_next">Next step or scheduled item (next section, picture or slide, then the next scheduled item)</string>
+    <string name="shortcut_description_schedule_step_previous">Previous step or scheduled item (previous section, picture or slide, then the previous scheduled item)</string>
     <string name="shortcut_description_hold_all_screens">Hold every screen on its last frame</string>
     <string name="shortcut_description_release_all_screens">Release every held screen</string>
     <!-- Profiles: a setting named by its stored field, in the "Different from" cards -->
