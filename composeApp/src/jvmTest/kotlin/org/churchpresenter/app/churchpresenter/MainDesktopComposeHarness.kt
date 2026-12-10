@@ -125,6 +125,9 @@ abstract class MainDesktopComposeHarness {
         val settingsChanges = mutableListOf<(AppSettings) -> AppSettings>()
         var developerUnlocks = 0
         val macrosRun = mutableListOf<Macro>()
+
+        /** The directions in which a step through the schedule found the song, pictures or deck at its end. */
+        val advancePastEnds = mutableListOf<Boolean>()
     }
 
     /**
@@ -160,6 +163,7 @@ abstract class MainDesktopComposeHarness {
                         onVerseSelected = {},
                         onSongItemSelected = {},
                         onRunMacro = { wiring.macrosRun += it },
+                        onAdvancePastEnd = { wiring.advancePastEnds += it },
                         devMode = devMode,
                     ),
                     publish = MainDesktopPublishers(
