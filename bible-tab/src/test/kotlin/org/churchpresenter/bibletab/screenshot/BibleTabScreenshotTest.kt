@@ -2,6 +2,10 @@
 
 package org.churchpresenter.bibletab.screenshot
 
+import androidx.compose.ui.test.onAllNodesWithText
+import org.churchpresenter.bibletab.searchInPrimary
+import org.churchpresenter.bibletab.searchInEnglish
+import org.churchpresenter.bibletab.ENGLISH_MODULE
 import org.churchpresenter.settings.BracketMarkupFeature
 import org.churchpresenter.bibletab.onEngineScripture
 import org.churchpresenter.bibletab.EngineScripture
@@ -92,6 +96,8 @@ class BibleTabScreenshotTest {
         crossReferences: CrossReferenceRepository? = null,
         /** Modules to write alongside the primary — see `bibleTab`'s parameter of the same name. */
         extraModules: List<String> = emptyList(),
+        /** Modules with their own text -- see `bibleTab`'s parameter of the same name. */
+        modules: Map<String, String> = emptyMap(),
         content: String = bibleFixture,
         /** Gives the damaged-verses banner its Fix now button, as the app does. */
         offerFix: Boolean = false,
@@ -101,7 +107,7 @@ class BibleTabScreenshotTest {
     ) = bothThemes(SECTION, name) { mode, file ->
         bibleTab(
             settings = settings, width = width, stt = stt, themeMode = mode,
-            crossReferences = crossReferences, extraModules = extraModules,
+            crossReferences = crossReferences, extraModules = extraModules, modules = modules,
             content = content, presenter = presenter?.invoke(), offerFix = offerFix,
         ) { vm, _ ->
             drive(vm)
@@ -185,6 +191,43 @@ class BibleTabScreenshotTest {
 
     @Test
     fun `a reference in auto mode`() = shoot("search_mode_auto") { bibleSearch("John 3:16") }
+
+    /** Search in on, looking in an English translation the stack does not hold (#1139). */
+    private fun searchInEnglish(matchOnly: Boolean): (AppSettings) -> AppSettings = {
+        it.copy(
+            bibleSettings = it.bibleSettings.copy(
+                searchInEnabled = true,
+                searchTranslationFile = ENGLISH_MODULE,
+                searchResultsShowMatchOnly = matchOnly,
+            ),
+        )
+    }
+
+    private fun ComposeUiTest.awaitSearchIn() = waitUntil(timeoutMillis = 5_000) {
+        onAllNodesWithText("King James", substring = true).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    @Test
+    fun `a search in another translation`() = shoot(
+        "search_in_results",
+        settings = searchInEnglish(matchOnly = false),
+        content = searchInPrimary,
+        modules = mapOf(ENGLISH_MODULE to searchInEnglish),
+    ) {
+        awaitSearchIn()
+        runSearch("God")
+    }
+
+    @Test
+    fun `a search in another translation listing only what it matched`() = shoot(
+        "search_in_results_match_only",
+        settings = searchInEnglish(matchOnly = true),
+        content = searchInPrimary,
+        modules = mapOf(ENGLISH_MODULE to searchInEnglish),
+    ) {
+        awaitSearchIn()
+        runSearch("God")
+    }
 
     @Test
     fun `narrow window`() = shoot("narrow_window", width = 420.dp)

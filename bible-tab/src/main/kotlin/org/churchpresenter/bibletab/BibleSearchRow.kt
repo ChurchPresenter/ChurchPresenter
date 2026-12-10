@@ -81,6 +81,8 @@ internal fun BibleSearchRow(
     onScopeSelected: (Int) -> Unit,
     onModeSelected: (Int) -> Unit,
     searchFocus: SearchFieldFocus = remember { SearchFieldFocus() },
+    /** The Search in picker, given the size it takes in the row; null when there is nothing to pick. */
+    searchIn: (@Composable (Modifier) -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxWidth().searchBarCard()) {
         val searchIsNarrow = maxWidth < 440.dp
@@ -117,6 +119,7 @@ internal fun BibleSearchRow(
                         modifier = Modifier.weight(1f),
                         label = stringResource(Res.string.scope),
                     )
+                    searchIn?.invoke(Modifier.weight(1f))
                     Dropdown(
                         entries = modeOptions.map { MenuEntry.Item(key = it, label = it) },
                         selectedKey = selectedMode,
@@ -161,6 +164,7 @@ internal fun BibleSearchRow(
                     modifier = Modifier.width(140.dp),
                     label = stringResource(Res.string.scope),
                 )
+                searchIn?.invoke(Modifier.width(170.dp))
                 Dropdown(
                     entries = modeOptions.map { MenuEntry.Item(key = it, label = it) },
                     selectedKey = selectedMode,
