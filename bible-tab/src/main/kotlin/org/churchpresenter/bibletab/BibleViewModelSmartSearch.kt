@@ -173,11 +173,19 @@ internal fun BibleViewModel.submitSmartQuery() {
     }
 }
 
+/**
+ * Opens [result] in the primary: by its book id when it has one (a search in another translation
+ * names the book as the primary does, but by id is exact), otherwise by its book name.
+ */
 internal fun BibleViewModel.selectSearchResult(result: BibleSearch) {
-    val bookIndex = _books.value.indexOf(result.book)
-    if (bookIndex < 0) return
-    val chapter = result.chapter.toIntOrNull() ?: 1
-    val verse = result.verse.toIntOrNull() ?: 1
+    val bookIndex = if (result.bookId > 0) {
+        canonicalBookIdToIndex(result.bookId) ?: -1
+    } else {
+        _books.value.indexOf(result.book)
+    }
+    if (bookIndex < 0 || (result.bookId == 0 && result.matchedIn.isNotEmpty())) return
+    val chapter = result.chapterNumber.takeIf { it > 0 } ?: result.chapter.toIntOrNull() ?: 1
+    val verse = result.verseNumber.takeIf { it > 0 } ?: result.verse.toIntOrNull() ?: 1
 
     val bible = _primaryBible.value ?: return
     val bookCount = minOf(bible.getBookCount(), BibleViewModel.CANONICAL_BOOK_COUNT)

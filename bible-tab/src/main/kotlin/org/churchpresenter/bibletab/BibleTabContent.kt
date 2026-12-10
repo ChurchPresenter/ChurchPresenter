@@ -113,7 +113,10 @@ internal fun ColumnScope.BibleTabContent(
         )
         val selectedMode = modeOptions.getOrElse(selectedModeIndex) { modeOptions.first() }
 
-        val scopeBook = if (selectedScopeIndex == SCOPE_CURRENT_BOOK) books.getOrNull(selectedBookIndex) else null
+        val searchInOptions = rememberSearchInOptions(appSettings.bibleSettings)
+        val scopeBookName = if (selectedScopeIndex == SCOPE_CURRENT_BOOK) books.getOrNull(selectedBookIndex) else null
+        val searchFile = appSettings.bibleSettings.searchTranslationFile
+        val scopeBook = searchScopeLabel(scopeBookName, searchInOptions, searchFile)
 
         val searchPlaceholder = stringResource(Res.string.bible_smart_search_hint)
         BibleSearchRow(
@@ -132,6 +135,7 @@ internal fun ColumnScope.BibleTabContent(
             onScopeSelected = viewModel::updateSelectedScopeIndex,
             onModeSelected = viewModel::updateSelectedModeIndex,
             searchFocus = searchFocus,
+            searchIn = searchInSlot(searchInOptions),
         )
 
         if (engineSettings.enabled && sttConnected) {
@@ -148,6 +152,7 @@ internal fun ColumnScope.BibleTabContent(
                 scopeBook = scopeBook,
                 highlightedIndex = ui.highlightedResult,
                 italicBrackets = appSettings.bibleSettings.italicBrackets && BracketMarkupFeature.italic,
+                showMatchOnly = appSettings.bibleSettings.searchResultsShowMatchOnly,
                 onResultChosen = { result ->
                     viewModel.selectSearchResult(result)
                     viewModel.clearSearch()
@@ -158,6 +163,7 @@ internal fun ColumnScope.BibleTabContent(
             BibleNoMatch(
                 query = searchQuery,
                 scopeBook = scopeBook,
+                bookScoped = scopeBookName != null,
                 wholeWords = selectedModeIndex == MODE_EXACT_MATCH,
                 onMatchInsideWords = { viewModel.updateSelectedModeIndex(0); viewModel.performSearch() },
                 onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
@@ -192,7 +198,10 @@ private fun ColumnScope.BibleNoPrimaryHint(onOpenSettings: () -> Unit) {
 @Composable
 private fun ColumnScope.BibleNoMatch(
     query: String,
+    /** Where it searched, when not the whole primary: a book, a translation, or both. */
     scopeBook: String?,
+    /** Whether the search was held to one book, which the body offers to lift. */
+    bookScoped: Boolean,
     wholeWords: Boolean,
     onMatchInsideWords: () -> Unit,
     onClear: () -> Unit,
@@ -210,7 +219,7 @@ private fun ColumnScope.BibleNoMatch(
             body = stringResource(
                 when {
                     wholeWords -> Res.string.bible_no_match_body_exact
-                    scopeBook == null -> Res.string.bible_no_match_body
+                    !bookScoped -> Res.string.bible_no_match_body
                     else -> Res.string.bible_no_match_body_book
                 },
             ),

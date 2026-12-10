@@ -2,6 +2,14 @@ package org.churchpresenter.bibletab
 
 enum class BibleSearchMode { AUTO, REFERENCE, TEXT }
 
+/**
+ * A choice in Search in, by its display [name]. All Bibles comes first, under the [fileName]
+ * `SEARCH_ALL_TRANSLATIONS`; then the primary, under "" (which is what
+ * `BibleSettings.searchTranslationFile` holds for each); then every other installed translation
+ * under its file name.
+ */
+internal data class SearchInOption(val fileName: String, val name: String)
+
 enum class DetectionSource { EXPLICIT, REVERSE, CONTINUATION, CHAPTER_SCAN, CHAPTER_HISTORY }
 
 enum class DetectionTrack { TRANSCRIPTION, TRANSLATION }

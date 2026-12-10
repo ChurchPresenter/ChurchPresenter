@@ -147,6 +147,13 @@
     <string name="recent">Recent:</string>
     <string name="bible_found_results_bible">Found %1$d result(s) in the entire Bible</string>
     <string name="bible_found_results_book">Found %1$d result(s) in %2$s</string>
+    <string name="bible_search_in">Search in</string>
+    <string name="bible_search_in_primary">%1$s (primary)</string>
+    <string name="bible_search_scope_in_translation">%1$s (%2$s)</string>
+    <string name="bible_search_matched_in">%1$s %2$s</string>
+    <string name="bible_search_show_match_only">When searching in another translation, list only the verse it matched</string>
+    <string name="bible_search_in_enable">Show “Search in” on the Bible tab, to search other translations</string>
+    <string name="bible_search_all_bibles">All Bibles</string>
     <string name="bible_no_results_bible">No results found for "%1$s" in the entire Bible</string>
     <string name="bible_no_results_book">No results found for "%1$s" in %2$s</string>
 

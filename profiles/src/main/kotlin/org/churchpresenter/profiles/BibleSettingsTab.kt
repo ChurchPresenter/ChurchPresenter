@@ -36,6 +36,8 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_bible_translation
 import org.churchpresenter.strings.generated.resources.bible_cross_references_enable
 import org.churchpresenter.strings.generated.resources.bible_left_off_show
+import org.churchpresenter.strings.generated.resources.bible_search_show_match_only
+import org.churchpresenter.strings.generated.resources.bible_search_in_enable
 import org.churchpresenter.strings.generated.resources.bible_verse_auto_scroll
 import org.churchpresenter.strings.generated.resources.bible_abbreviation_short
 import org.churchpresenter.strings.generated.resources.bible_custom_name
@@ -429,6 +431,25 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(italicBrackets = enabled)) }
                 },
                 label = stringResource(Res.string.bible_italic_brackets),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+            )
+            LabeledCheckbox(
+                checked = settings.bibleSettings.searchInEnabled,
+                onCheckedChange = { enabled ->
+                    onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(searchInEnabled = enabled)) }
+                },
+                label = stringResource(Res.string.bible_search_in_enable),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+            )
+            LabeledCheckbox(
+                checked = settings.bibleSettings.searchResultsShowMatchOnly,
+                enabled = settings.bibleSettings.searchInEnabled,
+                onCheckedChange = { enabled ->
+                    onSettingsChange { s ->
+                        s.copy(bibleSettings = s.bibleSettings.copy(searchResultsShowMatchOnly = enabled))
+                    }
+                },
+                label = stringResource(Res.string.bible_search_show_match_only),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
             )
         }

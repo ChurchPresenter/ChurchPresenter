@@ -31,6 +31,11 @@ internal fun BibleViewModel.updateSettings(newSettings: AppSettings) {
         return
     }
     applyTranslationOrder()
+    if (previous.bibleSettings.searchTranslationFile != newSettings.bibleSettings.searchTranslationFile &&
+        _isSearchMode.value
+    ) {
+        performSearch()
+    }
 
     // Turning splitting on or off -- or moving the threshold across what is on screen -- re-cuts
     // whatever is already up, from its first page.
@@ -229,6 +234,8 @@ fun BibleViewModel.setInstanceLinkSource(
 internal fun BibleViewModel.loadBibles() {
     loadChapterJob?.cancel()
     loadChapterJob = null
+    // A module kept for the search box may be the one that changed on disk; read it again when next searched.
+    searchOnlyTranslations.clear()
     val previousBookId = _primaryBible.value?.getBookId(_selectedBookIndex.value)
     viewModelScope.launch {
         _isLoading.value = true

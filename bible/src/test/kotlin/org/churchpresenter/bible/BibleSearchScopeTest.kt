@@ -43,6 +43,18 @@ class BibleSearchScopeTest {
     }
 
     @Test
+    fun `a result carries its verse's numbers and the text it matched without the reference`() {
+        val hit = bible().searchBible(allWords = false, searchExp = Regex("shepherd")).single()
+
+        assertEquals(19, hit.bookId)
+        assertEquals(23, hit.chapterNumber)
+        assertEquals(1, hit.verseNumber)
+        assertEquals("The LORD is my shepherd; I shall not want.", hit.matchedText)
+        assertEquals("", hit.matchedIn, "a search lists its own module's verses")
+        assertEquals("", hit.matchedReference)
+    }
+
+    @Test
     fun `scoping to a book drops matches from every other book`() {
         val god = Regex("God", RegexOption.IGNORE_CASE)
         val everywhere = bible().searchBible(allWords = false, searchExp = god)

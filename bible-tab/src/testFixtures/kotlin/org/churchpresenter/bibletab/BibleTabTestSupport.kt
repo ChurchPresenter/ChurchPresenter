@@ -150,6 +150,12 @@ fun bibleTab(
      * accident. The content does not matter to those tests, so it defaults to the shared fixture.
      */
     extraModules: List<String> = emptyList(),
+    /**
+     * Further modules written into the folder with their own text, by file name. Unlike
+     * [extraModules] each says something different, so a search can tell them apart -- what
+     * Search in is tested with.
+     */
+    modules: Map<String, String> = emptyMap(),
     settings: (AppSettings) -> AppSettings = { it },
     /**
      * Passed to the tab as its [STTManager] when non-null.
@@ -242,6 +248,7 @@ fun bibleTab(
         SpbFixture.spbFile(dir, content = content)
         secondContent?.let { SpbFixture.spbFile(dir, name = SECOND_MODULE, content = it) }
         extraModules.forEach { SpbFixture.spbFile(dir, name = it, content = content) }
+        modules.forEach { (name, text) -> SpbFixture.spbFile(dir, name = name, content = text) }
         val initialSettings = settings(
             AppSettings(
                 keyboardShortcutSettings = KeyboardShortcutSettings(focusSearchOnTabOpen = focusSearchOnOpen),
