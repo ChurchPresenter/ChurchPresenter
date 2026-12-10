@@ -102,7 +102,9 @@ internal data class WebVerseLabel(val reference: String, val localText: String?)
 @Stable
 internal class WebSearchState {
     var source by mutableStateOf(WebSearchSource.VERSES)
-    var kind by mutableStateOf(WebSearchKind.TOPIC)
+
+    // Words first: a half-remembered wording is what an operator most often has to hand.
+    var kind by mutableStateOf(WebSearchKind.QUOTE)
     var query by mutableStateOf("")
     var results by mutableStateOf<List<WebVerse>>(emptyList())
     var searchedFor by mutableStateOf<String?>(null)

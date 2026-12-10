@@ -98,4 +98,22 @@ class WebVerseSearchTest {
         assertEquals("${WebVerseSearcher.OPENBIBLE_TOPICS}/fear", asked)
         assertEquals(2, verses.size)
     }
+
+    @Test
+    fun `google is searched for bible verses and bible gateway for the words alone`() {
+        assertEquals(
+            "https://www.google.com/search?q=bible+verse+hope+%26+peace",
+            WebSearchSource.GOOGLE.browserUrl(" hope & peace "),
+        )
+        assertEquals(
+            "https://www.biblegateway.com/quicksearch/?quicksearch=faith+hope+love",
+            WebSearchSource.BIBLE_GATEWAY.browserUrl("faith hope love"),
+        )
+    }
+
+    @Test
+    fun `nothing opens in the browser for the verse list or a blank search`() {
+        assertEquals(null, WebSearchSource.VERSES.browserUrl("hope"))
+        assertEquals(null, WebSearchSource.GOOGLE.browserUrl("   "))
+    }
 }

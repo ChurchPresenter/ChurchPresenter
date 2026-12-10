@@ -2,6 +2,7 @@
 
 package org.churchpresenter.converter.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -128,4 +129,28 @@ class BibleConverterTabTest {
             assertTrue(isShowing(Strings.sameAsInput))
         }
     }
+
+    @Test
+    fun `inside the app a Bible is written to the app's Bibles folder unless another is chosen`() =
+        withTempDir("bible-tab-library") { dir ->
+            val bible = zefania(File(dir, "in"), "web.xml")
+            val library = File(dir, "Bibles").apply { mkdirs() }
+            val pickers = FakePickers(files = listOf(bible))
+            runComposeUiTest {
+                setConverterContent(pickers) {
+                    CompositionLocalProvider(LocalBibleLibraryDirectory provides library.absolutePath) {
+                        BibleConverterTab()
+                    }
+                }
+                assertTrue(isShowing(library.absolutePath), "the library is the destination before any file is chosen")
+                assertTrue(isShowing(Strings.bibleStepOutput))
+
+                click(Strings.selectXmlFiles)
+                click(Strings.preview)
+                awaitShowing(Strings.previewLabel)
+                click(Strings.convertNFiles(1))
+                awaitShowing(Strings.doneConverted(1, 0))
+                assertTrue(File(library, "web.spb").isFile)
+            }
+        }
 }
