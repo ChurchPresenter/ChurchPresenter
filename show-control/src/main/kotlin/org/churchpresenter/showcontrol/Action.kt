@@ -294,6 +294,19 @@ sealed interface Action {
     @SerialName("previous")
     data object PreviousItem : Action
 
+    /**
+     * Steps on: the next section, picture or slide of the song, pictures or deck on air, and -- at its
+     * end, or for anything else -- goes live with the next schedule row.
+     */
+    @Serializable
+    @SerialName("advance")
+    data object Advance : Action
+
+    /** Steps back: the previous section, picture or slide, then the previous schedule row, entered at its last step. */
+    @Serializable
+    @SerialName("retreat")
+    data object Retreat : Action
+
     /** Shows the main window's [tab], named as the app's tabs are (`BIBLE`, `SONGS`). */
     @Serializable
     @SerialName("tab")

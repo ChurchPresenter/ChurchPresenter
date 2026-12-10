@@ -50,6 +50,10 @@ data class LiveOutputCallbacks(
     val onRowActions: (ScheduleItem, List<Action>) -> Unit = { _, _ -> },
     /** Runs a macro from the Macros panel or a key. */
     val onRunMacro: (Macro) -> Unit = {},
+    /** Steps what is on air, or goes to the schedule's next row ([forward]) or previous one: the key's call. */
+    val onAdvance: (forward: Boolean) -> Unit = {},
+    /** The step found the song, pictures or deck at its end: the schedule's next row goes live, or the previous one. */
+    val onAdvancePastEnd: (forward: Boolean) -> Unit = {},
     /** The MIDI and OSC ports, for the dialog that sets them up and learns triggers. */
     val controlHub: ControlHub? = null,
     /** The macro running, the one asking, Stop and the Macro Builder -- for the Macros deck. */

@@ -205,6 +205,8 @@ fun songsTab(
     tabVisit: MutableState<Int> = mutableStateOf(0),
     /** What show-control steps ask of the tab; none unless a test sends some. */
     commands: Flow<SongCommand>? = null,
+    /** Told, with the direction, when a step through the schedule finds the song at its end. */
+    onAdvancePastEnd: (forward: Boolean) -> Unit = {},
     block: ComposeUiTest.(vm: SongsViewModel, reports: TabReports) -> Unit,
 ) {
     val dir = Files.createTempDirectory("cp-songs-tab").toFile()
@@ -288,6 +290,7 @@ fun songsTab(
                             selectedSongItemVersion = scheduleSelectionVersion.value,
                             selectedSongItemAction = scheduleAction.value,
                             commands = commands,
+                            onAdvancePastEnd = onAdvancePastEnd,
                         )
                        }
                       }

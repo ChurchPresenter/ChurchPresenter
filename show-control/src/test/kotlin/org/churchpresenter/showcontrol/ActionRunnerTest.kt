@@ -69,6 +69,7 @@ class ActionRunnerTest {
             note("next")
         }
         override suspend fun previous() = note("previous")
+        override suspend fun advance(forward: Boolean) = note("advance:$forward")
         override suspend fun selectTab(tab: String) = note("tab:$tab")
         override suspend fun bibleOrder(translations: List<String>) =
             note("bibleOrder:${translations.joinToString(",")}")
@@ -386,6 +387,13 @@ class ActionRunnerTest {
 
         assertEquals(listOf("next@0", "previous@0"), host.calls)
         assertEquals(listOf<Action>(prop, Action.LowerThird("gone")), host.errors.map { it.first })
+    }
+
+    @Test
+    fun `advance and retreat step the host forward and back`() = runTest {
+        val host = recorder()
+        ActionRunner(host, this).perform(listOf(Action.Advance, Action.Retreat))
+        assertEquals(listOf("advance:true@0", "advance:false@0"), host.calls)
     }
 
     @Test

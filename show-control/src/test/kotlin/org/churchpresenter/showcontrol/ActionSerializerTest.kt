@@ -42,6 +42,8 @@ class ActionSerializerTest {
         Action.CompanionPress("conn1", 4, "LEFT_SIDEBAR"),
         Action.NextItem,
         Action.PreviousItem,
+        Action.Advance,
+        Action.Retreat,
         Action.SelectTab("SONGS"),
         Action.BibleOrder(listOf("kjv.spb", "rst.spb")),
         Action.CycleBible(forward = false),
@@ -151,7 +153,8 @@ class ActionSerializerTest {
             .map { it.jsonObject.getValue("type").jsonPrimitive.content }.toSet()
         val pinned = setOf(
             "set", "preview", "take", "clear", "clearAll", "clearGroup", "holdScreen", "message", "prop", "lowerThird",
-            "timer", "media", "obsScene", "atemKey", "atemMacro", "companion", "next", "previous", "wait", "macro",
+            "timer", "media", "obsScene", "atemKey", "atemMacro", "companion", "next", "advance", "retreat",
+            "previous", "wait", "macro",
             "tab", "bibleOrder", "bibleCycle", "bibleSwap", "bibleSearch", "passage",
             "song", "songSearch", "songSection", "songTitle", "songLanguageOrder", "songLanguageCycle", "songbook",
             "pictures", "showPictures", "picture", "pictureStep", "slideshowPlay", "slideshowPause", "slideshowToggle",

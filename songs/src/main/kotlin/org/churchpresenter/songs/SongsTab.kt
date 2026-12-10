@@ -84,6 +84,8 @@ fun SongsTab(
     dialogDismissSignal: Int = 0,
     /** What show-control steps ask of the tab, carried out as they arrive. */
     commands: Flow<SongCommand>? = null,
+    /** Told, with the direction, when a step through the schedule finds the song at its end. */
+    onAdvancePastEnd: (forward: Boolean) -> Unit = {},
 ) {
     // Edit Song Dialog state (pure UI state — fine to keep here)
     val dialogs = rememberSongDialogRequests()
@@ -140,7 +142,7 @@ fun SongsTab(
         ScheduleSelection(selectedSongItem, selectedSongItemVersion, selectedSongItemAction, selectedSongItemSource),
         dialogDismissSignal,
     )
-    LaunchedEffect(commands) { commands?.collect { controller.run(it) } }
+    LaunchedEffect(commands) { commands?.collect { controller.run(it, onAdvancePastEnd) } }
     controller.SongsTabPanes(modifier)
     controller.SongEditorDialogs()
     controller.DeleteSongDialog()

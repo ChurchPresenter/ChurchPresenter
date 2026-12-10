@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import org.churchpresenter.app.churchpresenter.remote.SlideshowSettings
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
@@ -28,6 +29,7 @@ internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
             if (command.forward) picturesViewModel.nextImage() else picturesViewModel.previousImage()
             picturesViewModel.syncWithPresenter(presenterManager.slidesOutput)
         }
+        is SlideCommand.Advance -> advanceSlides(command.forward)
         is SlideCommand.Slideshow -> when {
             command.play != false && !picturesViewModel.isPlaying -> playSlideshow()
             command.play != true && picturesViewModel.isPlaying -> picturesViewModel.togglePlayPause()
@@ -62,6 +64,42 @@ internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
         }
     }
 }
+
+/**
+ * Steps the pictures or the deck that is on air one on or back; at its end the schedule goes on instead.
+ * The end is where the step does not move on, or wraps round -- a looping folder or deck would otherwise
+ * keep the operator in it for good -- and a wrap is put back where it was.
+ */
+private suspend fun MainDesktopScope.advanceSlides(forward: Boolean) {
+    when {
+        presenterManager.isLive(Presenting.PICTURES) -> {
+            val before = picturesViewModel.selectedImageIndex
+            if (forward) picturesViewModel.nextImage() else picturesViewModel.previousImage()
+            val after = picturesViewModel.selectedImageIndex
+            if (steppedOn(before, after, forward)) {
+                picturesViewModel.syncWithPresenter(presenterManager.slidesOutput)
+            } else {
+                picturesViewModel.selectedImageIndex = before
+                live.onAdvancePastEnd(forward)
+            }
+        }
+        presenterManager.isLive(Presenting.PRESENTATION) -> {
+            val before = presentationViewModel.selectedSlideIndex
+            if (forward) presentationViewModel.nextSlide() else presentationViewModel.previousSlide()
+            if (steppedOn(before, presentationViewModel.selectedSlideIndex, forward)) {
+                pushCurrentSlideIfLive()
+            } else {
+                presentationViewModel.selectSlide(before)
+                live.onAdvancePastEnd(forward)
+            }
+        }
+        else -> live.onAdvancePastEnd(forward)
+    }
+}
+
+/** Whether a step from [before] to [after] went the way asked: on for [forward], back otherwise. */
+private fun steppedOn(before: Int, after: Int, forward: Boolean): Boolean =
+    if (forward) after > before else after < before
 
 /** Sets what [settings] names on the Pictures tab, and saves it, as the tab's own controls do. */
 private fun MainDesktopScope.applySlideshowSettings(settings: SlideshowSettings) {

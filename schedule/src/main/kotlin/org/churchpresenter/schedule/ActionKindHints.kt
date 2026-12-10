@@ -29,8 +29,10 @@ import org.churchpresenter.strings.generated.resources.action_hint_hold_screen
 import org.churchpresenter.strings.generated.resources.action_hint_go_live
 import org.churchpresenter.strings.generated.resources.action_hint_preview
 import org.churchpresenter.strings.generated.resources.action_hint_take
+import org.churchpresenter.strings.generated.resources.action_hint_advance
 import org.churchpresenter.strings.generated.resources.action_hint_next
 import org.churchpresenter.strings.generated.resources.action_hint_previous
+import org.churchpresenter.strings.generated.resources.action_hint_retreat
 import org.churchpresenter.strings.generated.resources.action_hint_select_tab
 import org.churchpresenter.strings.generated.resources.action_hint_bible_order
 import org.churchpresenter.strings.generated.resources.action_hint_next_bible
@@ -199,6 +201,8 @@ val ActionKind.hint: StringResource
         ActionKind.TAKE -> Res.string.action_hint_take
         ActionKind.NEXT -> Res.string.action_hint_next
         ActionKind.PREVIOUS -> Res.string.action_hint_previous
+        ActionKind.ADVANCE -> Res.string.action_hint_advance
+        ActionKind.RETREAT -> Res.string.action_hint_retreat
         ActionKind.SELECT_TAB -> Res.string.action_hint_select_tab
         ActionKind.BIBLE_ORDER -> Res.string.action_hint_bible_order
         ActionKind.NEXT_BIBLE -> Res.string.action_hint_next_bible

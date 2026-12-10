@@ -51,6 +51,60 @@ class SongsTabCommandsTest {
         }
 
     @Test
+    fun `an advance steps through the song, then hands over to the schedule at either end`() {
+        val pastEnd = mutableListOf<Boolean>()
+        songsTab(
+            songs = listOf(twoSections),
+            songSettings = verseMode(),
+            commands = commands,
+            onAdvancePastEnd = { pastEnd += it },
+        ) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.Advance(forward = true))
+            waitForIdle()
+            assertEquals(1, reports.sectionIndex)
+            assertTrue(pastEnd.isEmpty(), "a section was left to step to")
+            commands.tryEmit(SongCommand.Advance(forward = true))
+            waitForIdle()
+            assertEquals(listOf(true), pastEnd, "the last section is the end of the song")
+            commands.tryEmit(SongCommand.Advance(forward = false))
+            waitForIdle()
+            assertEquals(0, reports.sectionIndex)
+            commands.tryEmit(SongCommand.Advance(forward = false))
+            waitForIdle()
+            assertEquals(listOf(true, false), pastEnd, "the first section is the start of the song")
+        }
+    }
+
+    @Test
+    fun `an advance leaves the title slide for the first section and steps back onto it`() {
+        val pastEnd = mutableListOf<Boolean>()
+        songsTab(
+            songs = listOf(twoSections),
+            songSettings = verseMode().copy(titleSlideEnabled = true),
+            commands = commands,
+            onAdvancePastEnd = { pastEnd += it },
+        ) { vm, reports ->
+            vm.selectSong(0)
+            waitForIdle()
+            commands.tryEmit(SongCommand.TitleSlide)
+            waitForIdle()
+            assertEquals(Constants.SECTION_TYPE_TITLE_SLIDE, reports.selectedSection?.type)
+            commands.tryEmit(SongCommand.Advance(forward = true))
+            waitForIdle()
+            assertEquals(0, reports.sectionIndex, "off the title slide onto the first section")
+            commands.tryEmit(SongCommand.Advance(forward = false))
+            waitForIdle()
+            assertEquals(Constants.SECTION_TYPE_TITLE_SLIDE, reports.selectedSection?.type)
+            assertTrue(pastEnd.isEmpty(), "the title slide is a step of the song")
+            commands.tryEmit(SongCommand.Advance(forward = false))
+            waitForIdle()
+            assertEquals(listOf(false), pastEnd, "back from the title slide leaves the song")
+        }
+    }
+
+    @Test
     fun `the title step puts the selected song's title slide up, and does nothing without one`() {
         songsTab(
             songs = listOf(twoSections),
@@ -153,6 +207,8 @@ class SongsTabCommandsTest {
         val pushes = reports.allSections.size
         listOf(
             SongCommand.Section(forward = true),
+            SongCommand.Advance(forward = true),
+            SongCommand.Advance(forward = false),
             SongCommand.TitleSlide,
             SongCommand.GoTo("Verse 1"),
             SongCommand.Line(forward = true),

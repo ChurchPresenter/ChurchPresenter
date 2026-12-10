@@ -287,6 +287,14 @@ internal class AppShowHost(
         outlets.currentRowId()?.let { outlets.rows().previousContentRow(it) }?.let { step(it) }
     }
 
+    override suspend fun advance(forward: Boolean) = when {
+        presenterManager.isLive(Presenting.LYRICS) -> outlets.songCommand(SongCommand.Advance(forward))
+        presenterManager.isLive(Presenting.PICTURES) || presenterManager.isLive(Presenting.PRESENTATION) ->
+            outlets.slideCommand(SlideCommand.Advance(forward))
+        forward -> next()
+        else -> previous()
+    }
+
     /** Puts [row] on air as a step through the schedule: with its own actions, unlike `set`. */
     private suspend fun step(row: ScheduleItem) {
         outlets.goLive(row, 1)

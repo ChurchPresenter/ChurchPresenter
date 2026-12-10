@@ -46,6 +46,8 @@ class ShortcutActionDefaultsTest {
                 ShortcutAction.SAVE_SCHEDULE_AS,
                 ShortcutAction.TAKE,
                 ShortcutAction.HOLD_ALL_SCREENS,
+                ShortcutAction.SCHEDULE_STEP_NEXT,
+                ShortcutAction.SCHEDULE_STEP_PREVIOUS,
                 ShortcutAction.RELEASE_ALL_SCREENS,
                 ShortcutAction.QUICK_BACKGROUND_10,
             ) + CLEAR_GROUP_ACTIONS,

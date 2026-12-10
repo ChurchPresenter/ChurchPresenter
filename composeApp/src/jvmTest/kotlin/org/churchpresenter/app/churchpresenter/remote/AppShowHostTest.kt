@@ -53,6 +53,8 @@ class AppShowHostTest {
             currentRowId = { current },
             goLive = { item, plays -> done += "live:${item.id}x$plays" },
             rowActions = { item, depth -> done += "actions:${item.id}@$depth" },
+            songCommand = { done += "song:$it" },
+            slideCommand = { done += "slide:$it" },
             toPreview = { done += "preview:${it.id}" },
             media = { done += "media:$it" },
             obsScene = { done += "obs:$it" },
@@ -189,6 +191,30 @@ class AppShowHostTest {
         assertEquals(listOf("media:PLAY", "obs:Wide"), done)
         assertEquals(2, atemBlocks.size)
         assertEquals("No Companion surface for conn2", refused(Action.CompanionPress("conn2", 3)))
+    }
+
+    @Test
+    fun `advance steps the song, pictures or deck on air, and anything else goes by the schedule`() {
+        pm.setPresentingMode(Presenting.LYRICS)
+        run(Action.Advance)
+        run(Action.Retreat)
+        pm.setPresentingMode(Presenting.PICTURES)
+        run(Action.Advance)
+        pm.setPresentingMode(Presenting.PRESENTATION)
+        run(Action.Retreat)
+        pm.setPresentingMode(Presenting.BIBLE)
+        current = "s1"
+        run(Action.Advance)
+        current = "s2"
+        run(Action.Retreat)
+        assertEquals(
+            listOf(
+                "song:Advance(forward=true)", "song:Advance(forward=false)",
+                "slide:Advance(forward=true)", "slide:Advance(forward=false)",
+                "live:s2x1", "actions:s2@0", "live:s1x1", "actions:s1@0",
+            ),
+            done,
+        )
     }
 
     @Test

@@ -40,6 +40,8 @@ object ActionSerializer : KSerializer<Action> {
         Action.AtemMacro::class to Action.AtemMacro.serializer(),
         Action.CompanionPress::class to Action.CompanionPress.serializer(),
         Action.NextItem::class to Action.NextItem.serializer(),
+        Action.Advance::class to Action.Advance.serializer(),
+        Action.Retreat::class to Action.Retreat.serializer(),
         Action.SelectTab::class to Action.SelectTab.serializer(),
         Action.BibleOrder::class to Action.BibleOrder.serializer(),
         Action.CycleBible::class to Action.CycleBible.serializer(),

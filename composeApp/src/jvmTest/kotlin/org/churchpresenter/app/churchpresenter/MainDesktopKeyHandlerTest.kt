@@ -144,6 +144,22 @@ class MainDesktopKeyHandlerTest {
     }
 
     @Test
+    fun `the step keys go on and back through the schedule once bound, and do nothing before`() {
+        val steps = mutableListOf<Boolean>()
+        val actions = MainDesktopKeyActions(advance = { steps += it })
+        assertFalse(handleMainDesktopKey(keyDown(Key.Insert), context(actions)))
+        val settings = KeyboardShortcutSettings(
+            overrides = mapOf(
+                ShortcutAction.SCHEDULE_STEP_NEXT.name to listOf(KeyChord.of(Key.Insert)),
+                ShortcutAction.SCHEDULE_STEP_PREVIOUS.name to listOf(KeyChord.of(Key.MoveHome)),
+            ),
+        ).let { AppSettings(keyboardShortcutSettings = it) }
+        assertTrue(handleMainDesktopKey(keyDown(Key.Insert), context(actions, settings = settings)))
+        assertTrue(handleMainDesktopKey(keyDown(Key.MoveHome), context(actions, settings = settings)))
+        assertEquals(listOf(true, false), steps)
+    }
+
+    @Test
     fun `a macro key is swallowed in dev mode and out of it`() {
         val settings = bound(ShortcutAction.MACRO_1, Key.Insert)
         assertTrue(handleMainDesktopKey(keyDown(Key.Insert), context(devMode = false, settings = settings)))
