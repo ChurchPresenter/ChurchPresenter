@@ -94,7 +94,7 @@ internal fun LibraryHeader(state: SongLibraryState, io: CoroutineDispatcher, onN
                 onQueryChange = { state.view = state.view.copy(query = it) },
                 placeholder = stringResource(Res.string.search_placeholder),
                 clearContentDescription = stringResource(Res.string.clear_search),
-                modifier = Modifier.width(236.dp),
+                modifier = Modifier.width(236.dp).height(LibraryMetrics.toolbarControl),
                 compact = true,
             )
             SongBookFilter(state, onNewBook)
