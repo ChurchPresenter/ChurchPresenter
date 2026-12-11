@@ -262,6 +262,32 @@ jobs:
           done
           exit 1
 
+      - name: Resolve every module's test dependencies (retried)
+        # Only this job saves the Gradle cache and the module shards only read it, so a test dependency
+        # the app's own tests do not use (ui-test-junit4 in :calendar) is missing from it, and eight
+        # shards then fetch it from Maven Central at once and draw a 429. Resolving every module's test
+        # classpath here puts it in the cache they restore.
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/resolve-test-deps.init.gradle.kts" <<'EOF'
+          allprojects {
+              tasks.register("resolveTestDependencies") {
+                  doLast {
+                      configurations
+                          .filter { it.isCanBeResolved && it.name.contains("test", ignoreCase = true) }
+                          .forEach { runCatching { it.resolve() } }
+                  }
+              }
+          }
+          EOF
+          for attempt in 1 2 3; do
+            ./gradlew -I "$RUNNER_TEMP/resolve-test-deps.init.gradle.kts" resolveTestDependencies --continue && exit 0
+            echo "A dependency did not download (attempt $attempt of 3); trying again in $((attempt * 60))s..."
+            ./gradlew --stop || true
+            sleep $((attempt * 60))
+          done
+          exit 0
+
       - name: App unit tests
         id: unit_tests
         # Tighter than the job's own deadline so a hang here is attributed to this step and the
