@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">Karibu ChurchPresenter</string>
     <string name="setup_step1_body">Mwongozo huu mfupi utakusaidia kuweka tafsiri za Biblia na vitabu vya nyimbo ili uanze kuonyesha mara moja.</string>
     <string name="setup_step2_title">Ongeza tafsiri za Biblia</string>
-    <string name="setup_step2_subtitle">Andaa faili zako za Biblia ili kuonyesha mistari</string>
-    <string name="setup_step2_step1">1. Fungua Mipangilio kwa kitufe cha ⚙ kwenye upau wa vitendea kazi</string>
-    <string name="setup_step2_step2">2. Nenda kwenye kichupo cha Mfumo</string>
-    <string name="setup_step2_step5">5. Bofya "Pakua Biblia…" kisha sakinisha tafsiri unazohitaji</string>
-    <string name="setup_step2_download_hint">Tafsiri zaidi ya 1,500 katika lugha zaidi ya 1,000 zinapatikana kutoka eBible.org na hifadhi ya Zefania. Kila moja huonyesha hakimiliki yake kabla ya kusakinisha.</string>
-    <string name="setup_step2_tip">Tayari una faili za Biblia? Elekeza folda kwao badala yake nazo zitasomwa kiotomatiki.</string>
-    <string name="setup_step2_tip2">Una Biblia katika muundo mwingine? Kibadilishaji cha Nyimbo na Biblia (Msaada → Kibadilishaji cha Nyimbo na Biblia) kinaweza kuibadilisha.</string>
     <string name="setup_step3_title">Ongeza vitabu vya nyimbo</string>
-    <string name="setup_step3_subtitle">Elekeza programu kwenye folda ya mkusanyiko wako wa nyimbo</string>
-    <string name="setup_step3_step3">3. Bofya "Vinjari…" kando ya Folda ya kuhifadhi nyimbo</string>
-    <string name="setup_step3_step4">4. Chagua folda yenye faili zako za nyimbo</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Inahitajika kucheza video na sauti kwenye slaidi</string>
     <string name="setup_step5_vlc_ok">VLC imesakinishwa na iko tayari</string>
-    <string name="setup_step5_vlc_missing">VLC haikupatikana kwenye mfumo huu</string>
-    <string name="setup_step5_vlc_wrong_arch">Muundo usio sahihi wa VLC umesakinishwa</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Muundo wa kichakataji chako ni tofauti na VLC iliyosakinishwa. Pakua toleo sahihi hapa chini.</string>
-    <string name="setup_step5_vlc_load_failed">VLC ilipatikana lakini haikuweza kupakiwa</string>
     <string name="setup_step5_vlc_load_failed_detail">Usakinishaji wa VLC ulipatikana, lakini haukuweza kupakiwa ipasavyo. Jaribu kusakinisha VLC upya (kwenye Windows, sakinisha pia Microsoft Visual C++ Redistributable), kisha ukague tena hapa chini.</string>
     <string name="setup_step5_download">Pakua VLC</string>
     <string name="setup_step5_download_silicon">Pakua VLC (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">Kila kichupo — Nyimbo, Biblia, Slaidi, Midia, Turubai — hutuma maudhui kwenye dirisha lilelile la makadirio. Fonti, mandharinyuma na mpangilio hudhibitiwa na mipangilio ya kila kichupo.</string>
     <string name="setup_proj_tip2">Unaweza kufungua na kufunga dirisha la makadirio wakati wowote kutoka menyu ya Onyesha au kwa njia ya mkato ya kibodi.</string>
     <string name="setup_proj_lang_note">Kwa chaguo-msingi, skrini moja huonyesha maudhui yote — Nyimbo na Biblia pamoja. Ukiongeza skrini ya pili, tumia menyu za lugha ya wimbo na Biblia kwa kila skrini kugawa wimbo wa lugha mbili kwenye skrini mbili, au kuonyesha tafsiri nyingine ya Biblia kwenye skrini ya pembeni.</string>
-    <string name="setup_step4_title">Kila kitu kiko tayari!</string>
-    <string name="setup_step4_body">Unaweza kuongeza maudhui zaidi au kubadilisha mipangilio wakati wowote kwa kubofya kitufe cha ⚙ Mipangilio kwenye upau wa vitendea kazi.</string>
-    <string name="setup_step4_hint">Mwongozo huu unapatikana wakati wowote kutoka Msaada → Kuanza.</string>
     <string name="schedule_open_failed_title">Imeshindikana kufungua ratiba</string>
     <string name="schedule_open_not_a_schedule">%1$s si ratiba ya ChurchPresenter, kwa hivyo hakuna kilichofunguliwa na ratiba yako haijabadilika. Ikiwa ilitoka kwenye upakuaji au barua pepe, hakikisha umehifadhi faili ya .cps yenyewe na si ukurasa ulioiunganisha.</string>
     <string name="schedule_open_unreadable">%1$s haikuweza kusomwa, kwa hivyo hakuna kilichofunguliwa na ratiba yako haijabadilika. Hakikisha faili bado ipo na una ruhusa ya kuifungua.</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">Onyesha folda ya nyimbo — maneno, kodi na lugha za pili huja pamoja.</string>
     <string name="setup_welcome_projection_title">Kila skrini imeshughulikiwa</string>
     <string name="setup_welcome_projection_body">Projekta kuu, utepe wa chini na kifuatiliaji cha jukwaani, kila kimoja na mwonekano wake.</string>
-    <string name="setup_bible_choose_folder">Bofya «Vinjari...» kando ya folda ya Biblia na uchague folda ya kuhifadhi faili zako za Biblia.</string>
-    <string name="setup_bible_pick_translations">Nenda kwenye kichupo cha Biblia na uchague tafsiri zako — ya kwanza ndiyo kuu.</string>
-    <string name="setup_songs_format_note">Folda ya maktaba ya nyimbo husoma faili za .song. Nyimbo zilizohifadhiwa katika muundo mwingine lazima zibadilishwe kwanza.</string>
-    <string name="setup_songs_converter_body">Unatoka SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm au SoftProjector? Kibadilishaji cha Nyimbo na Biblia kilichojengwa ndani husoma vyote — pia maneno kutoka PDF, Word, PowerPoint na Keynote — na kuandika faili za .song ambazo folda hii inahitaji.</string>
-    <string name="setup_songs_samples_note">Bado huna nyimbo? «Ongeza nyimbo za mfano» kwenye kichupo cha Mfumo hujaza folda kwa seti inayofanya kazi.</string>
     <string name="setup_proj_rows_note">Kila skrini iliyounganishwa hupata safu yake hapa chini. Idadi ya madirisha ya uwasilishaji hutokana na unachopanga hapo, hivyo hakuna cha kuweka kwa mkono.</string>
     <string name="setup_proj_assign_note">Kwa kila skrini chagua kifaa cha kuonyesha na hali ya kuonyesha, kisha tumia «Matokeo ya maudhui» kuamua kitakachoonekana hapo. «Andika juu ya mitindo» huipa skrini hiyo mwonekano wake.</string>
     <string name="setup_media_why_title">Kwa nini VLC?</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">Tafsiri za Biblia</string>
     <string name="setup_summary_bible_value">%1$d zimesakinishwa</string>
     <string name="setup_summary_songs_value">Vitabu %1$d · nyimbo %2$d</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Imeunganishwa</string>
+    <string name="setup_folder_linked_count">Imeunganishwa · %1$s</string>
+    <string name="setup_open_converter">Fungua kibadilishaji</string>
+    <string name="setup_path_storage">Mipangilio › Mfumo › Hifadhi</string>
+    <string name="setup_path_bible">Mipangilio › Biblia</string>
+    <string name="setup_bible_subtitle">Chagua mahali Biblia zinapohifadhiwa, kisha pakua zile unazohitaji.</string>
+    <string name="setup_bible_folder">Folda ya Biblia</string>
+    <string name="setup_bible_have_files">Tayari una faili za Biblia? Chagua folda zilimo.</string>
+    <string name="setup_bible_download_body">Zaidi ya tafsiri 1,500 katika lugha zaidi ya 1,000 kutoka eBible.org na hifadhi ya Zefania. Kila moja inaonyesha hakimiliki yake kabla ya kuisakinisha.</string>
+    <string name="setup_bible_other_format_title">Biblia katika muundo mwingine?</string>
+    <string name="setup_bible_other_format_body">Kibadilishaji cha Nyimbo na Biblia huigeuza kuwa faili ambayo ChurchPresenter inaweza kusoma.</string>
+    <string name="setup_bible_later">Baadaye: %1$s kwa folda, %2$s kuchagua tafsiri kuu.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter husoma vitabu vya nyimbo kutoka folda ya faili za .song.</string>
+    <string name="setup_songs_folder">Folda ya nyimbo</string>
+    <string name="setup_songs_book_count">Vitabu %1$d</string>
+    <string name="setup_songs_no_songs">Bado huna nyimbo? Ongeza nyimbo za mfano ili ujaribu.</string>
+    <string name="setup_songs_other_app_title">Unatoka kwenye programu nyingine?</string>
+    <string name="setup_songs_other_app_body">Kibadilishaji cha Nyimbo na Biblia huingiza kutoka programu hizi, pamoja na maneno ya nyimbo kutoka PDF, Word, PowerPoint na Keynote, na huunda faili za .song.</string>
+    <string name="setup_songs_later">Baadaye: %1$s, mstari wa Nyimbo.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video na sauti</string>
+    <string name="setup_media_ready_body">Video na sauti katika slaidi zako zitacheza. Hakuna la kufanya hapa.</string>
+    <string name="setup_media_missing_title">VLC haijasakinishwa</string>
+    <string name="setup_media_missing_body">Pakua VLC, isakinishe, kisha chagua Kagua tena. Unaweza pia kuruka hatua hii na kuiongeza baadaye.</string>
+    <string name="setup_media_wrong_arch_title">VLC hii ni ya kichakataji tofauti</string>
+    <string name="setup_media_failed_title">VLC haikupakiwa</string>
+    <string name="setup_media_pick_mac">Una Mac ya aina gani?</string>
+    <string name="setup_media_get_vlc">Pata VLC</string>
+    <string name="setup_media_right_version">Pata toleo sahihi</string>
+    <string name="setup_media_reinstall">Sakinisha VLC upya</string>
+    <string name="setup_media_recheck_hint">Umeisakinisha? Kagua tena bila kuanzisha upya.</string>
+    <string name="setup_media_missing_status">VLC haikupatikana</string>
+    <string name="setup_media_wrong_arch_status">Toleo lisilo sahihi la VLC</string>
+    <string name="setup_media_failed_status">VLC imeshindwa kupakiwa</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Uko tayari</string>
+    <string name="setup_ready_subtitle">Hiki ndicho kilicho tayari. Unaweza kuongeza zaidi wakati wowote.</string>
+    <string name="setup_ready_add">Ongeza</string>
+    <string name="setup_ready_find_again">Mahali pa kuipata</string>
+    <string name="setup_ready_settings">Mipangilio</string>
+    <string name="setup_ready_settings_where">Kitufe cha Mipangilio kwenye upau wa zana</string>
+    <string name="setup_ready_guide">Mwongozo huu</string>
+    <string name="setup_ready_guide_where">Msaada › Kuanza</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Kiolezo</string>
     <string name="profile_bg_lottie_picker_elsewhere">Huwekwa kwenye ukanda wa Lower third, hapa chini.</string>

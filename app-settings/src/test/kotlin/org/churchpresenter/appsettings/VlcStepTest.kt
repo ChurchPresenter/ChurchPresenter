@@ -16,6 +16,7 @@ import javax.swing.SwingUtilities
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * The setup wizard's VLC step: what its status card says for each detection outcome, and what its
@@ -30,9 +31,9 @@ class VlcStepTest {
 
     private object Label {
         const val OK = "VLC is installed and ready"
-        const val MISSING = "VLC was not found on this system"
-        const val WRONG_ARCH = "Wrong VLC architecture installed"
-        const val LOAD_FAILED = "VLC was found but failed to load"
+        const val MISSING = "VLC isn’t installed"
+        const val WRONG_ARCH = "This VLC is for a different processor"
+        const val LOAD_FAILED = "VLC didn’t load"
         const val WRONG_ARCH_DETAIL =
             "Your CPU architecture differs from the installed VLC. Download the correct build below."
         const val LOAD_FAILED_DETAIL = "A VLC installation was detected, but it could not be loaded correctly."
@@ -41,6 +42,9 @@ class VlcStepTest {
         const val DOWNLOAD_INTEL = "Download VLC (Intel)"
         const val RECHECK = "Recheck"
         const val LINUX_TIP = "On Linux, install VLC via your package manager"
+        const val PICK_MAC = "Which Mac do you have?"
+        const val RIGHT_VERSION = "Get the right version"
+        const val REINSTALL = "Reinstall VLC"
         const val COPY_LINK = "Copy link"
     }
 
@@ -130,11 +134,45 @@ class VlcStepTest {
         // Nothing is clicked, so the real browser and clipboard defaults are built but never used.
         setContent { MaterialTheme { VlcStep() } }
         waitForIdle()
-        onNodeWithText("VLC Media Player").assertIsDisplayed()
+        onNodeWithText("Video and sound").assertIsDisplayed()
         val shown = listOf(Label.OK, Label.MISSING, Label.WRONG_ARCH, Label.LOAD_FAILED)
             .count { onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty() }
         assertEquals(1, shown, "exactly one status line, whatever this machine has")
     }
+
+    @Test
+    fun `a missing VLC on a Mac offers both builds, this Mac's first`() =
+        vlcStep(initial = missing(), osName = "mac os x", arch = "aarch64") { _ ->
+            onNodeWithText(Label.PICK_MAC).assertIsDisplayed()
+            onNodeWithText(Label.DOWNLOAD_SILICON).assertIsDisplayed()
+            onNodeWithText(Label.DOWNLOAD_INTEL).assertIsDisplayed()
+            val silicon = onNodeWithText(Label.DOWNLOAD_SILICON).fetchSemanticsNode().boundsInRoot.left
+            val intel = onNodeWithText(Label.DOWNLOAD_INTEL).fetchSemanticsNode().boundsInRoot.left
+            assertTrue(silicon < intel, "this Mac's build comes first")
+        }
+
+    @Test
+    fun `a wrong build on a Mac offers only the right one`() =
+        vlcStep(initial = wrongArch(), osName = "mac os x", arch = "aarch64") { _ ->
+            onNodeWithText(Label.RIGHT_VERSION).assertIsDisplayed()
+            onNodeWithText(Label.DOWNLOAD_SILICON).assertIsDisplayed()
+            onNodeWithText(Label.DOWNLOAD_INTEL).assertDoesNotExist()
+        }
+
+    @Test
+    fun `a load failure asks for a reinstall`() =
+        vlcStep(initial = loadFailed(), osName = "windows 11", arch = "amd64") { _ ->
+            onNodeWithText(Label.REINSTALL).assertIsDisplayed()
+            onNodeWithText(Label.DOWNLOAD).assertIsDisplayed()
+        }
+
+    @Test
+    fun `the other Mac build opens the same download page`() =
+        vlcStep(initial = missing(), osName = "mac os x", arch = "x86_64") { captured ->
+            onNodeWithText(Label.DOWNLOAD_SILICON).performClick()
+            waitForIdle()
+            assertEquals("https://www.videolan.org/vlc/download-macosx.html", captured.openedUrl)
+        }
 
     @Test
     fun `Intel Mac offers the intel build`() =

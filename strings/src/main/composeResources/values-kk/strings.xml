@@ -1622,23 +1622,10 @@
     <string name="setup_step1_title">ChurchPresenter-ге қош келдіңіз</string>
     <string name="setup_step1_body">Бұл қысқа нұсқаулық сізге Библия аудармаларын және жырнамаларды орнатуға көмектеседі, сонда сіз дереу ұсынуды бастай аласыз.</string>
     <string name="setup_step2_title">Библия аудармаларын қосыңыз</string>
-    <string name="setup_step2_subtitle">Өлеңдерді көрсету үшін Библия файлдарын орнатыңыз</string>
-    <string name="setup_step2_step1">1. Саймандар тақтасындағы ⚙ түймесін пайдаланып Параметрлерді ашыңыз</string>
-    <string name="setup_step2_step2">2. Жүйе қойындысына өтіңіз</string>
-    <string name="setup_step2_step5">5. Библия қойындысына өтіп, Негізгі Библияны таңдаңыз</string>
-    <string name="setup_step2_tip">Тіліңіздегі Библия XML файлын Интернеттен іздеңіз.</string>
-    <string name="setup_step2_tip2">Киелі кітабыңыз басқа форматта ма? Әндер мен Киелі кітап түрлендіргіші (Анықтама → Әндер мен Киелі кітап түрлендіргіші) оны түрлендіре алады.</string>
     <string name="setup_step3_title">Жырнамалар қосыңыз</string>
-    <string name="setup_step3_subtitle">Қолданбаны ән кітапханасы қалтасына бағыттаңыз</string>
-    <string name="setup_step3_step3">3. Әндер сақтау каталогының жанындағы "Шолу…" түймесін басыңыз</string>
-    <string name="setup_step3_step4">4. Ән файлдары бар қалтаны таңдаңыз</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Слайдтардағы бейне мен дыбысты ойнату үшін қажет</string>
     <string name="setup_step5_vlc_ok">VLC орнатылған және дайын</string>
-    <string name="setup_step5_vlc_missing">VLC осы жүйеде табылмады</string>
-    <string name="setup_step5_vlc_wrong_arch">VLC-тің қате архитектурасы орнатылған</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Процессор архитектурасы орнатылған VLC-тен ерекшеленеді. Төменде дұрыс нұсқаны жүктеп алыңыз.</string>
-    <string name="setup_step5_vlc_load_failed">VLC табылды, бірақ жүктелмеді</string>
     <string name="setup_step5_vlc_load_failed_detail">VLC орнатылғаны анықталды, бірақ ол дұрыс жүктелмеді. VLC бағдарламасын қайта орнатып көріңіз (Windows жүйесінде Microsoft Visual C++ Redistributable де орнатыңыз), содан кейін төменде қайта тексеріңіз.</string>
     <string name="setup_step5_download_silicon">VLC жүктеп алу (Apple Silicon)</string>
     <string name="setup_step5_download_intel">VLC жүктеп алу (Intel)</string>
@@ -1653,9 +1640,6 @@
     <string name="setup_proj_tip">Әрбір қойынды — Әндер, Киелі кітап, Слайдтар, Медиа, Кенеп — мазмұнды бір проекция терезесіне жібереді. Қойынды параметрлері қаріптерді, фондарды және орналасуды басқарады.</string>
     <string name="setup_proj_tip2">Проекция терезесін кез келген уақытта Көру мәзірінен немесе пернелер тіркесімімен ашып-жаба аласыз.</string>
     <string name="setup_proj_lang_note">Әдепкі бойынша, бір экран барлық мазмұнды — Әндер мен Киелі кітапты бірге — көрсетеді. Егер екінші экран қоссаңыз, екітілді әнді екі экранға бөлу немесе бүйір дисплейде басқа аударманы көрсету үшін Әндер мен Киелі кітаптың тіл ашылмалы тізімдерін пайдаланыңыз.</string>
-    <string name="setup_step4_title">Бәрі дайын!</string>
-    <string name="setup_step4_body">Саймандар тақтасындағы ⚙ Параметрлер түймесін басу арқылы кез келген уақытта мазмұн қосуға немесе параметрлерді реттеуге болады.</string>
-    <string name="setup_step4_hint">Бұл нұсқаулық кез келген уақытта Анықтама → Бастау арқылы қол жетімді.</string>
     <string name="schedule_open_failed_title">Бағдарламаны ашу мүмкін болмады</string>
     <string name="schedule_open_not_a_schedule">%1$s ChurchPresenter бағдарламасы емес, сондықтан ештеңе ашылмады және бағдарламаңыз өзгермеді. Егер ол жүктеп алудан немесе электрондық поштадан келсе, сілтеме берілген бетті емес, .cps файлдың өзін сақтағаныңызды тексеріңіз.</string>
     <string name="schedule_open_unreadable">%1$s оқылмады, сондықтан ештеңе ашылмады және бағдарламаңыз өзгермеді. Файлдың әлі орнында екенін және оны ашуға рұқсатыңыз бар екенін тексеріңіз.</string>
@@ -1979,7 +1963,6 @@
     <string name="projection_simulate_outputs">Шығыстарды имитациялау</string>
     <string name="max_media_upload_label">Медиафайлдың макс. өлшемі (МБ)</string>
     <string name="max_media_upload_description">Осы өлшемнен үлкен медиафайлдар қабылданбайды. Әдепкі %1$d МБ (шамамен 5 минуттық HD бейне) — қойылымдар мен кері санаққа жеткілікті, толықметражды фильмдерге емес.</string>
-    <string name="setup_step2_download_hint">eBible.org және Zefania мұрағатынан 1 000-нан астам тілде 1 500-ден астам аударма қолжетімді. Әрқайсысы орнатылмас бұрын авторлық құқығын көрсетеді.</string>
     <string name="bible_stt_detected_version_tooltip">Сөйлеуші оқып тұрған сияқты аударма, қалтаңыздағы барлық Киелі кітаппен салыстырылған. Тек ақпарат үшін — көрсетілген аят мәтіні бәрібір өз Киелі кітабыңыздан алынады.</string>
     <string name="bible_stt_flag_needs_live">Аят эфирде болғанда қолжетімді — бұл жалауша экрандағы үзіндіні сипаттайды</string>
     <string name="instance_link_reconnect_delay">Қайта қосылудың ең аз кідірісі</string>
@@ -2386,11 +2369,6 @@
     <string name="setup_welcome_songs_body">Әндер қалтасын көрсетіңіз — мәтіндер, аккордтар және екінші тілдер өздігінен қосылады.</string>
     <string name="setup_welcome_projection_title">Әр экран қамтылған</string>
     <string name="setup_welcome_projection_body">Негізгі проектор, төменгі жолақ және сахна мониторы — әрқайсысының өз көрінісі бар.</string>
-    <string name="setup_bible_choose_folder">Киелі кітап қалтасының жанындағы «Шолу...» түймесін басып, файлдарды сақтайтын қалтаны таңдаңыз.</string>
-    <string name="setup_bible_pick_translations">«Киелі кітап» қойындысына өтіп, аудармаларды таңдаңыз — біріншісі негізгі болып саналады.</string>
-    <string name="setup_songs_format_note">Ән кітапханасының қалтасы .song файлдарын оқиды. Басқа пішімде сақталған әндерді алдымен түрлендіру керек.</string>
-    <string name="setup_songs_converter_body">SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm немесе SoftProjector бағдарламасынан көшіп жатырсыз ба? Кірістірілген Әндер мен Киелі кітап түрлендіргіші олардың барлығын оқиды — сондай-ақ PDF, Word, PowerPoint және Keynote ішіндегі ән мәтіндерін — және осы қалта күтетін .song файлдарын жазады.</string>
-    <string name="setup_songs_samples_note">Әндер әлі жоқ па? «Жүйе» қойындысындағы «Ән үлгілерін қосу» түймесі қалтаны жұмыс жиынымен толтырады.</string>
     <string name="setup_proj_rows_note">Қосылған әр экран төменде өз жолын алады. Көрсету терезелерінің саны сол жерде тағайындағаныңыздан шығады, сондықтан қолмен орнатудың қажеті жоқ.</string>
     <string name="setup_proj_assign_note">Әр экран үшін дисплей мен көрсету режимін таңдап, содан кейін «Мазмұн шығысы» арқылы онда не көрсетілетінін белгілеңіз. «Стильдерді қайта анықтау» сол экранға өз көрінісін береді.</string>
     <string name="setup_media_why_title">VLC не үшін қажет?</string>
@@ -2399,6 +2377,53 @@
     <string name="setup_summary_bible">Киелі кітап аудармалары</string>
     <string name="setup_summary_bible_value">%1$d орнатылған</string>
     <string name="setup_summary_songs_value">%1$d жинақ · %2$d ән</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Байланыстырылды</string>
+    <string name="setup_folder_linked_count">Байланыстырылды · %1$s</string>
+    <string name="setup_open_converter">Түрлендіргішті ашу</string>
+    <string name="setup_path_storage">Параметрлер › Жүйелік › Сақтау орны</string>
+    <string name="setup_path_bible">Параметрлер › Киелі Кітап</string>
+    <string name="setup_bible_subtitle">Киелі Кітаптар сақталатын орынды таңдаңыз, содан кейін қажеттілерін жүктеп алыңыз.</string>
+    <string name="setup_bible_folder">Киелі Кітап қалтасы</string>
+    <string name="setup_bible_have_files">Киелі Кітап файлдары бар ма? Олар орналасқан қалтаны таңдаңыз.</string>
+    <string name="setup_bible_download_body">eBible.org және Zefania мұрағатынан 1 000-нан астам тілде 1 500-ден астам аударма. Әрқайсысы орнатпас бұрын авторлық құқығын көрсетеді.</string>
+    <string name="setup_bible_other_format_title">Киелі Кітап басқа пішімде ме?</string>
+    <string name="setup_bible_other_format_body">Әндер мен Киелі кітап түрлендіргіші оны ChurchPresenter оқи алатын файлға айналдырады.</string>
+    <string name="setup_bible_later">Кейінірек: қалта үшін %1$s, негізгі аударманы таңдау үшін %2$s.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter ән кітаптарын .song файлдары бар қалтадан оқиды.</string>
+    <string name="setup_songs_folder">Әнұрандар қалтасы</string>
+    <string name="setup_songs_book_count">%1$d кітап</string>
+    <string name="setup_songs_no_songs">Әлі әндер жоқ па? Байқап көру үшін үлгілерді қосыңыз.</string>
+    <string name="setup_songs_other_app_title">Басқа қолданбадан көшіп жатырсыз ба?</string>
+    <string name="setup_songs_other_app_body">Әндер мен Киелі кітап түрлендіргіші осы қолданбалардан, сондай-ақ PDF, Word, PowerPoint және Keynote файлдарындағы ән мәтіндерін импорттап, .song файлдарын жазады.</string>
+    <string name="setup_songs_later">Кейінірек: %1$s, «Әнұрандар» жолы.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Бейне және дыбыс</string>
+    <string name="setup_media_ready_body">Слайдтардағы бейне мен аудио ойнатылады. Мұнда ештеңе істеудің қажеті жоқ.</string>
+    <string name="setup_media_missing_title">VLC орнатылмаған</string>
+    <string name="setup_media_missing_body">VLC жүктеп алып, орнатыңыз, содан кейін «Қайта тексеру» таңдаңыз. Сондай-ақ бұл қадамды өткізіп, кейін қосуға болады.</string>
+    <string name="setup_media_wrong_arch_title">Бұл VLC басқа процессорға арналған</string>
+    <string name="setup_media_failed_title">VLC жүктелмеді</string>
+    <string name="setup_media_pick_mac">Сізде қандай Mac бар?</string>
+    <string name="setup_media_get_vlc">VLC алу</string>
+    <string name="setup_media_right_version">Дұрыс нұсқаны алу</string>
+    <string name="setup_media_reinstall">VLC қайта орнату</string>
+    <string name="setup_media_recheck_hint">Орнаттыңыз ба? Қайта іске қоспай-ақ қайта тексеріңіз.</string>
+    <string name="setup_media_missing_status">VLC табылмады</string>
+    <string name="setup_media_wrong_arch_status">VLC нұсқасы қате</string>
+    <string name="setup_media_failed_status">VLC жүктелмеді</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Бәрі дайын</string>
+    <string name="setup_ready_subtitle">Міне, не дайын. Кез келген уақытта тағы қосуға болады.</string>
+    <string name="setup_ready_add">Қосу</string>
+    <string name="setup_ready_find_again">Қайдан табуға болады</string>
+    <string name="setup_ready_settings">Параметрлер</string>
+    <string name="setup_ready_settings_where">Құралдар тақтасындағы Параметрлер түймесі</string>
+    <string name="setup_ready_guide">Осы нұсқаулық</string>
+    <string name="setup_ready_guide_where">Анықтама › Бастау</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Үлгі</string>
     <string name="profile_bg_lottie_picker_elsewhere">Төменде, «Төменгі үштен бір жолағы» бөлімінде орнатылады.</string>

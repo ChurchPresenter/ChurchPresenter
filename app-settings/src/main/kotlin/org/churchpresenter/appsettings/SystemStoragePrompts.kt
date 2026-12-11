@@ -20,10 +20,23 @@ internal class SongSamplePrompts(
     private val overwriteMessage: String,
     private val samplesTitle: String,
     private val copiedFormat: String,
+    /**
+     * Whether the overwrite question floats over every window. The setup wizard stays on top of
+     * the app, and a modal question that opens behind it blocks every click with nothing to answer.
+     */
+    private val onTop: Boolean = false,
 ) {
     fun confirmOverwrite(directory: String): Boolean {
         val samplesDir = java.io.File(directory, SONG_SAMPLES_FOLDER)
         if (!samplesDir.exists()) return true
+        if (onTop) {
+            val pane = JOptionPane(overwriteMessage, JOptionPane.WARNING_MESSAGE, JOptionPane.YES_NO_OPTION)
+            val dialog = pane.createDialog(activeWindow(), folderExistsTitle)
+            dialog.isAlwaysOnTop = true
+            dialog.isVisible = true
+            dialog.dispose()
+            return pane.value == JOptionPane.YES_OPTION
+        }
         return JOptionPane.showConfirmDialog(
             null, overwriteMessage, folderExistsTitle, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE,
         ) == JOptionPane.YES_OPTION
@@ -37,11 +50,12 @@ internal class SongSamplePrompts(
 }
 
 @Composable
-internal fun songSamplePrompts() = SongSamplePrompts(
+internal fun songSamplePrompts(onTop: Boolean = false) = SongSamplePrompts(
     folderExistsTitle = stringResource(Res.string.folder_already_exists),
     overwriteMessage = stringResource(Res.string.song_samples_overwrite_confirm),
     samplesTitle = stringResource(Res.string.song_samples),
     copiedFormat = stringResource(Res.string.song_samples_copied),
+    onTop = onTop,
 )
 
 /** The same, for a `.sps` conversion. */

@@ -475,6 +475,17 @@ private fun AppRootState.FirstRunDialogs() {
                 showConverterWindow = true
                 converterRaise++
             },
+            onOpenBibleConverter = {
+                UsageEvents.record(UsageEvent.SETUP_WIZARD_OPENED_CONVERTER)
+                converterInitialTab = ConverterTab.BIBLES
+                converterInitialSource = null
+                showConverterWindow = true
+                converterRaise++
+            },
+            onSettingsChange = { update ->
+                appSettings = update(appSettings)
+                settingsManager.saveSettings(appSettings)
+            },
             onDismiss = {
                 UsageEvents.record(UsageEvent.SETUP_WIZARD_SKIPPED)
                 closeSetupWizard()

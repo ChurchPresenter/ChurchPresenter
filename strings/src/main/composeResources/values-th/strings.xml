@@ -1859,24 +1859,10 @@
     <string name="setup_step1_title">ยินดีต้อนรับสู่ ChurchPresenter</string>
     <string name="setup_step1_body">คู่มือสั้นๆ นี้จะช่วยคุณตั้งค่าฉบับแปลพระคัมภีร์และหนังสือเพลง เพื่อให้เริ่มแสดงได้ทันที</string>
     <string name="setup_step2_title">เพิ่มฉบับแปลพระคัมภีร์</string>
-    <string name="setup_step2_subtitle">เตรียมไฟล์พระคัมภีร์เพื่อแสดงข้อพระคัมภีร์</string>
-    <string name="setup_step2_step1">1. เปิดการตั้งค่าด้วยปุ่ม ⚙ บนแถบเครื่องมือ</string>
-    <string name="setup_step2_step2">2. ไปที่แท็บ "ระบบ"</string>
-    <string name="setup_step2_step5">5. คลิก "ดาวน์โหลดพระคัมภีร์…" แล้วติดตั้งฉบับแปลที่ต้องการ</string>
-    <string name="setup_step2_download_hint">มีฉบับแปลกว่า 1,500 ฉบับในกว่า 1,000 ภาษาจาก eBible.org และคลัง Zefania แต่ละฉบับจะแสดงลิขสิทธิ์ของตนก่อนติดตั้ง</string>
-    <string name="setup_step2_tip">มีไฟล์พระคัมภีร์อยู่แล้วใช่ไหม ชี้โฟลเดอร์ไปที่ไฟล์เหล่านั้น แล้วโปรแกรมจะอ่านให้อัตโนมัติ</string>
-    <string name="setup_step2_tip2">มีพระคัมภีร์ในรูปแบบอื่นใช่ไหม ตัวแปลงเพลงและพระคัมภีร์ (ช่วยเหลือ → ตัวแปลงเพลงและพระคัมภีร์) แปลงให้ได้</string>
     <string name="setup_step3_title">เพิ่มหนังสือเพลง</string>
-    <string name="setup_step3_subtitle">ชี้โปรแกรมไปที่โฟลเดอร์คลังเพลงของคุณ</string>
-    <string name="setup_step3_step3">3. คลิก "เรียกดู…" ข้าง "โฟลเดอร์เก็บเพลง"</string>
-    <string name="setup_step3_step4">4. เลือกโฟลเดอร์ที่มีไฟล์เพลงของคุณ</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">จำเป็นสำหรับการเล่นวิดีโอและเสียงในสไลด์</string>
     <string name="setup_step5_vlc_ok">ติดตั้ง VLC แล้วและพร้อมใช้งาน</string>
-    <string name="setup_step5_vlc_missing">ไม่พบ VLC บนระบบนี้</string>
-    <string name="setup_step5_vlc_wrong_arch">ติดตั้ง VLC ผิดสถาปัตยกรรม</string>
     <string name="setup_step5_vlc_wrong_arch_detail">สถาปัตยกรรมซีพียูของคุณต่างจาก VLC ที่ติดตั้งไว้ ดาวน์โหลดรุ่นที่ถูกต้องด้านล่าง</string>
-    <string name="setup_step5_vlc_load_failed">พบ VLC แต่โหลดไม่ได้</string>
     <string name="setup_step5_vlc_load_failed_detail">ตรวจพบการติดตั้ง VLC แต่โหลดไม่ถูกต้อง ลองติดตั้ง VLC ใหม่ (บน Windows ให้ติดตั้ง Microsoft Visual C++ Redistributable ด้วย) แล้วตรวจสอบอีกครั้งด้านล่าง</string>
     <string name="setup_step5_download">ดาวน์โหลด VLC</string>
     <string name="setup_step5_download_silicon">ดาวน์โหลด VLC (Apple Silicon)</string>
@@ -1891,9 +1877,6 @@
     <string name="setup_proj_tip">ทุกแท็บ — เพลง พระคัมภีร์ สไลด์ สื่อ ผืนผ้าใบ — ส่งเนื้อหาไปยังหน้าต่างฉายภาพเดียวกัน ส่วนแบบอักษร พื้นหลัง และการจัดวางควบคุมด้วยการตั้งค่าของแต่ละแท็บ</string>
     <string name="setup_proj_tip2">คุณเปิดและปิดหน้าต่างฉายภาพได้ทุกเมื่อจากเมนู "มุมมอง" หรือด้วยแป้นลัด</string>
     <string name="setup_proj_lang_note">ตามค่าเริ่มต้น จอเดียวจะแสดงเนื้อหาทั้งหมด — เพลงและพระคัมภีร์รวมกัน หากเพิ่มจอที่สอง ให้ใช้เมนูภาษาของเพลงและพระคัมภีร์ในแต่ละจอ เพื่อแยกเพลงสองภาษาไปคนละจอ หรือแสดงฉบับแปลอื่นบนจอด้านข้าง</string>
-    <string name="setup_step4_title">พร้อมแล้ว!</string>
-    <string name="setup_step4_body">คุณเพิ่มเนื้อหาหรือปรับการตั้งค่าได้ทุกเมื่อ โดยคลิกปุ่ม ⚙ "การตั้งค่า" บนแถบเครื่องมือ</string>
-    <string name="setup_step4_hint">คู่มือนี้เปิดได้ทุกเมื่อจาก "ช่วยเหลือ → เริ่มต้นใช้งาน"</string>
     <string name="schedule_open_failed_title">เปิดรายการไม่ได้</string>
     <string name="schedule_open_not_a_schedule">%1$s ไม่ใช่รายการของ ChurchPresenter จึงไม่ได้เปิดอะไรและรายการของคุณไม่เปลี่ยนแปลง ถ้าได้มาจากการดาวน์โหลดหรืออีเมล ตรวจสอบว่าคุณบันทึกไฟล์ .cps จริง ไม่ใช่หน้าเว็บที่ลิงก์ไปหาไฟล์</string>
     <string name="schedule_open_unreadable">อ่าน %1$s ไม่ได้ จึงไม่ได้เปิดอะไรและรายการของคุณไม่เปลี่ยนแปลง ตรวจสอบว่าไฟล์ยังอยู่และคุณมีสิทธิ์เปิดไฟล์นั้น</string>
@@ -2429,11 +2412,6 @@
     <string name="setup_welcome_songs_body">ชี้ไปที่โฟลเดอร์เพลง — เนื้อร้อง คอร์ด และภาษาที่สองมาพร้อมกัน</string>
     <string name="setup_welcome_projection_title">ครอบคลุมทุกจอ</string>
     <string name="setup_welcome_projection_body">โปรเจกเตอร์หลัก แถบล่าง และจอมอนิเตอร์บนเวที แต่ละจอมีรูปลักษณ์ของตัวเอง</string>
-    <string name="setup_bible_choose_folder">คลิก «เรียกดู...» ข้างโฟลเดอร์พระคัมภีร์ แล้วเลือกโฟลเดอร์สำหรับเก็บไฟล์พระคัมภีร์ของคุณ</string>
-    <string name="setup_bible_pick_translations">ไปที่แท็บพระคัมภีร์แล้วเลือกฉบับแปล — ฉบับแรกคือฉบับหลัก</string>
-    <string name="setup_songs_format_note">โฟลเดอร์คลังเพลงอ่านไฟล์ .song เพลงที่บันทึกในรูปแบบอื่นต้องแปลงก่อน</string>
-    <string name="setup_songs_converter_body">ย้ายมาจาก SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm หรือ SoftProjector ใช่ไหม ตัวแปลงเพลงและพระคัมภีร์ในตัวอ่านได้ทั้งหมด — รวมถึงเนื้อร้องจาก PDF, Word, PowerPoint และ Keynote — แล้วเขียนไฟล์ .song ที่โฟลเดอร์นี้ต้องการ</string>
-    <string name="setup_songs_samples_note">ยังไม่มีเพลงใช่ไหม ปุ่ม «เพิ่มเพลงตัวอย่าง» ในแท็บระบบจะเติมโฟลเดอร์ด้วยชุดที่ใช้งานได้</string>
     <string name="setup_proj_rows_note">จอที่เชื่อมต่อแต่ละจอจะได้แถวของตัวเองด้านล่าง จำนวนหน้าต่างนำเสนอเป็นผลจากสิ่งที่คุณกำหนดไว้ตรงนั้น จึงไม่ต้องตั้งค่าเอง</string>
     <string name="setup_proj_assign_note">สำหรับแต่ละจอ ให้เลือกจอแสดงผลและโหมดการแสดงผล แล้วใช้ «เอาต์พุตเนื้อหา» เพื่อกำหนดว่าจะแสดงอะไร «เขียนทับสไตล์» จะให้จอนั้นมีรูปลักษณ์ของตัวเอง</string>
     <string name="setup_media_why_title">ทำไมต้อง VLC?</string>
@@ -2442,6 +2420,53 @@
     <string name="setup_summary_bible">ฉบับแปลพระคัมภีร์</string>
     <string name="setup_summary_bible_value">ติดตั้งแล้ว %1$d</string>
     <string name="setup_summary_songs_value">%1$d เล่ม · %2$d เพลง</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">เชื่อมโยงแล้ว</string>
+    <string name="setup_folder_linked_count">เชื่อมโยงแล้ว · %1$s</string>
+    <string name="setup_open_converter">เปิดตัวแปลง</string>
+    <string name="setup_path_storage">การตั้งค่า › ระบบ › ที่จัดเก็บ</string>
+    <string name="setup_path_bible">การตั้งค่า › พระคัมภีร์</string>
+    <string name="setup_bible_subtitle">เลือกตำแหน่งที่จะเก็บพระคัมภีร์ แล้วดาวน์โหลดฉบับที่คุณต้องการ</string>
+    <string name="setup_bible_folder">โฟลเดอร์พระคัมภีร์</string>
+    <string name="setup_bible_have_files">มีไฟล์พระคัมภีร์อยู่แล้วใช่ไหม? เลือกโฟลเดอร์ที่เก็บไฟล์เหล่านั้น</string>
+    <string name="setup_bible_download_body">มีมากกว่า 1,500 ฉบับแปลในกว่า 1,000 ภาษาจาก eBible.org และคลัง Zefania แต่ละฉบับจะแสดงลิขสิทธิ์ก่อนที่คุณจะติดตั้ง</string>
+    <string name="setup_bible_other_format_title">พระคัมภีร์อยู่ในรูปแบบอื่นใช่ไหม?</string>
+    <string name="setup_bible_other_format_body">ตัวแปลงเพลงและพระคัมภีร์จะแปลงเป็นไฟล์ที่ ChurchPresenter อ่านได้</string>
+    <string name="setup_bible_later">ภายหลัง: %1$s สำหรับโฟลเดอร์ และ %2$s เพื่อเลือกฉบับแปลหลัก</string>
+    <string name="setup_songs_subtitle">ChurchPresenter อ่านหนังสือเพลงจากโฟลเดอร์ที่มีไฟล์ .song</string>
+    <string name="setup_songs_folder">โฟลเดอร์เพลง</string>
+    <string name="setup_songs_book_count">%1$d เล่ม</string>
+    <string name="setup_songs_no_songs">ยังไม่มีเพลงใช่ไหม? เพิ่มเพลงตัวอย่างเพื่อทดลองใช้งาน</string>
+    <string name="setup_songs_other_app_title">ย้ายมาจากแอปอื่นใช่ไหม?</string>
+    <string name="setup_songs_other_app_body">ตัวแปลงเพลงและพระคัมภีร์นำเข้าจากแอปเหล่านี้ รวมถึงเนื้อเพลงจาก PDF, Word, PowerPoint และ Keynote แล้วบันทึกเป็นไฟล์ .song</string>
+    <string name="setup_songs_later">ภายหลัง: %1$s แถว เพลง</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">วิดีโอและเสียง</string>
+    <string name="setup_media_ready_body">วิดีโอและเสียงในสไลด์ของคุณจะเล่นได้ ไม่ต้องทำอะไรที่นี่</string>
+    <string name="setup_media_missing_title">ยังไม่ได้ติดตั้ง VLC</string>
+    <string name="setup_media_missing_body">ดาวน์โหลด VLC แล้วติดตั้ง จากนั้นเลือก ตรวจสอบอีกครั้ง หรือจะข้ามขั้นตอนนี้แล้วเพิ่มภายหลังก็ได้</string>
+    <string name="setup_media_wrong_arch_title">VLC นี้สำหรับโปรเซสเซอร์อีกประเภทหนึ่ง</string>
+    <string name="setup_media_failed_title">โหลด VLC ไม่ได้</string>
+    <string name="setup_media_pick_mac">คุณใช้ Mac แบบใด?</string>
+    <string name="setup_media_get_vlc">รับ VLC</string>
+    <string name="setup_media_right_version">รับเวอร์ชันที่ถูกต้อง</string>
+    <string name="setup_media_reinstall">ติดตั้ง VLC ใหม่</string>
+    <string name="setup_media_recheck_hint">ติดตั้งแล้วใช่ไหม? ตรวจสอบอีกครั้งได้โดยไม่ต้องรีสตาร์ท</string>
+    <string name="setup_media_missing_status">ไม่พบ VLC</string>
+    <string name="setup_media_wrong_arch_status">เวอร์ชัน VLC ไม่ถูกต้อง</string>
+    <string name="setup_media_failed_status">โหลด VLC ล้มเหลว</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">พร้อมใช้งานแล้ว</string>
+    <string name="setup_ready_subtitle">นี่คือสิ่งที่พร้อมแล้ว คุณเพิ่มเติมได้ทุกเมื่อ</string>
+    <string name="setup_ready_add">เพิ่ม</string>
+    <string name="setup_ready_find_again">หาได้อีกครั้งที่</string>
+    <string name="setup_ready_settings">การตั้งค่า</string>
+    <string name="setup_ready_settings_where">ปุ่มการตั้งค่าในแถบเครื่องมือ</string>
+    <string name="setup_ready_guide">คู่มือนี้</string>
+    <string name="setup_ready_guide_where">ช่วยเหลือ › เริ่มต้นใช้งาน</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">เทมเพลต</string>
     <string name="profile_bg_lottie_picker_elsewhere">ตั้งค่าในส่วนแถบล่างด้านล่าง</string>

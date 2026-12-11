@@ -1634,23 +1634,10 @@
     <string name="setup_step1_title">Vítejte v ChurchPresenteru</string>
     <string name="setup_step1_body">Tento průvodce vám pomůže nastavit překlady Bible a zpěvníky, abyste mohli ihned začít prezentovat.</string>
     <string name="setup_step2_title">Přidat překlady Bible</string>
-    <string name="setup_step2_subtitle">Nastavte soubory Bible pro zobrazení veršů</string>
-    <string name="setup_step2_step1">1. Otevřete Nastavení pomocí tlačítka ⚙ v panelu nástrojů</string>
-    <string name="setup_step2_step2">2. Přejděte na záložku Systém</string>
-    <string name="setup_step2_step5">5. Přejděte na záložku Bible a vyberte primární Bibli</string>
-    <string name="setup_step2_tip">Hledejte na internetu XML soubor Bible ve vašem jazyce.</string>
-    <string name="setup_step2_tip2">Máte Bibli v jiném formátu? Převodník písní a Bible (Nápověda → Převodník písní a Bible) ji dokáže převést.</string>
     <string name="setup_step3_title">Přidat zpěvníky</string>
-    <string name="setup_step3_subtitle">Nasměrujte aplikaci na složku s vaší knihovnou písní</string>
-    <string name="setup_step3_step3">3. Klikněte na „Procházet…" vedle Adresáře pro písně</string>
-    <string name="setup_step3_step4">4. Vyberte složku s vašimi soubory písní</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Potřebný pro přehrávání videa a zvuku v snímcích</string>
     <string name="setup_step5_vlc_ok">VLC je nainstalováno a připraveno</string>
-    <string name="setup_step5_vlc_missing">VLC nebylo nalezeno na tomto systému</string>
-    <string name="setup_step5_vlc_wrong_arch">Nainstalována nesprávná architektura VLC</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Architektura vašeho procesoru se liší od nainstalovaného VLC. Stáhněte správnou verzi níže.</string>
-    <string name="setup_step5_vlc_load_failed">VLC nalezeno, ale nepodařilo se jej načíst</string>
     <string name="setup_step5_vlc_load_failed_detail">Byla zjištěna instalace VLC, ale nepodařilo se ji správně načíst. Zkuste VLC přeinstalovat (ve Windows nainstalujte také Microsoft Visual C++ Redistributable) a poté to níže zkontrolujte znovu.</string>
     <string name="setup_step5_download_silicon">Stáhnout VLC (Apple Silicon)</string>
     <string name="setup_step5_download_intel">Stáhnout VLC (Intel)</string>
@@ -1665,9 +1652,6 @@
     <string name="setup_proj_tip">Každá záložka — Písně, Bible, Snímky, Média, Plátno — odesílá obsah do stejného projekčního okna. Nastavení v každé záložce ovládá písma, pozadí a rozvržení.</string>
     <string name="setup_proj_tip2">Projekční okno můžete kdykoli otevřít a zavřít z nabídky Zobrazení nebo pomocí klávesové zkratky.</string>
     <string name="setup_proj_lang_note">Ve výchozím nastavení jedna obrazovka zobrazuje veškerý obsah — Písně a Bibli dohromady. Pokud přidáte druhou obrazovku, použijte rozevírací seznamy jazyka Písní a Bible pro každou obrazovku k rozdělení dvojjazyčné písně na dvě obrazovky nebo k zobrazení jiného překladu Bible na vedlejším displeji.</string>
-    <string name="setup_step4_title">Vše je připraveno!</string>
-    <string name="setup_step4_body">Obsah nebo nastavení můžete kdykoli upravit pomocí tlačítka ⚙ Nastavení v panelu nástrojů.</string>
-    <string name="setup_step4_hint">Tento průvodce je vždy dostupný přes Nápověda → Začínáme.</string>
     <string name="schedule_open_failed_title">Program se nepodařilo otevřít</string>
     <string name="schedule_open_not_a_schedule">%1$s není program ChurchPresenter, takže se nic neotevřelo a váš program je beze změny. Pokud pochází ze stažení nebo e-mailu, zkontrolujte, že jste uložili samotný soubor .cps, a ne stránku, ze které na něj vedl odkaz.</string>
     <string name="schedule_open_unreadable">%1$s nelze přečíst, takže se nic neotevřelo a váš program je beze změny. Zkontrolujte, že soubor stále existuje a že máte oprávnění jej otevřít.</string>
@@ -1990,7 +1974,6 @@
     <string name="projection_simulate_outputs">Simulovat výstupy</string>
     <string name="max_media_upload_label">Max. velikost médií (MB)</string>
     <string name="max_media_upload_description">Mediální soubory větší než toto jsou odmítnuty. Výchozí %1$d MB (přibližně pětiminutový HD klip) — dost na znělky a odpočty, ne na celé filmy.</string>
-    <string name="setup_step2_download_hint">Přes 1 500 překladů ve více než 1 000 jazycích je dostupných z eBible.org a archivu Zefania. U každého se před instalací zobrazí autorská práva.</string>
     <string name="bible_stt_detected_version_tooltip">Překlad, ze kterého řečník podle všeho čte, porovnaný se všemi Biblemi ve vaší složce. Pouze informativní — zobrazený text verše stále pochází z vaší vlastní Bible.</string>
     <string name="bible_stt_flag_needs_live">Dostupné, jakmile je verš živě — tento příznak popisuje pasáž na obrazovce</string>
     <string name="instance_link_reconnect_delay">Minimální prodleva opětovného připojení</string>
@@ -2397,11 +2380,6 @@
     <string name="setup_welcome_songs_body">Ukažte na složku s písněmi — texty, akordy i druhé jazyky se přidají samy.</string>
     <string name="setup_welcome_projection_title">Každá obrazovka pokryta</string>
     <string name="setup_welcome_projection_body">Hlavní projektor, dolní pás a jevištní monitor — každý s vlastním vzhledem.</string>
-    <string name="setup_bible_choose_folder">Klikněte na „Procházet...“ vedle složky Biblí a vyberte složku pro soubory Biblí.</string>
-    <string name="setup_bible_pick_translations">Přejděte na kartu Bible a vyberte překlady — první je hlavní.</string>
-    <string name="setup_songs_format_note">Složka knihovny písní čte soubory .song. Písně uložené v jiném formátu je třeba nejprve převést.</string>
-    <string name="setup_songs_converter_body">Přecházíte ze SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm nebo SoftProjector? Vestavěný převodník písní a Bible čte všechny — i texty z PDF, Wordu, PowerPointu a Keynote — a zapisuje soubory .song, které tato složka očekává.</string>
-    <string name="setup_songs_samples_note">Zatím žádné písně? Tlačítko „Přidat ukázkové písně“ na kartě Systém naplní složku funkční sadou.</string>
     <string name="setup_proj_rows_note">Každá připojená obrazovka dostane níže vlastní řádek. Počet oken prezentace vyplývá z toho, co tam přiřadíte, takže se nenastavuje ručně.</string>
     <string name="setup_proj_assign_note">Pro každou obrazovku vyberte displej a režim zobrazení, poté ve „Výstupech obsahu“ určete, co se na ní objeví. „Přepsat styly“ dá této obrazovce vlastní vzhled.</string>
     <string name="setup_media_why_title">Proč VLC?</string>
@@ -2410,6 +2388,53 @@
     <string name="setup_summary_bible">Překlady Bible</string>
     <string name="setup_summary_bible_value">nainstalováno: %1$d</string>
     <string name="setup_summary_songs_value">%1$d zpěvníků · %2$d písní</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Propojeno</string>
+    <string name="setup_folder_linked_count">Propojeno · %1$s</string>
+    <string name="setup_open_converter">Otevřít převodník</string>
+    <string name="setup_path_storage">Nastavení › Systém › Úložiště</string>
+    <string name="setup_path_bible">Nastavení › Bible</string>
+    <string name="setup_bible_subtitle">Vyberte, kde se mají Bible ukládat, a pak stáhněte ty, které potřebujete.</string>
+    <string name="setup_bible_folder">Složka Biblí</string>
+    <string name="setup_bible_have_files">Už máte soubory Bible? Vyberte složku, ve které jsou.</string>
+    <string name="setup_bible_download_body">Přes 1 500 překladů ve více než 1 000 jazycích z eBible.org a archivu Zefania. U každého se před instalací zobrazí jeho autorská práva.</string>
+    <string name="setup_bible_other_format_title">Bible v jiném formátu?</string>
+    <string name="setup_bible_other_format_body">Převodník písní a Bible ji převede na soubor, který ChurchPresenter umí číst.</string>
+    <string name="setup_bible_later">Později: %1$s pro složku, %2$s pro výběr hlavního překladu.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter čte zpěvníky ze složky se soubory .song.</string>
+    <string name="setup_songs_folder">Složka písní</string>
+    <string name="setup_songs_book_count">Zpěvníky: %1$d</string>
+    <string name="setup_songs_no_songs">Ještě nemáte písně? Přidejte ukázky a vyzkoušejte si to.</string>
+    <string name="setup_songs_other_app_title">Přecházíte z jiné aplikace?</string>
+    <string name="setup_songs_other_app_body">Převodník písní a Bible importuje z těchto aplikací a také texty z PDF, Word, PowerPoint a Keynote a zapisuje soubory .song.</string>
+    <string name="setup_songs_later">Později: %1$s, řádek Písně.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video a zvuk</string>
+    <string name="setup_media_ready_body">Videa a zvuk ve vašich snímcích se budou přehrávat. Tady není co dělat.</string>
+    <string name="setup_media_missing_title">VLC není nainstalováno</string>
+    <string name="setup_media_missing_body">Stáhněte VLC, nainstalujte ho a pak zvolte Znovu zkontrolovat. Tento krok můžete také přeskočit a přidat ho později.</string>
+    <string name="setup_media_wrong_arch_title">Toto VLC je pro jiný procesor</string>
+    <string name="setup_media_failed_title">VLC se nenačetlo</string>
+    <string name="setup_media_pick_mac">Jaký Mac máte?</string>
+    <string name="setup_media_get_vlc">Získat VLC</string>
+    <string name="setup_media_right_version">Získat správnou verzi</string>
+    <string name="setup_media_reinstall">Přeinstalovat VLC</string>
+    <string name="setup_media_recheck_hint">Nainstalováno? Zkontrolujte znovu bez restartu.</string>
+    <string name="setup_media_missing_status">VLC nenalezeno</string>
+    <string name="setup_media_wrong_arch_status">Nesprávná verze VLC</string>
+    <string name="setup_media_failed_status">VLC se nepodařilo načíst</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Vše je připraveno</string>
+    <string name="setup_ready_subtitle">Tohle je připraveno. Další věci můžete přidat kdykoli.</string>
+    <string name="setup_ready_add">Přidat</string>
+    <string name="setup_ready_find_again">Kde to znovu najdete</string>
+    <string name="setup_ready_settings">Nastavení</string>
+    <string name="setup_ready_settings_where">Tlačítko Nastavení na panelu nástrojů</string>
+    <string name="setup_ready_guide">Tento průvodce</string>
+    <string name="setup_ready_guide_where">Nápověda › Začínáme</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Šablona</string>
     <string name="profile_bg_lottie_picker_elsewhere">Nastavuje se níže v Pásu spodní třetiny.</string>

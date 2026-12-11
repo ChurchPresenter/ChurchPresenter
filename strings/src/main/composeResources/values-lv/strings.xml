@@ -1861,24 +1861,10 @@
     <string name="setup_step1_title">Laipni lūdzam ChurchPresenter</string>
     <string name="setup_step1_body">Šī īsā pamācība palīdzēs sagatavot Bībeles tulkojumus un dziesmu grāmatas, lai varētu sākt rādīt uzreiz.</string>
     <string name="setup_step2_title">Pievienojiet Bībeles tulkojumus</string>
-    <string name="setup_step2_subtitle">Sagatavojiet Bībeles failus pantu rādīšanai</string>
-    <string name="setup_step2_step1">1. Atveriet iestatījumus ar ⚙ pogu rīkjoslā</string>
-    <string name="setup_step2_step2">2. Dodieties uz cilni Sistēma</string>
-    <string name="setup_step2_step5">5. Noklikšķiniet “Lejupielādēt Bībeles…” un uzstādiet vajadzīgos tulkojumus</string>
-    <string name="setup_step2_download_hint">No eBible.org un Zefania arhīva pieejami vairāk nekā 1500 tulkojumu vairāk nekā 1000 valodās. Katrs pirms uzstādīšanas parāda savas autortiesības.</string>
-    <string name="setup_step2_tip">Jums jau ir Bībeles faili? Norādiet mapi uz tiem, un tie tiks nolasīti automātiski.</string>
-    <string name="setup_step2_tip2">Jums ir Bībele citā formātā? Dziesmu un Bībeles pārveidotājs (Palīdzība → Dziesmu un Bībeles pārveidotājs) to var pārveidot.</string>
     <string name="setup_step3_title">Pievienojiet dziesmu grāmatas</string>
-    <string name="setup_step3_subtitle">Norādiet lietotnei savu dziesmu krājuma mapi</string>
-    <string name="setup_step3_step3">3. Noklikšķiniet “Pārlūkot…” blakus Dziesmu glabāšanas mapei</string>
-    <string name="setup_step3_step4">4. Izvēlieties mapi ar saviem dziesmu failiem</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Vajadzīgs video un audio atskaņošanai slaidos</string>
     <string name="setup_step5_vlc_ok">VLC ir uzstādīts un gatavs</string>
-    <string name="setup_step5_vlc_missing">Šajā sistēmā VLC netika atrasts</string>
-    <string name="setup_step5_vlc_wrong_arch">Uzstādīta nepareiza VLC arhitektūra</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Jūsu procesora arhitektūra atšķiras no uzstādītā VLC. Lejupielādējiet pareizo versiju zemāk.</string>
-    <string name="setup_step5_vlc_load_failed">VLC tika atrasts, bet to neizdevās ielādēt</string>
     <string name="setup_step5_vlc_load_failed_detail">VLC instalācija tika atrasta, bet to neizdevās pareizi ielādēt. Mēģiniet uzstādīt VLC no jauna (Windows vidē uzstādiet arī Microsoft Visual C++ Redistributable) un tad pārbaudiet vēlreiz zemāk.</string>
     <string name="setup_step5_download">Lejupielādēt VLC</string>
     <string name="setup_step5_download_silicon">Lejupielādēt VLC (Apple Silicon)</string>
@@ -1893,9 +1879,6 @@
     <string name="setup_proj_tip">Visas cilnes — Dziesmas, Bībele, Slaidi, Mediji, Audekls — sūta saturu uz vienu un to pašu projekcijas logu. Fontus, fonus un izkārtojumu nosaka katras cilnes iestatījumi.</string>
     <string name="setup_proj_tip2">Projekcijas logu jebkurā brīdī var atvērt un aizvērt no izvēlnes Skats vai ar tastatūras saīsni.</string>
     <string name="setup_proj_lang_note">Pēc noklusējuma viens ekrāns rāda visu saturu — dziesmas un Bībeli kopā. Ja pievienojat otru ekrānu, ar katra ekrāna dziesmu un Bībeles valodas izvēlnēm varat divvalodu dziesmu sadalīt divos ekrānos vai sānu ekrānā rādīt citu Bībeles tulkojumu.</string>
-    <string name="setup_step4_title">Viss ir gatavs!</string>
-    <string name="setup_step4_body">Saturu varat pievienot vai iestatījumus mainīt jebkurā brīdī, noklikšķinot uz ⚙ Iestatījumi rīkjoslā.</string>
-    <string name="setup_step4_hint">Šī pamācība vienmēr pieejama sadaļā Palīdzība → Darba sākšana.</string>
     <string name="schedule_open_failed_title">Neizdevās atvērt programmu</string>
     <string name="schedule_open_not_a_schedule">%1$s nav ChurchPresenter programma, tāpēc nekas netika atvērts un jūsu programma nav mainīta. Ja tā tika lejupielādēta vai saņemta e-pastā, pārbaudiet, vai saglabājāt pašu .cps failu, nevis lapu, uz kuru tas bija saistīts.</string>
     <string name="schedule_open_unreadable">%1$s nevarēja nolasīt, tāpēc nekas netika atvērts un jūsu programma nav mainīta. Pārbaudiet, vai fails joprojām pastāv un vai jums ir atļauja to atvērt.</string>
@@ -2431,11 +2414,6 @@
     <string name="setup_welcome_songs_body">Norādiet mapi ar dziesmām — vārdi, akordi un otrās valodas nāk līdzi.</string>
     <string name="setup_welcome_projection_title">Katrs ekrāns nosegts</string>
     <string name="setup_welcome_projection_body">Galvenais projektors, apakšējā josla un skatuves monitors, katram savs izskats.</string>
-    <string name="setup_bible_choose_folder">Blakus Bībeļu mapei noklikšķiniet „Pārlūkot...” un izvēlieties mapi savu Bībeles failu glabāšanai.</string>
-    <string name="setup_bible_pick_translations">Atveriet cilni Bībele un izvēlieties tulkojumus — pirmais ir galvenais.</string>
-    <string name="setup_songs_format_note">Dziesmu bibliotēkas mape lasa .song failus. Citā formātā saglabātas dziesmas vispirms jāpārveido.</string>
-    <string name="setup_songs_converter_body">Pārejat no SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm vai SoftProjector? Iebūvētais dziesmu un Bībeles pārveidotājs lasa tos visus — un arī dziesmu vārdus no PDF, Word, PowerPoint un Keynote — un raksta .song failus, kurus šī mape sagaida.</string>
-    <string name="setup_songs_samples_note">Vēl nav dziesmu? Cilnē Sistēma poga „Pievienot dziesmu paraugus” piepilda mapi ar strādājošu kopu.</string>
     <string name="setup_proj_rows_note">Katrs pievienotais ekrāns zemāk iegūst savu rindu. Projekcijas logu skaits izriet no tā, ko tur piešķirat, tāpēc manuāli nekas nav jāiestata.</string>
     <string name="setup_proj_assign_note">Katram ekrānam izvēlieties displeju un attēlošanas režīmu, pēc tam sadaļā „Satura izvadi” norādiet, kas tur parādīsies. „Pārrakstīt stilus” piešķir šim ekrānam savu izskatu.</string>
     <string name="setup_media_why_title">Kāpēc VLC?</string>
@@ -2444,6 +2422,53 @@
     <string name="setup_summary_bible">Bībeles tulkojumi</string>
     <string name="setup_summary_bible_value">%1$d uzstādīti</string>
     <string name="setup_summary_songs_value">%1$d grāmatas · %2$d dziesmas</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Piesaistīta</string>
+    <string name="setup_folder_linked_count">Piesaistīta · %1$s</string>
+    <string name="setup_open_converter">Atvērt pārveidotāju</string>
+    <string name="setup_path_storage">Iestatījumi › Sistēma › Krātuve</string>
+    <string name="setup_path_bible">Iestatījumi › Bībele</string>
+    <string name="setup_bible_subtitle">Izvēlieties, kur glabāt Bībeles, tad lejupielādējiet vajadzīgās.</string>
+    <string name="setup_bible_folder">Bībeļu mape</string>
+    <string name="setup_bible_have_files">Jau ir Bībeles faili? Izvēlieties mapi, kurā tie atrodas.</string>
+    <string name="setup_bible_download_body">Vairāk nekā 1500 tulkojumu vairāk nekā 1000 valodās no eBible.org un Zefania arhīva. Pirms instalēšanas katram tiek parādītas autortiesības.</string>
+    <string name="setup_bible_other_format_title">Bībele citā formātā?</string>
+    <string name="setup_bible_other_format_body">Dziesmu un Bībeles pārveidotājs to pārvērš failā, ko ChurchPresenter var nolasīt.</string>
+    <string name="setup_bible_later">Vēlāk: %1$s – mapei, %2$s – galvenā tulkojuma izvēlei.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter nolasa dziesmu grāmatas no mapes ar .song failiem.</string>
+    <string name="setup_songs_folder">Dziesmu mape</string>
+    <string name="setup_songs_book_count">Grāmatas: %1$d</string>
+    <string name="setup_songs_no_songs">Vēl nav dziesmu? Pievienojiet paraugus, lai izmēģinātu.</string>
+    <string name="setup_songs_other_app_title">Pārejat no citas lietotnes?</string>
+    <string name="setup_songs_other_app_body">Dziesmu un Bībeles pārveidotājs importē no šīm lietotnēm, kā arī dziesmu vārdus no PDF, Word, PowerPoint un Keynote, un saglabā .song failus.</string>
+    <string name="setup_songs_later">Vēlāk: %1$s, rinda „Dziesmas”.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video un skaņa</string>
+    <string name="setup_media_ready_body">Video un audio jūsu slaidos tiks atskaņots. Šeit nekas nav jādara.</string>
+    <string name="setup_media_missing_title">VLC nav instalēts</string>
+    <string name="setup_media_missing_body">Lejupielādējiet VLC, instalējiet to un tad izvēlieties „Pārbaudīt vēlreiz”. Varat arī izlaist šo soli un pievienot to vēlāk.</string>
+    <string name="setup_media_wrong_arch_title">Šis VLC ir paredzēts citam procesoram</string>
+    <string name="setup_media_failed_title">VLC neizdevās ielādēt</string>
+    <string name="setup_media_pick_mac">Kāds jums ir Mac?</string>
+    <string name="setup_media_get_vlc">Iegūt VLC</string>
+    <string name="setup_media_right_version">Iegūt pareizo versiju</string>
+    <string name="setup_media_reinstall">Instalēt VLC no jauna</string>
+    <string name="setup_media_recheck_hint">Instalējāt? Pārbaudiet vēlreiz bez restartēšanas.</string>
+    <string name="setup_media_missing_status">VLC nav atrasts</string>
+    <string name="setup_media_wrong_arch_status">Nepareiza VLC versija</string>
+    <string name="setup_media_failed_status">VLC neizdevās ielādēt</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Viss ir gatavs</string>
+    <string name="setup_ready_subtitle">Lūk, kas ir gatavs. Vairāk varat pievienot jebkurā laikā.</string>
+    <string name="setup_ready_add">Pievienot</string>
+    <string name="setup_ready_find_again">Kur to atrast vēlāk</string>
+    <string name="setup_ready_settings">Iestatījumi</string>
+    <string name="setup_ready_settings_where">Poga „Iestatījumi” rīkjoslā</string>
+    <string name="setup_ready_guide">Šī pamācība</string>
+    <string name="setup_ready_guide_where">Palīdzība › Darba sākšana</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Veidne</string>
     <string name="profile_bg_lottie_picker_elsewhere">Iestatīts zemāk, sadaļā Apakšjoslas josla.</string>

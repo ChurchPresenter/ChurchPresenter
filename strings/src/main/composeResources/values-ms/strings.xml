@@ -1859,24 +1859,10 @@
     <string name="setup_step1_title">Selamat Datang ke ChurchPresenter</string>
     <string name="setup_step1_body">Panduan pantas ini akan membantu anda menyiapkan terjemahan Alkitab dan buku lagu supaya anda boleh mula memapar dengan segera.</string>
     <string name="setup_step2_title">Tambah Terjemahan Alkitab</string>
-    <string name="setup_step2_subtitle">Siapkan fail Alkitab anda untuk paparan ayat</string>
-    <string name="setup_step2_step1">1. Buka Tetapan menggunakan butang ⚙ pada bar alat</string>
-    <string name="setup_step2_step2">2. Pergi ke tab Sistem</string>
-    <string name="setup_step2_step5">5. Klik "Muat Turun Alkitab…" dan pasang terjemahan yang anda perlukan</string>
-    <string name="setup_step2_download_hint">Lebih 1,500 terjemahan dalam lebih 1,000 bahasa tersedia daripada eBible.org dan arkib Zefania. Setiap satu menunjukkan hak ciptanya sebelum anda memasangnya.</string>
-    <string name="setup_step2_tip">Sudah ada fail Alkitab? Halakan folder itu kepadanya dan ia akan dikesan secara automatik.</string>
-    <string name="setup_step2_tip2">Ada Alkitab dalam format lain? Penukar Lagu dan Alkitab (Bantuan → Penukar Lagu dan Alkitab) boleh menukarnya.</string>
     <string name="setup_step3_title">Tambah Buku Lagu</string>
-    <string name="setup_step3_subtitle">Halakan aplikasi ke folder pustaka lagu anda</string>
-    <string name="setup_step3_step3">3. Klik "Semak Lalu…" di sebelah Direktori Simpanan Lagu</string>
-    <string name="setup_step3_step4">4. Pilih folder yang mengandungi fail lagu anda</string>
-    <string name="setup_step5_title">Pemain Media VLC</string>
     <string name="setup_step5_subtitle">Diperlukan untuk memainkan video dan audio dalam slaid</string>
     <string name="setup_step5_vlc_ok">VLC telah dipasang dan sedia digunakan</string>
-    <string name="setup_step5_vlc_missing">VLC tidak ditemui pada sistem ini</string>
-    <string name="setup_step5_vlc_wrong_arch">Seni bina VLC yang dipasang tidak betul</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Seni bina CPU anda berbeza daripada VLC yang dipasang. Muat turun binaan yang betul di bawah.</string>
-    <string name="setup_step5_vlc_load_failed">VLC ditemui tetapi gagal dimuatkan</string>
     <string name="setup_step5_vlc_load_failed_detail">Pemasangan VLC dikesan, tetapi ia tidak dapat dimuatkan dengan betul. Cuba pasang semula VLC (pada Windows, pasang juga Microsoft Visual C++ Redistributable), kemudian periksa semula di bawah.</string>
     <string name="setup_step5_download">Muat Turun VLC</string>
     <string name="setup_step5_download_silicon">Muat Turun VLC (Apple Silicon)</string>
@@ -1891,9 +1877,6 @@
     <string name="setup_proj_tip">Setiap tab — Lagu, Alkitab, Slaid, Media, Kanvas — menghantar kandungan ke tetingkap projeksi yang sama. Tetapan bagi setiap tab mengawal fon, latar belakang dan susun atur.</string>
     <string name="setup_proj_tip2">Anda boleh membuka dan menutup tetingkap projeksi pada bila-bila masa daripada menu Papar atau dengan pintasan papan kekunci.</string>
     <string name="setup_proj_lang_note">Secara lalai, satu skrin menunjukkan semua kandungan — Lagu dan Alkitab sekali. Jika anda menambah skrin kedua, guna senarai juntai bawah bahasa Lagu dan Alkitab bagi setiap skrin untuk membahagikan lagu dwibahasa antara dua skrin, atau menunjukkan terjemahan Alkitab yang berbeza pada paparan sisi.</string>
-    <string name="setup_step4_title">Semuanya Siap!</string>
-    <string name="setup_step4_body">Anda sentiasa boleh menambah kandungan atau melaraskan tetapan kemudian dengan mengklik butang ⚙ Tetapan pada bar alat.</string>
-    <string name="setup_step4_hint">Panduan ini tersedia pada bila-bila masa daripada Bantuan → Mula Menggunakan.</string>
     <string name="schedule_open_failed_title">Tidak dapat membuka jadual</string>
     <string name="schedule_open_not_a_schedule">%1$s bukan jadual ChurchPresenter, jadi tiada apa-apa dibuka dan jadual anda tidak berubah. Jika ia datang daripada muat turun atau e-mel, pastikan anda menyimpan fail .cps itu sendiri dan bukan halaman yang memautkannya.</string>
     <string name="schedule_open_unreadable">%1$s tidak dapat dibaca, jadi tiada apa-apa dibuka dan jadual anda tidak berubah. Pastikan fail itu masih ada dan anda mempunyai kebenaran untuk membukanya.</string>
@@ -2429,11 +2412,6 @@
     <string name="setup_welcome_songs_body">Tunjukkan folder berisi lagu — lirik, kord dan bahasa kedua datang sekali.</string>
     <string name="setup_welcome_projection_title">Setiap skrin dilindungi</string>
     <string name="setup_welcome_projection_body">Projektor utama, bar bawah dan monitor pentas, masing-masing dengan penampilannya sendiri.</string>
-    <string name="setup_bible_choose_folder">Klik «Semak imbas...» di sebelah folder Alkitab dan pilih folder untuk menyimpan fail Alkitab anda.</string>
-    <string name="setup_bible_pick_translations">Pergi ke tab Alkitab dan pilih terjemahan anda — yang pertama ialah yang utama.</string>
-    <string name="setup_songs_format_note">Folder pustaka lagu membaca fail .song. Lagu yang disimpan dalam format lain perlu ditukar terlebih dahulu.</string>
-    <string name="setup_songs_converter_body">Berpindah daripada SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm atau SoftProjector? Penukar Lagu dan Alkitab terbina dalam membaca kesemuanya — juga lirik daripada PDF, Word, PowerPoint dan Keynote — lalu menulis fail .song yang diperlukan folder ini.</string>
-    <string name="setup_songs_samples_note">Belum ada lagu? «Tambah lagu contoh» pada tab Sistem akan mengisi folder dengan satu set yang boleh digunakan.</string>
     <string name="setup_proj_rows_note">Setiap skrin yang disambungkan mendapat barisnya sendiri di bawah. Bilangan tetingkap persembahan berpunca daripada apa yang anda tetapkan di situ, jadi tiada apa yang perlu ditetapkan secara manual.</string>
     <string name="setup_proj_assign_note">Bagi setiap skrin pilih paparan dan mod paparan, kemudian gunakan «Output kandungan» untuk menentukan apa yang muncul di situ. «Tulis ganti gaya» memberikan skrin itu penampilannya sendiri.</string>
     <string name="setup_media_why_title">Mengapa VLC?</string>
@@ -2442,6 +2420,53 @@
     <string name="setup_summary_bible">Terjemahan Alkitab</string>
     <string name="setup_summary_bible_value">%1$d dipasang</string>
     <string name="setup_summary_songs_value">%1$d buku · %2$d lagu</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Dipautkan</string>
+    <string name="setup_folder_linked_count">Dipautkan · %1$s</string>
+    <string name="setup_open_converter">Buka Penukar</string>
+    <string name="setup_path_storage">Tetapan › Sistem › Storan</string>
+    <string name="setup_path_bible">Tetapan › Alkitab</string>
+    <string name="setup_bible_subtitle">Pilih tempat Alkitab disimpan, kemudian muat turun yang anda perlukan.</string>
+    <string name="setup_bible_folder">Folder Alkitab</string>
+    <string name="setup_bible_have_files">Sudah ada fail Alkitab? Pilih folder tempat fail itu berada.</string>
+    <string name="setup_bible_download_body">Lebih 1,500 terjemahan dalam lebih 1,000 bahasa daripada eBible.org dan arkib Zefania. Setiap satu menunjukkan hak ciptanya sebelum anda memasangnya.</string>
+    <string name="setup_bible_other_format_title">Alkitab dalam format lain?</string>
+    <string name="setup_bible_other_format_body">Penukar Lagu dan Alkitab menukarkannya kepada fail yang boleh dibaca oleh ChurchPresenter.</string>
+    <string name="setup_bible_later">Kemudian: %1$s untuk folder, %2$s untuk memilih terjemahan utama.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter membaca buku lagu daripada folder fail .song.</string>
+    <string name="setup_songs_folder">Folder lagu</string>
+    <string name="setup_songs_book_count">%1$d buku</string>
+    <string name="setup_songs_no_songs">Belum ada lagu? Tambah contoh untuk mencuba.</string>
+    <string name="setup_songs_other_app_title">Beralih daripada aplikasi lain?</string>
+    <string name="setup_songs_other_app_body">Penukar Lagu dan Alkitab mengimport daripada aplikasi ini, serta lirik daripada PDF, Word, PowerPoint dan Keynote, lalu menulis fail .song.</string>
+    <string name="setup_songs_later">Kemudian: %1$s, baris Lagu.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video dan bunyi</string>
+    <string name="setup_media_ready_body">Video dan audio dalam slaid anda akan dimainkan. Tiada apa-apa yang perlu dibuat di sini.</string>
+    <string name="setup_media_missing_title">VLC tidak dipasang</string>
+    <string name="setup_media_missing_body">Muat turun VLC, pasangkannya, kemudian pilih Periksa Semula. Anda juga boleh langkau ini dan menambahnya kemudian.</string>
+    <string name="setup_media_wrong_arch_title">VLC ini untuk pemproses yang berbeza</string>
+    <string name="setup_media_failed_title">VLC tidak dapat dimuatkan</string>
+    <string name="setup_media_pick_mac">Mac yang mana anda ada?</string>
+    <string name="setup_media_get_vlc">Dapatkan VLC</string>
+    <string name="setup_media_right_version">Dapatkan versi yang betul</string>
+    <string name="setup_media_reinstall">Pasang semula VLC</string>
+    <string name="setup_media_recheck_hint">Sudah dipasang? Periksa semula tanpa memulakan semula.</string>
+    <string name="setup_media_missing_status">VLC tidak ditemui</string>
+    <string name="setup_media_wrong_arch_status">Versi VLC salah</string>
+    <string name="setup_media_failed_status">VLC gagal dimuatkan</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Semuanya sudah sedia</string>
+    <string name="setup_ready_subtitle">Ini yang sudah sedia. Anda boleh menambah lagi bila-bila masa.</string>
+    <string name="setup_ready_add">Tambah</string>
+    <string name="setup_ready_find_again">Cari semula</string>
+    <string name="setup_ready_settings">Tetapan</string>
+    <string name="setup_ready_settings_where">Butang Tetapan dalam bar alat</string>
+    <string name="setup_ready_guide">Panduan ini</string>
+    <string name="setup_ready_guide_where">Bantuan › Mula Menggunakan</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Templat</string>
     <string name="profile_bg_lottie_picker_elsewhere">Ditetapkan dalam jalur Lower third, di bawah.</string>

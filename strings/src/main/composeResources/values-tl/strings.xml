@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">Maligayang pagdating sa ChurchPresenter</string>
     <string name="setup_step1_body">Tutulungan ka ng mabilis na gabay na ito na ihanda ang mga salin ng Bibliya at mga aklat ng awit para makapagsimula ka agad.</string>
     <string name="setup_step2_title">Magdagdag ng salin ng Bibliya</string>
-    <string name="setup_step2_subtitle">Ihanda ang iyong mga file ng Bibliya para maipakita ang mga talata</string>
-    <string name="setup_step2_step1">1. Buksan ang Mga Setting gamit ang ⚙ na buton sa toolbar</string>
-    <string name="setup_step2_step2">2. Pumunta sa tab na Sistema</string>
-    <string name="setup_step2_step5">5. Pindutin ang "Mag-download ng Bibliya…" at i-install ang mga salin na kailangan mo</string>
-    <string name="setup_step2_download_hint">Mahigit 1,500 salin sa mahigit 1,000 wika ang makukuha mula sa eBible.org at sa Zefania archive. Ipinapakita ng bawat isa ang copyright nito bago mo i-install.</string>
-    <string name="setup_step2_tip">May mga file ka na ng Bibliya? Ituro na lang ang folder sa mga ito at awtomatiko silang mababasa.</string>
-    <string name="setup_step2_tip2">May Bibliya ka sa ibang format? Kayang i-convert iyon ng Converter ng Awit at Bibliya (Tulong → Converter ng Awit at Bibliya).</string>
     <string name="setup_step3_title">Magdagdag ng aklat ng awit</string>
-    <string name="setup_step3_subtitle">Ituro sa app ang folder ng iyong koleksyon ng awit</string>
-    <string name="setup_step3_step3">3. Pindutin ang "Mag-browse…" katabi ng Direktoryo ng mga Awit</string>
-    <string name="setup_step3_step4">4. Pumili ng folder na naglalaman ng iyong mga file ng awit</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Kailangan para sa video at audio sa mga slide</string>
     <string name="setup_step5_vlc_ok">Naka-install na at handa na ang VLC</string>
-    <string name="setup_step5_vlc_missing">Walang nakitang VLC sa sistemang ito</string>
-    <string name="setup_step5_vlc_wrong_arch">Maling arkitektura ng VLC ang naka-install</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Iba ang arkitektura ng iyong CPU sa naka-install na VLC. I-download ang tamang bersyon sa ibaba.</string>
-    <string name="setup_step5_vlc_load_failed">Nakita ang VLC pero hindi ito na-load</string>
     <string name="setup_step5_vlc_load_failed_detail">May natagpuang VLC, pero hindi ito na-load nang tama. Subukang i-install muli ang VLC (sa Windows, i-install din ang Microsoft Visual C++ Redistributable), pagkatapos ay suriin muli sa ibaba.</string>
     <string name="setup_step5_download">I-download ang VLC</string>
     <string name="setup_step5_download_silicon">I-download ang VLC (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">Lahat ng tab — Mga Awit, Bibliya, Slide, Media, Canvas — ay nagpapadala ng nilalaman sa iisang window ng proyeksyon. Ang mga setting sa bawat tab ang kumokontrol sa font, background, at ayos.</string>
     <string name="setup_proj_tip2">Maaari mong buksan at isara ang window ng proyeksyon anumang oras mula sa menu na Tingnan o sa pamamagitan ng shortcut sa keyboard.</string>
     <string name="setup_proj_lang_note">Karaniwan, isang screen ang nagpapakita ng lahat ng nilalaman — magkasama ang Mga Awit at Bibliya. Kung magdaragdag ka ng pangalawang screen, gamitin ang mga dropdown ng wika para sa awit at Bibliya sa bawat screen para hatiin ang dalawang-wikang awit sa dalawang screen, o para magpakita ng ibang salin ng Bibliya sa gilid na display.</string>
-    <string name="setup_step4_title">Handa ka na!</string>
-    <string name="setup_step4_body">Puwede kang magdagdag pa ng nilalaman o magbago ng setting anumang oras sa pamamagitan ng ⚙ Mga Setting sa toolbar.</string>
-    <string name="setup_step4_hint">Makukuha ang gabay na ito anumang oras mula sa Tulong → Pagsisimula.</string>
     <string name="schedule_open_failed_title">Hindi mabuksan ang schedule</string>
     <string name="schedule_open_not_a_schedule">Hindi schedule ng ChurchPresenter ang %1$s, kaya walang binuksan at hindi nagbago ang schedule mo. Kung galing ito sa download o email, tiyaking ang .cps file mismo ang na-save mo at hindi ang page na nag-link dito.</string>
     <string name="schedule_open_unreadable">Hindi mabasa ang %1$s, kaya walang binuksan at hindi nagbago ang schedule mo. Tiyaking naroon pa ang file at may pahintulot kang buksan ito.</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">Ituro ang folder ng mga awit — kasama na ang liriko, kord at pangalawang wika.</string>
     <string name="setup_welcome_projection_title">Bawat tabing ay saklaw</string>
     <string name="setup_welcome_projection_body">Pangunahing projector, ibabang guhit at monitor sa entablado, bawat isa ay may sariling anyo.</string>
-    <string name="setup_bible_choose_folder">I-click ang «Mag-browse...» sa tabi ng folder ng Bibliya at pumili ng folder para sa inyong mga file ng Bibliya.</string>
-    <string name="setup_bible_pick_translations">Pumunta sa tab na Bibliya at piliin ang inyong mga salin — ang una ang pangunahin.</string>
-    <string name="setup_songs_format_note">Binabasa ng folder ng aklatan ng awit ang mga file na .song. Ang mga awit na nakaimbak sa ibang format ay kailangang i-convert muna.</string>
-    <string name="setup_songs_converter_body">Galing sa SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm o SoftProjector? Nababasa ng nakapaloob na Converter ng Awit at Bibliya ang lahat ng ito — pati ang liriko mula sa PDF, Word, PowerPoint at Keynote — at isinusulat nito ang mga file na .song na hinihingi ng folder na ito.</string>
-    <string name="setup_songs_samples_note">Wala pang awit? Pinupuno ng «Magdagdag ng halimbawang awit» sa tab na Sistema ang folder ng isang gumaganang set.</string>
     <string name="setup_proj_rows_note">Bawat nakakabit na tabing ay may sariling hilera sa ibaba. Ang bilang ng bintana ng pagtatanghal ay nagmumula sa inyong itinakda roon, kaya walang kailangang itakda nang manu-mano.</string>
     <string name="setup_proj_assign_note">Para sa bawat tabing, pumili ng display at mode ng pagpapakita, at gamitin ang «Mga labasan ng nilalaman» upang piliin kung ano ang lilitaw doon. Ang «I-overwrite ang mga estilo» ay nagbibigay sa tabing na iyon ng sariling anyo.</string>
     <string name="setup_media_why_title">Bakit VLC?</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">Mga salin ng Bibliya</string>
     <string name="setup_summary_bible_value">%1$d naka-install</string>
     <string name="setup_summary_songs_value">%1$d aklat · %2$d awit</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Naka-link</string>
+    <string name="setup_folder_linked_count">Naka-link · %1$s</string>
+    <string name="setup_open_converter">Buksan ang Converter</string>
+    <string name="setup_path_storage">Mga Setting › System › Imbakan</string>
+    <string name="setup_path_bible">Mga Setting › Biblia</string>
+    <string name="setup_bible_subtitle">Piliin kung saan itatago ang mga Biblia, pagkatapos ay i-download ang mga kailangan mo.</string>
+    <string name="setup_bible_folder">Folder ng Biblia</string>
+    <string name="setup_bible_have_files">May mga file ng Biblia ka na? Piliin ang folder kung nasaan ang mga ito.</string>
+    <string name="setup_bible_download_body">Mahigit 1,500 salin sa mahigit 1,000 wika mula sa eBible.org at sa archive ng Zefania. Ipinapakita ng bawat isa ang copyright nito bago mo ito i-install.</string>
+    <string name="setup_bible_other_format_title">Biblia sa ibang format?</string>
+    <string name="setup_bible_other_format_body">Ginagawa ito ng Converter ng Awit at Bibliya na file na nababasa ng ChurchPresenter.</string>
+    <string name="setup_bible_later">Mamaya: %1$s para sa folder, %2$s para piliin ang pangunahing salin.</string>
+    <string name="setup_songs_subtitle">Binabasa ng ChurchPresenter ang mga aklat ng awit mula sa isang folder ng mga .song file.</string>
+    <string name="setup_songs_folder">Folder ng mga awit</string>
+    <string name="setup_songs_book_count">%1$d aklat</string>
+    <string name="setup_songs_no_songs">Wala pang awit? Idagdag ang mga halimbawa para masubukan.</string>
+    <string name="setup_songs_other_app_title">Galing sa ibang app?</string>
+    <string name="setup_songs_other_app_body">Nag-i-import ang Converter ng Awit at Bibliya mula sa mga app na ito, pati ng lyrics mula sa PDF, Word, PowerPoint at Keynote, at gumagawa ng mga .song file.</string>
+    <string name="setup_songs_later">Mamaya: %1$s, linya ng Mga Awit.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video at tunog</string>
+    <string name="setup_media_ready_body">Magpe-play ang mga video at audio sa iyong mga slide. Wala kang kailangang gawin dito.</string>
+    <string name="setup_media_missing_title">Hindi naka-install ang VLC</string>
+    <string name="setup_media_missing_body">I-download ang VLC, i-install ito, pagkatapos ay piliin ang Suriin muli. Maaari mo rin itong laktawan at idagdag mamaya.</string>
+    <string name="setup_media_wrong_arch_title">Ang VLC na ito ay para sa ibang processor</string>
+    <string name="setup_media_failed_title">Hindi na-load ang VLC</string>
+    <string name="setup_media_pick_mac">Anong Mac ang mayroon ka?</string>
+    <string name="setup_media_get_vlc">Kunin ang VLC</string>
+    <string name="setup_media_right_version">Kunin ang tamang bersyon</string>
+    <string name="setup_media_reinstall">I-install muli ang VLC</string>
+    <string name="setup_media_recheck_hint">Na-install na? Suriin muli nang hindi nagre-restart.</string>
+    <string name="setup_media_missing_status">Hindi nakita ang VLC</string>
+    <string name="setup_media_wrong_arch_status">Maling bersyon ng VLC</string>
+    <string name="setup_media_failed_status">Nabigong i-load ang VLC</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Handa ka na</string>
+    <string name="setup_ready_subtitle">Narito ang mga handa na. Maaari kang magdagdag pa anumang oras.</string>
+    <string name="setup_ready_add">Idagdag</string>
+    <string name="setup_ready_find_again">Saan ito mahahanap muli</string>
+    <string name="setup_ready_settings">Mga Setting</string>
+    <string name="setup_ready_settings_where">Ang button na Mga Setting sa toolbar</string>
+    <string name="setup_ready_guide">Ang gabay na ito</string>
+    <string name="setup_ready_guide_where">Tulong › Pagsisimula</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Template</string>
     <string name="profile_bg_lottie_picker_elsewhere">Itinatakda sa Lower third band, sa ibaba.</string>

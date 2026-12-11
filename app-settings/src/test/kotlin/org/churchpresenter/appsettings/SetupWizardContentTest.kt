@@ -63,6 +63,8 @@ class SetupWizardContentTest {
         var dismissed = 0
         var openedSettings = 0
         var openedConverter = 0
+        var openedBibleConverter = 0
+        var summaryLoads = 0
     }
 
     @OptIn(ExperimentalTestApi::class)
@@ -83,10 +85,14 @@ class SetupWizardContentTest {
                         onThemeSelected = { choices.theme = it },
                         onOpenSettings = { choices.openedSettings++ },
                         onOpenConverter = { choices.openedConverter++ },
+                        onOpenBibleConverter = { choices.openedBibleConverter++ },
                         onDismiss = { choices.dismissed++ },
                         // A stand-in for the disk scan, so the summary step is deterministic and
                         // does not depend on what happens to be in the fork's home directory.
-                        loadSummary = { summary },
+                        loadSummary = {
+                            choices.summaryLoads++
+                            summary
+                        },
                     )
                 }
             }
@@ -359,12 +365,34 @@ class SetupWizardContentTest {
     fun `the song step offers the converter`() = wizard { choices ->
         railStep(5)
         assertEquals(0, choices.openedConverter)
-        onNodeWithText("Open Song and Bible Converter").performClick()
+        onNodeWithText("Open Converter").performClick()
         waitForIdle()
         assertEquals(1, choices.openedConverter, "the button must open the converter")
     }
 
+    @Test
+    fun `the Bible step opens the converter on its Bibles side`() = wizard { choices ->
+        railStep(4)
+        onNodeWithText("Open Converter").performClick()
+        waitForIdle()
+        assertEquals(1, choices.openedBibleConverter)
+        assertEquals(0, choices.openedConverter, "the songs side stays shut")
+    }
+
     // ── The summary ─────────────────────────────────────────────────────────────
+
+    @Test
+    fun `the summary is counted again each time the last step is reached`() = wizard { choices ->
+        railStep(8)
+        waitForIdle()
+        assertEquals(1, choices.summaryLoads)
+        onAllNodesWithText("Add")[0].performClick()
+        waitForIdle()
+        onNodeWithText(Label.step(4)).assertExists()
+        railStep(8)
+        waitForIdle()
+        assertEquals(2, choices.summaryLoads, "a folder filled on the way back is counted")
+    }
 
     @Test
     fun `the last step reports what was actually found on disk`() =
@@ -531,7 +559,7 @@ class SetupWizardContentTest {
             onAllNodesWithText("Open Settings").fetchSemanticsNodes().indices.forEach {
                 onAllNodesWithText("Open Settings")[it].performScrollTo().performClick()
             }
-            if (step == 5) onNodeWithText("Open Song and Bible Converter").performScrollTo().performClick()
+            if (step == 5) onNodeWithText("Open Converter").performScrollTo().performClick()
             onNodeWithText(Label.BACK).performClick()
             waitForIdle()
             // Back from a jump returns one step, so walk back to the welcome step for the next card.
