@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">به ChurchPresenter خوش آمدید</string>
     <string name="setup_step1_body">این راهنمای کوتاه کمک می‌کند ترجمه‌های کتاب‌مقدس و کتاب‌های سرود را آماده کنید تا بی‌درنگ نمایش را آغاز کنید.</string>
     <string name="setup_step2_title">افزودن ترجمه‌های کتاب‌مقدس</string>
-    <string name="setup_step2_subtitle">پرونده‌های کتاب‌مقدس را برای نمایش آیات آماده کنید</string>
-    <string name="setup_step2_step1">۱. تنظیمات را با دکمهٔ ⚙ در نوار ابزار باز کنید</string>
-    <string name="setup_step2_step2">۲. به زبانهٔ «سامانه» بروید</string>
-    <string name="setup_step2_step5">۵. روی «دریافت نسخه‌های کتاب‌مقدس…» بزنید و ترجمه‌های موردنیازتان را نصب کنید</string>
-    <string name="setup_step2_download_hint">بیش از ۱۵۰۰ ترجمه به بیش از ۱۰۰۰ زبان از eBible.org و بایگانی Zefania در دسترس است. هر کدام پیش از نصب، حق نشر خود را نشان می‌دهد.</string>
-    <string name="setup_step2_tip">از پیش پرونده‌های کتاب‌مقدس دارید؟ پوشه را به آن‌ها اشاره دهید تا خودکار خوانده شوند.</string>
-    <string name="setup_step2_tip2">کتاب‌مقدسی در قالبی دیگر دارید؟ مبدل سرود و کتاب‌مقدس (راهنما ← مبدل سرود و کتاب‌مقدس) می‌تواند آن را تبدیل کند.</string>
     <string name="setup_step3_title">افزودن کتاب‌های سرود</string>
-    <string name="setup_step3_subtitle">برنامه را به پوشهٔ کتابخانهٔ سرودهایتان اشاره دهید</string>
-    <string name="setup_step3_step3">۳. کنار «پوشهٔ نگهداری سرودها» روی «مرور…» بزنید</string>
-    <string name="setup_step3_step4">۴. پوشه‌ای را برگزینید که پرونده‌های سرود شما در آن است</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">برای پخش ویدیو و صدا در اسلایدها لازم است</string>
     <string name="setup_step5_vlc_ok">VLC نصب و آماده است</string>
-    <string name="setup_step5_vlc_missing">VLC روی این سامانه یافت نشد</string>
-    <string name="setup_step5_vlc_wrong_arch">معماری نادرست VLC نصب شده است</string>
     <string name="setup_step5_vlc_wrong_arch_detail">معماری پردازندهٔ شما با VLC نصب‌شده فرق دارد. نسخهٔ درست را از پایین دریافت کنید.</string>
-    <string name="setup_step5_vlc_load_failed">VLC یافت شد اما بارگذاری نشد</string>
     <string name="setup_step5_vlc_load_failed_detail">نصب VLC شناسایی شد، اما درست بارگذاری نشد. VLC را دوباره نصب کنید (در Windows افزون بر آن Microsoft Visual C++ Redistributable را هم نصب کنید) و سپس در پایین دوباره بررسی کنید.</string>
     <string name="setup_step5_download">دریافت VLC</string>
     <string name="setup_step5_download_silicon">دریافت VLC (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">همهٔ زبانه‌ها — سرودها، کتاب‌مقدس، اسلایدها، رسانه، بوم — محتوا را به همان یک پنجرهٔ نمایش می‌فرستند. قلم‌ها، پس‌زمینه‌ها و چیدمان با تنظیمات هر زبانه کنترل می‌شود.</string>
     <string name="setup_proj_tip2">پنجرهٔ نمایش را هر زمان می‌توانید از منوی «نما» یا با میان‌بر صفحه‌کلید باز و بسته کنید.</string>
     <string name="setup_proj_lang_note">به‌طور پیش‌فرض یک صفحه همهٔ محتوا را نشان می‌دهد — سرودها و کتاب‌مقدس با هم. اگر صفحهٔ دومی بیفزایید، با فهرست‌های زبان سرود و کتاب‌مقدس برای هر صفحه می‌توانید سرودی دوزبانه را میان دو صفحه پخش کنید یا روی صفحهٔ کناری ترجمه‌ای دیگر نشان دهید.</string>
-    <string name="setup_step4_title">همه‌چیز آماده است!</string>
-    <string name="setup_step4_body">هر زمان می‌توانید با زدن دکمهٔ ⚙ «تنظیمات» در نوار ابزار محتوا بیفزایید یا تنظیمات را تغییر دهید.</string>
-    <string name="setup_step4_hint">این راهنما همیشه از «راهنما ← شروع کار» در دسترس است.</string>
     <string name="schedule_open_failed_title">برنامه باز نشد</string>
     <string name="schedule_open_not_a_schedule">%1$s یک برنامه ChurchPresenter نیست، بنابراین چیزی باز نشد و برنامه شما تغییری نکرد. اگر از دانلود یا ایمیل آمده، بررسی کنید که خود فایل .cps را ذخیره کرده‌اید، نه صفحه‌ای را که به آن پیوند داده بود.</string>
     <string name="schedule_open_unreadable">%1$s خوانده نشد، بنابراین چیزی باز نشد و برنامه شما تغییری نکرد. بررسی کنید که فایل هنوز وجود دارد و اجازه باز کردن آن را دارید.</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">پوشهٔ سرودها را نشان دهید — متن‌ها، آکوردها و زبان‌های دوم همراه می‌آیند.</string>
     <string name="setup_welcome_projection_title">هر پرده پوشش داده شده</string>
     <string name="setup_welcome_projection_body">پروژکتور اصلی، نوار پایین و نمایشگر صحنه، هرکدام با ظاهر خود.</string>
-    <string name="setup_bible_choose_folder">کنار پوشهٔ کتاب‌مقدس روی «مرور...» کلیک کنید و پوشه‌ای برای نگهداری فایل‌هایتان برگزینید.</string>
-    <string name="setup_bible_pick_translations">به زبانهٔ کتاب‌مقدس بروید و ترجمه‌ها را انتخاب کنید — اولی ترجمهٔ اصلی است.</string>
-    <string name="setup_songs_format_note">پوشهٔ کتابخانهٔ سرودها فایل‌های ‎.song‎ را می‌خواند. سرودهای ذخیره‌شده در قالبی دیگر نخست باید تبدیل شوند.</string>
-    <string name="setup_songs_converter_body">از SongBeamer، OpenLP، OpenSong، FreeShow، Free Worship، EasySlides، Quelea، VideoPsalm یا SoftProjector می‌آیید؟ مبدل سرود و کتاب‌مقدس داخلی همهٔ آن‌ها را می‌خواند — و نیز متن‌ها را از PDF، Word، PowerPoint و Keynote — و فایل‌های ‎.song‎ مورد انتظار این پوشه را می‌نویسد.</string>
-    <string name="setup_songs_samples_note">هنوز سرودی ندارید؟ دکمهٔ «افزودن سرودهای نمونه» در زبانهٔ سیستم پوشه را با مجموعه‌ای آماده پر می‌کند.</string>
     <string name="setup_proj_rows_note">هر نمایشگر متصل در پایین ردیف خود را می‌گیرد. شمار پنجره‌های نمایش از آنچه آنجا تعیین می‌کنید به دست می‌آید، پس چیزی برای تنظیم دستی نیست.</string>
     <string name="setup_proj_assign_note">برای هر پرده یک نمایشگر و یک حالت نمایش برگزینید، سپس با «خروجی‌های محتوا» تعیین کنید چه چیزی آنجا دیده شود. «بازنویسی سبک‌ها» به آن پرده ظاهر ویژهٔ خودش را می‌دهد.</string>
     <string name="setup_media_why_title">چرا VLC؟</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">ترجمه‌های کتاب‌مقدس</string>
     <string name="setup_summary_bible_value">%1$d نصب‌شده</string>
     <string name="setup_summary_songs_value">%1$d کتاب · %2$d سرود</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">متصل</string>
+    <string name="setup_folder_linked_count">متصل · %1$s</string>
+    <string name="setup_open_converter">باز کردن مبدل</string>
+    <string name="setup_path_storage">تنظیمات › سیستم › فضای ذخیره‌سازی</string>
+    <string name="setup_path_bible">تنظیمات › کتاب‌مقدس</string>
+    <string name="setup_bible_subtitle">محل نگهداری کتاب‌مقدس‌ها را انتخاب کنید، سپس نسخه‌های مورد نیازتان را دریافت کنید.</string>
+    <string name="setup_bible_folder">پوشهٔ کتاب‌مقدس</string>
+    <string name="setup_bible_have_files">فایل‌های کتاب‌مقدس را از قبل دارید؟ پوشه‌ای را که در آن هستند انتخاب کنید.</string>
+    <string name="setup_bible_download_body">بیش از ۱٬۵۰۰ ترجمه به بیش از ۱٬۰۰۰ زبان از eBible.org و آرشیو Zefania. حق نشر هر ترجمه پیش از نصب نمایش داده می‌شود.</string>
+    <string name="setup_bible_other_format_title">کتاب‌مقدس در قالبی دیگر؟</string>
+    <string name="setup_bible_other_format_body">مبدل سرود و کتاب‌مقدس آن را به فایلی تبدیل می‌کند که ChurchPresenter می‌خواند.</string>
+    <string name="setup_bible_later">بعداً: %1$s برای پوشه، %2$s برای انتخاب ترجمهٔ اصلی.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter سرودنامه‌ها را از پوشه‌ای از فایل‌های .song می‌خواند.</string>
+    <string name="setup_songs_folder">پوشهٔ سرودها</string>
+    <string name="setup_songs_book_count">%1$d کتاب</string>
+    <string name="setup_songs_no_songs">هنوز سرودی ندارید؟ نمونه‌ها را اضافه کنید تا امتحان کنید.</string>
+    <string name="setup_songs_other_app_title">از برنامهٔ دیگری می‌آیید؟</string>
+    <string name="setup_songs_other_app_body">مبدل سرود و کتاب‌مقدس از این برنامه‌ها و همچنین متن سرودها از PDF، Word، PowerPoint و Keynote درون‌ریزی می‌کند و فایل‌های .song می‌نویسد.</string>
+    <string name="setup_songs_later">بعداً: %1$s، ردیف سرودها.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">ویدیو و صدا</string>
+    <string name="setup_media_ready_body">ویدیوها و صداهای اسلایدهای شما پخش می‌شوند. اینجا کاری لازم نیست.</string>
+    <string name="setup_media_missing_title">VLC نصب نشده است</string>
+    <string name="setup_media_missing_body">VLC را دریافت و نصب کنید، سپس «بررسی دوباره» را انتخاب کنید. می‌توانید این مرحله را رد کنید و بعداً آن را اضافه کنید.</string>
+    <string name="setup_media_wrong_arch_title">این VLC برای پردازندهٔ دیگری است</string>
+    <string name="setup_media_failed_title">VLC بارگذاری نشد</string>
+    <string name="setup_media_pick_mac">کدام Mac را دارید؟</string>
+    <string name="setup_media_get_vlc">دریافت VLC</string>
+    <string name="setup_media_right_version">دریافت نسخهٔ درست</string>
+    <string name="setup_media_reinstall">نصب دوبارهٔ VLC</string>
+    <string name="setup_media_recheck_hint">نصبش کردید؟ بدون راه‌اندازی دوباره، دوباره بررسی کنید.</string>
+    <string name="setup_media_missing_status">VLC پیدا نشد</string>
+    <string name="setup_media_wrong_arch_status">نسخهٔ نادرست VLC</string>
+    <string name="setup_media_failed_status">بارگذاری VLC ناموفق بود</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">همه‌چیز آماده است</string>
+    <string name="setup_ready_subtitle">این‌ها آماده‌اند. هر زمان خواستید می‌توانید موارد بیشتری اضافه کنید.</string>
+    <string name="setup_ready_add">افزودن</string>
+    <string name="setup_ready_find_again">محل پیدا کردن دوباره</string>
+    <string name="setup_ready_settings">تنظیمات</string>
+    <string name="setup_ready_settings_where">دکمهٔ تنظیمات در نوار ابزار</string>
+    <string name="setup_ready_guide">این راهنما</string>
+    <string name="setup_ready_guide_where">راهنما › شروع کار</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">الگو</string>
     <string name="profile_bg_lottie_picker_elsewhere">در «نوار پایین»، در ادامه تنظیم می‌شود.</string>

@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">ChurchPresenter मा स्वागत छ</string>
     <string name="setup_step1_body">यो छोटो निर्देशिकाले बाइबल अनुवाद र गीत पुस्तक मिलाउन मद्दत गर्छ, जसले गर्दा तपाईं तुरुन्तै प्रस्तुत गर्न सुरु गर्न सक्नुहुन्छ।</string>
     <string name="setup_step2_title">बाइबल अनुवाद थप्नुहोस्</string>
-    <string name="setup_step2_subtitle">पद देखाउन आफ्ना बाइबल फाइल मिलाउनुहोस्</string>
-    <string name="setup_step2_step1">१. टुलबारको ⚙ बटनबाट सेटिङ खोल्नुहोस्</string>
-    <string name="setup_step2_step2">२. "प्रणाली" ट्याबमा जानुहोस्</string>
-    <string name="setup_step2_step5">५. "बाइबल डाउनलोड गर्नुहोस्…" थिचेर आवश्यक अनुवाद स्थापना गर्नुहोस्</string>
-    <string name="setup_step2_download_hint">eBible.org र Zefania सङ्ग्रहबाट १,००० भन्दा बढी भाषामा १,५०० भन्दा बढी अनुवाद उपलब्ध छन्। स्थापना गर्नुअघि हरेकले आफ्नो प्रतिलिपि अधिकार देखाउँछ।</string>
-    <string name="setup_step2_tip">तपाईंसँग बाइबल फाइल पहिले नै छन्? फोल्डरलाई तिनैतिर देखाउनुहोस्, ती आफैँ पढिनेछन्।</string>
-    <string name="setup_step2_tip2">अर्को ढाँचाको बाइबल छ? गीत र बाइबल रूपान्तरक (मद्दत → गीत र बाइबल रूपान्तरक) ले त्यो बदल्न सक्छ।</string>
     <string name="setup_step3_title">गीत पुस्तक थप्नुहोस्</string>
-    <string name="setup_step3_subtitle">एपलाई आफ्नो गीत सङ्ग्रहको फोल्डरतिर देखाउनुहोस्</string>
-    <string name="setup_step3_step3">३. "गीत राख्ने फोल्डर" छेउको "ब्राउज गर्नुहोस्…" थिच्नुहोस्</string>
-    <string name="setup_step3_step4">४. आफ्ना गीत फाइल भएको फोल्डर छान्नुहोस्</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">स्लाइडमा भिडियो र अडियो बजाउन आवश्यक</string>
     <string name="setup_step5_vlc_ok">VLC स्थापित छ र तयार छ</string>
-    <string name="setup_step5_vlc_missing">यस प्रणालीमा VLC भेटिएन</string>
-    <string name="setup_step5_vlc_wrong_arch">VLC को गलत आर्किटेक्चर स्थापित छ</string>
     <string name="setup_step5_vlc_wrong_arch_detail">तपाईंको प्रोसेसरको आर्किटेक्चर स्थापित VLC भन्दा फरक छ। तल सही संस्करण डाउनलोड गर्नुहोस्।</string>
-    <string name="setup_step5_vlc_load_failed">VLC भेटियो तर लोड हुन सकेन</string>
     <string name="setup_step5_vlc_load_failed_detail">VLC स्थापना भेटियो, तर ठीकसँग लोड हुन सकेन। VLC पुनः स्थापना गर्नुहोस् (Windows मा Microsoft Visual C++ Redistributable पनि स्थापना गर्नुहोस्), त्यसपछि तल फेरि जाँच्नुहोस्।</string>
     <string name="setup_step5_download">VLC डाउनलोड गर्नुहोस्</string>
     <string name="setup_step5_download_silicon">VLC डाउनलोड गर्नुहोस् (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">हरेक ट्याब — गीत, बाइबल, स्लाइड, मिडिया, क्यानभास — सामग्री उही प्रक्षेपण विन्डोमा पठाउँछ। अक्षर, पृष्ठभूमि र ढाँचा प्रत्येक ट्याबका सेटिङले नियन्त्रण गर्छन्।</string>
     <string name="setup_proj_tip2">प्रक्षेपण विन्डो जुनसुकै बेला "दृश्य" मेनुबाट वा किबोर्ड सर्टकटले खोल्न र बन्द गर्न सकिन्छ।</string>
     <string name="setup_proj_lang_note">पूर्वनिर्धारित रूपमा एउटै पर्दाले सबै सामग्री देखाउँछ — गीत र बाइबल सँगै। दोस्रो पर्दा थप्नुभयो भने प्रत्येक पर्दाको गीत र बाइबल भाषा ड्रपडाउन प्रयोग गरी दुई भाषाको गीत दुई पर्दामा बाँड्न वा छेउको पर्दामा अर्को अनुवाद देखाउन सकिन्छ।</string>
-    <string name="setup_step4_title">सबै तयार छ!</string>
-    <string name="setup_step4_body">टुलबारको ⚙ "सेटिङ" बटन थिचेर तपाईं जुनसुकै बेला थप सामग्री थप्न वा सेटिङ बदल्न सक्नुहुन्छ।</string>
-    <string name="setup_step4_hint">यो निर्देशिका जुनसुकै बेला "मद्दत → सुरु गर्दै" बाट खोल्न सकिन्छ।</string>
     <string name="schedule_open_failed_title">तालिका खोल्न सकिएन</string>
     <string name="schedule_open_not_a_schedule">%1$s ChurchPresenter तालिका होइन, त्यसैले केही खोलिएन र तपाईंको तालिका जस्ताको तस्तै छ। यो डाउनलोड वा इमेलबाट आएको हो भने, लिङ्क भएको पृष्ठ होइन, .cps फाइल नै सुरक्षित गर्नुभएको जाँच गर्नुहोस्।</string>
     <string name="schedule_open_unreadable">%1$s पढ्न सकिएन, त्यसैले केही खोलिएन र तपाईंको तालिका जस्ताको तस्तै छ। फाइल अझै त्यहाँ छ र तपाईंलाई खोल्ने अनुमति छ भनी जाँच गर्नुहोस्।</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">गीतहरूको फोल्डर देखाउनुहोस् — शब्द, कर्ड र दोस्रो भाषाहरू सँगै आउँछन्।</string>
     <string name="setup_welcome_projection_title">हरेक पर्दा समेटिएको</string>
     <string name="setup_welcome_projection_body">मुख्य प्रोजेक्टर, तल्लो पट्टी र मञ्च मोनिटर — प्रत्येकको आफ्नै रूप।</string>
-    <string name="setup_bible_choose_folder">बाइबल फोल्डरको छेउमा «ब्राउज गर्नुहोस्...» क्लिक गर्नुहोस् र आफ्ना बाइबल फाइल राख्न फोल्डर छान्नुहोस्।</string>
-    <string name="setup_bible_pick_translations">बाइबल ट्याबमा जानुहोस् र अनुवादहरू छान्नुहोस् — पहिलो मुख्य हुन्छ।</string>
-    <string name="setup_songs_format_note">गीत पुस्तकालय फोल्डरले .song फाइलहरू पढ्छ। अर्को ढाँचामा सुरक्षित गीतहरू पहिले रूपान्तरण गर्नुपर्छ।</string>
-    <string name="setup_songs_converter_body">SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm वा SoftProjector बाट आउँदै हुनुहुन्छ? अन्तर्निहित गीत र बाइबल रूपान्तरकले ती सबै पढ्छ — र PDF, Word, PowerPoint तथा Keynote बाट शब्दहरू पनि — अनि यो फोल्डरले अपेक्षा गरेका .song फाइलहरू लेख्छ।</string>
-    <string name="setup_songs_samples_note">अझै गीत छैन? प्रणाली ट्याबको «नमुना गीत थप्नुहोस्» ले फोल्डरलाई काम लाग्ने संग्रहले भर्छ।</string>
     <string name="setup_proj_rows_note">जोडिएको हरेक पर्दाले तल आफ्नै पङ्क्ति पाउँछ। प्रस्तुति सञ्झ्यालको सङ्ख्या त्यहाँ तोकिएको आधारमा निस्कन्छ, त्यसैले हातले केही मिलाउनु पर्दैन।</string>
     <string name="setup_proj_assign_note">हरेक पर्दाका लागि डिस्प्ले र प्रदर्शन मोड छान्नुहोस्, अनि «सामग्री आउटपुट» बाट त्यहाँ के देखिने हो तोक्नुहोस्। «शैलीहरू अधिलेखन गर्नुहोस्» ले त्यो पर्दालाई आफ्नै रूप दिन्छ।</string>
     <string name="setup_media_why_title">किन VLC?</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">बाइबल अनुवादहरू</string>
     <string name="setup_summary_bible_value">%1$d स्थापित</string>
     <string name="setup_summary_songs_value">%1$d पुस्तक · %2$d गीत</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">जोडिएको</string>
+    <string name="setup_folder_linked_count">जोडिएको · %1$s</string>
+    <string name="setup_open_converter">रूपान्तरक खोल्नुहोस्</string>
+    <string name="setup_path_storage">सेटिङ › प्रणाली › भण्डारण</string>
+    <string name="setup_path_bible">सेटिङ › बाइबल</string>
+    <string name="setup_bible_subtitle">बाइबलहरू कहाँ राख्ने छान्नुहोस्, त्यसपछि आवश्यक बाइबलहरू डाउनलोड गर्नुहोस्।</string>
+    <string name="setup_bible_folder">बाइबल फोल्डर</string>
+    <string name="setup_bible_have_files">बाइबल फाइलहरू पहिले नै छन्? ती भएको फोल्डर छान्नुहोस्।</string>
+    <string name="setup_bible_download_body">eBible.org र Zefania संग्रहबाट १,००० भन्दा बढी भाषामा १,५०० भन्दा बढी अनुवादहरू। स्थापना गर्नुअघि प्रत्येकले आफ्नो प्रतिलिपि अधिकार देखाउँछ।</string>
+    <string name="setup_bible_other_format_title">अर्को ढाँचामा बाइबल छ?</string>
+    <string name="setup_bible_other_format_body">गीत र बाइबल रूपान्तरकले यसलाई ChurchPresenter ले पढ्न सक्ने फाइलमा बदल्छ।</string>
+    <string name="setup_bible_later">पछि: फोल्डरका लागि %1$s, मुख्य अनुवाद छान्न %2$s।</string>
+    <string name="setup_songs_subtitle">ChurchPresenter ले .song फाइलहरू भएको फोल्डरबाट गीत पुस्तकहरू पढ्छ।</string>
+    <string name="setup_songs_folder">गीत फोल्डर</string>
+    <string name="setup_songs_book_count">%1$d पुस्तक</string>
+    <string name="setup_songs_no_songs">अहिलेसम्म गीत छैन? प्रयोग गरेर हेर्न नमुनाहरू थप्नुहोस्।</string>
+    <string name="setup_songs_other_app_title">अर्को एपबाट आउँदै हुनुहुन्छ?</string>
+    <string name="setup_songs_other_app_body">गीत र बाइबल रूपान्तरकले यी एपहरूबाट, साथै PDF, Word, PowerPoint र Keynote बाट गीतका शब्दहरू आयात गर्छ, र .song फाइलहरू लेख्छ।</string>
+    <string name="setup_songs_later">पछि: %1$s, गीत पङ्क्ति।</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">भिडियो र आवाज</string>
+    <string name="setup_media_ready_body">तपाईंका स्लाइडका भिडियो र अडियो बज्नेछन्। यहाँ केही गर्नु पर्दैन।</string>
+    <string name="setup_media_missing_title">VLC स्थापना गरिएको छैन</string>
+    <string name="setup_media_missing_body">VLC डाउनलोड गरेर स्थापना गर्नुहोस्, त्यसपछि फेरि जाँच्नुहोस् छान्नुहोस्। तपाईं यो छोडेर पछि पनि थप्न सक्नुहुन्छ।</string>
+    <string name="setup_media_wrong_arch_title">यो VLC फरक प्रोसेसरका लागि हो</string>
+    <string name="setup_media_failed_title">VLC लोड भएन</string>
+    <string name="setup_media_pick_mac">तपाईंसँग कुन Mac छ?</string>
+    <string name="setup_media_get_vlc">VLC प्राप्त गर्नुहोस्</string>
+    <string name="setup_media_right_version">सही संस्करण प्राप्त गर्नुहोस्</string>
+    <string name="setup_media_reinstall">VLC पुनः स्थापना गर्नुहोस्</string>
+    <string name="setup_media_recheck_hint">स्थापना गर्नुभयो? पुनः सुरु नगरी फेरि जाँच्नुहोस्।</string>
+    <string name="setup_media_missing_status">VLC भेटिएन</string>
+    <string name="setup_media_wrong_arch_status">गलत VLC संस्करण</string>
+    <string name="setup_media_failed_status">VLC लोड हुन सकेन</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">सबै तयार छ</string>
+    <string name="setup_ready_subtitle">यहाँ के तयार छ हेर्नुहोस्। तपाईं जुनसुकै बेला थप्न सक्नुहुन्छ।</string>
+    <string name="setup_ready_add">थप्नुहोस्</string>
+    <string name="setup_ready_find_again">फेरि कहाँ भेट्ने</string>
+    <string name="setup_ready_settings">सेटिङ</string>
+    <string name="setup_ready_settings_where">टुलबारको सेटिङ बटन</string>
+    <string name="setup_ready_guide">यो निर्देशिका</string>
+    <string name="setup_ready_guide_where">मद्दत › सुरु गर्दै</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">टेम्प्लेट</string>
     <string name="profile_bg_lottie_picker_elsewhere">तल, लोअर थर्ड ब्यान्डमा सेट गर्नुहोस्।</string>

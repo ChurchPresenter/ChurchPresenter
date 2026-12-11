@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">Tervetuloa ChurchPresenteriin</string>
     <string name="setup_step1_body">Tämä pikaopas auttaa sinua ottamaan käyttöön raamatunkäännökset ja laulukirjat, jotta pääset esittämään heti.</string>
     <string name="setup_step2_title">Lisää raamatunkäännöksiä</string>
-    <string name="setup_step2_subtitle">Ota raamattutiedostosi käyttöön jakeiden näyttämistä varten</string>
-    <string name="setup_step2_step1">1. Avaa asetukset työkalurivin ⚙-painikkeesta</string>
-    <string name="setup_step2_step2">2. Siirry Järjestelmä-välilehdelle</string>
-    <string name="setup_step2_step5">5. Napsauta ”Lataa Raamattuja…” ja asenna tarvitsemasi käännökset</string>
-    <string name="setup_step2_download_hint">Yli 1 500 käännöstä yli 1 000 kielellä on saatavilla eBible.orgista ja Zefania-arkistosta. Jokainen näyttää tekijänoikeutensa ennen asennusta.</string>
-    <string name="setup_step2_tip">Onko sinulla jo raamattutiedostoja? Osoita kansio niihin, niin ne otetaan käyttöön automaattisesti.</string>
-    <string name="setup_step2_tip2">Onko sinulla Raamattu toisessa muodossa? Laulu- ja Raamattumuunnin (Ohje → Laulu- ja Raamattumuunnin) voi muuntaa sen.</string>
     <string name="setup_step3_title">Lisää laulukirjoja</string>
-    <string name="setup_step3_subtitle">Osoita sovellus laulukokoelmasi kansioon</string>
-    <string name="setup_step3_step3">3. Napsauta ”Selaa…” kohdan Laulujen tallennuskansio vierestä</string>
-    <string name="setup_step3_step4">4. Valitse kansio, joka sisältää laulutiedostosi</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Tarvitaan videon ja äänen toistoon dioissa</string>
     <string name="setup_step5_vlc_ok">VLC on asennettu ja valmis</string>
-    <string name="setup_step5_vlc_missing">VLC:tä ei löytynyt tästä järjestelmästä</string>
-    <string name="setup_step5_vlc_wrong_arch">Asennettuna on väärä VLC-arkkitehtuuri</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Suorittimesi arkkitehtuuri poikkeaa asennetusta VLC:stä. Lataa oikea versio alta.</string>
-    <string name="setup_step5_vlc_load_failed">VLC löytyi, mutta sitä ei voitu ladata</string>
     <string name="setup_step5_vlc_load_failed_detail">VLC-asennus havaittiin, mutta sitä ei voitu ladata oikein. Kokeile asentaa VLC uudelleen (Windowsissa asenna myös Microsoft Visual C++ Redistributable) ja tarkista sitten alta uudelleen.</string>
     <string name="setup_step5_download">Lataa VLC</string>
     <string name="setup_step5_download_silicon">Lataa VLC (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">Kaikki välilehdet — Laulut, Raamattu, Diat, Media, Kanvas — lähettävät sisältöä samaan projisointi-ikkunaan. Välilehtikohtaiset asetukset hallitsevat fontteja, taustoja ja asettelua.</string>
     <string name="setup_proj_tip2">Voit avata ja sulkea projisointi-ikkunan milloin tahansa Näytä-valikosta tai näppäinoikotiellä.</string>
     <string name="setup_proj_lang_note">Oletuksena yksi näyttö näyttää kaiken sisällön — laulut ja Raamatun yhdessä. Jos lisäät toisen näytön, käytä näyttökohtaisia laulun ja Raamatun kielivalikkoja jakaaksesi kaksikielisen laulun kahdelle näytölle tai näyttääksesi eri raamatunkäännöksen sivunäytöllä.</string>
-    <string name="setup_step4_title">Kaikki on valmista!</string>
-    <string name="setup_step4_body">Voit aina lisätä sisältöä tai muuttaa asetuksia myöhemmin työkalurivin ⚙ Asetukset -painikkeesta.</string>
-    <string name="setup_step4_hint">Tämä opas on aina saatavilla valikosta Ohje → Aloitus.</string>
     <string name="schedule_open_failed_title">Ohjelmaa ei voitu avata</string>
     <string name="schedule_open_not_a_schedule">%1$s ei ole ChurchPresenter-ohjelma, joten mitään ei avattu eikä ohjelmasi muuttunut. Jos se tuli latauksena tai sähköpostissa, tarkista, että tallensit itse .cps-tiedoston etkä sivua, jolta siihen linkitettiin.</string>
     <string name="schedule_open_unreadable">Tiedostoa %1$s ei voitu lukea, joten mitään ei avattu eikä ohjelmasi muuttunut. Tarkista, että tiedosto on yhä olemassa ja että sinulla on oikeus avata se.</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">Osoita laulukansiota — sanat, soinnut ja toiset kielet tulevat mukana.</string>
     <string name="setup_welcome_projection_title">Jokainen näyttö katettu</string>
     <string name="setup_welcome_projection_body">Pääprojektori, alapalkki ja lavamonitori — kullakin oma ulkoasunsa.</string>
-    <string name="setup_bible_choose_folder">Napsauta Raamattukansion vieressä ”Selaa...” ja valitse kansio Raamattutiedostoillesi.</string>
-    <string name="setup_bible_pick_translations">Siirry Raamattu-välilehdelle ja valitse käännöksesi — ensimmäinen on ensisijainen.</string>
-    <string name="setup_songs_format_note">Laulukirjaston kansio lukee .song-tiedostoja. Toisessa muodossa tallennetut laulut on ensin muunnettava.</string>
-    <string name="setup_songs_converter_body">Siirrytkö ohjelmasta SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm tai SoftProjector? Sisäänrakennettu laulu- ja Raamattumuunnin lukee ne kaikki — ja sanoitukset PDF-, Word-, PowerPoint- ja Keynote-tiedostoista — ja kirjoittaa .song-tiedostot, joita tämä kansio odottaa.</string>
-    <string name="setup_songs_samples_note">Eikö lauluja vielä ole? Järjestelmä-välilehden ”Lisää esimerkkilauluja” täyttää kansion toimivalla valikoimalla.</string>
     <string name="setup_proj_rows_note">Jokainen liitetty näyttö saa alle oman rivinsä. Esitysikkunoiden määrä seuraa siitä, mitä siellä määrität, joten sitä ei tarvitse asettaa käsin.</string>
     <string name="setup_proj_assign_note">Valitse kullekin näytölle kohdenäyttö ja näyttötila ja määritä sitten kohdassa ”Sisällön ulostulot”, mitä siinä näkyy. ”Ohita tyylit” antaa näytölle oman ulkoasunsa.</string>
     <string name="setup_media_why_title">Miksi VLC?</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">Raamatunkäännökset</string>
     <string name="setup_summary_bible_value">%1$d asennettu</string>
     <string name="setup_summary_songs_value">%1$d kirjaa · %2$d laulua</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Linkitetty</string>
+    <string name="setup_folder_linked_count">Linkitetty · %1$s</string>
+    <string name="setup_open_converter">Avaa muunnin</string>
+    <string name="setup_path_storage">Asetukset › Järjestelmä › Tallennus</string>
+    <string name="setup_path_bible">Asetukset › Raamattu</string>
+    <string name="setup_bible_subtitle">Valitse, mihin Raamatut tallennetaan, ja lataa sitten tarvitsemasi.</string>
+    <string name="setup_bible_folder">Raamattukansio</string>
+    <string name="setup_bible_have_files">Onko sinulla jo Raamattutiedostoja? Valitse kansio, jossa ne ovat.</string>
+    <string name="setup_bible_download_body">Yli 1 500 käännöstä yli 1 000 kielellä eBible.orgista ja Zefania-arkistosta. Jokaisen tekijänoikeustiedot näytetään ennen asennusta.</string>
+    <string name="setup_bible_other_format_title">Raamattu toisessa muodossa?</string>
+    <string name="setup_bible_other_format_body">Laulu- ja Raamattumuunnin muuntaa sen tiedostoksi, jota ChurchPresenter osaa lukea.</string>
+    <string name="setup_bible_later">Myöhemmin: %1$s kansiota varten, %2$s ensisijaisen käännöksen valintaan.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter lukee laulukirjat kansiosta, jossa on .song-tiedostoja.</string>
+    <string name="setup_songs_folder">Laulukansio</string>
+    <string name="setup_songs_book_count">%1$d kirjaa</string>
+    <string name="setup_songs_no_songs">Ei vielä lauluja? Lisää näytteet kokeillaksesi.</string>
+    <string name="setup_songs_other_app_title">Siirrytkö toisesta sovelluksesta?</string>
+    <string name="setup_songs_other_app_body">Laulu- ja Raamattumuunnin tuo lauluja näistä sovelluksista sekä sanoituksia PDF-, Word-, PowerPoint- ja Keynote-tiedostoista ja tallentaa ne .song-tiedostoiksi.</string>
+    <string name="setup_songs_later">Myöhemmin: %1$s, Laulut-rivi.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video ja ääni</string>
+    <string name="setup_media_ready_body">Diojesi videot ja äänet toistetaan. Täällä ei tarvitse tehdä mitään.</string>
+    <string name="setup_media_missing_title">VLC:tä ei ole asennettu</string>
+    <string name="setup_media_missing_body">Lataa VLC, asenna se ja valitse sitten Tarkista uudelleen. Voit myös ohittaa tämän ja lisätä sen myöhemmin.</string>
+    <string name="setup_media_wrong_arch_title">Tämä VLC on eri suorittimelle</string>
+    <string name="setup_media_failed_title">VLC:n lataus epäonnistui</string>
+    <string name="setup_media_pick_mac">Mikä Mac sinulla on?</string>
+    <string name="setup_media_get_vlc">Hanki VLC</string>
+    <string name="setup_media_right_version">Hanki oikea versio</string>
+    <string name="setup_media_reinstall">Asenna VLC uudelleen</string>
+    <string name="setup_media_recheck_hint">Asensitko sen? Tarkista uudelleen käynnistämättä uudelleen.</string>
+    <string name="setup_media_missing_status">VLC:tä ei löydy</string>
+    <string name="setup_media_wrong_arch_status">Väärä VLC-versio</string>
+    <string name="setup_media_failed_status">VLC:n lataus epäonnistui</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Kaikki on valmista</string>
+    <string name="setup_ready_subtitle">Tässä on, mikä on valmiina. Voit lisätä lisää milloin tahansa.</string>
+    <string name="setup_ready_add">Lisää</string>
+    <string name="setup_ready_find_again">Mistä löydät sen</string>
+    <string name="setup_ready_settings">Asetukset</string>
+    <string name="setup_ready_settings_where">Työkalurivin Asetukset-painike</string>
+    <string name="setup_ready_guide">Tämä opas</string>
+    <string name="setup_ready_guide_where">Ohje › Aloitus</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Malli</string>
     <string name="profile_bg_lottie_picker_elsewhere">Asetetaan alempana kohdassa Alapalkki.</string>

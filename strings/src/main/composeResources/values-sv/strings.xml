@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">Välkommen till ChurchPresenter</string>
     <string name="setup_step1_body">Den här snabbguiden hjälper dig att ställa in bibelöversättningar och sångböcker så att du kan börja presentera direkt.</string>
     <string name="setup_step2_title">Lägg till bibelöversättningar</string>
-    <string name="setup_step2_subtitle">Ställ in dina bibelfiler för att kunna visa verser</string>
-    <string name="setup_step2_step1">1. Öppna Inställningar med ⚙-knappen i verktygsfältet</string>
-    <string name="setup_step2_step2">2. Gå till fliken System</string>
-    <string name="setup_step2_step5">5. Klicka på "Ladda ner biblar…" och installera de översättningar du behöver</string>
-    <string name="setup_step2_download_hint">Över 1 500 översättningar på mer än 1 000 språk finns hos eBible.org och i Zefania-arkivet. Varje översättning visar sin upphovsrätt innan du installerar den.</string>
-    <string name="setup_step2_tip">Har du redan bibelfiler? Peka mappen mot dem i stället, då hittas de automatiskt.</string>
-    <string name="setup_step2_tip2">Har du en bibel i ett annat format? Sång- och bibelkonverteraren (Hjälp → Sång- och bibelkonverterare) kan konvertera den.</string>
     <string name="setup_step3_title">Lägg till sångböcker</string>
-    <string name="setup_step3_subtitle">Visa programmet var ditt sångbibliotek finns</string>
-    <string name="setup_step3_step3">3. Klicka på "Bläddra…" vid Mapp för sånger</string>
-    <string name="setup_step3_step4">4. Välj en mapp som innehåller dina sångfiler</string>
-    <string name="setup_step5_title">VLC media player</string>
     <string name="setup_step5_subtitle">Behövs för att spela upp video och ljud i bilderna</string>
     <string name="setup_step5_vlc_ok">VLC är installerat och klart</string>
-    <string name="setup_step5_vlc_missing">VLC hittades inte på den här datorn</string>
-    <string name="setup_step5_vlc_wrong_arch">Fel VLC-arkitektur är installerad</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Din processorarkitektur skiljer sig från den installerade VLC-versionen. Ladda ner rätt version nedan.</string>
-    <string name="setup_step5_vlc_load_failed">VLC hittades men kunde inte läsas in</string>
     <string name="setup_step5_vlc_load_failed_detail">En VLC-installation hittades, men den kunde inte läsas in korrekt. Prova att installera om VLC (installera även Microsoft Visual C++ Redistributable på Windows) och kontrollera sedan igen nedan.</string>
     <string name="setup_step5_download">Ladda ner VLC</string>
     <string name="setup_step5_download_silicon">Ladda ner VLC (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">Alla flikar – Sånger, Bibel, Presentationer, Media, Canvas – skickar innehåll till samma projektionsfönster. Inställningarna per flik styr teckensnitt, bakgrunder och layout.</string>
     <string name="setup_proj_tip2">Du kan öppna och stänga projektionsfönstret när du vill från menyn Visa eller med kortkommandot.</string>
     <string name="setup_proj_lang_note">Som standard visar en skärm allt innehåll – både sånger och bibeltext. Om du lägger till en andra skärm kan du använda menyerna för sång- och bibelspråk per skärm för att dela en tvåspråkig sång mellan två skärmar, eller visa en annan bibelöversättning på en sidoskärm.</string>
-    <string name="setup_step4_title">Nu är allt klart!</string>
-    <string name="setup_step4_body">Du kan alltid lägga till mer innehåll eller ändra inställningar senare genom att klicka på ⚙ Inställningar i verktygsfältet.</string>
-    <string name="setup_step4_hint">Den här guiden finns alltid under Hjälp → Kom igång.</string>
     <string name="schedule_open_failed_title">Kunde inte öppna programmet</string>
     <string name="schedule_open_not_a_schedule">%1$s är inte ett ChurchPresenter-program, så inget öppnades och ditt program är oförändrat. Om den kom från en nedladdning eller ett e-postmeddelande, kontrollera att du sparade själva .cps-filen och inte sidan den länkades från.</string>
     <string name="schedule_open_unreadable">%1$s kunde inte läsas, så inget öppnades och ditt program är oförändrat. Kontrollera att filen fortfarande finns och att du har behörighet att öppna den.</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">Peka ut en mapp med sånger — texter, ackord och andraspråk följer med.</string>
     <string name="setup_welcome_projection_title">Varje skärm täckt</string>
     <string name="setup_welcome_projection_body">Huvudprojektor, nedre tredjedel och scenmonitor — var och en med eget utseende.</string>
-    <string name="setup_bible_choose_folder">Klicka på ”Bläddra...” bredvid bibelmappen och välj en mapp för dina bibelfiler.</string>
-    <string name="setup_bible_pick_translations">Gå till fliken Bibel och välj dina översättningar — den första är den primära.</string>
-    <string name="setup_songs_format_note">Sångbibliotekets mapp läser .song-filer. Sånger sparade i ett annat format måste konverteras först.</string>
-    <string name="setup_songs_converter_body">Kommer du från SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm eller SoftProjector? Den inbyggda sång- och bibelkonverteraren läser dem alla — och sångtexter ur PDF, Word, PowerPoint och Keynote — och skriver de .song-filer som mappen förväntar sig.</string>
-    <string name="setup_songs_samples_note">Inga sånger än? ”Lägg till exempelsånger” på fliken System fyller mappen med en fungerande uppsättning.</string>
     <string name="setup_proj_rows_note">Varje ansluten skärm får en egen rad nedan. Antalet presentationsfönster följer av vad du tilldelar där, så det behöver inte ställas in för hand.</string>
     <string name="setup_proj_assign_note">Välj en skärm och ett visningsläge för varje rad, och ange sedan under ”Innehållsutgångar” vad som ska visas. ”Skriv över stilar” ger den skärmen ett eget utseende.</string>
     <string name="setup_media_why_title">Varför VLC?</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">Bibelöversättningar</string>
     <string name="setup_summary_bible_value">%1$d installerade</string>
     <string name="setup_summary_songs_value">%1$d böcker · %2$d sånger</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Länkad</string>
+    <string name="setup_folder_linked_count">Länkad · %1$s</string>
+    <string name="setup_open_converter">Öppna konverteraren</string>
+    <string name="setup_path_storage">Inställningar › System › Lagring</string>
+    <string name="setup_path_bible">Inställningar › Bibel</string>
+    <string name="setup_bible_subtitle">Välj var biblarna ska sparas och ladda sedan ner de du behöver.</string>
+    <string name="setup_bible_folder">Bibelmapp</string>
+    <string name="setup_bible_have_files">Har du redan bibelfiler? Välj mappen där de finns.</string>
+    <string name="setup_bible_download_body">Över 1 500 översättningar på mer än 1 000 språk från eBible.org och Zefania-arkivet. Varje översättning visar sin upphovsrätt innan du installerar den.</string>
+    <string name="setup_bible_other_format_title">Bibel i ett annat format?</string>
+    <string name="setup_bible_other_format_body">Sång- och bibelkonverteraren gör om den till en fil som ChurchPresenter kan läsa.</string>
+    <string name="setup_bible_later">Senare: %1$s för mappen, %2$s för att välja huvudöversättning.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter läser sångböcker från en mapp med .song-filer.</string>
+    <string name="setup_songs_folder">Sångmapp</string>
+    <string name="setup_songs_book_count">%1$d böcker</string>
+    <string name="setup_songs_no_songs">Inga sånger än? Lägg till exemplen för att prova.</string>
+    <string name="setup_songs_other_app_title">Kommer du från en annan app?</string>
+    <string name="setup_songs_other_app_body">Sång- och bibelkonverteraren importerar från de här apparna, plus sångtexter från PDF, Word, PowerPoint och Keynote, och skapar .song-filer.</string>
+    <string name="setup_songs_later">Senare: %1$s, raden Sånger.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video och ljud</string>
+    <string name="setup_media_ready_body">Video och ljud i dina bilder kommer att spelas upp. Inget att göra här.</string>
+    <string name="setup_media_missing_title">VLC är inte installerat</string>
+    <string name="setup_media_missing_body">Ladda ner VLC, installera det och välj sedan Kontrollera igen. Du kan också hoppa över detta och lägga till det senare.</string>
+    <string name="setup_media_wrong_arch_title">Den här VLC-versionen är för en annan processor</string>
+    <string name="setup_media_failed_title">VLC kunde inte läsas in</string>
+    <string name="setup_media_pick_mac">Vilken Mac har du?</string>
+    <string name="setup_media_get_vlc">Hämta VLC</string>
+    <string name="setup_media_right_version">Hämta rätt version</string>
+    <string name="setup_media_reinstall">Installera om VLC</string>
+    <string name="setup_media_recheck_hint">Har du installerat det? Kontrollera igen utan att starta om.</string>
+    <string name="setup_media_missing_status">VLC hittades inte</string>
+    <string name="setup_media_wrong_arch_status">Fel VLC-version</string>
+    <string name="setup_media_failed_status">VLC kunde inte läsas in</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Allt är klart</string>
+    <string name="setup_ready_subtitle">Det här är klart. Du kan lägga till mer när som helst.</string>
+    <string name="setup_ready_add">Lägg till</string>
+    <string name="setup_ready_find_again">Hitta det igen</string>
+    <string name="setup_ready_settings">Inställningar</string>
+    <string name="setup_ready_settings_where">Knappen Inställningar i verktygsfältet</string>
+    <string name="setup_ready_guide">Den här guiden</string>
+    <string name="setup_ready_guide_where">Hjälp › Kom igång</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Mall</string>
     <string name="profile_bg_lottie_picker_elsewhere">Ställs in under Namnskyltsband nedan.</string>

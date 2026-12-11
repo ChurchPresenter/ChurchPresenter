@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -22,9 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.appearance
 import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.content_outputs
 import org.churchpresenter.strings.generated.resources.content_outputs_enabled_short
 import org.churchpresenter.strings.generated.resources.detected_screens
@@ -38,8 +34,6 @@ import org.churchpresenter.strings.generated.resources.projection
 import org.churchpresenter.strings.generated.resources.projection_auto_display
 import org.churchpresenter.strings.generated.resources.projection_target_display
 import org.churchpresenter.strings.generated.resources.screen_assignment
-import org.churchpresenter.strings.generated.resources.setup_bible_choose_folder
-import org.churchpresenter.strings.generated.resources.setup_bible_pick_translations
 import org.churchpresenter.strings.generated.resources.setup_proj_assign_note
 import org.churchpresenter.strings.generated.resources.setup_proj_lang_note
 import org.churchpresenter.strings.generated.resources.setup_proj_rows_note
@@ -50,104 +44,8 @@ import org.churchpresenter.strings.generated.resources.setup_proj_subtitle
 import org.churchpresenter.strings.generated.resources.setup_proj_tip
 import org.churchpresenter.strings.generated.resources.setup_proj_tip2
 import org.churchpresenter.strings.generated.resources.setup_proj_title
-import org.churchpresenter.strings.generated.resources.setup_songs_converter_body
-import org.churchpresenter.strings.generated.resources.shortcut_description_open_converter
-import org.churchpresenter.strings.generated.resources.setup_songs_format_note
-import org.churchpresenter.strings.generated.resources.setup_songs_samples_note
-import org.churchpresenter.strings.generated.resources.setup_step2_download_hint
-import org.churchpresenter.strings.generated.resources.setup_step2_step1
-import org.churchpresenter.strings.generated.resources.setup_step2_step2
-import org.churchpresenter.strings.generated.resources.setup_step2_step5
-import org.churchpresenter.strings.generated.resources.setup_step2_subtitle
-import org.churchpresenter.strings.generated.resources.setup_step2_tip
-import org.churchpresenter.strings.generated.resources.setup_step2_tip2
-import org.churchpresenter.strings.generated.resources.setup_step2_title
-import org.churchpresenter.strings.generated.resources.setup_step3_step3
-import org.churchpresenter.strings.generated.resources.setup_step3_step4
-import org.churchpresenter.strings.generated.resources.setup_step3_subtitle
-import org.churchpresenter.strings.generated.resources.setup_step3_title
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
-
-@Composable
-internal fun BibleStep(onOpenSettings: () -> Unit) {
-    WizardPanelHeader(
-        icon = Icons.Filled.Book,
-        title = stringResource(Res.string.setup_step2_title),
-        subtitle = stringResource(Res.string.setup_step2_subtitle),
-        instructionCount = BIBLE_INSTRUCTIONS,
-    )
-    InstructionStep(number = 1, text = stringResource(Res.string.setup_step2_step1)) {
-        OpenSettingsButton(onOpenSettings)
-    }
-    InstructionStep(number = 2, text = stringResource(Res.string.setup_step2_step2)) {
-        SettingsTabHint(highlightedTab = stringResource(Res.string.appearance))
-    }
-    InstructionStep(number = 3, text = stringResource(Res.string.setup_bible_choose_folder))
-    InstructionStep(number = 4, text = stringResource(Res.string.setup_step2_step5)) {
-        TipBox(text = stringResource(Res.string.setup_step2_download_hint))
-    }
-    // Names translations in the plural: the app carries an ordered stack of them, and saying only
-    // "primary" left multi-translation mode undiscoverable from the wizard.
-    InstructionStep(number = 5, text = stringResource(Res.string.setup_bible_pick_translations)) {
-        SettingsTabHint(highlightedTab = stringResource(Res.string.bible))
-    }
-    TipBox(text = stringResource(Res.string.setup_step2_tip))
-    TipBox(text = stringResource(Res.string.setup_step2_tip2))
-}
-
-@Composable
-internal fun SongsStep(onOpenSettings: () -> Unit, onOpenConverter: () -> Unit) {
-    WizardPanelHeader(
-        icon = Icons.Filled.MusicNote,
-        title = stringResource(Res.string.setup_step3_title),
-        subtitle = stringResource(Res.string.setup_step3_subtitle),
-        instructionCount = SONG_INSTRUCTIONS,
-    )
-    InstructionStep(number = 1, text = stringResource(Res.string.setup_step2_step1)) {
-        OpenSettingsButton(onOpenSettings)
-    }
-    InstructionStep(number = 2, text = stringResource(Res.string.setup_step2_step2)) {
-        SettingsTabHint(highlightedTab = stringResource(Res.string.appearance))
-    }
-    InstructionStep(number = 3, text = stringResource(Res.string.setup_step3_step3))
-    InstructionStep(number = 4, text = stringResource(Res.string.setup_step3_step4)) {
-        TipBox(text = stringResource(Res.string.setup_songs_format_note))
-    }
-    ConverterCallout(onOpenConverter)
-    TipBox(text = stringResource(Res.string.setup_songs_samples_note))
-}
-
-/**
- * The way in for a user whose songs are in another app's format.
- *
- * The step above tells them the folder reads `.song` and nothing else, which is true and, on its
- * own, a dead end — so this names the formats the bundled Converter does read and opens it.
- */
-@Composable
-private fun ConverterCallout(onOpenConverter: () -> Unit) {
-    val shape = AppTheme.shapes.card
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .border(1.dp, AppTheme.colors.primary.copy(alpha = 0.4f), shape)
-            .background(AppTheme.colors.primary.copy(alpha = 0.07f))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(
-            text = stringResource(Res.string.setup_songs_converter_body),
-            style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface,
-        )
-        StandardButton(
-            text = stringResource(Res.string.shortcut_description_open_converter),
-            onClick = onOpenConverter,
-        )
-    }
-}
 
 // ── Step 6: projection ───────────────────────────────────────────────────────────────────────
 
@@ -256,14 +154,6 @@ private fun MockColumn(label: String, value: String) {
         }
     }
 }
-
-// ── Step 7: media ────────────────────────────────────────────────────────────────────────────
-
-private const val BIBLE_INSTRUCTIONS = 5
-
-// ── Step 5: song books ───────────────────────────────────────────────────────────────────────
-
-private const val SONG_INSTRUCTIONS = 4
 
 private const val PROJECTION_INSTRUCTIONS = 5
 

@@ -1861,24 +1861,10 @@
     <string name="setup_step1_title">Dobro došli u ChurchPresenter</string>
     <string name="setup_step1_body">Ovaj kratki vodič pomoći će vam da postavite biblijske prijevode i pjesmarice kako biste odmah mogli početi prikazivati.</string>
     <string name="setup_step2_title">Dodajte biblijske prijevode</string>
-    <string name="setup_step2_subtitle">Postavite svoje biblijske datoteke za prikaz redaka</string>
-    <string name="setup_step2_step1">1. Otvorite Postavke gumbom ⚙ na alatnoj traci</string>
-    <string name="setup_step2_step2">2. Idite na karticu Sustav</string>
-    <string name="setup_step2_step5">5. Kliknite „Preuzmi Biblije…" i instalirajte prijevode koji vam trebaju</string>
-    <string name="setup_step2_download_hint">Preko 1.500 prijevoda na više od 1.000 jezika dostupno je s eBible.org i iz Zefania arhive. Svaki prikazuje svoja autorska prava prije instalacije.</string>
-    <string name="setup_step2_tip">Već imate biblijske datoteke? Usmjerite mapu na njih i bit će automatski učitane.</string>
-    <string name="setup_step2_tip2">Imate Bibliju u drugom formatu? Pretvarač pjesama i Biblije (Pomoć → Pretvarač pjesama i Biblije) može je pretvoriti.</string>
     <string name="setup_step3_title">Dodajte pjesmarice</string>
-    <string name="setup_step3_subtitle">Usmjerite aplikaciju na mapu sa svojom zbirkom pjesama</string>
-    <string name="setup_step3_step3">3. Kliknite „Pregledaj…" pored Mape s pjesmama</string>
-    <string name="setup_step3_step4">4. Odaberite mapu koja sadrži vaše datoteke pjesama</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Potreban je za reprodukciju videa i zvuka u slajdovima</string>
     <string name="setup_step5_vlc_ok">VLC je instaliran i spreman</string>
-    <string name="setup_step5_vlc_missing">VLC nije pronađen na ovom sustavu</string>
-    <string name="setup_step5_vlc_wrong_arch">Instalirana je pogrešna arhitektura VLC-a</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Arhitektura vašeg procesora razlikuje se od instaliranog VLC-a. Preuzmite ispravnu verziju u nastavku.</string>
-    <string name="setup_step5_vlc_load_failed">VLC je pronađen, ali se nije mogao učitati</string>
     <string name="setup_step5_vlc_load_failed_detail">Pronađena je instalacija VLC-a, ali se nije mogla ispravno učitati. Pokušajte ponovno instalirati VLC (na Windowsima instalirajte i Microsoft Visual C++ Redistributable), a zatim ponovno provjerite u nastavku.</string>
     <string name="setup_step5_download">Preuzmi VLC</string>
     <string name="setup_step5_download_silicon">Preuzmi VLC (Apple Silicon)</string>
@@ -1893,9 +1879,6 @@
     <string name="setup_proj_tip">Sve kartice — Pjesme, Biblija, Slajdovi, Mediji, Platno — šalju sadržaj u isti projekcijski prozor. Postavke po kartici određuju fontove, pozadine i raspored.</string>
     <string name="setup_proj_tip2">Projekcijski prozor možete otvoriti i zatvoriti u bilo kojem trenutku iz izbornika Prikaz ili tipkovnim prečacem.</string>
     <string name="setup_proj_lang_note">Zadano jedan zaslon prikazuje sav sadržaj — pjesme i Bibliju zajedno. Dodate li drugi zaslon, pomoću padajućih izbornika jezika za pjesme i Bibliju po zaslonu možete dvojezičnu pjesmu podijeliti na dva zaslona ili na bočnom zaslonu prikazati drugi biblijski prijevod.</string>
-    <string name="setup_step4_title">Sve je spremno!</string>
-    <string name="setup_step4_body">Sadržaj možete dodati ili postavke promijeniti bilo kada klikom na gumb ⚙ Postavke na alatnoj traci.</string>
-    <string name="setup_step4_hint">Ovaj je vodič uvijek dostupan iz izbornika Pomoć → Prvi koraci.</string>
     <string name="schedule_open_failed_title">Raspored se nije mogao otvoriti</string>
     <string name="schedule_open_not_a_schedule">%1$s nije ChurchPresenter raspored, pa ništa nije otvoreno i vaš je raspored nepromijenjen. Ako je stigao preuzimanjem ili e-poštom, provjerite jeste li spremili samu .cps datoteku, a ne stranicu s koje je povezana.</string>
     <string name="schedule_open_unreadable">%1$s nije se mogao pročitati, pa ništa nije otvoreno i vaš je raspored nepromijenjen. Provjerite je li datoteka još ondje i imate li dopuštenje da je otvorite.</string>
@@ -2431,11 +2414,6 @@
     <string name="setup_welcome_songs_body">Pokažite na mapu s pjesmama — tekstovi, akordi i drugi jezici dolaze sami.</string>
     <string name="setup_welcome_projection_title">Svaki zaslon pokriven</string>
     <string name="setup_welcome_projection_body">Glavni projektor, donja traka i scenski monitor — svaki sa svojim izgledom.</string>
-    <string name="setup_bible_choose_folder">Kliknite „Pregledaj...” pokraj mape Biblija i odaberite mapu za datoteke Biblija.</string>
-    <string name="setup_bible_pick_translations">Idite na karticu Biblija i odaberite prijevode — prvi je glavni.</string>
-    <string name="setup_songs_format_note">Mapa knjižnice pjesama čita datoteke .song. Pjesme spremljene u drugom formatu treba najprije pretvoriti.</string>
-    <string name="setup_songs_converter_body">Prelazite sa SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm ili SoftProjector? Ugrađeni pretvarač pjesama i Biblije čita sve njih — i tekstove iz PDF-a, Worda, PowerPointa i Keynotea — te zapisuje .song datoteke koje ova mapa očekuje.</string>
-    <string name="setup_songs_samples_note">Još nemate pjesama? Gumb „Dodaj primjere pjesama” na kartici Sustav napunit će mapu radnim skupom.</string>
     <string name="setup_proj_rows_note">Svaki povezani zaslon dobiva vlastiti redak ispod. Broj prozora prikaza proizlazi iz onoga što ondje dodijelite, pa ga ne treba postavljati ručno.</string>
     <string name="setup_proj_assign_note">Za svaki zaslon odaberite prikaz i način prikaza, a zatim u „Izlazima sadržaja” odredite što će se na njemu pojaviti. „Zamijeni stilove” daje tom zaslonu vlastiti izgled.</string>
     <string name="setup_media_why_title">Zašto VLC?</string>
@@ -2444,6 +2422,53 @@
     <string name="setup_summary_bible">Prijevodi Biblije</string>
     <string name="setup_summary_bible_value">instalirano: %1$d</string>
     <string name="setup_summary_songs_value">%1$d pjesmarica · %2$d pjesama</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Povezano</string>
+    <string name="setup_folder_linked_count">Povezano · %1$s</string>
+    <string name="setup_open_converter">Otvori pretvarač</string>
+    <string name="setup_path_storage">Postavke › Sustav › Pohrana</string>
+    <string name="setup_path_bible">Postavke › Biblija</string>
+    <string name="setup_bible_subtitle">Odaberite gdje se čuvaju Biblije, a zatim preuzmite one koje trebate.</string>
+    <string name="setup_bible_folder">Mapa Biblija</string>
+    <string name="setup_bible_have_files">Već imate datoteke Biblije? Odaberite mapu u kojoj se nalaze.</string>
+    <string name="setup_bible_download_body">Više od 1.500 prijevoda na više od 1.000 jezika s eBible.org i iz arhive Zefania. Svaki prije instalacije prikazuje svoja autorska prava.</string>
+    <string name="setup_bible_other_format_title">Biblija u drugom formatu?</string>
+    <string name="setup_bible_other_format_body">Pretvarač pjesama i Biblije pretvara je u datoteku koju ChurchPresenter može čitati.</string>
+    <string name="setup_bible_later">Kasnije: %1$s za mapu, %2$s za odabir glavnog prijevoda.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter čita pjesmarice iz mape s .song datotekama.</string>
+    <string name="setup_songs_folder">Mapa pjesama</string>
+    <string name="setup_songs_book_count">Pjesmarice: %1$d</string>
+    <string name="setup_songs_no_songs">Još nemate pjesama? Dodajte primjere da isprobate.</string>
+    <string name="setup_songs_other_app_title">Prelazite s druge aplikacije?</string>
+    <string name="setup_songs_other_app_body">Pretvarač pjesama i Biblije uvozi iz ovih aplikacija, kao i tekstove iz PDF, Word, PowerPoint i Keynote datoteka, te stvara .song datoteke.</string>
+    <string name="setup_songs_later">Kasnije: %1$s, redak Pjesme.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video i zvuk</string>
+    <string name="setup_media_ready_body">Videozapisi i zvuk u vašim slajdovima reproducirat će se. Ovdje nema ništa za napraviti.</string>
+    <string name="setup_media_missing_title">VLC nije instaliran</string>
+    <string name="setup_media_missing_body">Preuzmite VLC, instalirajte ga, a zatim odaberite Provjeri ponovno. Ovo možete i preskočiti i dodati ga kasnije.</string>
+    <string name="setup_media_wrong_arch_title">Ovaj VLC je za drugi procesor</string>
+    <string name="setup_media_failed_title">VLC se nije učitao</string>
+    <string name="setup_media_pick_mac">Koji Mac imate?</string>
+    <string name="setup_media_get_vlc">Preuzmi VLC</string>
+    <string name="setup_media_right_version">Preuzmi ispravnu verziju</string>
+    <string name="setup_media_reinstall">Ponovno instaliraj VLC</string>
+    <string name="setup_media_recheck_hint">Instalirali ste ga? Provjerite ponovno bez ponovnog pokretanja.</string>
+    <string name="setup_media_missing_status">VLC nije pronađen</string>
+    <string name="setup_media_wrong_arch_status">Pogrešna verzija VLC-a</string>
+    <string name="setup_media_failed_status">Učitavanje VLC-a nije uspjelo</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Sve je spremno</string>
+    <string name="setup_ready_subtitle">Ovo je spremno. Više možete dodati bilo kada.</string>
+    <string name="setup_ready_add">Dodaj</string>
+    <string name="setup_ready_find_again">Gdje to ponovno pronaći</string>
+    <string name="setup_ready_settings">Postavke</string>
+    <string name="setup_ready_settings_where">Gumb Postavke na alatnoj traci</string>
+    <string name="setup_ready_guide">Ovaj vodič</string>
+    <string name="setup_ready_guide_where">Pomoć › Prvi koraci</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Predložak</string>
     <string name="profile_bg_lottie_picker_elsewhere">Postavlja se u odjeljku Traka donje trake, niže.</string>

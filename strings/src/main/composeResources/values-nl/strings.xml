@@ -1647,23 +1647,10 @@
     <string name="setup_step1_title">Welkom bij ChurchPresenter</string>
     <string name="setup_step1_body">Deze snelle gids helpt u bij het instellen van bijbelvertalingen en liedboeken zodat u direct kunt beginnen met presenteren.</string>
     <string name="setup_step2_title">Bijbelvertalingen toevoegen</string>
-    <string name="setup_step2_subtitle">Stel uw bijbelbestanden in voor versweergave</string>
-    <string name="setup_step2_step1">1. Open Instellingen via de ⚙ knop in de werkbalk</string>
-    <string name="setup_step2_step2">2. Ga naar het tabblad Systeem</string>
-    <string name="setup_step2_step5">5. Ga naar het tabblad Bijbel en kies een primaire bijbel</string>
-    <string name="setup_step2_tip">Zoek op internet naar een Bijbel XML-bestand in uw taal.</string>
-    <string name="setup_step2_tip2">Heeft u een Bijbel in een ander formaat? De Lied- en Bijbelconverter (Help → Lied- en Bijbelconverter) kan hem converteren.</string>
     <string name="setup_step3_title">Liedboeken toevoegen</string>
-    <string name="setup_step3_subtitle">Wijs de app naar uw liedbibliotheekmap</string>
-    <string name="setup_step3_step3">3. Klik op "Bladeren…" naast Liederen Opslagmap</string>
-    <string name="setup_step3_step4">4. Selecteer een map met uw liedbestanden</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Vereist voor video- en audioweergave in dia's</string>
     <string name="setup_step5_vlc_ok">VLC is geïnstalleerd en klaar</string>
-    <string name="setup_step5_vlc_missing">VLC is niet gevonden op dit systeem</string>
-    <string name="setup_step5_vlc_wrong_arch">Verkeerde VLC-architectuur geïnstalleerd</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Uw CPU-architectuur verschilt van de geïnstalleerde VLC. Download de juiste versie hieronder.</string>
-    <string name="setup_step5_vlc_load_failed">VLC gevonden maar laden mislukt</string>
     <string name="setup_step5_vlc_load_failed_detail">Er is een VLC-installatie gevonden, maar deze kon niet correct worden geladen. Probeer VLC opnieuw te installeren (installeer op Windows ook de Microsoft Visual C++ Redistributable) en controleer hieronder opnieuw.</string>
     <string name="setup_step5_download_silicon">VLC downloaden (Apple Silicon)</string>
     <string name="setup_step5_download_intel">VLC downloaden (Intel)</string>
@@ -1678,9 +1665,6 @@
     <string name="setup_proj_tip">Elk tabblad — Liederen, Bijbel, Dia&apos;s, Media, Canvas — stuurt inhoud naar hetzelfde projectievenster. Instellingen per tabblad bepalen lettertypen, achtergronden en lay-out.</string>
     <string name="setup_proj_tip2">U kunt het projectievenster op elk gewenst moment openen en sluiten via het menu Weergave of via de sneltoets.</string>
     <string name="setup_proj_lang_note">Standaard toont één scherm alle inhoud — Liederen en Bijbel samen. Als u een tweede scherm toevoegt, gebruik dan de taalvervolgkeuzelijsten voor Liederen en Bijbel per scherm om een tweetalig lied over twee schermen te verdelen of een andere bijbelvertaling op een zijscherm te tonen.</string>
-    <string name="setup_step4_title">U bent klaar!</string>
-    <string name="setup_step4_body">U kunt altijd meer inhoud toevoegen of instellingen aanpassen door op de ⚙ Instellingen knop in de werkbalk te klikken.</string>
-    <string name="setup_step4_hint">Deze gids is altijd beschikbaar via Help → Aan de slag.</string>
     <string name="schedule_open_failed_title">Kan het programma niet openen</string>
     <string name="schedule_open_not_a_schedule">%1$s is geen ChurchPresenter-programma, dus er is niets geopend en uw programma is ongewijzigd. Als het uit een download of e-mail komt, controleer dan of u het .cps-bestand zelf hebt opgeslagen en niet de pagina waarnaar het linkte.</string>
     <string name="schedule_open_unreadable">%1$s kon niet worden gelezen, dus er is niets geopend en uw programma is ongewijzigd. Controleer of het bestand er nog is en of u toestemming hebt om het te openen.</string>
@@ -2006,7 +1990,6 @@
     <string name="projection_simulate_outputs">Uitgangen simuleren</string>
     <string name="max_media_upload_label">Max. media-upload (MB)</string>
     <string name="max_media_upload_description">Mediabestanden groter dan dit worden geweigerd. Standaard %1$d MB (ongeveer een HD-clip van 5 minuten) — genoeg voor bumpers en aftellers, niet voor hele films.</string>
-    <string name="setup_step2_download_hint">Meer dan 1.500 vertalingen in meer dan 1.000 talen zijn beschikbaar via eBible.org en het Zefania-archief. Bij elke wordt vóór installatie het auteursrecht getoond.</string>
     <string name="bible_stt_detected_version_tooltip">De vertaling waaruit de spreker lijkt te lezen, vergeleken met alle Bijbels in uw map. Alleen ter informatie — de getoonde verstekst komt nog steeds uit uw eigen Bijbel.</string>
     <string name="bible_stt_flag_needs_live">Beschikbaar zodra een vers live is — deze markering beschrijft het gedeelte op het scherm</string>
     <string name="instance_link_reconnect_delay">Minimale wachttijd voor opnieuw verbinden</string>
@@ -2413,11 +2396,6 @@
     <string name="setup_welcome_songs_body">Wijs een map met liederen aan — teksten, akkoorden en tweede talen komen vanzelf mee.</string>
     <string name="setup_welcome_projection_title">Elk scherm gedekt</string>
     <string name="setup_welcome_projection_body">Hoofdprojector, onderbalk en podiummonitor — elk met een eigen uiterlijk.</string>
-    <string name="setup_bible_choose_folder">Klik op „Bladeren...” naast de Bijbelmap en kies een map om uw Bijbelbestanden in te bewaren.</string>
-    <string name="setup_bible_pick_translations">Ga naar het tabblad Bijbel en kies uw vertalingen — de eerste is de primaire.</string>
-    <string name="setup_songs_format_note">De liedbibliotheekmap leest .song-bestanden. Liederen in een ander formaat moeten eerst worden omgezet.</string>
-    <string name="setup_songs_converter_body">Komt u van SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm of SoftProjector? De ingebouwde Lied- en Bijbelconverter leest ze allemaal — en songteksten uit PDF, Word, PowerPoint en Keynote — en schrijft de .song-bestanden die deze map verwacht.</string>
-    <string name="setup_songs_samples_note">Nog geen liederen? „Voorbeeldliederen toevoegen” op het tabblad Systeem vult de map met een werkende set.</string>
     <string name="setup_proj_rows_note">Elk aangesloten scherm krijgt hieronder een eigen rij. Het aantal presentatievensters volgt uit wat u daar toewijst, dus het hoeft niet handmatig te worden ingesteld.</string>
     <string name="setup_proj_assign_note">Kies per scherm een weergaveapparaat en een weergavemodus en bepaal daarna bij „Inhoudsuitvoer” wat er verschijnt. „Stijlen overschrijven” geeft dat scherm een eigen uiterlijk.</string>
     <string name="setup_media_why_title">Waarom VLC?</string>
@@ -2426,6 +2404,53 @@
     <string name="setup_summary_bible">Bijbelvertalingen</string>
     <string name="setup_summary_bible_value">%1$d geïnstalleerd</string>
     <string name="setup_summary_songs_value">%1$d bundels · %2$d liederen</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Gekoppeld</string>
+    <string name="setup_folder_linked_count">Gekoppeld · %1$s</string>
+    <string name="setup_open_converter">Converter openen</string>
+    <string name="setup_path_storage">Instellingen › Systeem › Opslag</string>
+    <string name="setup_path_bible">Instellingen › Bijbel</string>
+    <string name="setup_bible_subtitle">Kies waar bijbels worden bewaard en download daarna de bijbels die u nodig hebt.</string>
+    <string name="setup_bible_folder">Bijbelmap</string>
+    <string name="setup_bible_have_files">Hebt u al bijbelbestanden? Kies de map waarin ze staan.</string>
+    <string name="setup_bible_download_body">Meer dan 1.500 vertalingen in meer dan 1.000 talen van eBible.org en het Zefania-archief. Bij elke vertaling ziet u het auteursrecht voordat u ze installeert.</string>
+    <string name="setup_bible_other_format_title">Bijbel in een ander formaat?</string>
+    <string name="setup_bible_other_format_body">De Lied- en Bijbelconverter zet het om naar een bestand dat ChurchPresenter kan lezen.</string>
+    <string name="setup_bible_later">Later: %1$s voor de map, %2$s om de hoofdvertaling te kiezen.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter leest liedboeken uit een map met .song-bestanden.</string>
+    <string name="setup_songs_folder">Liedmap</string>
+    <string name="setup_songs_book_count">%1$d boeken</string>
+    <string name="setup_songs_no_songs">Nog geen liederen? Voeg de voorbeelden toe om alles uit te proberen.</string>
+    <string name="setup_songs_other_app_title">Komt u van een andere app?</string>
+    <string name="setup_songs_other_app_body">De Lied- en Bijbelconverter importeert uit deze apps, plus liedteksten uit PDF, Word, PowerPoint en Keynote, en schrijft .song-bestanden.</string>
+    <string name="setup_songs_later">Later: %1$s, regel Liederen.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video en geluid</string>
+    <string name="setup_media_ready_body">Video’s en audio in uw dia’s worden afgespeeld. U hoeft hier niets te doen.</string>
+    <string name="setup_media_missing_title">VLC is niet geïnstalleerd</string>
+    <string name="setup_media_missing_body">Download VLC, installeer het en kies daarna Opnieuw controleren. U kunt dit ook overslaan en later toevoegen.</string>
+    <string name="setup_media_wrong_arch_title">Deze VLC is voor een andere processor</string>
+    <string name="setup_media_failed_title">VLC kon niet worden geladen</string>
+    <string name="setup_media_pick_mac">Welke Mac hebt u?</string>
+    <string name="setup_media_get_vlc">VLC downloaden</string>
+    <string name="setup_media_right_version">De juiste versie downloaden</string>
+    <string name="setup_media_reinstall">VLC opnieuw installeren</string>
+    <string name="setup_media_recheck_hint">Geïnstalleerd? Controleer opnieuw zonder te herstarten.</string>
+    <string name="setup_media_missing_status">VLC niet gevonden</string>
+    <string name="setup_media_wrong_arch_status">Verkeerde VLC-versie</string>
+    <string name="setup_media_failed_status">VLC kon niet worden geladen</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">U bent klaar</string>
+    <string name="setup_ready_subtitle">Dit staat klaar. U kunt altijd meer toevoegen.</string>
+    <string name="setup_ready_add">Toevoegen</string>
+    <string name="setup_ready_find_again">Later terugvinden</string>
+    <string name="setup_ready_settings">Instellingen</string>
+    <string name="setup_ready_settings_where">De knop Instellingen in de werkbalk</string>
+    <string name="setup_ready_guide">Deze gids</string>
+    <string name="setup_ready_guide_where">Help › Aan de slag</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Sjabloon</string>
     <string name="profile_bg_lottie_picker_elsewhere">Ingesteld in Lower third-balk, hieronder.</string>

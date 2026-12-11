@@ -1648,23 +1648,10 @@
     <string name="setup_step1_title">Bem-vindo ao ChurchPresenter</string>
     <string name="setup_step1_body">Este guia rápido vai ajudá-lo a configurar traduções bíblicas e hinários para que possa começar a apresentar imediatamente.</string>
     <string name="setup_step2_title">Adicionar traduções bíblicas</string>
-    <string name="setup_step2_subtitle">Configure seus arquivos de Bíblia para exibição de versículos</string>
-    <string name="setup_step2_step1">1. Abra as Configurações usando o botão ⚙ na barra de ferramentas</string>
-    <string name="setup_step2_step2">2. Vá para a aba Sistema</string>
-    <string name="setup_step2_step5">5. Vá para a aba Bíblia e escolha uma Bíblia principal</string>
-    <string name="setup_step2_tip">Pesquise na internet por um arquivo XML da Bíblia no seu idioma.</string>
-    <string name="setup_step2_tip2">Tem uma Bíblia em outro formato? O Conversor de Músicas e Bíblias (Ajuda → Conversor de Músicas e Bíblias) pode convertê-la.</string>
     <string name="setup_step3_title">Adicionar hinários</string>
-    <string name="setup_step3_subtitle">Aponte o aplicativo para sua pasta de biblioteca de hinos</string>
-    <string name="setup_step3_step3">3. Clique em "Procurar…" ao lado do Diretório de armazenamento de hinos</string>
-    <string name="setup_step3_step4">4. Selecione uma pasta contendo seus arquivos de hinos</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Necessário para reprodução de vídeo e áudio em slides</string>
     <string name="setup_step5_vlc_ok">VLC está instalado e pronto</string>
-    <string name="setup_step5_vlc_missing">VLC não foi encontrado neste sistema</string>
-    <string name="setup_step5_vlc_wrong_arch">Arquitetura VLC incorreta instalada</string>
     <string name="setup_step5_vlc_wrong_arch_detail">A arquitetura do seu processador é diferente do VLC instalado. Baixe a versão correta abaixo.</string>
-    <string name="setup_step5_vlc_load_failed">VLC encontrado mas falhou ao carregar</string>
     <string name="setup_step5_vlc_load_failed_detail">Uma instalação do VLC foi detectada, mas não pôde ser carregada corretamente. Tente reinstalar o VLC (no Windows, instale também o Microsoft Visual C++ Redistributable) e verifique novamente abaixo.</string>
     <string name="setup_step5_download_silicon">Baixar VLC (Apple Silicon)</string>
     <string name="setup_step5_download_intel">Baixar VLC (Intel)</string>
@@ -1679,9 +1666,6 @@
     <string name="setup_proj_tip">Cada guia — Músicas, Bíblia, Slides, Mídia, Tela — envia conteúdo para a mesma janela de projeção. As configurações por guia controlam fontes, fundos e layout.</string>
     <string name="setup_proj_tip2">Você pode abrir e fechar a janela de projeção a qualquer momento pelo menu Ver ou com o atalho de teclado.</string>
     <string name="setup_proj_lang_note">Por padrão, uma tela exibe todo o conteúdo — Músicas e Bíblia juntos. Se você adicionar uma segunda tela, use os menus suspensos de idioma de Músicas e Bíblia por tela para dividir uma música bilíngue em duas telas ou exibir uma tradução bíblica diferente em uma tela lateral.</string>
-    <string name="setup_step4_title">Tudo pronto!</string>
-    <string name="setup_step4_body">Você sempre pode adicionar mais conteúdo ou ajustar as configurações clicando no botão ⚙ Configurações na barra de ferramentas.</string>
-    <string name="setup_step4_hint">Este guia está disponível a qualquer momento em Ajuda → Introdução.</string>
     <string name="schedule_open_failed_title">Não foi possível abrir o roteiro</string>
     <string name="schedule_open_not_a_schedule">%1$s não é um roteiro do ChurchPresenter, então nada foi aberto e seu roteiro não foi alterado. Se veio de um download ou e-mail, verifique se você salvou o próprio arquivo .cps e não a página onde estava o link.</string>
     <string name="schedule_open_unreadable">Não foi possível ler %1$s, então nada foi aberto e seu roteiro não foi alterado. Verifique se o arquivo ainda existe e se você tem permissão para abri-lo.</string>
@@ -2008,7 +1992,6 @@
     <string name="projection_simulate_outputs">Simular saídas</string>
     <string name="max_media_upload_label">Tamanho máx. de mídia (MB)</string>
     <string name="max_media_upload_description">Arquivos de mídia maiores que isso são rejeitados. Padrão %1$d MB (cerca de um clipe HD de 5 minutos) — suficiente para vinhetas e contagens regressivas, não para filmes inteiros.</string>
-    <string name="setup_step2_download_hint">Mais de 1.500 traduções em mais de 1.000 idiomas estão disponíveis no eBible.org e no arquivo Zefania. Cada uma mostra seus direitos autorais antes da instalação.</string>
     <string name="bible_stt_detected_version_tooltip">A tradução da qual o orador parece estar lendo, comparada com todas as Bíblias da sua pasta. Apenas informativo — o texto do versículo exibido continua vindo da sua própria Bíblia.</string>
     <string name="bible_stt_flag_needs_live">Disponível quando um versículo está no ar — este sinalizador descreve a passagem na tela</string>
     <string name="instance_link_reconnect_delay">Atraso mínimo de reconexão</string>
@@ -2415,11 +2398,6 @@
     <string name="setup_welcome_songs_body">Aponte para uma pasta de músicas — letras, acordes e segundos idiomas vêm junto.</string>
     <string name="setup_welcome_projection_title">Cada tela coberta</string>
     <string name="setup_welcome_projection_body">Projetor principal, tarja inferior e monitor de palco, cada um com sua própria aparência.</string>
-    <string name="setup_bible_choose_folder">Clique em «Procurar...» ao lado da pasta de Bíblias e escolha uma pasta para guardar seus arquivos de Bíblia.</string>
-    <string name="setup_bible_pick_translations">Vá até a aba Bíblia e escolha suas traduções — a primeira é a principal.</string>
-    <string name="setup_songs_format_note">A pasta da biblioteca de músicas lê arquivos .song. Músicas salvas em outro formato precisam ser convertidas primeiro.</string>
-    <string name="setup_songs_converter_body">Vindo do SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm ou SoftProjector? O Conversor de Músicas e Bíblias integrado lê todos eles — e também letras de PDF, Word, PowerPoint e Keynote — e grava os arquivos .song que esta pasta espera.</string>
-    <string name="setup_songs_samples_note">Ainda sem músicas? «Adicionar músicas de exemplo» na aba Sistema preenche a pasta com um conjunto funcional.</string>
     <string name="setup_proj_rows_note">Cada tela conectada ganha sua própria linha abaixo. O número de janelas de projeção decorre do que você atribuir ali, então não há nada para definir manualmente.</string>
     <string name="setup_proj_assign_note">Para cada tela escolha um monitor e um modo de exibição e depois use «Saídas de conteúdo» para definir o que aparece ali. «Substituir estilos» dá àquela tela uma aparência própria.</string>
     <string name="setup_media_why_title">Por que VLC?</string>
@@ -2428,6 +2406,53 @@
     <string name="setup_summary_bible">Traduções da Bíblia</string>
     <string name="setup_summary_bible_value">%1$d instaladas</string>
     <string name="setup_summary_songs_value">%1$d hinários · %2$d músicas</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Vinculada</string>
+    <string name="setup_folder_linked_count">Vinculada · %1$s</string>
+    <string name="setup_open_converter">Abrir conversor</string>
+    <string name="setup_path_storage">Configurações › Sistema › Armazenamento</string>
+    <string name="setup_path_bible">Configurações › Bíblia</string>
+    <string name="setup_bible_subtitle">Escolha onde as Bíblias ficam guardadas e baixe as que você precisa.</string>
+    <string name="setup_bible_folder">Pasta de Bíblias</string>
+    <string name="setup_bible_have_files">Já tem arquivos de Bíblia? Escolha a pasta onde eles estão.</string>
+    <string name="setup_bible_download_body">Mais de 1.500 traduções em mais de 1.000 idiomas do eBible.org e do arquivo Zefania. Cada uma mostra seus direitos autorais antes de ser instalada.</string>
+    <string name="setup_bible_other_format_title">Bíblia em outro formato?</string>
+    <string name="setup_bible_other_format_body">O Conversor de Músicas e Bíblias a transforma em um arquivo que o ChurchPresenter lê.</string>
+    <string name="setup_bible_later">Depois: %1$s para a pasta, %2$s para escolher a tradução principal.</string>
+    <string name="setup_songs_subtitle">O ChurchPresenter lê hinários de uma pasta de arquivos .song.</string>
+    <string name="setup_songs_folder">Pasta de músicas</string>
+    <string name="setup_songs_book_count">%1$d hinários</string>
+    <string name="setup_songs_no_songs">Ainda não tem músicas? Adicione as amostras para experimentar.</string>
+    <string name="setup_songs_other_app_title">Vem de outro aplicativo?</string>
+    <string name="setup_songs_other_app_body">O Conversor de Músicas e Bíblias importa desses aplicativos, além de letras de PDF, Word, PowerPoint e Keynote, e gera arquivos .song.</string>
+    <string name="setup_songs_later">Depois: %1$s, linha Músicas.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Vídeo e som</string>
+    <string name="setup_media_ready_body">Os vídeos e áudios dos seus slides serão reproduzidos. Nada a fazer aqui.</string>
+    <string name="setup_media_missing_title">O VLC não está instalado</string>
+    <string name="setup_media_missing_body">Baixe o VLC, instale-o e escolha Reverificar. Você também pode pular esta etapa e adicioná-lo depois.</string>
+    <string name="setup_media_wrong_arch_title">Este VLC é para outro processador</string>
+    <string name="setup_media_failed_title">O VLC não carregou</string>
+    <string name="setup_media_pick_mac">Qual Mac você tem?</string>
+    <string name="setup_media_get_vlc">Obter VLC</string>
+    <string name="setup_media_right_version">Obter a versão certa</string>
+    <string name="setup_media_reinstall">Reinstalar VLC</string>
+    <string name="setup_media_recheck_hint">Já instalou? Verifique novamente sem reiniciar.</string>
+    <string name="setup_media_missing_status">VLC não encontrado</string>
+    <string name="setup_media_wrong_arch_status">Versão errada do VLC</string>
+    <string name="setup_media_failed_status">Falha ao carregar o VLC</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Tudo pronto</string>
+    <string name="setup_ready_subtitle">Veja o que já está pronto. Você pode adicionar mais a qualquer momento.</string>
+    <string name="setup_ready_add">Adicionar</string>
+    <string name="setup_ready_find_again">Onde encontrar</string>
+    <string name="setup_ready_settings">Configurações</string>
+    <string name="setup_ready_settings_where">O botão Configurações na barra de ferramentas</string>
+    <string name="setup_ready_guide">Este guia</string>
+    <string name="setup_ready_guide_where">Ajuda › Introdução</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Modelo</string>
     <string name="profile_bg_lottie_picker_elsewhere">Definido em Faixa do terço inferior, abaixo.</string>

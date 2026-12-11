@@ -24,11 +24,13 @@ import androidx.compose.material.icons.filled.Language
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -52,13 +54,23 @@ import org.churchpresenter.strings.generated.resources.setup_rail_songs
 import org.churchpresenter.strings.generated.resources.setup_rail_welcome
 import org.churchpresenter.strings.generated.resources.setup_theme_count
 import org.churchpresenter.strings.generated.resources.setup_wizard_done
+import org.churchpresenter.media.composables.isVlcArchMismatch
 import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.media.composables.isVlcLoadFailed
+import org.churchpresenter.profiles.FileManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.withInstalledBible
+import org.churchpresenter.strings.generated.resources.setup_media_failed_status
+import org.churchpresenter.strings.generated.resources.setup_media_missing_status
+import org.churchpresenter.strings.generated.resources.setup_media_wrong_arch_status
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.sharedui.language.LanguageProvider
 import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.sharedui.utils.AppWindowRoot
+import org.churchpresenter.sharedui.utils.LocalToolWindowOwner
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.theme.AppTheme
@@ -99,6 +111,8 @@ fun SetupWizardDialog(
     onThemeSelected: (ThemeMode) -> Unit,
     onOpenSettings: () -> Unit = {},
     onOpenConverter: () -> Unit = {},
+    onOpenBibleConverter: () -> Unit = onOpenConverter,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = {},
     onDismiss: () -> Unit,
     onFinish: () -> Unit = onDismiss,
     /**
@@ -120,6 +134,8 @@ fun SetupWizardDialog(
             onThemeSelected = onThemeSelected,
             onOpenSettings = onOpenSettings,
             onOpenConverter = onOpenConverter,
+            onOpenBibleConverter = onOpenBibleConverter,
+            onSettingsChange = onSettingsChange,
             onDismiss = onDismiss,
             onFinish = onFinish,
         )
@@ -132,6 +148,7 @@ private fun SetupWizardWindow(onClose: () -> Unit, alwaysOnTop: Boolean, content
     // Roomier than the 700x620 it replaces, and resizable now: the rail plus a panel wide enough
     // for 35 language chips does not fit the old box, and a window the user cannot resize is what
     // turned "too many chips" into "four languages you cannot reach".
+    val childWindowOpen = remember { mutableStateOf(false) }
     val windowState = rememberWindowState(
         size = uiScaledWindowSize(1120.dp, 760.dp),
         position = WindowPosition(Alignment.Center)
@@ -143,11 +160,22 @@ private fun SetupWizardWindow(onClose: () -> Unit, alwaysOnTop: Boolean, content
         icon = painterResource(IconRes.drawable.ic_app_icon),
         state = windowState,
         resizable = true,
-        alwaysOnTop = alwaysOnTop
+        // Stands down while a step has a window of its own open (the Bible catalogue), which
+        // would otherwise open behind it.
+        alwaysOnTop = alwaysOnTop && !childWindowOpen.value
     ) {
-        content()
+        CompositionLocalProvider(
+            LocalToolWindowOwner provides window,
+            LocalWizardChildWindowOpen provides childWindowOpen,
+        ) { content() }
     }
 }
+
+/**
+ * Set by a step while it has a window of its own open, so the wizard stops floating over it.
+ * Outside the wizard's window it is a state nobody reads.
+ */
+internal val LocalWizardChildWindowOpen = staticCompositionLocalOf { mutableStateOf(false) }
 
 /**
  * Everything the wizard window contains: the rail, the step being shown and its footer.
@@ -167,6 +195,8 @@ fun SetupWizardContent(
     onThemeSelected: (ThemeMode) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenConverter: () -> Unit = {},
+    onOpenBibleConverter: () -> Unit = onOpenConverter,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = {},
     onDismiss: () -> Unit,
     onFinish: () -> Unit = onDismiss,
     loadSummary: suspend () -> SetupSummary = { loadSetupSummary(bibleDirectory, songsDirectory) },
@@ -178,9 +208,11 @@ fun SetupWizardContent(
     // Counted when the last step is first reached rather than at construction: the two folders it
     // reports on are chosen on steps 4 and 5, so a scan run any earlier reports the state the user
     // arrived with instead of the one they just set up.
+    // Counted again on every visit: an Add on the last step goes back to fill a folder.
     LaunchedEffect(step) {
-        if (step == STEP_READY && summary == null) summary = loadSummary()
+        if (step == STEP_READY) summary = loadSummary()
     }
+    val fileManager = remember { FileManager() }
 
     val themeName = themeDisplayName(theme)
     val railSteps = listOf(
@@ -227,6 +259,9 @@ fun SetupWizardContent(
                                 onThemeSelected = onThemeSelected,
                                 onOpenSettings = onOpenSettings,
                                 onOpenConverter = onOpenConverter,
+                                onOpenBibleConverter = onOpenBibleConverter,
+                                folders = WizardFolders(bibleDirectory, songsDirectory, fileManager),
+                                                    onSettingsChange = onSettingsChange,
                                 onGoToStep = { target ->
                                     goingForward = target > step
                                     step = target
@@ -271,8 +306,16 @@ private fun footerStatus(step: Int): String = when (step) {
         Language.entries.size,
     )
     STEP_APPEARANCE -> stringResource(Res.string.setup_theme_count, ThemeMode.entries.count { it != ThemeMode.CUSTOM })
-    STEP_MEDIA -> if (isVlcAvailable) stringResource(Res.string.setup_media_ready) else ""
+    STEP_MEDIA -> stringResource(vlcFooterStatus(VlcCheckResult(isVlcAvailable, isVlcArchMismatch, isVlcLoadFailed)))
     else -> ""
+}
+
+/** The footer's word on VLC for the media step: ready, or which way it is not. */
+internal fun vlcFooterStatus(check: VlcCheckResult): StringResource = when {
+    check.available -> Res.string.setup_media_ready
+    check.archMismatch -> Res.string.setup_media_wrong_arch_status
+    check.loadFailed -> Res.string.setup_media_failed_status
+    else -> Res.string.setup_media_missing_status
 }
 
 /** The panel body for one step, scrolled and padded the same way for all eight. */
@@ -286,6 +329,9 @@ private fun WizardStep(
     onThemeSelected: (ThemeMode) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenConverter: () -> Unit,
+    onOpenBibleConverter: () -> Unit,
+    folders: WizardFolders,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     onGoToStep: (Int) -> Unit,
 ) {
     val scrollState = rememberScrollState()
@@ -301,11 +347,26 @@ private fun WizardStep(
                 STEP_LANGUAGE -> LanguageStep(selectedLanguage, onLanguageSelected)
                 STEP_APPEARANCE -> AppearanceStep(theme, onThemeSelected)
                 STEP_WELCOME -> WelcomeStep(onGoToStep)
-                STEP_BIBLE -> BibleStep(onOpenSettings)
-                STEP_SONGS -> SongsStep(onOpenSettings, onOpenConverter)
+                STEP_BIBLE -> BibleStep(
+                    directory = folders.bible,
+                    fileManager = folders.fileManager,
+                    onDirectoryChange = { dir ->
+                        onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(storageDirectory = dir)) }
+                    },
+                    onBibleInstalled = { name -> onSettingsChange { s -> s.withInstalledBible(name) } },
+                    onOpenConverter = onOpenBibleConverter,
+                )
+                STEP_SONGS -> SongsStep(
+                    directory = folders.songs,
+                    fileManager = folders.fileManager,
+                    onDirectoryChange = { dir ->
+                        onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(storageDirectory = dir)) }
+                    },
+                    onOpenConverter = onOpenConverter,
+                )
                 STEP_PROJECTION -> ProjectionStep(onOpenSettings)
                 STEP_MEDIA -> VlcStep()
-                STEP_READY -> ReadyStep(selectedLanguage, theme, summary)
+                STEP_READY -> ReadyStep(selectedLanguage, theme, summary, onGoToStep)
             }
         }
         VerticalScrollbar(
@@ -314,6 +375,9 @@ private fun WizardStep(
         )
     }
 }
+
+/** The two content folders the library steps fill, and what reads them. */
+private class WizardFolders(val bible: String, val songs: String, val fileManager: FileManager)
 
 // ── Step 1: language ─────────────────────────────────────────────────────────────────────────
 

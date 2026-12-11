@@ -1865,24 +1865,10 @@
     <string name="setup_step1_title">ChurchPresenter க்கு வரவேற்கிறோம்</string>
     <string name="setup_step1_body">வேதாகம மொழிபெயர்ப்புகளையும் பாடல் புத்தகங்களையும் அமைக்க இந்த விரைவு வழிகாட்டி உதவும்; உடனே வழங்கத் தொடங்கலாம்.</string>
     <string name="setup_step2_title">வேதாகம மொழிபெயர்ப்புகளைச் சேர்</string>
-    <string name="setup_step2_subtitle">வசனக் காட்சிக்கு உங்கள் வேதாகமக் கோப்புகளை அமைக்கவும்</string>
-    <string name="setup_step2_step1">1. கருவிப்பட்டையில் உள்ள ⚙ பொத்தானைப் பயன்படுத்தி அமைப்புகளைத் திறக்கவும்</string>
-    <string name="setup_step2_step2">2. கணினித் தாவலுக்குச் செல்லவும்</string>
-    <string name="setup_step2_step5">5. "வேதாகமங்களைப் பதிவிறக்கு…" என்பதைச் சொடுக்கி, தேவையான மொழிபெயர்ப்புகளை நிறுவவும்</string>
-    <string name="setup_step2_download_hint">eBible.org மற்றும் Zefania காப்பகத்திலிருந்து 1,000 க்கும் மேற்பட்ட மொழிகளில் 1,500 க்கும் மேற்பட்ட மொழிபெயர்ப்புகள் கிடைக்கின்றன. நிறுவும் முன் ஒவ்வொன்றும் அதன் பதிப்புரிமையைக் காட்டும்.</string>
-    <string name="setup_step2_tip">ஏற்கனவே வேதாகமக் கோப்புகள் உள்ளதா? அந்தக் கோப்புறையைச் சுட்டிக்காட்டினால் அவை தானாகவே எடுக்கப்படும்.</string>
-    <string name="setup_step2_tip2">வேறு வடிவத்தில் வேதாகமம் உள்ளதா? பாடல் மற்றும் வேதாகம மாற்றி (உதவி → பாடல் மற்றும் வேதாகம மாற்றி) அதை மாற்ற முடியும்.</string>
     <string name="setup_step3_title">பாடல் புத்தகங்களைச் சேர்</string>
-    <string name="setup_step3_subtitle">உங்கள் பாடல் நூலகக் கோப்புறையைப் பயன்பாட்டிற்குச் சுட்டிக்காட்டவும்</string>
-    <string name="setup_step3_step3">3. பாடல்கள் சேமிப்பு கோப்பகத்திற்கு அருகில் உள்ள "உலாவு…" என்பதைச் சொடுக்கவும்</string>
-    <string name="setup_step3_step4">4. உங்கள் பாடல் கோப்புகளைக் கொண்ட கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="setup_step5_title">VLC ஊடகப் பிளேயர்</string>
     <string name="setup_step5_subtitle">படவில்லைகளில் காணொளி மற்றும் ஒலி இயக்கத்திற்குத் தேவை</string>
     <string name="setup_step5_vlc_ok">VLC நிறுவப்பட்டு தயாராக உள்ளது</string>
-    <string name="setup_step5_vlc_missing">இந்தக் கணினியில் VLC கண்டறியப்படவில்லை</string>
-    <string name="setup_step5_vlc_wrong_arch">தவறான VLC கட்டமைப்பு நிறுவப்பட்டுள்ளது</string>
     <string name="setup_step5_vlc_wrong_arch_detail">உங்கள் CPU கட்டமைப்பு நிறுவப்பட்ட VLC இலிருந்து வேறுபடுகிறது. கீழே சரியான பதிப்பைப் பதிவிறக்கவும்.</string>
-    <string name="setup_step5_vlc_load_failed">VLC கண்டறியப்பட்டது ஆனால் ஏற்ற முடியவில்லை</string>
     <string name="setup_step5_vlc_load_failed_detail">VLC நிறுவல் கண்டறியப்பட்டது, ஆனால் அதைச் சரியாக ஏற்ற முடியவில்லை. VLC ஐ மீண்டும் நிறுவ முயற்சிக்கவும் (Windows இல், Microsoft Visual C++ Redistributable ஐயும் நிறுவவும்), பிறகு கீழே மீண்டும் சரிபார்க்கவும்.</string>
     <string name="setup_step5_download">VLC ஐப் பதிவிறக்கு</string>
     <string name="setup_step5_download_silicon">VLC ஐப் பதிவிறக்கு (Apple Silicon)</string>
@@ -1897,9 +1883,6 @@
     <string name="setup_proj_tip">ஒவ்வொரு தாவலும் — பாடல்கள், வேதாகமம், படவில்லைகள், ஊடகம், கித்தான் — ஒரே காட்சிப்படுத்தல் சாளரத்திற்கே உள்ளடக்கத்தை அனுப்புகிறது. ஒவ்வொரு தாவலின் அமைப்புகளும் எழுத்துருக்கள், பின்னணிகள் மற்றும் அமைப்பைக் கட்டுப்படுத்துகின்றன.</string>
     <string name="setup_proj_tip2">காட்சிப்படுத்தல் சாளரத்தை எப்போது வேண்டுமானாலும் காட்சிப் பட்டியிலிருந்து அல்லது விசைப்பலகைக் குறுக்குவழியால் திறக்கவும் மூடவும் முடியும்.</string>
     <string name="setup_proj_lang_note">இயல்பாக, ஒரு திரை அனைத்து உள்ளடக்கத்தையும் காட்டும் — பாடல்களும் வேதாகமமும் சேர்ந்து. இரண்டாவது திரையைச் சேர்த்தால், ஒவ்வொரு திரைக்கும் உள்ள பாடல் மற்றும் வேதாகம மொழிக் கீழ்விரிப்புகளைப் பயன்படுத்தி இருமொழிப் பாடலை இரு திரைகளில் பிரிக்கலாம், அல்லது பக்கத் திரையில் வேறு வேதாகம மொழிபெயர்ப்பைக் காட்டலாம்.</string>
-    <string name="setup_step4_title">எல்லாம் தயார்!</string>
-    <string name="setup_step4_body">கருவிப்பட்டையில் உள்ள ⚙ அமைப்புகள் பொத்தானைச் சொடுக்கி எப்போது வேண்டுமானாலும் மேலும் உள்ளடக்கத்தைச் சேர்க்கலாம் அல்லது அமைப்புகளை மாற்றலாம்.</string>
-    <string name="setup_step4_hint">இந்த வழிகாட்டி உதவி → தொடங்குவது எப்படி என்பதிலிருந்து எப்போதும் கிடைக்கும்.</string>
     <string name="schedule_open_failed_title">அட்டவணையைத் திறக்க முடியவில்லை</string>
     <string name="schedule_open_not_a_schedule">%1$s ஒரு ChurchPresenter அட்டவணை அல்ல, எனவே எதுவும் திறக்கப்படவில்லை, உங்கள் அட்டவணை மாறவில்லை. இது பதிவிறக்கம் அல்லது மின்னஞ்சலிலிருந்து வந்திருந்தால், அது இணைக்கப்பட்ட பக்கத்தை அல்லாமல் .cps கோப்பையே சேமித்தீர்களா எனச் சரிபார்க்கவும்.</string>
     <string name="schedule_open_unreadable">%1$s ஐப் படிக்க முடியவில்லை, எனவே எதுவும் திறக்கப்படவில்லை, உங்கள் அட்டவணை மாறவில்லை. கோப்பு இன்னும் உள்ளதா, அதைத் திறக்க உங்களுக்கு அனுமதி உள்ளதா எனச் சரிபார்க்கவும்.</string>
@@ -2435,11 +2418,6 @@
     <string name="setup_welcome_songs_body">பாடல்கள் உள்ள கோப்புறையைக் காட்டுங்கள் — வரிகள், கோர்டுகள், இரண்டாம் மொழிகள் அனைத்தும் உடன் வரும்.</string>
     <string name="setup_welcome_projection_title">ஒவ்வொரு திரையும் உள்ளடக்கம்</string>
     <string name="setup_welcome_projection_body">முதன்மை ப்ரொஜெக்டர், கீழ்ப்பட்டை, மேடை மானிட்டர் — ஒவ்வொன்றுக்கும் தனித் தோற்றம்.</string>
-    <string name="setup_bible_choose_folder">பைபிள் கோப்புறைக்கு அருகில் «உலாவு...» என்பதைச் சொடுக்கி, உங்கள் பைபிள் கோப்புகளை வைக்கும் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="setup_bible_pick_translations">பைபிள் தாவலுக்குச் சென்று மொழிபெயர்ப்புகளைத் தேர்ந்தெடுக்கவும் — முதலாவது முதன்மையானது.</string>
-    <string name="setup_songs_format_note">பாடல் நூலகக் கோப்புறை .song கோப்புகளைப் படிக்கிறது. வேறு வடிவத்தில் சேமித்த பாடல்களை முதலில் மாற்ற வேண்டும்.</string>
-    <string name="setup_songs_converter_body">SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm அல்லது SoftProjector இலிருந்து வருகிறீர்களா? உள்ளமைந்த பாடல் மற்றும் வேதாகம மாற்றி அவை அனைத்தையும் படிக்கும் — PDF, Word, PowerPoint, Keynote இலிருந்து வரிகளையும் — பிறகு இந்தக் கோப்புறை எதிர்பார்க்கும் .song கோப்புகளை எழுதும்.</string>
-    <string name="setup_songs_samples_note">இன்னும் பாடல்கள் இல்லையா? கணினி தாவலில் உள்ள «மாதிரிப் பாடல்களைச் சேர்» கோப்புறையை செயற்படும் தொகுப்பால் நிரப்பும்.</string>
     <string name="setup_proj_rows_note">இணைக்கப்பட்ட ஒவ்வொரு திரையும் கீழே தனி வரிசையைப் பெறும். காட்சி சாளரங்களின் எண்ணிக்கை அங்கு நீங்கள் ஒதுக்குவதிலிருந்து வருகிறது, எனவே கையால் அமைக்க எதுவும் இல்லை.</string>
     <string name="setup_proj_assign_note">ஒவ்வொரு திரைக்கும் ஒரு காட்சியையும் காட்சி முறையையும் தேர்ந்தெடுத்து, பிறகு «உள்ளடக்க வெளியீடுகள்» மூலம் அங்கு என்ன தோன்றும் என்பதைத் தீர்மானிக்கவும். «பாணிகளை மேலெழுது» அந்தத் திரைக்குத் தனித் தோற்றத்தைத் தரும்.</string>
     <string name="setup_media_why_title">ஏன் VLC?</string>
@@ -2448,6 +2426,53 @@
     <string name="setup_summary_bible">பைபிள் மொழிபெயர்ப்புகள்</string>
     <string name="setup_summary_bible_value">%1$d நிறுவப்பட்டது</string>
     <string name="setup_summary_songs_value">%1$d புத்தகங்கள் · %2$d பாடல்கள்</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">இணைக்கப்பட்டது</string>
+    <string name="setup_folder_linked_count">இணைக்கப்பட்டது · %1$s</string>
+    <string name="setup_open_converter">மாற்றியைத் திற</string>
+    <string name="setup_path_storage">அமைப்புகள் › கணினி › சேமிப்பு</string>
+    <string name="setup_path_bible">அமைப்புகள் › வேதாகமம்</string>
+    <string name="setup_bible_subtitle">வேதாகமங்கள் எங்கே வைக்கப்பட வேண்டும் என்பதைத் தேர்ந்தெடுத்து, உங்களுக்குத் தேவையானவற்றைப் பதிவிறக்கவும்.</string>
+    <string name="setup_bible_folder">வேதாகமக் கோப்புறை</string>
+    <string name="setup_bible_have_files">ஏற்கனவே வேதாகமக் கோப்புகள் உள்ளனவா? அவை உள்ள கோப்புறையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="setup_bible_download_body">eBible.org மற்றும் Zefania காப்பகத்திலிருந்து 1,000க்கும் மேற்பட்ட மொழிகளில் 1,500க்கும் மேற்பட்ட மொழிபெயர்ப்புகள். ஒவ்வொன்றும் நிறுவும் முன் அதன் பதிப்புரிமையைக் காட்டும்.</string>
+    <string name="setup_bible_other_format_title">வேறு வடிவத்தில் வேதாகமம் உள்ளதா?</string>
+    <string name="setup_bible_other_format_body">பாடல் மற்றும் வேதாகம மாற்றி அதை ChurchPresenter படிக்கக்கூடிய கோப்பாக மாற்றும்.</string>
+    <string name="setup_bible_later">பின்னர்: கோப்புறைக்கு %1$s, முதன்மை மொழிபெயர்ப்பைத் தேர்வுசெய்ய %2$s.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter, .song கோப்புகள் உள்ள கோப்புறையிலிருந்து பாடல் புத்தகங்களைப் படிக்கும்.</string>
+    <string name="setup_songs_folder">பாடல்கள் கோப்புறை</string>
+    <string name="setup_songs_book_count">%1$d புத்தகங்கள்</string>
+    <string name="setup_songs_no_songs">இன்னும் பாடல்கள் இல்லையா? முயற்சித்துப் பார்க்க மாதிரிகளைச் சேர்க்கவும்.</string>
+    <string name="setup_songs_other_app_title">வேறொரு பயன்பாட்டிலிருந்து வருகிறீர்களா?</string>
+    <string name="setup_songs_other_app_body">பாடல் மற்றும் வேதாகம மாற்றி இந்தப் பயன்பாடுகளிலிருந்தும், PDF, Word, PowerPoint மற்றும் Keynote இலிருந்து பாடல் வரிகளையும் இறக்குமதி செய்து, .song கோப்புகளை உருவாக்கும்.</string>
+    <string name="setup_songs_later">பின்னர்: %1$s, பாடல்கள் வரிசை.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">வீடியோ மற்றும் ஒலி</string>
+    <string name="setup_media_ready_body">உங்கள் ஸ்லைடுகளில் உள்ள வீடியோக்களும் ஆடியோவும் இயங்கும். இங்கே செய்ய வேண்டியது எதுவும் இல்லை.</string>
+    <string name="setup_media_missing_title">VLC நிறுவப்படவில்லை</string>
+    <string name="setup_media_missing_body">VLC ஐப் பதிவிறக்கி நிறுவிய பின், மீண்டும் சரிபார் என்பதைத் தேர்ந்தெடுக்கவும். இதைத் தவிர்த்து பின்னர் சேர்க்கவும் முடியும்.</string>
+    <string name="setup_media_wrong_arch_title">இந்த VLC வேறொரு செயலிக்கானது</string>
+    <string name="setup_media_failed_title">VLC ஏற்றப்படவில்லை</string>
+    <string name="setup_media_pick_mac">உங்களிடம் எந்த Mac உள்ளது?</string>
+    <string name="setup_media_get_vlc">VLC ஐப் பெறு</string>
+    <string name="setup_media_right_version">சரியான பதிப்பைப் பெறு</string>
+    <string name="setup_media_reinstall">VLC ஐ மீண்டும் நிறுவு</string>
+    <string name="setup_media_recheck_hint">நிறுவிவிட்டீர்களா? மறுதொடக்கம் செய்யாமல் மீண்டும் சரிபார்க்கவும்.</string>
+    <string name="setup_media_missing_status">VLC கிடைக்கவில்லை</string>
+    <string name="setup_media_wrong_arch_status">தவறான VLC பதிப்பு</string>
+    <string name="setup_media_failed_status">VLC ஏற்றத் தவறியது</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">எல்லாம் தயார்</string>
+    <string name="setup_ready_subtitle">தயாராக உள்ளவை இதோ. எப்போது வேண்டுமானாலும் மேலும் சேர்க்கலாம்.</string>
+    <string name="setup_ready_add">சேர்</string>
+    <string name="setup_ready_find_again">மீண்டும் கண்டுபிடிக்க</string>
+    <string name="setup_ready_settings">அமைப்புகள்</string>
+    <string name="setup_ready_settings_where">கருவிப்பட்டியில் உள்ள அமைப்புகள் பொத்தான்</string>
+    <string name="setup_ready_guide">இந்த வழிகாட்டி</string>
+    <string name="setup_ready_guide_where">உதவி › தொடங்குவது எப்படி</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">வார்ப்புரு</string>
     <string name="profile_bg_lottie_picker_elsewhere">கீழே உள்ள கீழ்ப்பட்டைப் பட்டையில் அமைக்கப்படும்.</string>

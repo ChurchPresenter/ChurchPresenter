@@ -1859,24 +1859,10 @@
     <string name="setup_step1_title">ChurchPresenter へようこそ</string>
     <string name="setup_step1_body">この簡単なガイドで聖書訳と曲集を設定すれば、すぐに映し始められます。</string>
     <string name="setup_step2_title">聖書訳を追加</string>
-    <string name="setup_step2_subtitle">聖句を表示するために聖書ファイルを設定します</string>
-    <string name="setup_step2_step1">1. ツールバーの ⚙ ボタンから設定を開きます</string>
-    <string name="setup_step2_step2">2.「システム」タブを開きます</string>
-    <string name="setup_step2_step5">5.「聖書をダウンロード…」を押し、必要な訳をインストールします</string>
-    <string name="setup_step2_download_hint">eBible.org と Zefania アーカイブから、1,000 以上の言語で 1,500 を超える訳を利用できます。インストール前にそれぞれの著作権表示が示されます。</string>
-    <string name="setup_step2_tip">すでに聖書ファイルをお持ちですか？そのフォルダーを指定すれば自動的に読み込まれます。</string>
-    <string name="setup_step2_tip2">別の形式の聖書をお持ちですか？賛美歌・聖書コンバーター（ヘルプ → 賛美歌・聖書コンバーター）で変換できます。</string>
     <string name="setup_step3_title">曲集を追加</string>
-    <string name="setup_step3_subtitle">曲のライブラリーのフォルダーをアプリに指定します</string>
-    <string name="setup_step3_step3">3.「曲の保存フォルダー」の横にある「参照…」を押します</string>
-    <string name="setup_step3_step4">4. 曲のファイルが入ったフォルダーを選びます</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">スライド内の動画と音声の再生に必要です</string>
     <string name="setup_step5_vlc_ok">VLC はインストール済みで利用できます</string>
-    <string name="setup_step5_vlc_missing">このシステムに VLC が見つかりませんでした</string>
-    <string name="setup_step5_vlc_wrong_arch">VLC のアーキテクチャが合っていません</string>
     <string name="setup_step5_vlc_wrong_arch_detail">CPU のアーキテクチャがインストール済みの VLC と異なります。下から正しい版をダウンロードしてください。</string>
-    <string name="setup_step5_vlc_load_failed">VLC は見つかりましたが読み込めませんでした</string>
     <string name="setup_step5_vlc_load_failed_detail">VLC のインストールは検出されましたが、正しく読み込めませんでした。VLC を再インストールし（Windows では Microsoft Visual C++ Redistributable も）、下で再確認してください。</string>
     <string name="setup_step5_download">VLC をダウンロード</string>
     <string name="setup_step5_download_silicon">VLC をダウンロード（Apple Silicon）</string>
@@ -1891,9 +1877,6 @@
     <string name="setup_proj_tip">すべてのタブ（曲・聖書・スライド・メディア・キャンバス）は同じ投影ウィンドウに表示されます。フォント、背景、レイアウトはタブごとの設定で決まります。</string>
     <string name="setup_proj_tip2">投影ウィンドウは「表示」メニューまたはキーボードショートカットからいつでも開閉できます。</string>
     <string name="setup_proj_lang_note">既定では 1 つの画面にすべての内容（曲と聖書）が表示されます。2 つ目の画面を追加した場合は、画面ごとの曲・聖書の言語ドロップダウンを使って、2 言語の曲を 2 画面に分けたり、サイドの画面に別の聖書訳を表示したりできます。</string>
-    <string name="setup_step4_title">準備完了です！</string>
-    <string name="setup_step4_body">ツールバーの ⚙ 設定ボタンから、いつでも内容を追加したり設定を変えたりできます。</string>
-    <string name="setup_step4_hint">このガイドは「ヘルプ → はじめに」からいつでも開けます。</string>
     <string name="schedule_open_failed_title">進行表を開けませんでした</string>
     <string name="schedule_open_not_a_schedule">%1$s は ChurchPresenter の進行表ではないため、何も開かず、進行表も変更されていません。ダウンロードやメールで受け取った場合は、リンク元のページではなく .cps ファイルそのものを保存したか確認してください。</string>
     <string name="schedule_open_unreadable">%1$s を読み込めなかったため、何も開かず、進行表も変更されていません。ファイルがまだ存在し、開く権限があるか確認してください。</string>
@@ -2429,11 +2412,6 @@
     <string name="setup_welcome_songs_body">曲のフォルダーを指定するだけ — 歌詞もコードも第二言語も一緒に読み込まれます。</string>
     <string name="setup_welcome_projection_title">すべての画面に対応</string>
     <string name="setup_welcome_projection_body">メインプロジェクター、下部テロップ、ステージモニター。それぞれに独自の見た目を。</string>
-    <string name="setup_bible_choose_folder">聖書フォルダーの横の「参照...」をクリックし、聖書ファイルを保存するフォルダーを選びます。</string>
-    <string name="setup_bible_pick_translations">「聖書」タブを開いて訳を選びます。最初のものが主たる訳になります。</string>
-    <string name="setup_songs_format_note">賛美歌ライブラリのフォルダーは .song ファイルを読み込みます。ほかの形式で保存された曲は、まず変換が必要です。</string>
-    <string name="setup_songs_converter_body">SongBeamer、OpenLP、OpenSong、FreeShow、Free Worship、EasySlides、Quelea、VideoPsalm、SoftProjector からの移行ですか。内蔵の賛美歌・聖書コンバーターはそのすべてを読み込み、PDF・Word・PowerPoint・Keynote の歌詞にも対応して、このフォルダーが必要とする .song ファイルを書き出します。</string>
-    <string name="setup_songs_samples_note">まだ曲がありませんか。「システム」タブの「サンプル曲を追加」でフォルダーに一式が入ります。</string>
     <string name="setup_proj_rows_note">接続された画面ごとに下へ行が追加されます。表示ウィンドウの数はそこでの割り当てから決まるため、手動で設定する項目はありません。</string>
     <string name="setup_proj_assign_note">画面ごとにディスプレイと表示モードを選び、「コンテンツ出力」でそこに何を映すかを決めます。「スタイルを上書き」でその画面だけ別の見た目にできます。</string>
     <string name="setup_media_why_title">なぜ VLC が必要か</string>
@@ -2442,6 +2420,53 @@
     <string name="setup_summary_bible">聖書の訳</string>
     <string name="setup_summary_bible_value">%1$d 件インストール済み</string>
     <string name="setup_summary_songs_value">%1$d 冊 · %2$d 曲</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">リンク済み</string>
+    <string name="setup_folder_linked_count">リンク済み · %1$s</string>
+    <string name="setup_open_converter">コンバーターを開く</string>
+    <string name="setup_path_storage">設定 › システム › ストレージ</string>
+    <string name="setup_path_bible">設定 › 聖書</string>
+    <string name="setup_bible_subtitle">聖書の保存場所を選んでから、必要な聖書をダウンロードしてください。</string>
+    <string name="setup_bible_folder">聖書フォルダー</string>
+    <string name="setup_bible_have_files">聖書ファイルをお持ちですか？ファイルがあるフォルダーを選んでください。</string>
+    <string name="setup_bible_download_body">eBible.org と Zefania アーカイブから、1,000 以上の言語で 1,500 以上の翻訳を利用できます。インストール前にそれぞれの著作権情報が表示されます。</string>
+    <string name="setup_bible_other_format_title">別の形式の聖書をお持ちですか？</string>
+    <string name="setup_bible_other_format_body">賛美歌・聖書コンバーターで、ChurchPresenter が読み込めるファイルに変換できます。</string>
+    <string name="setup_bible_later">後で変更：フォルダーは %1$s、主要な翻訳の選択は %2$s。</string>
+    <string name="setup_songs_subtitle">ChurchPresenter は .song ファイルのフォルダーから賛美歌集を読み込みます。</string>
+    <string name="setup_songs_folder">賛美歌フォルダー</string>
+    <string name="setup_songs_book_count">%1$d 冊</string>
+    <string name="setup_songs_no_songs">賛美歌がまだありませんか？サンプルを追加して試してみましょう。</string>
+    <string name="setup_songs_other_app_title">他のアプリから移行しますか？</string>
+    <string name="setup_songs_other_app_body">賛美歌・聖書コンバーターは、これらのアプリのほか、PDF、Word、PowerPoint、Keynote の歌詞も取り込み、.song ファイルを作成します。</string>
+    <string name="setup_songs_later">後で変更：%1$s の「賛美歌」行。</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">ビデオとサウンド</string>
+    <string name="setup_media_ready_body">スライド内のビデオと音声が再生されます。ここでの操作は不要です。</string>
+    <string name="setup_media_missing_title">VLC がインストールされていません</string>
+    <string name="setup_media_missing_body">VLC をダウンロードしてインストールし、「再確認」を選んでください。この手順をスキップして後で追加することもできます。</string>
+    <string name="setup_media_wrong_arch_title">この VLC は別のプロセッサー用です</string>
+    <string name="setup_media_failed_title">VLC を読み込めませんでした</string>
+    <string name="setup_media_pick_mac">お使いの Mac はどちらですか？</string>
+    <string name="setup_media_get_vlc">VLC を入手</string>
+    <string name="setup_media_right_version">正しいバージョンを入手</string>
+    <string name="setup_media_reinstall">VLC を再インストール</string>
+    <string name="setup_media_recheck_hint">インストールしましたか？再起動せずに再確認できます。</string>
+    <string name="setup_media_missing_status">VLC が見つかりません</string>
+    <string name="setup_media_wrong_arch_status">VLC のバージョンが違います</string>
+    <string name="setup_media_failed_status">VLC の読み込みに失敗しました</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">準備が整いました</string>
+    <string name="setup_ready_subtitle">準備ができた項目です。いつでも追加できます。</string>
+    <string name="setup_ready_add">追加</string>
+    <string name="setup_ready_find_again">再び見つけるには</string>
+    <string name="setup_ready_settings">設定</string>
+    <string name="setup_ready_settings_where">ツールバーの設定ボタン</string>
+    <string name="setup_ready_guide">このガイド</string>
+    <string name="setup_ready_guide_where">ヘルプ › はじめに</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">テンプレート</string>
     <string name="profile_bg_lottie_picker_elsewhere">下の「ローワーサードの帯」で設定します。</string>
