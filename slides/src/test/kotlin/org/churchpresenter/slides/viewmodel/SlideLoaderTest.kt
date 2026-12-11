@@ -53,7 +53,7 @@ class SlideLoaderTest {
     private fun parts(appSettings: AppSettings? = AppSettings()): Parts {
         val state = PresentationState(appSettings)
         val hidden = HiddenSlides(state, HiddenItemsStore(File(dir, "hidden.json")))
-        val loader = SlideLoader(state, appSettings, cache, hidden, SlidePlayback(state))
+        val loader = SlideLoader(state, { appSettings }, cache, hidden, SlidePlayback(state))
         return Parts(state, loader)
     }
 

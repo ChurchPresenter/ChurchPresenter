@@ -7,6 +7,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.runtime.MutableState
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleSyncMode
@@ -24,8 +25,11 @@ import java.io.File
  */
 
 internal fun BibleViewModel.updateSettings(newSettings: AppSettings) {
-    val previous = appSettings
-    appSettings = newSettings
+    // The app's settings are already what newSettings says; a view model built on a fixed value is
+    // handed the new one here.
+    if (settings is MutableState<AppSettings> && settings.value != newSettings) settings.value = newSettings
+    val previous = followed
+    followed = newSettings
     if (translationReloadRequired(previous.bibleSettings, newSettings.bibleSettings)) {
         loadBibles()
         return

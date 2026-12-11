@@ -38,15 +38,15 @@ internal class MainDesktopViewModels(
     settings: State<AppSettings>,
 ) {
     val picturesViewModel = PicturesViewModel(appSettings)
-    val presentationViewModel = PresentationViewModel(appSettings)
+    val presentationViewModel = PresentationViewModel(settings)
     val sceneViewModel = SceneViewModel()
     val songsViewModel = SongsViewModel(
-        appSettings,
+        settings,
         onSongsLoaded = { songs -> publish.value.onSongsLoaded?.invoke(songs) },
         remoteSyncLog = { event, fields -> InstanceLinkLogger.log(InstanceLinkLogSide.FOLLOWER, event, fields) },
     )
     val bibleViewModel = BibleViewModel(
-        appSettings,
+        settings,
         onBibleLoaded = { bible, translation -> publish.value.onBibleLoaded?.invoke(bible, translation) },
         onSecondaryBibleFilePathChanged = { path -> link.value.onSecondaryBibleFilePathChanged?.invoke(path) },
         onBibleFilePathsChanged = { paths -> link.value.onBibleFilePathsChanged?.invoke(paths) },
