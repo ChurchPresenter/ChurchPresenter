@@ -7,7 +7,8 @@ import java.io.File
  * Content paths as the files store them: relative to the store folder when the content is inside
  * it, absolute otherwise.
  *
- * A picture folder, a video and a presentation are all referenced by path, and an absolute path is
+ * A picture folder (and its soundtrack's audio), a video and a presentation are all referenced by
+ * path, and an absolute path is
  * only true on the machine that wrote it — `/Users/anna/Shared/media/opener.mp4` on one computer
  * is `D:\Shared\media\opener.mp4` on the other. When the content sits inside the calendar folder
  * itself, which is what putting the media in the same synced folder gives, the path is written as
@@ -43,7 +44,7 @@ private fun CalendarDocument.mapItems(f: (ScheduleItem) -> ScheduleItem): Calend
 )
 
 private fun ScheduleItem.mapPaths(f: (String) -> String): ScheduleItem = when (this) {
-    is ScheduleItem.PictureItem -> copy(folderPath = f(folderPath))
+    is ScheduleItem.PictureItem -> copy(folderPath = f(folderPath), soundtrack = soundtrack?.mapTracks(f))
     is ScheduleItem.PresentationItem -> copy(filePath = f(filePath))
     // A stream is a URL and stays one; only a local file is a path.
     is ScheduleItem.MediaItem -> if ("://" in mediaUrl) this else copy(mediaUrl = f(mediaUrl))

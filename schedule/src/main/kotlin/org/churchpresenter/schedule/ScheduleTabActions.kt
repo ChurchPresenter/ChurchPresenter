@@ -1,5 +1,6 @@
 package org.churchpresenter.schedule
 
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -29,7 +30,8 @@ data class ScheduleTabActions(
         bookName: String, chapter: Int, verseNumber: Int, verseText: String, verseRange: String, bookId: Int,
     ) -> Unit = { _, _, _, _, _, _ -> },
     val addSong: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit = { _, _, _, _ -> },
-    val addPicture: (folderPath: String, folderName: String, imageCount: Int) -> Unit = { _, _, _ -> },
+    val addPicture: (folderPath: String, folderName: String, imageCount: Int, soundtrack: PictureSoundtrack?) -> Unit =
+        { _, _, _, _ -> },
     /** One picture as its own row; [folderImageCount] is how many its folder holds. */
     val addSinglePicture: (image: File, folderImageCount: Int) -> Unit = { _, _ -> },
     val addPresentation: (filePath: String, fileName: String, slideCount: Int, fileType: String) -> Unit =
@@ -101,7 +103,9 @@ internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = Schedul
         addBibleVerse(bookName, chapter, verseNumber, verseText, verseRange, bookId)
     },
     addSong          = { songNumber, title, songbook, songId -> addSong(songNumber, title, songbook, songId) },
-    addPicture       = { folderPath, folderName, imageCount -> addPicture(folderPath, folderName, imageCount) },
+    addPicture       = { folderPath, folderName, imageCount, soundtrack ->
+        addPicture(folderPath, folderName, imageCount, soundtrack)
+    },
     addSinglePicture = { image, folderImageCount -> addSinglePicture(image, folderImageCount) },
     insertingAt      = { index, block -> insertingAt(index, block) },
     addPresentation  = { filePath, fileName, slideCount, fileType ->

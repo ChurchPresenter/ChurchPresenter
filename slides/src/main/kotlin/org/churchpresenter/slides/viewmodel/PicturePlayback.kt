@@ -57,8 +57,24 @@ internal class HiddenPictures(
     }
 }
 
+/** What the slideshow's soundtrack follows (#1175): the slideshow starting, pausing, ending and wrapping. */
+internal interface SlideshowListener {
+    fun started()
+
+    fun paused()
+
+    /** The run is over: not looping, or the passes a cue asked for are done. */
+    fun ended()
+
+    /** Wrapped round from the last picture to the first. */
+    fun wrapped()
+}
+
 /** A calendar cue's "play N times", and the passes counted against it. */
 internal class PicturePlayback(private val state: PicturesState) : PicturePlaybackControls {
+
+    /** Told when the slideshow starts, pauses, ends or wraps; the soundtrack, when there is one. */
+    var listener: SlideshowListener? = null
 
     /**
      * How many passes a calendar cue asked for: 0 keeps going, N stops after the Nth.
@@ -88,6 +104,7 @@ internal class PicturePlayback(private val state: PicturesState) : PicturePlayba
         // later would start it playing again on its own.
         clearPlaybackRequest()
         state.isPlaying.value = !state.isPlaying.value
+        if (state.isPlaying.value) listener?.started() else listener?.paused()
     }
 
     fun applyPendingPlayback() {
@@ -106,7 +123,9 @@ internal class PicturePlayback(private val state: PicturesState) : PicturePlayba
         passesDone = 0
         state.isLooping.value = plays != 1
         state.selectedImageIndex.value = firstVisibleIndex(state.images.size, state.hiddenIndexes())
+        val wasPlaying = state.isPlaying.value
         state.isPlaying.value = true
+        if (!wasPlaying) listener?.started()
     }
 
     /** Whether wrapping round is still owed: the Loop toggle never runs out, a cue's N passes do. */
@@ -115,6 +134,7 @@ internal class PicturePlayback(private val state: PicturesState) : PicturePlayba
     /** Counts a wrap back to the start as one pass done. */
     fun passCompleted() {
         passesDone++
+        listener?.wrapped()
     }
 
     /** Stops at the end of the run — not looping, or after the pass a cue asked for. */
@@ -123,6 +143,7 @@ internal class PicturePlayback(private val state: PicturesState) : PicturePlayba
         state.isPlaying.value = false
         passesWanted = 0
         passesDone = 0
+        listener?.ended()
     }
 
     /** Forgets a cue's play request: the run it asked for is over, or the operator has taken over. */

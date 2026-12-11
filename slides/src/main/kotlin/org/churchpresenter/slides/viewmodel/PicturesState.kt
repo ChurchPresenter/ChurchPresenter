@@ -6,6 +6,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.graphics.ImageBitmap
 import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
@@ -91,6 +92,15 @@ internal class PicturesState(appSettings: AppSettings?) {
         }
     )
     val imageOrderVersion = mutableStateOf(0)
+
+    /** The audio this folder's slideshow plays (#1175), or null for none. */
+    val soundtrack = mutableStateOf<PictureSoundtrack?>(null)
+
+    /** Each track's length in whole seconds, once read; a track not here is still being read. */
+    val trackSeconds: SnapshotStateMap<String, Int> = SnapshotStateMap()
+
+    /** The tracks of [soundtrack] whose file is not there, as last checked. */
+    val missingTracks = mutableStateOf<List<String>>(emptyList())
 
     /** A copy of [images] taken under [imagesLock]; see [PicturesViewModel.imagesSnapshot]. */
     fun imagesSnapshot(): List<File> = synchronized(imagesLock) { images.toList() }

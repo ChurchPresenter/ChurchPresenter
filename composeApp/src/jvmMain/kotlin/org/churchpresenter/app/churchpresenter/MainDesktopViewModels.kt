@@ -10,6 +10,8 @@ import org.churchpresenter.bibletab.BibleEngineClient
 import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.dictionary.DictionaryViewModel
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
+import org.churchpresenter.media.soundtrack.SoundtrackPlayer
+import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.canvas.SceneViewModel
 import org.churchpresenter.schedule.ScheduleViewModel
@@ -37,7 +39,14 @@ internal class MainDesktopViewModels(
     link: State<InstanceLinkBridge>,
     settings: State<AppSettings>,
 ) {
-    val picturesViewModel = PicturesViewModel(appSettings)
+    /** The picture slideshow's audio player (#1175), for the run. */
+    val soundtrackPlayer = SoundtrackPlayer.create()
+    val picturesViewModel = PicturesViewModel(
+        appSettings,
+        soundtrackOutput = FollowerSilentSoundtrack(soundtrackPlayer) {
+            link.value.connectionStatus == InstanceLinkStatus.CONNECTED
+        },
+    )
     val presentationViewModel = PresentationViewModel(settings)
     val sceneViewModel = SceneViewModel()
     val songsViewModel = SongsViewModel(
@@ -82,6 +91,7 @@ internal class MainDesktopViewModels(
         songsViewModel.dispose()
         presentationViewModel.dispose()
         picturesViewModel.dispose()
+        soundtrackPlayer.close()
     }
 }
 

@@ -4,6 +4,7 @@ package org.churchpresenter.slides.screenshot
 
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -18,6 +19,7 @@ import org.churchpresenter.slides.tabs.picturesTab
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.FakeSlidesOutput
+import org.churchpresenter.slides.FakeSoundtrackOutput
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
@@ -65,6 +67,8 @@ class PicturesTabScreenshotTest {
         presenter: Boolean = true,
         width: Dp? = null,
         rootIndex: Int = 0,
+        /** The audio player, which brings in the audio controls (#1175); a fresh one per theme. */
+        audio: (() -> FakeSoundtrackOutput)? = null,
         drive: ComposeUiTest.(PicturesViewModel) -> Unit = { awaitAll(it) },
     ) = bothThemes(SECTION, name) { mode, file ->
         picturesTab(
@@ -73,6 +77,7 @@ class PicturesTabScreenshotTest {
             presenterManager = if (presenter) FakeSlidesOutput() else null,
             width = width,
             themeMode = mode,
+            soundtrackOutput = audio?.invoke(),
         ) { vm, _ ->
             drive(vm)
             captureTo(file, rootIndex)
@@ -250,6 +255,111 @@ class PicturesTabScreenshotTest {
     @Test
     fun `a half-width panel`() = shoot("medium_panel", width = 760.dp)
 
+    // ── Audio (#1175) ───────────────────────────────────────────────────────────
+
+    private fun music(): List<String> {
+        val dir = File(FIXTURES, "Music").absoluteFile
+        dir.mkdirs()
+        return TRACKS.map { File(dir, it).apply { writeText("audio") }.absolutePath }
+    }
+
+    private fun player() = FakeSoundtrackOutput(music().zip(TRACK_SECONDS).toMap())
+
+    /** The folder with [tracks] of [music] as its audio, their lengths read. */
+    private fun ComposeUiTest.withAudio(vm: PicturesViewModel, tracks: Int = 1) {
+        awaitAll(vm)
+        vm.addTracks(music().take(tracks))
+        waitUntil("the audio's length", RENDER_TIMEOUT_MS) {
+            Snapshot.sendApplyNotifications()
+            vm.audioSeconds != null
+        }
+        waitForIdle()
+    }
+
+    /** The player as it is a minute and a bit into the first track. */
+    private fun FakeSoundtrackOutput.playingAt(track: Int = 0, fading: Boolean = false) {
+        state.value = state.value.copy(
+            trackIndex = track,
+            playing = true,
+            positionMs = 72_000,
+            durationMs = TRACK_SECONDS[track] * 1_000L,
+            fading = fading,
+        )
+    }
+
+    @Test
+    fun `audio can be added beside fit to screen`() = shoot("audio_add", audio = ::player)
+
+    @Test
+    fun `audio added, not yet playing`() = shoot("audio_stopped", audio = ::player) { vm -> withAudio(vm) }
+
+    @Test
+    fun `pictures and audio playing`() {
+        lateinit var output: FakeSoundtrackOutput
+        shoot("audio_playing", audio = { player().also { output = it } }) { vm ->
+            withAudio(vm)
+            vm.togglePlayPause()
+            output.playingAt()
+            waitForIdle()
+        }
+    }
+
+    @Test
+    fun `audio muted while it plays`() {
+        lateinit var output: FakeSoundtrackOutput
+        shoot("audio_muted", audio = { player().also { output = it } }) { vm ->
+            withAudio(vm)
+            vm.togglePlayPause()
+            vm.toggleAudioMute()
+            output.playingAt()
+            waitForIdle()
+        }
+    }
+
+    @Test
+    fun `audio fading out as something else goes live`() {
+        lateinit var output: FakeSoundtrackOutput
+        shoot("audio_fading", audio = { player().also { output = it } }) { vm ->
+            withAudio(vm)
+            output.playingAt(fading = true)
+            waitForIdle()
+        }
+    }
+
+    @Test
+    fun `several tracks with the list open`() {
+        lateinit var output: FakeSoundtrackOutput
+        shoot("audio_playlist", audio = { player().also { output = it } }) { vm ->
+            withAudio(vm, tracks = 3)
+            output.playingAt(track = 1)
+            waitForIdle()
+            onNodeWithText("Tracks 3").performClick()
+            waitForIdle()
+        }
+    }
+
+    @Test
+    fun `pictures fit to the audio`() = shoot("audio_fit", audio = ::player) { vm ->
+        withAudio(vm, tracks = 2)
+        vm.setFitToAudio(true)
+        waitForIdle()
+    }
+
+    @Test
+    fun `an audio file that is not there`() = shoot("audio_missing", audio = ::player) { vm ->
+        awaitAll(vm)
+        vm.addTracks(listOf(File(File(FIXTURES, "Music"), "Moved Away.mp3").absolutePath))
+        waitUntil("the missing file", RENDER_TIMEOUT_MS) {
+            Snapshot.sendApplyNotifications()
+            vm.missingTracks.isNotEmpty()
+        }
+        waitForIdle()
+    }
+
+    @Test
+    fun `the audio strip in a narrow panel`() =
+        shoot("audio_narrow", width = 420.dp, audio = ::player) { vm -> withAudio(vm, tracks = 3) }
+
     private companion object {
         const val SECTION = "picturesTab"
 
@@ -275,5 +385,12 @@ class PicturesTabScreenshotTest {
         )
 
         val BIG_GALLERY = Array(14) { "%02d Slide %d.png".format(it + 1, it + 1) }
+
+        val TRACKS = listOf(
+            "Amazing Grace (Instrumental).mp3",
+            "It Is Well with My Soul.mp3",
+            "Great Is Thy Faithfulness.mp3",
+        )
+        val TRACK_SECONDS = listOf(225, 242, 85)
     }
 }

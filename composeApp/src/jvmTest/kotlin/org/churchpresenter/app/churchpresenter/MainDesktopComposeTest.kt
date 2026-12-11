@@ -243,7 +243,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         // schedule is what makes the click handling below reachable at all.
         actions.addSong(1, "A Test Song", "Hymnal", "Hymnal::1")
         actions.addBibleVerse("John", 3, 16, "verse text", "", 43)
-        actions.addPicture(dir.absolutePath, "Pictures", 0)
+        actions.addPicture(dir.absolutePath, "Pictures", 0, null)
         actions.addPresentation(File(dir, "deck.pptx").absolutePath, "deck", 0, "pptx")
         actions.addMedia("http://example.invalid/clip.mp4", "Clip", "video", "")
         actions.addScene("scene-1", "A Scene")
@@ -462,7 +462,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         val flows = Flows()
         val wiring = Wiring()
         root(appSettings = withOneSong(), flows = flows, wiring = wiring) { actions ->
-            actions.addPicture(folder.absolutePath, folder.name, 3)
+            actions.addPicture(folder.absolutePath, folder.name, 3, null)
             waitForIdle()
 
             val item = onAllNodesWithText(folder.name, substring = true)
@@ -479,7 +479,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         val images = folder.listFiles()!!.sortedBy { it.name }
         val flows = Flows()
         root(appSettings = withOneSong(), flows = flows) { actions ->
-            actions.addPicture(folder.absolutePath, folder.name, images.size)
+            actions.addPicture(folder.absolutePath, folder.name, images.size, null)
             waitForIdle()
 
             runBlocking {
@@ -731,7 +731,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         root(withOneSong()) { actions ->
             actions.addSong(1, "A Test Song", "Hymnal", "Hymnal::1")
             actions.addBibleVerse("John", 3, 16, "verse text", "", 43)
-            actions.addPicture(folder.absolutePath, folder.name, 3)
+            actions.addPicture(folder.absolutePath, folder.name, 3, null)
             actions.addPresentation(File(dir, "deck.pptx").absolutePath, "deck", 0, "pptx")
             actions.addMedia("http://example.invalid/clip.mp4", "Clip", "video", "")
             actions.addWebsite("http://example.invalid", "A Site")

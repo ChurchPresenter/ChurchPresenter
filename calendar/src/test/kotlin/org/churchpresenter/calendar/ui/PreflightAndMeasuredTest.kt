@@ -21,10 +21,12 @@ import org.churchpresenter.calendar.CueFeed
 import org.churchpresenter.calendar.FiredCue
 import org.churchpresenter.calendar.model.PreflightProblem
 import org.churchpresenter.core.models.schedule.CueAction
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.theme.AppThemeWrapper
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
+import java.nio.file.Files
 import java.time.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -126,6 +128,55 @@ class PreflightAndMeasuredTest {
             }
         } finally {
             found.delete()
+        }
+    }
+
+    @Test
+    fun `a picture row whose audio moved is marked and fixed by locating that track`() {
+        val pics = Files.createTempDirectory("preflight-pics").toFile()
+        val found = File(pics, "found.mp3").apply { writeText("x") }
+        try {
+            val row = ScheduleItem.PictureItem(
+                "p", pics.absolutePath, pics.name, 1,
+                soundtrack = PictureSoundtrack(tracks = listOf("/gone/song.mp3")),
+            )
+            withCalendar(
+                documentWith(service(items = listOf(row), planned = emptyMap())),
+                host = CalendarHost(locateFile = { found }),
+            ) { folder ->
+                awaitText("1 row needs attention")
+                onAllNodesWithContentDescription("Audio file not found", substring = true).onFirst().performClick()
+                waitUntil("the row to be fixed", 5_000) { !shows("needs attention") }
+
+                val fixed = stored(folder).services.single().items.first() as ScheduleItem.PictureItem
+                assertEquals(listOf(found.absolutePath), fixed.soundtrack?.tracks)
+                assertEquals(pics.absolutePath, fixed.folderPath, "the folder stays where it was")
+            }
+        } finally {
+            pics.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `a cancelled locate of a track leaves the row as it was`() {
+        val pics = Files.createTempDirectory("preflight-pics").toFile()
+        try {
+            val row = ScheduleItem.PictureItem(
+                "p", pics.absolutePath, pics.name, 1,
+                soundtrack = PictureSoundtrack(tracks = listOf("/gone/song.mp3")),
+            )
+            withCalendar(
+                documentWith(service(items = listOf(row), planned = emptyMap())),
+                host = CalendarHost(locateFile = { null }),
+            ) { folder ->
+                awaitText("1 row needs attention")
+                onAllNodesWithContentDescription("Audio file not found", substring = true).onFirst().performClick()
+                waitForIdle()
+                val kept = stored(folder).services.single().items.first() as ScheduleItem.PictureItem
+                assertEquals(listOf("/gone/song.mp3"), kept.soundtrack?.tracks)
+            }
+        } finally {
+            pics.deleteRecursively()
         }
     }
 
@@ -260,18 +311,18 @@ class PreflightAndMeasuredTest {
         }
         waitForIdle()
         listOf(
-            "File not found", "Folder not found", "Not in the song library",
+            "File not found", "Folder not found", "Audio file not found", "Not in the song library",
             "Book not in", "Chapter not in", "Verse not in",
         ).forEach {
             val marked = onAllNodesWithContentDescription(it, substring = true).fetchSemanticsNodes()
             assertTrue(marked.isNotEmpty(), it)
         }
         assertEquals(
-            7,
+            8,
             onAllNodesWithContentDescription("not", substring = true, ignoreCase = true).fetchSemanticsNodes().size,
         )
         assertEquals(
-            6,
+            7,
             onAllNodesWithContentDescription("click to", substring = true).fetchSemanticsNodes().size,
             "the one with nothing to do only explains",
         )

@@ -201,9 +201,11 @@ private fun PicturesEffects(
     presenterManager: SlidesOutput?,
 ) {
     // Auto-scroll effect
-    LaunchedEffect(viewModel.isPlaying, viewModel.selectedImageIndex, viewModel.autoScrollInterval) {
+    // With Fit to audio the interval is the audio's length shared over the pictures.
+    val interval = viewModel.effectiveInterval
+    LaunchedEffect(viewModel.isPlaying, viewModel.selectedImageIndex, interval) {
         if (viewModel.isPlaying && viewModel.images.isNotEmpty()) {
-            delay((viewModel.autoScrollInterval * PICTURES_MILLIS_PER_SECOND).toLong())
+            delay((interval * PICTURES_MILLIS_PER_SECOND).toLong())
             viewModel.nextImage()
         }
     }
@@ -213,7 +215,7 @@ private fun PicturesEffects(
         selectedPictureItem?.let { pictureItem ->
             val folder = File(pictureItem.folderPath)
             if (withContext(Dispatchers.IO) { folder.isDirectory }) {
-                viewModel.selectFolder(folder)
+                viewModel.selectFolder(folder, pictureItem.soundtrack)
                 // A single dropped picture opens on itself rather than on the folder's first (#652).
                 viewModel.selectImagePath(pictureItem.imagePath)
                 focusRequester.requestFocus()

@@ -10,10 +10,13 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.isSystemArtifact
 import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.SoundtrackOutput
+import org.churchpresenter.slides.data.SoundtrackStore
 import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.slides.data.firstVisibleIndex
 import java.io.File
@@ -26,7 +29,8 @@ import kotlin.io.path.absolutePathString
  *
  * The work is split across parts that share one [PicturesState]: thumbnails ([PictureThumbnails]),
  * hiding ([HiddenPictures]), a cue's playback ([PicturePlayback]), moving through the pictures
- * ([PictureNavigator]), going live ([PicturesLive]) and the folder watcher ([PictureFolderWatcher]).
+ * ([PictureNavigator]), going live ([PicturesLive]), the folder watcher ([PictureFolderWatcher]) and
+ * the soundtrack ([PictureSoundtrackPart]).
  * Their public functions are this class's own, by delegation, so a caller sees one view model.
  */
 class PicturesViewModel private constructor(
@@ -35,7 +39,8 @@ class PicturesViewModel private constructor(
 ) : PictureNavigation by parts.navigator,
     PictureHiding by parts.hiding,
     PicturePlaybackControls by parts.playback,
-    PicturesPresenting by parts.live {
+    PicturesPresenting by parts.live,
+    PictureAudio by parts.audio {
 
     constructor(
         appSettings: AppSettings? = null,
@@ -56,7 +61,14 @@ class PicturesViewModel private constructor(
         mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
         /** Where hidden pictures are remembered -- a parameter so a test can keep them in a temp dir. */
         hiddenStore: HiddenItemsStore = HiddenItemsStore(),
-    ) : this(appSettings, PicturesParts(appSettings, mainDispatcher, hiddenStore))
+        /** The player the slideshow's audio plays through (#1175); null leaves the audio out. */
+        soundtrackOutput: SoundtrackOutput? = null,
+        /** Where each folder's audio is remembered -- a parameter so a test can keep it in a temp dir. */
+        soundtrackStore: SoundtrackStore = SoundtrackStore(),
+    ) : this(
+        appSettings,
+        PicturesParts(appSettings, mainDispatcher, hiddenStore, soundtrackOutput, soundtrackStore),
+    )
 
     private val state = parts.state
     private val scope = parts.scope
@@ -106,7 +118,10 @@ class PicturesViewModel private constructor(
 
     var isLooping: Boolean
         get() = state.isLooping.value
-        set(value) { state.isLooping.value = value }
+        set(value) {
+            state.isLooping.value = value
+            parts.audio.loopChanged()
+        }
 
     var transitionDuration: Float
         get() = state.transitionDuration.value
@@ -138,14 +153,22 @@ class PicturesViewModel private constructor(
         }
     }
 
-    fun selectFolder(folder: File) {
+    /**
+     * Opens [folder]. Its audio is [soundtrack] when given -- a schedule row's or a preset's --
+     * else what the folder last had.
+     */
+    fun selectFolder(folder: File, soundtrack: PictureSoundtrack? = null) {
+        val wasPlaying = state.isPlaying.value
         state.selectedFolder.value = folder
         clearImages() // also cancels the previous folder's watcher
         parts.hiding.loadFor(folder)
+        parts.audio.loadFor(folder, soundtrack)
         loadImagesFromFolder(folder)
         state.selectedImageIndex.value = firstVisibleIndex(state.images.size, state.hiddenIndexes())
         parts.watcher.start(folder)
         parts.playback.applyPendingPlayback()
+        // Opening a folder stops its slideshow; the audio stops with it, unless a cue started both again.
+        if (wasPlaying && !state.isPlaying.value) parts.audio.paused()
     }
 
     fun loadImagesFromFolder(folder: File) {
@@ -202,6 +225,8 @@ class PicturesViewModel private constructor(
         state.selectedFolder.value = displayFolder
         state.remoteFolderPath.value = displayFolder to folderPath
         parts.hiding.loadFor(displayFolder)
+        // A mirrored folder plays no audio: the music belongs in the primary's room.
+        parts.audio.clear()
         val cacheDir = File(
             System.getProperty("user.home"),
             ".churchpresenter/instance-link/cache/picture-folders/$folderId"
@@ -303,6 +328,8 @@ internal class PicturesParts(
     appSettings: AppSettings?,
     mainDispatcher: CoroutineDispatcher,
     hiddenStore: HiddenItemsStore,
+    soundtrackOutput: SoundtrackOutput?,
+    soundtrackStore: SoundtrackStore,
 ) {
     val state = PicturesState(appSettings)
     val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -312,6 +339,8 @@ internal class PicturesParts(
     val navigator = PictureNavigator(state, playback)
     val live = PicturesLive(state)
     val watcher = PictureFolderWatcher(state, thumbnails, mainDispatcher, scope)
+    val audio = PictureSoundtrackPart(state, soundtrackOutput, soundtrackStore, scope, mainDispatcher)
+        .also { playback.listener = it }
 }
 
 /**

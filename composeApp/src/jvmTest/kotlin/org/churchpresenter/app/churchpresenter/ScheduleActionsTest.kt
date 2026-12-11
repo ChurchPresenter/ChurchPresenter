@@ -34,7 +34,7 @@ class ScheduleActionsTest {
         actions.clearSchedule()
         actions.addSong(1, "title", "book", "id")
         actions.addBibleVerse("book", 1, 1, "text", "range", 1)
-        actions.addPicture("path", "name", 1)
+        actions.addPicture("path", "name", 1, null)
         actions.addPresentation("path", "name", 1, "pptx")
         actions.addMedia("url", "title", "video", "")
         actions.addScene("id", "name")
@@ -105,10 +105,10 @@ class ScheduleActionsTest {
     fun `addPicture passes folder path, name and image count in order`() {
         var received: List<Any>? = null
         val actions = ScheduleActions(
-            addPicture = { path, name, count -> received = listOf(path, name, count) },
+            addPicture = { path, name, count, _ -> received = listOf(path, name, count) },
         )
 
-        actions.addPicture("/photos/advent", "Advent", 12)
+        actions.addPicture("/photos/advent", "Advent", 12, null)
 
         assertEquals(listOf("/photos/advent", "Advent", 12), received)
     }

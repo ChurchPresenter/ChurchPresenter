@@ -13,6 +13,9 @@ enum class PreflightProblem {
     /** A picture folder that is no longer there. */
     MISSING_FOLDER,
 
+    /** A picture row's audio file that is no longer there (#1175); the pictures still play. */
+    MISSING_AUDIO,
+
     /** A song the library no longer has -- deleted, renumbered or moved to another book. */
     SONG_NOT_IN_LIBRARY,
 
@@ -52,7 +55,11 @@ fun preflight(
             null
         }
         is ScheduleItem.PresentationItem -> if (fileExists(item.filePath)) null else PreflightProblem.MISSING_FILE
-        is ScheduleItem.PictureItem -> if (folderExists(item.folderPath)) null else PreflightProblem.MISSING_FOLDER
+        is ScheduleItem.PictureItem -> when {
+            !folderExists(item.folderPath) -> PreflightProblem.MISSING_FOLDER
+            item.missingTrack(fileExists) != null -> PreflightProblem.MISSING_AUDIO
+            else -> null
+        }
         is ScheduleItem.SongItem -> when {
             songs.isEmpty() -> null
             item.songId in songIds || songs.any { it.matches(item) } -> null
@@ -112,7 +119,9 @@ enum class ProblemFix {
 
 val PreflightProblem.fix: ProblemFix
     get() = when (this) {
-        PreflightProblem.MISSING_FILE -> ProblemFix.LOCATE_FILE
+        PreflightProblem.MISSING_FILE,
+        PreflightProblem.MISSING_AUDIO,
+        -> ProblemFix.LOCATE_FILE
         PreflightProblem.MISSING_FOLDER -> ProblemFix.LOCATE_FOLDER
         PreflightProblem.SONG_NOT_IN_LIBRARY,
         PreflightProblem.BOOK_NOT_IN_BIBLE,
@@ -120,6 +129,25 @@ val PreflightProblem.fix: ProblemFix
         PreflightProblem.VERSE_OUT_OF_RANGE,
         -> ProblemFix.PICK_AGAIN
     }
+
+/** The first audio file of a picture row's soundtrack that is not there, or null; a cue's through its payload. */
+fun ScheduleItem.missingTrack(fileExists: (path: String) -> Boolean = { File(it).isFile }): String? = when (this) {
+    is ScheduleItem.PictureItem -> soundtrack?.tracks?.firstOrNull { !fileExists(it) }
+    is ScheduleItem.CueItem -> payload?.missingTrack(fileExists)
+    else -> null
+}
+
+/**
+ * This row with its soundtrack's track at [oldPath] pointing at [target] instead -- "locate it" for a
+ * moved audio file. The rest of the row, its folder and its other tracks, stays as it was.
+ */
+fun ScheduleItem.trackRelocated(oldPath: String, target: File): ScheduleItem? = when (this) {
+    is ScheduleItem.PictureItem -> soundtrack?.let { st ->
+        copy(soundtrack = st.mapTracks { if (it == oldPath) target.absolutePath else it })
+    }
+    is ScheduleItem.CueItem -> payload?.trackRelocated(oldPath, target)?.let { copy(payload = it) }
+    else -> null
+}
 
 /** The file or folder the row points at, or null for a row that points at none -- where "locate it" starts looking. */
 fun ScheduleItem.pointedPath(): File? = when (this) {
