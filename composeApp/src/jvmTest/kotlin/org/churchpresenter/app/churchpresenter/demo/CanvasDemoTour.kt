@@ -191,7 +191,7 @@ class CanvasDemoTour {
     /** The drawing tools: a rectangle drawn on the canvas, then its colors. */
     private fun DemoTour.shapes() {
         say("shapes")
-        step("Shapes", "Rectangle, ellipse, line, arrow, freehand", inTab(hasText("□")))
+        step("Shapes", "Rectangle, ellipse, line, arrow, freehand", inTab(hasContentDescription("Rectangle")))
         say("draw")
         val from = Offset(dp(700f), dp(560f))
         val to = Offset(dp(1000f), dp(640f))
@@ -207,7 +207,7 @@ class CanvasDemoTour {
         say("shape-props")
         runCatching { note("Fill and stroke", "Colors, gradient and stroke width", props("Stroke Width")) }
         say("select")
-        step("Select tool", "Move and resize anything on the canvas", inTab(hasText("◆")))
+        step("Select tool", "Move and resize anything on the canvas", inTab(hasContentDescription("Select")))
     }
 
     /** Opens Add source and picks [label]; [key] is the narration said over it. */

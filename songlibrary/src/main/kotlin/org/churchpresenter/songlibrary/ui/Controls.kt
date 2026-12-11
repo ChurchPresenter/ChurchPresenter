@@ -157,6 +157,7 @@ object LibraryType {
 /** Corner radii, control heights and the row height the whole table is built on. */
 object LibraryMetrics {
     val control = 32.dp
+    val toolbarControl = 36.dp
     val radius = 9.dp
     val panelRadius = 14.dp
     val rowHeight = 38.dp
