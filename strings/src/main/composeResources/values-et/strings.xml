@@ -1672,23 +1672,10 @@
     <string name="setup_step1_title">Tere tulemast ChurchPresenterisse</string>
     <string name="setup_step1_body">See kiirjuhend aitab sul seadistada piiblitõlked ja laulikud, et saaksid kohe esitamist alustada.</string>
     <string name="setup_step2_title">Lisa piiblitõlked</string>
-    <string name="setup_step2_subtitle">Seadista oma piiblifailid salmide kuvamiseks</string>
-    <string name="setup_step2_step1">1. Ava seaded tööriistariba nupuga ⚙</string>
-    <string name="setup_step2_step2">2. Mine süsteemi vahekaardile</string>
-    <string name="setup_step2_step5">5. Mine Piibli vahekaardile ja vali peamine Piibel</string>
-    <string name="setup_step2_tip">Otsi internetist oma keeles piibli XML-faili.</string>
-    <string name="setup_step2_tip2">Kas sul on Piibel muus vormingus? Laulude ja Piibli teisendaja (Abi → Laulude ja Piibli teisendaja) oskab selle teisendada.</string>
     <string name="setup_step3_title">Lisa laulikud</string>
-    <string name="setup_step3_subtitle">Suuna rakendus oma laulukogu kausta</string>
-    <string name="setup_step3_step3">3. Klõpsa Laulude säilituskausta kõrval nuppu "Sirvi…"</string>
-    <string name="setup_step3_step4">4. Vali kaust, mis sisaldab su laulufaile</string>
-    <string name="setup_step5_title">VLC meediapleier</string>
     <string name="setup_step5_subtitle">Vajalik video- ja heliesituseks slaidides</string>
     <string name="setup_step5_vlc_ok">VLC on paigaldatud ja valmis</string>
-    <string name="setup_step5_vlc_missing">VLC-d selles süsteemis ei leitud</string>
-    <string name="setup_step5_vlc_wrong_arch">Paigaldatud on vale VLC arhitektuur</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Su protsessori arhitektuur erineb paigaldatud VLC omast. Laadi alla õige versioon allpool.</string>
-    <string name="setup_step5_vlc_load_failed">VLC leiti, kuid laadimine ebaõnnestus</string>
     <string name="setup_step5_vlc_load_failed_detail">Tuvastati VLC install, kuid seda ei õnnestunud korrektselt laadida. Proovi VLC uuesti installida (Windowsis installi ka Microsoft Visual C++ Redistributable) ja kontrolli seejärel allpool uuesti.</string>
     <string name="setup_step5_download">Laadi alla VLC</string>
     <string name="setup_step5_download_silicon">Laadi alla VLC (Apple Silicon)</string>
@@ -1703,9 +1690,6 @@
     <string name="setup_proj_tip">Iga vahekaart — laulud, Piibel, slaidid, meedia, lõuend — saadab sisu samasse projektsiooniaknasse. Vahekaardipõhised seaded juhivad fonte, tausta ja paigutust.</string>
     <string name="setup_proj_tip2">Sa saad projektsiooniakna igal ajal avada ja sulgeda vaate menüüst või kiirklahviga.</string>
     <string name="setup_proj_lang_note">Vaikimisi näitab üks ekraan kogu sisu — laulud ja Piibel koos. Kui lisad teise ekraani, kasuta ekraanipõhiseid laulu- ja piiblikeele rippmenüüsid, et jagada kakskeelne laul kahe ekraani vahel või näidata kõrvalkuval teistsugust piiblitõlget.</string>
-    <string name="setup_step4_title">Kõik on valmis!</string>
-    <string name="setup_step4_body">Saad alati hiljem lisada rohkem sisu või kohandada seadeid, klõpsates tööriistaribal nuppu ⚙ Seaded.</string>
-    <string name="setup_step4_hint">See juhend on alati saadaval menüüst Abi → Alustamine.</string>
     <string name="schedule_open_failed_title">Kava ei õnnestunud avada</string>
     <string name="schedule_open_not_a_schedule">%1$s pole ChurchPresenteri kava, seega midagi ei avatud ja sinu kava jäi muutmata. Kui see tuli allalaadimisest või e-kirjast, kontrolli, et salvestasid .cps-faili enda, mitte lehe, millelt see lingiti.</string>
     <string name="schedule_open_unreadable">Faili %1$s ei õnnestunud lugeda, seega midagi ei avatud ja sinu kava jäi muutmata. Kontrolli, et fail on alles ja sul on õigus seda avada.</string>
@@ -2011,7 +1995,6 @@
     <string name="projection_simulate_outputs">Simuleeri väljundeid</string>
     <string name="max_media_upload_label">Meedia max suurus (MB)</string>
     <string name="max_media_upload_description">Sellest suuremad meediafailid lükatakse tagasi. Vaikimisi %1$d MB (umbes 5-minutiline HD-klipp) — piisab vahepalade ja taimerite jaoks, mitte täispikkade filmide jaoks.</string>
-    <string name="setup_step2_download_hint">eBible.org-ist ja Zefania arhiivist on saadaval üle 1500 tõlke enam kui 1000 keeles. Igaüks näitab enne paigaldamist oma autoriõigust.</string>
     <string name="bible_stt_detected_version_tooltip">Tõlge, millest kõneleja näib lugevat, võrreldud kõigi sinu kaustas olevate Piiblitega. Ainult teadmiseks — kuvatav salmitekst tuleb endiselt sinu enda Piiblist.</string>
     <string name="bible_stt_flag_needs_live">Saadaval, kui salm on eetris — see lipp kirjeldab ekraanil olevat lõiku</string>
     <string name="instance_link_reconnect_delay">Minimaalne taasühendumise viivitus</string>
@@ -2418,11 +2401,6 @@
     <string name="setup_welcome_songs_body">Osutage laulude kaustale — sõnad, akordid ja teised keeled tulevad kaasa.</string>
     <string name="setup_welcome_projection_title">Iga ekraan kaetud</string>
     <string name="setup_welcome_projection_body">Peaprojektor, alumine riba ja lavamonitor, igaühel oma välimus.</string>
-    <string name="setup_bible_choose_folder">Klõpsake Piiblite kausta kõrval „Sirvi...” ja valige kaust oma Piibli failide hoidmiseks.</string>
-    <string name="setup_bible_pick_translations">Avage vahekaart Piibel ja valige tõlked — esimene on põhitõlge.</string>
-    <string name="setup_songs_format_note">Lauluraamatukogu kaust loeb .song-faile. Muus vormingus salvestatud laulud tuleb esmalt teisendada.</string>
-    <string name="setup_songs_converter_body">Tulete programmist SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm või SoftProjector? Sisseehitatud laulude ja Piibli teisendaja loeb neid kõiki — ja ka laulusõnu PDF-, Word-, PowerPointi- ja Keynote-failidest — ning kirjutab .song-failid, mida see kaust ootab.</string>
-    <string name="setup_songs_samples_note">Laule veel pole? Vahekaardil Süsteem täidab „Lisa näidislaulud” kausta töötava valikuga.</string>
     <string name="setup_proj_rows_note">Iga ühendatud ekraan saab allpool oma rea. Esitlusakende arv tuleneb sellest, mida te seal määrate, nii et käsitsi pole midagi seada.</string>
     <string name="setup_proj_assign_note">Valige iga ekraani jaoks kuvar ja kuvarežiim ning määrake seejärel jaotises „Sisu väljundid”, mis seal ilmub. „Kirjuta stiilid üle” annab sellele ekraanile oma välimuse.</string>
     <string name="setup_media_why_title">Miks VLC?</string>
@@ -2431,6 +2409,53 @@
     <string name="setup_summary_bible">Piibli tõlked</string>
     <string name="setup_summary_bible_value">%1$d paigaldatud</string>
     <string name="setup_summary_songs_value">%1$d raamatut · %2$d laulu</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Ühendatud</string>
+    <string name="setup_folder_linked_count">Ühendatud · %1$s</string>
+    <string name="setup_open_converter">Ava teisendaja</string>
+    <string name="setup_path_storage">Seaded › Süsteem › Salvestusruum</string>
+    <string name="setup_path_bible">Seaded › Piibel</string>
+    <string name="setup_bible_subtitle">Vali, kus Piibleid hoitakse, ja laadi siis alla need, mida vajad.</string>
+    <string name="setup_bible_folder">Piibli kaust</string>
+    <string name="setup_bible_have_files">Piibli failid on juba olemas? Vali kaust, kus need asuvad.</string>
+    <string name="setup_bible_download_body">Üle 1500 tõlke enam kui 1000 keeles saidilt eBible.org ja Zefania arhiivist. Iga tõlke autoriõigus näidatakse enne paigaldamist.</string>
+    <string name="setup_bible_other_format_title">Piibel mõnes muus vormingus?</string>
+    <string name="setup_bible_other_format_body">Laulude ja Piibli teisendaja teeb sellest faili, mida ChurchPresenter loeb.</string>
+    <string name="setup_bible_later">Hiljem: %1$s kausta jaoks, %2$s põhitõlke valimiseks.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter loeb laulikuid .song-failide kaustast.</string>
+    <string name="setup_songs_folder">Laulude kaust</string>
+    <string name="setup_songs_book_count">Laulikuid: %1$d</string>
+    <string name="setup_songs_no_songs">Laule veel pole? Lisa näidised, et asja proovida.</string>
+    <string name="setup_songs_other_app_title">Tuled teisest rakendusest?</string>
+    <string name="setup_songs_other_app_body">Laulude ja Piibli teisendaja impordib neist rakendustest ning laulusõnu PDF-, Word-, PowerPoint- ja Keynote-failidest ning kirjutab .song-failid.</string>
+    <string name="setup_songs_later">Hiljem: %1$s, rida Laulud.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video ja heli</string>
+    <string name="setup_media_ready_body">Slaidide videod ja heli hakkavad mängima. Siin pole midagi teha.</string>
+    <string name="setup_media_missing_title">VLC pole paigaldatud</string>
+    <string name="setup_media_missing_body">Laadi VLC alla, paigalda see ja vali siis Kontrolli uuesti. Võid selle ka vahele jätta ja hiljem lisada.</string>
+    <string name="setup_media_wrong_arch_title">See VLC on teise protsessori jaoks</string>
+    <string name="setup_media_failed_title">VLC ei laadinud</string>
+    <string name="setup_media_pick_mac">Milline Mac sul on?</string>
+    <string name="setup_media_get_vlc">Hangi VLC</string>
+    <string name="setup_media_right_version">Hangi õige versioon</string>
+    <string name="setup_media_reinstall">Paigalda VLC uuesti</string>
+    <string name="setup_media_recheck_hint">Paigaldasid? Kontrolli uuesti ilma taaskäivitamata.</string>
+    <string name="setup_media_missing_status">VLC-d ei leitud</string>
+    <string name="setup_media_wrong_arch_status">Vale VLC versioon</string>
+    <string name="setup_media_failed_status">VLC laadimine ebaõnnestus</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Kõik on valmis</string>
+    <string name="setup_ready_subtitle">Siin on see, mis on valmis. Rohkem saad lisada igal ajal.</string>
+    <string name="setup_ready_add">Lisa</string>
+    <string name="setup_ready_find_again">Kust seda uuesti leida</string>
+    <string name="setup_ready_settings">Seaded</string>
+    <string name="setup_ready_settings_where">Tööriistariba nupp Seaded</string>
+    <string name="setup_ready_guide">See juhend</string>
+    <string name="setup_ready_guide_where">Abi › Alustamine</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Mall</string>
     <string name="profile_bg_lottie_picker_elsewhere">Seatakse allpool, alumise kolmandiku ribas.</string>

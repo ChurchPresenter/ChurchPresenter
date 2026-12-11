@@ -499,7 +499,7 @@ private fun StorageRow(
 /** The path itself, with the light that says whether anything is actually there. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun StoragePathField(path: String, status: DirStatus, modifier: Modifier = Modifier) {
+internal fun StoragePathField(path: String, status: DirStatus, modifier: Modifier = Modifier) {
     val borderColor =
         if (status.needsAttention) AppTheme.colors.error else AppTheme.colors.outlineVariant
     Row(

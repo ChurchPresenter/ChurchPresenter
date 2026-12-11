@@ -2353,24 +2353,10 @@
     <string name="setup_step1_title">Maeva i ChurchPresenter</string>
     <string name="setup_step1_body">E tauturu teie arataʻiraʻa poto iā ʻoe ia faʻanaho i te mau ʻiritiraʻa Bibilia e te mau buka hīmene ia nehenehe ʻoe e haʻamata oioi i te faʻaʻite.</string>
     <string name="setup_step2_title">Faʻaō i te mau ʻiritiraʻa Bibilia</string>
-    <string name="setup_step2_subtitle">A faʻanaho i tō ʻoe mau fichier Bibilia no te faʻaʻite i te mau ʻirava</string>
-    <string name="setup_step2_step1">1. A iriti i te Faʻanahoraʻa na roto i te pītoʻe ⚙ i nia i te pae mauhaʻa</string>
-    <string name="setup_step2_step2">2. A haere i te ʻapi Système</string>
-    <string name="setup_step2_step5">5. A pata i "Huti mai i te mau Bibilia…" e a haʻamau i te mau ʻiritiraʻa e hinaarohia</string>
-    <string name="setup_step2_download_hint">Hau atu i te 1 500 ʻiritiraʻa i roto e hau atu i te 1 000 reo te vai ra na roto mai i eBible.org e te vairaʻa Zefania. E faʻaʻite te mea tātaʻitahi i tōna mau tiamā taʻata pāpaʻi hou ʻoe a haʻamau ai.</string>
-    <string name="setup_step2_tip">Ua vai aʻena tā ʻoe mau fichier Bibilia? A faʻatano i te dossier i nia iho e e ʻitehia ihoa rātou.</string>
-    <string name="setup_step2_tip2">E Bibilia tā ʻoe i roto i te tahi atu format? E nehenehe te Faʻahuriraʻa hīmene e Bibilia (Tauturu → Faʻahuriraʻa hīmene e Bibilia) e faʻahuri iana.</string>
     <string name="setup_step3_title">Faʻaō i te mau buka hīmene</string>
-    <string name="setup_step3_subtitle">A faʻaʻite i te porōtarama i te dossier o tō ʻoe vairaʻa hīmene</string>
-    <string name="setup_step3_step3">3. A pata i "Hiʻo…" i pīhai iho i te Dossier vairaʻa hīmene</string>
-    <string name="setup_step3_step4">4. A māʻiti i te hoʻe dossier e vai ra tō ʻoe mau fichier hīmene</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">E hinaarohia no te haʻapuroro i te vīdeō e te audio i roto i te mau diapositive</string>
     <string name="setup_step5_vlc_ok">Ua haʻamauhia VLC e ua ineine</string>
-    <string name="setup_step5_vlc_missing">ʻAita VLC i ʻitehia i nia i teie roro uira</string>
-    <string name="setup_step5_vlc_wrong_arch">E architecture VLC hape tei haʻamauhia</string>
     <string name="setup_step5_vlc_wrong_arch_detail">E taʻa ʻē te architecture o tō ʻoe processeur i tō te VLC i haʻamauhia. A huti mai i te version tano i raro nei.</string>
-    <string name="setup_step5_vlc_load_failed">Ua ʻitehia VLC, ʻaita rā i nehenehe e uta</string>
     <string name="setup_step5_vlc_load_failed_detail">Ua ʻitehia te hoʻe haʻamauraʻa VLC, ʻaita rā i nehenehe e uta maitaʻi. A tamata e haʻamau faʻahou i VLC (i nia i Windows, a haʻamau atoʻa i te Microsoft Visual C++ Redistributable), e a hiʻo faʻahou i raro nei.</string>
     <string name="setup_step5_download">Huti mai i VLC</string>
     <string name="setup_step5_download_silicon">Huti mai i VLC (Apple Silicon)</string>
@@ -2385,9 +2371,6 @@
     <string name="setup_proj_tip">E hāpono te mau ʻapi atoa — Hīmene, Bibilia, Diapositive, Média, Canevas — i te mau mea i te haʻamaramarama projection hoʻe noa. E faʻatere te faʻanahoraʻa o te ʻapi tātaʻitahi i te huru reta, te arrière-plan e te tuʻuraʻa.</string>
     <string name="setup_proj_tip2">E nehenehe ʻoe e iriti e e opani i te haʻamaramarama projection i te mau taime atoa na roto i te tāpura Hiʻoraʻa ʻaore rā na roto i te tāviri pōtī.</string>
     <string name="setup_proj_lang_note">Ei mātāmua, e faʻaʻite te hoʻe noa écran i te mau mea atoa — Hīmene e Bibilia ʻāmui. Mai te mea e faʻaō ʻoe i te piti o te écran, a faʻaʻohipa i te mau tāpura reo Hīmene e Bibilia no te écran tātaʻitahi no te vāhi i te hoʻe hīmene reo piti i nia e piti écran, ʻaore rā no te faʻaʻite i te tahi atu ʻiritiraʻa Bibilia i nia i te hoʻe écran i te hiti.</string>
-    <string name="setup_step4_title">Ua ineine ʻoe!</string>
-    <string name="setup_step4_body">E nehenehe ʻoe e faʻaō i te tahi atu mau mea ʻaore rā e taui i te faʻanahoraʻa a muri aʻe na roto i te pata i te pītoʻe ⚙ Faʻanahoraʻa i nia i te pae mauhaʻa.</string>
-    <string name="setup_step4_hint">Te vai nei teie arataʻiraʻa i te mau taime atoa na roto i Tauturu → Haʻamataraʻa.</string>
     <string name="schedule_open_failed_title">ʻAita i nehenehe e iriti i te porōtarama</string>
     <string name="schedule_open_not_a_schedule">E ʻere %1$s i te hoʻe porōtarama ChurchPresenter, no reira ʻaita e mea i iritihia e ʻaita tō ʻoe porōtarama i taui. Mai te mea no roto mai i te hoʻe hutiraʻa mai ʻaore rā te hoʻe rata uira, a hiʻo e ua tāpeʻa ʻoe i te fichier .cps iho ʻeiaha te ʻapi tei tāʻamu i nia iana.</string>
     <string name="schedule_open_unreadable">ʻAita %1$s i nehenehe e taiohia, no reira ʻaita e mea i iritihia e ʻaita tō ʻoe porōtarama i taui. A hiʻo e te vai noa ra te fichier e e tiamā tō ʻoe no te iriti iana.</string>
@@ -2767,14 +2750,9 @@
 
     <!-- Step 4: Bible. Replaces setup_step2_step3/4 (merged) and setup_step2_step6, which
          named only the primary translation and so predated multi-translation mode. -->
-    <string name="setup_bible_choose_folder">A pata i "Hiʻo..." i pīhai iho i te Dossier vairaʻa Bibilia e a māʻiti i te hoʻe dossier no te tāpeʻa i tō ʻoe mau fichier Bibilia.</string>
-    <string name="setup_bible_pick_translations">A haere i te ʻapi Bibilia e a māʻiti i tō ʻoe mau ʻiritiraʻa — ʻo te mātāmua te ʻiritiraʻa rahi.</string>
 
     <!-- Step 5: song books. setup_step3_tip claimed the library folder reads OpenLyrics and
          SongPro; it reads .song only, and the other formats go through the Converter. -->
-    <string name="setup_songs_format_note">E taio te dossier vairaʻa hīmene i te mau fichier .song. Te mau hīmene i tāpeʻahia i roto i te tahi atu format, e tia ia faʻahurihia na mua.</string>
-    <string name="setup_songs_converter_body">No SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm ʻaore rā SoftProjector mai ʻoe? E taio te Faʻahuriraʻa hīmene e Bibilia i roto i te porōtarama i te reira pauroa — e te parau hīmene no roto mai i te PDF, Word, PowerPoint e Keynote — e e pāpaʻi i te mau fichier .song e hinaarohia e teie dossier.</string>
-    <string name="setup_songs_samples_note">ʻAita ā e hīmene? E faʻaʻī "Faʻaō i te mau hiʻoraʻa hīmene" i nia i te ʻapi Système i te dossier i te hoʻe pupu hīmene no te tamata.</string>
 
     <!-- Step 6: projection. setup_proj_step3 told the user to set a window count; there is no
          such control — "Presenter windows" is a read-only status line. -->
@@ -2790,6 +2768,53 @@
     <string name="setup_summary_bible">Te mau ʻiritiraʻa Bibilia</string>
     <string name="setup_summary_bible_value">%1$d i haʻamauhia</string>
     <string name="setup_summary_songs_value">%1$d buka · %2$d hīmene</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Ua tūatihia</string>
+    <string name="setup_folder_linked_count">Ua tūatihia · %1$s</string>
+    <string name="setup_open_converter">Iriti i te Taui</string>
+    <string name="setup_path_storage">Te mau paramètre › Système › Vāhi vaiiho</string>
+    <string name="setup_path_bible">Te mau paramètre › Bibilia</string>
+    <string name="setup_bible_subtitle">A māʻiti i te vāhi e vaiihohia ai te mau Bibilia, e i muri iho a haʻapou mai i te mau mea e hinaarohia e ʻoe.</string>
+    <string name="setup_bible_folder">Dossier Bibilia</string>
+    <string name="setup_bible_have_files">Tei iā ʻoe aʻena te mau fichier Bibilia? A māʻiti i te dossier i reira rātou.</string>
+    <string name="setup_bible_download_body">Hau atu i te 1,500 ʻiritiraʻa i roto e hau atu i te 1,000 reo nō eBible.org e te vāhi vaiiho Zefania. E faʻaʻite te mea tātaʻitahi i tōna copyright hou ʻoe e haʻamau ai.</string>
+    <string name="setup_bible_other_format_title">E Bibilia i roto i te tahi atu huru?</string>
+    <string name="setup_bible_other_format_body">E faʻariro te Taui hīmene ʻe Bibilia i te reira ei fichier e taiohia e ChurchPresenter.</string>
+    <string name="setup_bible_later">I muri aʻe: %1$s nō te dossier, %2$s nō te māʻiti i te ʻiritiraʻa mātāmua.</string>
+    <string name="setup_songs_subtitle">E taio ChurchPresenter i te mau buka hīmene nō roto mai i te hoʻe dossier fichier .song.</string>
+    <string name="setup_songs_folder">Dossier hīmene</string>
+    <string name="setup_songs_book_count">%1$d buka</string>
+    <string name="setup_songs_no_songs">ʻAita ā e hīmene? A tāpiʻi i te mau hiʻoraʻa nō te tāmata.</string>
+    <string name="setup_songs_other_app_title">Nō te tahi atu porōtarama mai ʻoe?</string>
+    <string name="setup_songs_other_app_body">E faʻaō mai te Taui hīmene ʻe Bibilia nō teie mau porōtarama, e te mau parau hīmene nō PDF, Word, PowerPoint e Keynote, e e pāpaʻi i te mau fichier .song.</string>
+    <string name="setup_songs_later">I muri aʻe: %1$s, rēni Te mau hīmene.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Vīdeō e te reo</string>
+    <string name="setup_media_ready_body">E haʻapurorohia te mau vīdeō e te audio i roto i tō ʻoe mau diapositive. ʻAita e ohipa e rave i ʻō nei.</string>
+    <string name="setup_media_missing_title">ʻAita VLC i haʻamauhia</string>
+    <string name="setup_media_missing_body">A haʻapou mai i VLC, a haʻamau, e i muri iho a māʻiti i Hiʻo faʻahou. E nehenehe atoʻa ʻoe e hipa i teie e e tāpiʻi i muri aʻe.</string>
+    <string name="setup_media_wrong_arch_title">Nō te tahi atu processeur teie VLC</string>
+    <string name="setup_media_failed_title">ʻAita VLC i uta</string>
+    <string name="setup_media_pick_mac">Eaha tō ʻoe Mac?</string>
+    <string name="setup_media_get_vlc">Huti mai i VLC</string>
+    <string name="setup_media_right_version">Huti mai i te version tano</string>
+    <string name="setup_media_reinstall">Haʻamau faʻahou i VLC</string>
+    <string name="setup_media_recheck_hint">Ua haʻamau aʻena? A hiʻo faʻahou ma te ʻore e haʻamata faʻahou.</string>
+    <string name="setup_media_missing_status">ʻAita VLC i ʻitehia</string>
+    <string name="setup_media_wrong_arch_status">Version VLC hape</string>
+    <string name="setup_media_failed_status">Ua hape te utaraʻa VLC</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Ua ineine pauroa</string>
+    <string name="setup_ready_subtitle">Teie te mau mea ua ineine. E nehenehe ʻoe e tāpiʻi ā i te mau taime atoa.</string>
+    <string name="setup_ready_add">Tāpiʻi</string>
+    <string name="setup_ready_find_again">ʻImi faʻahou</string>
+    <string name="setup_ready_settings">Te mau paramètre</string>
+    <string name="setup_ready_settings_where">Te tāviri Te mau paramètre i roto i te barre ohipa</string>
+    <string name="setup_ready_guide">Teie arataʻiraʻa</string>
+    <string name="setup_ready_guide_where">Tauturu › Haʻamataraʻa</string>
 
     <!-- Calendar sync (Server settings) -->
     <string name="calendar_sync_title">Tārena i nia i te niuniu &amp; tablette</string>

@@ -1653,23 +1653,10 @@
     <string name="setup_step1_title">Bun venit în ChurchPresenter</string>
     <string name="setup_step1_body">Acest ghid rapid vă va ajuta să configurați traducerile Bibliei și cărțile de cântece pentru a putea prezenta imediat.</string>
     <string name="setup_step2_title">Adăugați traduceri ale Bibliei</string>
-    <string name="setup_step2_subtitle">Configurați fișierele Bibliei pentru afișarea versetelor</string>
-    <string name="setup_step2_step1">1. Deschideți Setări folosind butonul ⚙ din bara de instrumente</string>
-    <string name="setup_step2_step2">2. Mergeți la fila Sistem</string>
-    <string name="setup_step2_step5">5. Mergeți la fila Biblie și alegeți o Biblie primară</string>
-    <string name="setup_step2_tip">Căutați pe internet un fișier XML al Bibliei în limba dvs.</string>
-    <string name="setup_step2_tip2">Aveți o Biblie în alt format? Convertorul de cântări și Biblii (Ajutor → Convertor de cântări și Biblii) o poate converti.</string>
     <string name="setup_step3_title">Adăugați cărți de cântece</string>
-    <string name="setup_step3_subtitle">Indicați aplicației dosarul cu biblioteca dvs. de cântece</string>
-    <string name="setup_step3_step3">3. Faceți clic pe „Răsfoire…" lângă Directorul de cântece</string>
-    <string name="setup_step3_step4">4. Selectați un dosar cu fișierele dvs. de cântece</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Necesar pentru redarea video și audio în diapozitive</string>
     <string name="setup_step5_vlc_ok">VLC este instalat și gata</string>
-    <string name="setup_step5_vlc_missing">VLC nu a fost găsit pe acest sistem</string>
-    <string name="setup_step5_vlc_wrong_arch">Arhitectură VLC incorectă instalată</string>
     <string name="setup_step5_vlc_wrong_arch_detail">Arhitectura procesorului diferă de cea a VLC-ului instalat. Descărcați versiunea corectă mai jos.</string>
-    <string name="setup_step5_vlc_load_failed">VLC a fost găsit, dar încărcarea a eșuat</string>
     <string name="setup_step5_vlc_load_failed_detail">A fost detectată o instalare VLC, dar nu a putut fi încărcată corect. Încercați să reinstalați VLC (pe Windows, instalați și Microsoft Visual C++ Redistributable), apoi verificați din nou mai jos.</string>
     <string name="setup_step5_download_silicon">Descărcați VLC (Apple Silicon)</string>
     <string name="setup_step5_download_intel">Descărcați VLC (Intel)</string>
@@ -1684,9 +1671,6 @@
     <string name="setup_proj_tip">Fiecare filă — Cântece, Biblie, Diapozitive, Media, Pânză — trimite conținut la aceeași fereastră de proiecție. Setările per filă controlează fonturile, fundalurile și aspectul.</string>
     <string name="setup_proj_tip2">Puteți deschide și închide fereastra de proiecție oricând din meniul Vizualizare sau cu comanda rapidă de la tastatură.</string>
     <string name="setup_proj_lang_note">În mod implicit, un ecran afișează tot conținutul — Cântece și Biblie împreună. Dacă adăugați un al doilea ecran, utilizați meniurile derulante de limbă Cântece și Biblie pentru fiecare ecran pentru a împărți un cântec bilingv pe două ecrane sau pentru a afișa o traducere biblică diferită pe un ecran lateral.</string>
-    <string name="setup_step4_title">Ești gata!</string>
-    <string name="setup_step4_body">Puteți adăuga oricând conținut suplimentar sau ajusta setările folosind butonul ⚙ Setări din bara de instrumente.</string>
-    <string name="setup_step4_hint">Acest ghid este disponibil oricând din Ajutor → Noțiuni de bază.</string>
     <string name="schedule_open_failed_title">Programul nu a putut fi deschis</string>
     <string name="schedule_open_not_a_schedule">%1$s nu este un program ChurchPresenter, așa că nu s-a deschis nimic și programul dvs. este neschimbat. Dacă provine dintr-o descărcare sau un e-mail, verificați că ați salvat chiar fișierul .cps și nu pagina de pe care era legat.</string>
     <string name="schedule_open_unreadable">%1$s nu a putut fi citit, așa că nu s-a deschis nimic și programul dvs. este neschimbat. Verificați că fișierul este încă acolo și că aveți permisiunea de a-l deschide.</string>
@@ -2009,7 +1993,6 @@
     <string name="projection_simulate_outputs">Simulează ieșirile</string>
     <string name="max_media_upload_label">Dimensiune max. media (MB)</string>
     <string name="max_media_upload_description">Fișierele media mai mari decât atât sunt respinse. Implicit %1$d MB (aproximativ un clip HD de 5 minute) — suficient pentru genericele scurte și numărătoare inversă, nu pentru filme întregi.</string>
-    <string name="setup_step2_download_hint">Peste 1.500 de traduceri în mai mult de 1.000 de limbi sunt disponibile de pe eBible.org și din arhiva Zefania. Fiecare își afișează drepturile de autor înainte de instalare.</string>
     <string name="bible_stt_detected_version_tooltip">Traducerea din care pare să citească vorbitorul, comparată cu toate Bibliile din dosarul dvs. Doar informativ — textul versetului afișat provine în continuare din propria dvs. Biblie.</string>
     <string name="bible_stt_flag_needs_live">Disponibil odată ce un verset este live — acest indicator descrie pasajul de pe ecran</string>
     <string name="instance_link_reconnect_delay">Întârziere minimă la reconectare</string>
@@ -2416,11 +2399,6 @@
     <string name="setup_welcome_songs_body">Indicați un folder cu cântări — versurile, acordurile și limbile secundare vin odată cu ele.</string>
     <string name="setup_welcome_projection_title">Fiecare ecran acoperit</string>
     <string name="setup_welcome_projection_body">Proiectorul principal, banda de jos și monitorul de scenă, fiecare cu propriul aspect.</string>
-    <string name="setup_bible_choose_folder">Apăsați „Răsfoiește...” lângă folderul Bibliilor și alegeți un folder pentru fișierele Bibliei.</string>
-    <string name="setup_bible_pick_translations">Mergeți la fila Biblie și alegeți traducerile — prima este cea principală.</string>
-    <string name="setup_songs_format_note">Folderul bibliotecii de cântări citește fișiere .song. Cântările salvate în alt format trebuie convertite mai întâi.</string>
-    <string name="setup_songs_converter_body">Veniți de la SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm sau SoftProjector? Convertorul de cântări și Biblii încorporat le citește pe toate — și versurile din PDF, Word, PowerPoint și Keynote — și scrie fișierele .song pe care le așteaptă acest folder.</string>
-    <string name="setup_songs_samples_note">Încă nu aveți cântări? „Adaugă cântări exemplu” din fila Sistem umple folderul cu un set funcțional.</string>
     <string name="setup_proj_rows_note">Fiecare ecran conectat primește mai jos propriul rând. Numărul ferestrelor de proiecție rezultă din ce alocați acolo, deci nu trebuie setat manual.</string>
     <string name="setup_proj_assign_note">Pentru fiecare ecran alegeți un afișaj și un mod de afișare, apoi folosiți „Ieșiri de conținut” pentru a stabili ce apare acolo. „Suprascrie stilurile” dă acelui ecran un aspect propriu.</string>
     <string name="setup_media_why_title">De ce VLC?</string>
@@ -2429,6 +2407,53 @@
     <string name="setup_summary_bible">Traduceri ale Bibliei</string>
     <string name="setup_summary_bible_value">%1$d instalate</string>
     <string name="setup_summary_songs_value">%1$d cărți · %2$d cântări</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Conectat</string>
+    <string name="setup_folder_linked_count">Conectat · %1$s</string>
+    <string name="setup_open_converter">Deschideți convertorul</string>
+    <string name="setup_path_storage">Setări › Sistem › Stocare</string>
+    <string name="setup_path_bible">Setări › Biblie</string>
+    <string name="setup_bible_subtitle">Alegeți unde sunt păstrate Bibliile, apoi descărcați-le pe cele de care aveți nevoie.</string>
+    <string name="setup_bible_folder">Dosarul Bibliilor</string>
+    <string name="setup_bible_have_files">Aveți deja fișiere cu Biblii? Alegeți dosarul în care se află.</string>
+    <string name="setup_bible_download_body">Peste 1.500 de traduceri în peste 1.000 de limbi de la eBible.org și din arhiva Zefania. Fiecare își afișează drepturile de autor înainte de instalare.</string>
+    <string name="setup_bible_other_format_title">Biblie în alt format?</string>
+    <string name="setup_bible_other_format_body">Convertorul de cântări și Biblii o transformă într-un fișier pe care ChurchPresenter îl poate citi.</string>
+    <string name="setup_bible_later">Mai târziu: %1$s pentru dosar, %2$s pentru a alege traducerea principală.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter citește cărțile de cântece dintr-un dosar cu fișiere .song.</string>
+    <string name="setup_songs_folder">Dosarul cântărilor</string>
+    <string name="setup_songs_book_count">%1$d cărți</string>
+    <string name="setup_songs_no_songs">Încă nu aveți cântări? Adăugați mostrele ca să încercați.</string>
+    <string name="setup_songs_other_app_title">Veniți din altă aplicație?</string>
+    <string name="setup_songs_other_app_body">Convertorul de cântări și Biblii importă din aceste aplicații, plus versuri din PDF, Word, PowerPoint și Keynote, și creează fișiere .song.</string>
+    <string name="setup_songs_later">Mai târziu: %1$s, rândul Cântări.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video și sunet</string>
+    <string name="setup_media_ready_body">Videoclipurile și sunetul din diapozitive vor fi redate. Nu trebuie să faceți nimic aici.</string>
+    <string name="setup_media_missing_title">VLC nu este instalat</string>
+    <string name="setup_media_missing_body">Descărcați VLC, instalați-l, apoi alegeți Reverificați. Puteți și să săriți acest pas și să-l adăugați mai târziu.</string>
+    <string name="setup_media_wrong_arch_title">Acest VLC este pentru alt procesor</string>
+    <string name="setup_media_failed_title">VLC nu s-a încărcat</string>
+    <string name="setup_media_pick_mac">Ce Mac aveți?</string>
+    <string name="setup_media_get_vlc">Obțineți VLC</string>
+    <string name="setup_media_right_version">Obțineți versiunea potrivită</string>
+    <string name="setup_media_reinstall">Reinstalați VLC</string>
+    <string name="setup_media_recheck_hint">L-ați instalat? Verificați din nou fără repornire.</string>
+    <string name="setup_media_missing_status">VLC nu a fost găsit</string>
+    <string name="setup_media_wrong_arch_status">Versiune VLC greșită</string>
+    <string name="setup_media_failed_status">VLC nu s-a putut încărca</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Totul este pregătit</string>
+    <string name="setup_ready_subtitle">Iată ce este pregătit. Puteți adăuga oricând mai mult.</string>
+    <string name="setup_ready_add">Adaugă</string>
+    <string name="setup_ready_find_again">Unde îl găsiți</string>
+    <string name="setup_ready_settings">Setări</string>
+    <string name="setup_ready_settings_where">Butonul Setări din bara de instrumente</string>
+    <string name="setup_ready_guide">Acest ghid</string>
+    <string name="setup_ready_guide_where">Ajutor › Noțiuni de bază</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Șablon</string>
     <string name="profile_bg_lottie_picker_elsewhere">Se setează în Banda treimii inferioare, mai jos.</string>

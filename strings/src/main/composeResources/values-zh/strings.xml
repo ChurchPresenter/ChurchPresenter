@@ -1859,24 +1859,10 @@
     <string name="setup_step1_title">欢迎使用 ChurchPresenter</string>
     <string name="setup_step1_body">这份快速指南会帮你设置圣经译本和诗歌本，让你马上就能开始投放。</string>
     <string name="setup_step2_title">添加圣经译本</string>
-    <string name="setup_step2_subtitle">设置圣经文件以便显示经文</string>
-    <string name="setup_step2_step1">1. 用工具栏上的 ⚙ 按钮打开设置</string>
-    <string name="setup_step2_step2">2. 切换到“系统”选项卡</string>
-    <string name="setup_step2_step5">5. 点击“下载圣经…”并安装你需要的译本</string>
-    <string name="setup_step2_download_hint">eBible.org 和 Zefania 档案库提供超过 1,000 种语言的 1,500 多个译本。安装前每个译本都会显示其版权信息。</string>
-    <string name="setup_step2_tip">已经有圣经文件了？把文件夹指向它们，程序会自动读取。</string>
-    <string name="setup_step2_tip2">有其他格式的圣经？歌曲与圣经转换器（帮助 → 歌曲与圣经转换器）可以转换它。</string>
     <string name="setup_step3_title">添加诗歌本</string>
-    <string name="setup_step3_subtitle">把应用指向你的诗歌库文件夹</string>
-    <string name="setup_step3_step3">3. 点击“诗歌存放文件夹”旁的“浏览…”</string>
-    <string name="setup_step3_step4">4. 选择包含诗歌文件的文件夹</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">播放幻灯片中的视频和音频需要它</string>
     <string name="setup_step5_vlc_ok">VLC 已安装，可以使用</string>
-    <string name="setup_step5_vlc_missing">此系统上未找到 VLC</string>
-    <string name="setup_step5_vlc_wrong_arch">安装的 VLC 架构不匹配</string>
     <string name="setup_step5_vlc_wrong_arch_detail">你的 CPU 架构与已安装的 VLC 不同。请在下面下载正确的版本。</string>
-    <string name="setup_step5_vlc_load_failed">找到了 VLC，但无法加载</string>
     <string name="setup_step5_vlc_load_failed_detail">检测到 VLC 安装，但无法正确加载。请尝试重新安装 VLC（在 Windows 上还需安装 Microsoft Visual C++ Redistributable），然后在下面重新检查。</string>
     <string name="setup_step5_download">下载 VLC</string>
     <string name="setup_step5_download_silicon">下载 VLC（Apple Silicon）</string>
@@ -1891,9 +1877,6 @@
     <string name="setup_proj_tip">所有选项卡——诗歌、圣经、幻灯片、媒体、画布——都会把内容送到同一个投影窗口。字体、背景和版式由各选项卡的设置控制。</string>
     <string name="setup_proj_tip2">你随时可以从“视图”菜单或用键盘快捷键打开和关闭投影窗口。</string>
     <string name="setup_proj_lang_note">默认情况下，一块屏幕显示全部内容——诗歌和圣经一起。如果你添加了第二块屏幕，可以用每块屏幕的诗歌和圣经语言下拉框，把双语诗歌分到两块屏幕上，或在侧屏显示另一个圣经译本。</string>
-    <string name="setup_step4_title">一切就绪！</string>
-    <string name="setup_step4_body">你随时可以点击工具栏上的 ⚙ 设置按钮，添加更多内容或调整设置。</string>
-    <string name="setup_step4_hint">此指南可随时从“帮助 → 快速上手”打开。</string>
     <string name="schedule_open_failed_title">无法打开程序单</string>
     <string name="schedule_open_not_a_schedule">%1$s 不是 ChurchPresenter 程序单，因此未打开任何内容，你的程序单保持不变。如果它来自下载或邮件，请确认保存的是 .cps 文件本身，而不是链接它的页面。</string>
     <string name="schedule_open_unreadable">无法读取 %1$s，因此未打开任何内容，你的程序单保持不变。请确认文件仍然存在，并且你有权限打开它。</string>
@@ -2429,11 +2412,6 @@
     <string name="setup_welcome_songs_body">指向存放诗歌的文件夹——歌词、和弦与第二语言都会一并载入。</string>
     <string name="setup_welcome_projection_title">每块屏幕都照顾到</string>
     <string name="setup_welcome_projection_body">主投影、下三分之一字幕与舞台监视器，各有各的样式。</string>
-    <string name="setup_bible_choose_folder">点击圣经文件夹旁的“浏览...”，选择一个用于存放圣经文件的文件夹。</string>
-    <string name="setup_bible_pick_translations">转到“圣经”选项卡并选择译本——第一个即为主译本。</string>
-    <string name="setup_songs_format_note">诗歌库文件夹读取 .song 文件。以其他格式保存的诗歌需要先转换。</string>
-    <string name="setup_songs_converter_body">从 SongBeamer、OpenLP、OpenSong、FreeShow、Free Worship、EasySlides、Quelea、VideoPsalm 或 SoftProjector 迁移过来？内置的歌曲与圣经转换器全部都能读取——还包括从 PDF、Word、PowerPoint 和 Keynote 中提取歌词——并写出此文件夹所需的 .song 文件。</string>
-    <string name="setup_songs_samples_note">还没有诗歌？“系统”选项卡中的“添加示例诗歌”会为文件夹填入一套可用的诗歌。</string>
     <string name="setup_proj_rows_note">每块已连接的屏幕都会在下方获得自己的一行。演示窗口数量由您在那里的分配决定，无需手动设置。</string>
     <string name="setup_proj_assign_note">为每块屏幕选择显示设备和显示模式，然后用“内容输出”决定在其上显示什么。“覆盖样式”可让该屏幕拥有独立的外观。</string>
     <string name="setup_media_why_title">为什么需要 VLC？</string>
@@ -2442,6 +2420,53 @@
     <string name="setup_summary_bible">圣经译本</string>
     <string name="setup_summary_bible_value">已安装 %1$d 个</string>
     <string name="setup_summary_songs_value">%1$d 本 · %2$d 首</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">已链接</string>
+    <string name="setup_folder_linked_count">已链接 · %1$s</string>
+    <string name="setup_open_converter">打开转换器</string>
+    <string name="setup_path_storage">设置 › 系统 › 存储</string>
+    <string name="setup_path_bible">设置 › 圣经</string>
+    <string name="setup_bible_subtitle">选择圣经的存放位置，然后下载你需要的译本。</string>
+    <string name="setup_bible_folder">圣经文件夹</string>
+    <string name="setup_bible_have_files">已有圣经文件？选择它们所在的文件夹。</string>
+    <string name="setup_bible_download_body">来自 eBible.org 和 Zefania 档案库的 1,500 多个译本，涵盖 1,000 多种语言。每个译本在安装前都会显示其版权信息。</string>
+    <string name="setup_bible_other_format_title">圣经是其他格式？</string>
+    <string name="setup_bible_other_format_body">歌曲与圣经转换器可将其转换为 ChurchPresenter 能读取的文件。</string>
+    <string name="setup_bible_later">以后：%1$s 设置文件夹，%2$s 选择主要译本。</string>
+    <string name="setup_songs_subtitle">ChurchPresenter 从包含 .song 文件的文件夹中读取诗歌本。</string>
+    <string name="setup_songs_folder">歌曲文件夹</string>
+    <string name="setup_songs_book_count">%1$d 本</string>
+    <string name="setup_songs_no_songs">还没有歌曲？添加示例诗歌来试试。</string>
+    <string name="setup_songs_other_app_title">从其他软件迁移过来？</string>
+    <string name="setup_songs_other_app_body">歌曲与圣经转换器可从这些软件导入，也可导入 PDF、Word、PowerPoint 和 Keynote 中的歌词，并生成 .song 文件。</string>
+    <string name="setup_songs_later">以后：%1$s 中的“歌曲”一行。</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">视频和声音</string>
+    <string name="setup_media_ready_body">幻灯片中的视频和音频将可以播放。此处无需操作。</string>
+    <string name="setup_media_missing_title">未安装 VLC</string>
+    <string name="setup_media_missing_body">下载并安装 VLC，然后选择“重新检查”。你也可以跳过此步，以后再添加。</string>
+    <string name="setup_media_wrong_arch_title">此 VLC 适用于其他处理器</string>
+    <string name="setup_media_failed_title">VLC 未能加载</string>
+    <string name="setup_media_pick_mac">你的 Mac 是哪种？</string>
+    <string name="setup_media_get_vlc">获取 VLC</string>
+    <string name="setup_media_right_version">获取正确的版本</string>
+    <string name="setup_media_reinstall">重新安装 VLC</string>
+    <string name="setup_media_recheck_hint">已安装？无需重启即可再次检查。</string>
+    <string name="setup_media_missing_status">未找到 VLC</string>
+    <string name="setup_media_wrong_arch_status">VLC 版本不正确</string>
+    <string name="setup_media_failed_status">VLC 加载失败</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">一切就绪</string>
+    <string name="setup_ready_subtitle">以下内容已就绪。你可以随时添加更多。</string>
+    <string name="setup_ready_add">添加</string>
+    <string name="setup_ready_find_again">在哪里再次找到</string>
+    <string name="setup_ready_settings">设置</string>
+    <string name="setup_ready_settings_where">工具栏中的“设置”按钮</string>
+    <string name="setup_ready_guide">本指南</string>
+    <string name="setup_ready_guide_where">帮助 › 快速上手</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">模板</string>
     <string name="profile_bg_lottie_picker_elsewhere">在下方的字幕条条带中设置。</string>

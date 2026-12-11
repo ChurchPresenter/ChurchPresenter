@@ -1864,24 +1864,10 @@
     <string name="setup_step1_title">مرحبًا بك في ChurchPresenter</string>
     <string name="setup_step1_body">سيساعدك هذا الدليل السريع على إعداد ترجمات الكتاب المقدس وكتب الترانيم لتبدأ العرض فورًا.</string>
     <string name="setup_step2_title">أضف ترجمات الكتاب المقدس</string>
-    <string name="setup_step2_subtitle">جهّز ملفات الكتاب المقدس لعرض الآيات</string>
-    <string name="setup_step2_step1">1. افتح الإعدادات بزر ⚙ في شريط الأدوات</string>
-    <string name="setup_step2_step2">2. انتقل إلى تبويب "النظام"</string>
-    <string name="setup_step2_step5">5. اضغط "تنزيل نسخ الكتاب المقدس…" وثبّت الترجمات التي تحتاجها</string>
-    <string name="setup_step2_download_hint">تتوفر أكثر من 1500 ترجمة بأكثر من 1000 لغة من eBible.org وأرشيف Zefania. وتعرض كل واحدة حقوق نشرها قبل تثبيتها.</string>
-    <string name="setup_step2_tip">هل لديك ملفات كتاب مقدس بالفعل؟ وجّه المجلد إليها وسيُقرأ محتواها تلقائيًا.</string>
-    <string name="setup_step2_tip2">هل لديك كتاب مقدس بصيغة أخرى؟ يمكن لمحوّل الترانيم والكتاب المقدس (مساعدة → محوّل الترانيم والكتاب المقدس) تحويله.</string>
     <string name="setup_step3_title">أضف كتب الترانيم</string>
-    <string name="setup_step3_subtitle">وجّه التطبيق إلى مجلد مكتبة الترانيم لديك</string>
-    <string name="setup_step3_step3">3. اضغط "استعراض…" بجوار "مجلد تخزين الترانيم"</string>
-    <string name="setup_step3_step4">4. اختر مجلدًا يحتوي على ملفات الترانيم</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">مطلوب لتشغيل الفيديو والصوت في الشرائح</string>
     <string name="setup_step5_vlc_ok">VLC مثبَّت وجاهز</string>
-    <string name="setup_step5_vlc_missing">لم يُعثر على VLC في هذا النظام</string>
-    <string name="setup_step5_vlc_wrong_arch">النسخة المثبَّتة من VLC لا تناسب المعالج</string>
     <string name="setup_step5_vlc_wrong_arch_detail">بنية معالجك تختلف عن نسخة VLC المثبَّتة. نزّل النسخة الصحيحة أدناه.</string>
-    <string name="setup_step5_vlc_load_failed">عُثر على VLC لكن تعذّر تحميله</string>
     <string name="setup_step5_vlc_load_failed_detail">تم اكتشاف تثبيت لـ VLC، لكن تعذّر تحميله بشكل صحيح. جرّب إعادة تثبيت VLC (وعلى Windows ثبّت أيضًا Microsoft Visual C++ Redistributable)، ثم أعد الفحص أدناه.</string>
     <string name="setup_step5_download">تنزيل VLC</string>
     <string name="setup_step5_download_silicon">تنزيل VLC (Apple Silicon)</string>
@@ -1896,9 +1882,6 @@
     <string name="setup_proj_tip">كل التبويبات — الترانيم والكتاب المقدس والشرائح والوسائط واللوحة — ترسل المحتوى إلى نافذة العرض نفسها. أما إعدادات كل تبويب فتتحكم في الخطوط والخلفيات والتخطيط.</string>
     <string name="setup_proj_tip2">يمكنك فتح نافذة العرض وإغلاقها في أي وقت من قائمة "عرض" أو باختصار لوحة المفاتيح.</string>
     <string name="setup_proj_lang_note">افتراضيًا تعرض شاشة واحدة كل المحتوى — الترانيم والكتاب المقدس معًا. وإذا أضفت شاشة ثانية، فاستخدم قوائم لغة الترنيمة والكتاب المقدس لكل شاشة لتوزيع ترنيمة ثنائية اللغة على شاشتين، أو لعرض ترجمة أخرى على شاشة جانبية.</string>
-    <string name="setup_step4_title">كل شيء جاهز!</string>
-    <string name="setup_step4_body">يمكنك دائمًا إضافة محتوى أو تعديل الإعدادات لاحقًا بالضغط على زر ⚙ "الإعدادات" في شريط الأدوات.</string>
-    <string name="setup_step4_hint">هذا الدليل متاح في أي وقت من "مساعدة → البداية".</string>
     <string name="schedule_open_failed_title">تعذّر فتح البرنامج</string>
     <string name="schedule_open_not_a_schedule">%1$s ليس برنامجًا من ChurchPresenter، لذا لم يُفتح شيء وبقي برنامجك دون تغيير. إذا جاء من تنزيل أو بريد إلكتروني، فتحقق من أنك حفظت ملف .cps نفسه وليس الصفحة التي كان مرتبطًا منها.</string>
     <string name="schedule_open_unreadable">تعذّرت قراءة %1$s، لذا لم يُفتح شيء وبقي برنامجك دون تغيير. تحقق من أن الملف لا يزال موجودًا وأن لديك إذنًا بفتحه.</string>
@@ -2434,11 +2417,6 @@
     <string name="setup_welcome_songs_body">أشِر إلى مجلد الترانيم — الكلمات والأوتار واللغات الثانية تأتي معها.</string>
     <string name="setup_welcome_projection_title">كل شاشة مغطاة</string>
     <string name="setup_welcome_projection_body">جهاز العرض الرئيسي والشريط السفلي وشاشة المنصة، لكل منها مظهره الخاص.</string>
-    <string name="setup_bible_choose_folder">انقر «استعراض...» بجوار مجلد الكتاب المقدس واختر مجلدًا لحفظ ملفاتك فيه.</string>
-    <string name="setup_bible_pick_translations">انتقل إلى تبويب الكتاب المقدس واختر ترجماتك — الأولى هي الأساسية.</string>
-    <string name="setup_songs_format_note">مجلد مكتبة الترانيم يقرأ ملفات ‎.song‎. الترانيم المحفوظة بتنسيق آخر تحتاج إلى تحويل أولًا.</string>
-    <string name="setup_songs_converter_body">هل تنتقل من SongBeamer أو OpenLP أو OpenSong أو FreeShow أو Free Worship أو EasySlides أو Quelea أو VideoPsalm أو SoftProjector؟ محوّل الترانيم والكتاب المقدس المدمج يقرأها جميعًا — وكذلك الكلمات من PDF وWord وPowerPoint وKeynote — ويكتب ملفات ‎.song‎ التي يتوقعها هذا المجلد.</string>
-    <string name="setup_songs_samples_note">لا توجد ترانيم بعد؟ زر «إضافة ترانيم نموذجية» في تبويب النظام يملأ المجلد بمجموعة جاهزة.</string>
     <string name="setup_proj_rows_note">كل شاشة متصلة تحصل على صف خاص بها أدناه. عدد نوافذ العرض ينتج عمّا تسنده هناك، فلا شيء يُضبط يدويًا.</string>
     <string name="setup_proj_assign_note">لكل شاشة اختر جهاز عرض ووضع عرض، ثم استخدم «مخارج المحتوى» لتحديد ما يظهر عليها. «تجاوز الأنماط» يمنح تلك الشاشة مظهرًا خاصًا بها.</string>
     <string name="setup_media_why_title">لماذا VLC؟</string>
@@ -2447,6 +2425,53 @@
     <string name="setup_summary_bible">ترجمات الكتاب المقدس</string>
     <string name="setup_summary_bible_value">%1$d مثبتة</string>
     <string name="setup_summary_songs_value">%1$d كتب · %2$d ترنيمة</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">مرتبط</string>
+    <string name="setup_folder_linked_count">مرتبط · %1$s</string>
+    <string name="setup_open_converter">فتح المحوّل</string>
+    <string name="setup_path_storage">الإعدادات › النظام › التخزين</string>
+    <string name="setup_path_bible">الإعدادات › الكتاب المقدس</string>
+    <string name="setup_bible_subtitle">اختر مكان حفظ نسخ الكتاب المقدس، ثم نزّل ما تحتاجه منها.</string>
+    <string name="setup_bible_folder">مجلد الكتاب المقدس</string>
+    <string name="setup_bible_have_files">لديك ملفات الكتاب المقدس بالفعل؟ اختر المجلد الذي توجد فيه.</string>
+    <string name="setup_bible_download_body">أكثر من 1,500 ترجمة بأكثر من 1,000 لغة من eBible.org وأرشيف Zefania. تُعرض حقوق النشر لكل ترجمة قبل تثبيتها.</string>
+    <string name="setup_bible_other_format_title">الكتاب المقدس بتنسيق آخر؟</string>
+    <string name="setup_bible_other_format_body">يحوّله محوّل الترانيم والكتاب المقدس إلى ملف يقرأه ChurchPresenter.</string>
+    <string name="setup_bible_later">لاحقًا: %1$s للمجلد، و%2$s لاختيار الترجمة الأساسية.</string>
+    <string name="setup_songs_subtitle">يقرأ ChurchPresenter كتب الترانيم من مجلد يحتوي على ملفات .song.</string>
+    <string name="setup_songs_folder">مجلد الترانيم</string>
+    <string name="setup_songs_book_count">عدد الكتب: %1$d</string>
+    <string name="setup_songs_no_songs">لا توجد ترانيم بعد؟ أضف الترانيم النموذجية لتجربة البرنامج.</string>
+    <string name="setup_songs_other_app_title">قادم من برنامج آخر؟</string>
+    <string name="setup_songs_other_app_body">يستورد محوّل الترانيم والكتاب المقدس من هذه البرامج، بالإضافة إلى كلمات الترانيم من PDF وWord وPowerPoint وKeynote، ويكتب ملفات .song.</string>
+    <string name="setup_songs_later">لاحقًا: %1$s، سطر الترانيم.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">الفيديو والصوت</string>
+    <string name="setup_media_ready_body">سيتم تشغيل الفيديو والصوت في شرائحك. لا حاجة لفعل شيء هنا.</string>
+    <string name="setup_media_missing_title">VLC غير مثبّت</string>
+    <string name="setup_media_missing_body">نزّل VLC وثبّته، ثم اختر إعادة الفحص. يمكنك أيضًا تخطي هذه الخطوة وإضافته لاحقًا.</string>
+    <string name="setup_media_wrong_arch_title">إصدار VLC هذا مخصص لمعالج مختلف</string>
+    <string name="setup_media_failed_title">تعذّر تحميل VLC</string>
+    <string name="setup_media_pick_mac">ما نوع جهاز Mac لديك؟</string>
+    <string name="setup_media_get_vlc">الحصول على VLC</string>
+    <string name="setup_media_right_version">الحصول على الإصدار الصحيح</string>
+    <string name="setup_media_reinstall">إعادة تثبيت VLC</string>
+    <string name="setup_media_recheck_hint">هل ثبّته؟ افحص مجددًا دون إعادة التشغيل.</string>
+    <string name="setup_media_missing_status">لم يُعثر على VLC</string>
+    <string name="setup_media_wrong_arch_status">إصدار VLC غير صحيح</string>
+    <string name="setup_media_failed_status">فشل تحميل VLC</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">كل شيء جاهز</string>
+    <string name="setup_ready_subtitle">إليك ما هو جاهز. يمكنك إضافة المزيد في أي وقت.</string>
+    <string name="setup_ready_add">إضافة</string>
+    <string name="setup_ready_find_again">أين تجده لاحقًا</string>
+    <string name="setup_ready_settings">الإعدادات</string>
+    <string name="setup_ready_settings_where">زر الإعدادات في شريط الأدوات</string>
+    <string name="setup_ready_guide">هذا الدليل</string>
+    <string name="setup_ready_guide_where">مساعدة › البداية</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">القالب</string>
     <string name="profile_bg_lottie_picker_elsewhere">يُضبط في شريط الثلث السفلي أدناه.</string>

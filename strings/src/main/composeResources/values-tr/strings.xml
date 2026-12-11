@@ -1860,24 +1860,10 @@
     <string name="setup_step1_title">ChurchPresenter'a hoş geldiniz</string>
     <string name="setup_step1_body">Bu kısa rehber, Kutsal Kitap çevirilerini ve ilahi kitaplarını kurmanıza yardımcı olur; böylece hemen sunuma başlayabilirsiniz.</string>
     <string name="setup_step2_title">Kutsal Kitap çevirileri ekleyin</string>
-    <string name="setup_step2_subtitle">Ayet göstermek için Kutsal Kitap dosyalarınızı ayarlayın</string>
-    <string name="setup_step2_step1">1. Araç çubuğundaki ⚙ düğmesiyle Ayarlar'ı açın</string>
-    <string name="setup_step2_step2">2. Sistem sekmesine gidin</string>
-    <string name="setup_step2_step5">5. "Kutsal Kitap indir…" düğmesine tıklayıp gereken çevirileri kurun</string>
-    <string name="setup_step2_download_hint">eBible.org ve Zefania arşivinden, 1.000'den fazla dilde 1.500'ü aşkın çeviri edinilebilir. Her biri kurulumdan önce telif bilgisini gösterir.</string>
-    <string name="setup_step2_tip">Kutsal Kitap dosyalarınız zaten var mı? Klasörü onlara yönlendirin; otomatik olarak alınırlar.</string>
-    <string name="setup_step2_tip2">Başka biçimde bir Kutsal Kitap mı var? İlahi ve Kutsal Kitap Dönüştürücü (Yardım → İlahi ve Kutsal Kitap Dönüştürücü) onu dönüştürebilir.</string>
     <string name="setup_step3_title">İlahi kitapları ekleyin</string>
-    <string name="setup_step3_subtitle">Uygulamayı ilahi arşivinizin klasörüne yönlendirin</string>
-    <string name="setup_step3_step3">3. İlahi klasörünün yanındaki "Gözat…" düğmesine tıklayın</string>
-    <string name="setup_step3_step4">4. İlahi dosyalarınızın bulunduğu klasörü seçin</string>
-    <string name="setup_step5_title">VLC Media Player</string>
     <string name="setup_step5_subtitle">Slaytlarda video ve ses oynatmak için gerekir</string>
     <string name="setup_step5_vlc_ok">VLC kurulu ve hazır</string>
-    <string name="setup_step5_vlc_missing">Bu sistemde VLC bulunamadı</string>
-    <string name="setup_step5_vlc_wrong_arch">Yanlış VLC mimarisi kurulu</string>
     <string name="setup_step5_vlc_wrong_arch_detail">İşlemci mimariniz kurulu VLC'den farklı. Doğru sürümü aşağıdan indirin.</string>
-    <string name="setup_step5_vlc_load_failed">VLC bulundu ama yüklenemedi</string>
     <string name="setup_step5_vlc_load_failed_detail">Bir VLC kurulumu bulundu, ancak doğru şekilde yüklenemedi. VLC'yi yeniden kurmayı deneyin (Windows'ta ayrıca Microsoft Visual C++ Redistributable'ı da kurun) ve aşağıdan yeniden denetleyin.</string>
     <string name="setup_step5_download">VLC indir</string>
     <string name="setup_step5_download_silicon">VLC indir (Apple Silicon)</string>
@@ -1892,9 +1878,6 @@
     <string name="setup_proj_tip">Her sekme — İlahiler, Kutsal Kitap, Slaytlar, Ortam, Tuval — içeriği aynı yansıtma penceresine gönderir. Yazı tipleri, arka planlar ve yerleşim, sekme başına ayarlarla belirlenir.</string>
     <string name="setup_proj_tip2">Yansıtma penceresini istediğiniz zaman Görünüm menüsünden ya da klavye kısayoluyla açıp kapatabilirsiniz.</string>
     <string name="setup_proj_lang_note">Varsayılan olarak tek bir ekran tüm içeriği gösterir — İlahiler ve Kutsal Kitap birlikte. İkinci bir ekran eklerseniz, ekran başına ilahi ve Kutsal Kitap dili açılır listelerini kullanarak iki dilli bir ilahiyi iki ekrana bölebilir ya da yan ekranda farklı bir Kutsal Kitap çevirisi gösterebilirsiniz.</string>
-    <string name="setup_step4_title">Her şey hazır!</string>
-    <string name="setup_step4_body">Araç çubuğundaki ⚙ Ayarlar düğmesine tıklayarak istediğiniz zaman içerik ekleyebilir ya da ayarları değiştirebilirsiniz.</string>
-    <string name="setup_step4_hint">Bu rehbere istediğiniz zaman Yardım → Başlarken üzerinden ulaşabilirsiniz.</string>
     <string name="schedule_open_failed_title">Program açılamadı</string>
     <string name="schedule_open_not_a_schedule">%1$s bir ChurchPresenter programı değil, bu yüzden hiçbir şey açılmadı ve programınız değişmedi. Bir indirmeden veya e-postadan geldiyse, bağlantı verilen sayfayı değil .cps dosyasının kendisini kaydettiğinizi denetleyin.</string>
     <string name="schedule_open_unreadable">%1$s okunamadı, bu yüzden hiçbir şey açılmadı ve programınız değişmedi. Dosyanın hâlâ orada olduğunu ve açma izniniz olduğunu denetleyin.</string>
@@ -2430,11 +2413,6 @@
     <string name="setup_welcome_songs_body">İlahilerin bulunduğu klasörü gösterin — sözler, akorlar ve ikinci diller birlikte gelir.</string>
     <string name="setup_welcome_projection_title">Her ekran kapsanır</string>
     <string name="setup_welcome_projection_body">Ana projeksiyon, alt bant ve sahne monitörü; her biri kendi görünümüyle.</string>
-    <string name="setup_bible_choose_folder">Kutsal Kitap klasörünün yanındaki „Gözat...” düğmesine tıklayın ve dosyalarınızı saklayacağınız klasörü seçin.</string>
-    <string name="setup_bible_pick_translations">Kutsal Kitap sekmesine gidin ve çevirilerinizi seçin — ilki birincil olandır.</string>
-    <string name="setup_songs_format_note">İlahi kitaplığı klasörü .song dosyalarını okur. Başka bir biçimde kaydedilmiş ilahilerin önce dönüştürülmesi gerekir.</string>
-    <string name="setup_songs_converter_body">SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm veya SoftProjector'dan mı geçiyorsunuz? Yerleşik İlahi ve Kutsal Kitap Dönüştürücü hepsini okur — ayrıca PDF, Word, PowerPoint ve Keynote içindeki sözleri de — ve bu klasörün beklediği .song dosyalarını yazar.</string>
-    <string name="setup_songs_samples_note">Henüz ilahi yok mu? Sistem sekmesindeki „Örnek ilahiler ekle” klasörü çalışan bir setle doldurur.</string>
     <string name="setup_proj_rows_note">Bağlı her ekran aşağıda kendi satırını alır. Sunum penceresi sayısı oradaki atamalarınızdan çıkar, elle ayarlanacak bir şey yoktur.</string>
     <string name="setup_proj_assign_note">Her ekran için bir görüntü aygıtı ve bir görüntüleme modu seçin, ardından „İçerik çıkışları” ile orada ne görüneceğini belirleyin. „Stilleri geçersiz kıl” o ekrana kendi görünümünü verir.</string>
     <string name="setup_media_why_title">Neden VLC?</string>
@@ -2443,6 +2421,53 @@
     <string name="setup_summary_bible">Kutsal Kitap çevirileri</string>
     <string name="setup_summary_bible_value">%1$d kurulu</string>
     <string name="setup_summary_songs_value">%1$d kitap · %2$d ilahi</string>
+
+    <!-- Steps 4 and 5: the folder cards -->
+    <string name="setup_folder_linked">Bağlı</string>
+    <string name="setup_folder_linked_count">Bağlı · %1$s</string>
+    <string name="setup_open_converter">Dönüştürücüyü Aç</string>
+    <string name="setup_path_storage">Ayarlar › Sistem › Depolama</string>
+    <string name="setup_path_bible">Ayarlar › Kutsal Kitap</string>
+    <string name="setup_bible_subtitle">Kutsal Kitapların nerede tutulacağını seçin, sonra ihtiyacınız olanları indirin.</string>
+    <string name="setup_bible_folder">Kutsal Kitap klasörü</string>
+    <string name="setup_bible_have_files">Kutsal Kitap dosyalarınız zaten var mı? Bulundukları klasörü seçin.</string>
+    <string name="setup_bible_download_body">eBible.org ve Zefania arşivinden 1.000’den fazla dilde 1.500’ü aşkın çeviri. Her biri, yüklemeden önce telif hakkı bilgisini gösterir.</string>
+    <string name="setup_bible_other_format_title">Kutsal Kitap başka bir biçimde mi?</string>
+    <string name="setup_bible_other_format_body">İlahi ve Kutsal Kitap Dönüştürücü onu ChurchPresenter’ın okuyabildiği bir dosyaya dönüştürür.</string>
+    <string name="setup_bible_later">Daha sonra: klasör için %1$s, birincil çeviriyi seçmek için %2$s.</string>
+    <string name="setup_songs_subtitle">ChurchPresenter şarkı kitaplarını .song dosyalarından oluşan bir klasörden okur.</string>
+    <string name="setup_songs_folder">Şarkılar klasörü</string>
+    <string name="setup_songs_book_count">%1$d kitap</string>
+    <string name="setup_songs_no_songs">Henüz şarkı yok mu? Denemek için örnekleri ekleyin.</string>
+    <string name="setup_songs_other_app_title">Başka bir uygulamadan mı geliyorsunuz?</string>
+    <string name="setup_songs_other_app_body">İlahi ve Kutsal Kitap Dönüştürücü bu uygulamalardan, ayrıca PDF, Word, PowerPoint ve Keynote’taki sözlerden içe aktarır ve .song dosyaları oluşturur.</string>
+    <string name="setup_songs_later">Daha sonra: %1$s, Şarkılar satırı.</string>
+
+    <!-- Step 7: video and sound -->
+    <string name="setup_media_title">Video ve ses</string>
+    <string name="setup_media_ready_body">Slaytlarınızdaki video ve sesler oynatılacak. Burada yapmanız gereken bir şey yok.</string>
+    <string name="setup_media_missing_title">VLC yüklü değil</string>
+    <string name="setup_media_missing_body">VLC’yi indirin, yükleyin, ardından Yeniden denetle’yi seçin. Bu adımı atlayıp daha sonra da ekleyebilirsiniz.</string>
+    <string name="setup_media_wrong_arch_title">Bu VLC farklı bir işlemci için</string>
+    <string name="setup_media_failed_title">VLC yüklenemedi</string>
+    <string name="setup_media_pick_mac">Hangi Mac’iniz var?</string>
+    <string name="setup_media_get_vlc">VLC’yi edinin</string>
+    <string name="setup_media_right_version">Doğru sürümü edinin</string>
+    <string name="setup_media_reinstall">VLC’yi yeniden yükle</string>
+    <string name="setup_media_recheck_hint">Yüklediniz mi? Yeniden başlatmadan tekrar denetleyin.</string>
+    <string name="setup_media_missing_status">VLC bulunamadı</string>
+    <string name="setup_media_wrong_arch_status">Yanlış VLC sürümü</string>
+    <string name="setup_media_failed_status">VLC yüklenemedi</string>
+
+    <!-- Step 8: all set -->
+    <string name="setup_ready_title">Her şey hazır</string>
+    <string name="setup_ready_subtitle">Hazır olanlar burada. İstediğiniz zaman daha fazlasını ekleyebilirsiniz.</string>
+    <string name="setup_ready_add">Ekle</string>
+    <string name="setup_ready_find_again">Yeniden bulmak için</string>
+    <string name="setup_ready_settings">Ayarlar</string>
+    <string name="setup_ready_settings_where">Araç çubuğundaki Ayarlar düğmesi</string>
+    <string name="setup_ready_guide">Bu kılavuz</string>
+    <string name="setup_ready_guide_where">Yardım › Başlarken</string>
     <string name="background_lottie_option">Lottie</string>
     <string name="lower_third_animation_file">Şablon</string>
     <string name="profile_bg_lottie_picker_elsewhere">Aşağıda, Alt bant bölümünde ayarlanır.</string>
