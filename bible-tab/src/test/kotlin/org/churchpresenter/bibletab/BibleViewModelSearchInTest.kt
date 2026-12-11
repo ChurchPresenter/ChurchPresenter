@@ -173,12 +173,6 @@ class BibleViewModelSearchInTest {
     }
 
     @Test
-    fun `picking a translation changes the key the view model follows settings by`() {
-        assertTrue(settings(file = "").bibleFollowKey() != settings(file = ENGLISH_MODULE).bibleFollowKey())
-        assertTrue(settings(enabled = false).bibleFollowKey() != settings(enabled = true).bibleFollowKey())
-    }
-
-    @Test
     fun `turning Search in off reruns the search on screen without the other translation`() {
         val vm = viewModel(settings(enabled = true))
         assertEquals("Псалтирь", vm.search("shepherd").single().book)

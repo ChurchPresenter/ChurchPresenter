@@ -9,36 +9,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.operatorBibleSettings
 
 /**
- * What of the settings the view model has to be told about.
- *
- * A rename changes neither the folder nor the selection, so without it here the view model never
- * hears about one: the modules in memory keep the name they were loaded under, and the verse on
- * screen keeps the abbreviation it was built with until something else forces a reload. Likewise
- * splitting, which changes neither the folder nor the selection nor a name, so without it the view
- * model keeps the snapshot it was constructed with and the setting does nothing until the app is
- * restarted; the threshold is a key for the same reason -- moving the slider without crossing its
- * Off stop changes only that number. And the Search in choice, which `launchSearch` reads from the
- * view model's copy: without it here, picking another translation, or turning Search in on or off,
- * never reached the search and it kept looking where it did before.
- */
-fun AppSettings.bibleFollowKey(): List<Any?> = listOf(
-    bibleSettings.storageDirectory,
-    bibleSettings.translationSelectionKey(),
-    bibleSettings.customNameKey(),
-    operatorBibleSettings().splitLongVerses,
-    operatorBibleSettings().longVerseWordCount,
-    bibleSettings.searchInEnabled,
-    bibleSettings.searchTranslationFile,
-)
-
-/**
- * The view model following a change to the settings it keeps -- the stack, the folder, a rename, the
- * splitting, the Search in choice -- named by [bibleFollowKey]. The app calls it from its own wiring, so the view model
- * follows whichever tab is open; the tab calls it as well, and a second call with nothing new in it
- * changes nothing.
+ * The view model following a change to the settings, whichever it is: it keeps a copy that a search,
+ * a reload or a re-cut reads later, so the copy has to be the settings the app holds. The app calls
+ * it from its own wiring, so the view model follows whichever tab is open; the tab calls it as well,
+ * and a second call with nothing new in it changes nothing. It is given the whole settings value and
+ * works out for itself what moved, so there is no list of fields to keep up to date.
  */
 fun BibleViewModel.followSettings(newSettings: AppSettings) = updateSettings(newSettings)
 
@@ -71,7 +48,7 @@ fun BibleOnAirFollowsStack(
     val send by rememberUpdatedState(onVerseSelected)
     // The view model was built from the settings as they were, so the first composition has nothing to follow
     val first = remember { mutableStateOf(true) }
-    LaunchedEffect(appSettings.bibleFollowKey()) {
+    LaunchedEffect(appSettings) {
         if (first.value) first.value = false else viewModel.followSettings(appSettings)
     }
     LaunchedEffect(viewModel) {
