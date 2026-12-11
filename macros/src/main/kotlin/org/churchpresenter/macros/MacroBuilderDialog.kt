@@ -10,6 +10,7 @@ import org.churchpresenter.dialogs.appDialogFrame
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +27,6 @@ import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -119,15 +119,31 @@ internal fun MacroBuilderContent(
         Column {
             BuilderHeader(model, fileChooser)
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
-            Row(modifier = Modifier.weight(1f)) {
-                MacroBuilderList(model, context.shortcuts, Modifier.width(LIST_WIDTH).fillMaxHeight())
-                VerticalDivider(color = AppTheme.colors.outlineVariant)
-                MacroBuilderForm(model, context, Modifier.weight(1f).fillMaxHeight())
-                VerticalDivider(color = AppTheme.colors.outlineVariant)
-                MacroBuilderAside(model, context.rows, Modifier.width(ASIDE_WIDTH).fillMaxHeight())
-            }
+            BuilderColumns(model, context, Modifier.weight(1f))
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
             BuilderFooter(model, onSave, onDismiss)
+        }
+    }
+}
+
+@Composable
+private fun BuilderColumns(model: MacroBuilderModel, context: MacroBuilderContext, modifier: Modifier) {
+    var listWidth by remember { mutableStateOf(LIST_WIDTH) }
+    var asideWidth by remember { mutableStateOf(ASIDE_WIDTH) }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val spare = maxWidth - FORM_MIN_WIDTH
+        val list = listWidth.coerceIn(minOf(LIST_MIN_WIDTH, spare - asideWidth), spare - asideWidth)
+        val aside = asideWidth.coerceIn(minOf(ASIDE_MIN_WIDTH, spare - list), spare - list)
+        Row(Modifier.fillMaxSize()) {
+            MacroBuilderList(model, context.shortcuts, Modifier.width(list).fillMaxHeight())
+            MacroPanelSplitter(onResize = {
+                listWidth = resizedColumnWidth(list, it, invert = false, LIST_MIN_WIDTH, spare - aside)
+            })
+            MacroBuilderForm(model, context, Modifier.weight(1f).fillMaxHeight())
+            MacroPanelSplitter(onResize = {
+                asideWidth = resizedColumnWidth(aside, it, invert = true, ASIDE_MIN_WIDTH, spare - list)
+            })
+            MacroBuilderAside(model, context.rows, Modifier.width(aside).fillMaxHeight())
         }
     }
 }
@@ -244,3 +260,6 @@ private val FOOTER_HEIGHT = 60.dp
 private val SEARCH_WIDTH = 260.dp
 private val LIST_WIDTH = 228.dp
 private val ASIDE_WIDTH = 300.dp
+private val LIST_MIN_WIDTH = 180.dp
+private val ASIDE_MIN_WIDTH = 240.dp
+private val FORM_MIN_WIDTH = 420.dp
