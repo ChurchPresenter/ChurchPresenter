@@ -164,7 +164,17 @@ private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
     Tooltip(text = label) {
         CircularButton(
             icon = painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
-            contentDescription = label,
+            // Written out in the call, not as `label`: the helper's catalog reads a tagged
+            // control's names from the call's own arguments.
+            // Plain Pause first: the catalog names the control by the first key written.
+            contentDescription = stringResource(
+                when {
+                    !withAudio && viewModel.isPlaying -> Res.string.pause
+                    !withAudio -> Res.string.play
+                    viewModel.isPlaying -> Res.string.pictures_audio_pause_both
+                    else -> Res.string.pictures_audio_play_both
+                },
+            ),
             onClick = { viewModel.togglePlayPause() },
             modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
             size = IconButtonSize.Large,

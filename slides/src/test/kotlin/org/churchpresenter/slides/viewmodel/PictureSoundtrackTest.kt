@@ -262,7 +262,9 @@ class PictureSoundtrackTest {
         assertEquals(4f, noPlayer.effectiveInterval)
         assertEquals(listOf(a), noPlayer.soundtrack?.tracks, "kept, so a row passing through keeps its audio")
 
-        val unknown = opened()
+        // A store of its own: the first one may still be saving that folder's audio, which this
+        // view model would otherwise read back when it opens the folder.
+        val unknown = opened(vm(store = SoundtrackStore(File(root, "unknown.json"))))
         unknown.autoScrollInterval = 4f
         unknown.addTracks(listOf(gone))
         unknown.setFitToAudio(true)
