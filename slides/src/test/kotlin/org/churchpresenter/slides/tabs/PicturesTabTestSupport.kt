@@ -31,6 +31,8 @@ import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.SoundtrackOutput
+import org.churchpresenter.slides.data.SoundtrackStore
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
@@ -110,6 +112,10 @@ internal fun picturesTab(
     themeMode: ThemeMode? = null,
     /** The bindings the tab resolves its key handler through; the shipped set unless overridden. */
     shortcuts: ShortcutMap = ShortcutMap.DEFAULT,
+    /** The slideshow's audio player (#1175); null leaves the audio controls out, as most tests want. */
+    soundtrackOutput: SoundtrackOutput? = null,
+    /** Where each folder's audio is remembered; kept beside the folder so nothing reaches `user.home`. */
+    soundtrackStore: SoundtrackStore? = null,
     block: ComposeUiTest.(vm: PicturesViewModel, reports: PictureReports) -> Unit,
 ) {
     val appSettings = settings(
@@ -117,7 +123,12 @@ internal fun picturesTab(
             pictureSettings = PictureSettings(storageDirectory = folder?.absolutePath ?: "")
         )
     )
-    val vm = PicturesViewModel(appSettings)
+    val storeDir = Files.createTempDirectory("cp-pictures-audio").toFile()
+    val vm = PicturesViewModel(
+        appSettings,
+        soundtrackOutput = soundtrackOutput,
+        soundtrackStore = soundtrackStore ?: SoundtrackStore(File(storeDir, "picture_soundtracks.json")),
+    )
     try {
         folder?.let { vm.selectFolder(it) }
         val reports = PictureReports()
@@ -152,6 +163,7 @@ internal fun picturesTab(
     } finally {
         runCatching { vm.dispose() }
         folder?.deleteRecursively()
+        storeDir.deleteRecursively()
     }
 }
 

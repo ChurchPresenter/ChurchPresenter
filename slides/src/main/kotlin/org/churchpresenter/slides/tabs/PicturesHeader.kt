@@ -43,6 +43,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.strings.generated.resources.pictures_audio_mute_hint
+import org.churchpresenter.strings.generated.resources.pictures_audio_only_hint
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.save_preset
@@ -79,7 +81,9 @@ internal fun PicturesTabScope.PicturesHeader(viewModel: PicturesViewModel) {
 
         PicturesControlsBar(viewModel)
 
-        PicturesHintRow()
+        PicturesAudioPanel(viewModel)
+
+        PicturesHintRow(withAudio = viewModel.soundtrack != null && viewModel.audioAvailable)
     }
 }
 
@@ -221,7 +225,7 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
 }
 
 @Composable
-private fun PicturesTabScope.PicturesHintRow() {
+private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
     @OptIn(ExperimentalLayoutApi::class)
     FlowRow(
         modifier = Modifier
@@ -253,6 +257,33 @@ private fun PicturesTabScope.PicturesHintRow() {
         }
         Text(
             text = stringResource(Res.string.pictures_reorder_hint),
+            style = AppTheme.typography.caption.copy(
+                fontSize = AppTheme.typography.captionSmall.fontSize
+            ),
+            color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        if (withAudio) PicturesAudioKeyHints()
+    }
+}
+
+/** The audio's keys (#1175), from the live bindings; a key the user unbound is left out. */
+@Composable
+private fun PicturesTabScope.PicturesAudioKeyHints() {
+    listOf(
+        ShortcutAction.PICTURES_AUDIO_MUTE to Res.string.pictures_audio_mute_hint,
+        ShortcutAction.PICTURES_AUDIO_PLAY_PAUSE to Res.string.pictures_audio_only_hint,
+    ).forEach { (action, words) ->
+        val key = shortcuts.label(action)
+        if (key.isEmpty()) return@forEach
+        Text(
+            text = "·",
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurface.copy(alpha = 0.25f)
+        )
+        Text(
+            text = stringResource(words, key),
             style = AppTheme.typography.caption.copy(
                 fontSize = AppTheme.typography.captionSmall.fontSize
             ),

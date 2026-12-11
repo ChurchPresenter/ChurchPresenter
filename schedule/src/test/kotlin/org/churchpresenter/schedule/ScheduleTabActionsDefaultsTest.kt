@@ -35,7 +35,7 @@ class ScheduleTabActionsDefaultsTest {
         actions.updateLabel("id", "text", "#FFFFFF", "#000000")
         actions.addBibleVerse("John", 3, 16, "text", "16-17", 43)
         actions.addSong(1, "title", "songbook", "songId")
-        actions.addPicture("path", "name", 1)
+        actions.addPicture("path", "name", 1, null)
         actions.addSinglePicture(File("picture.jpg"), 1)
         var ran = false
         actions.insertingAt(0) { ran = true }

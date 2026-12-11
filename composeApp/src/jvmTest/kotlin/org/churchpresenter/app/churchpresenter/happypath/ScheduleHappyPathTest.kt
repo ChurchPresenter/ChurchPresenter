@@ -37,7 +37,7 @@ class ScheduleHappyPathTest : HappyPathHarness() {
     private fun ComposeUiTest.buildService(app: HappyApp) {
         app.actions.addSong(1, "Opening Hymn", "Hymnal", "Hymnal::1")
         app.actions.addBibleVerse("John", 3, 16, "For God so loved the world.", "", 43)
-        app.actions.addPicture(photos.absolutePath, "Photos", 1)
+        app.actions.addPicture(photos.absolutePath, "Photos", 1, null)
         waitForIdle()
     }
 

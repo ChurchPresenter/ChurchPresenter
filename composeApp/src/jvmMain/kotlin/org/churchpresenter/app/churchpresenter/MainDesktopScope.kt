@@ -84,6 +84,7 @@ internal class MainDesktopScope(
     val mainFocusRequester = state.mainFocusRequester
 
     val picturesViewModel = owned.vms.picturesViewModel
+    val soundtrackPlayer = owned.vms.soundtrackPlayer
     val presentationViewModel = owned.vms.presentationViewModel
     val sceneViewModel = owned.vms.sceneViewModel
     val songsViewModel = owned.vms.songsViewModel

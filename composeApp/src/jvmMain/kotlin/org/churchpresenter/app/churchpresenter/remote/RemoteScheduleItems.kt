@@ -227,7 +227,7 @@ internal fun addScheduleItem(
         )
 
         is ScheduleItem.PictureItem -> if (item.imagePath.isEmpty()) {
-            scheduleActions.addPicture(item.folderPath, item.folderName, item.imageCount)
+            scheduleActions.addPicture(item.folderPath, item.folderName, item.imageCount, item.soundtrack)
         } else {
             scheduleActions.addSinglePicture(File(item.imagePath), item.imageCount)
         }

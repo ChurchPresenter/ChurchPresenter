@@ -16,6 +16,7 @@ import org.churchpresenter.calendar.generated.resources.calendar_problem_book_mi
 import org.churchpresenter.calendar.generated.resources.calendar_problem_chapter
 import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_file
 import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_folder
+import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_audio
 import org.churchpresenter.calendar.generated.resources.calendar_problem_song_missing
 import org.churchpresenter.calendar.generated.resources.calendar_problem_verse
 import org.churchpresenter.calendar.model.PreflightProblem
@@ -38,6 +39,7 @@ internal fun problemText(problem: PreflightProblem): String = stringResource(
     when (problem) {
         PreflightProblem.MISSING_FILE -> Res.string.calendar_problem_missing_file
         PreflightProblem.MISSING_FOLDER -> Res.string.calendar_problem_missing_folder
+        PreflightProblem.MISSING_AUDIO -> Res.string.calendar_problem_missing_audio
         PreflightProblem.SONG_NOT_IN_LIBRARY -> Res.string.calendar_problem_song_missing
         PreflightProblem.BOOK_NOT_IN_BIBLE -> Res.string.calendar_problem_book_missing
         PreflightProblem.CHAPTER_OUT_OF_RANGE -> Res.string.calendar_problem_chapter

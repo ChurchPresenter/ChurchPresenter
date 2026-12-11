@@ -2,6 +2,7 @@ package org.churchpresenter.schedule
 
 import java.io.File
 import java.util.UUID
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
@@ -48,13 +49,20 @@ fun ScheduleViewModel.addLabel(text: String, textColor: String, backgroundColor:
     )
 }
 
-fun ScheduleViewModel.addPicture(folderPath: String, folderName: String, imageCount: Int) {
+/** A picture folder as a row, with the audio its slideshow plays when [soundtrack] is given (#1175). */
+fun ScheduleViewModel.addPicture(
+    folderPath: String,
+    folderName: String,
+    imageCount: Int,
+    soundtrack: PictureSoundtrack? = null,
+) {
     addOrPush(
         ScheduleItem.PictureItem(
             id = UUID.randomUUID().toString(),
             folderPath = folderPath,
             folderName = folderName,
-            imageCount = imageCount
+            imageCount = imageCount,
+            soundtrack = soundtrack,
         )
     )
 }

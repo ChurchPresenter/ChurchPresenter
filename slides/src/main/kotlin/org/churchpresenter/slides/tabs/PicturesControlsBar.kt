@@ -63,6 +63,10 @@ import org.churchpresenter.strings.generated.resources.next_image
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.previous_image
+import org.churchpresenter.strings.generated.resources.pictures_audio_pause_both
+import org.churchpresenter.strings.generated.resources.pictures_audio_play_both
+import org.churchpresenter.strings.generated.resources.pictures_loop_pictures_off
+import org.churchpresenter.strings.generated.resources.pictures_loop_pictures_on
 import org.churchpresenter.strings.generated.resources.slide_interval_short
 import org.churchpresenter.strings.generated.resources.slide_transition_short
 import org.churchpresenter.hosanna.composables.field.NumberField
@@ -98,16 +102,24 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
 
         PicturesScaleButton()
 
+        PicturesAddAudioButton(viewModel)
+
         // Divider
         Box(modifier = Modifier.width(1.dp).height(30.dp).background(AppTheme.colors.outlineVariant))
 
         // Settings display boxes
         if (appSettings != null) {
-            PicturesIntervalSetting(viewModel)
+            if (viewModel.soundtrack?.fitToAudio == true && viewModel.audioAvailable) {
+                PicturesAutoIntervalField(viewModel)
+            } else {
+                PicturesIntervalSetting(viewModel)
+            }
 
             PicturesTransitionSetting(viewModel)
 
             PicturesAnimationDropdown(viewModel, appSettings)
+
+            PicturesTimingDropdown(viewModel)
         }
     }
 }
@@ -139,11 +151,20 @@ private fun PicturesTabScope.PicturesTransport(viewModel: PicturesViewModel) {
 /** The biggest key, Play/Pause. */
 @Composable
 private fun PicturesTabScope.PicturesPlayKey(viewModel: PicturesViewModel) {
-    val label = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play)
+    // With audio the big key drives both, and says so.
+    val withAudio = viewModel.soundtrack != null && viewModel.audioAvailable
+    val label = stringResource(
+        when {
+            withAudio && viewModel.isPlaying -> Res.string.pictures_audio_pause_both
+            withAudio -> Res.string.pictures_audio_play_both
+            viewModel.isPlaying -> Res.string.pause
+            else -> Res.string.play
+        },
+    )
     Tooltip(text = label) {
         CircularButton(
             icon = painterResource(if (viewModel.isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play),
-            contentDescription = stringResource(if (viewModel.isPlaying) Res.string.pause else Res.string.play),
+            contentDescription = label,
             onClick = { viewModel.togglePlayPause() },
             modifier = Modifier.guideTarget(GuideTargets.PICTURES_PLAY),
             size = IconButtonSize.Large,
@@ -184,12 +205,22 @@ private fun PicturesTabScope.PicturesImageCounter(viewModel: PicturesViewModel) 
 private fun PicturesTabScope.PicturesLoopButton(
     viewModel: PicturesViewModel,
 ) {
-    Tooltip(text = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)) {
+    // With audio there are two loops, so this one says it is the pictures'.
+    val withAudio = viewModel.soundtrack != null && viewModel.audioAvailable
+    val loopLabel = stringResource(
+        when {
+            withAudio && viewModel.isLooping -> Res.string.pictures_loop_pictures_on
+            withAudio -> Res.string.pictures_loop_pictures_off
+            viewModel.isLooping -> Res.string.loop_on
+            else -> Res.string.loop_off
+        },
+    )
+    Tooltip(text = loopLabel) {
         CircularToggleButton(
             icon = painterResource(IconRes.drawable.ic_refresh),
             // Same text the tooltip shows: Tooltip is a hover popup and contributes no
             // semantics, so without this the button has no name at all.
-            contentDescription = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off),
+            contentDescription = loopLabel,
             checked = viewModel.isLooping,
             modifier = Modifier.size(PICTURES_LOOP_KEY_SIZE),
             size = IconButtonSize.Small,

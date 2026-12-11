@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import java.nio.file.Path
 import java.io.File
 import org.churchpresenter.showcontrol.Action
@@ -22,7 +23,8 @@ data class ScheduleActions(
     val addBibleVerse: (
         bookName: String, chapter: Int, verseNumber: Int, verseText: String, verseRange: String, bookId: Int,
     ) -> Unit = { _, _, _, _, _, _ -> },
-    val addPicture: (folderPath: String, folderName: String, imageCount: Int) -> Unit = { _, _, _ -> },
+    val addPicture: (folderPath: String, folderName: String, imageCount: Int, soundtrack: PictureSoundtrack?) -> Unit =
+        { _, _, _, _ -> },
     /** One picture as its own row; [folderImageCount] is how many its folder holds. */
     val addSinglePicture: (image: File, folderImageCount: Int) -> Unit = { _, _ -> },
     /** Runs the block with every row it adds landing at index and on, rather than at the end. */

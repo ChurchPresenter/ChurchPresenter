@@ -81,6 +81,9 @@ import org.churchpresenter.calendar.model.PdfAudience
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.countImages
 import org.churchpresenter.calendar.model.relocatedTo
+import org.churchpresenter.calendar.model.missingTrack
+import org.churchpresenter.calendar.model.PreflightProblem
+import org.churchpresenter.calendar.model.trackRelocated
 import org.churchpresenter.calendar.model.pointedPath
 import org.churchpresenter.calendar.model.fix
 import org.churchpresenter.calendar.model.ProblemFix
@@ -377,7 +380,7 @@ private fun ColumnScope.OpenServicePane(
             when (problem.fix) {
                 ProblemFix.PICK_AGAIN -> dialogs.openPicker(item)
                 ProblemFix.LOCATE_FILE, ProblemFix.LOCATE_FOLDER -> fixScope.launch {
-                    relocate(item, problem.fix, host)?.let {
+                    relocate(item, problem, host)?.let {
                         state.updateItem(service.id, it)
                         host.recordUsage(CalendarUsage.MISSING_FILE_FIXED)
                     }
@@ -420,9 +423,14 @@ private fun ColumnScope.OpenServicePane(
  * The dialog opens on the path the row still holds, since a moved file is usually one folder
  * away. A folder is re-counted on the way in, off the composing thread.
  */
-private suspend fun relocate(item: ScheduleItem, fix: ProblemFix, host: CalendarHost): ScheduleItem? {
+private suspend fun relocate(item: ScheduleItem, problem: PreflightProblem, host: CalendarHost): ScheduleItem? {
+    if (problem == PreflightProblem.MISSING_AUDIO) {
+        // The row's audio moved, not its folder: find that one file and leave the rest alone.
+        val track = withContext(Dispatchers.IO) { item.missingTrack() } ?: return null
+        return host.locateFile(File(track))?.let { item.trackRelocated(track, it) }
+    }
     val missing = item.pointedPath() ?: return null
-    return if (fix == ProblemFix.LOCATE_FOLDER) {
+    return if (problem.fix == ProblemFix.LOCATE_FOLDER) {
         val folder = host.locateFolder(missing) ?: return null
         item.relocatedTo(folder, imageCount = withContext(Dispatchers.IO) { countImages(folder) })
     } else {
