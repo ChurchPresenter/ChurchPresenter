@@ -24,7 +24,7 @@ internal fun BibleTabScope.BibleTabEffects(
     val selectedVerseItem = schedule.item
     val selectedVerseItemVersion = schedule.version
     val isFirstComposition = remember { mutableStateOf(true) }
-    LaunchedEffect(appSettings.bibleFollowKey()) {
+    LaunchedEffect(appSettings) {
         if (isFirstComposition.value) {
             isFirstComposition.value = false
         } else {

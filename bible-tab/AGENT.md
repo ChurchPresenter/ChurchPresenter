@@ -44,7 +44,7 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 - **The stack follows from the app, not from the tab.** The tab is composed only while it is the open
   tab, and a swap, cycle or order from a macro, Companion or a remote runs from any tab. So
   `BibleOnAirFollowsStack` -- composed by `:composeApp`'s `BibleWiring` -- tells the view model about
-  the settings (`bibleFollowKey`, `followSettings`) and puts what is on air in the new order, read from
+  the settings (the whole value, through `followSettings`) and puts what is on air in the new order, read from
   what is on air (`versesOnAirInStackOrder`) and never from the tab's selection. A stack change is
   marked on the selection token (`stackChangeToken`) so the tab does not send what it has selected for
   it, and opening the tab while the Bible is presenting sends nothing either: what the tab has selected

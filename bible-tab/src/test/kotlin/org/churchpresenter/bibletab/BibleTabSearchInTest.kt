@@ -2,6 +2,8 @@
 
 package org.churchpresenter.bibletab
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -36,12 +38,14 @@ class BibleTabSearchInTest {
     private fun searchInTab(
         settings: (AppSettings) -> AppSettings = searchIn(),
         width: Int? = null,
+        settingsEdit: MutableState<((AppSettings) -> AppSettings)?> = mutableStateOf(null),
         block: ComposeUiTest.(BibleViewModel, BibleReports) -> Unit,
     ) = bibleTab(
         content = searchInPrimary,
         modules = mapOf(ENGLISH_MODULE to searchInEnglish),
         settings = settings,
         width = width?.dp,
+        settingsEdit = settingsEdit,
         block = block,
     )
 
@@ -85,6 +89,36 @@ class BibleTabSearchInTest {
             waitForIdle()
             assertEquals(ENGLISH_MODULE, reports.settingsAfterChange?.bibleSettings?.searchTranslationFile)
         }
+
+    @Test
+    fun `picking a translation in the picker changes the results on screen without searching again`() =
+        searchInTab(settings = searchIn(file = "")) { _, _ ->
+            awaitPicker()
+            runSearch("shepherd")
+            assertFalse(showsContainingText("Psalms 23:1"), "the primary alone has no English")
+
+            onNodeWithText("(primary)", substring = true).performClick()
+            waitForIdle()
+            onNodeWithText("King James", substring = true).performClick()
+            waitForIdle()
+
+            assertTrue(showsContainingText("Psalms 23:1"), renderedText().toString())
+        }
+
+    @Test
+    fun `turning Search in off in Settings drops the other translation from the results on screen`() {
+        val edit = mutableStateOf<((AppSettings) -> AppSettings)?>(null)
+        searchInTab(settings = searchIn(file = ENGLISH_MODULE), settingsEdit = edit) { _, _ ->
+            awaitPicker()
+            runSearch("shepherd")
+            assertTrue(showsContainingText("Psalms 23:1"), renderedText().toString())
+
+            edit.value = { it.copy(bibleSettings = it.bibleSettings.copy(searchInEnabled = false)) }
+            waitForIdle()
+
+            assertFalse(showsContainingText("Psalms 23:1"), renderedText().toString())
+        }
+    }
 
     @Test
     fun `a match in English is listed as the primary's verse with the English line under it`() =
