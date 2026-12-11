@@ -2,6 +2,7 @@ package org.churchpresenter.slides.viewmodel
 
 import io.mockk.every
 import io.mockk.mockk
+import androidx.compose.runtime.mutableStateOf
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PresentationSettings
 import org.churchpresenter.core.models.presentation.AnimationType
@@ -75,6 +76,20 @@ class PresentationViewModelSettingsTest {
         val keynote = deck(DeckFormat.KEYNOTE)
 
         assertSame(keynote, vm.exposableDeck(keynote))
+    }
+
+    @Test
+    fun `turning Animate Keynote off in Settings applies to the next deck without a restart`() {
+        val settings = mutableStateOf(AppSettings(presentationSettings = PresentationSettings(animateKeynote = true)))
+        val vm = PresentationViewModel(settings)
+        val keynote = deck(DeckFormat.KEYNOTE)
+        assertSame(keynote, vm.exposableDeck(keynote))
+
+        settings.value = settings.value.copy(
+            presentationSettings = settings.value.presentationSettings.copy(animateKeynote = false),
+        )
+
+        assertNull(vm.exposableDeck(keynote), "the loader reads the app's settings as they are, not as they were")
     }
 
     @Test

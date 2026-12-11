@@ -76,9 +76,10 @@ internal fun SongsTabController.SongsTabEffects(
     val selectedSongItemVersion = schedule.version
     LaunchedEffect(playCounts) { viewModel.setPlayCounts(playCounts) }
 
-    // Reload songs whenever the storage directory changes (e.g. after settings are saved)
+    // Follow every settings change: updateSettings works out what moved (the songs are read again only
+    // when the folder did), so there is no list of fields here to keep up to date.
     val isFirstComposition = remember { mutableStateOf(true) }
-    LaunchedEffect(appSettings.songSettings.storageDirectory) {
+    LaunchedEffect(appSettings) {
         if (isFirstComposition.value) {
             isFirstComposition.value = false
         } else {

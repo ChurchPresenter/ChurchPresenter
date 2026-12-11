@@ -147,6 +147,18 @@ class SongsViewModelStateTest {
     }
 
     @Test
+    fun `a settings change that leaves the folder alone does not read the library again`() {
+        val vm = viewModel()
+        val firstLoad = vm.loadSongsJob
+
+        vm.updateSettings(vm.appSettings.copy(uiScale = vm.appSettings.uiScale + 0.1f))
+
+        assertTrue(firstLoad === vm.loadSongsJob, "the folder did not move, so no new load was started")
+        vm.updateSettings(settings(newDir()))
+        assertFalse(firstLoad === vm.loadSongsJob, "a new folder is read")
+    }
+
+    @Test
     fun `new settings replace the favorites`() {
         val vm = viewModel()
         vm.toggleFavorite("Hymnal::1")

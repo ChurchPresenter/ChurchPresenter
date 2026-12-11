@@ -3,6 +3,7 @@ package org.churchpresenter.bibletab
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.utils.UsageEventStore
 import org.churchpresenter.sharedui.utils.UsageEvents
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,8 +29,14 @@ import org.churchpresenter.settings.BibleSyncMode
 private const val MAX_HISTORY_ENTRIES = 50
 internal const val ASCII_LIMIT = 128
 
+/**
+ * @param settings Where the view model reads the app's settings: the app's own value, read at the
+ * moment something needs it (a search, a reload), never a copy made earlier. What has to be *done*
+ * when a setting moves -- reload, search again, cut a verse again -- is [followSettings]'s, called
+ * with the settings as they now are.
+ */
 class BibleViewModel(
-    internal var appSettings: AppSettings,
+    internal val settings: State<AppSettings>,
     internal val onBibleLoaded: ((bible: Bible, translation: String) -> Unit)? = null,
 
     internal val onSecondaryBibleFilePathChanged: ((filePath: String) -> Unit)? = null,
@@ -46,6 +53,33 @@ class BibleViewModel(
      */
     internal val verseEditsFolder: () -> File? = { null },
 ) {
+    /** A fixed set of settings, which [followSettings] replaces: for what has no app to hold them. */
+    constructor(
+        appSettings: AppSettings,
+        onBibleLoaded: ((bible: Bible, translation: String) -> Unit)? = null,
+        onSecondaryBibleFilePathChanged: ((filePath: String) -> Unit)? = null,
+        onBibleFilePathsChanged: ((filePaths: List<String>) -> Unit)? = null,
+        dispatcher: CoroutineDispatcher = Dispatchers.Main,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+        usage: UsageEventStore = UsageEvents,
+        remoteSyncLog: (event: String, fields: Map<String, Any?>) -> Unit = { _, _ -> },
+        verseEditsFolder: () -> File? = { null },
+    ) : this(
+        mutableStateOf(appSettings), onBibleLoaded, onSecondaryBibleFilePathChanged, onBibleFilePathsChanged,
+        dispatcher, ioDispatcher, usage, remoteSyncLog, verseEditsFolder,
+    )
+
+    /** The app's settings as they are now. */
+    internal var appSettings: AppSettings
+        get() = settings.value
+        set(value) {
+            check(settings is MutableState<AppSettings>) { "the settings are the app's to change" }
+            settings.value = value
+        }
+
+    /** The settings the reactions in [followSettings] last ran against, to tell what has moved. */
+    internal var followed: AppSettings = settings.value
+
     data class LoadedTranslation(val fileName: String, val bible: Bible)
 
     internal val _primaryBible = mutableStateOf<Bible?>(null)

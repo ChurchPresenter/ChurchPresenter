@@ -16,6 +16,7 @@ import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.cache.SlideDiskCache
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckLoadError
+import androidx.compose.runtime.State
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.slides.data.nextVisibleIndex
@@ -40,7 +41,17 @@ class PresentationViewModel private constructor(
         appSettings: AppSettings? = null,
         /** Where hidden slides are remembered -- a parameter so a test can keep them in a temp dir. */
         hiddenStore: HiddenItemsStore = HiddenItemsStore(),
-    ) : this(PresentationParts(appSettings, hiddenStore, diskCache))
+    ) : this(PresentationParts({ appSettings }, hiddenStore, diskCache))
+
+    /**
+     * Reads the app's settings as they are whenever it needs them -- the output width a deck is
+     * rendered at, whether a Keynote deck animates -- so a change in Settings applies to the next
+     * deck without a restart.
+     */
+    constructor(
+        settings: State<AppSettings>,
+        hiddenStore: HiddenItemsStore = HiddenItemsStore(),
+    ) : this(PresentationParts({ settings.value }, hiddenStore, diskCache))
 
     companion object {
         private val diskCache = SlideDiskCache()
@@ -290,15 +301,15 @@ class PresentationViewModel private constructor(
 
 /** The parts of one [PresentationViewModel], built together so they share one state. */
 internal class PresentationParts(
-    appSettings: AppSettings?,
+    settings: () -> AppSettings?,
     hiddenStore: HiddenItemsStore,
     diskCache: SlideDiskCache,
 ) {
-    val state = PresentationState(appSettings)
+    val state = PresentationState(settings())
     val hidden = HiddenSlides(state, hiddenStore)
     val playback = SlidePlayback(state)
     val navigator = SlideNavigator(state, playback)
-    val loader = SlideLoader(state, appSettings, diskCache, hidden, playback)
+    val loader = SlideLoader(state, settings, diskCache, hidden, playback)
 }
 
 internal fun DeckLoadError.toUiError(): PresentationLoadError = when (this) {

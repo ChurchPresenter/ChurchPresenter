@@ -5,6 +5,7 @@ package org.churchpresenter.bibletab
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
+import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import kotlin.test.Test
@@ -67,5 +68,15 @@ class BibleViewModelFollowsSettingsTest {
             followStack = true,
             tabShown = mutableStateOf(false),
         ) { vm, _ -> followsEveryChange(vm, edit) }
+    }
+
+    @Test
+    fun `a view model on the app's own settings reads them as they are, with no copy to go stale`() {
+        val app = mutableStateOf(AppSettings())
+        val vm = BibleViewModel(app, dispatcher = Dispatchers.Unconfined)
+
+        app.value = bible { it.copy(italicBrackets = true) }(app.value)
+
+        assertEquals(true, vm.appSettings.bibleSettings.italicBrackets)
     }
 }

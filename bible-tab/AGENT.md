@@ -29,6 +29,10 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 - **`BibleVerseStatistics`**: where a verse that went live is counted. The app adapts `:statistics`'
   `StatisticsManager` to it in `MainTabArea.kt`.
 - **`onVerseWentLive`**: the app records its usage telemetry there (`recordBibleWentLive`).
+- **`BibleViewModel(settings = …)`**: a `State<AppSettings>`, the app's own value, read when something
+  needs it. The view model keeps no copy to go stale; what must be *done* when a setting moves is
+  `followSettings`, which is given the whole value and works out what changed. Do not key a follow effect
+  on a list of fields. `:songs` and `:slides` take their settings the same way.
 - **`crossReferences`** is required. The app passes `sharedCrossReferences`, which reads the dataset
   from the app's resources. Tests pass their own repository.
 - **`BibleViewModel(remoteSyncLog = …)`**: where the Instance Link follower's sync events go:
