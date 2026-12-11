@@ -31,9 +31,7 @@ internal fun BibleViewModel.updateSettings(newSettings: AppSettings) {
         return
     }
     applyTranslationOrder()
-    if (previous.bibleSettings.searchTranslationFile != newSettings.bibleSettings.searchTranslationFile &&
-        _isSearchMode.value
-    ) {
+    if (previous.bibleSettings.searchTarget() != newSettings.bibleSettings.searchTarget() && _isSearchMode.value) {
         performSearch()
     }
 

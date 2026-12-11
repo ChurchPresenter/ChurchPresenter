@@ -20,7 +20,9 @@ import org.churchpresenter.settings.operatorBibleSettings
  * splitting, which changes neither the folder nor the selection nor a name, so without it the view
  * model keeps the snapshot it was constructed with and the setting does nothing until the app is
  * restarted; the threshold is a key for the same reason -- moving the slider without crossing its
- * Off stop changes only that number.
+ * Off stop changes only that number. And the Search in choice, which `launchSearch` reads from the
+ * view model's copy: without it here, picking another translation, or turning Search in on or off,
+ * never reached the search and it kept looking where it did before.
  */
 fun AppSettings.bibleFollowKey(): List<Any?> = listOf(
     bibleSettings.storageDirectory,
@@ -28,11 +30,13 @@ fun AppSettings.bibleFollowKey(): List<Any?> = listOf(
     bibleSettings.customNameKey(),
     operatorBibleSettings().splitLongVerses,
     operatorBibleSettings().longVerseWordCount,
+    bibleSettings.searchInEnabled,
+    bibleSettings.searchTranslationFile,
 )
 
 /**
  * The view model following a change to the settings it keeps -- the stack, the folder, a rename, the
- * splitting -- named by [bibleFollowKey]. The app calls it from its own wiring, so the view model
+ * splitting, the Search in choice -- named by [bibleFollowKey]. The app calls it from its own wiring, so the view model
  * follows whichever tab is open; the tab calls it as well, and a second call with nothing new in it
  * changes nothing.
  */

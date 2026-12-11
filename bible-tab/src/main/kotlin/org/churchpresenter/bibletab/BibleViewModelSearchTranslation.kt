@@ -5,6 +5,7 @@ import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.BibleSearch
 import org.churchpresenter.bibleedits.BibleEditsStore
 import org.churchpresenter.bibleedits.applySavedEdits
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SEARCH_ALL_TRANSLATIONS
 import org.churchpresenter.sharedui.utils.bibleFilesIn
 import java.io.File
@@ -13,6 +14,9 @@ import java.io.File
  * Searching in a translation other than the primary, or in all of them (Settings'
  * `searchTranslationFile`), and listing what it finds as the primary's verses.
  */
+
+/** What a search looks in: the chosen translation while Search in is on, otherwise the primary alone (""). */
+internal fun BibleSettings.searchTarget(): String = if (searchInEnabled) searchTranslationFile else ""
 
 /**
  * The modules a search looks in for [choice] (`BibleSettings.searchTranslationFile`): the primary

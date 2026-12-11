@@ -55,7 +55,7 @@ internal fun BibleViewModel.launchSearch(debounceMs: Long) {
     val isExactMatch = _selectedModeIndex.value == 1
     val scopeIndex = _selectedScopeIndex.value
     val bookIndex = _selectedBookIndex.value
-    val searchFile = appSettings.bibleSettings.let { if (it.searchInEnabled) it.searchTranslationFile else "" }
+    val searchFile = appSettings.bibleSettings.searchTarget()
     // A translation that marks italic words with brackets has one at any word gap: "это сие" is
     // written "[это] сие", so the gaps in the query let a bracket sit on either side.
     val acrossBrackets = appSettings.bibleSettings.italicBrackets && BracketMarkupFeature.italic
