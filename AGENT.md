@@ -29,6 +29,13 @@ typed callbacks, state parameters or a `StateFlow` consumed internally.
   `PresenterWindows.kt`, `VirtualOutputs.kt`). The layout pieces under it take plain state, typed
   callback holders and slots, never the scope or a ViewModel.
 
+### ViewModels read settings from the app's own value
+A ViewModel that needs `AppSettings` takes a `State<AppSettings>` (the app's `rememberUpdatedState`) and
+reads it when it needs it. It keeps no copy: a copy goes stale, and the setting then does nothing until a
+restart. What must be done when a setting moves (reload, search again) goes in one `updateSettings(whole
+value)` that diffs, and the follow effect is keyed on the whole `AppSettings`, never on a list of fields.
+`BibleViewModel`, `SongsViewModel` and `PresentationViewModel` are the pattern.
+
 ### Unfinished features stay behind dev mode
 A built but unapproved feature goes in the preview sidebar's **Dev mode only** box (`DevModeBox` in
 `PreviewSidebar.kt`), or gates on dev mode where it has no button there: `AppRootState.devMode`,

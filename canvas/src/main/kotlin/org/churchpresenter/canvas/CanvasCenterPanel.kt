@@ -11,6 +11,15 @@ import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.Icons
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
+import androidx.compose.material.icons.filled.CropSquare
+import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.HighlightAlt
+import androidx.compose.material.icons.filled.HorizontalRule
+import androidx.compose.material.icons.filled.PanoramaFishEye
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -29,10 +38,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.components.KeyIconButton
-import org.churchpresenter.theme.components.keyToolColors
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -151,47 +157,27 @@ private fun CanvasTabScope.CanvasDrawingTools() {
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        data class ToolDef(val id: String, val label: String)
+        data class ToolDef(val id: String, val label: String, val icon: ImageVector)
         val tools = listOf(
-            ToolDef("select", stringResource(Res.string.canvas_tool_select)),
-            ToolDef("rectangle", stringResource(Res.string.canvas_tool_rectangle)),
-            ToolDef("ellipse", stringResource(Res.string.canvas_tool_ellipse)),
-            ToolDef("line", stringResource(Res.string.canvas_tool_line)),
-            ToolDef("arrow", stringResource(Res.string.canvas_tool_arrow)),
-            ToolDef("freehand", stringResource(Res.string.canvas_tool_freehand))
+            ToolDef("select", stringResource(Res.string.canvas_tool_select), Icons.Default.HighlightAlt),
+            ToolDef("rectangle", stringResource(Res.string.canvas_tool_rectangle), Icons.Default.CropSquare),
+            ToolDef("ellipse", stringResource(Res.string.canvas_tool_ellipse), Icons.Default.PanoramaFishEye),
+            ToolDef("line", stringResource(Res.string.canvas_tool_line), Icons.Default.HorizontalRule),
+            ToolDef("arrow", stringResource(Res.string.canvas_tool_arrow), Icons.AutoMirrored.Filled.ArrowRightAlt),
+            ToolDef("freehand", stringResource(Res.string.canvas_tool_freehand), Icons.Default.Gesture),
         )
 
         tools.forEach { tool ->
-            val isActive = activeTool == tool.id
             Tooltip(text = tool.label) {
-                KeyIconButton(
+                val isActive = activeTool == tool.id
+                IconButton(
+                    icon = tool.icon,
+                    contentDescription = tool.label,
                     onClick = { activeTool = tool.id },
-                    modifier = Modifier.size(32.dp),
-                    colors = keyToolColors(selected = isActive),
-                ) {
-                    // Geometric glyphs, not `painterResource` icons, and kept that
-                    // way deliberately: AGENT.md's "no text as icons" rule is about
-                    // letters and emoji standing in for artwork, and these are the
-                    // shapes the tools draw. Their names live in the Tooltip
-                    // above — see CanvasTabToolTooltipTest, which addresses the
-                    // buttons by these glyphs.
-                    Text(
-                        when (tool.id) {
-                            "select" -> "\u25C6"
-                            "rectangle" -> "\u25A1"
-                            "ellipse" -> "\u25CB"
-                            "line" -> "\u2215"
-                            "arrow" -> "\u2192"
-                            "freehand" -> "\u270E"
-                            else -> "?"
-                        },
-                        // Trimmed to the glyph, so the shape itself is centred
-                        // in the key rather than the font's line box around it.
-                        style = AppTheme.typography.subtitle.let {
-                            it.copy(lineHeight = it.fontSize, lineHeightStyle = CenteredGlyphLine)
-                        }
-                    )
-                }
+                    modifier = Modifier.semantics { selected = isActive },
+                    hierarchy = if (isActive) ButtonHierarchy.Secondary else ButtonHierarchy.Tertiary,
+                    intent = if (isActive) ButtonIntent.Default else ButtonIntent.Subtle,
+                )
             }
         }
     }

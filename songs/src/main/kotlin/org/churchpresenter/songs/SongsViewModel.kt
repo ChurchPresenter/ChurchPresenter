@@ -1,6 +1,7 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -19,8 +20,13 @@ import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import java.util.IdentityHashMap
 
+/**
+ * @param settings Where the view model reads the app's settings: the app's own value, at the moment
+ * something needs it, never a copy made earlier. What has to be done when one moves -- reload the
+ * songs when the folder changes -- is [updateSettings]'s, called with the settings as they now are.
+ */
 class SongsViewModel(
-    internal var appSettings: AppSettings,
+    internal val settings: State<AppSettings>,
     internal val onSongsLoaded: ((List<SongItem>) -> Unit)? = null,
     // Test seams (production defaults reproduce the shipping behaviour):
     //  - [dispatcher] backs the view-model scope. It is Dispatchers.Main in the app so state updates
@@ -39,6 +45,29 @@ class SongsViewModel(
     // InstanceLinkLogger.
     internal val remoteSyncLog: (event: String, fields: Map<String, Any?>) -> Unit = { _, _ -> },
 ) {
+    /** A fixed set of settings, which [updateSettings] replaces: for what has no app to hold them. */
+    constructor(
+        appSettings: AppSettings,
+        onSongsLoaded: ((List<SongItem>) -> Unit)? = null,
+        dispatcher: CoroutineDispatcher = Dispatchers.Main,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+        enableFolderWatcher: Boolean = true,
+        remoteSyncLog: (event: String, fields: Map<String, Any?>) -> Unit = { _, _ -> },
+    ) : this(
+        mutableStateOf(appSettings), onSongsLoaded, dispatcher, ioDispatcher, enableFolderWatcher, remoteSyncLog,
+    )
+
+    /** The app's settings as they are now. */
+    internal var appSettings: AppSettings
+        get() = settings.value
+        set(value) {
+            check(settings is MutableState<AppSettings>) { "the settings are the app's to change" }
+            settings.value = value
+        }
+
+    /** The settings [updateSettings] last ran against, to tell whether the folder has moved. */
+    private var followed: AppSettings = settings.value
+
     internal val songsDataState = mutableStateOf(Songs())
 
     val songsData: State<Songs> = songsDataState
@@ -155,10 +184,16 @@ class SongsViewModel(
         loadSongs()
     }
 
+    /**
+     * Follows [newSettings], which are the app's settings now. Given the whole value, so it works out
+     * what moved: the songs are read again only when the folder changed.
+     */
     fun updateSettings(newSettings: AppSettings) {
-        appSettings = newSettings
+        if (settings is MutableState<AppSettings> && settings.value != newSettings) settings.value = newSettings
+        val folderMoved = followed.songSettings.storageDirectory != newSettings.songSettings.storageDirectory
+        followed = newSettings
         favoritesState.value = newSettings.songFavorites.toSet()
-        loadSongs()
+        if (folderMoved) loadSongs()
     }
 
     // ── Instance Link — remote song catalog ──────────────────────────────────

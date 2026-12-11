@@ -25,7 +25,8 @@ import java.io.File
  */
 internal class SlideLoader(
     private val state: PresentationState,
-    private val appSettings: AppSettings?,
+    /** The app's settings as they are when asked, not as they were when the loader was built. */
+    private val settings: () -> AppSettings?,
     private val diskCache: SlideDiskCache,
     private val hidden: HiddenSlides,
     private val playback: SlidePlayback,
@@ -242,7 +243,7 @@ internal class SlideLoader(
     }
 
     private fun renderWidth(): Int =
-        appSettings?.projectionSettings?.getAssignment(0)?.targetBoundsW?.takeIf { it > 0 }
+        settings()?.projectionSettings?.getAssignment(0)?.targetBoundsW?.takeIf { it > 0 }
             ?: DeckRasterizer.DEFAULT_TARGET_WIDTH_PX
 
     /**
@@ -251,6 +252,6 @@ internal class SlideLoader(
      * PresenterManager never starts the player); static rendering is unaffected.
      */
     fun exposableDeck(deck: Deck?): Deck? = deck?.takeUnless {
-        it.format == DeckFormat.KEYNOTE && appSettings?.presentationSettings?.animateKeynote == false
+        it.format == DeckFormat.KEYNOTE && settings()?.presentationSettings?.animateKeynote == false
     }
 }
