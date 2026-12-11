@@ -115,12 +115,21 @@ jobs:
       # without either being a real failure. The budget is not an alarm on how long the suite takes;
       # the job's own `timeout-minutes` below is the backstop for a genuine hang, and the per-class
       # log lines the build now prints will name the offender if that is what it turns out to be.
+      #
+      # `--continue` and `continue-on-error` so one module's crash does not cost the others: a JVM that
+      # dies in a native call (a Skia font lookup took `:composeApp:jvmTest` down on main) fails only
+      # its own task, every other module still renders, and the uploads and the comparison below still
+      # run. The job still ends red -- see "Fail the job if a module did not render" -- so the crash is
+      # not hidden. A module that did not render keeps the images checked out for it, so the comparison
+      # shows no change for it, which is not the same as no regression.
       - name: Render screenshots
+        id: render
+        continue-on-error: true
         timeout-minutes: 35
         # `--tests` binds to the task named just before it, so each task needs its own: written once at
         # the end it filtered only the last module, and the others recorded their whole unit suites.
         run: >-
-          ./gradlew
+          ./gradlew --continue
           :composeApp:recordRoborazziJvm --tests '*ScreenshotTest*'
           :shared-ui:recordRoborazziJvm --tests '*ScreenshotTest*'
           :slides:recordRoborazziJvm --tests '*ScreenshotTest*'
@@ -505,3 +514,11 @@ jobs:
           # Note this prunes files, not history, so it alone never shrinks the pack — see
           # the collapse-reg-actions job in .github/workflows/cleanup.yml.
           retention-days: 14
+
+      # The render step is allowed to fail so the steps above still run; this is where its failure
+      # counts. Nothing here blocks a merge: this workflow is advisory.
+      - name: Fail the job if a module did not render
+        if: steps.render.outcome == 'failure'
+        run: |
+          echo "::error::Rendering the screenshots failed; the comparison above leaves out what did not render."
+          exit 1
