@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateListOf
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 
 /**
@@ -53,6 +54,8 @@ object RecentPresentationFiles {
     }
 
     internal fun load() {
+        LatestWriteQueue.shared.flush(file)
+        LatestWriteQueue.shared.flush(pinnedFile)
         try {
             if (file.exists()) {
                 val json = Json { ignoreUnknownKeys = true }
@@ -71,19 +74,18 @@ object RecentPresentationFiles {
         } catch (_: Exception) {}
     }
 
-    private fun save() {
-        try {
-            file.parentFile?.mkdirs()
-            val json = Json { encodeDefaults = true }
-            file.writeTextAtomically(json.encodeToString(files.toList()))
-        } catch (_: Exception) {}
-    }
+    private fun save() = persist(file, files.toList())
 
-    private fun savePinned() {
-        try {
-            pinnedFile.parentFile?.mkdirs()
-            val json = Json { encodeDefaults = true }
-            pinnedFile.writeTextAtomically(json.encodeToString(pinned.toList()))
-        } catch (_: Exception) {}
+    private fun savePinned() = persist(pinnedFile, pinned.toList())
+
+    /** Queued for the file writer: a click on a recent item must not wait for the disk. */
+    private fun persist(target: java.io.File, items: List<String>) {
+        LatestWriteQueue.shared.submit(target) {
+            try {
+                target.parentFile?.mkdirs()
+                target.writeTextAtomically(Json { encodeDefaults = true }.encodeToString(items))
+            } catch (_: Exception) {
+            }
+        }
     }
 }

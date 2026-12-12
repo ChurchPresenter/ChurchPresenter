@@ -2,6 +2,7 @@ package org.churchpresenter.media.tabs
 
 import androidx.compose.runtime.mutableStateListOf
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 
 /**
@@ -41,6 +42,8 @@ object RecentMediaFiles {
     }
 
     internal fun load() {
+        LatestWriteQueue.shared.flush(file)
+        LatestWriteQueue.shared.flush(pinnedFile)
         try {
             if (file.exists()) {
                 val json = Json { ignoreUnknownKeys = true }
@@ -59,13 +62,18 @@ object RecentMediaFiles {
         } catch (_: Exception) {}
     }
 
-    private fun save() {
-        val json = Json { encodeDefaults = true }
-        try { file.writeTextAtomically(json.encodeToString(paths.toList())) } catch (_: Exception) {}
-    }
+    private fun save() = persist(file, paths.toList())
 
-    private fun savePinned() {
-        val json = Json { encodeDefaults = true }
-        try { pinnedFile.writeTextAtomically(json.encodeToString(pinned.toList())) } catch (_: Exception) {}
+    private fun savePinned() = persist(pinnedFile, pinned.toList())
+
+    /** Queued for the file writer: a click on a recent file must not wait for the disk. */
+    private fun persist(target: java.io.File, items: List<String>) {
+        LatestWriteQueue.shared.submit(target) {
+            try {
+                target.parentFile?.mkdirs()
+                target.writeTextAtomically(Json { encodeDefaults = true }.encodeToString(items))
+            } catch (_: Exception) {
+            }
+        }
     }
 }
