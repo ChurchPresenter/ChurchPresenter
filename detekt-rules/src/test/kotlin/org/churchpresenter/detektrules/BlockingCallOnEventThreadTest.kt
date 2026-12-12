@@ -98,6 +98,21 @@ class BlockingCallOnEventThreadTest {
     }
 
     @Test
+    fun `file type checks written as properties are reported in a composable`() {
+        val found = messages(
+            """
+            @Composable
+            fun Window(path: String) {
+                val folder = File(path).takeIf { it.isDirectory }
+                val picked = File(path).isFile
+            }
+            """
+        )
+
+        assertEquals(listOf("`isDirectory`", "`isFile`"), found.map { it.substringBefore(" in ") })
+    }
+
+    @Test
     fun `work handed to another thread or dispatcher is not reported`() {
         val found = messages(
             """
