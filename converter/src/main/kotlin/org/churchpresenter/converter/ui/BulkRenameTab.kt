@@ -34,7 +34,6 @@ import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,9 +49,6 @@ import androidx.compose.ui.unit.DpSize
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.converter.library.DuplicateFinder
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.awt.Desktop
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -75,18 +71,20 @@ data class RenameEntry(val file: File, val newName: String, val conflict: Boolea
 @Composable
 fun BulkRenameTab() {
     val pickers = LocalConverterPickers.current
-    var directory by remember { mutableStateOf<File?>(null) }
-    var stripNumbers by remember { mutableStateOf(true) }
-    var renameToFirstVerse by remember { mutableStateOf(false) }
-    var caseOption by remember { mutableStateOf("None") } // None, Title Case, lowercase, UPPERCASE
-    var preview by remember { mutableStateOf<List<RenameEntry>>(emptyList()) }
-    var logMessages by remember { mutableStateOf<List<String>>(emptyList()) }
-    var state by remember { mutableStateOf(ConvertState.SELECT) }
+    val scope = rememberCoroutineScope()
+    val model = remember { BulkRenameViewModel(scope) }
+    val directory = model.directory
+    val stripNumbers = model.stripNumbers
+    val renameToFirstVerse = model.renameToFirstVerse
+    val caseOption = model.caseOption
+    val state = model.state
+    val rename = model.preview
+    val previewEntries = rename.entries
+    val logMessages = model.log
+    val renameMarkedForDelete = model.markedForDelete
     var renameCompareFiles by remember { mutableStateOf<List<File>?>(null) }
     var renameCompareLeft by remember { mutableStateOf(0) }
     var renameCompareRight by remember { mutableStateOf(1) }
-    var renameMarkedForDelete by remember { mutableStateOf<Set<String>>(emptySet()) }
-    val scope = rememberCoroutineScope()
 
     Column(
         modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
@@ -109,10 +107,7 @@ fun BulkRenameTab() {
                 text = Strings.selectFolder,
                 icon = rememberVectorPainter(Icons.Default.Folder),
                 onClick = {
-                val dir = pickers.directory()
-                if (dir != null) {
-                    directory = dir; state = ConvertState.SELECT; preview = emptyList(); logMessages = emptyList()
-                }
+                pickers.directory()?.let { model.chooseFolder(it) }
             },
             )
             if (directory != null) {
@@ -125,12 +120,12 @@ fun BulkRenameTab() {
             checked = stripNumbers,
             label = Strings.stripNumbers,
             enabled = state != ConvertState.CONVERTING
-        ) { stripNumbers = !stripNumbers }
+        ) { model.toggleStripNumbers() }
         OptionToggleRow(
             checked = renameToFirstVerse,
             label = Strings.renameFirstVerse,
             enabled = state != ConvertState.CONVERTING
-        ) { renameToFirstVerse = !renameToFirstVerse }
+        ) { model.toggleRenameToFirstVerse() }
 
         Column {
             Text(
@@ -151,7 +146,7 @@ fun BulkRenameTab() {
                     FilterChip(
                         label = label,
                         selected = caseOption == id,
-                        onSelectedChange = { caseOption = id },
+                        onSelectedChange = { model.selectCase(id) },
                         enabled = state != ConvertState.CONVERTING,
                     )
                 }
@@ -163,15 +158,6 @@ fun BulkRenameTab() {
             after = renameExample(stripNumbers, renameToFirstVerse, caseOption)
         )
 
-        // Live-update preview when options change
-        LaunchedEffect(stripNumbers, renameToFirstVerse, caseOption) {
-            if (state == ConvertState.PREVIEW && directory != null) {
-                preview = withContext(Dispatchers.IO) {
-                    buildRenamePreview(directory!!, stripNumbers, renameToFirstVerse, caseOption)
-                }
-            }
-        }
-
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state) {
                 ConvertState.SELECT -> {
@@ -179,50 +165,26 @@ fun BulkRenameTab() {
                         text = Strings.preview,
                         icon = rememberVectorPainter(Icons.Default.Preview),
                         onClick = {
-                        preview = buildRenamePreview(directory!!, stripNumbers, renameToFirstVerse, caseOption)
-                        state = ConvertState.PREVIEW
+                        model.runPreview()
                     },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
-                        enabled = directory != null,
+                        enabled = directory != null && !model.loading,
                     )
                 }
                 ConvertState.PREVIEW -> {
-                    val renameCount = preview.count { it.file.name != it.newName }
+                    val renameCount = previewEntries.count { it.file.name != it.newName }
                     StandardButton(
                         text = Strings.renameNFiles(renameCount),
                         icon = rememberVectorPainter(Icons.Default.DriveFileRenameOutline),
                         onClick = {
-                        state = ConvertState.CONVERTING
-                        scope.launch {
-                            logMessages = withContext(Dispatchers.IO) {
-                                preview.filter { it.file.name != it.newName }.map { entry ->
-                                    try {
-                                        val target = File(entry.file.parentFile, entry.newName)
-                                        val isCaseOnly = entry.newName.equals(entry.file.name, ignoreCase = true)
-                                        if (isCaseOnly) {
-                                            // Windows: case-only rename needs a temp intermediate
-                                            val temp = File(entry.file.parentFile, entry.file.name + ".tmp_rename")
-                                            entry.file.renameTo(temp)
-                                            temp.renameTo(target)
-                                            "OK: ${entry.file.name} → ${entry.newName}"
-                                        } else if (target.exists()) {
-                                            "SKIP: ${entry.file.name} → ${entry.newName} (target exists)"
-                                        } else {
-                                            entry.file.renameTo(target)
-                                            "OK: ${entry.file.name} → ${entry.newName}"
-                                        }
-                                    } catch (e: Exception) { "ERROR: ${entry.file.name} - ${e.message}" }
-                                }
-                            }
-                            state = ConvertState.DONE
-                        }
+                        model.runRename()
                     },
                         enabled = renameCount > 0,
                     )
                     StandardButton(
                         text = Strings.back,
-                        onClick = { state = ConvertState.SELECT; preview = emptyList() },
+                        onClick = { model.back() },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
                     )
@@ -238,7 +200,7 @@ fun BulkRenameTab() {
                     StandardButton(
                         text = Strings.startOver,
                         onClick = {
-                        state = ConvertState.SELECT; preview = emptyList(); logMessages = emptyList()
+                        model.startOver()
                     },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
@@ -249,9 +211,9 @@ fun BulkRenameTab() {
 
         when (state) {
             ConvertState.PREVIEW -> {
-                val renameCount = preview.count { it.file.name != it.newName }
-                val conflicts = preview.count { it.conflict }
-                Text(Strings.renameSummary(renameCount, preview.size - renameCount) +
+                val renameCount = previewEntries.count { it.file.name != it.newName }
+                val conflicts = previewEntries.count { it.conflict }
+                Text(Strings.renameSummary(renameCount, previewEntries.size - renameCount) +
                     if (conflicts > 0) ", ${Strings.conflictsSummary(conflicts)}" else "",
                     style = AppTheme.typography.subtitle)
                 // Delete marked files button
@@ -273,14 +235,7 @@ fun BulkRenameTab() {
                                     text = Strings.delete,
                                     onClick = {
                                     showDeleteConfirm = false
-                                    scope.launch {
-                                        withContext(Dispatchers.IO) {
-                                            renameMarkedForDelete.forEach { path -> File(path).delete() }
-                                        }
-                                        renameMarkedForDelete = emptySet()
-                                        preview = buildRenamePreview(directory!!, stripNumbers, renameToFirstVerse,
-                                            caseOption)
-                                    }
+                                    model.deleteMarked()
                                 },
                                     intent = ButtonIntent.Critical,
                                 )
@@ -300,12 +255,12 @@ fun BulkRenameTab() {
                     color = AppTheme.colors.surfaceContainerHigh
                 ) {
                     LazyColumn(modifier = Modifier.padding(8.dp)) {
-                        items(preview.filter { it.file.name != it.newName }) { entry ->
+                        items(previewEntries.filter { it.file.name != it.newName }) { entry ->
                             Panel(
                                 shape = AppTheme.shapes.l,
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                                 color = when {
-                                        entry.file.canonicalPath in renameMarkedForDelete -> AppTheme.colors.errorContainer
+                                        rename.canonical[entry.file] in renameMarkedForDelete -> AppTheme.colors.errorContainer
                                         entry.conflict -> AppTheme.colors.errorContainer.copy(alpha = 0.5f)
                                         else -> AppTheme.colors.surfaceContainer
                                     }
@@ -322,17 +277,13 @@ fun BulkRenameTab() {
                                     Text(entry.newName, style = AppTheme.typography.caption,
                                         color = AppTheme.colors.primary, modifier = Modifier.weight(1f))
                                     // Find all files that rename to the same name in the same folder
-                                    val sameNameFiles = preview.filter { other ->
-                                        other.file !== entry.file &&
-                                        other.newName.equals(entry.newName, ignoreCase = true) &&
-                                        other.file.parentFile.canonicalPath == entry.file.parentFile.canonicalPath
-                                    }
+                                    val sameNameFiles = rename.sameName[entry.file].orEmpty()
                                     if (sameNameFiles.isNotEmpty()) {
                                         IconButton(
                                             icon = rememberVectorPainter(Icons.AutoMirrored.Filled.CompareArrows),
                                             contentDescription = Strings.compare,
                                             onClick = {
-                                                val allFiles = listOf(entry.file) + sameNameFiles.map { it.file }
+                                                val allFiles = listOf(entry.file) + sameNameFiles
                                                 renameCompareFiles = allFiles
                                                 renameCompareLeft = 0
                                                 renameCompareRight = 1
@@ -404,14 +355,14 @@ fun BulkRenameTab() {
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             val leftFileR = cFiles.getOrNull(renameCompareLeft)
-                            val leftPath = leftFileR?.canonicalPath
+                            val leftPath = leftFileR?.let { rename.canonical[it] ?: it.absolutePath }
                             if (leftPath != null) {
                                 val leftMarked = leftPath in renameMarkedForDelete
                                 Row(verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.padding(top = 4.dp)) {
                                     Checkbox(
                                         checked = leftMarked,
-                                        onCheckedChange = { renameMarkedForDelete = if (leftMarked) renameMarkedForDelete - leftPath else renameMarkedForDelete + leftPath },
+                                        onCheckedChange = { model.toggleMarked(leftPath) },
                                         label = Strings.markForDeletion,
                                         compact = true,
                                     )
@@ -440,14 +391,14 @@ fun BulkRenameTab() {
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             val rightFileR = cFiles.getOrNull(renameCompareRight)
-                            val rightPath = rightFileR?.canonicalPath
+                            val rightPath = rightFileR?.let { rename.canonical[it] ?: it.absolutePath }
                             if (rightPath != null) {
                                 val rightMarked = rightPath in renameMarkedForDelete
                                 Row(verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.padding(top = 4.dp)) {
                                     Checkbox(
                                         checked = rightMarked,
-                                        onCheckedChange = { renameMarkedForDelete = if (rightMarked) renameMarkedForDelete - rightPath else renameMarkedForDelete + rightPath },
+                                        onCheckedChange = { model.toggleMarked(rightPath) },
                                         label = Strings.markForDeletion,
                                         compact = true,
                                     )
