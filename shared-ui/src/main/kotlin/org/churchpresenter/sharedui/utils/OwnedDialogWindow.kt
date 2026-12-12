@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -27,6 +28,7 @@ import java.awt.event.ComponentEvent
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.WindowConstants
+import org.churchpresenter.diagnostics.UiActivity
 
 /**
  * The window the app's dialogs and tool windows are owned by. Provided once where the main window's
@@ -58,9 +60,13 @@ fun OwnedDialogWindow(
     val owner = LocalToolWindowOwner.current
     val density = LocalDensity.current
     val currentOnClose by rememberUpdatedState(onCloseRequest)
+    // The code that opened this dialog, named in a stall's report: opening a window can stall.
+    val opener = remember { UiActivity.callerOf(OWNED_DIALOG_CLASS) }
     SwingDialog(
         create = {
+            UiActivity.shared.note("dialog", opener)
             ComposeDialog(owner, Dialog.ModalityType.MODELESS).apply {
+                name = opener
                 this.title = title
                 icon?.let { setIconImage(it.toAwtImage(density, LayoutDirection.Ltr)) }
                 isResizable = resizable
@@ -83,6 +89,8 @@ fun OwnedDialogWindow(
         CompositionLocalProvider(LocalToolWindowOwner provides window) { content() }
     }
 }
+
+private const val OWNED_DIALOG_CLASS = "org.churchpresenter.sharedui.utils.OwnedDialogWindowKt"
 
 /** Moves and resizes the window when [state] is changed from the code. */
 @Composable
