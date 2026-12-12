@@ -12,6 +12,7 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.draganddrop.dragAndDropSource
+import org.churchpresenter.sharedui.utils.drawDragOutline
 import org.churchpresenter.sharedui.utils.scheduleItemDragData
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.sharedui.composables.SectionOrderTokens
@@ -188,6 +189,7 @@ private fun SongListScope.SongRow(index: Int, song: SongItem) {
     val (rowHover, rowHovered) = rememberRowHover()
     val rowColors = bibleRowColors(isRowSelected, rowHovered)
     val match = searchMatchFor(song)
+    val dragColor = AppTheme.colors.primary
     Box {
     // The row and the search-match line under it are one target: selected, clicked,
     // double-clicked and right-clicked together.
@@ -201,7 +203,9 @@ private fun SongListScope.SongRow(index: Int, song: SongItem) {
             // add to the schedule at all.
             .then(
                 if (onAddToSchedule != null) {
-                    Modifier.dragAndDropSource { _ -> scheduleItemDragData(song.toScheduleItem()) }
+                    Modifier.dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
+                        scheduleItemDragData(song.toScheduleItem())
+                    }
                 } else {
                     Modifier
                 }

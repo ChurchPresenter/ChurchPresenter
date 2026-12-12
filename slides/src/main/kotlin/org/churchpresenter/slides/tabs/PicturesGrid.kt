@@ -2,6 +2,7 @@ package org.churchpresenter.slides.tabs
 
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.SetAsBackgroundItems
+import org.churchpresenter.sharedui.utils.drawDragOutline
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.Image
@@ -142,6 +143,7 @@ private fun PicturesTabScope.PictureThumbnail(
         val isDraggingThis = draggingFile == imageFile
         val isDropTarget = isDragActive && dropTargetIndex == index && !isDraggingThis
 
+        val dragColor = AppTheme.colors.primary
         val borderColor = when {
             isDropTarget -> AppTheme.colors.tertiary
             isSelected -> AppTheme.colors.secondary
@@ -160,7 +162,9 @@ private fun PicturesTabScope.PictureThumbnail(
                 .then(reorderDrag(viewModel, imageFile, drag))
                 // A plain drag carries the picture out as a file, which the schedule takes as one
                 // row; Shift+drag is still the reorder above, which takes the press first.
-                .dragAndDropSource { _ -> if (isDragActive) null else fileDragData(listOf(imageFile)) }
+                .dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
+                    if (isDragActive) null else fileDragData(listOf(imageFile))
+                }
                 .onSecondaryPress { pos ->
                     menuAt = IntOffset(pos.x.roundToInt(), pos.y.roundToInt())
                     menuOpen.value = true
