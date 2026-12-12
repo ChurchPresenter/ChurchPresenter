@@ -1056,7 +1056,11 @@ class SystemSettingsTabTest {
         }
 
         onAllNodesWithText("Clear Remote Uploads").onFirst().performScrollTo().performClick()
-        flushEventQueue()
+        // The delete runs off the event thread and says so on it once done.
+        waitUntil(timeoutMillis = 5_000) {
+            flushEventQueue()
+            told.isNotEmpty()
+        }
 
         assertFalse(uploads.exists(), "confirming removes the whole uploads folder")
         assertEquals("Remote uploads folder cleared successfully.", told.single())

@@ -190,6 +190,28 @@ class LocalLibraryEntriesTest {
         assertNull(bitmap)
     }
 
+    // ── loadStockLibrary ──────────────────────────────────────────────────────────────────────────
+
+    @Test
+    fun `loadStockLibrary holds the downloaded photos and the bundled ones`() = runBlocking {
+        File(tempHome, "photo.jpg").writeBytes(ByteArray(1))
+        File(tempHome, "clip.mp4").writeBytes(ByteArray(1))
+
+        val library = loadStockLibrary(tempHome, StockMediaClient.StockMediaType.PHOTO)
+
+        assertEquals(listOf("photo.jpg"), library.downloaded.map { it.name })
+        assertTrue(REAL_BUNDLED_IMAGE in library.bundled)
+    }
+
+    @Test
+    fun `loadStockLibrary for videos has no bundled entries`() = runBlocking {
+        File(tempHome, "clip.mp4").writeBytes(ByteArray(1))
+
+        val library = loadStockLibrary(tempHome, StockMediaClient.StockMediaType.VIDEO)
+
+        assertEquals(StockLibrary(downloaded = listOf(File(tempHome, "clip.mp4"))), library)
+    }
+
     // ── scanDownloadedFiles ──────────────────────────────────────────────────────────────────────
 
     @Test
