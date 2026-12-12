@@ -4,6 +4,11 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.draganddrop.DragAndDropTransferAction
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.draganddrop.DragAndDropTransferable
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
@@ -50,6 +55,21 @@ fun Transferable.carriesScheduleItem(): Boolean = isDataFlavorSupported(Schedule
 /** The schedule row this drag carries, or null when it carries none. Asked at the drop. */
 fun Transferable.scheduleItemOrNull(): ScheduleItem? =
     takeIf { it.carriesScheduleItem() }?.getTransferData(ScheduleItemFlavor) as? ScheduleItem
+
+/**
+ * The image a drag carries: the dragged element's outline in [color], over a faint fill of it. The
+ * default image is a picture of the whole element, which some graphics drivers took seconds to draw
+ * as the drag began, with the window frozen meanwhile.
+ */
+fun DrawScope.drawDragOutline(color: Color) {
+    val corner = CornerRadius(DRAG_OUTLINE_CORNER.toPx())
+    drawRoundRect(color.copy(alpha = DRAG_OUTLINE_FILL_ALPHA), cornerRadius = corner)
+    drawRoundRect(color, cornerRadius = corner, style = Stroke(DRAG_OUTLINE_WIDTH.toPx()))
+}
+
+private val DRAG_OUTLINE_CORNER = 6.dp
+private val DRAG_OUTLINE_WIDTH = 1.5.dp
+private const val DRAG_OUTLINE_FILL_ALPHA = 0.18f
 
 /** What `dragAndDropSource` hands over for a schedule row, [item]. */
 @OptIn(ExperimentalComposeUiApi::class)
