@@ -207,7 +207,7 @@ fun PlanningCenterImportDialog(
     val targetItem = addSongForItem
     editSong(
         if (targetItem != null) prefill else null,
-        viewModel.defaultSongbookForNewSongs(),
+        viewModel.defaultSongbookForNewSongs,
         {
             addSongForItem = null
             addSongPrefill = null
@@ -397,29 +397,19 @@ internal fun PlanningCenterImportDialogContent(
                 Box(modifier = Modifier.weight(1f))
             }
 
-            var isImporting by remember { mutableStateOf(false) }
-            val planId = viewModel.selectedPlanId
             PcoImportFooter(
-                isImporting = isImporting,
-                canImport = planId != null && canImportSelection(viewModel),
+                isImporting = viewModel.isImporting,
+                canImport = viewModel.canImport,
                 onDismiss = onDismiss,
             ) {
-                if (planId == null) return@PcoImportFooter
                 UsageEvents.record(UsageEvent.PLANNING_CENTER_IMPORT)
-                isImporting = true
-                scope.launch {
-                    importSelection(
-                        viewModel, planId,
-                        PcoImportActions(
-                            onAddSong, onAddLabel, onAddPresentation, onAddPicture, onAddMedia,
-                            onAddAnnouncement, onAddBibleVerse,
-                            headerTextColor = defaultHeaderTextColor,
-                            headerBackgroundColor = defaultHeaderBackgroundColor,
-                        ),
-                    )
-                    isImporting = false
-                    onDismiss()
-                }
+                val actions = PcoImportActions(
+                    onAddSong, onAddLabel, onAddPresentation, onAddPicture, onAddMedia,
+                    onAddAnnouncement, onAddBibleVerse,
+                    headerTextColor = defaultHeaderTextColor,
+                    headerBackgroundColor = defaultHeaderBackgroundColor,
+                )
+                scope.launch { if (viewModel.importSelected(actions)) onDismiss() }
             }
         }
     }

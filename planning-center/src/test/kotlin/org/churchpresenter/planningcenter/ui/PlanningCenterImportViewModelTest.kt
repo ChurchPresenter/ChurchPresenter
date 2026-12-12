@@ -521,12 +521,12 @@ class PlanningCenterImportViewModelTest {
 
     @Test
     fun `new songs default to the configured import songbook`() {
-        assertEquals("Sunday Imports", viewModel(songbook = "Sunday Imports").defaultSongbookForNewSongs())
+        assertEquals("Sunday Imports", viewModel(songbook = "Sunday Imports").defaultSongbookForNewSongs)
     }
 
     @Test
     fun `a blank import songbook falls back to a sensible name`() {
-        assertEquals("Planning Center", viewModel(songbook = "").defaultSongbookForNewSongs())
+        assertEquals("Planning Center", viewModel(songbook = "").defaultSongbookForNewSongs)
     }
 
     @Test
@@ -605,9 +605,10 @@ class PlanningCenterImportViewModelTest {
         awaitUntil("attachments") { vm.attachmentsByItemId["p1"]?.size == 3 }
         vm.toggleItemSelected("x1")
 
-        assertTrue(canImportSelection(vm))
+        assertTrue(vm.canImport)
         val imported = Imported()
-        runBlocking { importSelection(vm, "plan-1", imported.actions()) }
+        assertTrue(runBlocking { vm.importSelected(imported.actions()) })
+        assertFalse(vm.isImporting, "the import is over once it returns")
 
         assertEquals(
             listOf("heading Welcome", "song Hymnal 42 Grace", "announcement Give online", "pictures Lobby Loop 2"),
@@ -621,5 +622,15 @@ class PlanningCenterImportViewModelTest {
         loadItems(vm, listOf(planItem("h1", "Welcome", itemType = "header"), planItem("u1", "Unknown Song")))
         vm.toggleItemSelected("h1")
         assertFalse(canImportSelection(vm), "a deselected heading and a song the library lacks")
+    }
+
+    @Test
+    fun `with no plan open there is nothing to import and an import does nothing`() {
+        val vm = viewModel()
+        val imported = Imported()
+
+        assertFalse(vm.canImport)
+        assertFalse(runBlocking { vm.importSelected(imported.actions()) })
+        assertTrue(imported.rows.isEmpty())
     }
 }
