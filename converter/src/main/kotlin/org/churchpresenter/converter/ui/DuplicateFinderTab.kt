@@ -72,15 +72,7 @@ fun DuplicateFinderTab() {
     val state = remember { DuplicateFinderState(scope) }
     with(state) {
         // When keep folder changes, auto-mark files outside it for deletion
-        LaunchedEffect(keepFolder, filteredGroups) {
-            if (keepFolder != null && filteredGroups.isNotEmpty()) {
-                val autoMarked = DuplicateFinder.resolveDeletes(filteredGroups, keepFolder!!)
-                    .map { it.canonicalPath }.toSet()
-                markedForDelete = autoMarked
-            } else {
-                markedForDelete = emptySet()
-            }
-        }
+        LaunchedEffect(keepFolder, filteredGroups) { autoMark() }
 
         Row(modifier = Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Left panel — controls
@@ -124,6 +116,21 @@ internal class DuplicateFinderState(val scope: CoroutineScope) {
     var filterMaxFiles by mutableStateOf(10)
     var filterCategories by mutableStateOf(setOf("Same song number", "Same title", "Similar lyrics"))
 
+    var homoglyphFiles by mutableStateOf<List<File>?>(null)
+    var homoglyphLog by mutableStateOf<List<String>>(emptyList())
+    var sanitizeFiles by mutableStateOf<List<File>?>(null)
+    var sanitizeLog by mutableStateOf<List<String>>(emptyList())
+
+    /** Canonical path of every scanned song, read once on the IO dispatcher so rows never touch the disk. */
+    private var canonical by mutableStateOf<Map<File, String>>(emptyMap())
+
+    /** Canonical path of [keepFolder], read off the event thread when it is chosen. */
+    var keepPath by mutableStateOf<String?>(null)
+        private set
+
+    /** The canonical path of [file]; scanned songs are looked up, anything else falls back to its absolute path. */
+    fun canonicalPath(file: File): String = canonical[file] ?: file.absolutePath
+
     val filteredGroups by derivedStateOf {
         duplicateGroups.filter { group ->
             group.reason in filterCategories &&
@@ -139,7 +146,7 @@ internal class DuplicateFinderState(val scope: CoroutineScope) {
 
     val filesToDelete by derivedStateOf {
         val allSongFiles = filteredGroups.flatMap { it.songs }.map { it.file }
-        allSongFiles.filter { it.canonicalPath in markedForDelete }
+        allSongFiles.filter { canonicalPath(it) in markedForDelete }
     }
 
     fun startScan() {
@@ -153,12 +160,144 @@ internal class DuplicateFinderState(val scope: CoroutineScope) {
                 val groups = DuplicateFinder.findDuplicates(directory!!, threshold = useThreshold,
                     matchByNumber = useNumber, matchByTitle = useTitle)
                 val folders = songs.map { it.file.parentFile }.distinct().sortedBy { it.absolutePath }
-                Triple(songs.size, groups, folders)
+                val paths = groups.flatMap { it.songs }.associate { it.file to it.file.canonicalPath }
+                ScanResult(songs.size, groups, folders, paths)
             }
-            totalScanned = result.first
-            duplicateGroups = result.second
-            songFolders = result.third
+            totalScanned = result.total
+            canonical = result.canonical
+            duplicateGroups = result.groups
+            songFolders = result.folders
+            homoglyphFiles = null; homoglyphLog = emptyList(); sanitizeFiles = null; sanitizeLog = emptyList()
             scanState = ScanState.DONE
+        }
+    }
+
+    private class ScanResult(
+        val total: Int,
+        val groups: List<DuplicateGroup>,
+        val folders: List<File>,
+        val canonical: Map<File, String>,
+    )
+
+    /** Marks every file outside the keep folder for deletion; the paths are read on the IO dispatcher. */
+    suspend fun autoMark() {
+        val keep = keepFolder
+        val groups = filteredGroups
+        markedForDelete = if (keep != null && groups.isNotEmpty()) {
+            withContext(Dispatchers.IO) {
+                DuplicateFinder.resolveDeletes(groups, keep).map { it.canonicalPath }.toSet()
+            }
+        } else {
+            emptySet()
+        }
+    }
+
+    /** Chooses the folder whose copies are kept, and reads its canonical path off the event thread. */
+    fun chooseKeepFolder(folder: File) {
+        keepFolder = folder
+        keepPath = null
+        deleteLog = emptyList()
+        markedForDelete = emptySet()
+        scope.launch { keepPath = withContext(Dispatchers.IO) { folder.canonicalPath } }
+    }
+
+    /** Looks for homoglyph files first; scans straight away when there are none. */
+    fun scanOrPrompt() {
+        val dir = directory ?: return
+        scanState = ScanState.SCANNING
+        scope.launch {
+            val hFiles = withContext(Dispatchers.IO) { DuplicateFinder.findHomoglyphFiles(dir) }
+            if (hFiles.isNotEmpty()) {
+                scanState = ScanState.IDLE
+                pendingHomoglyphFiles = hFiles
+                showHomoglyphPrompt = true
+            } else {
+                startScan()
+            }
+        }
+    }
+
+    /** Fixes the homoglyphs found before a scan, then scans. */
+    fun fixPendingHomoglyphsAndScan() {
+        showHomoglyphPrompt = false
+        val files = pendingHomoglyphFiles
+        scope.launch {
+            withContext(Dispatchers.IO) { files.forEach { DuplicateFinder.fixHomoglyphs(it) } }
+            startScan()
+        }
+    }
+
+    /** Deletes the files marked for deletion and logs each result. */
+    fun deleteMarkedFiles() {
+        showDeleteConfirm = false
+        val files = filesToDelete
+        scope.launch {
+            deleteLog = withContext(Dispatchers.IO) {
+                files.map { file ->
+                    try { file.delete(); "Deleted: ${file.absolutePath}" }
+                    catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
+                }
+            }
+        }
+    }
+
+    /** Marks all but one song per folder in every shown group. */
+    fun markSameFolderDuplicates() {
+        val groups = filteredGroups
+        scope.launch {
+            val toMark = withContext(Dispatchers.IO) {
+                val marks = mutableSetOf<String>()
+                for (group in groups) {
+                    val byFolder = group.songs.groupBy { it.file.parentFile.canonicalPath }
+                    for ((_, songsInFolder) in byFolder) {
+                        songsInFolder.drop(1).forEach { marks.add(it.file.canonicalPath) }
+                    }
+                }
+                marks
+            }
+            markedForDelete = markedForDelete + toMark
+        }
+    }
+
+    /** Looks for files with Latin/Cyrillic homoglyphs in the chosen folder. */
+    fun findHomoglyphs() {
+        val dir = directory ?: return
+        scope.launch { homoglyphFiles = withContext(Dispatchers.IO) { DuplicateFinder.findHomoglyphFiles(dir) } }
+    }
+
+    /** Fixes the homoglyph files found. */
+    fun fixHomoglyphs() {
+        val files = homoglyphFiles.orEmpty()
+        scope.launch {
+            homoglyphLog = withContext(Dispatchers.IO) {
+                files.map { f ->
+                    try {
+                        val count = DuplicateFinder.fixHomoglyphs(f)
+                        "Fixed $count chars: ${f.name}"
+                    } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
+                }
+            }
+        }
+    }
+
+    /** Looks for files with control characters in the chosen folder. */
+    fun findControlChars() {
+        val dir = directory ?: return
+        scope.launch { sanitizeFiles = withContext(Dispatchers.IO) { TextUtils.findFilesWithControlChars(dir) } }
+    }
+
+    /** Strips control characters from the files found. */
+    fun fixControlChars() {
+        val files = sanitizeFiles.orEmpty()
+        scope.launch {
+            sanitizeLog = withContext(Dispatchers.IO) {
+                files.map { f ->
+                    try {
+                        val changed = TextUtils.sanitizeFile(f)
+                        if (changed) "Fixed: ${f.name}" else "Unchanged: ${f.name}"
+                    } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
+                }
+            }
         }
     }
 }
@@ -256,20 +395,7 @@ private fun DuplicateFinderState.DuplicateScanControls() {
                 text = Strings.scanForDuplicates,
                 icon = rememberVectorPainter(Icons.Default.Search),
                 onClick = {
-                scanState = ScanState.SCANNING
-                // Check for homoglyphs first
-                scope.launch {
-                    val hFiles = withContext(Dispatchers.IO) {
-                        DuplicateFinder.findHomoglyphFiles(directory!!)
-                    }
-                    if (hFiles.isNotEmpty()) {
-                        scanState = ScanState.IDLE
-                        pendingHomoglyphFiles = hFiles
-                        showHomoglyphPrompt = true
-                    } else {
-                        startScan()
-                    }
-                }
+                scanOrPrompt()
             },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = directory != null,
@@ -319,7 +445,7 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
             },
             selectedKey = songFolders.indexOf(keepFolder).takeIf { it >= 0 }?.toString(),
             onSelect = { key ->
-                keepFolder = songFolders[key.toInt()]; deleteLog = emptyList(); markedForDelete = emptySet()
+                chooseKeepFolder(songFolders[key.toInt()])
             },
             placeholder = Strings.keepFolder,
         )
@@ -362,17 +488,11 @@ private fun DuplicateFinderState.DuplicateScanSummary() {
 private fun DuplicateFinderState.DuplicateHomoglyphSection() {
     // Homoglyph fix
     HorizontalDivider()
-    var homoglyphFiles by remember { mutableStateOf<List<File>?>(null) }
-    var homoglyphLog by remember { mutableStateOf<List<String>>(emptyList()) }
     StandardButton(
         text = Strings.findHomoglyphs,
         icon = rememberVectorPainter(Icons.Default.TextFormat),
         onClick = {
-        scope.launch {
-            homoglyphFiles = withContext(Dispatchers.IO) {
-                DuplicateFinder.findHomoglyphFiles(directory!!)
-            }
-        }
+        findHomoglyphs()
     },
         modifier = Modifier.fillMaxWidth(),
         hierarchy = ButtonHierarchy.Secondary,
@@ -399,16 +519,7 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
             text = Strings.fixNFiles(homoglyphFiles!!.size),
             icon = rememberVectorPainter(Icons.Default.Build),
             onClick = {
-            scope.launch {
-                homoglyphLog = withContext(Dispatchers.IO) {
-                    homoglyphFiles!!.map { f ->
-                        try {
-                            val count = DuplicateFinder.fixHomoglyphs(f)
-                            "Fixed $count chars: ${f.name}"
-                        } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
-                    }
-                }
-            }
+            fixHomoglyphs()
         },
             modifier = Modifier.fillMaxWidth(),
         )
@@ -428,17 +539,11 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
 private fun DuplicateFinderState.DuplicateSanitizeSection() {
     // Sanitize control characters
     HorizontalDivider()
-    var sanitizeFiles by remember { mutableStateOf<List<File>?>(null) }
-    var sanitizeLog by remember { mutableStateOf<List<String>>(emptyList()) }
     StandardButton(
         text = Strings.findControlChars,
         icon = rememberVectorPainter(Icons.Default.CleaningServices),
         onClick = {
-        scope.launch {
-            sanitizeFiles = withContext(Dispatchers.IO) {
-                TextUtils.findFilesWithControlChars(directory!!)
-            }
-        }
+        findControlChars()
     },
         modifier = Modifier.fillMaxWidth(),
         hierarchy = ButtonHierarchy.Secondary,
@@ -465,16 +570,7 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
             text = Strings.fixNFiles(sanitizeFiles!!.size),
             icon = rememberVectorPainter(Icons.Default.Build),
             onClick = {
-            scope.launch {
-                sanitizeLog = withContext(Dispatchers.IO) {
-                    sanitizeFiles!!.map { f ->
-                        try {
-                            val changed = TextUtils.sanitizeFile(f)
-                            if (changed) "Fixed: ${f.name}" else "Unchanged: ${f.name}"
-                        } catch (e: Exception) { "ERROR: ${f.name} - ${e.message}" }
-                    }
-                }
-            }
+            fixControlChars()
         },
             modifier = Modifier.fillMaxWidth(),
         )

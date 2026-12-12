@@ -56,6 +56,7 @@ import org.churchpresenter.strings.generated.resources.stock_library_title_video
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.CoroutineContext
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.media.data.StockMediaClient
@@ -73,6 +74,9 @@ private const val THUMB_ASPECT_H = 3f
 private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "bmp")
 private val VIDEO_EXTENSIONS = setOf("mp4", "mov", "avi", "mkv", "webm")
 private const val BUNDLED_BACKGROUNDS_PATH = "files/backgrounds"
+
+/** The stock library's folder under the user's home, where downloads and picked bundled files land. */
+internal const val STOCK_LIBRARY_DIR = ".churchpresenter/stock-backgrounds"
 
 /** Tags the decoded thumbnail [Image] so tests can wait for the async load to finish. */
 internal const val LIBRARY_THUMBNAIL_IMAGE_TAG = "library_thumbnail_image"
@@ -128,6 +132,24 @@ internal suspend fun loadBundledFileNames(mediaType: StockMediaClient.StockMedia
     }
 }
 
+/** What the stock library holds for one media type: the downloaded files and the bundled names. */
+internal data class StockLibrary(
+    val downloaded: List<File> = emptyList(),
+    val bundled: List<String> = emptyList(),
+)
+
+/**
+ * Lists [storageDir] and reads the bundled index for [mediaType] on [context], off the UI thread:
+ * the folder may be large, and the index is read out of the app's jar.
+ */
+internal suspend fun loadStockLibrary(
+    storageDir: File,
+    mediaType: StockMediaClient.StockMediaType,
+    context: CoroutineContext = Dispatchers.IO,
+): StockLibrary = withContext(context) {
+    StockLibrary(scanDownloadedFiles(storageDir, mediaType), loadBundledFileNames(mediaType))
+}
+
 /** Copies a bundled background out of app resources into the stock library folder the first time it's picked. */
 internal suspend fun materializeBundledEntry(fileName: String): File = withContext(Dispatchers.IO) {
     val dir = File(System.getProperty("user.home"), ".churchpresenter/stock-backgrounds")
@@ -155,14 +177,10 @@ fun LocalLibraryDialog(
         Res.string.stock_library_title_videos
     }
 
-    val allFiles = remember(mediaType) {
-        val dir = File(System.getProperty("user.home"), ".churchpresenter/stock-backgrounds")
-        scanDownloadedFiles(dir, mediaType)
-    }
-
-    var bundledFileNames by remember(mediaType) { mutableStateOf<List<String>>(emptyList()) }
+    // Listed and read off the UI thread; the grid starts empty and fills in.
+    var library by remember(mediaType) { mutableStateOf(StockLibrary()) }
     LaunchedEffect(mediaType) {
-        bundledFileNames = loadBundledFileNames(mediaType)
+        library = loadStockLibrary(File(System.getProperty("user.home"), STOCK_LIBRARY_DIR), mediaType)
     }
 
     val mainWindowState = LocalMainWindowState.current
@@ -177,8 +195,8 @@ fun LocalLibraryDialog(
         ProvideUiScale {
             LocalLibraryDialogContent(
                 mediaType = mediaType,
-                downloadedFiles = allFiles,
-                bundledFileNames = bundledFileNames,
+                downloadedFiles = library.downloaded,
+                bundledFileNames = library.bundled,
                 onDismiss = onDismiss,
                 onMediaSelected = onMediaSelected,
             )

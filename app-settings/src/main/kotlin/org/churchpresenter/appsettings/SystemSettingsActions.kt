@@ -1,6 +1,9 @@
 package org.churchpresenter.appsettings
 
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.churchpresenter.sharedui.filechooser.FileChooser
@@ -10,6 +13,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.settings.SettingsManager
 import java.awt.Window
+import java.io.File
 import java.nio.file.Path
 import javax.swing.JOptionPane
 import javax.swing.SwingUtilities
@@ -62,6 +66,9 @@ internal interface SettingsActionUi {
     /** Runs [block] on the UI thread, later. */
     fun onUiThread(block: () -> Unit)
 
+    /** Runs [block] off the UI thread: the file work an action does once the operator has answered. */
+    fun inBackground(block: () -> Unit)
+
     /** Stops [companionServer], relaunches the app and exits this one. */
     fun restart(companionServer: CompanionServer?)
 }
@@ -110,6 +117,12 @@ internal object SwingSettingsActionUi : SettingsActionUi {
 
     override fun onUiThread(block: () -> Unit) = SwingUtilities.invokeLater(block)
 
+    private val background = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    override fun inBackground(block: () -> Unit) {
+        background.launch { block() }
+    }
+
     /**
      * Relaunches the app so the settings just written are the ones it comes back with.
      *
@@ -151,19 +164,22 @@ internal suspend fun exportSettings(
         title = title,
     ) ?: return
     try {
-        // The calendar relay's key and tokens are this church's credentials, not preferences: an export
-        // gets emailed and shared, so they never go into one.
-        val loaded = SettingsManager().loadSettings()
-        val currentSettings = if (withoutSecrets) {
-            loaded.withoutSecrets()
-        } else {
-            loaded.copy(calendarSync = CalendarSyncSettings())
-        }
-        val json = exportJsonFormat.encodeToString(AppSettings.serializer(), currentSettings)
         if (file.extension != "json") {
             file = file.resolveSibling("${file.nameWithoutExtension}.json")
         }
-        file.writeText(json)
+        val target = file
+        // Loading waits for any pending settings write, and the file may be on a network share.
+        withContext(Dispatchers.IO) {
+            // The calendar relay's key and tokens are this church's credentials, not preferences: an
+            // export gets emailed and shared, so they never go into one.
+            val loaded = SettingsManager().loadSettings()
+            val currentSettings = if (withoutSecrets) {
+                loaded.withoutSecrets()
+            } else {
+                loaded.copy(calendarSync = CalendarSyncSettings())
+            }
+            target.writeText(exportJsonFormat.encodeToString(AppSettings.serializer(), currentSettings))
+        }
         ui.showMessage(exportedMsg, title, SettingsMessageKind.INFO)
     } catch (_: Exception) {
         ui.showMessage(failedMsg, title, SettingsMessageKind.ERROR)
@@ -216,13 +232,16 @@ internal fun resetAllSettings(
     ui.onUiThread {
         val confirmed = ui.confirm(confirmMsg, title, SettingsQuestionKind.WARNING)
         if (!confirmed) return@onUiThread
-        val settingsManager = SettingsManager()
         val clearCache = ui.confirm(clearCacheMsg, title, SettingsQuestionKind.QUESTION)
-        if (clearCache) {
-            settingsManager.lottiePresetsDir.deleteRecursively()
+        // The questions are the UI thread's; the delete and the save are not.
+        ui.inBackground {
+            val settingsManager = SettingsManager()
+            if (clearCache) {
+                settingsManager.lottiePresetsDir.deleteRecursively()
+            }
+            settingsManager.saveSettings(AppSettings())
+            ui.restart(companionServer)
         }
-        settingsManager.saveSettings(AppSettings())
-        ui.restart(companionServer)
     }
 }
 
@@ -241,9 +260,11 @@ internal fun clearRemoteUploads(
         // All three trees, not just the pictures one: the button offers to delete "all remotely
         // uploaded files", and decks and media pushed from a phone are written beside them and
         // were never cleaned by anything.
-        val home = java.io.File(System.getProperty("user.home"))
-        REMOTE_UPLOAD_DIRS.forEach { java.io.File(home, ".churchpresenter/$it").deleteRecursively() }
-        ui.showMessage(clearedMsg, title, SettingsMessageKind.INFO)
+        ui.inBackground {
+            val home = File(System.getProperty("user.home"))
+            REMOTE_UPLOAD_DIRS.forEach { File(home, ".churchpresenter/$it").deleteRecursively() }
+            ui.onUiThread { ui.showMessage(clearedMsg, title, SettingsMessageKind.INFO) }
+        }
     }
 }
 

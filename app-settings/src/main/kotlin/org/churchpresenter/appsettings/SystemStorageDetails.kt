@@ -51,6 +51,7 @@ import org.churchpresenter.strings.generated.resources.no_files_detected
 import org.churchpresenter.strings.generated.resources.scanning_directory
 import org.churchpresenter.strings.generated.resources.song_folder_with_count
 import kotlinx.coroutines.Dispatchers
+import org.churchpresenter.sharedui.utils.rememberFileExists
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.ScanningRow
@@ -215,12 +216,14 @@ internal fun BibleStorageDetail(
     }
     var showCatalog by remember(directory) { mutableStateOf(false) }
     var notWritable by remember(directory) { mutableStateOf(false) }
+    // Checked off the event thread: a share that is gone or slow must not hold the settings window.
+    val isFolder = rememberFileExists(directory) == true
     StorageDetail(
         actionStart = actionStart,
         action = {
             // Offered only once a real folder is in place: downloads are written the moment they
             // finish, so there must be no doubt about where they are going.
-            if (java.io.File(directory).isDirectory) {
+            if (isFolder) {
                 DetailAction(
                     stringResource(Res.string.bible_catalog_button),
                     IconRes.drawable.ic_download,

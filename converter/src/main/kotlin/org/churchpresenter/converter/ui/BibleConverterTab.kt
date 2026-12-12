@@ -33,9 +33,6 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleformats.SpbVersePatcher
 import org.churchpresenter.bibleformats.malformedSpbIdCount
 import org.churchpresenter.bibleformats.XmlToSpbConverter
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -52,15 +49,17 @@ fun BibleConverterTab(
     onConverted: (sourceId: String) -> Unit = {},
 ) {
     val pickers = LocalConverterPickers.current
-    var inputFiles by remember { mutableStateOf<List<File>>(emptyList()) }
-    var outputDir by remember { mutableStateOf<File?>(null) }
-    var logMessages by remember { mutableStateOf<List<String>>(emptyList()) }
-    var state by remember { mutableStateOf(ConvertState.SELECT) }
-    var previewItems by remember { mutableStateOf<List<PreviewItem>>(emptyList()) }
     val scope = rememberCoroutineScope()
-    var spbFiles by remember { mutableStateOf<List<File>>(emptyList()) }
-    var fixState by remember { mutableStateOf(ConvertState.SELECT) }
-    var fixLog by remember { mutableStateOf<List<String>>(emptyList()) }
+    val model = remember { ConversionViewModel(scope, BibleXmlJob()) { onConverted(BIBLE_CONVERSION) } }
+    val fixModel = remember { ConversionViewModel(scope, SpbFixJob()) {} }
+    val inputFiles = model.files
+    val outputDir = model.outputDir
+    val state = model.state
+    val previewItems = model.preview.orEmpty()
+    val logMessages = model.log
+    val spbFiles = fixModel.files
+    val fixState = fixModel.state
+    val fixLog = fixModel.log
 
     val scrollState = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize()) {
@@ -78,9 +77,7 @@ fun BibleConverterTab(
                 icon = rememberVectorPainter(Icons.Default.FileOpen),
                 onClick = {
                 val files = pickers.files(Strings.xmlBibleFiles, "xml", multiSelection = true)
-                if (files.isNotEmpty()) {
-                    inputFiles = files; state = ConvertState.SELECT; previewItems = emptyList(); logMessages = emptyList()
-                }
+                model.choose(files, Strings.fileCount(files.size))
             },
             )
             StandardButton(
@@ -90,10 +87,7 @@ fun BibleConverterTab(
                 val dir = pickers.directory()
                 if (dir != null) {
                     // A folder of Bibles can be a whole tree, on a network share: walked off the event thread.
-                    scope.launch {
-                        val files = withContext(Dispatchers.IO) { findXmlFilesRecursive(dir) }
-                        inputFiles = files; state = ConvertState.SELECT; previewItems = emptyList(); logMessages = emptyList()
-                    }
+                    model.chooseFolder(dir, ::findXmlFilesRecursive) { Strings.fileCount(it.size) }
                 }
             },
                 hierarchy = ButtonHierarchy.Secondary,
@@ -108,7 +102,7 @@ fun BibleConverterTab(
             path = outputDir?.absolutePath ?: Strings.sameAsInput,
             chosen = outputDir != null,
             warning = null,
-            onBrowse = { pickers.directory()?.let { outputDir = it } }
+            onBrowse = { pickers.directory()?.let { model.chooseOutputDir(it) } }
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -118,17 +112,7 @@ fun BibleConverterTab(
                         text = Strings.preview,
                         icon = rememberVectorPainter(Icons.Default.Preview),
                         onClick = {
-                        val chosen = inputFiles
-                        val destination = outputDir
-                        state = ConvertState.CONVERTING
-                        scope.launch {
-                            // Every file is parsed as XML, so the preview is built off the event thread.
-                            val items = withContext(Dispatchers.IO) { buildBiblePreview(chosen, destination) }
-                            if (inputFiles == chosen && state == ConvertState.CONVERTING) {
-                                previewItems = items
-                                state = ConvertState.PREVIEW
-                            }
-                        }
+                        model.runPreview()
                     },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
@@ -138,21 +122,7 @@ fun BibleConverterTab(
                         text = Strings.convert,
                         icon = rememberVectorPainter(Icons.Default.Transform),
                         onClick = {
-                        state = ConvertState.CONVERTING
-                        scope.launch {
-                            logMessages = withContext(Dispatchers.IO) {
-                                inputFiles.map { file ->
-                                    try {
-                                        val outDir = outputDir ?: file.parentFile
-                                        val outFile = File(outDir, file.nameWithoutExtension + ".spb")
-                                        XmlToSpbConverter.convert(file, outFile)
-                                        "OK: ${file.name} -> ${outFile.name}"
-                                    } catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
-                                }
-                            }
-                            if (logMessages.anyConverted()) onConverted(BIBLE_CONVERSION)
-                            state = ConvertState.DONE
-                        }
+                        model.runConvert()
                     },
                         enabled = inputFiles.isNotEmpty(),
                     )
@@ -162,26 +132,12 @@ fun BibleConverterTab(
                         text = Strings.convertNFiles(inputFiles.size),
                         icon = rememberVectorPainter(Icons.Default.Transform),
                         onClick = {
-                        state = ConvertState.CONVERTING
-                        scope.launch {
-                            logMessages = withContext(Dispatchers.IO) {
-                                inputFiles.map { file ->
-                                    try {
-                                        val outDir = outputDir ?: file.parentFile
-                                        val outFile = File(outDir, file.nameWithoutExtension + ".spb")
-                                        XmlToSpbConverter.convert(file, outFile)
-                                        "OK: ${file.name} -> ${outFile.name}"
-                                    } catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
-                                }
-                            }
-                            if (logMessages.anyConverted()) onConverted(BIBLE_CONVERSION)
-                            state = ConvertState.DONE
-                        }
+                        model.runConvert()
                     },
                     )
                     StandardButton(
                         text = Strings.back,
-                        onClick = { state = ConvertState.SELECT; previewItems = emptyList() },
+                        onClick = { model.backToSelect() },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
                     )
@@ -197,7 +153,7 @@ fun BibleConverterTab(
                     StandardButton(
                         text = Strings.startOver,
                         onClick = {
-                        state = ConvertState.SELECT; inputFiles = emptyList(); previewItems = emptyList(); logMessages = emptyList()
+                        model.startOver()
                     },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
@@ -228,9 +184,7 @@ fun BibleConverterTab(
                 icon = rememberVectorPainter(Icons.Default.FileOpen),
                 onClick = {
                 val files = pickers.files(Strings.spbBibleFiles, "spb", multiSelection = true)
-                if (files.isNotEmpty()) {
-                    spbFiles = files; fixState = ConvertState.SELECT; fixLog = emptyList()
-                }
+                fixModel.choose(files, Strings.fileCount(files.size))
             },
             )
 
@@ -240,21 +194,7 @@ fun BibleConverterTab(
                         text = Strings.fixVerses,
                         icon = rememberVectorPainter(Icons.Default.Build),
                         onClick = {
-                        fixState = ConvertState.CONVERTING
-                        scope.launch {
-                            fixLog = withContext(Dispatchers.IO) {
-                                spbFiles.map { file ->
-                                    try {
-                                        val count = SpbVersePatcher.applyPatches(file)
-                                        val left = malformedSpbIdCount(file)
-                                        val rest = if (left > 0) " \u2014 ${Strings.fixStillDamaged(left)}" else ""
-                                        if (count > 0) "OK: ${file.name} \u2014 $count verse(s) patched$rest"
-                                        else "OK: ${file.name} \u2014 no patches needed$rest"
-                                    } catch (e: Exception) { "ERROR: ${file.name} \u2014 ${e.message}" }
-                                }
-                            }
-                            fixState = ConvertState.DONE
-                        }
+                        fixModel.runConvert()
                     },
                         enabled = spbFiles.isNotEmpty(),
                     )
@@ -270,7 +210,7 @@ fun BibleConverterTab(
                     StandardButton(
                         text = Strings.startOver,
                         onClick = {
-                        fixState = ConvertState.SELECT; spbFiles = emptyList(); fixLog = emptyList()
+                        fixModel.startOver()
                     },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
@@ -300,5 +240,37 @@ fun BibleConverterTab(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
             adapter = rememberScrollbarAdapter(scrollState)
         )
+    }
+}
+
+/** Zefania XML Bibles to `.spb`, written beside each input unless a folder was chosen. */
+private class BibleXmlJob : ConversionJob<List<PreviewItem>> {
+    override fun preview(files: List<File>, destination: File?) = buildBiblePreview(files, destination)
+
+    override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> = { file ->
+        try {
+            val outFile = File(destination ?: file.parentFile, file.nameWithoutExtension + ".spb")
+            XmlToSpbConverter.convert(file, outFile)
+            listOf("OK: ${file.name} -> ${outFile.name}")
+        } catch (e: Exception) {
+            listOf("ERROR: ${file.name} - ${e.message}")
+        }
+    }
+}
+
+/** Patches damaged verse ids in chosen `.spb` Bibles in place; there is no preview. */
+private class SpbFixJob : ConversionJob<Unit> {
+    override fun preview(files: List<File>, destination: File?) = Unit
+
+    override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> = { file ->
+        try {
+            val count = SpbVersePatcher.applyPatches(file)
+            val left = malformedSpbIdCount(file)
+            val rest = if (left > 0) " \u2014 ${Strings.fixStillDamaged(left)}" else ""
+            if (count > 0) listOf("OK: ${file.name} \u2014 $count verse(s) patched$rest")
+            else listOf("OK: ${file.name} \u2014 no patches needed$rest")
+        } catch (e: Exception) {
+            listOf("ERROR: ${file.name} \u2014 ${e.message}")
+        }
     }
 }
