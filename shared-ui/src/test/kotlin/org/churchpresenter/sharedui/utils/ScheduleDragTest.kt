@@ -1,6 +1,7 @@
 package org.churchpresenter.sharedui.utils
 
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.draganddrop.DragAndDropTransferAction
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
@@ -8,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -24,7 +26,13 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /** What a tab hands the schedule when it is dragged: a row, or files. */
+@OptIn(InternalComposeUiApi::class)
 class ScheduleDragTest {
+
+    // Compose 1.13 builds an ImageBitmap only once its implementation is registered; no window does it here.
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val song = ScheduleItem.SongItem(id = "s1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal")
 
