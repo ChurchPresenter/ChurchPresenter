@@ -12,6 +12,7 @@ import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.doubleClick
 import org.churchpresenter.canvas.SceneViewModel
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
@@ -121,6 +122,28 @@ class ScheduleWiringTest : MainDesktopComposeHarness() {
             actions.presentScene(scene.id)
             waitForIdle()
             assertEquals(scene.id, presenter.activeScene.value?.id)
+        }
+    }
+
+    @Test
+    fun `clicking a lower-third row puts its preset on the output`() {
+        val folder = File(dir, "LowerThirds").apply { mkdirs() }
+        File(folder, "Pastor.json").writeText("{}")
+        val base = settings()
+        val appSettings = base.copy(
+            streamingSettings = base.streamingSettings.copy(lowerThirdFolder = folder.absolutePath),
+        )
+        val presenter = PresenterManager()
+        root(appSettings, presenterManager = presenter) { actions ->
+            val row = ScheduleItem.LowerThirdItem(
+                id = "l", presetId = "p", presetLabel = "Pastor", pauseAtFrame = false, pauseDurationMs = 0,
+            )
+            actions.addRow(row, null)
+            waitForIdle()
+            onAllNodes(hasText("Pastor", substring = true) and hasAnyAncestor(hasTestTag(SCHEDULE_ROW_CARD_TAG)))[0]
+                .performMouseInput { doubleClick(Offset(LABEL_START_PX, centerY)) }
+            waitUntil(timeoutMillis = SETTLE_WAIT_MS) { presenter.currentLowerThirdName.value == "Pastor" }
+            assertEquals("{}", presenter.lottieJsonContent.value)
         }
     }
 
