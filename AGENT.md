@@ -60,11 +60,6 @@ Diagnostics go through `Log.info`/`warn`/`error` (`:diagnostics`), never `printl
 (`bash cleanup_check.sh` counts both). Keep debug logs until the fix is confirmed; ask before removing
 if unsure.
 
-### Commits and pull requests
-Every commit is authored by the person running the work. Do not add a `Co-Authored-By:` trailer for an
-agent or tool, a "Generated with Claude Code" line, or any bot byline, in commit messages, merge
-commits, PR bodies or PR descriptions.
-
 ### Wait for UI approval before writing tests
 On a change that touches the UI, stop when it compiles and the existing suites pass, show what it
 looks like, and wait. Write no new unit or screenshot tests and run no `recordRoborazziJvm` until the
