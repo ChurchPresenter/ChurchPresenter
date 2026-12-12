@@ -498,6 +498,9 @@ class CompanionServer(
      */
     @Volatile var devMode: Boolean = false
 
+    /** The web planner's settings and state, set by the app -- see [WebPlanner]. */
+    val planner = WebPlanner()
+
     /** Whether the read-only schedule page answers; the app's setting. */
     @Volatile var scheduleViewEnabled: Boolean = false
 
@@ -769,6 +772,7 @@ class CompanionServer(
                 browserSourceTransposeRoutes(this@CompanionServer)
                 qaRoutes(this@CompanionServer, json, scope)
                 scheduleViewRoutes(this@CompanionServer, json)
+                plannerRoutes(this@CompanionServer)
                 signageRoutes(this@CompanionServer)
                 drawingRoutes(this@CompanionServer, scope)
             }

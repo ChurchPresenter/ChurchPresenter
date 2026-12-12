@@ -94,6 +94,16 @@ class Resolver(
         return ResolvedService(service, unresolved, dropped)
     }
 
+    /**
+     * A row a planner is adding, rebuilt against this desktop's library and presets: null for a
+     * [RemoteRow.Ref] (a row only ever moves, it is never added as one) or a bad id. The web planner
+     * sends rows this way, so a browser's JSON is never read straight into a [ScheduleItem].
+     */
+    fun resolveNewRow(row: RemoteRow): ScheduleItem? {
+        if (row is RemoteRow.Ref || !Sanitize.isId(row.id)) return null
+        return resolveRow(row, emptyMap(), LinkedHashMap())
+    }
+
     private fun resolveRow(
         row: RemoteRow,
         localRows: Map<String, ScheduleItem>,
@@ -176,15 +186,6 @@ class Resolver(
         return ScheduleItem.MinistryItem(id = row.id, title = title)
     }
 
-    private fun cleanTiming(timing: RowTiming): RowTiming = RowTiming(
-        startAt = timing.startAt.takeIf { it.isEmpty() || Sanitize.storedTime(it) != null }.orEmpty(),
-        followsPrevious = timing.followsPrevious && timing.startAt.isEmpty(),
-        runSeconds = timing.runSeconds?.coerceIn(0, WireLimits.MAX_PLANNED_SECONDS),
-        repeats = timing.repeats.coerceIn(0, WireLimits.MAX_REPEATS),
-        atEnd = timing.atEnd.takeIf { it in ROW_ENDS } ?: RowEnd.HOLD,
-        leadSeconds = timing.leadSeconds.coerceIn(0, WireLimits.MAX_PLANNED_SECONDS),
-    )
-
     /** An instant as the file stores it, or empty. */
     /** A sealed edit time as this machine stores it: parsed, and never later than now. */
     fun editedAt(text: String): String = try {
@@ -197,6 +198,16 @@ class Resolver(
     private fun titleWithoutNumber(title: String): String = title.substringAfter(" - ", title)
 
     companion object {
+        /** A row's timing as sent from a phone or a browser: a bad time dropped, every number capped. */
+        fun cleanTiming(timing: RowTiming): RowTiming = RowTiming(
+            startAt = timing.startAt.takeIf { it.isEmpty() || Sanitize.storedTime(it) != null }.orEmpty(),
+            followsPrevious = timing.followsPrevious && timing.startAt.isEmpty(),
+            runSeconds = timing.runSeconds?.coerceIn(0, WireLimits.MAX_PLANNED_SECONDS),
+            repeats = timing.repeats.coerceIn(0, WireLimits.MAX_REPEATS),
+            atEnd = timing.atEnd.takeIf { it in ROW_ENDS } ?: RowEnd.HOLD,
+            leadSeconds = timing.leadSeconds.coerceIn(0, WireLimits.MAX_PLANNED_SECONDS),
+        )
+
         private val ROW_ENDS = setOf(RowEnd.HOLD, RowEnd.NEXT, RowEnd.BLANK)
         const val UNRESOLVED_SONG = "song"
         const val UNRESOLVED_REFERENCE = "reference"

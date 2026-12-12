@@ -68,6 +68,12 @@ It takes `:core-models`, `:settings`, `:shared-ui` (its usage events and text he
 - **Compare a key or password with `MessageDigest.isEqual`**, never `==`/`!=`.
 - **The schedule view page is open without a key.** `ScheduleViewRow` is its own list of fields:
   never send it a `ScheduleItem` or its DTO, a path or an address, and keep it off the tunnel.
+- **The web planner stays off the tunnel.** `/planner` and `/api/planner/` answer `404` to a request
+  carrying `CF-Connecting-IP`, like the schedule view. A browser's rows arrive as `RemoteRow` and are
+  rebuilt by `Resolver.resolveNewRow`; its edits are the window's own (`:calendar-core`'s
+  `ServiceEdits.kt`, `RowEdits.kt`, `SectionEdits.kt`), applied by `PlannerCalendar` under one lock.
+  Never write `calendar.json` from a route any other way: the window and the relay sync see the file
+  change and merge it by service.
 - **A new route or WebSocket event ships documented.** `ApiDocumentedTest` reads every route from the
   running server's routing tree, and every `Constants.WS_EVENT_*`/`WS_CMD_*` value, and fails on any
   missing from `COMPANION_API.md` — a route as `` `METHOD /path` `` (`` `WS /path` `` for a socket),

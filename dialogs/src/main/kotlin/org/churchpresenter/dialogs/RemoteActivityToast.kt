@@ -57,11 +57,13 @@ import org.churchpresenter.strings.generated.resources.remote_activity_presentat
 import org.churchpresenter.strings.generated.resources.remote_activity_qa_admin_connect_detail
 import org.churchpresenter.strings.generated.resources.remote_activity_qa_admin_connect
 import org.churchpresenter.strings.generated.resources.remote_activity_musician_connect
+import org.churchpresenter.strings.generated.resources.remote_activity_planner_connect
 import org.churchpresenter.strings.generated.resources.instance_link_follower_badge
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Cast
+import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.CancelPresentation
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PhoneAndroid
@@ -248,6 +250,7 @@ internal fun remoteEventIcon(type: RemoteEventType): ImageVector = when (type) {
     RemoteEventType.CALENDAR_ENROLL,
     RemoteEventType.QA_ADMIN_CONNECT,
     RemoteEventType.MUSICIAN_CONNECT -> Icons.Filled.PhoneAndroid
+    RemoteEventType.PLANNER_CONNECT -> Icons.Filled.Computer
     RemoteEventType.PRESENT -> Icons.Filled.PlayArrow
     RemoteEventType.UPLOAD -> Icons.Filled.Upload
     RemoteEventType.CLEAR -> Icons.Filled.CancelPresentation
@@ -284,6 +287,7 @@ private fun remoteActionLabel(type: RemoteEventType): String = when (type) {
     RemoteEventType.CALENDAR_ENROLL -> stringResource(Res.string.remote_activity_calendar_enroll)
     RemoteEventType.QA_ADMIN_CONNECT -> stringResource(Res.string.remote_activity_qa_admin_connect)
     RemoteEventType.MUSICIAN_CONNECT -> stringResource(Res.string.remote_activity_musician_connect)
+    RemoteEventType.PLANNER_CONNECT -> stringResource(Res.string.remote_activity_planner_connect)
 }
 
 /** Block the client for the session, dismiss this toast, and dismiss all of them when more wait. */

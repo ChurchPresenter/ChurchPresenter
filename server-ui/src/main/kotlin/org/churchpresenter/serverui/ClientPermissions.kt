@@ -25,6 +25,8 @@ import org.churchpresenter.strings.generated.resources.device_permission_go_live
 import org.churchpresenter.strings.generated.resources.device_permission_go_live_desc
 import org.churchpresenter.strings.generated.resources.device_permission_remove_from_schedule
 import org.churchpresenter.strings.generated.resources.device_permission_remove_from_schedule_desc
+import org.churchpresenter.strings.generated.resources.device_permission_plan_calendar
+import org.churchpresenter.strings.generated.resources.device_permission_plan_calendar_desc
 import org.churchpresenter.strings.generated.resources.device_permission_show_toasts
 import org.churchpresenter.strings.generated.resources.device_permission_show_toasts_desc
 import org.churchpresenter.strings.generated.resources.device_permission_upload_files
@@ -117,6 +119,8 @@ private fun permissionText(permission: DevicePermission): Pair<StringResource, S
     DevicePermission.GO_LIVE -> Res.string.device_permission_go_live to Res.string.device_permission_go_live_desc
     DevicePermission.UPLOAD_FILES ->
         Res.string.device_permission_upload_files to Res.string.device_permission_upload_files_desc
+    DevicePermission.PLAN_CALENDAR ->
+        Res.string.device_permission_plan_calendar to Res.string.device_permission_plan_calendar_desc
     DevicePermission.SHOW_TOASTS ->
         Res.string.device_permission_show_toasts to Res.string.device_permission_show_toasts_desc
 }

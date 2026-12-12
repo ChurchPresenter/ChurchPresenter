@@ -37,4 +37,7 @@ enum class RemoteEventType {
 
     /** A tablet opening a Browser Source output's musician view, to transpose its chords. */
     MUSICIAN_CONNECT,
+
+    /** A browser opening the web planner, to plan Calendar services. */
+    PLANNER_CONNECT,
 }

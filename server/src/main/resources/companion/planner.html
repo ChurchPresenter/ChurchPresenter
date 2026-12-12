@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Planner</title>
+<style>
+  :root { --bg:#f3f4f6; --card:#ffffff; --text:#1c1f24; --dim:#6b717b; --line:#dcdfe4; --accent:#3b6fd8;
+          --accent-text:#ffffff; --hover:#eef1f6; --warn:#b26a00; --bad:#c62828; --sel:#e3ebfb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#131417; --card:#1e2025; --text:#e8e9ec; --dim:#9aa0aa; --line:#34373e; --accent:#6d9bf5;
+            --accent-text:#0d1220; --hover:#262930; --warn:#f0b35a; --bad:#ff7b7b; --sel:#253252; }
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; border:1px solid var(--line); background:var(--card); border-radius:7px; padding:5px 10px; }
+  button:hover { background:var(--hover); }
+  button.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+  button.danger { color:var(--bad); }
+  button.icon { padding:3px 7px; line-height:1; }
+  button:disabled { opacity:.5; cursor:default; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  input, select, textarea { background:var(--card); border:1px solid var(--line); border-radius:7px; padding:5px 8px; }
+  label { display:block; font-size:.75rem; color:var(--dim); margin:8px 0 3px; }
+  label.check { display:flex; gap:6px; align-items:center; color:var(--text); }
+  .dim { color:var(--dim); }
+  .small { font-size:.75rem; }
+  [hidden] { display:none !important; }
+
+  #app { display:grid; grid-template-columns:300px minmax(380px,1fr) minmax(360px,1fr); height:100vh; }
+  .pane { overflow:auto; padding:12px; border-right:1px solid var(--line); }
+  .pane:last-child { border-right:0; }
+  h1 { font-size:1.25rem; margin:0 0 10px; }
+  h2 { font-size:1rem; margin:0; }
+  .row { display:flex; gap:6px; align-items:center; }
+  .grow { flex:1; min-width:0; }
+  .spread { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+
+  /* Month */
+  .month-head { margin-bottom:8px; }
+  .grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+  .wd { font-size:.75rem; color:var(--dim); text-align:center; padding:2px 0; }
+  .day { aspect-ratio:1; border:1px solid transparent; border-radius:7px; background:transparent; padding:2px;
+         display:flex; flex-direction:column; align-items:center; justify-content:flex-start; font-size:.875rem; }
+  .day.out { color:var(--dim); opacity:.55; }
+  .day.today { border-color:var(--accent); }
+  .day.sel { background:var(--sel); }
+  .dots { display:flex; gap:2px; margin-top:auto; margin-bottom:3px; }
+  .dot { width:6px; height:6px; border-radius:50%; }
+  .services { margin-top:14px; }
+  .svc { display:flex; gap:10px; align-items:center; width:100%; text-align:left; margin-bottom:6px; padding:8px 10px; }
+  .svc.sel { background:var(--sel); }
+
+  /* Run of show */
+  .toolbar { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+  ol.rows { list-style:none; margin:0; padding:0; }
+  li.r { display:flex; gap:8px; align-items:center; background:var(--card); border:1px solid var(--line);
+         border-radius:8px; padding:6px 8px; margin-bottom:4px; }
+  li.r.section { font-weight:600; background:transparent; }
+  li.r.cue { border-style:dashed; }
+  li.r.off { opacity:.5; }
+  li.r.sel { outline:2px solid var(--accent); }
+  li.r.drop-before { box-shadow:0 -3px 0 var(--accent); }
+  .clock { width:52px; font-variant-numeric:tabular-nums; font-size:.875rem; text-align:right; }
+  .clock.approx { color:var(--dim); font-style:italic; }
+  .handle { cursor:grab; color:var(--dim); user-select:none; padding:0 2px; }
+  .kindtag { font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:var(--dim); }
+  .len { font-size:.75rem; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .flag { color:var(--warn); font-size:.75rem; }
+  .actions { display:flex; gap:3px; }
+
+  /* Picker */
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:10px; flex-wrap:wrap; }
+  .tab { border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; padding:6px 10px; }
+  .tab[aria-selected="true"] { border-bottom-color:var(--accent); font-weight:600; }
+  .list { margin-top:8px; }
+  .item { display:flex; gap:8px; align-items:center; padding:6px 8px; border-radius:7px; cursor:pointer; }
+  .item:hover { background:var(--hover); }
+  .item.sel { background:var(--sel); }
+  .split { display:grid; grid-template-rows:minmax(160px,40%) 1fr; gap:10px; height:calc(100vh - 110px); }
+  .scroll { overflow:auto; border:1px solid var(--line); border-radius:8px; background:var(--card); padding:4px; }
+  .lyrics { padding:8px 12px; }
+  .lyrics .sec { margin-bottom:12px; }
+  .lyrics .lab { font-size:.75rem; text-transform:uppercase; color:var(--dim); margin-bottom:2px; }
+  .verses p { margin:0; padding:4px 8px; border-radius:6px; cursor:pointer; }
+  .verses p:hover { background:var(--hover); }
+  .verses p.in { background:var(--sel); }
+  .verses sup { color:var(--dim); margin-right:4px; }
+  .chips { display:flex; gap:4px; flex-wrap:wrap; }
+  .chip { border-radius:999px; padding:2px 10px; font-size:.75rem; }
+  .chip[aria-pressed="true"] { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+  .swatch { width:14px; height:14px; border-radius:3px; flex:none; }
+
+  /* Dialogs and messages */
+  dialog { border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); padding:16px 18px;
+           min-width:360px; max-width:520px; }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  dialog .foot { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+  dialog input:not([type=checkbox]), dialog select { width:100%; }
+  #toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--text); color:var(--bg);
+           padding:8px 14px; border-radius:8px; font-size:.875rem; }
+  #banner { background:var(--warn); color:#000; padding:6px 12px; font-size:.875rem; }
+  #connect { max-width:420px; margin:12vh auto; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; }
+  #connect input { width:100%; }
+</style>
+</head>
+<body>
+<div id="banner" role="status" hidden></div>
+
+<section id="connect" hidden>
+  <h1 data-t="title"></h1>
+  <p class="dim" data-t="connect_intro"></p>
+  <label for="c-name" data-t="connect_name"></label>
+  <input id="c-name" autocomplete="off">
+  <div id="c-key-box" hidden>
+    <label for="c-key" data-t="api_key"></label>
+    <input id="c-key" type="password" autocomplete="off">
+  </div>
+  <p id="c-msg" role="status" class="small"></p>
+  <div class="row" style="justify-content:flex-end"><button id="c-go" class="primary" data-t="connect"></button></div>
+</section>
+
+<div id="app" hidden>
+  <!-- Calendar -->
+  <section class="pane" aria-labelledby="month-title">
+    <h1 data-t="title"></h1>
+    <div class="spread month-head">
+      <button class="icon" id="prev" data-t-label="previous_month"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+      <h2 id="month-title"></h2>
+      <button class="icon" id="next" data-t-label="next_month"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+    </div>
+    <div class="grid" id="weekdays"></div>
+    <div class="grid" id="days"></div>
+    <div class="row" style="margin-top:8px"><button id="today" data-t="today"></button><span class="grow"></span>
+      <button id="new-service" class="primary" data-t="new_service"></button></div>
+    <div class="services">
+      <h2 id="day-title"></h2>
+      <p id="no-services" class="dim" data-t="no_services" hidden></p>
+      <div id="service-list" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- Run of show -->
+  <section class="pane" aria-labelledby="svc-title">
+    <div id="svc-empty" class="dim" data-t="open_service_first"></div>
+    <div id="svc" hidden>
+      <div class="spread">
+        <div class="grow"><h1 id="svc-title" style="margin:0"></h1><div id="svc-sub" class="dim small"></div></div>
+      </div>
+      <div class="toolbar" id="svc-tools">
+        <button id="b-edit" data-t="edit_service"></button>
+        <button id="b-copy" data-t="copy_service"></button>
+        <button id="b-template" data-t="save_template"></button>
+        <button id="b-layout" data-t="lay_out_times"></button>
+        <label class="check" style="margin:0 4px"><input type="checkbox" id="b-armed"><span data-t="cues_armed"></span></label>
+        <span class="grow"></span>
+        <button id="b-delete" class="danger" data-t="delete_service"></button>
+      </div>
+      <p id="view-only" class="small dim" data-t="view_only" hidden></p>
+      <p id="rows-empty" class="dim" data-t="empty_service" hidden></p>
+      <ol class="rows" id="rows"></ol>
+    </div>
+  </section>
+
+  <!-- Picker -->
+  <section class="pane">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="pick-songs" hidden>
+      <div class="row"><input id="song-q" class="grow" type="search"><select id="song-book"></select></div>
+      <div class="split" style="margin-top:8px">
+        <div class="scroll" id="song-list"></div>
+        <div class="scroll"><div id="song-view" class="lyrics dim" data-t="pick_song"></div></div>
+      </div>
+    </div>
+    <div id="pick-bible" hidden>
+      <p id="no-bibles" class="dim" data-t="no_bibles" hidden></p>
+      <div id="bible-tools">
+        <div class="row">
+          <select id="bible-tr" class="grow" data-t-label="translation"></select>
+          <select id="bible-book" class="grow" data-t-label="book"></select>
+          <select id="bible-ch" data-t-label="chapter"></select>
+        </div>
+        <div class="spread" style="margin-top:6px"><span id="bible-sel" class="small dim" data-t="pick_verses"></span>
+          <button id="bible-add" class="primary" data-t="add" disabled></button></div>
+      </div>
+      <div class="scroll verses" id="verses" style="margin-top:6px; height:calc(100vh - 250px)"></div>
+      <label for="ref" data-t="reference"></label>
+      <div class="row"><input id="ref" class="grow"><button id="ref-add" data-t="add_reference"></button></div>
+    </div>
+    <div id="pick-presets" hidden>
+      <div class="chips" id="preset-kinds"></div>
+      <div class="list" id="preset-list"></div>
+      <p id="no-presets" class="dim" data-t="no_presets" hidden></p>
+    </div>
+    <div id="pick-sections" hidden>
+      <div class="list" id="section-list"></div>
+      <label for="sec-name" data-t="section_new"></label>
+      <div class="row"><input id="sec-name" class="grow"><input id="sec-color" type="color" value="#5b9df5" data-t-label="section_color">
+        <button id="sec-add" data-t="add"></button></div>
+    </div>
+    <div id="pick-ministry" hidden>
+      <label for="min-title" data-t="ministry_title"></label><input id="min-title" style="width:100%">
+      <label for="min-detail" data-t="ministry_detail"></label><textarea id="min-detail" rows="3" style="width:100%"></textarea>
+      <div class="row" style="justify-content:flex-end; margin-top:8px"><button id="min-add" class="primary" data-t="add"></button></div>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlg-form"><h2 id="dlg-title"></h2><div id="dlg-body"></div>
+  <div class="foot"><button value="cancel" formnovalidate id="dlg-cancel"></button><button value="ok" class="primary" id="dlg-ok"></button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids) if (kid != null) e.append(kid);
+  return e;
+};
+
+// ── Words ────────────────────────────────────────────────────────────────
+let S = {};
+const t = (key, ...args) => {
+  let s = S['planner_' + key] || key;
+  args.forEach((a, i) => { s = s.replace('%' + (i + 1) + '$s', a).replace('%' + (i + 1) + '$d', a); });
+  return s;
+};
+function applyWords(root = document) {
+  root.querySelectorAll('[data-t]').forEach(n => { n.textContent = t(n.dataset.t); });
+  root.querySelectorAll('[data-t-label]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.tLabel)); n.title = t(n.dataset.tLabel); });
+  document.title = t('title');
+}
+
+// ── Device and requests ──────────────────────────────────────────────────
+const store = window.localStorage;
+function deviceId() {
+  let id = store.getItem('cp.planner.device');
+  if (!id) {
+    const bytes = new Uint8Array(20);
+    crypto.getRandomValues(bytes);
+    id = 'web-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    store.setItem('cp.planner.device', id);
+  }
+  return id;
+}
+class ApiError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
+async function api(path, body) {
+  const headers = { 'X-Device-Id': deviceId() };
+  const key = store.getItem('cp.planner.key');
+  if (key) headers['X-Api-Key'] = key;
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  let res;
+  try {
+    res = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
+  } catch (e) { throw new ApiError(0, 'offline'); }
+  const text = await res.text();
+  if (!res.ok) {
+    let code = '';
+    try { code = JSON.parse(text).error || ''; } catch (e) { code = res.status === 401 ? 'api_key' : ''; }
+    throw new ApiError(res.status, code);
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+// ── State ────────────────────────────────────────────────────────────────
+const S0 = { month: null, selDate: null, selService: null, selRow: null, cal: null, canEdit: false, tab: 'songs' };
+const st = Object.assign({}, S0);
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const newId = () => { const b = new Uint8Array(16); crypto.getRandomValues(b); return Array.from(b, x => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-'); };
+const lang = navigator.language || 'en';
+const weekStart = (() => { try { const w = new Intl.Locale(lang).weekInfo || new Intl.Locale(lang).getWeekInfo?.(); if (w) return w.firstDay % 7; } catch (e) {} return /-(US|CA|BR|JP|IL|PH|MX)$/i.test(lang) ? 0 : 1; })();
+function clockText(hhmm) {
+  if (!hhmm) return '';
+  if (st.cal && st.cal.use24HourClock) return hhmm;
+  const [h, m] = hhmm.split(':').map(Number);
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+}
+function durText(sec) { if (sec == null) return ''; const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + pad(s); }
+function parseDur(text) {
+  const v = text.trim(); if (!v) return null;
+  const m = /^(\d+)(?::(\d{1,2}))?$/.exec(v); if (!m) return undefined;
+  return Number(m[1]) * 60 + Number(m[2] || 0);
+}
+const kindColor = { sunday: '#5B9DF5', midweek: '#C9A2F0', special: '#E8A33D' };
+function service() { return st.cal && st.cal.services.find(s => s.id === st.selService) || null; }
+
+let toastTimer = 0;
+function toast(msg) { const n = $('toast'); n.textContent = msg; n.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { n.hidden = true; }, 3500); }
+function banner(msg) { const n = $('banner'); n.textContent = msg || ''; n.hidden = !msg; }
+
+// ── Connecting ───────────────────────────────────────────────────────────
+async function connect() {
+  const name = $('c-name').value.trim() || t('connect_name_hint');
+  store.setItem('cp.planner.name', name);
+  const key = $('c-key').value.trim();
+  if (key) store.setItem('cp.planner.key', key);
+  $('c-go').disabled = true;
+  $('c-msg').textContent = t('waiting');
+  try {
+    await api('/api/planner/connect', { deviceName: name });
+    $('connect').hidden = true; $('app').hidden = false;
+    await start();
+  } catch (e) { showConnect(e); } finally { $('c-go').disabled = false; }
+}
+function showConnect(e) {
+  $('connect').hidden = false; $('app').hidden = true;
+  $('c-name').value = store.getItem('cp.planner.name') || '';
+  $('c-name').placeholder = t('connect_name_hint');
+  $('c-key').placeholder = t('api_key_hint');
+  const msg = !e ? '' : e.code === 'api_key' ? t('api_key_wrong')
+    : e.code === 'connection_denied' ? t('denied') : e.code === 'connect_pending' ? t('busy')
+    : e.code === 'blocked' ? t('blocked') : e.status === 0 ? t('offline') : t('failed');
+  if (e && e.code === 'api_key') { $('c-key-box').hidden = false; store.removeItem('cp.planner.key'); }
+  $('c-msg').textContent = msg;
+}
+function handleError(e) {
+  if (e.status === 401 || e.code === 'blocked') { stopPolling(); showConnect(e); return; }
+  if (e.status === 409) { toast(t('stale')); refresh(); return; }
+  if (e.status === 0) { banner(t('offline')); return; }
+  toast(t('failed'));
+}
+
+// ── Calendar ─────────────────────────────────────────────────────────────
+let pollTimer = 0;
+function stopPolling() { clearInterval(pollTimer); pollTimer = 0; }
+async function start() {
+  const today = new Date();
+  st.month = new Date(today.getFullYear(), today.getMonth(), 1);
+  st.selDate = iso(today);
+  buildTabs();
+  await refresh();
+  stopPolling();
+  pollTimer = setInterval(() => { if (!$('dlg').open && !dragging) refresh(); }, 5000);
+  selectTab(st.tab);
+}
+async function refresh() {
+  const first = new Date(st.month); first.setDate(first.getDate() - 7);
+  const last = new Date(st.month.getFullYear(), st.month.getMonth() + 1, 7);
+  try {
+    st.cal = await api('/api/planner/calendar?from=' + iso(first) + '&to=' + iso(last));
+    st.canEdit = st.cal.canEdit;
+    banner('');
+    if (st.selService && !service()) st.selService = null;
+    render();
+  } catch (e) { handleError(e); }
+}
+function render() { renderMonth(); renderDay(); renderService(); renderSections(); }
+function renderMonth() {
+  $('month-title').textContent = st.month.toLocaleDateString(lang, { month: 'long', year: 'numeric' });
+  const wd = $('weekdays'); wd.textContent = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(2023, 0, 1 + ((weekStart + i) % 7)); // 2023-01-01 was a Sunday
+    wd.append(el('div', { class: 'wd', text: d.toLocaleDateString(lang, { weekday: 'short' }) }));
+  }
+  const days = $('days'); days.textContent = '';
+  const start = new Date(st.month); start.setDate(1 - ((st.month.getDay() - weekStart + 7) % 7));
+  const todayIso = iso(new Date());
+  const byDate = {};
+  for (const s of st.cal.services) (byDate[s.date] = byDate[s.date] || []).push(s);
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = iso(d);
+    const dots = el('div', { class: 'dots' }, ...(byDate[key] || []).slice(0, 4).map(s => { const x = el('span', { class: 'dot' }); x.style.background = kindColor[s.kind] || kindColor.sunday; return x; }));
+    const cls = ['day', d.getMonth() !== st.month.getMonth() && 'out', key === todayIso && 'today', key === st.selDate && 'sel'].filter(Boolean).join(' ');
+    days.append(el('button', { class: cls, 'aria-pressed': String(key === st.selDate), 'aria-label': d.toLocaleDateString(lang, { dateStyle: 'full' }), onclick: () => selectDate(key) }, el('span', { text: String(d.getDate()) }), dots));
+  }
+}
+function selectDate(key) {
+  st.selDate = key;
+  const d = parseIso(key);
+  if (d.getMonth() !== st.month.getMonth() || d.getFullYear() !== st.month.getFullYear()) { st.month = new Date(d.getFullYear(), d.getMonth(), 1); refresh(); }
+  const onDay = st.cal.services.filter(s => s.date === key);
+  st.selService = onDay.length ? onDay[0].id : null; st.selRow = null;
+  render();
+}
+function renderDay() {
+  $('day-title').textContent = parseIso(st.selDate).toLocaleDateString(lang, { dateStyle: 'full' });
+  const list = $('service-list'); list.textContent = '';
+  const onDay = st.cal.services.filter(s => s.date === st.selDate);
+  $('no-services').hidden = onDay.length > 0;
+  for (const s of onDay) {
+    const dot = el('span', { class: 'dot' }); dot.style.background = kindColor[s.kind] || kindColor.sunday;
+    list.append(el('button', { class: 'svc' + (s.id === st.selService ? ' sel' : ''), 'aria-pressed': String(s.id === st.selService), onclick: () => { st.selService = s.id; st.selRow = null; render(); } },
+      dot, el('div', {}, el('div', { text: s.name, style: 'font-weight:600' }), el('div', { class: 'small dim', text: clockText(s.startTime) + ' · ' + t('kind_' + s.kind) }))));
+  }
+  $('new-service').disabled = !st.canEdit;
+}
+
+// ── Run of show ──────────────────────────────────────────────────────────
+let dragging = false;
+function renderService() {
+  const s = service();
+  $('svc').hidden = !s; $('svc-empty').hidden = !!s;
+  if (!s) return;
+  $('svc-title').textContent = s.name;
+  $('svc-sub').textContent = parseIso(s.date).toLocaleDateString(lang, { dateStyle: 'medium' }) + ' · ' + clockText(s.startTime) +
+    (s.plannedTotalSeconds ? ' · ' + t('planned_total', durText(s.plannedTotalSeconds)) : '');
+  $('b-armed').checked = s.armed;
+  $('svc-tools').querySelectorAll('button, input').forEach(b => { b.disabled = !st.canEdit; });
+  $('view-only').hidden = st.canEdit;
+  $('rows-empty').hidden = s.rows.length > 0;
+  const ol = $('rows'); ol.textContent = '';
+  s.rows.forEach((r, i) => ol.append(rowItem(s, r, i)));
+}
+function rowItem(s, r, i) {
+  const classes = ['r', r.kind === 'section' && 'section', r.kind === 'cue' && 'cue', !r.enabled && 'off', r.id === st.selRow && 'sel'].filter(Boolean).join(' ');
+  const li = el('li', { class: classes, draggable: st.canEdit ? 'true' : null, onclick: (e) => { if (e.target.closest('button,input')) return; st.selRow = st.selRow === r.id ? null : r.id; renderService(); } });
+  const clock = el('span', { class: 'clock' + (r.clockExact ? '' : ' approx'), text: clockText(r.clock) });
+  const swatch = r.kind === 'section' ? el('span', { class: 'swatch' }) : null;
+  if (swatch) swatch.style.background = r.color || 'var(--accent)';
+  const main = el('div', { class: 'grow' },
+    r.kind === 'section' ? null : el('div', { class: 'kindtag', text: kindLabel(r.kind) }),
+    el('div', { text: r.title }),
+    r.subtitle ? el('div', { class: 'small dim', text: r.subtitle }) : null,
+    r.kind === 'cue' ? el('div', { class: 'small dim', text: r.cueAt ? clockText(r.cueAt) : t('cue_offset', (r.cueOffsetMinutes > 0 ? '+' : '') + r.cueOffsetMinutes) }) : null,
+    r.unresolved ? el('div', { class: 'flag', text: t('unresolved') }) : null);
+  const len = el('span', { class: 'len', text: durText(r.plannedSeconds) });
+  const acts = el('div', { class: 'actions' });
+  if (st.canEdit) {
+    if (r.kind === 'cue') {
+      acts.append(el('label', { class: 'check', title: t('cue_enabled') }, el('input', { type: 'checkbox', checked: r.enabled, 'aria-label': t('cue_enabled'), onchange: (e) => edit({ type: 'setCueEnabled', serviceId: s.id, rowId: r.id, enabled: e.target.checked, expect: s.updatedAt }) })));
+    } else if (r.kind !== 'section') {
+      acts.append(iconButton('edit_row', 'M3 17.2V21h3.8l11-11-3.8-3.8zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z', () => editRow(s, r)));
+    }
+    acts.append(iconButton('move_up', 'M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z', () => move(s, i, i - 1), i === 0));
+    acts.append(iconButton('move_down', 'M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z', () => move(s, i, i + 1), i === s.rows.length - 1));
+    acts.append(iconButton('remove_row', 'M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z', () => edit({ type: 'removeRow', serviceId: s.id, rowId: r.id, expect: s.updatedAt })));
+    li.addEventListener('dragstart', (e) => { dragging = true; e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; });
+    li.addEventListener('dragend', () => { dragging = false; });
+    li.addEventListener('dragover', (e) => { e.preventDefault(); li.classList.add('drop-before'); });
+    li.addEventListener('dragleave', () => li.classList.remove('drop-before'));
+    li.addEventListener('drop', (e) => { e.preventDefault(); li.classList.remove('drop-before'); const from = Number(e.dataTransfer.getData('text/plain')); dragging = false; if (from !== i) move(s, from, from < i ? i - 1 : i); });
+  }
+  const handle = st.canEdit ? el('span', { class: 'handle', title: t('drag_to_reorder'), 'aria-hidden': 'true' }, svg('M9 5h2v2H9zm4 0h2v2h-2zM9 11h2v2H9zm4 0h2v2h-2zm-4 6h2v2H9zm4 0h2v2h-2z')) : null;
+  li.append(...[handle, clock, swatch, main, len, acts].filter(Boolean));
+  return li;
+}
+function svg(path) { const ns = 'http://www.w3.org/2000/svg'; const s = document.createElementNS(ns, 'svg'); s.setAttribute('width', '16'); s.setAttribute('height', '16'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(ns, 'path'); p.setAttribute('fill', 'currentColor'); p.setAttribute('d', path); s.append(p); return s; }
+function iconButton(key, path, onclick, disabled) { return el('button', { class: 'icon', type: 'button', 'aria-label': t(key), title: t(key), disabled: !!disabled, onclick }, svg(path)); }
+const kindKeys = { song: 'tab_songs', bible: 'tab_bible', section: 'tab_sections', ministry: 'tab_ministry', pictures: 'kind_pictures', presentation: 'kind_presentation', media: 'kind_media', timer: 'kind_timer', announcement: 'kind_announcement', scene: 'kind_scene', lower_third: 'kind_lower_third' };
+function kindLabel(kind) { return t(kindKeys[kind] || 'kind_other'); }
+function move(s, from, to) { if (to < 0 || to >= s.rows.length) return; edit({ type: 'moveRow', serviceId: s.id, from, to, expect: s.updatedAt }); }
+
+async function edit(body, okMsg) {
+  try {
+    const reply = await api('/api/planner/edit', body);
+    if (okMsg) toast(okMsg);
+    await refresh();
+    return reply;
+  } catch (e) { handleError(e); return null; }
+}
+/** Rows go in after the selected row, or at the end. */
+function insertAt(s) { const i = s.rows.findIndex(r => r.id === st.selRow); return i < 0 ? null : i + 1; }
+async function addRows(rows) {
+  const s = service();
+  if (!s) { toast(t('open_service_first')); return; }
+  if (!st.canEdit) { toast(t('view_only')); return; }
+  const at = insertAt(s);
+  const reply = await edit({ type: 'addRows', serviceId: s.id, rows, at, expect: s.updatedAt }, t('added'));
+  if (reply && at != null) st.selRow = rows[rows.length - 1].id;
+}
+
+// ── Dialogs ──────────────────────────────────────────────────────────────
+function dialog(title, body, okText, onOk) {
+  const d = $('dlg');
+  $('dlg-title').textContent = title;
+  const b = $('dlg-body'); b.textContent = ''; b.append(...body);
+  $('dlg-ok').textContent = okText; $('dlg-cancel').textContent = t('cancel');
+  d.onclose = () => { if (d.returnValue === 'ok') onOk(); };
+  d.returnValue = '';
+  d.showModal();
+}
+function field(key, input) { const id = 'f-' + Math.random().toString(36).slice(2); input.id = id; return [el('label', { for: id, text: t(key) }), input]; }
+function select(options, value) { const s = el('select'); for (const [v, label] of options) s.append(el('option', { value: v, text: label, selected: v === value })); return s; }
+function check(key, checked) { const i = el('input', { type: 'checkbox', checked }); return [el('label', { class: 'check' }, i, el('span', { text: t(key) })), i]; }
+const kinds = () => ['sunday', 'midweek', 'special'].map(k => [k, t('kind_' + k)]);
+const repeats = () => [['', t('repeat_none')], ['weekly', t('repeat_weekly')], ['biweekly', t('repeat_biweekly')], ['monthly', t('repeat_monthly')]];
+
+function newService() {
+  const name = el('input', { value: '' });
+  const date = el('input', { type: 'date', value: st.selDate });
+  const time = el('input', { type: 'time', value: st.cal.defaultStartTime || '10:00' });
+  const kind = select(kinds(), 'sunday');
+  const starts = [['', t('start_blank')]]
+    .concat(st.cal.templates.map(x => [x.id, t('start_template', x.name)]))
+    .concat(st.cal.services.filter(x => x.date < st.selDate).slice(-6).reverse().map(x => [x.id, t('start_copy', x.name + ' · ' + parseIso(x.date).toLocaleDateString(lang, { dateStyle: 'medium' }))]));
+  const from = select(starts, '');
+  from.addEventListener('change', () => { const tpl = st.cal.templates.find(x => x.id === from.value); if (tpl) { if (!name.value) name.value = tpl.name; time.value = tpl.startTime; kind.value = tpl.kind; } });
+  dialog(t('new_service'), [...field('service_name', name), ...field('service_date', date), ...field('service_time', time), ...field('service_kind', kind), ...field('start_from', from)], t('create'), async () => {
+    const reply = await edit({ type: 'addService', name: name.value || t('new_service'), date: date.value, startTime: time.value, kind: kind.value, from: from.value });
+    if (reply && reply.serviceId) { st.selService = reply.serviceId; selectDate(date.value); }
+  });
+  name.focus();
+}
+function editService() {
+  const s = service(); if (!s) return;
+  const name = el('input', { value: s.name });
+  const date = el('input', { type: 'date', value: s.date });
+  const time = el('input', { type: 'time', value: s.startTime });
+  const kind = select(kinds(), s.kind);
+  const series = s.seriesId ? check('whole_series', false) : null;
+  dialog(t('edit_service'), [...field('service_name', name), ...field('service_date', date), ...field('service_time', time), ...field('service_kind', kind), ...(series ? [series[0]] : [])], t('save'), async () => {
+    await edit({ type: 'updateService', serviceId: s.id, name: name.value, date: date.value, startTime: time.value, kind: kind.value, wholeSeries: series ? series[1].checked : false, expect: s.updatedAt });
+    if (date.value !== st.selDate) selectDate(date.value);
+  });
+}
+function deleteService() {
+  const s = service(); if (!s) return;
+  const series = s.seriesId ? check('delete_whole_series', false) : null;
+  dialog(t('delete_service'), [el('p', { text: t('delete_service_confirm', s.name) }), ...(series ? [series[0]] : [])], t('delete'), async () => {
+    await edit({ type: 'deleteService', serviceId: s.id, wholeSeries: series ? series[1].checked : false, expect: s.updatedAt });
+    st.selService = null; render();
+  });
+}
+function copyService() {
+  const s = service(); if (!s) return;
+  const dates = el('div');
+  const addDate = (v) => { const next = new Date(parseIso(v)); dates.append(el('input', { type: 'date', value: iso(next), style: 'margin-bottom:4px' })); };
+  const week = parseIso(s.date); week.setDate(week.getDate() + 7); addDate(iso(week));
+  const more = el('button', { type: 'button', text: t('copy_add_date'), onclick: () => { const all = dates.querySelectorAll('input'); const last = parseIso(all[all.length - 1].value || s.date); last.setDate(last.getDate() + 7); addDate(iso(last)); } });
+  const rows = check('copy_include_rows', true), cues = check('copy_include_cues', true);
+  const repeat = select(repeats(), '');
+  dialog(t('copy_title', s.name), [el('label', { text: t('copy_dates') }), dates, more, rows[0], cues[0], ...field('repeat', repeat)], t('copy_service'), () => {
+    const list = Array.from(dates.querySelectorAll('input')).map(i => i.value).filter(Boolean);
+    edit({ type: 'copyService', serviceId: s.id, dates: list, includeRunOfShow: rows[1].checked, includeCues: cues[1].checked, repeat: repeat.value }, t('added'));
+  });
+}
+function saveTemplate() {
+  const s = service(); if (!s) return;
+  const name = el('input', { value: s.name });
+  const sec = check('include_sections', true), items = check('include_items', true), cues = check('copy_include_cues', true);
+  dialog(t('save_template'), [...field('template_name', name), sec[0], items[0], cues[0]], t('save'), () =>
+    edit({ type: 'saveTemplate', serviceId: s.id, name: name.value, includeSections: sec[1].checked, includeItems: items[1].checked, includeCues: cues[1].checked }, t('save')));
+}
+function editRow(s, r) {
+  const timing = r.timing || {};
+  const length = el('input', { value: durText(r.plannedSeconds), placeholder: t('length_hint') });
+  const mode = select([['order', t('starts_in_order')], ['at', t('starts_at')], ['follows', t('starts_follows')]], timing.startAt ? 'at' : timing.followsPrevious ? 'follows' : 'order');
+  const at = el('input', { type: 'time', value: timing.startAt || '' });
+  const runs = el('input', { value: durText(timing.runSeconds), placeholder: t('length_hint') });
+  const plays = el('input', { type: 'number', min: '0', max: '99', value: String(timing.repeats == null ? 1 : timing.repeats), title: t('plays_until') });
+  const end = select([['hold', t('end_hold')], ['next', t('end_next')], ['blank', t('end_blank')]], timing.atEnd || 'hold');
+  const atBox = el('div', {}, ...field('starts_at', at));
+  const sync = () => { atBox.hidden = mode.value !== 'at'; };
+  mode.addEventListener('change', sync); sync();
+  dialog(r.title, [...field('length', length), ...field('starts', mode), atBox, ...field('runs_for', runs), ...field('plays', plays), ...field('at_end', end)], t('save'), async () => {
+    const seconds = parseDur(length.value);
+    if (seconds !== undefined && seconds !== r.plannedSeconds) await edit({ type: 'setPlannedSeconds', serviceId: s.id, rowId: r.id, seconds, expect: s.updatedAt });
+    const fresh = service() || s;
+    const run = parseDur(runs.value);
+    const next = { startAt: mode.value === 'at' ? at.value : '', followsPrevious: mode.value === 'follows', runSeconds: run === undefined ? null : run, repeats: Math.max(0, Number(plays.value) || 0), atEnd: end.value, leadSeconds: timing.leadSeconds || 0 };
+    await edit({ type: 'setTiming', serviceId: fresh.id, rowId: r.id, timing: next, expect: fresh.updatedAt });
+  });
+}
+
+// ── Picker ───────────────────────────────────────────────────────────────
+const TABS = ['songs', 'bible', 'presets', 'sections', 'ministry'];
+function buildTabs() {
+  const tabs = $('tabs'); tabs.textContent = '';
+  for (const k of TABS) tabs.append(el('button', { class: 'tab', role: 'tab', id: 'tab-' + k, 'aria-selected': String(k === st.tab), 'aria-controls': 'pick-' + k, text: t('tab_' + k), onclick: () => selectTab(k) }));
+}
+const loaded = {};
+function selectTab(k) {
+  st.tab = k;
+  for (const x of TABS) { $('pick-' + x).hidden = x !== k; $('tab-' + x).setAttribute('aria-selected', String(x === k)); }
+  if (!loaded[k]) { loaded[k] = true; ({ songs: searchSongs, bible: loadBibles, presets: loadPresets, sections: renderSections, ministry: () => {} })[k](); }
+}
+
+// Songs
+let songTimer = 0, songSel = null;
+async function searchSongs() {
+  try {
+    const q = $('song-q').value, book = $('song-book').value;
+    const res = await api('/api/planner/songs?q=' + encodeURIComponent(q) + '&songbook=' + encodeURIComponent(book || ''));
+    const sel = $('song-book');
+    if (sel.options.length === 0) { sel.append(el('option', { value: '', text: t('all_songbooks') }), ...res.songbooks.map(b => el('option', { value: b, text: b }))); }
+    const list = $('song-list'); list.textContent = '';
+    if (!res.songs.length) list.append(el('p', { class: 'dim', style: 'padding:8px', text: t('no_songs') }));
+    for (const s of res.songs) {
+      list.append(el('div', { class: 'item' + (s.songId === songSel ? ' sel' : ''), tabindex: '0', role: 'button', onclick: () => openSong(s), onkeydown: (e) => { if (e.key === 'Enter') openSong(s); } },
+        el('span', { class: 'dim small', style: 'width:42px; text-align:right', text: s.number }),
+        el('div', { class: 'grow' }, el('div', { text: s.title }), el('div', { class: 'small dim', text: s.songbook + (s.firstLine ? ' · ' + s.firstLine : '') })),
+        el('button', { type: 'button', text: t('add'), onclick: (e) => { e.stopPropagation(); addSong(s); } })));
+    }
+    if (res.total > res.songs.length) list.append(el('p', { class: 'dim small', style: 'padding:8px', text: t('more_songs', res.total - res.songs.length) }));
+  } catch (e) { handleError(e); }
+}
+function addSong(s) { addRows([{ type: 'song', id: newId(), title: s.title, songId: s.songId, songbook: s.songbook, number: s.number }]); }
+async function openSong(s) {
+  songSel = s.songId;
+  $('song-list').querySelectorAll('.item').forEach(n => n.classList.remove('sel'));
+  try {
+    const d = await api('/api/planner/song?id=' + encodeURIComponent(s.songId));
+    const v = $('song-view'); v.textContent = ''; v.classList.remove('dim');
+    v.append(el('div', { class: 'spread' }, el('h2', { text: (d.number ? d.number + '. ' : '') + d.title }), el('button', { class: 'primary', text: t('add'), onclick: () => addSong(s) })));
+    v.append(el('div', { class: 'small dim', style: 'margin-bottom:10px', text: [d.songbook, d.author, d.composer, d.tune].filter(Boolean).join(' · ') }));
+    for (const sec of d.sections) v.append(el('div', { class: 'sec' }, sec.label ? el('div', { class: 'lab', text: sec.label }) : null, ...sec.lines.map(line => el('div', { text: line }))));
+  } catch (e) { handleError(e); }
+}
+
+// Bible
+let bible = { id: 0, books: [], book: 0, chapter: 1, verses: [], from: 0, to: 0, bookName: '' };
+async function loadBibles() {
+  try {
+    const list = await api('/api/planner/bibles');
+    $('no-bibles').hidden = list.length > 0; $('bible-tools').hidden = !list.length; $('verses').hidden = !list.length;
+    const sel = $('bible-tr'); sel.textContent = '';
+    for (const b of list) sel.append(el('option', { value: String(b.id), text: b.title }));
+    const saved = store.getItem('cp.planner.bible');
+    if (saved && list.some(b => String(b.id) === saved)) sel.value = saved;
+    if (list.length) await loadBooks();
+  } catch (e) { handleError(e); }
+}
+async function loadBooks() {
+  bible.id = Number($('bible-tr').value);
+  store.setItem('cp.planner.bible', String(bible.id));
+  const res = await api('/api/planner/bible?bible=' + bible.id);
+  const opt = $('bible-tr').querySelector('option[value="' + bible.id + '"]'); if (opt) opt.textContent = res.bible.title;
+  bible.books = res.books;
+  const sel = $('bible-book'); const keep = bible.book; sel.textContent = '';
+  for (const b of res.books) sel.append(el('option', { value: String(b.bookId), text: b.name }));
+  if (res.books.some(b => b.bookId === keep)) sel.value = String(keep);
+  await loadChapters();
+}
+async function loadChapters() {
+  bible.book = Number($('bible-book').value);
+  const book = bible.books.find(b => b.bookId === bible.book); if (!book) return;
+  const sel = $('bible-ch'); const keep = bible.chapter; sel.textContent = '';
+  for (let c = 1; c <= book.chapters; c++) sel.append(el('option', { value: String(c), text: String(c) }));
+  sel.value = String(Math.min(keep, book.chapters) || 1);
+  await loadChapter();
+}
+async function loadChapter() {
+  bible.chapter = Number($('bible-ch').value);
+  bible.from = bible.to = 0;
+  try {
+    const res = await api('/api/planner/bible?bible=' + bible.id + '&book=' + bible.book + '&chapter=' + bible.chapter);
+    bible.verses = res.verses; bible.bookName = res.bookName;
+  } catch (e) { bible.verses = []; if (e.status !== 404) handleError(e); }
+  renderVerses();
+}
+function renderVerses() {
+  const box = $('verses'); box.textContent = '';
+  const lo = Math.min(bible.from, bible.to), hi = Math.max(bible.from, bible.to);
+  for (const v of bible.verses) {
+    box.append(el('p', { class: lo && v.verse >= lo && v.verse <= hi ? 'in' : '', tabindex: '0', onclick: (e) => pickVerse(v.verse, e.shiftKey), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickVerse(v.verse, e.shiftKey); } } }, el('sup', { text: String(v.verse) }), v.text));
+  }
+  const ref = reference();
+  $('bible-sel').textContent = ref || t('pick_verses');
+  $('bible-add').disabled = !ref;
+}
+function pickVerse(n, extend) {
+  if (!bible.from || (!extend && bible.from !== bible.to)) { bible.from = bible.to = n; }
+  else if (bible.from === n && bible.to === n) { bible.from = bible.to = 0; }
+  else { bible.to = n; }
+  renderVerses();
+}
+function reference() {
+  if (!bible.from) return '';
+  const lo = Math.min(bible.from, bible.to), hi = Math.max(bible.from, bible.to);
+  return bible.bookName + ' ' + bible.chapter + ':' + lo + (hi > lo ? '-' + hi : '');
+}
+
+// Presets
+let presets = [], presetKind = '';
+async function loadPresets() {
+  try { presets = await api('/api/planner/presets'); renderPresets(); } catch (e) { handleError(e); }
+}
+function renderPresets() {
+  const kindsHere = [...new Set(presets.map(p => p.kind))];
+  const chips = $('preset-kinds'); chips.textContent = '';
+  for (const k of [''].concat(kindsHere)) chips.append(el('button', { class: 'chip', type: 'button', 'aria-pressed': String(k === presetKind), text: k ? kindLabel(k) : t('presets_all'), onclick: () => { presetKind = k; renderPresets(); } }));
+  const list = $('preset-list'); list.textContent = '';
+  const shown = presets.filter(p => !presetKind || p.kind === presetKind);
+  $('no-presets').hidden = presets.length > 0;
+  for (const p of shown) list.append(el('div', { class: 'item' },
+    el('div', { class: 'grow' }, el('div', { text: p.name }), el('div', { class: 'small dim', text: kindLabel(p.kind) + (p.detail && p.detail !== p.name ? ' · ' + p.detail : '') })),
+    el('button', { type: 'button', text: t('add'), onclick: () => addRows([{ type: 'preset', id: newId(), title: p.name, presetId: p.id, kind: p.kind }]) })));
+}
+
+// Sections
+function renderSections() {
+  if (!st.cal) return;
+  const list = $('section-list'); list.textContent = '';
+  for (const sec of st.cal.sections) {
+    const sw = el('span', { class: 'swatch' }); sw.style.background = sec.color;
+    list.append(el('div', { class: 'item' }, sw, el('div', { class: 'grow', text: sec.name }),
+      el('button', { type: 'button', text: t('add'), onclick: () => addRows([{ type: 'section', id: newId(), title: sec.name, color: sec.color }]) })));
+  }
+  $('sec-add').disabled = !st.canEdit;
+}
+
+// ── Wiring ───────────────────────────────────────────────────────────────
+function wire() {
+  $('c-go').addEventListener('click', connect);
+  $('c-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') connect(); });
+  $('c-key').addEventListener('keydown', (e) => { if (e.key === 'Enter') connect(); });
+  $('prev').addEventListener('click', () => { st.month = new Date(st.month.getFullYear(), st.month.getMonth() - 1, 1); refresh(); });
+  $('next').addEventListener('click', () => { st.month = new Date(st.month.getFullYear(), st.month.getMonth() + 1, 1); refresh(); });
+  $('today').addEventListener('click', () => { const d = new Date(); st.month = new Date(d.getFullYear(), d.getMonth(), 1); selectDate(iso(d)); refresh(); });
+  $('new-service').addEventListener('click', newService);
+  $('b-edit').addEventListener('click', editService);
+  $('b-copy').addEventListener('click', copyService);
+  $('b-template').addEventListener('click', saveTemplate);
+  $('b-delete').addEventListener('click', deleteService);
+  $('b-layout').addEventListener('click', () => { const s = service(); if (s) edit({ type: 'layOutTimes', serviceId: s.id, expect: s.updatedAt }); });
+  $('b-armed').addEventListener('change', (e) => { const s = service(); if (s) edit({ type: 'setArmed', serviceId: s.id, armed: e.target.checked, expect: s.updatedAt }); });
+  $('song-q').placeholder = t('search_songs');
+  $('song-q').addEventListener('input', () => { clearTimeout(songTimer); songTimer = setTimeout(searchSongs, 250); });
+  $('song-book').addEventListener('change', searchSongs);
+  $('bible-tr').addEventListener('change', () => loadBooks().catch(handleError));
+  $('bible-book').addEventListener('change', () => loadChapters().catch(handleError));
+  $('bible-ch').addEventListener('change', () => loadChapter().catch(handleError));
+  $('bible-add').addEventListener('click', () => { const ref = reference(); if (ref) addRows([{ type: 'bible', id: newId(), title: ref, bookId: bible.book }]); });
+  $('ref').placeholder = t('reference_hint');
+  const addRef = () => { const v = $('ref').value.trim(); if (v) { addRows([{ type: 'bible', id: newId(), title: v }]); $('ref').value = ''; } };
+  $('ref-add').addEventListener('click', addRef);
+  $('ref').addEventListener('keydown', (e) => { if (e.key === 'Enter') addRef(); });
+  $('sec-name').placeholder = t('section_name');
+  $('sec-add').addEventListener('click', async () => {
+    const name = $('sec-name').value.trim(); if (!name) return;
+    const color = $('sec-color').value;
+    if (!st.cal.sections.some(x => x.name.toLowerCase() === name.toLowerCase())) await edit({ type: 'addSection', name, color });
+    $('sec-name').value = '';
+    addRows([{ type: 'section', id: newId(), title: name, color }]);
+  });
+  $('min-title').placeholder = t('ministry_hint');
+  $('min-add').addEventListener('click', () => {
+    const title = $('min-title').value.trim(); if (!title) return;
+    addRows([{ type: 'ministry', id: newId(), title, detail: $('min-detail').value.trim() }]);
+    $('min-title').value = ''; $('min-detail').value = '';
+  });
+}
+
+async function boot() {
+  try { S = await (await fetch('/api/planner/strings', { cache: 'no-store' })).json(); } catch (e) { S = {}; }
+  document.documentElement.lang = lang;
+  applyWords();
+  wire();
+  if (store.getItem('cp.planner.name')) {
+    $('c-name').value = store.getItem('cp.planner.name');
+    connect();
+  } else {
+    showConnect(null);
+  }
+}
+boot();
+})();
+</script>
+</body>
+</html>

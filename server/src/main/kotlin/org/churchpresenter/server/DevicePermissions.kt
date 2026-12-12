@@ -21,6 +21,9 @@ enum class DevicePermission {
 
     UPLOAD_FILES,
 
+    /** Change Calendar services from the web planner; without it the planner only shows them. */
+    PLAN_CALENDAR,
+
     /** Whether what the device does shows a toast on the desktop. Not a gate: nothing is refused. */
     SHOW_TOASTS,
 }

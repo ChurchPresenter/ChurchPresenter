@@ -53,7 +53,7 @@ internal fun ColumnScope.ScheduleViewSection(
     copyText: (String) -> Unit,
     /** The QR code's window; a test passes its own, since a headless one cannot open it. */
     qrDialog: @Composable (url: String, onDismiss: () -> Unit) -> Unit = { url, onDismiss ->
-        ScheduleViewQrDialog(url = url, onDismiss = onDismiss)
+        WebPageQrDialog(url = url, title = stringResource(Res.string.schedule_view_qr_title), onDismiss = onDismiss)
     },
 ) {
     var showQr by remember { mutableStateOf(false) }
@@ -73,14 +73,15 @@ internal fun ColumnScope.ScheduleViewSection(
     }
 }
 
+/** A web page's address as a QR code, in a window called [title]. */
 @Composable
-private fun ScheduleViewQrDialog(url: String, onDismiss: () -> Unit) {
+internal fun WebPageQrDialog(url: String, title: String, onDismiss: () -> Unit) {
     val isDark = AppTheme.colors.background.luminance() < DARK_LUMINANCE
     val mainWindowState = LocalMainWindowState.current
     OwnedDialogWindow(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 400.dp, 460.dp),
-        title = stringResource(Res.string.schedule_view_qr_title),
+        title = title,
         resizable = false
     ) {
         AppWindowRoot(theme = if (isDark) ThemeMode.DARK else ThemeMode.LIGHT) {

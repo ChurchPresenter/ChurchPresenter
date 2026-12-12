@@ -69,6 +69,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                 dialogDismissSignal++
                 // The Server page applies these as they are switched; a cancel puts the saved ones back.
                 companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
+                companionServer.planner.enabled = appSettings.serverSettings.webPlannerEnabled
                 companionServer.updateDisplayHost(appSettings.serverSettings.serverHost)
             },
             onSave = { updated ->

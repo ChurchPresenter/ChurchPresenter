@@ -22,6 +22,7 @@ import org.churchpresenter.liveoutput.clearFromOperator
 import org.churchpresenter.schedule.ActionChoices
 import org.churchpresenter.server.DrawingFrame
 import org.churchpresenter.server.PendingDrawingRequest
+import org.churchpresenter.server.PendingPlannerConnect
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.TunnelStatus
@@ -122,6 +123,72 @@ class MainWindowScopeWiringTest {
         root.companionServer.onDrawingEnd.tryEmit("stranger")
         waitUntil(timeoutMillis = 5_000) { root.presenterManager.clearDisplayRequested.value }
         waitUntil(timeoutMillis = 5_000) { win.remoteEventQueue.isEmpty() }
+    }
+
+    @Test
+    fun `the web planner is handed its settings and its words, and asks the operator for a new computer`() =
+        runComposeUiTest {
+            root.appSettings = root.appSettings.copy(
+                serverSettings = root.appSettings.serverSettings.copy(webPlannerEnabled = true),
+                bibleSettings = root.appSettings.bibleSettings.copy(storageDirectory = "/bibles"),
+                calendarStorageDirectory = dir.absolutePath,
+            )
+            setContent { MaterialTheme { windowScope().WebPlannerWiring() } }
+            val planner = root.companionServer.planner
+            waitUntil(timeoutMillis = 5_000) { planner.calendarFolder == dir && planner.strings.isNotEmpty() }
+            assertTrue(planner.enabled)
+            assertEquals("/bibles", planner.bibleFolder)
+            assertEquals("Web Planner", planner.strings["planner_title"])
+
+            val pending = PendingPlannerConnect("office-pc", "Office PC")
+            planner.onConnect.tryEmit(pending)
+            waitUntil(timeoutMillis = 5_000) { win.remoteEventQueue.isNotEmpty() }
+            val (event, allow, _) = win.remoteEventQueue.single()
+            assertEquals(RemoteEventType.PLANNER_CONNECT, event.type)
+            assertEquals("Office PC", event.clientLabel)
+
+            allow()
+            assertTrue(runBlocking { pending.decision.await() })
+            assertEquals("Office PC", win.remoteClientManager.getLabel("office-pc"))
+        }
+
+    @Test
+    fun `a planner computer that is trusted gets in at once, a blocked one never, and a refused one stays out`() =
+        runComposeUiTest {
+            win.sessionAllowedClients += "trusted-pc"
+            win.sessionBlockedClients += "blocked-pc"
+            setContent { MaterialTheme { windowScope().WebPlannerWiring() } }
+            waitForIdle()
+            val planner = root.companionServer.planner
+
+            val trusted = PendingPlannerConnect("trusted-pc", "")
+            planner.onConnect.tryEmit(trusted)
+            waitUntil(timeoutMillis = 5_000) { trusted.decision.isCompleted }
+            assertTrue(runBlocking { trusted.decision.await() })
+            waitUntil(timeoutMillis = 5_000) { win.remoteActivityNotifications.isNotEmpty() }
+
+            val blocked = PendingPlannerConnect("blocked-pc", "")
+            planner.onConnect.tryEmit(blocked)
+            waitUntil(timeoutMillis = 5_000) { blocked.decision.isCompleted }
+            assertFalse(runBlocking { blocked.decision.await() })
+
+            val stranger = PendingPlannerConnect("stranger-pc", "")
+            planner.onConnect.tryEmit(stranger)
+            waitUntil(timeoutMillis = 5_000) { win.remoteEventQueue.isNotEmpty() }
+            win.remoteEventQueue.single().third()
+            assertFalse(runBlocking { stranger.decision.await() })
+        }
+
+    @Test
+    fun `a computer taken off the Allowed list is let in to the planner no longer`() = runComposeUiTest {
+        win.remoteClientManager.allowPermanently("office-pc")
+        setContent { MaterialTheme { windowScope().WebPlannerWiring() } }
+        waitForIdle()
+        val planner = root.companionServer.planner
+        planner.admit("office-pc")
+
+        win.remoteClientManager.removeAllowed("office-pc")
+        waitUntil(timeoutMillis = 5_000) { !planner.isAdmitted("office-pc") }
     }
 
     @Test

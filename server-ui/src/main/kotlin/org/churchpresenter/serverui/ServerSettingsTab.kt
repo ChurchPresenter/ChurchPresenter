@@ -126,6 +126,10 @@ fun ServerSettingsTab(
         companionServer.scheduleViewEnabled = settings.serverSettings.scheduleViewEnabled
     }
 
+    LaunchedEffect(settings.serverSettings.webPlannerEnabled) {
+        companionServer.planner.enabled = settings.serverSettings.webPlannerEnabled
+    }
+
     LaunchedEffect(settings.serverSettings.maxMediaUploadMb) {
         companionServer.updateMaxMediaUploadMb(settings.serverSettings.maxMediaUploadMb)
     }
@@ -303,12 +307,7 @@ private fun ServerCard(
                 },
             )
         }
-        ScheduleViewSection(
-            settings = settings,
-            onSettingsChange = onSettingsChange,
-            serverUrl = if (isRunning) serverUrl else "",
-            copyText = copyText,
-        )
+        WebPageSections(settings, onSettingsChange, serverUrl = if (isRunning) serverUrl else "", copyText = copyText)
     }
 }
 

@@ -125,6 +125,7 @@ class RemoteActivityToastHostTest {
             RemoteEventType.QA_DISPLAY to "Q&A Question Live",
             RemoteEventType.QA_CLEAR_DISPLAY to "Q&A Display Cleared",
             RemoteEventType.QA_CLEAR_ALL to "Q&A Questions Cleared",
+            RemoteEventType.PLANNER_CONNECT to "Web Planner connected",
         )
         for ((type, label) in labelByType) {
             notifications = listOf(RemoteActivityNotification(type, title = "Detail for $type"))
