@@ -39,6 +39,9 @@ import java.util.concurrent.Executors
  * - **A stall whose every sample found the thread idle is counted but not sent**: the thread had
  *   already moved on, so there is nothing to group it on.
  *
+ * - **Each event says what the person was doing** ([activity]): the last thing done just before,
+ *   whether the mouse was held or dragging, and the active window.
+ *
  * [send] is handed each event on the thread that answered the ping -- the event thread -- so the
  * app's sender passes it to a thread of its own ([sendToSentry]).
  */
@@ -47,6 +50,7 @@ class UiStallReporter(
     private val clock: () -> Long = System::currentTimeMillis,
     private val send: (StallEvent) -> Unit = ::sendToSentry,
     private val processStartMs: () -> Long? = ::currentProcessStartMs,
+    private val activity: UiActivity = UiActivity.shared,
 ) {
     @Volatile private var live = false
 
@@ -110,7 +114,13 @@ class UiStallReporter(
             ?.takeIf { worthSending(it, stall.lateMs, wasLive, p95) && firstOfItsKind(it) }
             ?: return
         sent++
-        send(withMachine(event, p95, startupMs))
+        val described = withMachine(event, p95, startupMs)
+        send(
+            described.copy(
+                tags = described.tags + activity.stallTags(startedAt),
+                extras = described.extras + activity.stallExtras(startedAt),
+            ),
+        )
     }
 
     /** False for a second stall of a cause sent once a run ([ONCE_A_RUN]); asked only of one being sent. */

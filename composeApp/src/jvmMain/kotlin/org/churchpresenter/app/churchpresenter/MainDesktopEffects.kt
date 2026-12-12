@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.diagnostics.UiActivity
 import org.churchpresenter.sharedui.models.Tabs
 import androidx.compose.runtime.withFrameNanos
 import org.churchpresenter.bibletab.goLiveWithReference
@@ -179,7 +180,7 @@ internal fun MainDesktopScope.TrailingEffects() {
         visibleTabs.getOrNull(effectiveTabIndex)?.let(publish.onCurrentTabChange)
         visibleTabs.getOrNull(effectiveTabIndex)?.name?.let { tabName ->
             CrashReporter.setTag("active_tab", tabName)
-            CrashReporter.breadcrumb("Tab: $tabName", category = "navigation")
+            UiActivity.shared.note("tab", tabName)
         }
         // Re-request focus so F-key shortcuts keep working after the new tab's children steal focus
         mainFocusRequester.requestFocus()

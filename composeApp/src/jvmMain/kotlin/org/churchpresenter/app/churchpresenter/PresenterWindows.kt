@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.diagnostics.UiActivity
 import org.churchpresenter.liveoutput.IdentifyScreenOverlay
 import org.churchpresenter.liveoutput.PresenterModeContent
 import org.churchpresenter.liveoutput.PresenterOutputContent
@@ -740,6 +741,9 @@ internal val awtOutputWindow: OutputWindowHost = { spec, content ->
         resizable = spec.resizable,
         alwaysOnTop = spec.alwaysOnTop,
     ) {
+        // A stall's report names the active window and what was done just before it.
+        SideEffect { window.name = UiActivity.OUTPUT_WINDOW }
+        LaunchedEffect(spec.visible) { if (spec.visible) UiActivity.shared.note("output", "shown") }
         spec.hideCursor?.let { HideOutputWindowCursor(window, it) }
         // The output guard keeps this window's last still under it, while the guard is on.
         LocalOutputGuard.current?.let { guard -> GuardedOutputWindow(guard, window) }

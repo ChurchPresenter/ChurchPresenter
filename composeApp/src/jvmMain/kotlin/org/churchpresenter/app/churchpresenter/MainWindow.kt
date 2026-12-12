@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.diagnostics.UiActivity
 import org.churchpresenter.sharedui.utils.LocalToolWindowOwner
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
@@ -273,6 +274,10 @@ private fun AppRootState.MainWindow(
             // drawing in software on a GPU it cannot use, so every report says which it got and a
             // stall groups on it.
             CrashReporter.setTag("render.api.actual", window.renderApi.name)
+            // A stall's report names the active window, and says whether the mouse was held or
+            // dragging; stalls count only from a little after this.
+            window.name = UiActivity.MAIN_WINDOW
+            UiActivity.install()
             uiStallReporter.renderApi(window.renderApi.name)
             // One more frame, so the first is on the screen before the splash over it goes.
             withFrameNanos { }

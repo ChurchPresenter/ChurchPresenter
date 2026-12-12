@@ -9,6 +9,7 @@ import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
 import java.awt.datatransfer.UnsupportedFlavorException
 import java.io.File
+import org.churchpresenter.diagnostics.UiActivity
 
 /**
  * What a tab drags onto the schedule from inside the app: a ready-made row. JVM-local, so it never
@@ -52,16 +53,20 @@ fun Transferable.scheduleItemOrNull(): ScheduleItem? =
 
 /** What `dragAndDropSource` hands over for a schedule row, [item]. */
 @OptIn(ExperimentalComposeUiApi::class)
-fun scheduleItemDragData(item: ScheduleItem): DragAndDropTransferData =
-    DragAndDropTransferData(
+fun scheduleItemDragData(item: ScheduleItem): DragAndDropTransferData {
+    UiActivity.shared.note("drag", item::class.simpleName ?: "item")
+    return DragAndDropTransferData(
         transferable = DragAndDropTransferable(ScheduleItemTransferable(item)),
         supportedActions = listOf(DragAndDropTransferAction.Copy),
     )
+}
 
 /** What `dragAndDropSource` hands over for [files]: the schedule takes them as a file drop. */
 @OptIn(ExperimentalComposeUiApi::class)
-fun fileDragData(files: List<File>): DragAndDropTransferData =
-    DragAndDropTransferData(
+fun fileDragData(files: List<File>): DragAndDropTransferData {
+    UiActivity.shared.note("drag", "files")
+    return DragAndDropTransferData(
         transferable = DragAndDropTransferable(FileListTransferable(files)),
         supportedActions = listOf(DragAndDropTransferAction.Copy),
     )
+}
