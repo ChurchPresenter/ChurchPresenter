@@ -122,7 +122,7 @@ fun LowerThirdTab(
     preRender: (File, AtemSettings) -> Unit = { file, atem -> LottieRenderCache.ensureForFile(file, atem) },
 ) {
     val lottieFolder = appSettings.streamingSettings.lowerThirdFolder
-    val ui = remember { LowerThirdUiState(appSettings.atemSettings.detectedClipMaxFrames) }
+    val ui = remember { LowerThirdUiState() }
     WatchLowerThirdFolder(lottieFolder, ui)
     val lottieFilesOrNullState = produceLowerThirdFiles(lottieFolder, ui.refreshKey)
     val lottieFiles = lottieFilesOrNullState.value.orEmpty()
@@ -133,11 +133,12 @@ fun LowerThirdTab(
         lottieFiles.forEach { preRender(it, appSettings.atemSettings) }
     }
     val scope = rememberCoroutineScope()
-    // Sticky: true once the current host/port has responded at least once. Gates whether the ATEM
-    // controls are shown at all — they appear only after a real response and stay shown if the
-    // device later drops; reset (hidden again) only when the IP/port changes.
-    val atemEverConnectedState = remember(appSettings.atemSettings.host, appSettings.atemSettings.port) {
-        mutableStateOf(false)
+    val atem = remember(queryAtemState, probeAtemReachable, scope) {
+        LowerThirdAtemState(
+            LowerThirdAtemAccess(queryAtemState, probeAtemReachable),
+            appSettings.atemSettings.detectedClipMaxFrames,
+            scope,
+        )
     }
     // Status of an API/Companion-triggered upload, so the same bar reflects those too
     val remoteUploadState = AtemUploadStatus.state.collectAsState()
@@ -170,8 +171,8 @@ fun LowerThirdTab(
     // pieces new lambdas each time, and a click handler keyed on its lambda would restart.
     val tabScope = remember(
         appSettings, selectedLowerThirdItem, selectedLowerThirdItemVersion, onSettingsChange, onAddToSchedule, onGoLive,
-        onOpenLottieGen, queryAtemState, probeAtemReachable, ui, lottieFolder, lottieFilesOrNullState, scope,
-        atemEverConnectedState, remoteUploadState, jsonContent, compositionState, isCompositionLoadingState, density,
+        onOpenLottieGen, ui, lottieFolder, lottieFilesOrNullState, scope,
+        atem, remoteUploadState, jsonContent, compositionState, isCompositionLoadingState, density,
         onSettingsChangeState, isMaximized, listWidthPxState, previewOutput, outputPicker, confirmRemove,
     ) {
         LowerThirdTabScope(
@@ -179,14 +180,13 @@ fun LowerThirdTab(
                 appSettings = appSettings,
                 selection = LowerThirdSelection(selectedLowerThirdItem, selectedLowerThirdItemVersion),
                 actions = LowerThirdActions(onAddToSchedule, onGoLive, onOpenLottieGen, confirmRemove),
-                atem = LowerThirdAtemAccess(queryAtemState, probeAtemReachable),
                 preview = LowerThirdPreview(previewOutput, outputPicker),
             ),
             LowerThirdTabState(
                 ui = ui,
                 lottieFolder = lottieFolder,
                 lottieFilesOrNullState = lottieFilesOrNullState,
-                atemEverConnectedState = atemEverConnectedState,
+                atem = atem,
                 remoteUploadState = remoteUploadState,
                 animation = LowerThirdAnimation(jsonContent, compositionState, isCompositionLoadingState),
             ),

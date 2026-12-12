@@ -160,7 +160,7 @@ internal suspend fun newSongPrefill(
     return SongItem(
         number = "",
         title = pco.songTitle ?: pco.title,
-        songbook = viewModel.defaultSongbookForNewSongs(),
+        songbook = viewModel.defaultSongbookForNewSongs,
         author = pco.songAuthor ?: "",
         lyrics = (detail?.lyrics ?: "").split("\n"),
         ccliNumber = pco.songCcliNumber ?: ""

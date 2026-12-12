@@ -13,7 +13,9 @@ import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -123,15 +125,23 @@ internal fun LargePreviewDialog(screenName: String, preview: PlayerMessage.Previ
     )
 }
 
-/** Decoded once per picture; a picture that will not decode shows as none. */
+/**
+ * Decoded once per picture, off the UI thread: up to 720 px a screen, refreshed as each screen
+ * reports. The last picture stays until the next is ready; one that will not decode shows as none.
+ */
 @Composable
-private fun rememberPreview(preview: PlayerMessage.Preview?): ImageBitmap? =
-    remember(preview?.takenAtMs, preview?.width) {
-        preview?.let {
-            runCatching { SkiaImage.makeFromEncoded(Base64.getDecoder().decode(it.jpegBase64)).toComposeImageBitmap() }
-                .getOrNull()
+private fun rememberPreview(preview: PlayerMessage.Preview?): ImageBitmap? {
+    val bitmap by produceState<ImageBitmap?>(null, preview?.takenAtMs, preview?.width) {
+        value = preview?.let {
+            withContext(Dispatchers.Default) {
+                runCatching {
+                    SkiaImage.makeFromEncoded(Base64.getDecoder().decode(it.jpegBase64)).toComposeImageBitmap()
+                }.getOrNull()
+            }
         }
     }
+    return bitmap
+}
 
 private const val THUMBNAIL_WIDTH = 176
 private const val STALE_MS = 20_000L
