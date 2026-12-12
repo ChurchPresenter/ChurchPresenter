@@ -28,7 +28,7 @@ class CanvasTabWindowedLayoutTest {
         System.setProperty("user.home", tempHome.absolutePath)
         var left = 0f
         try {
-            val vm = SceneViewModel()
+            val vm = SceneViewModel(inlineWrites)
             vm.addScene("Main")
             val settings = AppSettings(
                 maximizedLayout = WindowLayoutSettings(canvasLeftPanelWidthDp = 160),

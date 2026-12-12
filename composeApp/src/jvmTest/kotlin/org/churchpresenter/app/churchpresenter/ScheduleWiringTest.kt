@@ -2,6 +2,7 @@
 
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
@@ -95,7 +96,7 @@ class ScheduleWiringTest : MainDesktopComposeHarness() {
 
     @Test
     fun `a row on the output is published as live, then done once cleared`() {
-        val scene = SceneViewModel().addScene("Opening")
+        val scene = SceneViewModel(LatestWriteQueue { task -> task.run() }).addScene("Opening")
         val presenter = PresenterManager()
         val wiring = Wiring()
         fun state() = wiring.scheduleViews.lastOrNull()?.singleOrNull()?.state
@@ -116,7 +117,7 @@ class ScheduleWiringTest : MainDesktopComposeHarness() {
 
     @Test
     fun `presenting a saved scene puts that scene on the output`() {
-        val scene = SceneViewModel().addScene("Opening")
+        val scene = SceneViewModel(LatestWriteQueue { task -> task.run() }).addScene("Opening")
         val presenter = PresenterManager()
         root(presenterManager = presenter) { actions ->
             actions.presentScene(scene.id)

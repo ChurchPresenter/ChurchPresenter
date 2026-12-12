@@ -48,7 +48,7 @@ class SceneViewModelTest {
     private fun text(id: String, name: String = id) =
         SceneSource.TextSource(id = id, name = name, text = name)
 
-    private fun vmWithScene(): SceneViewModel = SceneViewModel().also { it.addScene("Scene 1") }
+    private fun vmWithScene(): SceneViewModel = SceneViewModel(inlineWrites).also { it.addScene("Scene 1") }
 
     private val SceneViewModel.sourceIds: List<String>
         get() = currentScene?.sources?.map { it.id }.orEmpty()
@@ -57,7 +57,7 @@ class SceneViewModelTest {
 
     @Test
     fun `a new manager starts with no scenes`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         assertTrue(vm.scenes.isEmpty())
         assertNull(vm.currentSceneId.value)
         assertNull(vm.currentScene)
@@ -65,7 +65,7 @@ class SceneViewModelTest {
 
     @Test
     fun `adding a scene selects it and sizes the canvas from the presenter screen`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val scene = vm.addScene("Welcome")
 
         assertEquals(listOf("Welcome"), vm.scenes.map { it.name })
@@ -78,21 +78,21 @@ class SceneViewModelTest {
     fun `a zero-sized presenter screen falls back to 1080p`() {
         // Guards the `if (bounds.width > 0)` fallback — a detached/!invalid display reports 0.
         every { presenterScreenBounds() } returns Rectangle(0, 0, 0, 0)
-        val scene = SceneViewModel().addScene()
+        val scene = SceneViewModel(inlineWrites).addScene()
         assertEquals(1920, scene.canvasWidth)
         assertEquals(1080, scene.canvasHeight)
     }
 
     @Test
     fun `scenes get distinct ids even with the same name`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         repeat(3) { vm.addScene("Same") }
         assertEquals(3, vm.scenes.map { it.id }.toSet().size)
     }
 
     @Test
     fun `removing the current scene falls back to another and clears the selection`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val first = vm.addScene("First")
         val second = vm.addScene("Second")
         vm.addSource(text("s1"))
@@ -106,7 +106,7 @@ class SceneViewModelTest {
 
     @Test
     fun `removing the last scene leaves nothing current`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val only = vm.addScene("Only")
         vm.removeScene(only.id)
         assertTrue(vm.scenes.isEmpty())
@@ -115,7 +115,7 @@ class SceneViewModelTest {
 
     @Test
     fun `removing a non-current scene leaves the current one alone`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val first = vm.addScene("First")
         val second = vm.addScene("Second") // now current
         vm.removeScene(first.id)
@@ -131,7 +131,7 @@ class SceneViewModelTest {
 
     @Test
     fun `selecting a scene clears the source selection`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val a = vm.addScene("A")
         val b = vm.addScene("B")
         vm.addSource(text("s1"))
@@ -147,7 +147,7 @@ class SceneViewModelTest {
 
     @Test
     fun `renaming changes only the name`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val scene = vm.addScene("Before")
         vm.renameScene(scene.id, "After")
         assertEquals("After", vm.scenes.single().name)
@@ -205,7 +205,7 @@ class SceneViewModelTest {
 
     @Test
     fun `adding a source with no scene is a no-op`() {
-        val vm = SceneViewModel() // no scene at all
+        val vm = SceneViewModel(inlineWrites) // no scene at all
         vm.addSource(text("orphan"))
         assertNull(vm.selectedSourceId.value)
         assertTrue(vm.scenes.isEmpty())
@@ -320,7 +320,7 @@ class SceneViewModelTest {
         vm.addSource(SceneSource.TextSource(id = "t", name = "Title", text = "Welcome"))
         vm.updateCanvasSize(1280, 720)
 
-        val reloaded = SceneViewModel() // reads scenes.json in init
+        val reloaded = SceneViewModel(inlineWrites) // reads scenes.json in init
         val scene = assertNotNull(reloaded.scenes.singleOrNull(), "expected exactly one persisted scene")
         assertEquals("Scene 1", scene.name)
         assertEquals(1280, scene.canvasWidth)
@@ -331,6 +331,6 @@ class SceneViewModelTest {
     fun `a corrupt scenes file degrades to no scenes instead of throwing`() {
         scenesFile.parentFile.mkdirs()
         scenesFile.writeText("{ this is not valid json")
-        assertTrue(SceneViewModel().scenes.isEmpty())
+        assertTrue(SceneViewModel(inlineWrites).scenes.isEmpty())
     }
 }

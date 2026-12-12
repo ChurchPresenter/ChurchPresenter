@@ -63,7 +63,7 @@ class SceneViewModelSourceTypesTest {
     )
 
     /** A scene holding one of every source type. */
-    private fun vmWithEverySource(): SceneViewModel = SceneViewModel().apply {
+    private fun vmWithEverySource(): SceneViewModel = SceneViewModel(inlineWrites).apply {
         addScene("Everything")
         everySourceType().forEach { addSource(it) }
     }
@@ -170,7 +170,7 @@ class SceneViewModelSourceTypesTest {
     fun `a source's own settings survive being hidden, locked and moved`() {
         // The branches rebuild each source with `copy`, so a branch that constructed the wrong
         // subtype would drop everything specific to it.
-        val vm = SceneViewModel().apply { addScene("Everything") }
+        val vm = SceneViewModel(inlineWrites).apply { addScene("Everything") }
         vm.addSource(SceneSource.BrowserSource(id = "browser", name = "Stream", url = "https://example.test", fps = 15))
 
         vm.toggleSourceVisibility("browser")

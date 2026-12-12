@@ -126,7 +126,7 @@ class CanvasTabInteractionsTest {
         val home = Files.createTempDirectory("cp-canvas-bare").toFile()
         System.setProperty("user.home", home.absolutePath)
         try {
-            val vm = SceneViewModel().apply { addScene("Main") }
+            val vm = SceneViewModel(inlineWrites).apply { addScene("Main") }
             runComposeUiTest {
                 setContent {
                     MaterialTheme {
