@@ -39,7 +39,7 @@ class CanvasTabSmokeTest {
         val tempHome: File = Files.createTempDirectory("cp-canvas-tab").toFile()
         System.setProperty("user.home", tempHome.absolutePath)
         try {
-            val scenes = SceneViewModel()
+            val scenes = SceneViewModel(inlineWrites)
             // A scene named distinctly enough that finding it on screen proves the tab drew its
             // list, and one whose 4:3 shape mismatches every display the fallback can return, so
             // the aspect-ratio branch that used to throw is the one being exercised.

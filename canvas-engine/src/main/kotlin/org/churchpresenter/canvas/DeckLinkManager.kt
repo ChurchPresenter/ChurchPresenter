@@ -1,5 +1,6 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
@@ -265,6 +266,8 @@ open class DeckLinkBridge internal constructor(
         return try {
             val appDataDir = System.getProperty("user.home") + "/.churchpresenter"
             val scenesFile = java.io.File(appDataDir, "scenes.json")
+            // The scene editor saves in the background; read what it has queued, not the file before it.
+            LatestWriteQueue.shared.flush(scenesFile)
             if (scenesFile.exists()) {
                 val json = scenesFile.readText()
                 // Simple check: look for deckLinkIndex matching in the JSON

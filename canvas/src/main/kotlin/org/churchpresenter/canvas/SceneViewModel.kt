@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneAlternateLayout
@@ -19,7 +20,16 @@ import java.util.UUID
  */
 internal val CANVAS_SIDE_RANGE = 16..7680
 
-class SceneViewModel {
+/**
+ * The scenes, their editing state, and `scenes.json`.
+ *
+ * Every edit saves, and an edit can come as often as a drag moves a layer, so the write is queued on
+ * [writes] rather than made on the caller's thread, which is the event thread: only the newest save for
+ * the file runs, and the window never waits for the disk.
+ *
+ * @param writes where saves are queued; a test passes a queue with an inline executor to keep them synchronous.
+ */
+class SceneViewModel(private val writes: LatestWriteQueue = LatestWriteQueue.shared) {
     private val appDataDir = File(System.getProperty("user.home"), ".churchpresenter")
     private val scenesFile = File(appDataDir, "scenes.json")
 
@@ -157,6 +167,8 @@ class SceneViewModel {
     // --- Persistence ---
 
     private fun loadScenes() {
+        // Anything still queued for the file is what it holds, as far as a reader is concerned.
+        writes.flush(scenesFile)
         try {
             if (scenesFile.exists()) {
                 val json = scenesFile.readText()
@@ -169,12 +181,16 @@ class SceneViewModel {
         }
     }
 
+    /** Queues the scenes as they are now for [scenesFile]; the write happens off the calling thread. */
     fun saveScenes() {
-        try {
-            appDataDir.mkdirs()
-            scenesFile.writeTextAtomically(jsonFormat.encodeToString(_scenes.toList()))
-        } catch (_: Exception) {
-            // Silently handle write errors
+        val snapshot = _scenes.toList()
+        writes.submit(scenesFile) {
+            try {
+                appDataDir.mkdirs()
+                scenesFile.writeTextAtomically(jsonFormat.encodeToString(snapshot))
+            } catch (_: Exception) {
+                // Silently handle write errors
+            }
         }
     }
 

@@ -109,7 +109,7 @@ internal fun canvasTab(
     val realHome = System.getProperty("user.home")
     val tempHome: File = Files.createTempDirectory("cp-canvas-tab").toFile()
     System.setProperty("user.home", tempHome.absolutePath)
-    val vm = SceneViewModel()
+    val vm = SceneViewModel(inlineWrites)
     val reports = CanvasReports()
     try {
         vm.seed()
