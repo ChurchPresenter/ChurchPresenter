@@ -4,6 +4,7 @@ import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -215,12 +216,16 @@ internal fun BibleStorageDetail(
     }
     var showCatalog by remember(directory) { mutableStateOf(false) }
     var notWritable by remember(directory) { mutableStateOf(false) }
+    // Stat-ed off the event thread: a share that is gone or slow must not hold the settings window.
+    val isFolder by produceState(false, directory) {
+        value = withContext(Dispatchers.IO) { java.io.File(directory).isDirectory }
+    }
     StorageDetail(
         actionStart = actionStart,
         action = {
             // Offered only once a real folder is in place: downloads are written the moment they
             // finish, so there must be no doubt about where they are going.
-            if (java.io.File(directory).isDirectory) {
+            if (isFolder) {
                 DetailAction(
                     stringResource(Res.string.bible_catalog_button),
                     IconRes.drawable.ic_download,
