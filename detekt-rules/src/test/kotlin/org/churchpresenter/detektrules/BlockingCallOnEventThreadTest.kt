@@ -67,6 +67,37 @@ class BlockingCallOnEventThreadTest {
     }
 
     @Test
+    fun `canonical paths and folder walks in a click handler are reported`() {
+        val found = messages(
+            """
+            @Composable
+            fun Row(file: File) {
+                val marked = file.canonicalPath in marks
+                Button(onClick = { file.walkTopDown().toList() })
+            }
+            """
+        )
+
+        assertEquals(listOf("`canonicalPath`", "`walkTopDown`"), found.map { it.substringBefore(" in ") })
+    }
+
+    @Test
+    fun `a canonical path read off the thread, or a plain name that only looks like one, is not reported`() {
+        val found = messages(
+            """
+            @Composable
+            fun Row(file: File, canonicalPath: String) {
+                val own = canonicalPath
+                val inner = file.name.canonicalPath.length
+                LaunchedEffect(file) { withContext(Dispatchers.IO) { file.canonicalPath } }
+            }
+            """
+        )
+
+        assertEquals(1, found.size, found.toString())
+    }
+
+    @Test
     fun `work handed to another thread or dispatcher is not reported`() {
         val found = messages(
             """

@@ -1,10 +1,15 @@
 package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.churchpresenter.dialogs.AddLabelDialog
 import org.churchpresenter.dialogs.CrashFeedbackDialog
 import org.churchpresenter.dialogs.KonamiEasterEggDialog
@@ -17,12 +22,21 @@ import org.churchpresenter.settings.calendarFolder
 @Composable
 internal fun MainDesktopScope.MainDesktopDialogs() {
     val presetStore = remember(appSettings.calendarStorageDirectory) { PresetStore(appSettings.calendarFolder()) }
+    // presets.json lives in the calendar folder, which may be a shared or synced drive: it is read
+    // and written off the UI thread.
+    val presetScope = rememberCoroutineScope()
+    var existingPresetNames by remember(state.presetToSave) { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(state.presetToSave) {
+        if (state.presetToSave != null) {
+            existingPresetNames = withContext(Dispatchers.IO) { presetStore.load().presets.map { it.name } }
+        }
+    }
     SavePresetDialog(
         item = state.presetToSave,
-        existingNames = remember(state.presetToSave) {
-            if (state.presetToSave == null) emptyList() else presetStore.load().presets.map { it.name }
+        existingNames = existingPresetNames,
+        onConfirm = { name ->
+            state.presetToSave?.let { item -> presetScope.launch(Dispatchers.IO) { presetStore.add(name, item) } }
         },
-        onConfirm = { name -> state.presetToSave?.let { presetStore.add(name, it) } },
         onDismiss = { state.presetToSave = null },
     )
 

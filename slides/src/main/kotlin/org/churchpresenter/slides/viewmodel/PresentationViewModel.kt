@@ -2,6 +2,8 @@ package org.churchpresenter.slides.viewmodel
 
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import kotlinx.coroutines.CoroutineScope
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -336,3 +338,18 @@ internal fun isPresentationFile(file: File): Boolean =
  */
 internal fun DeckLoadError.isOperatorFile(): Boolean =
     this == DeckLoadError.PASSWORD_PROTECTED || this == DeckLoadError.EMPTY_DOCUMENT
+
+/**
+ * Decodes a rendered slide image into a bitmap on the IO dispatcher; null when [file] is missing or cannot
+ * be read.
+ */
+suspend fun loadSlideBitmap(file: File?): ImageBitmap? {
+    if (file == null) return null
+    return withContext(Dispatchers.IO) {
+        try {
+            org.jetbrains.skia.Image.makeFromEncoded(file.readBytes()).toComposeImageBitmap()
+        } catch (_: Exception) {
+            null
+        }
+    }
+}

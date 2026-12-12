@@ -83,15 +83,7 @@ internal fun DuplicateFinderState.DuplicateDeleteConfirmDialog() {
             StandardButton(
                 text = Strings.delete,
                 onClick = {
-                showDeleteConfirm = false
-                scope.launch {
-                    deleteLog = withContext(Dispatchers.IO) {
-                        filesToDelete.map { file ->
-                            try { file.delete(); "Deleted: ${file.absolutePath}" }
-                            catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
-                        }
-                    }
-                }
+                deleteMarkedFiles()
             },
                 intent = ButtonIntent.Critical,
             )
@@ -127,13 +119,7 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
             StandardButton(
                 text = Strings.fixAndScan,
                 onClick = {
-                showHomoglyphPrompt = false
-                scope.launch {
-                    withContext(Dispatchers.IO) {
-                        pendingHomoglyphFiles.forEach { DuplicateFinder.fixHomoglyphs(it) }
-                    }
-                    startScan()
-                }
+                fixPendingHomoglyphsAndScan()
             },
             )
         },
@@ -217,7 +203,7 @@ private fun DuplicateFinderState.CompareFileColumn(
         )
         // Delete checkbox + open
         val file = cg.songs.getOrNull(selected)?.file
-        val path = file?.canonicalPath
+        val path = file?.let { canonicalPath(it) }
         if (path != null) {
             val marked = path in markedForDelete
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {

@@ -68,17 +68,7 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
                     StandardButton(
                         text = Strings.selectSameFolder,
                         onClick = {
-                        val toMark = mutableSetOf<String>()
-                        for (group in filteredGroups) {
-                            // Group songs by folder, mark all but one per folder
-                            val byFolder = group.songs.groupBy { it.file.parentFile.canonicalPath }
-                            for ((_, songsInFolder) in byFolder) {
-                                if (songsInFolder.size > 1) {
-                                    songsInFolder.drop(1).forEach { toMark.add(it.file.canonicalPath) }
-                                }
-                            }
-                        }
-                        markedForDelete = markedForDelete + toMark
+                        markSameFolderDuplicates()
                     },
                         hierarchy = ButtonHierarchy.Tertiary,
                         intent = ButtonIntent.Neutral,
@@ -174,10 +164,9 @@ private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: Dupl
 @Composable
 private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songIdx: Int) {
     val song = group.songs[songIdx]
-    val canonPath = song.file.canonicalPath
+    val canonPath = canonicalPath(song.file)
     val isMarked = canonPath in markedForDelete
-    val isKept = keepFolder != null &&
-            canonPath.startsWith(keepFolder!!.canonicalPath)
+    val isKept = keepFolder != null && keepPath?.let { canonPath.startsWith(it) } == true
     Panel(
         shape = AppTheme.shapes.l,
         modifier = Modifier.fillMaxWidth().padding(start = 28.dp).rowClick {
