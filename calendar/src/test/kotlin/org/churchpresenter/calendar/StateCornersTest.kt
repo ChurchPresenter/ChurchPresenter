@@ -109,4 +109,30 @@ class StateCornersTest {
 
         assertEquals("am", state.selectedServiceId)
     }
+
+    @Test
+    fun `a merge keeps an open service that is still there, and opens nothing when nothing was open`() = runTest {
+        val state = stateWith(planned("am", "09:00"), planned("pm", "18:00"))
+        state.selectService("pm")
+        CalendarStore(folder).save(state.document.withoutService("am"))
+        state.reloadMerging(Dispatchers.Unconfined)
+        assertEquals("pm", state.selectedServiceId)
+
+        val fresh = stateWith(planned("am", "09:00"))
+        fresh.select(LocalDate.of(2030, 1, 1))
+        CalendarStore(folder).save(CalendarDocument())
+        fresh.reloadMerging(Dispatchers.Unconfined)
+        assertNull(fresh.selectedServiceId)
+    }
+
+    @Test
+    fun `a merge that removes the day's only open service leaves nothing open`() = runTest {
+        val state = stateWith(planned("am", "09:00"))
+        state.selectService("am")
+
+        CalendarStore(folder).save(state.document.withoutService("am"))
+        state.reloadMerging(Dispatchers.Unconfined)
+
+        assertNull(state.selectedServiceId)
+    }
 }

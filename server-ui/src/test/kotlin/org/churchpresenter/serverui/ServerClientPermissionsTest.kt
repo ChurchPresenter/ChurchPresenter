@@ -89,7 +89,7 @@ class ServerClientPermissionsTest {
             flip("Show activity notifications")
             openPermissions()
 
-            onNodeWithText("4 of 5 allowed").assertExists("notifications are not counted among what it may do")
+            onNodeWithText("5 of 6 allowed").assertExists("notifications are not counted among what it may do")
             onNodeWithText("No notifications").assertExists()
             onNodeWithText(ALL_ALLOWED).assertDoesNotExist()
         }
@@ -113,7 +113,10 @@ class ServerClientPermissionsTest {
         const val PERMISSIONS = "Permissions"
         const val ALL_ALLOWED = "All allowed"
 
-        /** Enable Server, API Key Protection, Allow File Upload and Schedule view page, above the clients card. */
-        const val SERVER_SWITCHES = 4
+        /**
+         * Enable Server, API Key Protection, Allow File Upload, Schedule view page and Web Planner, above
+         * the clients card.
+         */
+        const val SERVER_SWITCHES = 5
     }
 }

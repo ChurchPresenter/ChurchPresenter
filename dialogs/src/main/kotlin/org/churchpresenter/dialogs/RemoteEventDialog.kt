@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Cast
+import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EventBusy
@@ -73,6 +74,8 @@ import org.churchpresenter.strings.generated.resources.remote_api_qa_admin_conne
 import org.churchpresenter.strings.generated.resources.remote_api_qa_admin_connect_detail
 import org.churchpresenter.strings.generated.resources.remote_api_musician_connect
 import org.churchpresenter.strings.generated.resources.remote_api_musician_connect_detail
+import org.churchpresenter.strings.generated.resources.remote_api_planner_connect
+import org.churchpresenter.strings.generated.resources.remote_api_planner_connect_detail
 import org.churchpresenter.strings.generated.resources.remote_api_request_title
 import org.churchpresenter.strings.generated.resources.remote_api_request_title_queued
 import org.churchpresenter.strings.generated.resources.remote_client_allowed_badge
@@ -111,6 +114,7 @@ fun resolveRemoteEventPresentation(
         RemoteEventType.QA_CLEAR_ALL    -> stringResource(Res.string.remote_api_qa_clear_all)
         RemoteEventType.QA_ADMIN_CONNECT -> stringResource(Res.string.remote_api_qa_admin_connect)
         RemoteEventType.MUSICIAN_CONNECT -> stringResource(Res.string.remote_api_musician_connect)
+        RemoteEventType.PLANNER_CONNECT -> stringResource(Res.string.remote_api_planner_connect)
         else                            -> stringResource(Res.string.remote_api_request_title)
     }
     val typeIcon: ImageVector = when (event.type) {
@@ -121,6 +125,7 @@ fun resolveRemoteEventPresentation(
         RemoteEventType.CALENDAR_ENROLL,
         RemoteEventType.QA_ADMIN_CONNECT,
         RemoteEventType.MUSICIAN_CONNECT -> Icons.Filled.Smartphone
+        RemoteEventType.PLANNER_CONNECT -> Icons.Filled.Computer
         RemoteEventType.QA_ADD,
         RemoteEventType.QA_EDIT,
         RemoteEventType.QA_DELETE,
@@ -144,6 +149,7 @@ fun resolveRemoteEventPresentation(
             RemoteEventType.CALENDAR_ENROLL -> stringResource(Res.string.remote_api_calendar_enroll_detail)
             RemoteEventType.QA_ADMIN_CONNECT -> stringResource(Res.string.remote_api_qa_admin_connect_detail)
             RemoteEventType.MUSICIAN_CONNECT -> stringResource(Res.string.remote_api_musician_connect_detail)
+            RemoteEventType.PLANNER_CONNECT -> stringResource(Res.string.remote_api_planner_connect_detail)
             else -> ""
         }
     }

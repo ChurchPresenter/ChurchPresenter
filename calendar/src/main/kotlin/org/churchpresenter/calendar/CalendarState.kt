@@ -7,30 +7,41 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.model.CalendarDocument
+import org.churchpresenter.calendar.model.addingService
+import org.churchpresenter.calendar.model.editingService
+import org.churchpresenter.calendar.model.idsToDelete
+import org.churchpresenter.calendar.model.deletingService
+import org.churchpresenter.calendar.model.copyingService
+import org.churchpresenter.calendar.model.savingTemplate
+import org.churchpresenter.calendar.model.TemplateParts
+import org.churchpresenter.calendar.model.layingOutTimes
+import org.churchpresenter.calendar.model.settingCueEnabled
+import org.churchpresenter.calendar.model.settingArmed
+import org.churchpresenter.calendar.model.addingRows
+import org.churchpresenter.calendar.model.replacingRow
+import org.churchpresenter.calendar.model.correctingRow
+import org.churchpresenter.calendar.model.removingRow
+import org.churchpresenter.calendar.model.movingRow
+import org.churchpresenter.calendar.model.settingPlannedSeconds
+import org.churchpresenter.calendar.model.settingRowTiming
+import org.churchpresenter.calendar.model.addingSection
+import org.churchpresenter.calendar.model.settingSectionColor
+import org.churchpresenter.calendar.model.renamingSection
+import org.churchpresenter.calendar.model.removingSection
 import org.churchpresenter.calendar.model.CalendarPreferences
-import org.churchpresenter.calendar.model.CopiedRows
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.PresetDocument
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.PreflightProblem
 import org.churchpresenter.calendar.model.preflight
 import org.churchpresenter.calendar.model.typedBookNames
-import org.churchpresenter.calendar.model.SavedTemplate
-import org.churchpresenter.calendar.model.SectionStyle
 import org.churchpresenter.calendar.model.ServiceKind
 import org.churchpresenter.calendar.model.ServiceRepeat
-import org.churchpresenter.calendar.model.isDurationTimer
-import org.churchpresenter.calendar.model.withNewId
-import org.churchpresenter.calendar.model.withStartMovedFrom
-import org.churchpresenter.calendar.model.withTimesLaidOut
-import org.churchpresenter.calendar.model.withTimerSeconds
 import org.churchpresenter.calendar.model.withCuesAsRows
-import org.churchpresenter.calendar.model.copiedRows
 import org.churchpresenter.calendar.model.parseStoredDate
 import org.churchpresenter.calendar.model.stampingChanged
 import org.churchpresenter.calendar.model.storedDate
 import org.churchpresenter.calendar.model.ServiceTemplate
-import org.churchpresenter.calendar.model.withServices
 import org.churchpresenter.calendar.model.withUniqueRowIds
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -40,7 +51,6 @@ import java.io.File
 import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
-import java.util.UUID
 /**
  * What the planner is showing, and the only thing that writes [CalendarStore].
  *
@@ -277,70 +287,18 @@ class CalendarState(
         template: ServiceTemplate = ServiceTemplate.Blank,
         date: LocalDate = selectedDate,
     ): PlannedService {
-        // Copied rows are re-keyed, or the new service and the one it came from share row ids — and
-        // plannedSeconds is keyed by them, so editing one estimate would move the other's too.
-        val rows = when (template) {
-            ServiceTemplate.Blank -> CopiedRows(emptyList(), emptyMap())
-            is ServiceTemplate.CopyOf ->
-                copiedRows(template.service.items, template.service.plannedSeconds, template.service.timing)
-            is ServiceTemplate.Saved ->
-                copiedRows(template.template.items, template.template.plannedSeconds, template.template.timing)
-            is ServiceTemplate.FromSchedule -> scheduleRows(template.items)
-        }
-        val service = PlannedService(
-            id = UUID.randomUUID().toString(),
-            date = storedDate(date),
-            name = name,
-            startTime = startTime,
-            kind = kind.id,
-            items = rows.items,
-            plannedSeconds = rows.plannedSeconds,
-            timing = rows.timing,
-            armed = document.preferences.armByDefault,
-        )
-        commit(document.withService(service))
+        val added = document.addingService(name, startTime, kind, template, date)
+        commit(added.document)
         select(date)
-        selectedServiceId = service.id
-        return service
+        selectedServiceId = added.service.id
+        return added.service
     }
 
-    /**
-     * The Schedule tab's rows as a new service's, **ids kept** so the Schedule is recognised as
-     * this service afterwards. A row whose id another service already holds -- one loaded from the
-     * calendar and kept -- is the one exception: sharing it would tie the two services together.
-     */
-    private fun scheduleRows(items: List<ScheduleItem>): CopiedRows {
-        val taken = document.services.flatMapTo(HashSet()) { service -> service.items.map { it.id } }
-        return CopiedRows(items.map { if (it.id in taken) it.withNewId() else it }, emptyMap())
-    }
-
-    /**
-     * Saves [service]'s name, time and kind — and, with [wholeSeries], the same three on every other
-     * occurrence of its series. Never the run of show: each week's is its own.
-     */
-    /**
-     * Saves an edited service -- and moves its plan with it.
-     *
-     * A start time that changed carries every pinned row and cue by the same amount, so a
-     * pre-service sequence built as `−20 / −15 / −5` still reads that way after the service moves.
-     * See [withStartMovedFrom]. Each service of a series is shifted by its *own* difference, not
-     * by the edited one's.
-     *
-     * A new date moves this service alone, never the rest of its series, and the calendar follows
-     * it to its new day.
-     */
+    /** Saves an edited service -- see [editingService] -- and follows it to a new date. */
     fun updateService(service: PlannedService, wholeSeries: Boolean = false) {
-        val target = document.serviceById(service.id)
-            ?.let { service.withStartMovedFrom(it.startTime) }
-            ?: service
-        val siblings = if (wholeSeries) document.servicesInSeries(service.seriesId) else emptyList()
-        val updated = siblings
-            .filterNot { it.id == service.id }
-            .map {
-                it.copy(name = service.name, startTime = service.startTime, kind = service.kind)
-                    .withStartMovedFrom(it.startTime)
-            }
-        commit(document.withServices(listOf(target) + updated))
+        val edited = document.editingService(service, wholeSeries)
+        commit(edited.document)
+        val target = edited.service
         if (target.date != storedDate(selectedDate)) {
             parseStoredDate(target.date)?.let(::select)
             selectedServiceId = target.id
@@ -348,13 +306,9 @@ class CalendarState(
     }
 
     fun deleteService(id: String, wholeSeries: Boolean = false) {
-        val target = document.serviceById(id) ?: return
-        val ids = if (wholeSeries && target.isInSeries()) {
-            document.servicesInSeries(target.seriesId).map { it.id }
-        } else {
-            listOf(id)
-        }
-        commit(ids.fold(document) { current, each -> current.withoutService(each) })
+        val ids = document.idsToDelete(id, wholeSeries)
+        if (ids.isEmpty()) return
+        commit(document.deletingService(id, wholeSeries))
         if (selectedServiceId in ids) {
             selectedServiceId = servicesOnDay.firstOrNull()?.id
         }
@@ -362,15 +316,7 @@ class CalendarState(
 
     // ── Copy ──────────────────────────────────────────────────────────────────
 
-    /**
-     * Plans a copy of [service] on each of [dates] — the Copy sheet's **Paste** and **Create N**.
-     *
-     * With [includeRunOfShow] each copy gets its own re-keyed run of show, and with [includeCues]
-     * the cue rows in it; without either, an empty service with the same name, time and kind. A [repeat]
-     * other than NONE makes the copies — and
-     * [service] itself, unless it already belongs to one — a series, which is what lets a later
-     * edit or delete reach all of them. One commit for the lot, so the file is written once.
-     */
+    /** Plans a copy of [service] on each of [dates] -- see [copyingService]. One commit for the lot. */
     fun copyService(
         service: PlannedService,
         dates: List<LocalDate>,
@@ -379,49 +325,12 @@ class CalendarState(
         repeat: ServiceRepeat = ServiceRepeat.NONE,
     ) {
         if (dates.isEmpty()) return
-        val seriesId = when {
-            repeat == ServiceRepeat.NONE -> ""
-            service.isInSeries() -> service.seriesId
-            else -> UUID.randomUUID().toString()
-        }
-        val kept = service.items.filter { item ->
-            if (item is ScheduleItem.CueItem) includeCues else includeRunOfShow
-        }
-        val copies = dates.map { date ->
-            val rows = copiedRows(kept, service.plannedSeconds, service.timing)
-            PlannedService(
-                id = UUID.randomUUID().toString(),
-                date = storedDate(date),
-                name = service.name,
-                startTime = service.startTime,
-                kind = service.kind,
-                items = rows.items,
-                plannedSeconds = rows.plannedSeconds,
-                timing = rows.timing,
-                armed = service.armed,
-                seriesId = seriesId,
-                repeat = if (seriesId.isEmpty()) "" else repeat.id,
-            )
-        }
-        val source = if (seriesId.isNotEmpty() && !service.isInSeries()) {
-            listOf(service.copy(seriesId = seriesId, repeat = repeat.id))
-        } else {
-            emptyList()
-        }
-        commit(document.withServices(source + copies))
+        commit(document.copyingService(service, dates, includeRunOfShow, includeCues, repeat))
     }
 
     // ── Templates ─────────────────────────────────────────────────────────────
 
-    /**
-     * Saves [service]'s run of show as a template called [name], replacing one of the same name.
-     *
-     * Replacing rather than duplicating: saving "Sunday Morning" again after improving it is the
-     * common case, and two templates by one name are indistinguishable in the `Start from` list.
-     * [includeSections], [includeItems] and [includeCues] are the sheet's Include boxes — the
-     * headings alone make a skeleton to fill each week; the items alone, a set list without its
-     * structure; the cues, the same automation every week without redoing it.
-     */
+    /** Saves [service]'s run of show as a template called [name] -- see [savingTemplate]. */
     fun saveTemplate(
         service: PlannedService,
         name: String,
@@ -429,146 +338,69 @@ class CalendarState(
         includeItems: Boolean = true,
         includeCues: Boolean = true,
     ) {
-        val trimmed = name.trim()
-        if (trimmed.isEmpty()) return
-        val kept = service.items.filter { item ->
-            when (item) {
-                is ScheduleItem.LabelItem -> includeSections
-                is ScheduleItem.CueItem -> includeCues
-                else -> includeItems
-            }
-        }
-        val rows = copiedRows(kept, service.plannedSeconds, service.timing)
-        val existing = document.templates.firstOrNull { it.name.equals(trimmed, ignoreCase = true) }
-        commit(
-            document.withTemplate(
-                SavedTemplate(
-                    id = existing?.id ?: UUID.randomUUID().toString(),
-                    name = trimmed,
-                    startTime = service.startTime,
-                    kind = service.kind,
-                    items = rows.items,
-                    plannedSeconds = rows.plannedSeconds,
-                    timing = rows.timing,
-                )
-            )
-        )
+        if (name.isBlank()) return
+        commit(document.savingTemplate(service, name, TemplateParts(includeSections, includeItems, includeCues)))
     }
 
     fun deleteTemplate(id: String) {
         commit(document.withoutTemplate(id))
     }
 
-    /** Times every row of the service from the first one -- see [withTimesLaidOut]. */
-    fun layOutTimes(serviceId: String) {
-        val service = document.serviceById(serviceId) ?: return
-        commit(document.withService(service.withTimesLaidOut()))
-    }
+    /** Times every row of the service from the first one -- see [layingOutTimes]. */
+    fun layOutTimes(serviceId: String) = commitIfFound(serviceId) { layingOutTimes(serviceId) }
 
     // ── Cues ──────────────────────────────────────────────────────────────────
 
-    /** Ticks or unticks one cue — "skip this one" — without touching the rest. */
+    /** Ticks or unticks one cue -- "skip this one" -- without touching the rest. */
     fun setCueEnabled(serviceId: String, cueId: String, enabled: Boolean) {
         val service = document.serviceById(serviceId) ?: return
-        val cue = service.cueRows().firstOrNull { it.id == cueId } ?: return
-        // In place, not re-placed: ticking a cue is not moving it.
-        val rows = service.items.map { if (it.id == cueId) cue.copy(enabled = enabled) else it }
-        commit(document.withService(service.copy(items = rows)))
+        if (service.cueRows().none { it.id == cueId }) return
+        commit(document.settingCueEnabled(serviceId, cueId, enabled))
     }
 
     /** Arms or disarms every cue on the service at once. */
-    fun setArmed(serviceId: String, armed: Boolean) {
-        val service = document.serviceById(serviceId) ?: return
-        commit(document.withService(service.copy(armed = armed)))
-    }
+    fun setArmed(serviceId: String, armed: Boolean) = commitIfFound(serviceId) { settingArmed(serviceId, armed) }
 
     // ── Run of show ───────────────────────────────────────────────────────────
-    fun addItems(serviceId: String, items: List<ScheduleItem>, at: Int? = null) {
-        val service = document.serviceById(serviceId) ?: return
-        val next = service.items.toMutableList()
-        val index = at?.coerceIn(0, next.size) ?: next.size
-        next.addAll(index, items)
-        commit(document.withService(service.copy(items = next)))
-    }
+    fun addItems(serviceId: String, items: List<ScheduleItem>, at: Int? = null) =
+        commitIfFound(serviceId) { addingRows(serviceId, items, at) }
 
-    /**
-     * Swaps the row [itemId] for [items], keeping its place in the order.
-     *
-     * The planned length is deliberately **not** carried over: the replacement is a different
-     * thing, and an estimate measured for the song that was there says nothing about the one that
-     * now is. It is dropped rather than silently inherited.
-     */
-    fun replaceItem(serviceId: String, itemId: String, items: List<ScheduleItem>) {
-        val service = document.serviceById(serviceId) ?: return
-        val index = service.items.indexOfFirst { it.id == itemId }
-        if (index < 0) return
-        val next = service.items.toMutableList()
-        next.removeAt(index)
-        next.addAll(index, items)
-        commit(
-            document.withService(
-                service.copy(items = next, plannedSeconds = service.plannedSeconds - itemId)
-            )
-        )
-    }
+    /** Swaps the row [itemId] for [items], keeping its place -- see [replacingRow]. */
+    fun replaceItem(serviceId: String, itemId: String, items: List<ScheduleItem>) =
+        commitIfRow(serviceId, itemId) { replacingRow(serviceId, itemId, items) }
 
-    /**
-     * Swaps one row for [item], which carries the same id -- a row pointed at a file that moved.
-     * Unlike [replaceItem], the planned length and timing stay: it is the same row, corrected.
-     */
-    fun updateItem(serviceId: String, item: ScheduleItem) {
-        val service = document.serviceById(serviceId) ?: return
-        val index = service.items.indexOfFirst { it.id == item.id }
-        if (index < 0) return
-        commit(document.withService(service.copy(items = service.items.toMutableList().also { it[index] = item })))
-    }
+    /** Swaps one row for [item], which carries the same id -- see [correctingRow]. */
+    fun updateItem(serviceId: String, item: ScheduleItem) =
+        commitIfRow(serviceId, item.id) { correctingRow(serviceId, item) }
 
-    fun removeItem(serviceId: String, itemId: String) {
-        val service = document.serviceById(serviceId) ?: return
-        commit(
-            document.withService(
-                service.copy(
-                    items = service.items.filterNot { it.id == itemId },
-                    // Drop the estimate with the row, or the totals keep counting a row nobody sees.
-                    plannedSeconds = service.plannedSeconds - itemId,
-                )
-            )
-        )
-    }
+    fun removeItem(serviceId: String, itemId: String) = commitIfFound(serviceId) { removingRow(serviceId, itemId) }
 
     /** Moves the row at [from] to [to], both indices into the run of show. */
     fun moveItem(serviceId: String, from: Int, to: Int) {
         val service = document.serviceById(serviceId) ?: return
         if (from !in service.items.indices) return
-        val next = service.items.toMutableList()
-        val item = next.removeAt(from)
-        next.add(to.coerceIn(0, next.size), item)
-        commit(document.withService(service.copy(items = next)))
-    }
-    /** Sets a row's planned length, or clears it when [seconds] is null. */
-    /**
-     * Sets a row's planned length. On a duration timer the length *is* the timer, so typing `10:00`
-     * on one makes it a ten-minute countdown rather than an estimate beside a fifteen-minute one.
-     */
-    fun setPlannedSeconds(serviceId: String, itemId: String, seconds: Int?) {
-        val service = document.serviceById(serviceId) ?: return
-        val next = if (seconds == null) {
-            service.plannedSeconds - itemId
-        } else {
-            service.plannedSeconds + (itemId to seconds)
-        }
-        val rows = service.items.map { row ->
-            val timer = (row as? ScheduleItem.AnnouncementItem)?.takeIf { it.id == itemId && it.isDurationTimer() }
-            if (seconds != null && timer != null) timer.withTimerSeconds(seconds) else row
-        }
-        commit(document.withService(service.copy(items = rows, plannedSeconds = next)))
+        commit(document.movingRow(serviceId, from, to))
     }
 
+    /** Sets a row's planned length, or clears it -- see [settingPlannedSeconds]. */
+    fun setPlannedSeconds(serviceId: String, itemId: String, seconds: Int?) =
+        commitIfFound(serviceId) { settingPlannedSeconds(serviceId, itemId, seconds) }
+
     /** Sets how a row runs -- its start, repeats and end. The default entry is dropped, not stored. */
-    fun setTiming(serviceId: String, itemId: String, timing: RowTiming) {
+    fun setTiming(serviceId: String, itemId: String, timing: RowTiming) =
+        commitIfFound(serviceId) { settingRowTiming(serviceId, itemId, timing) }
+
+    /** Commits [edit] when service [serviceId] exists; nothing is written when it does not. */
+    private inline fun commitIfFound(serviceId: String, edit: CalendarDocument.() -> CalendarDocument) {
+        if (document.serviceById(serviceId) == null) return
+        commit(document.edit())
+    }
+
+    /** As [commitIfFound], when the service also holds row [itemId]. */
+    private inline fun commitIfRow(serviceId: String, itemId: String, edit: CalendarDocument.() -> CalendarDocument) {
         val service = document.serviceById(serviceId) ?: return
-        val next = if (timing.isDefault()) service.timing - itemId else service.timing + (itemId to timing)
-        commit(document.withService(service.copy(timing = next)))
+        if (service.items.none { it.id == itemId }) return
+        commit(document.edit())
     }
     // ── The song library ──────────────────────────────────────────────────────
 
@@ -600,42 +432,18 @@ class CalendarState(
         commit(document.copy(preferences = preferences))
     }
 
-    /**
-     * Adds a section, or does nothing if one by that name already exists.
-     *
-     * Names are the identity — see [CalendarPreferences.sections] — so two entries called `Worship`
-     * would be two rules for the same heading, and which one won would depend on list order.
-     */
-    fun addSection(name: String, colorHex: String) {
-        val trimmed = name.trim()
-        val existing = document.preferences.sections
-        if (trimmed.isEmpty() || existing.any { it.name.equals(trimmed, ignoreCase = true) }) return
-        updatePreferences(document.preferences.copy(sections = existing + SectionStyle(trimmed, colorHex)))
-    }
+    /** Adds a section, or does nothing if one by that name already exists -- see [addingSection]. */
+    fun addSection(name: String, colorHex: String) = commitIfChanged(document.addingSection(name, colorHex))
 
-    fun setSectionColor(name: String, colorHex: String) {
-        val next = document.preferences.sections.map {
-            if (it.name == name) it.copy(colorHex = colorHex) else it
-        }
-        updatePreferences(document.preferences.copy(sections = next))
-    }
+    fun setSectionColor(name: String, colorHex: String) = commit(document.settingSectionColor(name, colorHex))
 
     /** Renames a section, leaving headings already placed in a run of show untouched. */
-    fun renameSection(from: String, to: String) {
-        val trimmed = to.trim()
-        val existing = document.preferences.sections
-        if (trimmed.isEmpty() || existing.any { it.name.equals(trimmed, ignoreCase = true) && it.name != from }) return
-        updatePreferences(
-            document.preferences.copy(
-                sections = existing.map { if (it.name == from) it.copy(name = trimmed) else it },
-                pdfExport = document.preferences.pdfExport.withSectionRenamed(from, trimmed),
-            )
-        )
-    }
+    fun renameSection(from: String, to: String) = commitIfChanged(document.renamingSection(from, to))
 
-    fun removeSection(name: String) {
-        val next = document.preferences.sections.filterNot { it.name == name }
-        updatePreferences(document.preferences.copy(sections = next))
+    fun removeSection(name: String) = commit(document.removingSection(name))
+
+    private fun commitIfChanged(next: CalendarDocument) {
+        if (next != document) commit(next)
     }
 
     // ── Persistence ───────────────────────────────────────────────────────────

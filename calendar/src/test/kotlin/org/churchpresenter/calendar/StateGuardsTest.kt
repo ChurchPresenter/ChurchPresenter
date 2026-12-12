@@ -393,4 +393,37 @@ class StateGuardsTest {
         assertEquals(1, state.servicesOn(today).size)
         assertEquals(1, state.servicesOnSelectedDate.size)
     }
+
+    @Test
+    fun `a correction, a delete, a copy, a template or a section that comes to nothing writes nothing`() {
+        val state = state()
+        val service = state.sunday()
+        state.addItems(service.id, listOf(song("a")))
+        state.addSection("Worship", "#111111")
+        val before = state.document
+
+        state.updateItem("gone", song("a"))
+        state.updateItem(service.id, song("missing"))
+        state.deleteService("gone")
+        state.copyService(service, emptyList(), includeRunOfShow = true, includeCues = true)
+        state.saveTemplate(service, "  ")
+        state.addSection("worship", "#222222")
+        state.renameSection("Worship", " ")
+        state.removeItem("gone", "a")
+
+        assertEquals(before, state.document)
+    }
+
+    @Test
+    fun `a corrected row keeps its place`() {
+        val state = state()
+        val service = state.sunday()
+        state.addItems(service.id, listOf(song("a"), song("b")))
+
+        state.updateItem(service.id, ScheduleItem.SongItem("a", 2, "Fixed", "Hymns", "Hymns::2"))
+
+        val rows = state.document.serviceById(service.id)!!.items
+        assertEquals(listOf("a", "b"), rows.map { it.id })
+        assertEquals("Fixed", (rows.first() as ScheduleItem.SongItem).title)
+    }
 }

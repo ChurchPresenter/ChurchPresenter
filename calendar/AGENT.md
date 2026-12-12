@@ -70,6 +70,7 @@ The rows below marked *core* are there; the rest are here.
 | *core* `model/ReferenceParser.kt` | `John 3:16-17` → a `BibleVerseItem`; and the browsed-verse builder |
 | *core* `model/RowIdentity.kt` | Re-keying rows, and the unique-id pass every load goes through |
 | *core* `model/ServiceTemplate.kt` | What a new service starts from |
+| *core* `model/ServiceEdits.kt`, `model/RowEdits.kt`, `model/SectionEdits.kt` | Every edit the planner makes, as a function of the document: `CalendarState` and the web planner (`:server`'s `PlannerEdits.kt`) both call them. Pure |
 | *core* `model/RunOfShowPdf.kt` | The PDF export, via PDFBox |
 | `CalendarStore.kt` | `calendar.json`, its three backups and its corrupt-file quarantine |
 | `CalendarState.kt` | What the window is showing; the only thing that writes the store |
@@ -115,6 +116,9 @@ The rows below marked *core* are there; the rest are here.
   is `CalendarPreferences.use24HourClock`, provided once at the root of `CalendarApp`.
 - **Icons are vector assets, never text or emoji.** The design this was built from uses `♪`, `✝`
   and `▣`; the root `AGENT.md` forbids exactly that. See `ui/ItemLook.kt`.
+- **An edit's rule lives in `model/`'s `*Edits.kt`, not in `CalendarState`.** The web planner makes
+  the same edits without the window; a rule added to `CalendarState` alone would apply in one and
+  not the other.
 - **Every mutation saves.** `CalendarState.commit` is the only place the document changes and the
   only place it is written, so "saved immediately" is true by construction rather than by every
   author remembering. Do not add a mutation that bypasses it.

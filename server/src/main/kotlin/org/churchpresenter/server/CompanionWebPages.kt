@@ -37,3 +37,7 @@ internal fun presentationRemotePageHtml(): String = presentationRemotePage
 private val scheduleViewPage by lazy { companionResource("schedule-view.html") }
 
 internal fun scheduleViewPageHtml(): String = scheduleViewPage
+
+private val plannerPage by lazy { companionResource("planner.html") }
+
+internal fun plannerPageHtml(): String = plannerPage

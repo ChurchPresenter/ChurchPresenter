@@ -57,6 +57,7 @@ for its permissions. Read `GET /api/status`'s `permissions` to hide what would b
 | Remove from the schedule | WS `remove_from_schedule` |
 | Go live | `POST /api/project`, `/api/drawing/frame`, `/api/drawing/end`; WS `project` |
 | Upload files | `POST /api/presentations/upload`, `/api/pictures/upload`, `/api/media/upload` |
+| Plan calendar | `POST /api/planner/edit` |
 
 A sixth switch, *Show activity notifications*, refuses nothing: it decides whether what the device
 does shows a toast on the desktop.
@@ -87,7 +88,7 @@ curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
 
 ## Route Index
 
-Every HTTP and WebSocket route the server registers (95). Paths are written exactly as the server
+Every HTTP and WebSocket route the server registers (104). Paths are written exactly as the server
 registers them; `{name}` is a path parameter.
 
 ### Info, songs and schedule
@@ -221,6 +222,24 @@ registers them; `{name}` is a path parameter.
 | `GET /api/signage/manifest` | Player token | dev | Its manifest; version in `ETag` |
 | `GET /api/signage/files/{sha256}` | Player token | dev | A file of its manifest, by SHA-256 |
 | `GET /api/signage/agent/{platform}` | Player token | dev | The player build it was offered, for its own platform |
+
+### Web planner
+
+Local network only: every route answers `404` until **Web Planner** is switched on in Server
+settings, and to anything arriving through the tunnel. See [Web Planner](#web-planner).
+
+| Route | Auth | Dev mode | Notes |
+|-------|------|----------|-------|
+| `GET /planner` | Open, local network only | — | The planner page |
+| `GET /api/planner/strings` | Open, local network only | — | The page's words in the app's language |
+| `POST /api/planner/connect` | API key | — | *approval* (once per device) |
+| `GET /api/planner/calendar` | API key, connected device | — | Services in a date range |
+| `GET /api/planner/songs` | API key, connected device | — | Song search |
+| `GET /api/planner/song` | API key, connected device | — | One song with all its sections |
+| `GET /api/planner/presets` | API key, connected device | — | Saved presets, by name and kind |
+| `GET /api/planner/bibles` | API key, connected device | — | Every installed translation |
+| `GET /api/planner/bible` | API key, connected device | — | A translation's books, or a chapter's verses |
+| `POST /api/planner/edit` | API key, connected device | — | One change to the calendar; needs *Plan calendar* |
 
 ### Calendar, certificates and the WebSocket
 
@@ -720,6 +739,63 @@ switched on in Server settings, and answer `404` to anything arriving through th
 
 `state` is `upcoming`, `live` or `done`. Fields at their default are omitted. Rows carry no ids,
 text, notes, file paths or addresses.
+
+## Web Planner
+
+`GET /planner` is a page for planning Calendar services from another computer on the local network,
+with the song words, verse text, presets and sections in view. Every `/api/planner/` route answers
+`404` until **Web Planner** is switched on in Server settings, and to anything arriving through the
+tunnel.
+
+**Connecting.** A browser names itself with an `X-Device-Id` of 32 to 64 characters, kept across
+visits, and sends `X-Api-Key` when the API key is on. `POST /api/planner/connect` with
+`{"deviceName":"Office PC"}` asks the operator to let it in, the way a phone is approved; a device on
+the Allowed list is let in without a prompt. The answer is `{"ok":true}`, `403 {"error":"connection_denied"}`,
+or `429 {"error":"connect_pending"}` while five prompts are open or this device already has one. A
+connection lasts while the app runs; any other route answers `401 {"error":"not_connected"}` until the
+device has connected, and `403 {"error":"blocked"}` once it is blocked. Every `POST` whose `Origin`
+names another host is refused with `403 {"error":"bad_origin"}`.
+
+**Reading.**
+
+| Route | Query | Answer |
+|-------|-------|--------|
+| `GET /api/planner/calendar` | `from`, `to` (`YYYY-MM-DD`, inclusive) | `services` (each with `rows`, every row's `clock`, `plannedSeconds` and `timing`), `templates`, `sections`, `use24HourClock`, `defaultStartTime`, `canEdit` |
+| `GET /api/planner/songs` | `q`, `songbook` | `songbooks`, up to 200 `songs` (`songId`, `number`, `title`, `songbook`, `firstLine`), `total` |
+| `GET /api/planner/song` | `id` (a `songId`) | As `GET /api/songs/{identifier}` |
+| `GET /api/planner/presets` | — | `[{"id","name","kind","detail"}]`; `detail` is a file's name, never its path |
+| `GET /api/planner/bibles` | — | `[{"id","title","abbreviation"}]`, every `.spb` in the Bible folder |
+| `GET /api/planner/bible` | `bible`, then `book` and `chapter` | The books with chapter counts, or that chapter's `verses` |
+
+**Changing.** `POST /api/planner/edit` takes one change, named by `type`. An edit to a service
+carries `expect`, the service's `updatedAt` as last read: when it has changed since, the answer is
+`409 {"error":"stale"}` and the page reads it again. Other failures are `404 {"error":"not_found"}`
+(a service, row or template that is gone) and `400 {"error":"invalid"}`. A device with *Plan calendar*
+switched off gets `403 {"error":"not_permitted"}`.
+
+| `type` | Fields |
+|--------|--------|
+| `addService` | `date`, `name`, `startTime`, `kind`, `from` (a template's or a service's id, or empty); answers `serviceId` |
+| `updateService` | `serviceId`, `date`, `name`, `startTime`, `kind`, `wholeSeries` |
+| `deleteService` | `serviceId`, `wholeSeries` |
+| `copyService` | `serviceId`, `dates`, `includeRunOfShow`, `includeCues`, `repeat` (`""`, `weekly`, `biweekly`, `monthly`) |
+| `saveTemplate` | `serviceId`, `name`, `includeSections`, `includeItems`, `includeCues` |
+| `deleteTemplate` | `templateId` |
+| `layOutTimes`, `setArmed` | `serviceId`; `armed` |
+| `addRows`, `replaceRow` | `serviceId`, `rows`, `at` (index, or the end); `rowId` |
+| `removeRow`, `moveRow` | `serviceId`, `rowId`; `from`, `to` |
+| `setPlannedSeconds`, `setTiming`, `setCueEnabled` | `serviceId`, `rowId`, and `seconds`, `timing` or `enabled` |
+| `addSection`, `setSectionColor`, `renameSection`, `removeSection` | `name`, `color`; `from`, `to` |
+
+A row is sent the way a phone sends one, by `type`: `song` (`songId`), `bible` (`title` as a
+reference, `bookId`), `section` (`title`, `color`), `ministry` (`title`, `detail`) or `preset`
+(`presetId`), each with a new `id`. The desktop rebuilds it from its own library, so nothing a browser
+sends becomes a row as it is.
+
+```json
+{"type":"addRows","serviceId":"…","expect":"2026-12-11T09:14:02Z",
+ "rows":[{"type":"song","id":"…","title":"Amazing Grace","songId":"Hymns::5"}]}
+```
 
 ---
 

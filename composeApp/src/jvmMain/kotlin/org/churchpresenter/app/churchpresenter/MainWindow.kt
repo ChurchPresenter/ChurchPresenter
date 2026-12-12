@@ -408,6 +408,7 @@ private fun AppRootState.MainWindowContent(
             ServerCommandWiring()
             QaAndPresentationConnectRequests()
             AdminAndMusicianConnectRequests()
+            WebPlannerWiring()
             ServerBroadcastWiring()
 
             AppMenuBar()

@@ -81,4 +81,23 @@ class ResolverRowsTest {
         assertEquals(setOf("a"), kept.service.timing.keys)
         assertEquals(90, kept.service.timing.getValue("a").runSeconds)
     }
+
+    @Test
+    fun `a row a planner adds is rebuilt here, and a ref or a bad id is not added`() {
+        assertIs<ScheduleItem.SongItem>(resolver.resolveNewRow(RemoteRow.Song("new", "Lettered Hymn")))
+        assertEquals(null, resolver.resolveNewRow(RemoteRow.Ref("ref", "Someone else's row")))
+        assertEquals(null, resolver.resolveNewRow(RemoteRow.Ministry("bad id", "Prayer")))
+    }
+
+    @Test
+    fun `a timing is cleaned of a bad time, an unknown end and numbers past the caps`() {
+        val clean = Resolver.cleanTiming(
+            RowTiming(startAt = "soon", followsPrevious = true, runSeconds = -5, repeats = 10_000, atEnd = "boom"),
+        )
+
+        assertEquals("", clean.startAt)
+        assertEquals(0, clean.runSeconds)
+        assertEquals(WireLimits.MAX_REPEATS, clean.repeats)
+        assertEquals("hold", clean.atEnd)
+    }
 }

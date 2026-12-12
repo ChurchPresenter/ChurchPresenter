@@ -7,6 +7,7 @@ import org.churchpresenter.server.RemoteEventType
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Cast
+import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.QuestionAnswer
@@ -245,6 +246,10 @@ class RemoteEventContentTest {
             assertTrue(resolved.getValue(type).bodyTitle.isNotBlank(), "$type says what is connecting")
             assertEquals(Icons.Filled.Smartphone, resolved.getValue(type).typeIcon)
         }
+        val planner = resolved.getValue(RemoteEventType.PLANNER_CONNECT)
+        assertEquals("Open the Web Planner", planner.actionLabel)
+        assertTrue("Plan calendar" in planner.bodyTitle, "the prompt says how to keep it to looking")
+        assertEquals(Icons.Filled.Computer, planner.typeIcon, "a computer, not a phone")
         listOf(RemoteEventType.PRESENT, RemoteEventType.UPLOAD, RemoteEventType.CLEAR).forEach { type ->
             assertEquals(Icons.Filled.Notifications, resolved.getValue(type).typeIcon, "$type is a plain request")
             assertEquals("", resolved.getValue(type).bodyTitle)
