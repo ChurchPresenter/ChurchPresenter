@@ -111,7 +111,8 @@ internal fun MainDesktopScope.PicturesTabPane() {
         hostWindow = hostWindow,
         appSettings = appSettings,
         onAddToSchedule = { folderPath, folderName, imageCount ->
-            currentScheduleActions.addPicture(folderPath, folderName, imageCount)
+            // The folder's audio goes with it (#1175).
+            currentScheduleActions.addPicture(folderPath, folderName, imageCount, picturesViewModel.soundtrack)
         },
         onAddPictureToSchedule = { image, folderImageCount ->
             currentScheduleActions.addSinglePicture(image, folderImageCount)
@@ -122,6 +123,7 @@ internal fun MainDesktopScope.PicturesTabPane() {
         onSavePreset = { folderPath, folderName, imageCount ->
             state.presetToSave = ScheduleItem.PictureItem(
                 UUID.randomUUID().toString(), folderPath, folderName, imageCount,
+                soundtrack = picturesViewModel.soundtrack,
             )
         },
         onInstanceLinkSendProject = link.sendProject,

@@ -34,6 +34,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_preview_missing
+import org.churchpresenter.calendar.generated.resources.calendar_preview_audio
+import org.churchpresenter.calendar.generated.resources.calendar_preview_audio_fit
 import org.churchpresenter.calendar.generated.resources.calendar_preview_none
 import org.churchpresenter.calendar.generated.resources.calendar_preview_pictures
 import org.churchpresenter.calendar.generated.resources.calendar_preview_pictures_cap
@@ -142,6 +144,15 @@ private fun PicturePreview(item: ScheduleItem.PictureItem) {
             stringResource(Res.string.calendar_preview_pictures, total)
         }
     )
+    // The audio the slideshow plays with it (#1175).
+    item.soundtrack?.takeIf { it.tracks.isNotEmpty() }?.let { st ->
+        Caption(
+            stringResource(
+                if (st.fitToAudio) Res.string.calendar_preview_audio_fit else Res.string.calendar_preview_audio,
+                st.tracks.size,
+            )
+        )
+    }
 }
 
 @Composable

@@ -75,6 +75,8 @@ sealed class ScheduleItem {
          * the folder's first -- which is what it did before this existed (#652).
          */
         val imagePath: String = "",
+        /** The audio the slideshow plays (#1175); null for none. Old files without it still load. */
+        val soundtrack: PictureSoundtrack? = null,
     ) : ScheduleItem()
 
     @Serializable

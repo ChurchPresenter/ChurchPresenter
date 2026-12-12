@@ -30,7 +30,7 @@ internal class ScheduleActionsRecorder {
         addBibleVerse = { book, chapter, verse, text, range, bookId ->
             added += "bible:$book:$chapter:$verse:$text:$range:$bookId"
         },
-        addPicture = { path, name, count -> added += "picture:$path:$name:$count" },
+        addPicture = { path, name, count, _ -> added += "picture:$path:$name:$count" },
         addSinglePicture = { image, count -> added += "singlePicture:${image.path}:$count" },
         addPresentation = { path, name, slides, type -> added += "presentation:$path:$name:$slides:$type" },
         addMedia = { url, title, type, _ -> added += "media:$url:$title:$type" },

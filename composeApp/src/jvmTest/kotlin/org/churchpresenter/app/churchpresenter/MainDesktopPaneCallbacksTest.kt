@@ -67,7 +67,7 @@ class MainDesktopPaneCallbacksTest : MainDesktopComposeHarness() {
         val folder = pictureFolder()
         val wiring = Wiring()
         root(withOneSong(), wiring = wiring) { actions ->
-            actions.addPicture(folder.absolutePath, folder.name, 3)
+            actions.addPicture(folder.absolutePath, folder.name, 3, null)
             waitForIdle()
             onAllNodes(hasText(folder.name, substring = true) and hasAnyAncestor(hasTestTag(SCHEDULE_ROW_CARD_TAG)))[0]
                 .performMouseInput { click(Offset(4f, centerY)) }
@@ -98,7 +98,7 @@ class MainDesktopPaneCallbacksTest : MainDesktopComposeHarness() {
         root(withOneSong(), wiring = wiring) { actions ->
             actions.addSong(1, "A Test Song", "Hymnal", "Hymnal::1")
             actions.addBibleVerse("John", 3, 16, "For God so loved", "", 43)
-            actions.addPicture(folder.absolutePath, "Pictures", 3)
+            actions.addPicture(folder.absolutePath, "Pictures", 3, null)
             actions.addPresentation(File(dir, "deck.pptx").absolutePath, "deck", 0, "pptx")
             actions.addMedia(File(dir, "clip.mp4").toURI().toString(), "Clip", "local", "")
             actions.addLowerThird("pastor", "Pastor", false, 0)

@@ -82,6 +82,8 @@ import org.churchpresenter.strings.generated.resources.shortcut_description_open
 import org.churchpresenter.strings.generated.resources.shortcut_description_open_schedule
 import org.churchpresenter.strings.generated.resources.shortcut_description_open_song_library
 import org.churchpresenter.strings.generated.resources.shortcut_description_play_pause
+import org.churchpresenter.strings.generated.resources.shortcut_description_pictures_audio_mute
+import org.churchpresenter.strings.generated.resources.shortcut_description_pictures_audio_play_pause
 import org.churchpresenter.strings.generated.resources.shortcut_description_prev_chapter
 import org.churchpresenter.strings.generated.resources.shortcut_description_prev_image
 import org.churchpresenter.strings.generated.resources.shortcut_description_prev_section
@@ -292,6 +294,10 @@ enum class ShortcutAction(
         listOf(KeyChord.of(Key.DirectionDown))),
     PICTURES_PLAY_PAUSE(ShortcutScope.PICTURES, Res.string.shortcut_description_play_pause,
         listOf(KeyChord.of(Key.Spacebar))),
+    PICTURES_AUDIO_PLAY_PAUSE(ShortcutScope.PICTURES, Res.string.shortcut_description_pictures_audio_play_pause,
+        listOf(KeyChord.of(Key.Spacebar, shift = true))),
+    PICTURES_AUDIO_MUTE(ShortcutScope.PICTURES, Res.string.shortcut_description_pictures_audio_mute,
+        listOf(KeyChord.of(Key.M))),
 
     // ── Presentation tab ─────────────────────────────────────────────────────
     PRESENTATION_PREVIOUS(ShortcutScope.PRESENTATION, Res.string.shortcut_description_prev_slide,

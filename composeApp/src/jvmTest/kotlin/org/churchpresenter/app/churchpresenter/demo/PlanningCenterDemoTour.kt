@@ -170,7 +170,7 @@ private fun Import() = PlanningCenterImportDialog(
     onAddSong = { n, title, book, id -> scheduleOf().addSong(n, title, book, id) },
     onAddLabel = { text, fg, bg -> scheduleOf().addLabel(text, fg, bg) },
     onAddPresentation = { path, name, slides, type -> scheduleOf().addPresentation(path, name, slides, type) },
-    onAddPicture = { path, name, count -> scheduleOf().addPicture(path, name, count) },
+    onAddPicture = { path, name, count -> scheduleOf().addPicture(path, name, count, null) },
     onAddMedia = { url, title, type -> scheduleOf().addMedia(url, title, type, "") },
     onAddAnnouncement = { text ->
         scheduleOf().addAnnouncement(ScheduleItem.AnnouncementItem(id = UUID.randomUUID().toString(), text = text))

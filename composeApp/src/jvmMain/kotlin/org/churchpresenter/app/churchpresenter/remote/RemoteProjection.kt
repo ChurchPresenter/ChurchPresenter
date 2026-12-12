@@ -34,7 +34,7 @@ internal fun executeProjectItem(
             // a single image FILE path, not a folder, and a folder path can never render. The actual
             // image push happens via remoteSelectPictureFlow in main.kt (MainDesktop loads the folder
             // into PicturesViewModel, whose own reactive effect pushes the current image once loaded).
-            schedule.addPicture(item.folderPath, item.folderName, item.imageCount)
+            schedule.addPicture(item.folderPath, item.folderName, item.imageCount, item.soundtrack)
             presenterManager.setPresentingMode(Presenting.PICTURES)
             presenterManager.setShowPresenterWindow(true)
         }

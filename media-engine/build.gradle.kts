@@ -10,6 +10,8 @@ dependencies {
     implementation(projects.sharedUi)
     implementation(projects.settings)
     implementation(projects.diagnostics)
+    // SoundtrackPlayer is the Pictures tab's SoundtrackOutput (#1175).
+    implementation(projects.outputApi)
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)

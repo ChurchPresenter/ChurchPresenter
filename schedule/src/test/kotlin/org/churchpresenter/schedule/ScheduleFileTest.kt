@@ -9,6 +9,7 @@ import io.mockk.slot
 import io.mockk.unmockkObject
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.io.File
 import java.nio.file.Path
@@ -19,6 +20,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -181,6 +183,24 @@ class ScheduleFileTest {
         val loader = vm()
         loader.loadSchedule()
         assertEquals(expectedTypes, loader.scheduleItems.map { it::class.simpleName })
+    }
+
+    @Test
+    fun `a picture row's audio survives the round-trip`() = runBlocking {
+        val file = scheduleFile()
+        chooseFile(file)
+        val music = PictureSoundtrack(tracks = listOf("/music/a.mp3", "/music/b.mp3"), volume = 0.5f, fitToAudio = true)
+
+        val saver = vm()
+        saver.addPicture("/pics", "Pics", 3, music)
+        saver.addPicture("/plain", "Plain", 2)
+        saver.saveScheduleAs()
+
+        val loader = vm()
+        loader.loadSchedule()
+        val rows = loader.scheduleItems.map { it as ScheduleItem.PictureItem }
+        assertEquals(music, rows[0].soundtrack)
+        assertNull(rows[1].soundtrack, "a row without audio stays without")
     }
 
     @Test

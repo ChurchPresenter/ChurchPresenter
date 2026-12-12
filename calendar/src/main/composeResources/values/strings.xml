@@ -291,6 +291,8 @@
     <string name="calendar_preview_timer_then">Then: %1$s</string>
     <string name="calendar_preview_none">Nothing to preview</string>
     <string name="calendar_preview_pictures">%1$d pictures</string>
+    <string name="calendar_preview_audio">With audio: %1$d track(s)</string>
+    <string name="calendar_preview_audio_fit">With audio: %1$d track(s), the pictures spread across it</string>
     <string name="calendar_preview_pictures_cap">Showing the first %1$d of %2$d pictures</string>
     <string name="calendar_preview_slides">%1$d slides</string>
     <string name="calendar_preview_slides_cap">Showing the first %1$d of %2$d slides</string>
@@ -307,6 +309,7 @@
     <string name="calendar_needs_attention_tip">Something these rows point at is gone — a file moved, a song removed, a verse the Bible does not have. Hover a marked row to see which.</string>
     <string name="calendar_problem_missing_file">File not found — moved or renamed since it was planned</string>
     <string name="calendar_problem_missing_folder">Folder not found — moved or renamed since it was planned</string>
+    <string name="calendar_problem_missing_audio">Audio file not found — moved or renamed since it was planned; the pictures still play</string>
     <string name="calendar_problem_song_missing">Not in the song library any more</string>
     <string name="calendar_problem_book_missing">Book not in the primary Bible</string>
     <string name="calendar_problem_chapter">Chapter not in this book</string>

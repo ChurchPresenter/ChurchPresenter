@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.theme.AppThemeWrapper
@@ -13,6 +14,7 @@ import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -127,6 +129,28 @@ class PresetPreviewTest {
         )
 
         preview(item) { assertTrue(shows("/no/such/folder")) }
+    }
+
+    @Test
+    fun `a folder with audio says how many tracks, and whether the pictures fit them`() {
+        val folder = Files.createTempDirectory("preview-audio").toFile()
+        try {
+            writePng(File(folder, "one.png"))
+            val item = ScheduleItem.PictureItem(
+                id = "p", folderPath = folder.absolutePath, folderName = folder.name, imageCount = 1,
+                soundtrack = PictureSoundtrack(tracks = listOf("/music/a.mp3", "/music/b.mp3")),
+            )
+            preview(item) { awaitText("With audio: 2 track(s)") }
+            val fit = item.copy(soundtrack = item.soundtrack?.copy(fitToAudio = true))
+            preview(fit) { awaitText("the pictures spread across it") }
+            val none = item.copy(soundtrack = PictureSoundtrack())
+            preview(none) {
+                awaitText("picture")
+                assertFalse(shows("With audio"), "a soundtrack with no tracks is no audio")
+            }
+        } finally {
+            folder.deleteRecursively()
+        }
     }
 
     @Test

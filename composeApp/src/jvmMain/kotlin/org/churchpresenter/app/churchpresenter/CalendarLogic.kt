@@ -34,7 +34,8 @@ internal fun calendarSetsServiceStart(replace: Boolean, wasEmpty: Boolean): Bool
 
 /**
  * How long a row is known to run by itself: a clip's own duration, read through [mediaSeconds], or a
- * slideshow's count times its interval. Null for anything else, and for a clip or slideshow whose
+ * slideshow's count times its interval -- or, with Fit to audio, its soundtrack's length, since the
+ * pictures are spread across it (#1175). Null for anything else, and for a clip or slideshow whose
  * length cannot be told.
  */
 internal fun knownRunSeconds(
@@ -44,7 +45,9 @@ internal fun knownRunSeconds(
     mediaSeconds: (String) -> Int?,
 ): Int? = when (item) {
     is ScheduleItem.MediaItem -> mediaSeconds(item.mediaUrl)
-    is ScheduleItem.PictureItem -> slideshowSeconds(item.imageCount, pictureIntervalSeconds)
+    is ScheduleItem.PictureItem -> item.soundtrack?.takeIf { it.fitToAudio && it.tracks.isNotEmpty() }
+        ?.let { st -> st.tracks.sumOf { mediaSeconds(it) ?: return null } }
+        ?: slideshowSeconds(item.imageCount, pictureIntervalSeconds)
     is ScheduleItem.PresentationItem -> slideshowSeconds(item.slideCount, presentationIntervalSeconds)
     else -> null
 }

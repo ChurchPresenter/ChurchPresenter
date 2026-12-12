@@ -367,7 +367,7 @@ private fun serviceSchedule(actions: ScheduleActions) {
     actions.addBibleVerse("Psalms", 23, 1, "The LORD is my shepherd; I shall not want.", "1-3", 19)
     actions.addPresentation(File(LIBRARY, "Decks/Sermon.pdf").absolutePath, "Sermon", SERMON_SLIDES.size, "pdf")
     actions.addSong(455, "It Is Well With My Soul", "Hymnal", "song-455")
-    actions.addPicture(File(LIBRARY, "Gallery").absolutePath, "Gallery", PHOTOS.size)
+    actions.addPicture(File(LIBRARY, "Gallery").absolutePath, "Gallery", PHOTOS.size, null)
     actions.addAnnouncement(
         ScheduleItem.AnnouncementItem(
             id = "ann-1",

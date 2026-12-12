@@ -73,6 +73,8 @@ internal class PicturesTabScope(
                 }
             } else false
         }
+        // Before plain Space: Shift+Space is the audio's own play/pause.
+        if (handleAudioKey(viewModel, keyEvent)) return true
         val columnCount = (gridState.layoutInfo.visibleItemsInfo.maxOfOrNull { it.column } ?: 0) + 1
         return when {
             shortcuts.matches(ShortcutAction.PICTURES_PREVIOUS, keyEvent) -> {
@@ -96,6 +98,22 @@ internal class PicturesTabScope(
             shortcuts.matches(ShortcutAction.PICTURES_PLAY_PAUSE, keyEvent) -> { viewModel.togglePlayPause(); true }
             else -> false
         }
+    }
+}
+
+/** The audio's own keys (#1175): Shift+Space plays or pauses it alone, M mutes it. Only with audio. */
+private fun PicturesTabScope.handleAudioKey(viewModel: PicturesViewModel, keyEvent: KeyEvent): Boolean {
+    if (viewModel.soundtrack == null || !viewModel.audioAvailable) return false
+    return when {
+        shortcuts.matches(ShortcutAction.PICTURES_AUDIO_PLAY_PAUSE, keyEvent) -> {
+            viewModel.toggleAudioOnly()
+            true
+        }
+        shortcuts.matches(ShortcutAction.PICTURES_AUDIO_MUTE, keyEvent) -> {
+            viewModel.toggleAudioMute()
+            true
+        }
+        else -> false
     }
 }
 
