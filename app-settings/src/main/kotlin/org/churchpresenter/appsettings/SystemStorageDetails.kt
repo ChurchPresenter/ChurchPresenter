@@ -4,7 +4,6 @@ import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,6 +51,7 @@ import org.churchpresenter.strings.generated.resources.no_files_detected
 import org.churchpresenter.strings.generated.resources.scanning_directory
 import org.churchpresenter.strings.generated.resources.song_folder_with_count
 import kotlinx.coroutines.Dispatchers
+import org.churchpresenter.sharedui.utils.rememberFileExists
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.ScanningRow
@@ -216,10 +216,8 @@ internal fun BibleStorageDetail(
     }
     var showCatalog by remember(directory) { mutableStateOf(false) }
     var notWritable by remember(directory) { mutableStateOf(false) }
-    // Stat-ed off the event thread: a share that is gone or slow must not hold the settings window.
-    val isFolder by produceState(false, directory) {
-        value = withContext(Dispatchers.IO) { java.io.File(directory).isDirectory }
-    }
+    // Checked off the event thread: a share that is gone or slow must not hold the settings window.
+    val isFolder = rememberFileExists(directory) == true
     StorageDetail(
         actionStart = actionStart,
         action = {
