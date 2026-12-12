@@ -29,9 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.churchpresenter.converter.library.DuplicateFinder
 import org.churchpresenter.converter.library.SongAliases
 import java.io.File
@@ -53,26 +50,13 @@ import org.churchpresenter.theme.AppTheme
 fun SongAliasTab() {
     val pickers = LocalConverterPickers.current
     val scope = rememberCoroutineScope()
-    var directory by remember { mutableStateOf<File?>(null) }
-    var pattern by remember { mutableStateOf("") }
-    var scanned by remember { mutableStateOf<List<SongAliases.Entry>>(emptyList()) }
-    var working by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<String?>(null) }
-
-    fun rescan(dir: File) {
-        working = true
-        scope.launch {
-            scanned = withContext(Dispatchers.IO) {
-                SongAliases.preview(dir, "", DuplicateFinder::readFileWithFallback)
-            }
-            working = false
-        }
-    }
-
-    val entries = scanned.map { entry ->
-        entry.copy(newAlias = entry.number.takeIf { it.isNotEmpty() }?.let { SongAliases.aliasFor(pattern, it) })
-    }
-    val changing = entries.filter { it.changes }
+    val model = remember { SongAliasViewModel(scope) }
+    val directory = model.directory
+    val pattern = model.pattern
+    val working = model.working
+    val result = model.result
+    val entries = model.entries
+    val changing = model.changing
 
     Column(
         modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
@@ -91,11 +75,7 @@ fun SongAliasTab() {
                 text = Strings.selectFolder,
                 icon = rememberVectorPainter(Icons.Default.Folder),
                 onClick = {
-                pickers.directory()?.let { dir ->
-                    directory = dir
-                    result = null
-                    rescan(dir)
-                }
+                pickers.directory()?.let { model.chooseFolder(it) }
             },
                 enabled = !working,
             )
@@ -116,7 +96,7 @@ fun SongAliasTab() {
             )
             TextField(
                 value = pattern,
-                onValueChange = { pattern = it; result = null },
+                onValueChange = { model.updatePattern(it) },
                 placeholder = Strings.aliasPatternHint,
                 modifier = Modifier.width(240.dp),
             )
@@ -131,14 +111,7 @@ fun SongAliasTab() {
             StandardButton(
                 text = if (pattern.isBlank()) Strings.aliasClearN(changing.size) else Strings.aliasApplyN(changing.size),
                 onClick = {
-                    val dir = directory ?: return@StandardButton
-                    working = true
-                    scope.launch {
-                        val failed = withContext(Dispatchers.IO) { writeAliases(changing) }
-                        result = Strings.aliasDone(changing.size - failed, failed)
-                        working = false
-                        rescan(dir)
-                    }
+                    model.apply { written, failed -> Strings.aliasDone(written, failed) }
                 },
                 hierarchy = ButtonHierarchy.Secondary,
                 intent = ButtonIntent.Neutral,
@@ -204,12 +177,4 @@ private fun AliasRow(entry: SongAliases.Entry) {
             modifier = Modifier.width(120.dp),
         )
     }
-}
-
-/** Writes each entry's new alias into its file; returns how many could not be written. */
-private fun writeAliases(entries: List<SongAliases.Entry>): Int = entries.count { entry ->
-    runCatching {
-        val content = DuplicateFinder.readFileWithFallback(entry.file)
-        entry.file.writeText(SongAliases.withAlias(content, entry.newAlias.orEmpty()))
-    }.isFailure
 }
