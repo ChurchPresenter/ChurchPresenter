@@ -75,6 +75,30 @@ class PlanningCenterImportViewModel(
     var errorMessage by mutableStateOf<StringResource?>(null)
         private set
 
+    /** An import is running: the button shows it, and a second press waits for this one. */
+    var isImporting by mutableStateOf(false)
+        private set
+
+    /** Whether a plan is open and anything in it is ticked that an import would bring in. */
+    val canImport: Boolean
+        get() = selectedPlanId != null && !isImporting && canImportSelection(this)
+
+    /**
+     * Brings what is ticked in the open plan into the schedule through [actions]. Returns false, and
+     * does nothing, when no plan is open or an import is already running.
+     */
+    internal suspend fun importSelected(actions: PcoImportActions): Boolean {
+        val planId = selectedPlanId ?: return false
+        if (isImporting) return false
+        isImporting = true
+        try {
+            importSelection(this, planId, actions)
+        } finally {
+            isImporting = false
+        }
+        return true
+    }
+
     private suspend fun ensureValidToken(): Boolean {
         if (accessToken.isBlank()) return false
         if (System.currentTimeMillis() < expiresAtEpochMs - TOKEN_REFRESH_MARGIN_MS) return true
@@ -236,7 +260,7 @@ class PlanningCenterImportViewModel(
             ?.takeIf { it.lyrics.isNotBlank() }
     }
 
-    fun defaultSongbookForNewSongs(): String = importSongbookName.ifBlank { "Planning Center" }
+    val defaultSongbookForNewSongs: String get() = importSongbookName.ifBlank { "Planning Center" }
 
     // ── Attachments (media backgrounds, slide decks) ────────────────────────────
 
