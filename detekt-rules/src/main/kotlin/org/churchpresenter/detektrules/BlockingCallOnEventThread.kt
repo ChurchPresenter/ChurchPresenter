@@ -10,12 +10,14 @@ import io.gitlab.arturbosch.detekt.api.Rule
 import io.gitlab.arturbosch.detekt.api.Severity
 import org.jetbrains.kotlin.com.intellij.psi.PsiElement
 import org.jetbrains.kotlin.psi.KtCallExpression
+import org.jetbrains.kotlin.psi.KtExpression
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtLambdaArgument
 import org.jetbrains.kotlin.psi.KtLambdaExpression
 import org.jetbrains.kotlin.psi.KtNameReferenceExpression
 import org.jetbrains.kotlin.psi.KtNamedFunction
 import org.jetbrains.kotlin.psi.KtQualifiedExpression
+import org.jetbrains.kotlin.psi.KtSimpleNameExpression
 import org.jetbrains.kotlin.psi.KtValueArgument
 import org.jetbrains.kotlin.psi.psiUtil.getStrictParentOfType
 
@@ -57,6 +59,19 @@ class BlockingCallOnEventThread(
     override fun visitCallExpression(expression: KtCallExpression) {
         super.visitCallExpression(expression)
         val call = blockingName(expression) ?: return
+        check(expression, call)
+    }
+
+    override fun visitSimpleNameExpression(expression: KtSimpleNameExpression) {
+        super.visitSimpleNameExpression(expression)
+        val name = expression.getReferencedName()
+        if (name !in BLOCKING_PROPERTIES) return
+        val qualified = expression.parent as? KtQualifiedExpression ?: return
+        if (qualified.selectorExpression != expression) return
+        check(expression, name)
+    }
+
+    private fun check(expression: KtExpression, call: String) {
         val function = enclosingComposable(expression) ?: return
         if (leavesEventThread(expression, function)) return
         val name = function.nameAsSafeName.asString()
@@ -96,10 +111,14 @@ class BlockingCallOnEventThread(
 /** Calls that block whatever they are called on. */
 private val BLOCKING_METHODS = setOf(
     "exists", "isFile", "isDirectory", "listFiles", "lastModified",
+    "walkTopDown", "walkBottomUp",
     "readBytes", "readText", "readLines", "writeBytes", "writeText", "appendText",
     "inputStream", "outputStream", "bufferedReader", "mkdirs", "createNewFile",
     "openStream", "openConnection",
 )
+
+/** Properties whose read resolves symlinks on disk. */
+private val BLOCKING_PROPERTIES = setOf("canonicalPath", "canonicalFile")
 
 /** Classes every one of whose calls blocks. */
 private val BLOCKING_TYPES = setOf("Files", "ImageIO", "DriverManager")
@@ -119,7 +138,7 @@ internal fun blockingName(call: KtCallExpression): String? {
 }
 
 /** The `@Composable` function [call] is written in, if the function closest around it is one. */
-internal fun enclosingComposable(call: KtCallExpression): KtNamedFunction? =
+internal fun enclosingComposable(call: KtExpression): KtNamedFunction? =
     call.getStrictParentOfType<KtNamedFunction>()?.takeIf { function ->
         function.annotationEntries.any { it.shortName?.asString() == "Composable" }
     }
@@ -134,7 +153,7 @@ private val OFF_THREAD_WITH_DISPATCHER = setOf("withContext", "launch", "async",
  * Whether [call] sits in a lambda handed to something that runs it on another thread, between it
  * and [function]: `withContext(Dispatchers.IO) { }`, a `launch` given a dispatcher, `thread { }`.
  */
-internal fun leavesEventThread(call: KtCallExpression, function: KtNamedFunction): Boolean =
+internal fun leavesEventThread(call: KtExpression, function: KtNamedFunction): Boolean =
     generateSequence<PsiElement>(call.parent) { it.parent }
         .takeWhile { it != function }
         .filterIsInstance<KtLambdaExpression>()
