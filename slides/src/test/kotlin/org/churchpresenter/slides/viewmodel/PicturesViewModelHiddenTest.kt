@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.viewmodel
 
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PictureSettings
@@ -39,7 +40,7 @@ class PicturesViewModelHiddenTest {
         hiddenStore = HiddenItemsStore(storeFile),
     ).also { created += it }
 
-    private fun PicturesViewModel.opened(): PicturesViewModel = apply { selectFolder(folder) }
+    private fun PicturesViewModel.opened(): PicturesViewModel = apply { runBlocking { openFolder(folder) } }
 
     private fun PicturesViewModel.hide(vararg names: String) =
         names.forEach { name -> toggleHidden(images.first { it.name == "$name.png" }) }

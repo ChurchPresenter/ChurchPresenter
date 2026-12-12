@@ -83,7 +83,7 @@ class PicturesThumbnailFailureTest {
     fun `a picture that cannot be decoded is recorded as failed rather than left loading`() {
         writeUndecodable("broken.png")
         val vm = viewModel()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.awaitResolved()
 
         val broken = File(folder, "broken.png")
@@ -137,7 +137,7 @@ class PicturesThumbnailFailureTest {
     fun `a readable picture decodes and is not marked as failed`() {
         writeReadable("fine.png")
         val vm = viewModel()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.awaitResolved()
 
         assertContains(vm.thumbnails, File(folder, "fine.png"))
@@ -152,7 +152,7 @@ class PicturesThumbnailFailureTest {
         writeReadable("1 first.png")
         writeReadable("3 last.png")
         val vm = viewModel()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.awaitResolved()
 
         assertEquals(3, vm.images.size)
@@ -168,7 +168,7 @@ class PicturesThumbnailFailureTest {
         listOf("a.png", "c.png").forEach { writeReadable(it) }
         listOf("b.png", "d.png").forEach { writeUndecodable(it) }
         val vm = viewModel()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.awaitResolved()
 
         assertEquals(4, vm.images.size)
@@ -183,7 +183,7 @@ class PicturesThumbnailFailureTest {
     fun `clearing the folder forgets the failures too`() {
         writeUndecodable("broken.png")
         val vm = viewModel()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.awaitResolved()
         assertTrue(vm.thumbnailFailures.isNotEmpty(), "precondition: something failed")
 

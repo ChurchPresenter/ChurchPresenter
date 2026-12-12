@@ -18,7 +18,7 @@ import java.io.File
 internal suspend fun MainDesktopScope.runSlideCommand(command: SlideCommand) {
     when (command) {
         is SlideCommand.ShowFolder -> {
-            picturesViewModel.selectFolder(File(command.path))
+            picturesViewModel.openFolder(File(command.path))
             val picked = command.file?.let { name -> picturesViewModel.images.indexOfFirst { it.name == name } }
             val index = picked?.takeIf { it >= 0 } ?: picturesViewModel.selectedImageIndex
             showPictureAt(picturesViewModel, presenterManager, index)

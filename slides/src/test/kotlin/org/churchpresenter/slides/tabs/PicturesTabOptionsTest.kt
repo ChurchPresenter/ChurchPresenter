@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -86,7 +87,7 @@ class PicturesTabOptionsTest {
             pictureSettings = PictureSettings(storageDirectory = startFolder?.absolutePath ?: ""),
         )
         val vm = PicturesViewModel(settings)
-        startFolder?.let { vm.selectFolder(it) }
+        startFolder?.let { runBlocking { vm.openFolder(it) } }
         val calls = Calls()
         val harness = Harness(vm, calls, output)
         try {

@@ -120,7 +120,7 @@ private fun MainDesktopScope.PictureWiring() {
         state.selectedPictureItem?.let { pictureItem ->
             val folder = File(pictureItem.folderPath)
             if (isLoadablePictureFolder(folder)) {
-                picturesViewModel.selectFolder(folder)
+                picturesViewModel.openFolder(folder)
             }
         }
     }

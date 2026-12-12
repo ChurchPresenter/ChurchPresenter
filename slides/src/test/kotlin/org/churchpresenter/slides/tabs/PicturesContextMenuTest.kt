@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -58,7 +59,7 @@ class PicturesContextMenuTest {
             repeat(3) { solidImage(this, "pic$it.png", Color(it * 60, 0, 255 - it * 60)) }
         }
         val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = folder.absolutePath))
-        val vm = PicturesViewModel(settings).apply { selectFolder(folder) }
+        val vm = PicturesViewModel(settings).apply { runBlocking { openFolder(folder) } }
         val calls = Calls()
         val output = FakeSlidesOutput()
         try {
@@ -170,7 +171,7 @@ class PicturesContextMenuTest {
             repeat(2) { solidImage(this, "pic$it.png", Color(it * 60, 0, 0)) }
         }
         val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = folder.absolutePath))
-        val vm = PicturesViewModel(settings).apply { selectFolder(folder) }
+        val vm = PicturesViewModel(settings).apply { runBlocking { openFolder(folder) } }
         try {
             runComposeUiTest {
                 setContent {

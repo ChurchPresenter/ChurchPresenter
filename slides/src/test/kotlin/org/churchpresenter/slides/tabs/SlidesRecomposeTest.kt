@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -136,7 +137,7 @@ class SlidesRecomposeTest {
     ) {
         val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = folder?.absolutePath ?: ""))
         val vm = PicturesViewModel(settings)
-        folder?.let(vm::selectFolder)
+        folder?.let { runBlocking { vm.openFolder(it) } }
         try {
             runComposeUiTest {
                 setContent {

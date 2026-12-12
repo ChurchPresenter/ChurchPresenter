@@ -215,7 +215,7 @@ private fun PicturesEffects(
         selectedPictureItem?.let { pictureItem ->
             val folder = File(pictureItem.folderPath)
             if (withContext(Dispatchers.IO) { folder.isDirectory }) {
-                viewModel.selectFolder(folder, pictureItem.soundtrack)
+                viewModel.openFolder(folder, pictureItem.soundtrack)
                 // A single dropped picture opens on itself rather than on the folder's first (#652).
                 viewModel.selectImagePath(pictureItem.imagePath)
                 focusRequester.requestFocus()
@@ -236,8 +236,9 @@ private fun PicturesEffects(
         }
     }
 
-    // Sync presenter image when selection or presenting mode changes
-    LaunchedEffect(viewModel.selectedImageIndex, presenterManager) {
+    // Sync presenter image when selection or presenting mode changes -- and when the pictures arrive: a
+    // folder is listed off the event thread, so a row put live can reach here before its pictures have.
+    LaunchedEffect(viewModel.selectedImageIndex, viewModel.images.size, presenterManager) {
         presenterManager?.let { viewModel.syncWithPresenter(it) }
     }
 

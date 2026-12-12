@@ -124,7 +124,7 @@ class PicturesViewModelRemoteTest {
         awaitUntil("the mirrored image") { vm.images.size == 1 }
         val local = cacheDir("local-pictures").apply { mkdirs() }
 
-        vm.selectFolder(local)
+        runBlocking { vm.openFolder(local) }
 
         assertEquals(local.absolutePath, vm.selectedFolderDisplayPath)
     }
@@ -252,7 +252,7 @@ class PicturesViewModelRemoteTest {
         try {
             ImageIO.write(BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB), "jpg", File(local, "local.jpg"))
             val vm = vm()
-            vm.selectFolder(local)
+            runBlocking { vm.openFolder(local) }
             vm.isPlaying = true
             assertEquals(listOf("local.jpg"), vm.names)
 
@@ -312,7 +312,7 @@ class PicturesViewModelRemoteTest {
             ) { pngBytes() }
             awaitUntil("the mirrored folder") { vm.selectedFolderDisplayPath != null }
 
-            vm.selectFolder(local)
+            runBlocking { vm.openFolder(local) }
 
             assertEquals(
                 local.absolutePath,
@@ -429,7 +429,7 @@ class PicturesViewModelRemoteTest {
         awaitUntil("the mirrored folder") { vm.selectedFolderDisplayPath != null }
 
         val local = Files.createTempDirectory(tempHome.toPath(), "local").toFile()
-        vm.selectFolder(local)
+        runBlocking { vm.openFolder(local) }
 
         assertEquals(local.absolutePath, vm.selectedFolderDisplayPath)
     }

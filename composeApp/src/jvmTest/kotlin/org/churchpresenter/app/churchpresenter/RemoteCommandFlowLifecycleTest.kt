@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.ui.test.ComposeUiTest
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.runtime.getValue
@@ -206,7 +207,7 @@ class RemoteCommandFlowLifecycleTest {
     fun `a picture from another folder loads that folder and goes live`() = runComposeUiTest {
         val other = imagesIn(File(dir, "uploads"), "a.png", "b.png")
         imagesIn(File(dir, "loaded"), "x.png")
-        pictures.selectFolder(File(dir, "loaded"))
+        runBlocking { pictures.openFolder(File(dir, "loaded")) }
         compose({ Wired(selectPicture = flowOf("elsewhere" to 1)) }, resolve = { _, i -> other[i] })
 
         assertEquals(other[1].absolutePath, presenter.selectedImagePath.value)
@@ -218,7 +219,7 @@ class RemoteCommandFlowLifecycleTest {
     fun `a resolved picture past the folder's end still goes live without moving the selection`() =
         runComposeUiTest {
             val loaded = imagesIn(File(dir, "loaded"), "x.png")
-            pictures.selectFolder(File(dir, "loaded"))
+            runBlocking { pictures.openFolder(File(dir, "loaded")) }
             val folderId = stableFileId(File(dir, "loaded"))
             compose({ Wired(selectPicture = flowOf(folderId to 5)) }, resolve = { _, _ -> loaded[0] })
 
@@ -229,7 +230,7 @@ class RemoteCommandFlowLifecycleTest {
     @Test
     fun `an unresolved picture past the loaded folder leaves the output alone`() = runComposeUiTest {
         imagesIn(File(dir, "loaded"), "x.png")
-        pictures.selectFolder(File(dir, "loaded"))
+        runBlocking { pictures.openFolder(File(dir, "loaded")) }
         compose({ Wired(selectPicture = flowOf("any" to 4)) }, resolve = { _, _ -> null })
 
         assertEquals(Presenting.NONE, presenter.slideContent.value)
