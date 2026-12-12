@@ -4,7 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.app.churchpresenter.utils.ScheduleRowThumbnails
 import org.churchpresenter.schedule.LocalScheduleThumbnails
@@ -21,15 +25,26 @@ import org.jetbrains.compose.resources.stringResource
  * the live output a row is put on. The sidebar it sits in only places it.
  */
 
-/** The Schedule rows' go-live handlers over this screen's state, tabs and live output. */
-internal fun MainDesktopScope.scheduleRowHandlers() = ScheduleRowHandlers(
-    state = state,
-    selectTab = ::selectTab,
-    presenting = live.presenting,
-    presenterManager = presenterManager,
-    onSettingsChange = onSettingsChange,
-    lowerThirdFolder = { appSettings.streamingSettings.lowerThirdFolder },
-)
+/**
+ * The Schedule rows' go-live handlers over this screen's state, tabs and live output. [scope] runs a
+ * lower-third row's preset read; a newer lower-third click cancels one still in flight, so the last
+ * row clicked is the one shown.
+ */
+internal fun MainDesktopScope.scheduleRowHandlers(scope: CoroutineScope): ScheduleRowHandlers {
+    var lowerThirdLoad: Job? = null
+    return ScheduleRowHandlers(
+        state = state,
+        selectTab = ::selectTab,
+        presenting = live.presenting,
+        presenterManager = presenterManager,
+        onSettingsChange = onSettingsChange,
+        presentLowerThird = { item ->
+            val folder = appSettings.streamingSettings.lowerThirdFolder
+            lowerThirdLoad?.cancel()
+            lowerThirdLoad = scope.launch { presentLowerThirdItem(item, folder, presenterManager) }
+        },
+    )
+}
 
 @Composable
 internal fun MainDesktopScope.ScheduleTabPane() {
@@ -37,7 +52,8 @@ internal fun MainDesktopScope.ScheduleTabPane() {
     // hands the menu the latest callback.
     val currentOnScheduleActionsReady by rememberUpdatedState(publish.onScheduleActionsReady)
     val timerExpiredDefaultLabel = stringResource(Res.string.timer_expired)
-    val rows = remember(this) { scheduleRowHandlers() }
+    val rowScope = rememberCoroutineScope()
+    val rows = remember(this, rowScope) { scheduleRowHandlers(rowScope) }
     val thumbnails = remember { ScheduleRowThumbnails() }
     CompositionLocalProvider(LocalScheduleThumbnails provides thumbnails) {
         ScheduleTab(

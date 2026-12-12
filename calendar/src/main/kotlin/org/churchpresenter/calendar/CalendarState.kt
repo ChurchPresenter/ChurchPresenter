@@ -67,8 +67,8 @@ class CalendarState(
     /** Where an edit's timestamp comes from; a test pins it so a merge can be reasoned about. */
     private val now: () -> Instant = { Instant.now() },
     /**
-     * Called after every save, so a watcher can tell this window's own write from another
-     * machine's — see [CalendarFileWatcher].
+     * Called after every save, on the store's writer thread once the file is written, so a watcher
+     * can tell this window's own write from another machine's — see [CalendarFileWatcher].
      */
     private val onSaved: () -> Unit = {},
 ) {
@@ -651,8 +651,8 @@ class CalendarState(
     private fun commit(next: CalendarDocument) {
         val stamped = next.stampingChanged(document, now())
         document = stamped
-        runCatching { store.save(stamped) }
-        onSaved()
+        // Written on the store's background writer: this runs on the event thread, on every edit.
+        store.saveInBackground(stamped, onSaved)
     }
 
     /**
@@ -670,10 +670,7 @@ class CalendarState(
         document = merged
         // Only when the merge added something the file did not have: two machines writing the same
         // merge back at each other is a loop, and an identical document is not worth a write.
-        if (merged != onDisk) {
-            runCatching { store.save(merged) }
-            onSaved()
-        }
+        if (merged != onDisk) store.saveInBackground(merged, onSaved)
         if (selectedServiceId != null && document.serviceById(selectedServiceId!!) == null) {
             selectedServiceId = servicesOnDay.firstOrNull()?.id
         }
