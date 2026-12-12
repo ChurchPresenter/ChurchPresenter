@@ -2,6 +2,7 @@ package org.churchpresenter.app.churchpresenter
 
 import io.mockk.spyk
 import io.mockk.verify
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.settings.AppSettings
@@ -123,7 +124,7 @@ class MainDesktopScheduleRowActionsTest {
         presenter.previewBus.setEnabled(true)
         preset("Pastor")
 
-        presentLowerThirdItem(row("Pastor"), dir.absolutePath, presenter)
+        runBlocking { presentLowerThirdItem(row("Pastor"), dir.absolutePath, presenter) }
 
         val cued = presenter.previewBus.manager
         assertEquals("{}", cued.lottieJsonContent.value)
@@ -142,7 +143,7 @@ class MainDesktopScheduleRowActionsTest {
         val presenter = manager()
         preset("preset-7")
 
-        presentLowerThirdItem(row("Renamed since", id = "preset-7"), dir.absolutePath, presenter)
+        runBlocking { presentLowerThirdItem(row("Renamed since", id = "preset-7"), dir.absolutePath, presenter) }
 
         assertEquals("preset-7", presenter.currentLowerThirdName.value)
         assertTrue(presenter.isLive(Presenting.LOWER_THIRD))
@@ -153,7 +154,7 @@ class MainDesktopScheduleRowActionsTest {
         val presenter = manager()
         preset("Someone else")
 
-        presentLowerThirdItem(row("Pastor"), dir.absolutePath, presenter)
+        runBlocking { presentLowerThirdItem(row("Pastor"), dir.absolutePath, presenter) }
 
         assertEquals("", presenter.lottieJsonContent.value)
         assertFalse(presenter.anythingLive)
@@ -163,7 +164,7 @@ class MainDesktopScheduleRowActionsTest {
     fun `a lower third whose folder is gone shows nothing`() {
         val presenter = manager()
 
-        presentLowerThirdItem(row("Pastor"), File(dir, "never-made").absolutePath, presenter)
+        runBlocking { presentLowerThirdItem(row("Pastor"), File(dir, "never-made").absolutePath, presenter) }
 
         assertEquals("", presenter.lottieJsonContent.value)
         assertFalse(presenter.anythingLive)

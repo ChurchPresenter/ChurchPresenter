@@ -165,6 +165,7 @@ class LiveDurationLogTest {
 
         val log = LiveDurationLog(file)
         log.record(song(), 200L)
+        log.flush()
 
         assertEquals(200, log.median(song()))
         assertTrue(file.readText().contains("song:Hymns:1"), "the corrupt file is replaced by a good one")
