@@ -80,6 +80,20 @@ class ConversionViewModel<P>(
         }
     }
 
+    /** Walks [dir] with [find] on the IO dispatcher, then chooses what it found. */
+    fun chooseFolder(dir: File, find: (File) -> List<File>, label: (List<File>) -> String) {
+        scope.launch {
+            val picked = withContext(io) { find(dir) }
+            choose(picked, label(picked))
+        }
+    }
+
+    /** Leaves the preview and returns to choosing, keeping the files. */
+    fun backToSelect() {
+        preview = null
+        state = ConvertState.SELECT
+    }
+
     /** Sets the folder converted files are written to. */
     fun chooseOutputDir(dir: File) {
         outputDir = dir
