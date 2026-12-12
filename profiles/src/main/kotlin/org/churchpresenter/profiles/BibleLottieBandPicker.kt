@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -72,7 +75,11 @@ internal fun LottieBandPickerRow(
     refreshToken: Int = 0,
 ) {
     val none = stringResource(Res.string.lower_third_animation_none)
-    val options = remember(templatesDir, path, none, refreshToken) { templateOptions(templatesDir, path, none) }
+    // The folder is listed off the event thread (it may be on a share); until it answers the dropdown
+    // offers what it can without the disk: no template, and the current one.
+    val options by produceState(templateOptions(null, path, none), templatesDir, path, none, refreshToken) {
+        value = withContext(Dispatchers.IO) { templateOptions(templatesDir, path, none) }
+    }
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,

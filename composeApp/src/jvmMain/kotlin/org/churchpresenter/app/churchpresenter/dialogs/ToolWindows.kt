@@ -279,7 +279,8 @@ fun CalendarWindow(
             CalendarApp(
                 newServiceFromSchedule = newServiceFromSchedule,
                 storeFolder = appDataDirectory,
-                songFolder = File(songStorageDirectory).takeIf { it.isDirectory },
+                // Not stat-ed here: this runs in composition. A folder that is missing reads as an empty library.
+                songFolder = File(songStorageDirectory).takeIf { songStorageDirectory.isNotBlank() },
                 host = ownedHost,
                 // The app's own Edit Song dialog, exactly as the Song Library Manager takes it —
                 // one editor for a song, whether it is reached from the Songs tab, that window, or

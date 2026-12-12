@@ -439,6 +439,12 @@ private suspend fun relocate(item: ScheduleItem, problem: PreflightProblem, host
 }
 
 /**
+ * The folder at [path], or null when [path] is blank or is not a folder. It reads the disk, so call it
+ * off the event thread.
+ */
+private fun existingFolder(path: String): File? = File(path).takeIf { it.path.isNotEmpty() && it.isDirectory }
+
+/**
  * The header's Export action, or null when no service is open. It writes the chosen copy of the
  * run of show wherever the host's file chooser points; a cancelled chooser does nothing. Either
  * way it ends, [onOutcome] hears -- saved, or why not -- so the window can say so; a failure is
@@ -465,7 +471,7 @@ private fun exportAction(
             )
         }
         scope.launch {
-            val lastFolder = File(preferences.pdfExport.lastFolder).takeIf { it.path.isNotEmpty() && it.isDirectory }
+            val lastFolder = withContext(io) { existingFolder(preferences.pdfExport.lastFolder) }
             val suggested = safeFileName("${service.name} - ${service.date}") + ".pdf"
             val target = host.chooseExportFile(suggested, lastFolder) ?: return@launch
             target.parentFile?.path?.let { folder ->

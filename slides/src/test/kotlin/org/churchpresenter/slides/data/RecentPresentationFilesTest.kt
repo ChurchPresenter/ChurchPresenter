@@ -3,6 +3,7 @@ package org.churchpresenter.slides.data
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.sharedui.testing.RecentFilesSwap
 import java.io.File
 import kotlin.test.AfterTest
@@ -44,15 +45,26 @@ class RecentPresentationFilesTest {
     fun setUp() = swap.install()
 
     @AfterTest
-    fun tearDown() = swap.restore()
+    fun tearDown() {
+        flushWrites()
+        swap.restore()
+    }
 
-    private fun savedRecents(): List<String> =
+    /** Saves are queued for the file writer; what a test reads back must have been written. */
+    private fun flushWrites() {
+        LatestWriteQueue.shared.flush(recentsFile)
+        LatestWriteQueue.shared.flush(pinnedFile)
+    }
+
+    private fun savedRecents(): List<String> = flushWrites().let {
         if (!recentsFile.exists()) emptyList()
         else Json.decodeFromString(ListSerializer(String.serializer()), recentsFile.readText())
+    }
 
-    private fun savedPinned(): List<String> =
+    private fun savedPinned(): List<String> = flushWrites().let {
         if (!pinnedFile.exists()) emptyList()
         else Json.decodeFromString(ListSerializer(String.serializer()), pinnedFile.readText())
+    }
 
     private val recents get() = RecentPresentationFiles.files.toList()
     private val pinned get() = RecentPresentationFiles.pinned.toList()

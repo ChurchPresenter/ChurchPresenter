@@ -117,8 +117,8 @@ private val BLOCKING_METHODS = setOf(
     "openStream", "openConnection",
 )
 
-/** Properties whose read resolves symlinks on disk. */
-private val BLOCKING_PROPERTIES = setOf("canonicalPath", "canonicalFile")
+/** Properties whose read goes to the disk: symlink resolution and the file-type checks. */
+private val BLOCKING_PROPERTIES = setOf("canonicalPath", "canonicalFile", "isFile", "isDirectory")
 
 /** Classes every one of whose calls blocks. */
 private val BLOCKING_TYPES = setOf("Files", "ImageIO", "DriverManager")
