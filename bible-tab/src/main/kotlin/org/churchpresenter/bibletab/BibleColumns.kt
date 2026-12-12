@@ -487,7 +487,7 @@ private fun VerseRow(
                 color = if (isSelected) colors.ink else AppTheme.colors.onSurface,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .verseRowGestures(dragRow) { currentOnPointerAction(it) }
+                    .verseRowGestures(dragRow, AppTheme.colors.primary) { currentOnPointerAction(it) }
                     .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
             )
         }

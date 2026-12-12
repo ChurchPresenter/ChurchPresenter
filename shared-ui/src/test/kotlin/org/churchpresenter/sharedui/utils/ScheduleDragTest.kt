@@ -2,6 +2,14 @@ package org.churchpresenter.sharedui.utils
 
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.draganddrop.DragAndDropTransferAction
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
@@ -68,5 +76,20 @@ class ScheduleDragTest {
         // What each carries is the transferable above; Compose wraps it in a type it keeps internal.
         assertEquals(listOf(DragAndDropTransferAction.Copy), scheduleItemDragData(song).supportedActions.toList())
         assertEquals(listOf(DragAndDropTransferAction.Copy), fileDragData(emptyList()).supportedActions.toList())
+    }
+
+    @Test
+    fun `the drag image is an outline over a faint fill, with rounded corners`() {
+        val bitmap = ImageBitmap(60, 30)
+        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bitmap), Size(60f, 30f)) {
+            drawDragOutline(Color.Red)
+        }
+        val pixels = bitmap.toPixelMap()
+
+        val edge = pixels[30, 0]
+        val middle = pixels[30, 15]
+        assertTrue(edge.red > 0.9f && edge.alpha > 0.5f, "the edge is drawn in the color: $edge")
+        assertTrue(middle.alpha in 0.1f..0.3f, "the middle is only a faint fill: $middle")
+        assertEquals(0f, pixels[0, 0].alpha, "the corner is rounded off")
     }
 }

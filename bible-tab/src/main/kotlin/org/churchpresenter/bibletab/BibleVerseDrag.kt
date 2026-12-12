@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -24,6 +25,7 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.utils.drawDragOutline
 import org.churchpresenter.sharedui.utils.scheduleItemDragData
 import java.util.UUID
 
@@ -56,14 +58,18 @@ internal fun VerseDragSlop(modifier: Modifier, content: @Composable () -> Unit) 
 /**
  * A verse row's presses. A plain click is only known on release, because the same press may be the
  * start of a drag onto the schedule, which must leave the selection and the output alone. Modified
- * and right clicks act on the press. With a [dragRow], the row drags out as that schedule row.
+ * and right clicks act on the press. With a [dragRow], the row drags out as that schedule row,
+ * shown as an outline in [dragColor].
  */
 internal fun Modifier.verseRowGestures(
     dragRow: (() -> ScheduleItem?)?,
+    dragColor: Color,
     onAction: (VerseRowAction) -> Unit,
 ): Modifier = then(
     if (dragRow != null) {
-        Modifier.dragAndDropSource { _ -> dragRow()?.let(::scheduleItemDragData) }
+        Modifier.dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
+            dragRow()?.let(::scheduleItemDragData)
+        }
     } else {
         Modifier
     }
