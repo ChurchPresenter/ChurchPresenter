@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
+import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import java.io.File
@@ -121,15 +123,22 @@ private class RemoteClientsFile {
 
     private val jsonFormat = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
-    fun load(): RemoteClientLists = try {
-        if (clientsFile.exists()) jsonFormat.decodeFromString(clientsFile.readText())
-        else RemoteClientLists()
-    } catch (_: Exception) { RemoteClientLists() }
+    fun load(): RemoteClientLists {
+        // What was queued for the file is what it holds, as far as a reader is concerned.
+        LatestWriteQueue.shared.flush(clientsFile)
+        return try {
+            if (clientsFile.exists()) jsonFormat.decodeFromString(clientsFile.readText())
+            else RemoteClientLists()
+        } catch (_: Exception) { RemoteClientLists() }
+    }
 
+    /** Queues [lists] for the file writer: allowing or blocking a phone must not wait for the disk. */
     fun save(lists: RemoteClientLists) {
-        try {
-            appDataDir.mkdirs()
-            clientsFile.writeText(jsonFormat.encodeToString(lists))
-        } catch (_: Exception) {}
+        LatestWriteQueue.shared.submit(clientsFile) {
+            try {
+                appDataDir.mkdirs()
+                clientsFile.writeTextAtomically(jsonFormat.encodeToString(lists))
+            } catch (_: Exception) {}
+        }
     }
 }

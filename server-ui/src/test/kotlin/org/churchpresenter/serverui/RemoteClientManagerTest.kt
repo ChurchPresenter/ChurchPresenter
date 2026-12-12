@@ -1,5 +1,6 @@
 package org.churchpresenter.serverui
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import java.io.File
@@ -39,6 +40,8 @@ class RemoteClientManagerTest {
 
     @AfterTest
     fun restoreHome() {
+        // A save is queued for the file writer; let it land before the folder it writes into goes.
+        LatestWriteQueue.shared.flush(clientsFile)
         realHome?.let { System.setProperty("user.home", it) }
         tempHome.deleteRecursively()
     }

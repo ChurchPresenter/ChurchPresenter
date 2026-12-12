@@ -26,6 +26,7 @@ import org.churchpresenter.strings.generated.resources.recent
 import org.churchpresenter.strings.generated.resources.theme
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.colorSchemeFor
@@ -103,6 +104,7 @@ object RecentLabelColors {
         combos.clear()
         try {
             val f = file()
+            LatestWriteQueue.shared.flush(f)
             if (!f.exists()) return
             val json = Json { ignoreUnknownKeys = true }
             combos.addAll(json.decodeFromString<List<LabelColors>>(f.readText()).take(MAX))
@@ -112,12 +114,16 @@ object RecentLabelColors {
         }
     }
 
+    /** Queued for the file writer: picking a colour must not wait for the disk. */
     private fun save() {
-        try {
-            val f = file()
-            f.parentFile?.mkdirs()
-            f.writeTextAtomically(Json.encodeToString(combos.toList()))
-        } catch (_: Exception) {}
+        val f = file()
+        val snapshot = combos.toList()
+        LatestWriteQueue.shared.submit(f) {
+            try {
+                f.parentFile?.mkdirs()
+                f.writeTextAtomically(Json.encodeToString(snapshot))
+            } catch (_: Exception) {}
+        }
     }
 }
 
