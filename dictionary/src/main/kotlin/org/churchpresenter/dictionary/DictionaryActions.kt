@@ -177,11 +177,9 @@ internal class DictionaryBibles(
         }
         return scope.launch {
             val dir = File(directory)
-            if (!dir.exists() || !dir.isDirectory) {
-                state.availableDictBibles = emptyList()
-                return@launch
-            }
             state.availableDictBibles = withContext(Dispatchers.IO) {
+                // Checked here, not before: a share that is gone must not hold the event thread.
+                if (!dir.isDirectory) return@withContext emptyList()
                 // Subfolders included: collections nest a folder per language and translation, so a
                 // flat listing sees only whatever happens to sit at the top level. This one keys on
                 // absolute paths already, so nesting needs no other change.
