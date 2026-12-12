@@ -33,8 +33,12 @@ suspend fun ScheduleViewModel.saveSchedule(
     val existing = currentFilePath
     if (existing != null) {
         val file = File(existing)
-        file.writeText(encodedSchedule())
-        clearAutoSave()
+        // Encoded here, where the rows are read; written off the event thread (a share can be slow).
+        val text = encodedSchedule()
+        withContext(Dispatchers.IO) {
+            file.writeText(text)
+            clearAutoSave()
+        }
         CrashReporter.breadcrumb("Schedule saved (${file.name})", category = "schedule")
     } else {
         saveScheduleAs(dialogTitle, fileFilterDescription)
@@ -61,16 +65,20 @@ suspend fun ScheduleViewModel.saveScheduleAs(
     dialogTitle: String = "Save Schedule As",
     fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
 ) {
+    val start = withContext(Dispatchers.IO) { scheduleDialogStart() }
     val file = FileChooser.platformInstance.save(
-        location = scheduleDialogStart(),
+        location = start,
         suggestedName = suggestedScheduleFileName(),
         filters = listOf(FileNameExtensionFilter(fileFilterDescription, Constants.EXTENSION_CPS)),
         title = dialogTitle
     )
     if (file != null) {
-        file.writeText(encodedSchedule())
+        val text = encodedSchedule()
+        withContext(Dispatchers.IO) {
+            file.writeText(text)
+            clearAutoSave()
+        }
         currentFilePath = file.absolutePathString()
-        clearAutoSave()
         CrashReporter.breadcrumb("Schedule saved as (${file.fileName})", category = "schedule")
     }
 }
@@ -81,8 +89,9 @@ suspend fun ScheduleViewModel.loadSchedule(
     fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
 ) {
     if (_isFollowingRemote.value) return
+    val start = withContext(Dispatchers.IO) { scheduleDialogStart() }
     val file = FileChooser.platformInstance.chooseSingle(
-        path = scheduleDialogStart(),
+        path = start,
         filters = listOf(FileNameExtensionFilter(fileFilterDescription, Constants.EXTENSION_CPS)),
         title = dialogTitle,
         selectDirectory = false
