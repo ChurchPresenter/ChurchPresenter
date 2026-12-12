@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.viewmodel
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
@@ -38,7 +39,7 @@ class PicturesViewModelEdgeTest {
     private fun vm(looping: Boolean = false, open: File? = folder()): PicturesViewModel =
         PicturesViewModel(AppSettings(pictureSettings = PictureSettings(isLooping = looping))).also {
             made += it
-            open?.let(it::selectFolder)
+            open?.let { folder -> runBlocking { it.openFolder(folder) } }
         }
 
     @Test

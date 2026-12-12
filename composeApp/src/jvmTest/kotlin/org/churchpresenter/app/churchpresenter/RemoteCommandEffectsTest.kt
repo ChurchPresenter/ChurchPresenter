@@ -246,6 +246,8 @@ class RemoteCommandEffectsTest {
         effects(flows, resolveImageFile = null)
 
         emit(flows.selectPicture, "folder-1" to 0)
+        // The folder is listed off the event thread; the handler puts the output live last.
+        waitUntil("the picture is on air") { presenter.slideContent.value == Presenting.PICTURES }
 
         assertEquals(files[0].absolutePath, presenter.selectedImagePath.value)
         assertEquals(files[1].absolutePath, presenter.nextImagePath.value)
@@ -348,6 +350,8 @@ class RemoteCommandEffectsTest {
         effects(flows, resolveImageFile = { _, index -> files.getOrNull(index) })
 
         emit(flows.selectPicture, "folder-1" to 1)
+        // The folder is listed off the event thread; the handler puts the output live last.
+        waitUntil("the picture is on air") { presenter.slideContent.value == Presenting.PICTURES }
 
         assertEquals(files[1].absolutePath, presenter.selectedImagePath.value)
         assertEquals(Presenting.PICTURES, presenter.slideContent.value)
@@ -362,6 +366,8 @@ class RemoteCommandEffectsTest {
         effects(flows, resolveImageFile = { _, index -> files.getOrNull(index) })
 
         emit(flows.selectPicture, "folder-1" to 0)
+        // The folder is listed off the event thread; the handler puts the output live last.
+        waitUntil("the picture is on air") { presenter.slideContent.value == Presenting.PICTURES }
 
         assertEquals(files[1].absolutePath, presenter.nextImagePath.value)
     }
@@ -374,6 +380,8 @@ class RemoteCommandEffectsTest {
         effects(flows, resolveImageFile = null)
 
         emit(flows.selectPicture, "folder-1" to 1)
+        // The folder is listed off the event thread; the handler puts the output live last.
+        waitUntil("the picture is on air") { presenter.slideContent.value == Presenting.PICTURES }
 
         assertEquals(files[1].absolutePath, presenter.selectedImagePath.value)
         assertEquals(Presenting.PICTURES, presenter.slideContent.value)
@@ -532,11 +540,13 @@ class RemoteCommandEffectsTest {
         File(shown, "x.png").writeBytes(pngBytes)
         val uploads = File(dir, "uploads").apply { mkdirs() }
         val uploaded = listOf("u1.png", "u2.png").map { File(uploads, it).apply { writeBytes(pngBytes) } }
-        pictures.selectFolder(shown)
+        runBlocking { pictures.openFolder(shown) }
         val flows = Flows()
         effects(flows, resolveImageFile = { _, index -> uploaded.getOrNull(index) })
 
         emit(flows.selectPicture, "device_uploads" to 1)
+        // The folder is listed off the event thread; the handler puts the output live last.
+        waitUntil("the picture is on air") { presenter.slideContent.value == Presenting.PICTURES }
 
         assertEquals(uploads.absolutePath, pictures.selectedFolder?.absolutePath, "the phone's folder is loaded")
         assertEquals(1, pictures.selectedImageIndex)
@@ -547,7 +557,7 @@ class RemoteCommandEffectsTest {
     @Test
     fun `a picture from the folder already shown is selected without reloading it`() = runComposeUiTest {
         val files = images("a.png", "b.png")
-        pictures.selectFolder(dir)
+        runBlocking { pictures.openFolder(dir) }
         val flows = Flows()
         effects(flows, resolveImageFile = { _, index -> files.getOrNull(index) })
 
@@ -563,7 +573,7 @@ class RemoteCommandEffectsTest {
     fun `a resolved picture past the end of the loaded folder goes live without moving the selection`() =
         runComposeUiTest {
             val files = images("a.png", "b.png")
-            pictures.selectFolder(dir)
+            runBlocking { pictures.openFolder(dir) }
             val flows = Flows()
             // The server's map knows more images than this folder holds -- a stale upload index.
             effects(flows, resolveImageFile = { _, _ -> files[0] })
@@ -578,7 +588,7 @@ class RemoteCommandEffectsTest {
     @Test
     fun `a negative index never selects a picture or a slide`() = runComposeUiTest {
         val files = images("a.png", "b.png")
-        pictures.selectFolder(dir)
+        runBlocking { pictures.openFolder(dir) }
         presentations.slideFiles.addAll(files)
         val flows = Flows()
         effects(flows, resolveImageFile = { _, _ -> files[1] })

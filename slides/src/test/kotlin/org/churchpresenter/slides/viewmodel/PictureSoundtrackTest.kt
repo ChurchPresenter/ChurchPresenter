@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.viewmodel
 
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.slides.FakeSoundtrackOutput
 import org.churchpresenter.slides.SoundtrackStatus
@@ -46,7 +47,7 @@ class PictureSoundtrackTest {
             soundtrackStore = store,
         ).also { created += it }
 
-    private fun opened(vm: PicturesViewModel = vm()) = vm.apply { selectFolder(pictures) }
+    private fun opened(vm: PicturesViewModel = vm()) = vm.apply { runBlocking { openFolder(pictures) } }
 
     @AfterTest
     fun cleanUp() {
@@ -93,7 +94,7 @@ class PictureSoundtrackTest {
         opened().addTracks(listOf(a))
         awaitUntil("the store to be written") { storeFile.isFile }
         val vm = vm()
-        vm.selectFolder(pictures, PictureSoundtrack(tracks = listOf(b)))
+        runBlocking { vm.openFolder(pictures, PictureSoundtrack(tracks = listOf(b))) }
         assertEquals(listOf(b), vm.soundtrack?.tracks)
     }
 
@@ -110,7 +111,7 @@ class PictureSoundtrackTest {
         val partial = FakeSoundtrackOutput(mapOf(a to 30))
         val vm = PicturesViewModel(soundtrackOutput = partial, soundtrackStore = SoundtrackStore(storeFile))
             .also { created += it }
-            .apply { selectFolder(pictures) }
+            .apply { runBlocking { openFolder(pictures) } }
         vm.addTracks(listOf(a, b))
         awaitUntil("a's length") { vm.trackSeconds[a] == 30 }
         assertNull(vm.audioSeconds)
@@ -369,7 +370,7 @@ class PictureSoundtrackTest {
     fun `a cue that starts the slideshow starts the audio`() {
         val vm = vm()
         vm.requestPlayback(plays = 1, folderPath = pictures.absolutePath)
-        vm.selectFolder(pictures, PictureSoundtrack(tracks = listOf(a)))
+        runBlocking { vm.openFolder(pictures, PictureSoundtrack(tracks = listOf(a))) }
         assertTrue(vm.isPlaying)
         assertEquals("play 2000", output.calls.last())
     }
@@ -381,7 +382,7 @@ class PictureSoundtrackTest {
         // Opening the folder again reads its audio back from the store, which is written off the thread.
         awaitUntil("the store to be written") { SoundtrackStore(storeFile).soundtrack(pictures.absolutePath) != null }
         vm.togglePlayPause()
-        vm.selectFolder(pictures)
+        runBlocking { vm.openFolder(pictures) }
         assertFalse(vm.isPlaying)
         assertEquals("pause 2000", output.calls.last())
     }

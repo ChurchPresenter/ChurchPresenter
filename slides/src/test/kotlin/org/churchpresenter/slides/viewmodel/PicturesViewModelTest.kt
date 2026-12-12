@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.viewmodel
 
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PictureSettings
 import org.churchpresenter.core.models.presentation.AnimationType
@@ -101,7 +102,7 @@ class PicturesViewModelTest {
         image("c.jpg"); image("a.jpg"); image("b.jpg")
         val vm = vm()
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertEquals(listOf("a.jpg", "b.jpg", "c.jpg"), vm.names)
         assertEquals(folder, vm.selectedFolder)
@@ -112,7 +113,7 @@ class PicturesViewModelTest {
         image("a.jpg"); image("b.jpg"); image("c.jpg")
         val vm = vm()
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.selectImagePath(File(folder, "b.jpg").absolutePath)
 
         assertEquals(1, vm.selectedImageIndex, "b.jpg, not the folder's first picture (#652)")
@@ -122,7 +123,7 @@ class PicturesViewModelTest {
     fun `a folder row, or a picture no longer there, leaves the selection alone`() {
         image("a.jpg"); image("b.jpg")
         val vm = vm()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         vm.selectImagePath("")
         vm.selectImagePath(File(folder, "gone.jpg").absolutePath)
@@ -138,7 +139,7 @@ class PicturesViewModelTest {
         image("a.jpg"); image("b.jpg")
         val vm = vm()
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.loadImagesFromFolder(folder) // a second load without an intervening clear
 
         assertEquals(listOf("a.jpg", "b.jpg"), vm.names)
@@ -151,7 +152,7 @@ class PicturesViewModelTest {
         image("photo.jpg"); image("photo2.JPEG"); image("shot.PNG"); image("anim.gif"); image("old.bmp")
         val vm = vm()
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertEquals(listOf("anim.gif", "old.bmp", "photo.jpg", "photo2.JPEG", "shot.PNG"), vm.names)
     }
@@ -162,7 +163,7 @@ class PicturesViewModelTest {
         other("notes.txt"); other("song.sps"); other("README")
         val vm = vm()
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertEquals(listOf("photo.jpg"), vm.names)
     }
@@ -173,7 +174,7 @@ class PicturesViewModelTest {
         File(folder, "nested.jpg").mkdirs() // a directory that looks like an image
         val vm = vm()
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertEquals(listOf("photo.jpg"), vm.names, "a folder cannot be projected")
     }
@@ -181,7 +182,7 @@ class PicturesViewModelTest {
     @Test
     fun `an empty folder loads as an empty slideshow`() {
         val vm = vm()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         assertTrue(vm.images.isEmpty())
         assertEquals(folder, vm.selectedFolder)
     }
@@ -189,7 +190,7 @@ class PicturesViewModelTest {
     @Test
     fun `a folder that is not there leaves the slideshow empty`() {
         val vm = vm()
-        vm.selectFolder(File(folder, "missing"))
+        runBlocking { vm.openFolder(File(folder, "missing")) }
         assertTrue(vm.images.isEmpty(), "an unplugged drive must not throw")
     }
 
@@ -197,13 +198,13 @@ class PicturesViewModelTest {
     fun `choosing another folder replaces the previous images`() {
         image("first.jpg")
         val vm = vm()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.selectImage(0)
 
         val second = Files.createTempDirectory("cp-pictures-other").toFile()
         try {
             image("second.jpg", dir = second)
-            vm.selectFolder(second)
+            runBlocking { vm.openFolder(second) }
 
             assertEquals(listOf("second.jpg"), vm.names, "the previous folder's images must not linger")
             assertEquals(0, vm.selectedImageIndex, "the selection belongs to the folder it came from")
@@ -216,7 +217,7 @@ class PicturesViewModelTest {
     fun `clearing resets the position and stops playback`() {
         image("a.jpg"); image("b.jpg")
         val vm = vm()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         vm.selectImage(1)
         vm.isPlaying = true
 
@@ -231,7 +232,7 @@ class PicturesViewModelTest {
 
     private fun loaded(count: Int = 3): PicturesViewModel {
         repeat(count) { image("img${it + 1}.jpg") }
-        return vm().apply { selectFolder(folder) }
+        return vm().apply { runBlocking { openFolder(folder) } }
     }
 
     @Test
@@ -415,7 +416,7 @@ class PicturesViewModelTest {
     fun `a folder can be handed to the schedule with its name and count`() {
         image("a.jpg"); image("b.jpg")
         val vm = vm()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         val (path, name, count) = vm.getScheduleData()!!
 
@@ -480,7 +481,7 @@ class PicturesViewModelTest {
     fun `going live as a controller sends the whole folder to the primary`() {
         image("a.jpg"); image("b.jpg")
         val vm = vm()
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         val sent = mutableListOf<ScheduleItem>()
 
         vm.goLive(FakeSlidesOutput()) { sent.add(it) }
@@ -588,6 +589,8 @@ class PicturesViewModelTest {
         image("a.jpg"); image("b.jpg")
 
         val vm = vm(settings(directory = folder.absolutePath))
+        // The saved folder is checked and listed off the event thread; wait for that to finish.
+        runBlocking { vm.openJob?.join() }
 
         assertEquals(folder, vm.selectedFolder)
         assertEquals(
@@ -600,6 +603,7 @@ class PicturesViewModelTest {
     @Test
     fun `a saved folder that is gone is ignored`() {
         val vm = vm(settings(directory = File(folder, "removed").absolutePath))
+        runBlocking { vm.openJob?.join() }
         assertNull(vm.selectedFolder, "a missing drive must not stop the tab from opening")
         assertTrue(vm.images.isEmpty())
     }
@@ -620,7 +624,7 @@ class PicturesViewModelTest {
         vm.requestPlayback(plays = 1, folderPath = folder.absolutePath)
         assertFalse(vm.isPlaying, "nothing to show yet")
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertTrue(vm.isPlaying)
         assertFalse(vm.isLooping, "once is once")
@@ -632,7 +636,7 @@ class PicturesViewModelTest {
         val other = Files.createTempDirectory("cp-pictures-other").toFile()
         try {
             image("a.jpg", other)
-            val vm = vm().apply { selectFolder(other) }
+            val vm = vm().apply { runBlocking { openFolder(other) } }
 
             vm.requestPlayback(plays = 1, folderPath = folder.absolutePath)
 
@@ -644,7 +648,7 @@ class PicturesViewModelTest {
 
     @Test
     fun `a request on an empty folder waits for pictures`() {
-        val vm = vm().apply { selectFolder(folder) }
+        val vm = vm().apply { runBlocking { openFolder(folder) } }
 
         vm.requestPlayback(plays = 1)
 
@@ -686,7 +690,7 @@ class PicturesViewModelTest {
         vm.nextImage()
         assertFalse(vm.isPlaying)
 
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertFalse(vm.isPlaying, "the request was spent by the run ending")
     }
@@ -699,7 +703,7 @@ class PicturesViewModelTest {
 
         vm.togglePlayPause()
         assertFalse(vm.isPlaying)
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
 
         assertFalse(vm.isPlaying, "re-opening the folder must not restart the cue's run")
     }

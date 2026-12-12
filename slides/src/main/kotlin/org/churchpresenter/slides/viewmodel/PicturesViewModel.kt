@@ -9,11 +9,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.utils.isSystemArtifact
 import org.churchpresenter.slides.SlidesOutput
 import org.churchpresenter.slides.SoundtrackOutput
 import org.churchpresenter.slides.data.SoundtrackStore
@@ -143,27 +143,51 @@ class PicturesViewModel private constructor(
     internal var remoteLoadJob: Job? = null
         private set
 
+    /** The folder load in flight, so a newer one replaces it instead of racing it. */
+    internal var openJob: Job? = null
+        private set
+
+    /** Counts folder opens; a load that finds the count moved on drops its result. */
+    private var openCount = 0
+
     init {
         val savedFolder = appSettings?.pictureSettings?.storageDirectory.orEmpty()
         if (savedFolder.isNotEmpty()) {
             val folder = File(savedFolder)
-            if (folder.exists() && folder.isDirectory) {
-                selectFolder(folder)
+            // Whether the saved folder is still there is asked off the event thread: it may be a share.
+            openJob = scope.launch(parts.mainDispatcher) {
+                if (withContext(Dispatchers.IO) { folder.isDirectory }) openFolder(folder)
             }
         }
     }
 
     /**
-     * Opens [folder]. Its audio is [soundtrack] when given -- a schedule row's or a preset's --
-     * else what the folder last had.
+     * Opens [folder] without waiting for its listing: the pictures appear in [images] a moment later.
+     * Its audio is [soundtrack] when given -- a schedule row's or a preset's -- else what the folder
+     * last had. A caller that reads [images] straight after this calls [openFolder] instead.
      */
-    fun selectFolder(folder: File, soundtrack: PictureSoundtrack? = null) {
+    fun selectFolder(folder: File, soundtrack: PictureSoundtrack? = null): Job =
+        scope.launch(parts.mainDispatcher) { openFolder(folder, soundtrack) }.also {
+            openJob?.cancel()
+            openJob = it
+        }
+
+    /**
+     * Opens [folder] and returns once its pictures are in [images]. The folder is listed on the IO
+     * dispatcher, because it may be on a share; everything else, including every write to the state,
+     * happens on the caller's thread, which must be the one [selectFolder] launches on. A second open
+     * that starts before this one has listed its folder replaces it: the first one's result is dropped.
+     */
+    suspend fun openFolder(folder: File, soundtrack: PictureSoundtrack? = null) {
         val wasPlaying = state.isPlaying.value
+        val mine = ++openCount
         state.selectedFolder.value = folder
         clearImages() // also cancels the previous folder's watcher
         parts.hiding.loadFor(folder)
         parts.audio.loadFor(folder, soundtrack)
-        loadImagesFromFolder(folder)
+        val listing = withContext(Dispatchers.IO) { listPictures(folder) }
+        if (mine != openCount) return
+        parts.applyListing(listing)
         state.selectedImageIndex.value = firstVisibleIndex(state.images.size, state.hiddenIndexes())
         parts.watcher.start(folder)
         parts.playback.applyPendingPlayback()
@@ -171,31 +195,8 @@ class PicturesViewModel private constructor(
         if (wasPlaying && !state.isPlaying.value) parts.audio.paused()
     }
 
-    fun loadImagesFromFolder(folder: File) {
-        if (!folder.exists() || !folder.isDirectory) {
-            return
-        }
-
-        // Load images from folder; a folder that cannot be listed is told apart from an empty one.
-        val listed = folder.listFiles { file ->
-            file.isFile && file.extension.lowercase() in PICTURE_EXTENSIONS && !isSystemArtifact(file.name)
-        }
-        state.folderUnreadable.value = listed == null
-        val imageFiles = listed?.sortedBy { it.name } ?: emptyList()
-
-        // Add only files not already present so a re-entrant/repeated load stays idempotent — a
-        // duplicate path in the images would crash the LazyVerticalGrid keyed by absolutePath.
-        synchronized(state.imagesLock) {
-            imageFiles.forEach { state.addUniqueLocked(it) }
-        }
-
-        // Load thumbnails in background
-        scope.launch {
-            parts.thumbnails.reportThumbnailFailures(
-                imageFiles.mapNotNull { file -> parts.thumbnails.decodeThumbnail(file) }
-            )
-        }
-    }
+    /** Loads [folder]'s pictures into [images] now, on the caller's thread; for tests and what must not wait. */
+    fun loadImagesFromFolder(folder: File) = parts.applyListing(listPictures(folder))
 
     /**
      * Loads a picture folder from an Instance Link primary when [folderPath] doesn't resolve on this
@@ -292,7 +293,7 @@ class PicturesViewModel private constructor(
                 filters = emptyList()
             )
             if (dir != null) {
-                selectFolder(dir.toFile())
+                openFolder(dir.toFile())
                 onFolderSelected(dir.absolutePathString())
             }
         }
@@ -301,7 +302,7 @@ class PicturesViewModel private constructor(
     /** Reads the chosen folder again, off the event thread, after it could not be read. */
     fun retryFolder() {
         val folder = state.selectedFolder.value ?: return
-        scope.launch { selectFolder(folder) }
+        scope.launch { openFolder(folder) }
     }
 
     /**
@@ -312,7 +313,7 @@ class PicturesViewModel private constructor(
     fun openDropped(files: List<File>, onFolderSelected: (String) -> Unit = {}): Job =
         scope.launch {
             val (folder, picture) = droppedPictureFolder(files) ?: return@launch
-            selectFolder(folder)
+            openFolder(folder)
             picture?.let { selectImagePath(it.absolutePath) }
             onFolderSelected(folder.absolutePath)
         }
@@ -326,7 +327,7 @@ class PicturesViewModel private constructor(
 /** The parts of one [PicturesViewModel], built together so they share one state and one scope. */
 internal class PicturesParts(
     appSettings: AppSettings?,
-    mainDispatcher: CoroutineDispatcher,
+    val mainDispatcher: CoroutineDispatcher,
     hiddenStore: HiddenItemsStore,
     soundtrackOutput: SoundtrackOutput?,
     soundtrackStore: SoundtrackStore,

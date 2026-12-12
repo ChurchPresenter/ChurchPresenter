@@ -209,7 +209,7 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
                             // A recent folder on a share can take seconds to answer: ask off the event thread.
                             scope.launch {
                                 if (!withContext(Dispatchers.IO) { folder.isDirectory }) return@launch
-                                viewModel.selectFolder(folder)
+                                viewModel.openFolder(folder)
                                 onSettingsChange { s -> s.copy(
                                     pictureSettings = s.pictureSettings.copy(storageDirectory = path),
                                 ) }

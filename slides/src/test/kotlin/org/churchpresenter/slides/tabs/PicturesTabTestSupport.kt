@@ -2,6 +2,7 @@
 
 package org.churchpresenter.slides.tabs
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -130,7 +131,7 @@ internal fun picturesTab(
         soundtrackStore = soundtrackStore ?: SoundtrackStore(File(storeDir, "picture_soundtracks.json")),
     )
     try {
-        folder?.let { vm.selectFolder(it) }
+        folder?.let { runBlocking { vm.openFolder(it) } }
         val reports = PictureReports()
         runComposeUiTest {
             setContent {

@@ -2,6 +2,7 @@
 
 package org.churchpresenter.slides.tabs
 
+import kotlinx.coroutines.runBlocking
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.onNodeWithText
@@ -277,7 +278,7 @@ class PicturesTabExtraTest {
         // folder is re-read. loadImagesFromFolder only ever adds — dropping a file is what
         // selectFolder's clear-and-reload does, and it is the path the UI takes on a refresh.
         assertTrue(File(folder, "two.png").delete(), "the fixture file was there to delete")
-        vm.selectFolder(folder)
+        runBlocking { vm.openFolder(folder) }
         waitForIdle()
 
         assertEquals(

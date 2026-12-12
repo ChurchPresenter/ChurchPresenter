@@ -206,9 +206,9 @@ private fun RemotePictureEffects(
                 // This prevents PicturesTab's syncWithPresenter LaunchedEffect from firing with
                 // stale files and overwriting the correct image path in the presenter.
                 if (shouldSwitchPictureFolder(folderId, activeFolderId)) {
-                    picturesViewModel.selectFolder(imageFile.parentFile)
+                    picturesViewModel.openFolder(imageFile.parentFile)
                 }
-                // Set the selected index (images are synchronously populated by selectFolder).
+                // Set the selected index (images are populated once openFolder returns).
                 if (index in picturesViewModel.images.indices) {
                     picturesViewModel.selectedImageIndex = index
                 }
