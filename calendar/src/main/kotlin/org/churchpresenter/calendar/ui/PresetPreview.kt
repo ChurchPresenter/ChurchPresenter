@@ -18,6 +18,7 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -127,7 +128,11 @@ private fun PicturePreview(item: ScheduleItem.PictureItem) {
         total = loaded.first
         thumbs = loaded.second
     }
-    if (!folder.isDirectory) {
+    // Checked off the event thread (a folder on a share can be slow); unknown reads as present.
+    val folderPresent by produceState<Boolean?>(null, item.folderPath) {
+        value = withContext(Dispatchers.IO) { folder.isDirectory }
+    }
+    if (folderPresent == false) {
         Caption(stringResource(Res.string.calendar_preview_missing, item.folderPath))
         return
     }
@@ -161,7 +166,10 @@ private fun SlidePreview(item: ScheduleItem.PresentationItem, sources: PreviewSo
     LaunchedEffect(item.filePath) {
         thumbs = runCatching { sources.slideThumbnails(item.filePath, PREVIEW_CAP) }.getOrDefault(emptyList())
     }
-    if (!File(item.filePath).isFile) {
+    val deckPresent by produceState<Boolean?>(null, item.filePath) {
+        value = withContext(Dispatchers.IO) { File(item.filePath).isFile }
+    }
+    if (deckPresent == false) {
         Caption(stringResource(Res.string.calendar_preview_missing, item.filePath))
         return
     }
@@ -257,7 +265,10 @@ private fun VideoPreview(item: ScheduleItem.MediaItem, sources: PreviewSources) 
         Caption(stringResource(Res.string.calendar_preview_stream, item.mediaUrl))
         return
     }
-    if (!file.isFile) {
+    val clipPresent by produceState<Boolean?>(null, file) {
+        value = withContext(Dispatchers.IO) { file.isFile }
+    }
+    if (clipPresent == false) {
         Caption(stringResource(Res.string.calendar_preview_missing, item.mediaUrl))
         return
     }
