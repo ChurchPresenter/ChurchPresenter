@@ -4,6 +4,7 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.calendar.model.CalendarDocument
 import org.churchpresenter.calendar.model.withPathsRelativeTo
 import org.churchpresenter.calendar.model.withPathsResolvedFrom
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 import java.io.File
 import java.time.LocalDateTime
@@ -55,8 +56,15 @@ data class CalendarLoad(val document: CalendarDocument, val source: CalendarSour
  * [folder] is a parameter rather than resolved here so the store is testable against a temp
  * directory and so this module needs no dependency on `:settings`. The app passes
  * `AppDataDir.resolve()`, which is where the rest of what the app persists already lives.
+ *
+ * The window's edits are written through [saveInBackground] on [writer], since the folder may not be
+ * local and the window shares the event thread with the live output. [load] and [save] wait for such
+ * a write first, so every store over the same file reads and writes in order.
  */
-class CalendarStore(private val folder: File) {
+class CalendarStore(
+    private val folder: File,
+    private val writer: LatestWriteQueue = LatestWriteQueue.shared,
+) {
 
     internal val file: File = File(folder, CALENDAR_FILE)
 
@@ -76,6 +84,11 @@ class CalendarStore(private val folder: File) {
      * [CalendarLoad] the window can open on.
      */
     fun load(): CalendarLoad {
+        writer.flush(file)
+        return read()
+    }
+
+    private fun read(): CalendarLoad {
         if (!file.exists()) return CalendarLoad(CalendarDocument(), CalendarSource.NEW)
 
         decode(file)?.let { return CalendarLoad(it, CalendarSource.FILE) }
@@ -100,6 +113,23 @@ class CalendarStore(private val folder: File) {
      * would be a copy of the problem.
      */
     fun save(document: CalendarDocument) {
+        writer.flush(file)
+        write(document)
+    }
+
+    /**
+     * Writes [document] on [writer], off the caller's thread, then calls [then] there. A newer
+     * document for the same file replaces one still waiting, so only the latest is written. Never
+     * throws: a failed write keeps the last good file, as [save]'s callers have always had it.
+     */
+    fun saveInBackground(document: CalendarDocument, then: () -> Unit) {
+        writer.submit(file) {
+            runCatching { write(document) }
+            then()
+        }
+    }
+
+    private fun write(document: CalendarDocument) {
         folder.mkdirs()
         rotateBackups()
         val stored = document.withPathsRelativeTo(folder)

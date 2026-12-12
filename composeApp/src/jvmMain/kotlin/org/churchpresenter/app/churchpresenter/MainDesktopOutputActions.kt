@@ -11,6 +11,9 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /*
  * What the main window's output actions do, over only the collaborators each one uses -- so they can
@@ -115,18 +118,23 @@ internal fun presentAnnouncementItem(
     presenting(Presenting.ANNOUNCEMENTS)
 }
 
-/** Puts a Schedule lower-third row up from the preset of that name in [lowerThirdFolder], if there is one. */
-internal fun presentLowerThirdItem(
+/**
+ * Puts a Schedule lower-third row up from the preset of that name in [lowerThirdFolder], if there is
+ * one. The folder is listed and the preset read on [io], since it may be on a network share; only
+ * the hand-off to the output happens on the caller's thread.
+ */
+internal suspend fun presentLowerThirdItem(
     item: ScheduleItem.LowerThirdItem,
     lowerThirdFolder: String,
     presenterManager: PresenterManager,
+    io: CoroutineDispatcher = Dispatchers.IO,
 ) {
-    val lottieFolder = File(lowerThirdFolder)
-    val lottieFile = findLottiePresetFile(lottieFolder.listFiles()?.toList(), item.presetLabel, item.presetId)
-    if (lottieFile != null && lottieFile.exists()) {
-        val json = lottieFile.readText()
-        presenterManager.previewBus.showLowerThird(
-            json, item.pauseAtFrame, -1f, item.pauseDurationMs, lottieFile.nameWithoutExtension,
-        )
-    }
+    val preset = withContext(io) {
+        val lottieFolder = File(lowerThirdFolder)
+        findLottiePresetFile(lottieFolder.listFiles()?.toList(), item.presetLabel, item.presetId)
+            ?.takeIf { it.exists() }
+            ?.let { it.nameWithoutExtension to it.readText() }
+    } ?: return
+    val (name, json) = preset
+    presenterManager.previewBus.showLowerThird(json, item.pauseAtFrame, -1f, item.pauseDurationMs, name)
 }

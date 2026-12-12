@@ -120,8 +120,14 @@ internal class AppRootState(
         // A reading is written when it closes -- the next row going live, or the outputs
         // clearing -- so the last song of a session had been dying with the process. The
         // app exits by System.exit from two menus and a window close, and a hook covers all
-        // three (and a kill) without each of them having to remember.
-        Runtime.getRuntime().addShutdownHook(Thread { log.wentBlank() })
+        // three (and a kill) without each of them having to remember. It flushes on its own
+        // thread: the background writer's hook may already have run.
+        Runtime.getRuntime().addShutdownHook(
+            Thread {
+                log.wentBlank()
+                log.flush()
+            },
+        )
     }
 
     var eulaAccepted by mutableStateOf(isEulaAccepted(appSettings.eulaAcceptedVersion, CURRENT_EULA_VERSION))

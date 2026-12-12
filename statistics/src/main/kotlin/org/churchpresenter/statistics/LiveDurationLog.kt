@@ -2,6 +2,7 @@ package org.churchpresenter.statistics
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.io.File
@@ -24,13 +25,21 @@ import java.time.Instant
  *
  * Keyed by what the item *is* -- a song's number and book, a file's path -- never by row id: the
  * point is that this week's row inherits what last week's row of the same thing took.
+ *
+ * Rows go live on the event thread, so the file is written on [writer], never on the caller's
+ * thread. Every member takes [lock]: the calendar reads [median] on IO and the shutdown hook closes
+ * the last reading on its own thread.
  */
-class LiveDurationLog(private val file: File) {
+class LiveDurationLog(
+    private val file: File,
+    private val writer: LatestWriteQueue = LatestWriteQueue.shared,
+) {
 
     @Serializable
     private data class Stored(val seconds: Map<String, List<Int>> = emptyMap())
 
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }
+    private val lock = Any()
     private val readings: MutableMap<String, MutableList<Int>> = load()
 
     private var liveKey: String? = null
@@ -51,10 +60,15 @@ class LiveDurationLog(private val file: File) {
      * by identity rather than row id because the engine's song cue is presented by the Songs tab
      * as a library song, not as the schedule row it came from.
      */
-    fun showing(item: ScheduleItem): Boolean = liveIdentity != null && liveIdentity == identityOf(item)
+    fun showing(item: ScheduleItem): Boolean = synchronized(lock) {
+        liveIdentity != null && liveIdentity == identityOf(item)
+    }
 
     /** The median of what [item] has taken, in seconds, or null until it has been seen enough. */
-    fun median(item: ScheduleItem): Int? = medianOf(readings[durationKey(item) ?: return null])
+    fun median(item: ScheduleItem): Int? {
+        val key = durationKey(item) ?: return null
+        return synchronized(lock) { medianOf(readings[key]?.toList()) }
+    }
 
     /**
      * [item] is on screen as of [at]; whatever was on screen before it stops being timed.
@@ -62,7 +76,7 @@ class LiveDurationLog(private val file: File) {
      * Called from every path that puts a row live -- the operator's click, a cue, a remote -- so
      * what is measured is what the congregation saw, not what any one of them did.
      */
-    fun wentLive(item: ScheduleItem, at: Instant = Instant.now()) {
+    fun wentLive(item: ScheduleItem, at: Instant = Instant.now()): Unit = synchronized(lock) {
         val key = durationKey(item)
         // The same thing again -- a section clicked, a row re-sent -- is still the same thing on
         // screen: the reading keeps running rather than being cut into pieces too short to keep.
@@ -74,9 +88,12 @@ class LiveDurationLog(private val file: File) {
     }
 
     /** The outputs went black, or the live content stopped being a schedule row. */
-    fun wentBlank(at: Instant = Instant.now()) {
+    fun wentBlank(at: Instant = Instant.now()): Unit = synchronized(lock) {
         close(at)
     }
+
+    /** Blocks until every reading so far is on disk. */
+    fun flush() = writer.flush(file)
 
     private fun close(at: Instant) {
         val key = liveKey
@@ -94,15 +111,21 @@ class LiveDurationLog(private val file: File) {
     }
 
     private fun load(): MutableMap<String, MutableList<Int>> {
+        // A log made over the same file a moment ago may still have a write on its way.
+        writer.flush(file)
         if (!file.isFile) return mutableMapOf()
         val stored = runCatching { json.decodeFromString(Stored.serializer(), file.readText()) }.getOrNull()
         return stored?.seconds.orEmpty().mapValues { it.value.toMutableList() }.toMutableMap()
     }
 
+    /** Called under [lock]: the snapshot is taken here, the encoding and the write happen on [writer]. */
     private fun save() {
-        runCatching {
-            file.parentFile?.mkdirs()
-            file.writeTextAtomically(json.encodeToString(Stored.serializer(), Stored(readings)))
+        val snapshot = Stored(readings.mapValues { it.value.toList() })
+        writer.submit(file) {
+            runCatching {
+                file.parentFile?.mkdirs()
+                file.writeTextAtomically(json.encodeToString(Stored.serializer(), snapshot))
+            }
         }
     }
 

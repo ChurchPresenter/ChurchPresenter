@@ -13,7 +13,7 @@ import org.churchpresenter.settings.AppSettings
  * that tab to go live with, or put it up directly.
  *
  * [state] is the main screen's own; [selectTab] shows a tab, [presenting] takes content live, and
- * [lowerThirdFolder] is read as each lower-third row is presented.
+ * [presentLowerThird] puts a lower-third row up; its preset is read off the event thread.
  */
 internal class ScheduleRowHandlers(
     private val state: MainDesktopState,
@@ -21,7 +21,7 @@ internal class ScheduleRowHandlers(
     private val presenting: (Presenting) -> Unit,
     private val presenterManager: PresenterManager,
     private val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-    private val lowerThirdFolder: () -> String,
+    private val presentLowerThird: (ScheduleItem.LowerThirdItem) -> Unit,
 ) {
     /** Puts a schedule verse on screen by handing it to the Bible tab to go live with. */
     fun presentBible(item: ScheduleItem.BibleVerseItem) {
@@ -61,8 +61,7 @@ internal class ScheduleRowHandlers(
     fun presentAnnouncement(item: ScheduleItem.AnnouncementItem, timerExpiredDefaultLabel: String) =
         presentAnnouncementItem(item, timerExpiredDefaultLabel, presenterManager, onSettingsChange, presenting)
 
-    fun presentLowerThird(item: ScheduleItem.LowerThirdItem) =
-        presentLowerThirdItem(item, lowerThirdFolder(), presenterManager)
+    fun presentLowerThird(item: ScheduleItem.LowerThirdItem) = presentLowerThird.invoke(item)
 
     fun presentWebsite(item: ScheduleItem.WebsiteItem) {
         state.select(item)

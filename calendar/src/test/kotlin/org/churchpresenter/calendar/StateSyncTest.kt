@@ -12,6 +12,7 @@ import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongLibrary
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import java.io.File
 import java.nio.file.Files
 import java.time.Instant
@@ -40,7 +41,7 @@ class StateSyncTest {
     }
 
     private fun state(songFolder: File? = null, presets: PresetStore? = null) = CalendarState(
-        CalendarStore(folder),
+        CalendarStore(folder, LatestWriteQueue { it.run() }),
         songFolder = songFolder,
         today = today,
         presetStore = presets,
