@@ -8,6 +8,7 @@ plugins {
 }
 
 dependencies {
+    implementation(projects.coreModels)
     implementation(projects.server)
     implementation(projects.sharedUi)
     implementation(projects.strings)
