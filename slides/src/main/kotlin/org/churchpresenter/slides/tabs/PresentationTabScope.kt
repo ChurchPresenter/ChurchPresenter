@@ -1,12 +1,10 @@
 package org.churchpresenter.slides.tabs
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.focus.FocusRequester
@@ -19,6 +17,7 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.slides.viewmodel.loadSlideBitmap
 import org.churchpresenter.slides.SlidesOutput
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -194,25 +193,9 @@ internal fun PresentationTabScope.PresentationLiveEffects(viewModel: Presentatio
             presenterManager?.presentationCued == true ||
             presenterManager?.screenLocks?.value?.values?.any { it == Presenting.PRESENTATION } == true
         if (anyScreenOnPresentation && viewModel.slideFiles.isNotEmpty()) {
-            val bitmap = viewModel.slideFiles.getOrNull(idx)?.let { f ->
-                withContext(Dispatchers.IO) {
-                    try {
-                        org.jetbrains.skia.Image.makeFromEncoded(f.readBytes()).toComposeImageBitmap()
-                    } catch (_: Exception) {
-                        null
-                    }
-                }
-            }
+            val bitmap = loadSlideBitmap(viewModel.slideFiles.getOrNull(idx))
             val nextFile = viewModel.nextShownSlideIndex(idx)?.let { viewModel.slideFiles.getOrNull(it) }
-            val nextBitmap = nextFile?.let { f ->
-                withContext(Dispatchers.IO) {
-                    try {
-                        org.jetbrains.skia.Image.makeFromEncoded(f.readBytes()).toComposeImageBitmap()
-                    } catch (_: Exception) {
-                        null
-                    }
-                }
-            }
+            val nextBitmap = loadSlideBitmap(nextFile)
             presenterManager.setSelectedSlide(bitmap)
             presenterManager.setLiveSlide(viewModel.selectedPresentation?.name, idx)
             presenterManager.setNextSlide(nextBitmap)
@@ -232,15 +215,7 @@ internal fun PresentationTabScope.PresentationLiveEffects(viewModel: Presentatio
             presenterManager?.screenLocks?.value?.values?.any { it == Presenting.PRESENTATION } == true
         if (!onPresentation) return@LaunchedEffect
         val nextFile = viewModel.nextShownSlideIndex()?.let { viewModel.slideFiles.getOrNull(it) }
-        val nextBitmap = nextFile?.let { f ->
-            withContext(Dispatchers.IO) {
-                try {
-                    org.jetbrains.skia.Image.makeFromEncoded(f.readBytes()).toComposeImageBitmap()
-                } catch (_: Exception) {
-                    null
-                }
-            }
-        }
+        val nextBitmap = loadSlideBitmap(nextFile)
         presenterManager.setNextSlide(nextBitmap)
     }
 

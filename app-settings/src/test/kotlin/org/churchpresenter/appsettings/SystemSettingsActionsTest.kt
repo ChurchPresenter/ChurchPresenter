@@ -71,14 +71,19 @@ class SystemSettingsActionsTest {
             pending += block
         }
 
+        override fun inBackground(block: () -> Unit) = block()
+
         override fun restart(companionServer: CompanionServer?) {
             restarts++
         }
 
+        /** Runs what was sent to the UI thread, and what that sends on, until nothing is left. */
         fun runPending() {
-            val blocks = pending.toList()
-            pending.clear()
-            blocks.forEach { it() }
+            while (pending.isNotEmpty()) {
+                val blocks = pending.toList()
+                pending.clear()
+                blocks.forEach { it() }
+            }
         }
     }
 

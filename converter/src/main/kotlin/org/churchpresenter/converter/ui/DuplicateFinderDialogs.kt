@@ -25,6 +25,7 @@ import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,15 +83,7 @@ internal fun DuplicateFinderState.DuplicateDeleteConfirmDialog() {
             StandardButton(
                 text = Strings.delete,
                 onClick = {
-                showDeleteConfirm = false
-                scope.launch {
-                    deleteLog = withContext(Dispatchers.IO) {
-                        filesToDelete.map { file ->
-                            try { file.delete(); "Deleted: ${file.absolutePath}" }
-                            catch (e: Exception) { "ERROR: ${file.name} - ${e.message}" }
-                        }
-                    }
-                }
+                deleteMarkedFiles()
             },
                 intent = ButtonIntent.Critical,
             )
@@ -126,13 +119,7 @@ internal fun DuplicateFinderState.HomoglyphPromptDialog() {
             StandardButton(
                 text = Strings.fixAndScan,
                 onClick = {
-                showHomoglyphPrompt = false
-                scope.launch {
-                    withContext(Dispatchers.IO) {
-                        pendingHomoglyphFiles.forEach { DuplicateFinder.fixHomoglyphs(it) }
-                    }
-                    startScan()
-                }
+                fixPendingHomoglyphsAndScan()
             },
             )
         },
@@ -216,7 +203,7 @@ private fun DuplicateFinderState.CompareFileColumn(
         )
         // Delete checkbox + open
         val file = cg.songs.getOrNull(selected)?.file
-        val path = file?.canonicalPath
+        val path = file?.let { canonicalPath(it) }
         if (path != null) {
             val marked = path in markedForDelete
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
@@ -268,8 +255,10 @@ private fun CompareSectionSummary(leftSong: SongInfo, rightSong: SongInfo) {
 
 @Composable
 private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modifier) {
-    // Side-by-side diff
-    val diffRows = computeSideBySide(leftSong.lyricsText.lines(), rightSong.lyricsText.lines())
+    // Side-by-side diff, worked out once per pair rather than on every recomposition
+    val diffRows = remember(leftSong.lyricsText, rightSong.lyricsText) {
+        computeSideBySide(leftSong.lyricsText.lines(), rightSong.lyricsText.lines())
+    }
     val diffScrollV = rememberScrollState()
     val monoStyle = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily)
     val addBg = AppTheme.colors.diffAddedFill

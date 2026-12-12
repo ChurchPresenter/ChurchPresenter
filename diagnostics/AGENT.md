@@ -30,6 +30,7 @@ owns — [CrashReporter] and [BuildIdentity].
 | `UiStallReporter.kt` | Which stalls become Sentry events (the live budget, the startup settle window, ten a run), and the live minutes and live stalls a run reports to telemetry (`docs/SHOW_CONTROL.md`, Output isolation) |
 | `StallGrouping.kt` | `stallEvent` — what a stall's samples group on: its screen, the app frame most samples were in, or a cause of its own (software rendering, Chromium, cold load, process paused, no app frame) |
 | `StallNames.kt` | `groupName` — a frame's class and function without the compiler's lambda, anonymous-class and Compose mangle names, so a refactor does not open a new issue; `isInChromium` |
+| `UiActivity.kt` | What the person was doing as a stall began: the last few things done (a dialog opened, a tab chosen, a drag started, an output shown), the mouse held or dragging, the active window. Each note is a `ui` breadcrumb |
 | `StallSamples.kt` | What one sample says: the part above the innermost nested event loop, the modal dialog's caller below it, and whether the thread was idle |
 
 47 files across `:composeApp` call it, which is why it is its own module rather than part of
@@ -71,6 +72,12 @@ a `…Page`, else a `…Tab`/`…Screen`, else a `…Dialog`/`…Window`) and th
 code that most samples were in, named without the compiler's `$lambda$0`, `$1` and `-533V2PY`
 parts. `stall.samples.top` counts what the samples saw. Filter `stall.live:true` for the ones an
 audience saw; `stall.length` says how long, in ranges.
+
+**What the person was doing** rides on every stall: `stall.after` is the last thing done in the
+five seconds before it (`dialog:<the code that opened it>`, `tab:<name>`, `drag:<what>`,
+`output:shown`), `stall.input` whether the mouse was `none`, `pressed` or `dragging` (a column or
+panel being resized), and `stall.window` the active window (`main`, `output`, or the dialog's
+opener). The extras `stall.after.ms` and `stall.recent` give the timing and the last five.
 
 **What is sent is judged against the machine.** Only stalls of 250 ms or more are sent, and a stall
 in the app's own code also has to last three times this run's 95th-percentile ping (`machine.p95`

@@ -255,9 +255,9 @@ private fun MediaTileFill(entry: LibraryEntry, isVideo: Boolean) {
 }
 
 /**
- * Where a library tile's thumbnail is decoded: off the UI thread, on the IO pool. A screenshot test
- * provides [kotlinx.coroutines.Dispatchers.Unconfined] so the decode runs inside the composition's own
- * work and `waitForIdle` covers it -- otherwise it can only poll for the thumbnails against a clock.
+ * Where the library's folder is listed and a tile's thumbnail decoded: off the UI thread, on the IO
+ * pool. A screenshot test provides [kotlinx.coroutines.Dispatchers.Unconfined] so the work runs inside
+ * the composition's own and `waitForIdle` covers it -- otherwise it can only poll against a clock.
  */
 internal val LocalThumbnailContext = staticCompositionLocalOf<CoroutineContext> { Dispatchers.IO }
 
@@ -267,18 +267,22 @@ internal const val SONG_BACKGROUND_THUMBNAIL_TAG = "song_background_thumbnail"
 /** A library picture whose thumbnail is still being decoded off the UI thread. */
 internal const val SONG_BACKGROUND_THUMBNAIL_LOADING_TAG = "song_background_thumbnail_loading"
 
-/** The stock library's entries for [category], bundled ones included. */
+/**
+ * The stock library's entries for [category], bundled ones included. The folder is listed and the
+ * bundled index read on [LocalThumbnailContext], off the UI thread: the list starts empty and fills
+ * in, and every category switch lists the folder again.
+ */
 @Composable
 private fun rememberMediaEntries(category: String): List<LibraryEntry> {
     if (category == SongBackgroundType.COLOR) return emptyList()
     val mediaType = if (category == SongBackgroundType.VIDEO) StockMediaClient.StockMediaType.VIDEO
                     else StockMediaClient.StockMediaType.PHOTO
-    val downloaded = remember(category) {
-        scanDownloadedFiles(File(System.getProperty("user.home"), STOCK_BACKGROUNDS_DIR), mediaType)
+    val loadOn = LocalThumbnailContext.current
+    var library by remember(category) { mutableStateOf(StockLibrary()) }
+    LaunchedEffect(category) {
+        library = loadStockLibrary(File(System.getProperty("user.home"), STOCK_LIBRARY_DIR), mediaType, loadOn)
     }
-    var bundled by remember(category) { mutableStateOf<List<String>>(emptyList()) }
-    LaunchedEffect(category) { bundled = loadBundledFileNames(mediaType) }
-    return remember(downloaded, bundled) { libraryEntries(downloaded, bundled, "") }
+    return remember(library) { libraryEntries(library.downloaded, library.bundled, "") }
 }
 
 /** Which category tab a background of [type] belongs to; a gradient is a colour. */
@@ -309,4 +313,3 @@ private suspend fun browseForMedia(isVideo: Boolean, filterLabel: String): Strin
 }
 
 private val TILE_MIN_WIDTH = 82.dp
-private const val STOCK_BACKGROUNDS_DIR = ".churchpresenter/stock-backgrounds"

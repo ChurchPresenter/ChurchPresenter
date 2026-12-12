@@ -13,22 +13,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.churchpresenter.atem.AtemMediaSlot
 import org.churchpresenter.atem.AtemState
 import org.churchpresenter.strings.generated.resources.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.atem.AtemClient
 import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.atem.AtemUploadStatus
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.io.File
-import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
@@ -38,31 +34,12 @@ import io.github.alexzhirkevich.compottie.LottieComposition
 
 /** The state the Lower Third tab remembers for as long as it is composed. */
 @Stable
-internal class LowerThirdUiState(detectedClipMaxFrames: List<Int>) {
+internal class LowerThirdUiState {
     var refreshKey by mutableStateOf(0)
     var animJob by mutableStateOf<Job?>(null)
     var selectedFile by mutableStateOf<File?>(null)
     val animatedProgress = Animatable(0f)
     var isPlaying by mutableStateOf(false)
-    var atemReachable by mutableStateOf(false)
-    var showAtemDialog by mutableStateOf(false)
-    var atemIsClip by mutableStateOf(false)
-    var atemSlot by mutableStateOf(0)
-
-    /** Upload click in progress. */
-    var atemBusy by mutableStateOf(false)
-
-    /** Cache render progress; 1f is ready. */
-    var atemPrepareProgress by mutableStateOf(1f)
-
-    /** Upload progress; null is idle. */
-    var atemProgress by mutableStateOf<Float?>(null)
-    var atemError by mutableStateOf<String?>(null)
-    var atemSlots by mutableStateOf<List<AtemMediaSlot>>(emptyList())
-    var atemClipMaxFrames by mutableStateOf(detectedClipMaxFrames)
-    var atemSlotsLoading by mutableStateOf(false)
-    var atemSlotsError by mutableStateOf<String?>(null)
-    var atemDetectedFps by mutableStateOf<Double?>(null)
     var resolvedSelection by mutableStateOf<Pair<String, Int>?>(null)
 }
 
@@ -111,7 +88,6 @@ internal class LowerThirdTabInputs(
     val appSettings: AppSettings,
     val selection: LowerThirdSelection,
     val actions: LowerThirdActions,
-    val atem: LowerThirdAtemAccess,
     val preview: LowerThirdPreview,
 )
 
@@ -122,12 +98,12 @@ internal class LowerThirdAnimation(
     val isCompositionLoadingState: MutableState<Boolean>,
 )
 
-/** What the tab's composition holds: its UI state, the folder and its files, the ATEM flags, the animation. */
+/** What the tab's composition holds: its UI state, the folder and its files, the ATEM side, the animation. */
 internal class LowerThirdTabState(
     val ui: LowerThirdUiState,
     val lottieFolder: String,
     val lottieFilesOrNullState: State<List<File>?>,
-    val atemEverConnectedState: MutableState<Boolean>,
+    val atem: LowerThirdAtemState,
     val remoteUploadState: State<AtemUploadStatus.Status?>,
     val animation: LowerThirdAnimation,
 )
@@ -155,14 +131,12 @@ internal class LowerThirdTabScope(inputs: LowerThirdTabInputs, state: LowerThird
     val onGoLive = inputs.actions.onGoLive
     val onOpenLottieGen = inputs.actions.onOpenLottieGen
     val confirmRemove = inputs.actions.confirmRemove
-    val queryAtemState = inputs.atem.queryAtemState
-    val probeAtemReachable = inputs.atem.probeAtemReachable
     val previewOutput = inputs.preview.output
     val outputPicker = inputs.preview.picker
     private val ui = state.ui
     val lottieFolder = state.lottieFolder
     private val lottieFilesOrNullState = state.lottieFilesOrNullState
-    private val atemEverConnectedState = state.atemEverConnectedState
+    private val atem = state.atem
     private val remoteUploadState = state.remoteUploadState
     val jsonContent = state.animation.jsonContent
     private val compositionState = state.animation.compositionState
@@ -175,11 +149,7 @@ internal class LowerThirdTabScope(inputs: LowerThirdTabInputs, state: LowerThird
 
     val lottieFilesOrNull get() = lottieFilesOrNullState.value
     val lottieFiles get() = lottieFilesOrNull.orEmpty()
-    var atemEverConnected
-        get() = atemEverConnectedState.value
-        set(value) {
-            atemEverConnectedState.value = value
-        }
+    val atemEverConnected get() = atem.everConnected
     val remoteUpload get() = remoteUploadState.value
     val composition get() = compositionState.value
 
@@ -219,71 +189,39 @@ internal class LowerThirdTabScope(inputs: LowerThirdTabInputs, state: LowerThird
         set(value) {
             ui.isPlaying = value
         }
-    var atemReachable
-        get() = ui.atemReachable
-        set(value) {
-            ui.atemReachable = value
-        }
+    val atemReachable get() = atem.reachable
     var showAtemDialog
-        get() = ui.showAtemDialog
+        get() = atem.showDialog
         set(value) {
-            ui.showAtemDialog = value
+            atem.showDialog = value
         }
     var atemIsClip
-        get() = ui.atemIsClip
+        get() = atem.isClip
         set(value) {
-            ui.atemIsClip = value
+            atem.isClip = value
         }
     var atemSlot
-        get() = ui.atemSlot
+        get() = atem.slot
         set(value) {
-            ui.atemSlot = value
+            atem.slot = value
         }
-    var atemBusy
-        get() = ui.atemBusy
-        set(value) {
-            ui.atemBusy = value
-        }
-    var atemPrepareProgress
-        get() = ui.atemPrepareProgress
-        set(value) {
-            ui.atemPrepareProgress = value
-        }
+    val atemBusy get() = atem.busy
+    val atemPrepareProgress get() = atem.prepareProgress
     var atemProgress
-        get() = ui.atemProgress
+        get() = atem.progress
         set(value) {
-            ui.atemProgress = value
+            atem.progress = value
         }
     var atemError
-        get() = ui.atemError
+        get() = atem.error
         set(value) {
-            ui.atemError = value
+            atem.error = value
         }
-    var atemSlots
-        get() = ui.atemSlots
-        set(value) {
-            ui.atemSlots = value
-        }
-    var atemClipMaxFrames
-        get() = ui.atemClipMaxFrames
-        set(value) {
-            ui.atemClipMaxFrames = value
-        }
-    var atemSlotsLoading
-        get() = ui.atemSlotsLoading
-        set(value) {
-            ui.atemSlotsLoading = value
-        }
-    var atemSlotsError
-        get() = ui.atemSlotsError
-        set(value) {
-            ui.atemSlotsError = value
-        }
-    var atemDetectedFps
-        get() = ui.atemDetectedFps
-        set(value) {
-            ui.atemDetectedFps = value
-        }
+    val atemSlots get() = atem.slots
+    val atemClipMaxFrames get() = atem.clipMaxFrames
+    val atemSlotsLoading get() = atem.slotsLoading
+    val atemSlotsError get() = atem.slotsError
+    val atemDetectedFps get() = atem.detectedFps
     var resolvedSelection
         get() = ui.resolvedSelection
         set(value) {
@@ -308,82 +246,32 @@ internal class LowerThirdTabScope(inputs: LowerThirdTabInputs, state: LowerThird
         return LottieRenderCache.atemVariant(jsonContent, s, isClip, fps, fallbackFrames)
     }
 
-    /**
-     * Render-from-cache + upload, shared by the dialog's Upload button and the
-     * quick-upload buttons. [variant] decides still vs clip and the fps/frame count.
-     */
+    /** Uploads the open preset as [variant] to [slot]; see [LowerThirdAtemState.upload]. */
     fun startAtemUpload(variant: LottieRenderCache.Variant, slot: Int, closeDialogOnSuccess: Boolean) {
         val presetName = selectedFile?.nameWithoutExtension ?: ""
-        val atemSettings = appSettings.atemSettings
-        atemBusy = true
-        atemError = null
-        scope.launch {
-            var uploadId: Long? = null
-            try {
-                // Awaits the background render when it isn't done yet;
-                // instant when the cache file already exists
-                val cached = LottieRenderCache.prepare(jsonContent, variant).await()
-                atemProgress = 0f
-                // Publish to the shared status so the tab's upload bar shows the file +
-                // slot for in-app uploads too (same source the API uploads use)
-                val id = AtemUploadStatus.begin(presetName, variant.clip, slot + 1)
-                uploadId = id
-                val client = AtemClient(atemSettings.host, atemSettings.port)
-                withContext(Dispatchers.IO) { client.connect() }
-                try {
-                    withContext(Dispatchers.IO) {
-                        LottieRenderCache.Reader(cached).use { reader ->
-                            val rasterW = atemSettings.renderWidth
-                            val rasterH = atemSettings.renderHeight
-                            if (!variant.clip) {
-                                client.uploadStillEncoded(
-                                    slot,
-                                    reader.nextAtemFrame(rasterW, rasterH),
-                                    presetName,
-                                ) { p ->
-                                    atemProgress = p
-                                    AtemUploadStatus.progress(id, p)
-                                }
-                            } else {
-                                client.uploadClipEncoded(
-                                    slot, reader.frameCount, presetName,
-                                    nextFrame = { reader.nextAtemFrame(rasterW, rasterH) }
-                                ) { p -> atemProgress = p; AtemUploadStatus.progress(id, p) }
-                                // Wait for the ATEM to finish ingesting the clip (surfaced as the
-                                // "processing" phase) so the bar only completes once it's truly ready.
-                                AtemUploadStatus.startProcessing(id)
-                                atemProgress = 0f
-                                client.awaitClipReady(slot, reader.frameCount) { p ->
-                                    atemProgress = p
-                                    AtemUploadStatus.progress(id, p)
-                                }
-                            }
-                        }
-                    }
-                } finally {
-                    client.disconnect()
-                }
-                atemReachable = true
-                atemProgress = 1f
-                AtemUploadStatus.complete(id)
-                delay(LOWER_THIRD_PREVIEW_SETTLE_MS)
-                AtemUploadStatus.clear(id)
-                if (closeDialogOnSuccess) showAtemDialog = false
-            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                atemError = e.message ?: "Upload failed"
-                uploadId?.let { AtemUploadStatus.fail(it, e.message) }
-            } finally {
-                atemProgress = null
-                atemBusy = false
-            }
-        }
+        atem.upload(
+            AtemUploadRequest(jsonContent, presetName, appSettings.atemSettings, variant, slot),
+            closeDialogOnSuccess,
+        )
     }
 
-    /** Deletes a preset's file, lets go of it if it was the one open, and rescans the folder. */
+    /** Polls the switcher until cancelled. */
+    suspend fun pollAtem(host: String, port: Int) = atem.pollReachability(host, port)
+
+    /** Reads the switcher's media pool for the dialog. */
+    suspend fun loadAtemMediaPool() =
+        atem.loadMediaPool(appSettings.atemSettings.host, appSettings.atemSettings.port)
+
+    /** Starts the cache render for the dialog's mode and mirrors its progress. */
+    suspend fun followAtemPreparation() = atem.followPreparation(jsonContent, atemVariant(atemIsClip))
+
+    /** Deletes a preset's file off the UI thread, lets go of it if it was the one open, and rescans the folder. */
     fun removePreset(file: File) {
-        file.delete()
         if (selectedFile?.absolutePath == file.absolutePath) selectedFile = null
-        refreshKey++
+        scope.launch {
+            withContext(Dispatchers.IO) { file.delete() }
+            refreshKey++
+        }
     }
 
     fun startPlaying() {
@@ -417,18 +305,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemEffects() {
     // Keyed on host/port so changing the IP in settings re-checks immediately,
     // no Test Connection required.
     LaunchedEffect(appSettings.atemSettings.host, appSettings.atemSettings.port) {
-        val host = appSettings.atemSettings.host
-        val port = appSettings.atemSettings.port
-        if (host.isBlank()) {
-            atemReachable = false
-            return@LaunchedEffect
-        }
-        while (isActive) {
-            val reachable = probeAtemReachable(host, port)
-            atemReachable = reachable
-            if (reachable) atemEverConnected = true
-            delay(if (reachable) LOWER_THIRD_ATEM_REACHABLE_POLL_MS else LOWER_THIRD_ATEM_UNREACHABLE_POLL_MS)
-        }
+        pollAtem(appSettings.atemSettings.host, appSettings.atemSettings.port)
     }
     // Auto-dismiss a remote upload error after a while (success self-clears server-side)
     LaunchedEffect(remoteUpload?.error) {
@@ -438,29 +315,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemEffects() {
 
     // Fetch media pool slot info + FPS when dialog opens or mode toggles
     LaunchedEffect(showAtemDialog, atemIsClip) {
-        if (!showAtemDialog) return@LaunchedEffect
-        atemSlotsLoading = true
-        atemSlotsError = null
-        try {
-            val state = withContext(Dispatchers.IO) {
-                queryAtemState(appSettings.atemSettings.host, appSettings.atemSettings.port)
-            }
-            atemSlots = if (atemIsClip) state.clipSlots else state.stillSlots
-            atemDetectedFps = state.fps
-            if (state.clipMaxFrames.isNotEmpty()) atemClipMaxFrames = state.clipMaxFrames
-            atemReachable = true
-            atemEverConnected = true
-            // Snap to a valid slot if the configured default doesn't exist on this device
-            if (atemSlots.isNotEmpty() && atemSlots.none { it.index == atemSlot }) {
-                atemSlot = atemSlots.first().index
-            }
-        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-            atemSlotsError = e.message
-            atemSlots = emptyList()
-            atemReachable = false
-        } finally {
-            atemSlotsLoading = false
-        }
+        if (showAtemDialog) loadAtemMediaPool()
     }
 }
 
@@ -514,10 +369,6 @@ internal fun LowerThirdTabScope.LowerThirdSelectionEffects() {
     // and mirror the render progress into the dialog
     LaunchedEffect(showAtemDialog, atemIsClip, jsonContent, atemDetectedFps) {
         if (!showAtemDialog || jsonContent.isBlank()) return@LaunchedEffect
-        val variant = atemVariant(atemIsClip)
-        LottieRenderCache.prepare(jsonContent, variant)
-        // Its first value asks the disk whether the file is cached already.
-        withContext(Dispatchers.IO) { LottieRenderCache.progressFlow(jsonContent, variant) }
-            .collect { atemPrepareProgress = it }
+        followAtemPreparation()
     }
 }

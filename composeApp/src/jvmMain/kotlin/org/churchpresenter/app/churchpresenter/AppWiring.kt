@@ -114,9 +114,10 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
                 )
                 return@collectLatest
             }
-            val bitmap = runCatching {
-                Image.makeFromEncoded(bytes).toComposeImageBitmap()
-            }.getOrNull()
+            // A full-resolution slide: decoded off the event thread, which also draws the outputs.
+            val bitmap = withContext(Dispatchers.Default) {
+                runCatching { Image.makeFromEncoded(bytes).toComposeImageBitmap() }.getOrNull()
+            }
             if (bitmap == null) {
                 InstanceLinkLogger.log(
                     InstanceLinkLogSide.FOLLOWER, "apply_live_state",

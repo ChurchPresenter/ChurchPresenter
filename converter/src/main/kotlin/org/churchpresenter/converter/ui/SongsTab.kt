@@ -44,7 +44,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.song.DocumentTextExtractor
-import org.churchpresenter.converter.song.findFormatInputs
 import org.churchpresenter.converter.song.MarkdownToSongConverter
 import org.churchpresenter.converter.song.outputNamesFor
 import org.churchpresenter.converter.song.ParsedSong
@@ -53,9 +52,6 @@ import org.churchpresenter.converter.song.SoftProjectorFormat
 import org.churchpresenter.converter.song.SongFormatConverter
 import org.churchpresenter.converter.song.SongFormatConverters
 import org.churchpresenter.converter.song.SpsToSongConverter
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -213,66 +209,16 @@ private fun BatchFilePanel(
     onConverted: (sourceId: String) -> Unit,
 ) {
     val pickers = LocalConverterPickers.current
-    var files by remember { mutableStateOf<List<File>>(emptyList()) }
-    var summary by remember { mutableStateOf("") }
-    var outputDir by remember { mutableStateOf<File?>(null) }
-    var previewItems by remember { mutableStateOf<List<PreviewItem>>(emptyList()) }
-    var log by remember { mutableStateOf<List<String>>(emptyList()) }
-    var state by remember { mutableStateOf(ConvertState.SELECT) }
-    var completed by remember { mutableStateOf(0) }
-    var previewing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val model = remember(source.id) { ConversionViewModel(scope, BatchFileJob(format)) { onConverted(source.id) } }
+    val files = model.files
+    val outputDir = model.outputDir
+    val state = model.state
+    val log = model.log
+    val previewItems = model.preview.orEmpty()
+    val summary = model.summary
 
-    fun clearResults() {
-        previewItems = emptyList(); log = emptyList(); state = ConvertState.SELECT; completed = 0; previewing = false
-    }
-
-    fun choose(picked: List<File>, label: String) {
-        if (picked.isEmpty()) return
-        files = picked
-        summary = label
-        clearResults()
-    }
-
-    fun runPreview() {
-        val chosen = files
-        val destination = outputDir
-        state = ConvertState.CONVERTING
-        previewing = true
-        scope.launch {
-            // describe() reads every file, so the preview is built off the event thread.
-            val items = withContext(Dispatchers.IO) { buildFormatPreview(format, chosen, destination) }
-            previewing = false
-            if (files == chosen && state == ConvertState.CONVERTING) {
-                previewItems = items
-                state = ConvertState.PREVIEW
-            }
-        }
-    }
-
-    fun runConvert() {
-        state = ConvertState.CONVERTING
-        completed = 0
-        scope.launch {
-            val messages = mutableListOf<String>()
-            val outputNames = withContext(Dispatchers.IO) { format.outputNamesFor(files, outputDir) }
-            for ((file, outputName) in files.zip(outputNames)) {
-                messages += withContext(Dispatchers.IO) {
-                    try {
-                        val result = format.convert(file, outputDir, outputName)
-                        result.outputFiles.map { "OK: ${file.name} -> ${it.name}" } +
-                            result.errors.map { "ERROR: ${file.name} - $it" }
-                    } catch (e: Exception) {
-                        listOf("ERROR: ${file.name} - ${e.message}")
-                    }
-                }
-                completed++
-            }
-            log = messages
-            if (messages.anyConverted()) onConverted(source.id)
-            state = ConvertState.DONE
-        }
-    }
+    fun choose(picked: List<File>, label: String) = model.choose(picked, label)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -304,10 +250,7 @@ private fun BatchFilePanel(
                             val dir = pickers.directory() ?: return@StandardButton
                             // Walked on IO: a big or network folder held the window while it was searched
                             // (CHURCH-PRESENTER-DESKTOP-ZD).
-                            scope.launch {
-                                val picked = withContext(Dispatchers.IO) { findFormatInputs(dir, format) }
-                                choose(picked, Strings.folderSelected(dir.absolutePath, picked.size))
-                            }
+                            model.chooseFolder(dir, format) { Strings.folderSelected(dir.absolutePath, it.size) }
                         },
                             hierarchy = ButtonHierarchy.Secondary,
                             intent = ButtonIntent.Neutral,
@@ -321,7 +264,7 @@ private fun BatchFilePanel(
                             val picked = pickers.sourceFiles(source, format)
                             choose(picked, Strings.filesSelected(picked.size))
                         },
-                        onClear = { files = emptyList(); summary = ""; clearResults() }
+                        onClear = { model.startOver() }
                     )
                 }
             }
@@ -336,7 +279,7 @@ private fun BatchFilePanel(
                         ?: if (needsFolder) Strings.chooseOutputFolder else Strings.sameAsInput,
                     chosen = outputDir != null,
                     warning = if (needsFolder && outputDir == null) Strings.outputManyFilesWarning else null,
-                    onBrowse = { pickers.directory()?.let { outputDir = it } }
+                    onBrowse = { pickers.directory()?.let { model.chooseOutputDir(it) } }
                 )
             }
         }
@@ -348,9 +291,9 @@ private fun BatchFilePanel(
                 canConvert = files.isNotEmpty() && (outputDir != null || !format.needsOutputFolder),
                 convertLabel = if (state == ConvertState.PREVIEW) Strings.convertNFiles(files.size) else Strings.convert,
                 doneLabel = if (state == ConvertState.DONE) Strings.nConverted(log.count { it.startsWith("OK") }) else null,
-                onPreview = { runPreview() },
-                onConvert = { runConvert() },
-                onStartOver = { files = emptyList(); summary = ""; clearResults() }
+                onPreview = { model.runPreview() },
+                onConvert = { model.runConvert() },
+                onStartOver = { model.startOver() }
             )
         }
 
@@ -358,7 +301,7 @@ private fun BatchFilePanel(
             item {
                 ConversionProgressRow(
                     Strings.convertingFiles(files.size),
-                    if (files.isEmpty() || previewing) null else completed.toFloat() / files.size
+                    if (files.isEmpty() || model.previewing) null else model.completed.toFloat() / files.size
                 )
             }
         }
@@ -394,57 +337,16 @@ private fun BatchFilePanel(
 private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
     val pickers = LocalConverterPickers.current
     val spsSource = SongSources.byId(SongSources.SOFTPROJECTOR)
-    var files by remember { mutableStateOf<List<File>>(emptyList()) }
-    var summary by remember { mutableStateOf("") }
-    var outputDir by remember { mutableStateOf<File?>(null) }
-    var previews by remember { mutableStateOf<List<SpsPreviewData>>(emptyList()) }
-    var log by remember { mutableStateOf<List<String>>(emptyList()) }
-    var state by remember { mutableStateOf(ConvertState.SELECT) }
-    var completed by remember { mutableStateOf(0) }
-    var previewing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val model = remember { ConversionViewModel(scope, SoftProjectorJob()) { onConverted(spsSource.id) } }
+    val files = model.files
+    val summary = model.summary
+    val outputDir = model.outputDir
+    val previews = model.preview.orEmpty()
+    val log = model.log
+    val state = model.state
 
-    fun clearResults() {
-        previews = emptyList(); log = emptyList(); state = ConvertState.SELECT; completed = 0; previewing = false
-    }
-
-    fun runPreview(destination: File) {
-        val chosen = files
-        state = ConvertState.CONVERTING
-        previewing = true
-        scope.launch {
-            // Parsing a song book reads the whole file, so the preview is built off the event thread.
-            val built = withContext(Dispatchers.IO) { chosen.map { buildSpsPreview(it, destination) } }
-            previewing = false
-            if (files == chosen && state == ConvertState.CONVERTING) {
-                previews = built
-                state = ConvertState.PREVIEW
-            }
-        }
-    }
-
-    fun choose(picked: List<File>, describedAs: String) {
-        if (picked.isEmpty()) return
-        files = picked
-        summary = describedAs
-        clearResults()
-    }
-
-    fun runConvert() {
-        state = ConvertState.CONVERTING
-        completed = 0
-        val destination = outputDir ?: return
-        scope.launch {
-            val messages = mutableListOf<String>()
-            for (file in files) {
-                messages += withContext(Dispatchers.IO) { convertSongBook(file, destination) }
-                completed++
-            }
-            log = messages
-            if (messages.anyConverted()) onConverted(spsSource.id)
-            state = ConvertState.DONE
-        }
-    }
+    fun choose(picked: List<File>, describedAs: String) = model.choose(picked, describedAs)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -476,10 +378,7 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
                             val dir = pickers.directory() ?: return@StandardButton
                             // Walked on IO: a big or network folder held the window while it was searched
                             // (CHURCH-PRESENTER-DESKTOP-ZD).
-                            scope.launch {
-                                val picked = withContext(Dispatchers.IO) { findFormatInputs(dir, SoftProjectorFormat) }
-                                choose(picked, Strings.folderSelected(dir.absolutePath, picked.size))
-                            }
+                            model.chooseFolder(dir, SoftProjectorFormat) { Strings.folderSelected(dir.absolutePath, it.size) }
                         },
                             hierarchy = ButtonHierarchy.Secondary,
                             intent = ButtonIntent.Neutral,
@@ -493,7 +392,7 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
                             val picked = pickers.sourceFiles(spsSource, SoftProjectorFormat)
                             choose(picked, Strings.filesSelected(picked.size))
                         },
-                        onClear = { files = emptyList(); summary = ""; clearResults() }
+                        onClear = { model.startOver() }
                     )
                 }
             }
@@ -506,7 +405,7 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
                     path = outputDir?.absolutePath ?: Strings.chooseOutputFolder,
                     chosen = outputDir != null,
                     warning = if (outputDir == null) Strings.outputManyFilesWarning else null,
-                    onBrowse = { pickers.directory()?.let { outputDir = it } }
+                    onBrowse = { pickers.directory()?.let { model.chooseOutputDir(it) } }
                 )
             }
         }
@@ -521,9 +420,9 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
                     Strings.convertNSongs(previews.sumOf { it.songCount })
                 } else Strings.convert,
                 doneLabel = if (state == ConvertState.DONE && log.none { it.startsWith("ERROR") }) Strings.doneLabel else null,
-                onPreview = { outputDir?.let { runPreview(it) } },
-                onConvert = { runConvert() },
-                onStartOver = { files = emptyList(); summary = ""; clearResults() }
+                onPreview = { if (outputDir != null) model.runPreview() },
+                onConvert = { model.runConvert() },
+                onStartOver = { model.startOver() }
             )
         }
 
@@ -531,7 +430,7 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
             item {
                 ConversionProgressRow(
                     Strings.convertingFiles(files.size),
-                    if (files.isEmpty() || previewing) null else completed.toFloat() / files.size
+                    if (files.isEmpty() || model.previewing) null else model.completed.toFloat() / files.size
                 )
             }
         }
@@ -601,51 +500,17 @@ private fun convertSongBook(file: File, outputDir: File): List<String> = runCatc
 @Composable
 private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -> Unit) {
     val pickers = LocalConverterPickers.current
-    var files by remember { mutableStateOf<List<File>>(emptyList()) }
-    var outputDir by remember { mutableStateOf<File?>(null) }
-    var parsedSongs by remember { mutableStateOf<List<ParsedSong>>(emptyList()) }
-    var markdown by remember { mutableStateOf("") }
-    var log by remember { mutableStateOf<List<String>>(emptyList()) }
-    var state by remember { mutableStateOf(ConvertState.SELECT) }
-    var showMarkdown by remember { mutableStateOf(false) }
-    var completed by remember { mutableStateOf(0) }
-    var previewing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-
-    fun clearResults() {
-        parsedSongs = emptyList(); markdown = ""; log = emptyList(); state = ConvertState.SELECT; completed = 0
-        previewing = false
-    }
+    val model = remember(source.id) { ConversionViewModel(scope, DocumentsJob()) { onConverted(source.id) } }
+    val files = model.files
+    val outputDir = model.outputDir
+    val parsedSongs = model.preview?.songs.orEmpty()
+    val markdown = model.preview?.markdown.orEmpty()
+    val log = model.log
+    val state = model.state
+    var showMarkdown by remember { mutableStateOf(false) }
 
     fun pick(): List<File> = pickers.sourceFiles(source, DocumentFormat)
-
-    fun runConvert() {
-        state = ConvertState.CONVERTING
-        completed = 0
-        scope.launch {
-            val msgs = mutableListOf<String>()
-            for (file in files) {
-                msgs += withContext(Dispatchers.IO) {
-                    try {
-                        val result = DocumentTextExtractor.extract(file)
-                        if (!result.success) {
-                            listOf("ERROR: ${file.name} - ${result.errorMessage}")
-                        } else {
-                            val convResult = MarkdownToSongConverter.convert(result.text, file.name, outputDir!!)
-                            convResult.outputFiles.map { "OK: ${file.name} -> ${it.name}" } +
-                                convResult.errors.map { "ERROR: ${file.name} - $it" }
-                        }
-                    } catch (e: Exception) {
-                        listOf("ERROR: ${file.name} - ${e.message}")
-                    }
-                }
-                completed++
-            }
-            log = msgs
-            if (msgs.anyConverted()) onConverted(source.id)
-            state = ConvertState.DONE
-        }
-    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -667,7 +532,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                             icon = rememberVectorPainter(Icons.Default.FileOpen),
                             onClick = {
                             val picked = pick()
-                            if (picked.isNotEmpty()) { files = picked; clearResults() }
+                            model.choose(picked, Strings.filesSelected(picked.size))
                         },
                         )
                         StandardButton(
@@ -675,10 +540,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                             icon = rememberVectorPainter(Icons.Default.Folder),
                             onClick = {
                             val dir = pickers.directory() ?: return@StandardButton
-                            scope.launch {
-                                val picked = withContext(Dispatchers.IO) { findFormatInputs(dir, DocumentFormat) }
-                                if (picked.isNotEmpty()) { files = picked; clearResults() }
-                            }
+                            model.chooseFolder(dir, DocumentFormat) { Strings.filesSelected(it.size) }
                         },
                             hierarchy = ButtonHierarchy.Secondary,
                             intent = ButtonIntent.Neutral,
@@ -690,9 +552,9 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                         entries = rememberSelectedEntries(files),
                         onChange = {
                             val picked = pick()
-                            if (picked.isNotEmpty()) { files = picked; clearResults() }
+                            model.choose(picked, Strings.filesSelected(picked.size))
                         },
-                        onClear = { files = emptyList(); clearResults() }
+                        onClear = { model.startOver() }
                     )
                 }
             }
@@ -705,7 +567,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                     path = outputDir?.absolutePath ?: Strings.chooseOutputFolder,
                     chosen = outputDir != null,
                     warning = if (outputDir == null) Strings.outputManyFilesWarning else null,
-                    onBrowse = { pickers.directory()?.let { outputDir = it } }
+                    onBrowse = { pickers.directory()?.let { model.chooseOutputDir(it) } }
                 )
             }
         }
@@ -719,27 +581,9 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                     Strings.convertNSongs(parsedSongs.size)
                 } else Strings.convert,
                 doneLabel = if (state == ConvertState.DONE) Strings.nConverted(log.count { it.startsWith("OK") }) else null,
-                onPreview = {
-                    state = ConvertState.CONVERTING
-                    previewing = true
-                    scope.launch {
-                        withContext(Dispatchers.IO) {
-                            val allSongs = mutableListOf<ParsedSong>()
-                            val textParts = mutableListOf<String>()
-                            for (file in files) {
-                                val (text, songs) = MarkdownToSongConverter.preview(file)
-                                textParts.add("── ${file.name} ──\n$text")
-                                allSongs.addAll(songs)
-                            }
-                            markdown = textParts.joinToString("\n\n")
-                            parsedSongs = allSongs
-                        }
-                        previewing = false
-                        state = ConvertState.PREVIEW
-                    }
-                },
-                onConvert = { runConvert() },
-                onStartOver = { files = emptyList(); clearResults() }
+                onPreview = { model.runPreview() },
+                onConvert = { model.runConvert() },
+                onStartOver = { model.startOver() }
             )
         }
 
@@ -747,7 +591,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
             item {
                 ConversionProgressRow(
                     Strings.convertingFiles(files.size),
-                    if (files.isEmpty() || previewing) null else completed.toFloat() / files.size
+                    if (files.isEmpty() || model.previewing) null else model.completed.toFloat() / files.size
                 )
             }
         }
@@ -882,6 +726,65 @@ private fun ConversionActionBar(
             if (state == ConvertState.DONE && doneLabel != null) {
                 DoneChip(doneLabel)
             }
+        }
+    }
+}
+
+/** Any format that turns each input file into one `.song`: previews rows, converts file by file. */
+private class BatchFileJob(private val format: SongFormatConverter) : ConversionJob<List<PreviewItem>> {
+    override fun preview(files: List<File>, destination: File?) = buildFormatPreview(format, files, destination)
+
+    override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> {
+        val names = files.zip(format.outputNamesFor(files, destination)).toMap()
+        return { file ->
+            try {
+                val result = format.convert(file, destination, names.getValue(file))
+                result.outputFiles.map { "OK: ${file.name} -> ${it.name}" } +
+                    result.errors.map { "ERROR: ${file.name} - $it" }
+            } catch (e: Exception) {
+                listOf("ERROR: ${file.name} - ${e.message}")
+            }
+        }
+    }
+}
+
+/** SoftProjector song books: previews the songs inside each, converts a book into a folder. */
+private class SoftProjectorJob : ConversionJob<List<SpsPreviewData>> {
+    override fun preview(files: List<File>, destination: File?): List<SpsPreviewData> =
+        destination?.let { dir -> files.map { buildSpsPreview(it, dir) } }.orEmpty()
+
+    override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> =
+        { file -> destination?.let { convertSongBook(file, it) } ?: emptyList() }
+}
+
+/** What a document preview shows: the songs found and the text they were found in. */
+internal data class DocumentPreview(val songs: List<ParsedSong>, val markdown: String)
+
+/** PDF / PPTX / DOCX: text is extracted and split into songs. */
+private class DocumentsJob : ConversionJob<DocumentPreview> {
+    override fun preview(files: List<File>, destination: File?): DocumentPreview {
+        val songs = mutableListOf<ParsedSong>()
+        val parts = mutableListOf<String>()
+        for (file in files) {
+            val (text, found) = MarkdownToSongConverter.preview(file)
+            parts.add("── ${file.name} ──\n$text")
+            songs.addAll(found)
+        }
+        return DocumentPreview(songs, parts.joinToString("\n\n"))
+    }
+
+    override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> = { file ->
+        try {
+            val result = DocumentTextExtractor.extract(file)
+            if (!result.success) {
+                listOf("ERROR: ${file.name} - ${result.errorMessage}")
+            } else {
+                val converted = MarkdownToSongConverter.convert(result.text, file.name, requireNotNull(destination))
+                converted.outputFiles.map { "OK: ${file.name} -> ${it.name}" } +
+                    converted.errors.map { "ERROR: ${file.name} - $it" }
+            }
+        } catch (e: Exception) {
+            listOf("ERROR: ${file.name} - ${e.message}")
         }
     }
 }
