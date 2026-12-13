@@ -2,6 +2,7 @@
 
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -43,6 +44,8 @@ class LabelColorsTest {
 
     @AfterTest
     fun restoreHome() {
+        // A save is queued for the file writer; let it land before the folder it writes into goes.
+        LatestWriteQueue.shared.flush(File(tempHome, ".churchpresenter/recent_label_colors.json"))
         realHome?.let { System.setProperty("user.home", it) }
         tempHome.deleteRecursively()
         RecentLabelColors.load()

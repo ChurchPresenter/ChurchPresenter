@@ -1,5 +1,7 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.converter.viewmodel.ConversionJob
+import org.churchpresenter.converter.viewmodel.ConversionViewModel
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll

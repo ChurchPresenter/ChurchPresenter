@@ -56,6 +56,14 @@ which `:composeApp`'s dialog and settings suites use too (`testFixtures(projects
   `SongBackgroundPanelScreenshotTest` and `LottieBandScreenshotTest`; their images are under
   `profiles/screenshots/`.
 
+## Test timeout
+
+`:profiles:test` has a 25-minute watchdog where every other module has `cp.test`'s 10. The screenshots job
+records this module's whole screenshot suite in that one task, and on CI's Linux runners it takes from about
+7 to over 10 minutes. A task that times out is not cached, so it would fail every run that has to execute it.
+A hung test is still ended much sooner by `HungTestReporter`. If the suite is split or made faster, take
+the override out of `build.gradle.kts` rather than raising it again.
+
 ## Coverage floor
 
 The shared 85% on all six counters; no `coverageFloors` entry. Complexity clears it narrowly: what is

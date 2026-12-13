@@ -38,6 +38,7 @@ does not live here.
 | `converter/song/` | One converter per source format, plus the shared lyric/section machinery (`LyricBlocks`, `SectionLabel`, `SongOutput`, the `SongFormatConverter` registry) and format helpers (`ParadoxTable`, `ProtoMessage`, `LooseJson`, `XmlRepair`, `XmlSupport`, `ChordLines`, `DocumentTextExtractor`) |
 | `converter/library/` | Library-wide passes: `DuplicateFinder`, `RtfText`, `TextUtils` |
 | `ui/` | The Compose Desktop GUI: `App` and the shared helpers, one file per tab (`SongsTab`, `BibleConverterTab`, `DuplicateFinder*`, `BulkRenameTab`), theme, widgets, `Strings` |
+| `viewmodel/` | The state and the file work behind the tabs, with no Compose UI in it: `ConversionViewModel` (the song and Bible panels), `SongAliasViewModel`, `BulkRenameViewModel`. A tab remembers one over its own coroutine scope, draws it and forwards clicks; every disk read and write runs on the IO dispatcher it is given. Unlike `ui/`, this folder is under detekt |
 | `Main.kt` | `mainClass = "MainKt"` — the entry point `:converter:run` starts it alone with |
 
 Source formats currently handled: SongBeamer `.sng`, OpenLP (`songs.sqlite` and OpenLyrics),
@@ -63,7 +64,7 @@ in one of the `modules` groups; detekt runs on every change.
 - **detekt**: same `config/detekt/detekt.yml` as the app, **no baseline**, and everything it
   analyzes is clean — keep it that way. `source` is the whole of `src/main/kotlin` and
   `src/test/kotlin`, with `**/ui/**` excluded on the task: that is the pre-existing Compose GUI, the
-  kind of code `:composeApp` keeps in its own baseline rather than gating. **Everything that parses
+  kind of code `:composeApp` keeps in its own baseline rather than gating. New state and logic goes in `viewmodel/`, where it is gated, not in `ui/`. **Everything that parses
   a file is analyzed.**
 
   **Name what is excluded, never what is included.** `source` used to be

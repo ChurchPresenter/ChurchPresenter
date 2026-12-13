@@ -3,6 +3,7 @@ package org.churchpresenter.canvas
 import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.sharedui.utils.presenterScreenBounds
@@ -50,10 +51,10 @@ class SceneViewModelPersistenceTest {
     }
 
     /** A fresh view model reading whatever is on disk right now — i.e. the app restarted. */
-    private fun reopened(): SceneViewModel = SceneViewModel()
+    private fun reopened(): SceneViewModel = SceneViewModel(inlineWrites)
 
     private fun vmWithScene(name: String = "Scene 1"): SceneViewModel =
-        SceneViewModel().also { it.addScene(name) }
+        SceneViewModel(inlineWrites).also { it.addScene(name) }
 
     private fun text(id: String, name: String = id) =
         SceneSource.TextSource(id = id, name = name, text = name)
@@ -340,7 +341,7 @@ class SceneViewModelPersistenceTest {
         scenesFile.delete()
         scenesFile.mkdirs()
 
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         vm.addScene("Still Works")
         vm.addSource(text("t1"))
 
@@ -359,5 +360,53 @@ class SceneViewModelPersistenceTest {
         vm.addScene("Fresh Start")
 
         assertEquals(listOf("Fresh Start"), reopened().scenes.map { it.name }, "the operator can always start over")
+    }
+
+    // ── The write is queued, not made on the caller's thread ────────────────────
+
+    /** A queue that holds what it is given, so a test decides when the disk is touched. */
+    private class HeldWrites {
+        val tasks = ArrayDeque<Runnable>()
+        val queue = LatestWriteQueue { task -> tasks.add(task) }
+
+        fun runAll() {
+            while (tasks.isNotEmpty()) tasks.removeFirst().run()
+        }
+    }
+
+    @Test
+    fun `an edit leaves the disk to the writer instead of writing on the caller's thread`() {
+        val held = HeldWrites()
+        val vm = SceneViewModel(held.queue)
+
+        vm.addScene("Queued")
+
+        assertFalse(scenesFile.exists(), "nothing is written while the caller waits")
+        held.runAll()
+        assertEquals(listOf("Queued"), reopened().scenes.map { it.name })
+    }
+
+    @Test
+    fun `edits made before the writer runs are written as one, holding the newest`() {
+        val held = HeldWrites()
+        val vm = SceneViewModel(held.queue)
+        val scene = vm.addScene("First")
+
+        vm.updateScene(scene.id) { it.copy(name = "Second") }
+        vm.updateScene(scene.id) { it.copy(name = "Third") }
+
+        assertEquals(1, held.tasks.size, "a drag's many edits are one write")
+        held.runAll()
+        assertEquals(listOf("Third"), reopened().scenes.map { it.name })
+    }
+
+    @Test
+    fun `a view model opened while a save is still queued reads that save`() {
+        val held = HeldWrites()
+        SceneViewModel(held.queue).addScene("Not yet on disk")
+
+        val reopened = SceneViewModel(held.queue)
+
+        assertEquals(listOf("Not yet on disk"), reopened.scenes.map { it.name }, "a reader sees what was saved")
     }
 }

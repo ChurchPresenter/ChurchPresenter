@@ -53,13 +53,13 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `a new scene has one layout`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         assertNull(vm.addScene("One").alternate)
     }
 
     @Test
     fun `turning it on starts an empty second layout, and turning it off drops it`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, _) = vm.withTitle()
 
         vm.setDualLayout(sceneId, true)
@@ -71,7 +71,7 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `turning it on again keeps the positions already set`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         vm.setDualLayout(sceneId, true)
         vm.updateTransform(titleId, moved, alternate = true)
@@ -83,7 +83,7 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `a move in the second layout leaves the main one alone`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         vm.setDualLayout(sceneId, true)
         val before = vm.scene(sceneId).sources.single().transform
@@ -96,7 +96,7 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `a move in the main layout leaves the second one alone`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         vm.setDualLayout(sceneId, true)
 
@@ -108,7 +108,7 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `a move meant for a second layout the scene does not have is ignored`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         val before = vm.scene(sceneId)
 
@@ -119,7 +119,7 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `removing a layer forgets where it sat in the second layout`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         vm.setDualLayout(sceneId, true)
         vm.updateTransform(titleId, moved, alternate = true)
@@ -131,7 +131,7 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `a duplicated scene keeps its second layout under its own layer ids`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         vm.setDualLayout(sceneId, true)
         vm.updateTransform(titleId, moved, alternate = true)
@@ -145,11 +145,11 @@ class SceneViewModelDualLayoutTest {
 
     @Test
     fun `the second layout is saved and reloads as it was`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val (sceneId, titleId) = vm.withTitle()
         vm.setDualLayout(sceneId, true)
         vm.updateTransform(titleId, moved, alternate = true)
 
-        assertEquals(mapOf(titleId to moved), SceneViewModel().scene(sceneId).alternate?.transforms)
+        assertEquals(mapOf(titleId to moved), SceneViewModel(inlineWrites).scene(sceneId).alternate?.transforms)
     }
 }

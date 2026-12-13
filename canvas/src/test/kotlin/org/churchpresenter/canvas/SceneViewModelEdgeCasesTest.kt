@@ -37,7 +37,7 @@ class SceneViewModelEdgeCasesTest {
 
     @Test
     fun `source edits with no scene open change nothing`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
 
         vm.addSource(text("a"))
         vm.removeSource("a")
@@ -55,7 +55,7 @@ class SceneViewModelEdgeCasesTest {
 
     @Test
     fun `an alternate move on a scene without a second layout is ignored`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         vm.addScene("Main")
         vm.addSource(text("a"))
         val before = vm.currentScene
@@ -67,7 +67,7 @@ class SceneViewModelEdgeCasesTest {
 
     @Test
     fun `resizing a scene that does not exist changes nothing`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val scene = vm.addScene("Main")
 
         vm.updateCanvasSize(1280, 720, sceneId = "missing")
@@ -78,7 +78,7 @@ class SceneViewModelEdgeCasesTest {
 
     @Test
     fun `an edit addressed to a scene that does not exist changes nothing`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val scene = vm.addScene("Main")
 
         vm.updateScene("missing") { it.copy(name = "Renamed") }
@@ -88,7 +88,7 @@ class SceneViewModelEdgeCasesTest {
 
     @Test
     fun `duplicating a scene drops alternate placements of layers it no longer has`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         val scene = vm.addScene("Main")
         vm.addSource(text("kept"))
         vm.setDualLayout(scene.id, true)
@@ -109,7 +109,7 @@ class SceneViewModelEdgeCasesTest {
 
     @Test
     fun `resizing a scene to the size it already has writes nothing`() {
-        val vm = SceneViewModel()
+        val vm = SceneViewModel(inlineWrites)
         vm.addScene("Main")
         vm.updateCanvasSize(1280, 720)
         scenesFile.delete()

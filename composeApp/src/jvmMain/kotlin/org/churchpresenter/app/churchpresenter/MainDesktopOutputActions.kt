@@ -10,7 +10,6 @@ import org.churchpresenter.settings.stageMonitorScreenIndices
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.sharedui.models.Presenting
-import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -129,12 +128,6 @@ internal suspend fun presentLowerThirdItem(
     presenterManager: PresenterManager,
     io: CoroutineDispatcher = Dispatchers.IO,
 ) {
-    val preset = withContext(io) {
-        val lottieFolder = File(lowerThirdFolder)
-        findLottiePresetFile(lottieFolder.listFiles()?.toList(), item.presetLabel, item.presetId)
-            ?.takeIf { it.exists() }
-            ?.let { it.nameWithoutExtension to it.readText() }
-    } ?: return
-    val (name, json) = preset
+    val (name, json) = withContext(io) { readLottiePreset(lowerThirdFolder, item.presetLabel, item.presetId) } ?: return
     presenterManager.previewBus.showLowerThird(json, item.pauseAtFrame, -1f, item.pauseDurationMs, name)
 }

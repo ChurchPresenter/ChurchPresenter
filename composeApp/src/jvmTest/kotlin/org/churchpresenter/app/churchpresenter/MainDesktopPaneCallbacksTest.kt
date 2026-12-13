@@ -2,6 +2,7 @@
 
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.click
@@ -145,7 +146,7 @@ class MainDesktopPaneCallbacksTest : MainDesktopComposeHarness() {
     fun `presenting a scene that is gone takes nothing live but still opens the canvas`() {
         val scenes = File(System.getProperty("user.home"), ".churchpresenter/scenes.json")
         scenes.delete()
-        val scene = SceneViewModel().addScene("Opening")
+        val scene = SceneViewModel(LatestWriteQueue { task -> task.run() }).addScene("Opening")
         val manager = PresenterManager()
         val wiring = Wiring()
         try {

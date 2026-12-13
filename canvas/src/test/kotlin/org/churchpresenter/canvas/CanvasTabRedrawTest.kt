@@ -34,7 +34,7 @@ class CanvasTabRedrawTest {
         val tempHome: File = Files.createTempDirectory("cp-canvas-redraw").toFile()
         System.setProperty("user.home", tempHome.absolutePath)
         try {
-            val vm = SceneViewModel()
+            val vm = SceneViewModel(inlineWrites)
             val scene = vm.addScene("Morning")
             vm.addScene("Evening")
             vm.selectScene(scene.id)
