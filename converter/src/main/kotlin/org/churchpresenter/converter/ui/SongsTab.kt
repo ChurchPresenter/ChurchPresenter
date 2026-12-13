@@ -1,5 +1,7 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.converter.viewmodel.ConversionJob
+import org.churchpresenter.converter.viewmodel.ConversionViewModel
 import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background

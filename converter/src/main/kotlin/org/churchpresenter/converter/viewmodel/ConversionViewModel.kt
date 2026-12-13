@@ -1,5 +1,7 @@
-package org.churchpresenter.converter.ui
+package org.churchpresenter.converter.viewmodel
 
+import org.churchpresenter.converter.ui.ConvertState
+import org.churchpresenter.converter.ui.anyConverted
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

@@ -1,4 +1,4 @@
-package org.churchpresenter.converter.ui
+package org.churchpresenter.converter.viewmodel
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
