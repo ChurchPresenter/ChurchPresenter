@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.viewmodel
 
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.runBlocking
@@ -58,6 +59,9 @@ class PicturesViewModelRemoteTest {
 
     @AfterTest
     fun restoreHome() {
+        // A download still writing into the cache folder must be over before the folder goes: its failed write
+        // is otherwise reported against whichever test starts next on this JVM.
+        runBlocking { created.forEach { runCatching { it.remoteLoadJob?.cancelAndJoin() } } }
         created.forEach { runCatching { it.dispose() } }
         created.clear()
         realHome?.let { System.setProperty("user.home", it) }
@@ -113,6 +117,22 @@ class PicturesViewModelRemoteTest {
             "downloaded images must land in the cache directory keyed by folder id"
         )
         awaitUntil("thumbnails for every mirrored image") { vm.thumbnails.size == 3 }
+    }
+
+    @Test
+    fun `a picture the cache cannot take is skipped and the download ends cleanly`() {
+        val vm = vm()
+
+        vm.loadPictureFromRemote(folderId = "folder-gone", folderPath = "/Volumes/primary-only/Gone", imageCount = 3) { index ->
+            // The cache folder goes while the download runs, as a full or unplugged disk would take it.
+            if (index == 0) cacheDir("folder-gone").deleteRecursively()
+            pngBytes()
+        }
+        val job = checkNotNull(vm.remoteLoadJob)
+        runBlocking { job.join() }
+
+        assertTrue(vm.images.isEmpty(), "nothing could be cached, so nothing is shown")
+        assertTrue(job.isCompleted && !job.isCancelled, "a write that fails must not end the download as a failure")
     }
 
     @Test
