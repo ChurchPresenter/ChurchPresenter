@@ -44,6 +44,16 @@ every `@BeforeClass`.
 
 **`-PfastTest`** turns off JaCoCo instrumentation for the inner loop; `check` keeps it on.
 
+### Happy paths
+`composeApp/src/jvmTest/.../happypath/` composes the real `MainDesktop` over a `PresenterManager` and reads the
+output as the room would see it (`HappyPathHarness`). One suite per tab holds that tab's everyday flows; a
+service that crosses tabs (build it from the tabs, run it from the schedule, change it mid-service) is
+`ServiceRunHappyPathTest`. Drive the screen the way an operator does -- `selectTab`, `clickText`,
+`clickTabControl`, `press`, `takeRowLive` -- and reach for `app.actions` only to set up what has no control
+in the window (a deck file, say). Keep to the flows a church runs every week; a rare path belongs in the
+tab's own suite. The song editor opens in a real dialog window, which cannot be composed headless, so it is
+tested in `:songs` with its content in place of the window.
+
 ### Writing tests
 - **Unreachable code is a refactor, not a dead end.** Pull each decision out of the call that needs
   a display/device/network and test it directly; shrink the unreachable call to one step taken as a
