@@ -1,5 +1,8 @@
-package org.churchpresenter.converter.ui
+package org.churchpresenter.converter.viewmodel
 
+import org.churchpresenter.converter.ui.ConvertState
+import org.churchpresenter.converter.ui.RenameEntry
+import org.churchpresenter.converter.ui.buildRenamePreview
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,6 +14,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 
 /** A built rename preview with the lookups the rows need, so drawing a row never touches the disk. */
 class RenamePreview(
@@ -72,21 +76,15 @@ class BulkRenameViewModel(
         loading = false
     }
 
-    /** Turns leading-number stripping on or off; a showing preview follows. */
-    fun toggleStripNumbers() {
-        stripNumbers = !stripNumbers
-        refreshIfPreviewing()
-    }
-
-    /** Turns first-verse naming on or off; a showing preview follows. */
-    fun toggleRenameToFirstVerse() {
-        renameToFirstVerse = !renameToFirstVerse
-        refreshIfPreviewing()
-    }
-
-    /** Sets the letter-case option; a showing preview follows. */
-    fun selectCase(id: String) {
-        caseOption = id
+    /** Changes the rename options -- leave one out to keep it -- and a showing preview follows. */
+    fun setOptions(
+        stripNumbers: Boolean = this.stripNumbers,
+        renameToFirstVerse: Boolean = this.renameToFirstVerse,
+        caseOption: String = this.caseOption,
+    ) {
+        this.stripNumbers = stripNumbers
+        this.renameToFirstVerse = renameToFirstVerse
+        this.caseOption = caseOption
         refreshIfPreviewing()
     }
 
@@ -113,7 +111,8 @@ class BulkRenameViewModel(
 
     /** Marks or unmarks the file at [canonicalPath] for deletion. */
     fun toggleMarked(canonicalPath: String) {
-        markedForDelete = if (canonicalPath in markedForDelete) markedForDelete - canonicalPath else markedForDelete + canonicalPath
+        markedForDelete =
+            if (canonicalPath in markedForDelete) markedForDelete - canonicalPath else markedForDelete + canonicalPath
     }
 
     /** Renames every entry whose name changes, off the event thread, and logs each outcome. */
@@ -188,6 +187,8 @@ internal fun renameOne(entry: RenameEntry): String = try {
         entry.file.renameTo(target)
         "OK: ${entry.file.name} → ${entry.newName}"
     }
-} catch (e: Exception) {
+} catch (e: IOException) {
+    "ERROR: ${entry.file.name} - ${e.message}"
+} catch (e: SecurityException) {
     "ERROR: ${entry.file.name} - ${e.message}"
 }

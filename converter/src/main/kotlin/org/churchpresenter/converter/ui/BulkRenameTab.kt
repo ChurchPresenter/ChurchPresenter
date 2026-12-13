@@ -1,5 +1,6 @@
 package org.churchpresenter.converter.ui
 
+import org.churchpresenter.converter.viewmodel.BulkRenameViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
@@ -120,12 +121,12 @@ fun BulkRenameTab() {
             checked = stripNumbers,
             label = Strings.stripNumbers,
             enabled = state != ConvertState.CONVERTING
-        ) { model.toggleStripNumbers() }
+        ) { model.setOptions(stripNumbers = !stripNumbers) }
         OptionToggleRow(
             checked = renameToFirstVerse,
             label = Strings.renameFirstVerse,
             enabled = state != ConvertState.CONVERTING
-        ) { model.toggleRenameToFirstVerse() }
+        ) { model.setOptions(renameToFirstVerse = !renameToFirstVerse) }
 
         Column {
             Text(
@@ -146,7 +147,7 @@ fun BulkRenameTab() {
                     FilterChip(
                         label = label,
                         selected = caseOption == id,
-                        onSelectedChange = { model.selectCase(id) },
+                        onSelectedChange = { model.setOptions(caseOption = id) },
                         enabled = state != ConvertState.CONVERTING,
                     )
                 }

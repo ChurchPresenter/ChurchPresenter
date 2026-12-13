@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.slides.SlidesOutput
@@ -20,6 +21,7 @@ import org.churchpresenter.slides.data.SoundtrackStore
 import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.slides.data.firstVisibleIndex
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
@@ -250,9 +252,17 @@ class PicturesViewModel private constructor(
                         // file already moved, treated the download as failed and dropped the image,
                         // so the folder came up short a picture for no stated reason.
                         val tmp = File(cacheDir, "${cacheFile.name}.${UUID.randomUUID()}.tmp")
-                        tmp.writeBytes(bytes)
-                        cached = tmp.renameTo(cacheFile) || cacheFile.exists()
-                        if (tmp.exists()) tmp.delete()
+                        // A cache the disk will not take costs this picture, not the folder: a full disk or
+                        // a removed cache folder would otherwise end the whole download, uncaught.
+                        cached = try {
+                            tmp.writeBytes(bytes)
+                            tmp.renameTo(cacheFile) || cacheFile.exists()
+                        } catch (e: IOException) {
+                            Log.warn("Pictures", "Could not cache picture $index of $folderId: ${e.message}")
+                            false
+                        } finally {
+                            if (tmp.exists()) tmp.delete()
+                        }
                     }
                 }
                 if (cached) {
