@@ -3,7 +3,7 @@ package org.churchpresenter.app.churchpresenter.remote
 import org.churchpresenter.showcontrol.currentChainDepth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.app.churchpresenter.findLottiePresetFile
+import org.churchpresenter.app.churchpresenter.readLottiePreset
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.ScreenHold
 import org.churchpresenter.liveoutput.clearGroup
@@ -201,13 +201,10 @@ internal class AppShowHost(
     }
 
     override suspend fun lowerThird(preset: String) {
-        val folder = File(settings().streamingSettings.lowerThirdFolder)
-        val file = withContext(Dispatchers.IO) {
-            findLottiePresetFile(folder.listFiles()?.toList(), preset.trim(), preset.trim())?.takeIf { it.isFile }
-        }
-        requireNotNull(file) { "No lower third called $preset" }
-        val json = withContext(Dispatchers.IO) { file.readText() }
-        presenterManager.previewBus.showLowerThird(json, false, -1f, 0L, file.nameWithoutExtension)
+        val folder = settings().streamingSettings.lowerThirdFolder
+        val found = withContext(Dispatchers.IO) { readLottiePreset(folder, preset.trim(), preset.trim()) }
+        val (name, json) = requireNotNull(found) { "No lower third called $preset" }
+        presenterManager.previewBus.showLowerThird(json, false, -1f, 0L, name)
     }
 
     override suspend fun timer(action: Action.Timer) {

@@ -22,6 +22,16 @@ internal fun findLottiePresetFile(files: List<File>?, presetLabel: String, prese
     files?.find { it.nameWithoutExtension == presetLabel || it.nameWithoutExtension == presetId }
 
 /**
+ * The lower-third preset in [folder] named [presetLabel] or [presetId]: its name and its Lottie JSON, or
+ * null when there is no such file. It lists the folder and reads the file, so call it off the event
+ * thread; the folder may be on a network share.
+ */
+internal fun readLottiePreset(folder: String, presetLabel: String, presetId: String): Pair<String, String>? =
+    findLottiePresetFile(File(folder).listFiles()?.toList(), presetLabel, presetId)
+        ?.takeIf { it.isFile }
+        ?.let { it.nameWithoutExtension to it.readText() }
+
+/**
  * Whether the hidden audio player should be hosted here rather than by the Media tab.
  *
  * The two players are mutually exclusive — only one decoder may run at a time — so this and
