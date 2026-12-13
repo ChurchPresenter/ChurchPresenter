@@ -126,6 +126,7 @@ class SongsTabRowButtonsTest {
         const val ADD_TO_FAVORITES = "Add to favorites"
         const val REMOVE_FROM_FAVORITES = "Remove from favorites"
         const val FAVORITES = "Favorites"
+
         /** The first row's song as the favourites panel writes it: number, dot, title. */
         const val FIRST_FAVOURITE = "3. How Great Thou Art"
         const val CLEAR_FAVORITES = "Clear favorites"
