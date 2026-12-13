@@ -47,6 +47,11 @@ updates:
       # is still offered.
       - dependency-name: "org.jmdns:jmdns"
         versions: ["3.6.4"]
+      # Kotlin stays on 2.4.x until JaCoCo filters the suspend lambdas Kotlin 2.5 compiles: 0.8.16
+      # reports phantom missed branches in every one, and ~40 modules fall under their floors with
+      # no test lost. Drop this once a JaCoCo release handles them.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.5.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
