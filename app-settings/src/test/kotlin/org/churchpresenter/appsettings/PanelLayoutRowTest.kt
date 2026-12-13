@@ -2,6 +2,7 @@
 
 package org.churchpresenter.appsettings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,12 +24,10 @@ class PanelLayoutRowTest {
         val resets = mutableListOf<String>()
         setContent {
             MaterialTheme {
-                PanelLayoutRow(
-                    style = style,
-                    onStyleChange = { style = it },
-                    onResetBible = { resets += "bible" },
-                    onResetSongs = { resets += "songs" },
-                )
+                Column {
+                    PanelLayoutRow(style = style, onStyleChange = { style = it })
+                    ResetColumnsRow(onResetBible = { resets += "bible" }, onResetSongs = { resets += "songs" })
+                }
             }
         }
 

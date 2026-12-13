@@ -48,6 +48,7 @@ class BibleWebSearchPaneTest {
                             bibleName = "KJV",
                             label = { WebVerseLabel("Psalm 23:1", null) },
                             onOpen = { true },
+                            onClose = {},
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

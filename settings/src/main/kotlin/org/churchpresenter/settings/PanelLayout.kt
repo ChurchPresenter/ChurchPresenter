@@ -17,6 +17,8 @@ data class PanelLayout(
     val heights: Map<String, Float> = emptyMap(),
     /** A column's share of the width the stretching columns split, keyed by its top panel. */
     val widths: Map<String, Float> = emptyMap(),
+    /** The panels taken off the tab altogether, in both styles, until they are turned back on. */
+    val hidden: List<String> = emptyList(),
 )
 
 /** How the Bible and Songs columns are moved. */

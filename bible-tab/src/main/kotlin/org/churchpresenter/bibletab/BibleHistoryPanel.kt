@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
@@ -43,8 +44,10 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_history
 import org.churchpresenter.strings.generated.resources.bible_history_clear
 import org.churchpresenter.strings.generated.resources.bible_history_empty
+import org.churchpresenter.strings.generated.resources.bible_panel_hide
 import org.churchpresenter.theme.components.KeyIconButton
 import org.churchpresenter.theme.semantic
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -54,7 +57,7 @@ private const val SELECTION_BAR_WIDTH = 4f
 /**
  * The History panel: the verses shown this session, newest first, under a heading of its own so
  * the panel can be dragged by it like the Book and Chapter columns. A click selects a verse, a
- * double-click puts it live, and Clear empties the list.
+ * double-click puts it live, Clear empties the list and the X hides the panel.
  */
 @Composable
 internal fun BibleHistoryPanel(
@@ -63,6 +66,7 @@ internal fun BibleHistoryPanel(
     onClear: () -> Unit,
     onEntryClick: (Int) -> Unit,
     onEntryDoubleClick: (Int) -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.bibleListCard()) {
@@ -72,15 +76,19 @@ internal fun BibleHistoryPanel(
         ) {
             BibleListHeaderLabel(stringResource(Res.string.bible_history))
             Spacer(modifier = Modifier.weight(1f))
-            if (entries.isNotEmpty()) ClearHistoryButton(onClear)
+            if (entries.isNotEmpty()) {
+                PanelHeadingButton(IconRes.drawable.ic_delete, stringResource(Res.string.bible_history_clear), onClear)
+            }
+            PanelCloseButton(onClose)
         }
         HistoryList(entries, selectedIndex, onEntryClick, onEntryDoubleClick, Modifier.weight(1f).fillMaxWidth())
     }
 }
 
+/** An icon button in a panel heading, named by [label] for its tooltip and for screen readers. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ClearHistoryButton(onClear: () -> Unit) {
+internal fun PanelHeadingButton(icon: DrawableResource, label: String, onClick: () -> Unit) {
     TooltipArea(
         tooltip = {
             Surface(
@@ -88,7 +96,7 @@ private fun ClearHistoryButton(onClear: () -> Unit) {
                 shape = MaterialTheme.shapes.extraSmall
             ) {
                 Text(
-                    stringResource(Res.string.bible_history_clear),
+                    label,
                     color = MaterialTheme.colorScheme.inverseOnSurface,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.bodySmall
@@ -100,16 +108,21 @@ private fun ClearHistoryButton(onClear: () -> Unit) {
             offset = DpOffset(0.dp, 4.dp)
         )
     ) {
-        KeyIconButton(onClick = onClear) {
+        KeyIconButton(onClick = onClick) {
             Icon(
-                painter = painterResource(IconRes.drawable.ic_delete),
-                contentDescription = stringResource(Res.string.bible_history_clear),
+                painter = painterResource(icon),
+                contentDescription = label,
                 modifier = Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
 }
+
+/** The heading's X: takes the panel off the tab until Options brings it back. */
+@Composable
+internal fun PanelCloseButton(onClose: () -> Unit) =
+    PanelHeadingButton(IconRes.drawable.ic_close, stringResource(Res.string.bible_panel_hide), onClose)
 
 /** The verses shown this session, newest first; a click selects one, a double-click puts it live. */
 @Composable

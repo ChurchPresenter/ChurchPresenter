@@ -28,7 +28,10 @@ import kotlinx.serialization.json.Json
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
+import org.churchpresenter.bibletab.BIBLE_DOCK_HISTORY
+import org.churchpresenter.bibletab.BIBLE_DOCK_WEB_SEARCH
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.PanelLayout
 import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.TabLabelMargin
@@ -105,6 +108,7 @@ class SystemSettingsTabTest {
             offscreenWebEnabled = false,
         ),
         keyboardShortcutSettings = KeyboardShortcutSettings(focusSearchOnTabOpen = false),
+        bibleLayout = PanelLayout(hidden = listOf(BIBLE_DOCK_WEB_SEARCH, BIBLE_DOCK_HISTORY)),
     )
 
     @AfterTest
@@ -286,10 +290,10 @@ class SystemSettingsTabTest {
             }
         }
 
-        // Analytics is the seventh switch declared, after launch-at-login, start-hidden, hide-cursor,
-        // smooth web output, overlay-end-clears and focus-search-on-open. Preview mode is not here:
-        // it is in the sidebar's dev box.
-        onAllNodes(isToggleable())[6].performScrollTo().performClick()
+        // Analytics is the ninth switch declared, after launch-at-login, start-hidden, hide-cursor,
+        // smooth web output, overlay-end-clears, focus-search-on-open and the Bible web search and
+        // history panels. Preview mode is not here: it is in the sidebar's dev box.
+        onAllNodes(isToggleable())[8].performScrollTo().performClick()
         waitForIdle()
 
         assertEquals(true, applied?.analyticsReportingEnabled, "clicking the off analytics switch turns reporting on")
@@ -353,7 +357,7 @@ class SystemSettingsTabTest {
             }
         }
 
-        onAllNodes(isToggleable()).assertCountEquals(7)
+        onAllNodes(isToggleable()).assertCountEquals(9)
         // Launch-at-login is declared first. The switch follows the OS registration, not the click:
         // it can only turn on if setEnabled() reported success, which cannot happen here — so this
         // cannot race the coroutine the click starts.

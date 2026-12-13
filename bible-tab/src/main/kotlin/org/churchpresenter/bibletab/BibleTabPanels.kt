@@ -21,6 +21,7 @@ internal fun BibleTabScope.BibleTabWebSearch(viewModel: BibleViewModel, modifier
                 if (found) focusRequester.requestFocus()
             }
         },
+        onClose = { hideBiblePanel(BIBLE_DOCK_WEB_SEARCH) },
         modifier = modifier,
     )
 }
@@ -48,6 +49,13 @@ internal fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel, modifier: 
             }
             focusRequester.requestFocus()
         },
+        onClose = { hideBiblePanel(BIBLE_DOCK_HISTORY) },
         modifier = modifier.guideTarget(GuideTargets.BIBLE_HISTORY),
     )
+}
+
+/** Takes the panel [id] off the tab; Settings > System > Column layout brings it back. */
+internal fun BibleTabScope.hideBiblePanel(id: String) {
+    onSettingsChange { s -> s.copy(bibleLayout = s.bibleLayout.copy(hidden = s.bibleLayout.hidden + id)) }
+    focusRequester.requestFocus()
 }

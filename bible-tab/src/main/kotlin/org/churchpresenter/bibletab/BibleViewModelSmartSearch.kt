@@ -157,20 +157,27 @@ internal fun BibleViewModel.onSmartQueryChanged(query: String) {
     }
 }
 
-internal fun BibleViewModel.submitSmartQuery() {
+/**
+ * Runs the typed query: goes to the verse it names, or searches the text. True when it went to a
+ * verse -- a text search leaves the caret where it was, so a query that found nothing can be typed on.
+ */
+internal fun BibleViewModel.submitSmartQuery(): Boolean {
     val trimmed = _searchQuery.value.trim()
     if (trimmed.isEmpty()) {
         clearSearch()
-        return
+        return false
     }
-    when (_searchMode.value) {
-        BibleSearchMode.TEXT -> performSearch()
-        BibleSearchMode.REFERENCE -> parseReference(trimmed)?.let { navigateToReference(it) }
-        BibleSearchMode.AUTO -> {
-            val ref = referenceFor(trimmed)
-            if (ref != null) navigateToReference(ref) else performSearch()
-        }
+    val ref = when (_searchMode.value) {
+        BibleSearchMode.TEXT -> null
+        BibleSearchMode.REFERENCE -> parseReference(trimmed)
+        BibleSearchMode.AUTO -> referenceFor(trimmed)
     }
+    if (ref != null) {
+        navigateToReference(ref)
+    } else if (_searchMode.value != BibleSearchMode.REFERENCE) {
+        performSearch()
+    }
+    return ref != null
 }
 
 internal fun BibleViewModel.selectSearchResult(result: BibleSearch) {

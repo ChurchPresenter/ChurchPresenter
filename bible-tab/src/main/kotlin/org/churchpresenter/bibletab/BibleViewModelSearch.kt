@@ -75,6 +75,7 @@ internal fun BibleViewModel.launchSearch(debounceMs: Long) {
             }
         }
         if (isActive) {
+            searchResultsQuery = query
             _searchResults.value = results
             _isSearchMode.value = true
         }

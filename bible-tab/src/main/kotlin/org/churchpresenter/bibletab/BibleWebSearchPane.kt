@@ -149,6 +149,7 @@ internal fun BibleWebSearchPane(
     label: (WebVerse) -> WebVerseLabel,
     /** Selects [WebVerse] in the loaded Bible; false when that Bible does not have it. */
     onOpen: (WebVerse) -> Boolean,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val searcher = LocalWebVerseSearcher.current
@@ -183,7 +184,7 @@ internal fun BibleWebSearchPane(
         }
     }
     Column(modifier.bibleListCard()) {
-        WebSearchHeading(state)
+        WebSearchHeading(state, onClose)
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -219,7 +220,7 @@ internal fun BibleWebSearchPane(
  * search beside it. Choosing one puts the keyboard back in the search box with its words selected.
  */
 @Composable
-private fun WebSearchHeading(state: WebSearchState) {
+private fun WebSearchHeading(state: WebSearchState, onClose: () -> Unit) {
     fun choose(source: WebSearchSource) {
         state.source = source
         state.focus.focusAndSelectAll()
@@ -241,6 +242,8 @@ private fun WebSearchHeading(state: WebSearchState) {
                 choose(WebSearchSource.BIBLE_GATEWAY)
             }
         }
+        Spacer(modifier = Modifier.weight(1f))
+        PanelCloseButton(onClose)
     }
 }
 

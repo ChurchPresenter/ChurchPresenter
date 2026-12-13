@@ -106,6 +106,7 @@ class BibleSearchAndHistoryPanesTest {
                         entries = entries, selectedIndex = 1,
                         onClear = { events += "clear" },
                         onEntryClick = { events += "click $it" }, onEntryDoubleClick = { events += "double $it" },
+                        onClose = {},
                     )
                 }
             }

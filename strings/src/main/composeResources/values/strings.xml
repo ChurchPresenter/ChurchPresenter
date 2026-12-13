@@ -5065,6 +5065,13 @@
     <string name="panel_layout_docking">Docking</string>
     <string name="panel_layout_reset_bible">Reset Bible columns</string>
     <string name="panel_layout_reset_songs">Reset Songs columns</string>
+    <string name="panel_layout_reset">Reset columns</string>
+    <string name="panel_layout_reset_hint">Put a tab's columns back where they started.</string>
+    <string name="panel_show_bible_web_search">Show Bible web search</string>
+    <string name="panel_show_bible_web_search_hint">The Web search panel on the Bible tab. Its X hides it until this is turned back on.</string>
+    <string name="panel_show_bible_history">Show Bible history</string>
+    <string name="panel_show_bible_history_hint">The History panel on the Bible tab. Its X hides it until this is turned back on; verses are still recorded.</string>
+    <string name="bible_panel_hide">Hide this panel (turn it back on in Options, System, Column layout)</string>
     <string name="tab_custom_layout">Custom Layout</string>
     <string name="custom_layout_add">Add panel</string>
     <string name="custom_layout_empty">Build your own workspace: add the panels you want side by side, then drag their title bars to arrange them.</string>

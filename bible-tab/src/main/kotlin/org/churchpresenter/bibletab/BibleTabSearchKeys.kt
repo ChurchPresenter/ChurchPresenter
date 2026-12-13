@@ -75,10 +75,13 @@ private fun BibleTabScope.holdForSearch(viewModel: BibleViewModel, query: String
  * Go Live from the search box: the highlighted text-search result (the first when none is), or the
  * typed verse -- loaded first, so a fast typist never puts the previous verse up. A book or chapter
  * typed alone is opened one level down instead, and the caret stays to browse it. A query that is
- * not a reference runs the text search instead, and the next Go Live takes a result.
+ * not a reference runs the text search instead, and the next Go Live takes a result. Results still
+ * showing for an earlier query are not taken: the search runs for what is typed now, and when it
+ * finds nothing the caret stays in the box to type on.
  */
 private fun BibleTabScope.goLiveFromSearch(viewModel: BibleViewModel) {
-    if (isSearchMode && searchResults.isNotEmpty()) {
+    val current = viewModel.searchResultsQuery == searchQuery.trim()
+    if (isSearchMode && searchResults.isNotEmpty() && current) {
         val result = searchResults.getOrElse(ui.highlightedResult) { searchResults.first() }
         val bookIndex = books.indexOf(result.book)
         if (bookIndex < 0) return

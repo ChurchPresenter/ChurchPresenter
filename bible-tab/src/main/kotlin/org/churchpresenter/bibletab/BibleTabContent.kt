@@ -117,7 +117,12 @@ internal fun ColumnScope.BibleTabContent(
             selectedMode = selectedMode,
             onQueryChange = { searchQueryChanged(viewModel, it) },
             onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
-            onSubmit = { viewModel.submitSmartQuery(); focusRequester.requestFocus() },
+            // Only a verse takes the keyboard to the browser; a text search keeps it in the box to
+            // type on -- after a press of the search button too, which would otherwise hold it.
+            onSubmit = {
+                val target = if (viewModel.submitSmartQuery()) focusRequester else searchFocus.requester
+                target.requestFocus()
+            },
             onFocusChanged = { searchFieldFocused = it },
             onCycleSearchMode = { viewModel.cycleSearchMode(); focusRequester.requestFocus() },
             onScopeSelected = viewModel::updateSelectedScopeIndex,

@@ -242,7 +242,7 @@ internal fun ColumnScope.BibleBrowserPane(
                     verseHeader = verseHeader,
                     webSearchPanel = webSearchPanel,
                     historyPanel = historyPanel,
-                ),
+                ).filterNot { it.id in dockLayout.hidden },
                 layout = dockLayout,
                 style = dockStyle,
                 onLayoutChange = onDockLayoutChange,

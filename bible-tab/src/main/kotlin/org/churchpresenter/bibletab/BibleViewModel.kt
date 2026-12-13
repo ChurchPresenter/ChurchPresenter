@@ -118,6 +118,9 @@ class BibleViewModel(
 
     val searchResults: State<List<BibleSearch>> = _searchResults
 
+    /** The query [searchResults] were found for -- behind the box while a new search is pending. */
+    internal var searchResultsQuery = ""
+
     internal val _isSearchMode = mutableStateOf(false)
 
     val isSearchMode: State<Boolean> = _isSearchMode

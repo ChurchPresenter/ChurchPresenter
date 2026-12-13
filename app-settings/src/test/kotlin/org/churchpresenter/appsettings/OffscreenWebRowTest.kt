@@ -10,7 +10,10 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.bibletab.BIBLE_DOCK_HISTORY
+import org.churchpresenter.bibletab.BIBLE_DOCK_WEB_SEARCH
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.PanelLayout
 import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.settings.ProjectionSettings
 import kotlin.test.Test
@@ -28,6 +31,7 @@ class OffscreenWebRowTest {
             analyticsReportingEnabled = false,
             projectionSettings = ProjectionSettings(hideCursorOnOutputs = false, overlayEndClearsDisplay = false),
             keyboardShortcutSettings = KeyboardShortcutSettings(focusSearchOnTabOpen = false),
+            bibleLayout = PanelLayout(hidden = listOf(BIBLE_DOCK_WEB_SEARCH, BIBLE_DOCK_HISTORY)),
         )
         setContent {
             MaterialTheme {
