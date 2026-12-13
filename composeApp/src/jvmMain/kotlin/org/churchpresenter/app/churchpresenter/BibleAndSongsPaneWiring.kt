@@ -1,6 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.bibletab.BibleTab
+import org.churchpresenter.bibletab.LocalWebPageView
+import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.bibletab.BibleVerseStatistics
 import org.churchpresenter.app.churchpresenter.tabs.recordBibleWentLive
 import org.churchpresenter.app.churchpresenter.data.sharedCrossReferences
@@ -23,6 +25,12 @@ import org.churchpresenter.sharedui.models.Presenting
 
 @Composable
 internal fun MainDesktopScope.BibleTabPane() {
+    // The web search shows Google and Bible Gateway in the built-in browser, once it is up.
+    CompositionLocalProvider(LocalWebPageView provides bibleWebPageView) { BibleTabWithServices() }
+}
+
+@Composable
+private fun MainDesktopScope.BibleTabWithServices() {
     BibleTab(
         modifier = Modifier.fillMaxSize(),
         hostWindow = hostWindow,

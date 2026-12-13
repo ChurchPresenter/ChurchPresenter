@@ -32,13 +32,15 @@ import kotlin.math.roundToInt
  *
  * [fill] panels stretch: a column holding one takes a share of the width the others leave, and its
  * [content] gives its own child a weight. The rest size themselves, resize handles included.
- * [onClose], when set, puts a close button on the panel's title bar.
+ * [onClose], when set, puts a close button on the panel's title bar. [placement] is where it goes
+ * in a saved layout that has never had it.
  */
 class DockPanel(
     val id: String,
     val title: String,
     val fill: Boolean = false,
     val onClose: (() -> Unit)? = null,
+    val placement: DockPlacement = DockPlacement(),
     val content: @Composable RowScope.() -> Unit,
 )
 
@@ -63,7 +65,7 @@ fun DockPanels(
     val byId = panels.associateBy { it.id }
     // A resize in progress, drawn before it is saved, so a drag writes the settings once.
     var resizing by remember { mutableStateOf<PanelLayout?>(null) }
-    val full = (resizing ?: layout).resolved(panels.map { it.id })
+    val full = (resizing ?: layout).resolved(panels.map { it.id }, panels.associate { it.id to it.placement })
     val docking = style == PanelLayoutStyle.DOCKING
     val columns = full.visibleColumns(byId.keys, floatingShown = docking)
     val current by rememberUpdatedState(full)

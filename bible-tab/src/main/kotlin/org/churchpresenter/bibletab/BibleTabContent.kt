@@ -1,7 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -393,9 +391,9 @@ private fun ColumnScope.BibleBrowser(
                 dockLayout = appSettings.bibleLayout,
                 dockStyle = appSettings.panelLayoutStyle,
                 onDockLayoutChange = { saveBibleDockLayout(it) },
-            ) {
-                BibleTabHistory(viewModel)
-            }
+                webSearchPanel = { modifier -> BibleTabWebSearch(viewModel, modifier) },
+                historyPanel = { modifier -> BibleTabHistory(viewModel, modifier) },
+            )
         }
     }
 }
@@ -477,65 +475,6 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
         onAddToSchedule = { scheduleCurrentVerse(viewModel) },
         onGoLive = { goLiveWithHistory(viewModel); focusRequester.requestFocus() },
     )
-}
-
-@Composable
-private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
-    // Kept with the tab, so a search's results are still there after the panel is folded or switched.
-    val webSearch = remember { WebSearchState() }
-    // Web search is the panel's first tab and the one it opens on; History is second.
-    var showWebSearch by remember { mutableStateOf(true) }
-    // Followed while the edge is dragged, saved when it is let go, so a drag is not a stream of saves.
-    val savedHeight = appSettings.bibleBottomPanelHeightDp
-    var panelHeight by remember(savedHeight) { mutableStateOf(savedHeight) }
-    Box(Modifier.guideTarget(GuideTargets.BIBLE_HISTORY)) {
-        BibleHistoryPanel(
-            entries = viewModel.history,
-            expanded = historyExpanded,
-            selectedIndex = selectedHistoryIdx,
-            onToggleExpanded = { historyExpanded = !historyExpanded },
-            onClear = { viewModel.clearHistory() },
-            onEntryClick = { idx ->
-                selectedHistoryIdx = idx
-                viewModel.history.getOrNull(idx)?.let {
-                    viewModel.selectVerseByDetails(it.bookName, it.chapter, it.verseNumber, it.verseRange)
-                }
-                focusRequester.requestFocus()
-            },
-            onEntryDoubleClick = { idx ->
-                selectedHistoryIdx = idx
-                viewModel.history.getOrNull(idx)?.let {
-                    viewModel.selectVerseByDetails(
-                        it.bookName, it.chapter, it.verseNumber, it.verseRange,
-                        goLiveSource = "history",
-                    )
-                }
-                focusRequester.requestFocus()
-            },
-            webSearch = { modifier ->
-                BibleWebSearchPane(
-                    state = webSearch,
-                    bibleName = viewModel.primaryBible.value?.getBibleTitle().orEmpty(),
-                    label = viewModel::webVerseLabel,
-                    // Selected, not sent: the operator reads it and goes live with the usual key.
-                    onOpen = { verse ->
-                        viewModel.selectVerseByCanonicalRef(verse.book, verse.chapter, verse.verse).also { found ->
-                            if (found) focusRequester.requestFocus()
-                        }
-                    },
-                    modifier = modifier,
-                )
-            },
-            showWeb = showWebSearch,
-            onShowWeb = { showWebSearch = it },
-            heightDp = panelHeight,
-            onHeightChange = { panelHeight = it },
-            onHeightCommit = {
-                val height = panelHeight
-                onSettingsChange { it.copy(bibleBottomPanelHeightDp = height) }
-            },
-        )
-    }
 }
 
 /**

@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -51,8 +52,9 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.rememberWindowState
+import androidx.compose.ui.window.DialogModalityType
+import androidx.compose.ui.window.DialogWindow
+import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.dock_back
 import org.churchpresenter.strings.generated.resources.dock_close
@@ -227,10 +229,18 @@ private fun BarButton(icon: ImageVector, label: String, onClick: () -> Unit) {
 }
 
 /** A popped-out panel in a window of its own; closing the window docks it back. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun FloatingPanel(panel: DockPanel, onDock: () -> Unit) {
-    val state = rememberWindowState(size = DpSize(FLOATING_WIDTH, FLOATING_HEIGHT))
-    Window(onCloseRequest = onDock, state = state, title = panel.title) {
+    val state = rememberDialogState(size = DpSize(FLOATING_WIDTH, FLOATING_HEIGHT))
+    // A modeless dialog owned by the window the panel came from: the system keeps it in front of
+    // ChurchPresenter's windows and behind every other app's, and it hides with the app.
+    DialogWindow(
+        onCloseRequest = onDock,
+        state = state,
+        title = panel.title,
+        modalityType = DialogModalityType.Modeless,
+    ) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(modifier = Modifier.fillMaxSize().padding(4.dp)) {
                 Row(

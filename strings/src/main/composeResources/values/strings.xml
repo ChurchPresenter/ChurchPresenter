@@ -5049,8 +5049,9 @@
     <string name="bible_web_tab_gateway">Bible Gateway</string>
     <string name="bible_web_hint_google">Anything, such as verses about hope</string>
     <string name="bible_web_hint_gateway">Words or a reference, such as faith hope love</string>
-    <string name="bible_web_about_google">Searches Google for Bible verses and opens the results in your browser. Find the reference there, then type it in the search box above.</string>
-    <string name="bible_web_about_gateway">Searches Bible Gateway and opens the results in your browser, across its translations. Find the reference there, then type it in the search box above.</string>
+    <string name="bible_web_about_google">Searches Google for Bible verses. Find the reference in the results, then type it in the Bible search box.</string>
+    <string name="bible_web_about_gateway">Searches Bible Gateway across its translations. Find the reference in the results, then type it in the Bible search box.</string>
+    <string name="bible_web_open_external">Open in your browser</string>
     <string name="song_title_credits">Credits under title</string>
     <string name="song_title_credits_font">Credits font</string>
     <string name="song_title_credits_size">Credits size</string>

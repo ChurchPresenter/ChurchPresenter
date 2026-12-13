@@ -11,7 +11,6 @@ import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.bibletab.SECOND_MODULE
 import org.churchpresenter.bibletab.bibleFixture
 import org.churchpresenter.bibletab.bibleSearch
-import org.churchpresenter.bibletab.openHistoryTab
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.sharedui.models.Presenting
@@ -102,7 +101,6 @@ class BibleHappyPathTest : HappyPathHarness() {
         goLiveWith(VERSE_THREE)
         awaitVerses(app, 3)
 
-        openHistoryTab()
         onAllNodes(hasText("Genesis 1:1  ", substring = true))[0].performMouseInput { doubleClick() }
         waitForIdle()
 

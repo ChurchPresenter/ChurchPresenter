@@ -22,14 +22,35 @@ fun dockZone(x: Float, y: Float): DockZone = when {
 }
 
 /**
- * This layout with every id in [available] placed: the saved columns as they are (ids not shown
- * right now kept, so they come back where they were), and each id they do not name yet in a column of
- * its own after them, in [available]'s order.
+ * Where a panel goes the first time a layout meets it: stacked under the panel [under], when that
+ * one is placed, taking [height] as its share of the stack; otherwise in a column of its own.
  */
-fun PanelLayout.resolved(available: List<String>): PanelLayout {
+data class DockPlacement(val under: String? = null, val height: Float = 1f)
+
+/**
+ * This layout with every id in [available] placed: the saved columns as they are (ids not shown
+ * right now kept, so they come back where they were), and each id they do not name yet where its
+ * [placements] entry puts it, or else in a column of its own after them, in [available]'s order.
+ */
+fun PanelLayout.resolved(
+    available: List<String>,
+    placements: Map<String, DockPlacement> = emptyMap(),
+): PanelLayout {
     val seen = mutableSetOf<String>()
-    val cleaned = columns.map { col -> col.filter { seen.add(it) } }.filter { it.isNotEmpty() }
-    return copy(columns = cleaned + available.filter { it !in seen }.map { listOf(it) })
+    val placed = columns.map { col -> col.filter { seen.add(it) }.toMutableList() }
+        .filter { it.isNotEmpty() }.toMutableList()
+    val shares = heights.toMutableMap()
+    for (id in available.filter { it !in seen }) {
+        val placement = placements[id]
+        val stack = placement?.under?.let { under -> placed.firstOrNull { under in it } }
+        if (stack == null) {
+            placed += mutableListOf(id)
+        } else {
+            stack.add(stack.indexOf(placement.under) + 1, id)
+            shares.putIfAbsent(id, placement.height)
+        }
+    }
+    return copy(columns = placed.map { it.toList() }, heights = shares)
 }
 
 /** The columns to draw: only ids in [shown], minus the popped-out ones when [floatingShown]. */

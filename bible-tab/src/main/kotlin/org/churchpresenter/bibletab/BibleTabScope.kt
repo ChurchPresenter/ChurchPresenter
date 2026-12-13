@@ -137,9 +137,8 @@ internal class BibleTabScope(
     var bibleListFollow
         get() = ui.bibleListFollow
         set(value) { ui.bibleListFollow = value }
-    var historyExpanded
-        get() = ui.historyExpanded
-        set(value) { ui.historyExpanded = value }
+    val webSearch
+        get() = ui.webSearch
     var selectedHistoryIdx
         get() = ui.selectedHistoryIdx
         set(value) { ui.selectedHistoryIdx = value }
@@ -344,12 +343,14 @@ internal class BibleLiveNavState {
     var liveNavPageStep    by mutableStateOf(false)
 }
 
-/** The history panel, detection list and search field state the tab remembers. */
+/** The history and web search panels, detection list and search field state the tab remembers. */
 @Stable
 internal class BibleTabUiState {
     /** Whether the output windows are showing -- off after the operator's Toggle Displays. */
     var outputVisible by mutableStateOf(true)
-    var historyExpanded by mutableStateOf(true)
+
+    /** The web search's query, source and results, kept while the tab is open. */
+    val webSearch = WebSearchState()
     var selectedHistoryIdx by mutableStateOf(-1)
     var selectedDetectionIdx by mutableStateOf(0)
 

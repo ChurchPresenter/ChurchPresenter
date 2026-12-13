@@ -478,7 +478,7 @@ class BibleTabScopeActionsTest {
         assertNull(tab.verseSequenceLog)
         assertTrue(tab.widths.isMaximized)
         assertEquals(1f, tab.widths.density.density)
-        assertTrue(tab.ui.historyExpanded)
+        assertEquals(WebSearchKind.QUOTE, tab.ui.webSearch.kind)
         assertEquals("", tab.live.liveBookName)
         tab.onVerseWentLive()
         assertEquals(1, calls.wentLive)

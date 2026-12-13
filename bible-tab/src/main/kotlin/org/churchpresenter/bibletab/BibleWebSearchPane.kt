@@ -36,6 +36,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -58,6 +60,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.churchpresenter.sharedui.composables.PaneTab
 import org.churchpresenter.sharedui.composables.PaneTabRow
+import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
+import org.churchpresenter.sharedui.composables.selectAllOnFirstClick
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_web_about_gateway
@@ -68,8 +74,10 @@ import org.churchpresenter.strings.generated.resources.bible_web_hint_google
 import org.churchpresenter.strings.generated.resources.bible_web_hint_topic
 import org.churchpresenter.strings.generated.resources.bible_web_hint_words
 import org.churchpresenter.strings.generated.resources.bible_web_none
+import org.churchpresenter.strings.generated.resources.bible_web_search
 import org.churchpresenter.strings.generated.resources.bible_web_not_in_bible
 import org.churchpresenter.strings.generated.resources.bible_web_offline
+import org.churchpresenter.strings.generated.resources.bible_web_open_external
 import org.churchpresenter.strings.generated.resources.bible_web_search_button
 import org.churchpresenter.strings.generated.resources.bible_web_source_topic
 import org.churchpresenter.strings.generated.resources.bible_web_source_words
@@ -90,6 +98,13 @@ internal const val WEB_SEARCH_FIELD_TAG = "bible_web_search_field"
 
 /** Opens a web page in the operator's browser; a test provides its own to see what was opened. */
 internal val LocalWebPageOpener = staticCompositionLocalOf<(String) -> Unit> { { url -> UrlOpener.launch(url) } }
+
+/**
+ * Draws a web page inside the panel -- the app provides its built-in browser here, while that
+ * browser is ready. Unprovided (null), a Google or Bible Gateway search opens the operator's own
+ * browser instead.
+ */
+val LocalWebPageView = compositionLocalOf<(@Composable (url: String, modifier: Modifier) -> Unit)?> { null }
 internal const val WEB_RESULT_TAG = "bible_web_result_"
 
 private val FieldShape = AppShape(8.dp)
@@ -113,7 +128,13 @@ internal class WebSearchState {
 
     /** The result last clicked that the loaded Bible does not have, to say so on its row. */
     var missing by mutableStateOf<WebVerse?>(null)
+
+    /** The page each browser source last searched, shown in the panel by the built-in browser. */
+    var pages by mutableStateOf<Map<WebSearchSource, String>>(emptyMap())
     var job: Job? = null
+
+    /** Moves the keyboard into the search box with its words selected, so typing starts afresh. */
+    val focus = SearchFieldFocus()
 }
 
 /**
@@ -133,11 +154,12 @@ internal fun BibleWebSearchPane(
     val searcher = LocalWebVerseSearcher.current
     val scope = rememberCoroutineScope()
     val openPage = LocalWebPageOpener.current
+    val pageView = LocalWebPageView.current
     fun search() {
         val query = state.query.trim()
         if (query.isEmpty()) return
         state.source.browserUrl(query)?.let { url ->
-            openPage(url)
+            if (pageView != null) state.pages += state.source to url else openPage(url)
             return
         }
         state.job?.cancel()
@@ -160,36 +182,86 @@ internal fun BibleWebSearchPane(
             }
         }
     }
-    Column(modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.bibleListCard()) {
+        WebSearchHeading(state)
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            WebSearchBar(state, ::search)
+            val page = state.pages[state.source]
+            when {
+                state.source == WebSearchSource.VERSES ->
+                    WebResults(state, bibleName, label, onOpen, Modifier.weight(1f))
+                page != null && pageView != null -> WebPage(page, pageView, openPage, Modifier.weight(1f))
+                else -> Spacer(Modifier.weight(1f))
+            }
+            if (state.source == WebSearchSource.VERSES || page == null || pageView == null) {
+                Text(
+                    text = stringResource(
+                        when {
+                            state.source == WebSearchSource.GOOGLE -> Res.string.bible_web_about_google
+                            state.source == WebSearchSource.BIBLE_GATEWAY -> Res.string.bible_web_about_gateway
+                            state.kind == WebSearchKind.TOPIC -> Res.string.bible_web_source_topic
+                            else -> Res.string.bible_web_source_words
+                        },
+                    ),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The panel's heading, which it is dragged by like the Book and Chapter columns, with the places to
+ * search beside it. Choosing one puts the keyboard back in the search box with its words selected.
+ */
+@Composable
+private fun WebSearchHeading(state: WebSearchState) {
+    fun choose(source: WebSearchSource) {
+        state.source = source
+        state.focus.focusAndSelectAll()
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = 16.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        BibleListHeaderLabel(stringResource(Res.string.bible_web_search))
         PaneTabRow {
             PaneTab(stringResource(Res.string.bible_web_tab_verses), state.source == WebSearchSource.VERSES) {
-                state.source = WebSearchSource.VERSES
+                choose(WebSearchSource.VERSES)
             }
             PaneTab(stringResource(Res.string.bible_web_tab_google), state.source == WebSearchSource.GOOGLE) {
-                state.source = WebSearchSource.GOOGLE
+                choose(WebSearchSource.GOOGLE)
             }
             PaneTab(stringResource(Res.string.bible_web_tab_gateway), state.source == WebSearchSource.BIBLE_GATEWAY) {
-                state.source = WebSearchSource.BIBLE_GATEWAY
+                choose(WebSearchSource.BIBLE_GATEWAY)
             }
         }
-        WebSearchBar(state, ::search)
-        if (state.source == WebSearchSource.VERSES) {
-            WebResults(state, bibleName, label, onOpen, Modifier.weight(1f))
-        } else {
-            Spacer(Modifier.weight(1f))
+    }
+}
+
+/** A Google or Bible Gateway page in the built-in browser, with a way out to the operator's own. */
+@Composable
+private fun WebPage(
+    url: String,
+    pageView: @Composable (url: String, modifier: Modifier) -> Unit,
+    openPage: (String) -> Unit,
+    modifier: Modifier,
+) {
+    Column(modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            Text(
+                text = stringResource(Res.string.bible_web_open_external),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickable { openPage(url) }.padding(horizontal = 4.dp, vertical = 2.dp),
+            )
         }
-        Text(
-            text = stringResource(
-                when {
-                    state.source == WebSearchSource.GOOGLE -> Res.string.bible_web_about_google
-                    state.source == WebSearchSource.BIBLE_GATEWAY -> Res.string.bible_web_about_gateway
-                    state.kind == WebSearchKind.TOPIC -> Res.string.bible_web_source_topic
-                    else -> Res.string.bible_web_source_words
-                },
-            ),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Box(Modifier.weight(1f).fillMaxWidth().clip(ResultShape)) { pageView(url, Modifier.fillMaxSize()) }
     }
 }
 
@@ -209,9 +281,11 @@ private fun WebSearchBar(state: WebSearchState, onSearch: () -> Unit) {
             PaneTabRow {
                 PaneTab(stringResource(Res.string.bible_web_topic), state.kind == WebSearchKind.TOPIC) {
                     state.kind = WebSearchKind.TOPIC
+                    state.focus.focusAndSelectAll()
                 }
                 PaneTab(stringResource(Res.string.bible_web_words), state.kind == WebSearchKind.QUOTE) {
                     state.kind = WebSearchKind.QUOTE
+                    state.focus.focusAndSelectAll()
                 }
             }
         }
@@ -233,9 +307,13 @@ private fun WebSearchBar(state: WebSearchState, onSearch: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            var value by rememberSearchFieldValue(state.query, state.focus)
             BasicTextField(
-                value = state.query,
-                onValueChange = { state.query = it },
+                value = value,
+                onValueChange = {
+                    value = it
+                    state.query = it.text
+                },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
@@ -244,6 +322,9 @@ private fun WebSearchBar(state: WebSearchState, onSearch: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(WEB_SEARCH_FIELD_TAG)
+                    // Coming back to the box selects what was searched last, for a quick Backspace.
+                    .selectAllOnFirstClick(state.focus)
+                    .focusRequester(state.focus.requester)
                     .semantics { contentDescription = hint }
                     // Enter searches here; it must not reach the tab, where it means Go Live.
                     .onPreviewKeyEvent { event ->

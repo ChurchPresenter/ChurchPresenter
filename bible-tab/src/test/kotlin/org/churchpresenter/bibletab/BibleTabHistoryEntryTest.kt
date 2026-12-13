@@ -33,7 +33,6 @@ class BibleTabHistoryEntryTest {
 
     @Test
     fun `clicking a history entry selects that verse again`() = bibleTab { vm, _ ->
-        openHistoryTab()
         goLiveWith(verseOne)
         goLiveWith(verseThree)
 
@@ -46,7 +45,6 @@ class BibleTabHistoryEntryTest {
 
     @Test
     fun `double-clicking a history entry puts it back on screen`() = bibleTab { vm, reports ->
-        openHistoryTab()
         goLiveWith(verseOne)
         goLiveWith(verseThree)
 
@@ -58,23 +56,7 @@ class BibleTabHistoryEntryTest {
     }
 
     @Test
-    fun `the history header folds the list away and back`() = bibleTab { _, _ ->
-        openHistoryTab()
-        goLiveWith(verseOne)
-        assertTrue(hasEntry("Genesis 1:1"))
-
-        onNodeWithText(BibleLabel.HISTORY).performClick()
-        waitForIdle()
-        assertFalse(hasEntry("Genesis 1:1"), "folded away")
-
-        onNodeWithText(BibleLabel.HISTORY).performClick()
-        waitForIdle()
-        assertTrue(hasEntry("Genesis 1:1"), "and back")
-    }
-
-    @Test
     fun `clearing history empties the list`() = bibleTab { vm, _ ->
-        openHistoryTab()
         goLiveWith(verseOne)
 
         actionButton("Clear").performClick()

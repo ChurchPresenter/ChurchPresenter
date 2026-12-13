@@ -5,8 +5,11 @@ import androidx.compose.foundation.layout.Box
 import org.churchpresenter.settings.PanelLayout
 import org.churchpresenter.settings.PanelLayoutStyle
 import org.churchpresenter.sharedui.composables.DockPanel
+import org.churchpresenter.sharedui.composables.DockPlacement
 import org.churchpresenter.sharedui.composables.DockPanels
 import org.churchpresenter.strings.generated.resources.bible_list_title
+import org.churchpresenter.strings.generated.resources.bible_history
+import org.churchpresenter.strings.generated.resources.bible_web_search
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -139,8 +142,9 @@ internal fun ColumnScope.BibleBrowserPane(
     dockLayout: PanelLayout = PanelLayout(),
     dockStyle: PanelLayoutStyle = PanelLayoutStyle.SIMPLE,
     onDockLayoutChange: (PanelLayout) -> Unit = {},
-    /** Drawn under the verse pane, inside the same column — the history panel. */
-    footer: @Composable () -> Unit,
+    /** The Web search and History panels, each a dock panel of its own -- under the verses at first. */
+    webSearchPanel: @Composable (Modifier) -> Unit = {},
+    historyPanel: @Composable (Modifier) -> Unit = {},
 ) {
     val density = LocalDensity.current
         Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
@@ -221,8 +225,6 @@ internal fun ColumnScope.BibleBrowserPane(
                     }
                 }
                 }
-
-                footer()
             }
 
             DockPanels(
@@ -230,19 +232,16 @@ internal fun ColumnScope.BibleBrowserPane(
                     leadingColumn = leadingColumn,
                     bookCard = {
                     BookCard(
-                        books = books,
-                        filteredBooks = filteredBooks,
-                        selectedBookIndex = selectedBookIndex,
-                        bookWidthPx = bookWidthPx,
-                        onBookWidthChange = onBookWidthChange,
-                        onSaveColumnWidths = onSaveColumnWidths,
-                        onBookSelected = onBookSelected,
+                        books, filteredBooks, selectedBookIndex, bookWidthPx,
+                        onBookWidthChange, onSaveColumnWidths, onBookSelected,
                     )
                     },
                     chapterCard = chapterCard,
                     verseArea = verseArea,
                     isSplitActive = isSplitActive,
                     verseHeader = verseHeader,
+                    webSearchPanel = webSearchPanel,
+                    historyPanel = historyPanel,
                 ),
                 layout = dockLayout,
                 style = dockStyle,
@@ -261,6 +260,8 @@ private fun bibleDockPanels(
     verseArea: @Composable ColumnScope.() -> Unit,
     isSplitActive: Boolean,
     verseHeader: @Composable (showLabel: Boolean) -> Unit,
+    webSearchPanel: @Composable (Modifier) -> Unit,
+    historyPanel: @Composable (Modifier) -> Unit,
 ): List<DockPanel> = listOfNotNull(
     leadingColumn?.let { list -> DockPanel(BIBLE_DOCK_BIBLES, stringResource(Res.string.bible_list_title)) { list() } },
     DockPanel(BIBLE_DOCK_BOOKS, stringResource(Res.string.book)) { bookCard() },
@@ -277,13 +278,36 @@ private fun bibleDockPanels(
             verseArea()
         }
     },
+    // Under the verses the first time a saved layout meets them, as the one card there used to be.
+    DockPanel(
+        BIBLE_DOCK_WEB_SEARCH,
+        stringResource(Res.string.bible_web_search),
+        fill = true,
+        placement = DockPlacement(under = BIBLE_DOCK_VERSES, height = WEB_SEARCH_SHARE),
+    ) {
+        webSearchPanel(Modifier.weight(1f).fillMaxHeight())
+    },
+    DockPanel(
+        BIBLE_DOCK_HISTORY,
+        stringResource(Res.string.bible_history),
+        fill = true,
+        placement = DockPlacement(under = BIBLE_DOCK_WEB_SEARCH, height = HISTORY_SHARE),
+    ) {
+        historyPanel(Modifier.weight(1f).fillMaxHeight())
+    },
 )
+
+/** The Web search and History panels' first shares of the verses' column, the verses taking 1. */
+private const val WEB_SEARCH_SHARE = 0.55f
+private const val HISTORY_SHARE = 0.3f
 
 /** The Bible tab's dockable columns, by the ids their layout is saved under. */
 const val BIBLE_DOCK_BIBLES = "bibles"
 const val BIBLE_DOCK_BOOKS = "books"
 const val BIBLE_DOCK_CHAPTERS = "chapters"
 const val BIBLE_DOCK_VERSES = "verses"
+const val BIBLE_DOCK_WEB_SEARCH = "web_search"
+const val BIBLE_DOCK_HISTORY = "history"
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
