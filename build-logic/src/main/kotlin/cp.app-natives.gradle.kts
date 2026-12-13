@@ -105,8 +105,8 @@ val fetchBundledFfmpeg = tasks.register("fetchBundledFfmpeg") {
             ?: error("No '$entry' inside the ffmpeg archive for $target ($url)")
         outFile.parentFile.mkdirs()
         found.copyTo(outFile, overwrite = true)
-        outFile.setExecutable(true)
-        logger.lifecycle("Bundled ffmpeg: ${outFile.relativeTo(rootProject.projectDir)} (${outFile.length() / 1_048_576} MB)")
+        outFile.setExecutable(true, false)
+        logger.lifecycle("Bundled ffmpeg:${outFile.relativeTo(rootProject.projectDir)} (${outFile.length() / 1_048_576} MB)")
     }
 }
 
@@ -327,6 +327,26 @@ tasks.matching { it.name == "prepareAppResources" }.configureEach {
     dependsOn(signBundledFfmpeg)
     dependsOn(signBundledOmt)
 }
+
+// jpackage copies appResources into the app image without their execute bits, so the bundled
+// ffmpeg lands as rw-r--r--, FfmpegBinary skips it as not executable, and a Mac with no ffmpeg of
+// its own has none. The installers are built from this image, so restoring the bit here fixes the
+// DMG and the DEB. A mode change does not touch the code signature: codesign seals contents only.
+tasks.matching { it.name == "createDistributableImpl" || it.name == "createReleaseDistributableImpl" }
+    .configureEach {
+        doLast {
+            outputs.files.files
+                .flatMap { dir ->
+                    dir.walkTopDown()
+                        .filter { it.isFile && it.name == "ffmpeg" && it.parentFile.name == "resources" }
+                        .toList()
+                }
+                .forEach { ffmpeg ->
+                    check(ffmpeg.setExecutable(true, false)) { "Could not make the bundled ffmpeg executable: $ffmpeg" }
+                    logger.lifecycle("Made bundled ffmpeg executable: ${ffmpeg.relativeTo(rootProject.projectDir)}")
+                }
+        }
+    }
 
 // ── The runtime jpackage will bundle has to be self-contained ─────────────────
 // jpackage copies the JDK it is given into the .app, and a JDK from a package manager is not
