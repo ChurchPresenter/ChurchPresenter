@@ -123,7 +123,11 @@ class PicturesViewModelRemoteTest {
     fun `a picture the cache cannot take is skipped and the download ends cleanly`() {
         val vm = vm()
 
-        vm.loadPictureFromRemote(folderId = "folder-gone", folderPath = "/Volumes/primary-only/Gone", imageCount = 3) { index ->
+        vm.loadPictureFromRemote(
+            folderId = "folder-gone",
+            folderPath = "/Volumes/primary-only/Gone",
+            imageCount = 3,
+        ) { index ->
             // The cache folder goes while the download runs, as a full or unplugged disk would take it.
             if (index == 0) cacheDir("folder-gone").deleteRecursively()
             pngBytes()
