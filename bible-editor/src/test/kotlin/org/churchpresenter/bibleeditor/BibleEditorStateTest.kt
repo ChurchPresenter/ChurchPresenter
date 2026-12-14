@@ -65,6 +65,15 @@ class BibleEditorStateTest {
     }
 
     @Test
+    fun `pickPreferred finds a Bible whose name the folder spells in another Unicode form`() {
+        // Fix now asks with Settings' composed "Й"; the folder listed the file as И plus a breve.
+        val listed = ShelfBible("RUS_\u0418\u0306.spb", File(fixture.bibles, "RUS_\u0418\u0306.spb"), "Russian", "RST")
+        val other = ShelfBible("kjv.spb", fixture.kjv, "King James Version", "KJV")
+        val asked = File(fixture.bibles, "RUS_\u0419.spb")
+        assertEquals(listed, pickPreferred(listOf(asked), listOf(other, listed)))
+    }
+
+    @Test
     fun `with nothing preferred it opens the first Bible, and an empty folder opens none`() {
         assertEquals("kjv.spb", state(preferred = emptyList()).selected?.key)
         val empty = state(folder = File(fixture.root, "none"))
