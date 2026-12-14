@@ -71,6 +71,7 @@ internal val CARD_SHAPE = DefaultAppShapes.panel
 internal object ScheduleToolbarTags {
     const val UNDO = "schedule_undo"
     const val REDO = "schedule_redo"
+    const val RESET_PROGRESS = "schedule_reset_progress"
     const val OPTIONS = "schedule_options"
     const val OPTIONS_LEGACY_ACTIONS = "schedule_options_legacy_actions"
     const val OPTIONS_THUMBNAILS = "schedule_options_thumbnails"

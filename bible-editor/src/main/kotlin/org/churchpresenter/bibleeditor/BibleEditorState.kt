@@ -1,6 +1,7 @@
 package org.churchpresenter.bibleeditor
 
 import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.bibleedits.sameBibleName
 import org.churchpresenter.bibleedits.VerseAddress
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -187,8 +188,13 @@ class BibleEditorState(
 
 private fun loadBible(file: File): Bible = Bible().apply { loadFromSpb(file.absolutePath) }
 
-/** The first of [wanted] that is on [found], matched by normalized path. */
+/**
+ * The first of [wanted] that is on [found], matched by normalized path. "Fix now" asks for a file by
+ * the name Settings keeps, which can be spelled in another Unicode form than the folder lists it.
+ */
 internal fun pickPreferred(wanted: List<File>, found: List<ShelfBible>): ShelfBible? =
     wanted.firstNotNullOfOrNull { p ->
-        found.firstOrNull { it.file == p || it.file.absoluteFile.normalize() == p.absoluteFile.normalize() }
+        found.firstOrNull {
+            it.file == p || sameBibleName(it.file.absoluteFile.normalize().path, p.absoluteFile.normalize().path)
+        }
     }

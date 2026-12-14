@@ -4660,6 +4660,7 @@
     <string name="server_url_copy">Copy</string>
     <string name="schedule_row_done">Done</string>
     <string name="schedule_reset_progress">Reset progress</string>
+    <string name="schedule_row_mark_not_done">Mark as not done</string>
     <string name="schedule_view_title">Schedule view page</string>
     <string name="schedule_view_description">A read-only web page of the schedule for others on your network to follow the service. No API key is needed to open it.</string>
     <string name="schedule_view_qr_title">Follow the schedule</string>

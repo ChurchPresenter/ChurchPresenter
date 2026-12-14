@@ -18,6 +18,7 @@ import org.churchpresenter.strings.generated.resources.add_label
 import org.churchpresenter.strings.generated.resources.menu_clear_schedule
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.CloudDownload
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +44,7 @@ import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.strings.generated.resources.open_calendar_manager
 import org.churchpresenter.strings.generated.resources.planning_center_import_title
 import org.churchpresenter.strings.generated.resources.schedule_density_compact
+import org.churchpresenter.strings.generated.resources.schedule_reset_progress
 import org.churchpresenter.strings.generated.resources.schedule_density_detailed
 import org.churchpresenter.strings.generated.resources.schedule_density_normal
 import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
@@ -216,7 +218,11 @@ internal fun ScheduleHistoryButtons(
     }
 }
 
-/** Add Label, the Planning Center import and the Calendar Manager — the last group of the pill. */
+/**
+ * Add Label, the Planning Center import, the Calendar Manager and Reset progress — the last group
+ * of the pill. Reset progress is greyed rather than hidden while [canResetProgress] is false, so
+ * the toolbar does not jump when the first row is done.
+ */
 @Composable
 internal fun SchedulePlanningButtons(
     hiddenButtons: Set<String>,
@@ -224,6 +230,8 @@ internal fun SchedulePlanningButtons(
     onAddLabel: () -> Unit,
     onImportPlanningCenter: () -> Unit,
     onOpenCalendar: () -> Unit,
+    canResetProgress: Boolean = false,
+    onResetProgress: () -> Unit = {},
 ) {
     if (ScheduleToolbarButton.ADD_LABEL.shownIn(hiddenButtons)) {
         ToolbarButton(
@@ -245,6 +253,16 @@ internal fun SchedulePlanningButtons(
             painter = rememberVectorPainter(Icons.Default.CalendarMonth),
             text = stringResource(Res.string.open_calendar_manager),
             onClick = onOpenCalendar,
+            size = size,
+        )
+    }
+    if (ScheduleToolbarButton.RESET_PROGRESS.shownIn(hiddenButtons)) {
+        ToolbarButton(
+            painter = rememberVectorPainter(Icons.Default.RestartAlt),
+            text = stringResource(Res.string.schedule_reset_progress),
+            onClick = onResetProgress,
+            modifier = Modifier.testTag(ScheduleToolbarTags.RESET_PROGRESS),
+            enabled = canResetProgress,
             size = size,
         )
     }

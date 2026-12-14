@@ -23,6 +23,8 @@ operator presents is the corrected text. The `.spb` files themselves are never r
 
 A change is keyed by the Bible file's path inside the Bible folder — the same name the Bible
 settings store, so the editor and the Bible tab find the same file by it.
+Compare those names with `sameBibleName`, never `==`: macOS lists a folder in decomposed Unicode
+(И + breve) while Settings keeps the composed letter (Й), so the same file has two spellings.
 
 ## Rules
 

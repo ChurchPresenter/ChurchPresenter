@@ -187,6 +187,8 @@ internal fun ScheduleRowTitle(
     onEditLabel: () -> Unit,
     modifier: Modifier = Modifier,
     onEditActions: () -> Unit = {},
+    /** Set on a done row: the ↺ among the hover buttons that makes it not done. */
+    onMarkNotDone: (() -> Unit)? = null,
 ) {
     val isSection = item is ScheduleItem.LabelItem
         Box(modifier = modifier) {
@@ -235,6 +237,7 @@ internal fun ScheduleRowTitle(
                     onPresent = onPresent,
                     onEditLabel = onEditLabel,
                     onEditActions = onEditActions,
+                    onMarkNotDone = onMarkNotDone,
                 )
             }
         }

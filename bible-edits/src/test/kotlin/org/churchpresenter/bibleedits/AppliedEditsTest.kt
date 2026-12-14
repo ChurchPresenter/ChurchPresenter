@@ -48,4 +48,14 @@ class AppliedEditsTest {
         bible.applySavedEdits(store, "test.spb")
         assertEquals("And God said, Let there be light!", bible.getVerseDetails(1, 1, 3)?.second)
     }
+
+    @Test
+    fun `a Bible saved under the decomposed spelling of its name keeps its corrections`() {
+        // "Й" as one letter (as Settings keeps it) and as И plus a breve (as macOS lists the folder).
+        val composed = "RUS_\u0419.spb"
+        val decomposed = "RUS_\u0418\u0306.spb"
+        val edits = verseEditsFor(listOf(entry(1, decomposed, 1, VerseChange(text = "Fixed."))), composed)
+        assertEquals(listOf(VerseEdit(1, 1, 1, "Fixed.")), edits)
+        assertEquals(false, sameBibleName("kjv.spb", "rst.spb"))
+    }
 }

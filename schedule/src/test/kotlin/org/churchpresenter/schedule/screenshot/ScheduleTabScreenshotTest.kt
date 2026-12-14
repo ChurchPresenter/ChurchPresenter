@@ -409,6 +409,18 @@ class ScheduleTabScreenshotTest {
         waitForIdle()
     }
 
+    /** A done row under the pointer: full strength, with its ↺ before the up arrow. */
+    @Test
+    fun `a done row under the pointer`() = shoot("done_row_hovered", keepHover = true) { vm ->
+        runOnIdle {
+            val shown = vm.scheduleItems.filterNot { it is ScheduleItem.LabelItem }
+            vm.progress = ScheduleProgress(doneIds = shown.take(DONE_ROWS).map { it.id }.toSet())
+        }
+        waitForIdle()
+        onAllNodes(hasText("Amazing Grace", substring = true))[0].performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
     private fun deckId(vm: ScheduleViewModel): String =
         vm.scheduleItems.first { it is ScheduleItem.PresentationItem }.id
 
