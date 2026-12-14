@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     id("cp.jvm-module")
     id("cp.test-home")
@@ -68,3 +70,13 @@ dependencies {
     testImplementation(libs.roborazzi.composeDesktop)
 }
 
+// `cp.test` ends any test task at 10 minutes, on the assumption that a module suite runs in seconds to
+// a couple of minutes. This module's screenshot suites do not: on CI's Linux runners the screenshots job
+// records all of them (more than a hundred, drawn in software) in this one task, and it took 7m23s in the
+// last run that finished and passed the 10 minutes in five runs that did not. A task that times out stores
+// nothing in the build cache, so every later run that has to execute it fails the same way and the job
+// stays red. The limit here is the same watchdog with room for that; a test that really hangs is still
+// ended by HungTestReporter, which halts the fork with a thread dump long before either limit.
+tasks.withType<Test>().configureEach {
+    timeout.set(Duration.ofMinutes(25))
+}

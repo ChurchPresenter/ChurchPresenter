@@ -489,7 +489,7 @@ jobs:
           cp -R composables/screenshots/. screenshots-compare/composables/
 
       - name: Compare with the base branch
-        uses: reg-viz/reg-actions@f0cccbcab7e7ecf9b0434b719f1e842c97bcd2a7 # v3
+        uses: reg-viz/reg-actions@f9fbc0e836511428c9642b41079e997bf24c44b2 # v3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # What the step above gathered from the two record outputs — `roborazzi.outputDir` in
