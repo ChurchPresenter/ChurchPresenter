@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 enum class ScheduleToolbarButton {
     /** Title-row readouts rather than toolbar buttons, but hidden from the same menu. */
     ITEM_COUNT, ZOOM,
-    NEW, OPEN, SAVE, CLEAR, UNDO, REDO, ADD_LABEL, PLANNING_CENTER, CALENDAR;
+    NEW, OPEN, SAVE, CLEAR, UNDO, REDO, ADD_LABEL, PLANNING_CENTER, CALENDAR, RESET_PROGRESS;
 
     /** The menu's own test tag for this entry. */
     val menuTag: String get() = "schedule_options_button_${name.lowercase()}"
@@ -44,7 +44,7 @@ private val TOOLBAR_GROUPS = listOf(
     listOf(ScheduleToolbarButton.UNDO, ScheduleToolbarButton.REDO),
     listOf(
         ScheduleToolbarButton.ADD_LABEL, ScheduleToolbarButton.PLANNING_CENTER,
-        ScheduleToolbarButton.CALENDAR,
+        ScheduleToolbarButton.CALENDAR, ScheduleToolbarButton.RESET_PROGRESS,
     ),
 )
 

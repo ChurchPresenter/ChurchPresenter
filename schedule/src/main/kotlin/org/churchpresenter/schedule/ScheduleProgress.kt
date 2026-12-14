@@ -61,6 +61,11 @@ fun ScheduleViewModel.trackProgress(isOnAir: (ScheduleItem) -> Boolean, isStillO
     progress = advanceProgress(progress, scheduleItems, onAir)
 }
 
+/** Forgets that the row [id] is done, as if it had not run yet; the other rows keep theirs. */
+fun ScheduleViewModel.markNotDone(id: String) {
+    progress = progress.copy(doneIds = progress.doneIds - id)
+}
+
 /** Forgets which rows are done; what is on screen stays live. */
 fun ScheduleViewModel.resetProgress() {
     progress = progress.copy(doneIds = emptySet())

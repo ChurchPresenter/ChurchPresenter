@@ -3,10 +3,15 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.schedule.RowTiming
@@ -106,6 +111,66 @@ class ScheduleProgressTest {
     }
 
     @Test
+    fun `mark not done forgets one row and keeps the others`() = scheduleTab(seed = { seedService() }) { vm, _ ->
+        runOnIdle {
+            vm.progress = ScheduleProgress(liveIds = setOf("x"), doneIds = setOf(vm.songId(), "y"))
+            vm.markNotDone(vm.songId())
+        }
+
+        assertEquals(ScheduleProgress(liveIds = setOf("x"), doneIds = setOf("y")), vm.progress)
+    }
+
+    private fun ComposeUiTest.notDoneButtons() =
+        onAllNodes(hasTestTag(SCHEDULE_ROW_NOT_DONE_TAG)).fetchSemanticsNodes(atLeastOneRootRequired = false).size
+
+    /** Only a done row offers the ↺, and pressing it brings back that row alone. */
+    private fun ComposeUiTest.markNotDoneFromTheRow(vm: ScheduleViewModel) {
+        assertEquals(0, notDoneButtons(), "no row is done, so none offers it")
+
+        runOnIdle { vm.goOver() }
+        waitForIdle()
+        assertEquals(1, notDoneButtons(), "the done row offers it")
+
+        taggedButton(SCHEDULE_ROW_NOT_DONE_TAG).performClick()
+        waitForIdle()
+
+        assertTrue(vm.progress.doneIds.isEmpty())
+        assertEquals(0, onAllNodes(saysDone).fetchSemanticsNodes(atLeastOneRootRequired = false).size)
+        assertEquals(0, notDoneButtons(), "and once it is not done it stops offering it")
+    }
+
+    @Test
+    fun `a done row's hover buttons put it back`() =
+        scheduleTab(seed = { seedService() }) { vm, _ -> markNotDoneFromTheRow(vm) }
+
+    @Test
+    fun `a done row's buttons under the title put it back`() =
+        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ -> markNotDoneFromTheRow(vm) }
+
+    @Test
+    fun `the toolbar's Reset progress waits for a done row, then forgets them all`() =
+        scheduleTab(seed = { seedService() }) { vm, _ ->
+            taggedButton(ScheduleToolbarTags.RESET_PROGRESS).assertIsNotEnabled()
+
+            runOnIdle { vm.goOver() }
+            waitForIdle()
+            taggedButton(ScheduleToolbarTags.RESET_PROGRESS).assertIsEnabled().performClick()
+            waitForIdle()
+
+            assertTrue(vm.progress.doneIds.isEmpty())
+            taggedButton(ScheduleToolbarTags.RESET_PROGRESS).assertIsNotEnabled()
+        }
+
+    @Test
+    fun `the toolbar's Reset progress can be hidden`() =
+        scheduleTab(
+            hiddenToolbarButtons = setOf(ScheduleToolbarButton.RESET_PROGRESS.name),
+            seed = { seedService() },
+        ) { _, _ ->
+            assertEquals(0, onAllNodes(hasTestTag(ScheduleToolbarTags.RESET_PROGRESS)).fetchSemanticsNodes(false).size)
+        }
+
+    @Test
     fun `clearing or starting a new schedule forgets progress`() =
         scheduleTab(seed = { seedService() }) { vm, _ ->
             runOnIdle { vm.goOver() }
@@ -145,6 +210,9 @@ class ScheduleProgressTest {
 
     private val saysDone = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Done")
 
+    /** The menu's Reset progress action, not its namesake in the Buttons show/hide list. */
+    private val resetAction = hasText("Reset progress") and !isToggleable()
+
     @Test
     fun `a done row says so, and Reset progress puts it back`() = scheduleTab(seed = { seedService() }) { vm, _ ->
         fun done() = onAllNodes(saysDone).fetchSemanticsNodes(atLeastOneRootRequired = false).size
@@ -156,7 +224,7 @@ class ScheduleProgressTest {
 
         taggedButton(ScheduleToolbarTags.OPTIONS).performClick()
         waitForIdle()
-        onNodeWithText("Reset progress").performClick()
+        onNode(resetAction).performClick()
         waitForIdle()
 
         assertEquals(0, done())
@@ -168,7 +236,7 @@ class ScheduleProgressTest {
         taggedButton(ScheduleToolbarTags.OPTIONS).performClick()
         waitForIdle()
 
-        assertEquals(0, onAllNodesWithText("Reset progress").fetchSemanticsNodes(false).size)
+        assertEquals(0, onAllNodes(resetAction).fetchSemanticsNodes(false).size)
     }
 
     @Test

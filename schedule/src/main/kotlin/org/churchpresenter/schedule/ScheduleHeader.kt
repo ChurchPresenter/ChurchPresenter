@@ -172,6 +172,7 @@ internal fun ScheduleHeader(
                 if (scheduleToolbarDividerVisible(1, hiddenButtons)) PillDivider()
                 SchedulePlanningButtons(
                     hiddenButtons, toolbarIconSize, onAddLabel, onImportPlanningCenter, onOpenCalendar,
+                    canResetProgress, onResetProgress,
                 )
             }
         }

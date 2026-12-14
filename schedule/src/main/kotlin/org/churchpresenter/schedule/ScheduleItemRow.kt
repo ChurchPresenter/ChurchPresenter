@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import org.churchpresenter.strings.generated.resources.edit_label
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.tooltip_row_actions
@@ -45,6 +46,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import org.churchpresenter.strings.generated.resources.schedule_row_done
+import org.churchpresenter.strings.generated.resources.schedule_row_mark_not_done
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -118,12 +120,18 @@ internal const val SCHEDULE_ROW_TYPE_CHIP_TAG = "schedule_row_type_chip"
 /** The type icon inside that 26dp chip. */
 internal val SCHEDULE_TYPE_ICON_SIZE = 16.dp
 
+/** The ↺ on a done row, before the up arrow, that makes the row not done again. */
+internal const val SCHEDULE_ROW_NOT_DONE_TAG = "schedule_row_not_done"
+
 /** The legacy layout's action line — its own tag so a test can tell the two layouts apart. */
 internal const val SCHEDULE_ROW_LEGACY_ACTIONS_TAG = "schedule_row_legacy_actions"
 
 /**
  * The card's action buttons, in the one place both layouts take them from: the hover overlay
  * pinned over the title's right-hand end, and the legacy line under the title.
+ *
+ * [onMarkNotDone] is set on a done row only: a ↺ before the up arrow. The hover overlay is pinned
+ * to the right, so it grows leftwards and the other buttons stay where they are.
  *
  * [removeFirst] is what the legacy line asks for — remove alone at the start, everything else
  * pushed to the end, as it sat before the hover overlay replaced it.
@@ -139,6 +147,7 @@ private fun RowScope.ScheduleRowActionButtons(
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
     onEditActions: () -> Unit = {},
+    onMarkNotDone: (() -> Unit)? = null,
 ) {
     val actionSize = if (isSection) IconButtonSize.Compact else IconButtonSize.Small
 
@@ -156,6 +165,16 @@ private fun RowScope.ScheduleRowActionButtons(
     if (removeFirst) {
         removeButton()
         Spacer(modifier = Modifier.weight(1f))
+    }
+    if (onMarkNotDone != null) {
+        ScheduleRowActionButton(
+            painter = rememberVectorPainter(Icons.Default.RestartAlt),
+            text = stringResource(Res.string.schedule_row_mark_not_done),
+            onClick = onMarkNotDone,
+            modifier = Modifier.testTag(SCHEDULE_ROW_NOT_DONE_TAG),
+            size = actionSize,
+            tooltipBelow = removeFirst
+        )
     }
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_arrow_up),
@@ -241,6 +260,8 @@ internal fun ScheduleItemRow(
     onActionsChanged: (List<Action>) -> Unit = {},
     /** This row has been on screen and gone again: greyed until the pointer is on it. */
     isDone: Boolean = false,
+    /** The ↺ on a done row was pressed: the row is to be not done again. */
+    onMarkNotDone: () -> Unit = {},
 ) {
     var editingActions by remember(item.id) { mutableStateOf(false) }
     val interactionSource = remember(item.id) { MutableInteractionSource() }
@@ -252,6 +273,7 @@ internal fun ScheduleItemRow(
     LaunchedEffect(note) { if (noteText != note) noteText = note }
 
     val isSection = item is ScheduleItem.LabelItem
+    val markNotDone = onMarkNotDone.takeIf { isDone && !isSection }
     val colors = scheduleRowColors(item, isSelected, isLive)
     val cardBg = colors.card
 
@@ -314,6 +336,7 @@ internal fun ScheduleItemRow(
                     onEditLabel = onEditLabel,
                     modifier = Modifier.weight(1f),
                     onEditActions = { editingActions = true },
+                    onMarkNotDone = markNotDone,
                 )
             }
 
@@ -328,6 +351,7 @@ internal fun ScheduleItemRow(
                     onPresent = onPresent,
                     onEditLabel = onEditLabel,
                     onEditActions = { editingActions = true },
+                    onMarkNotDone = markNotDone,
                 )
             }
 
@@ -374,6 +398,7 @@ internal fun BoxScope.ScheduleRowHoverActions(
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
     onEditActions: () -> Unit = {},
+    onMarkNotDone: (() -> Unit)? = null,
 ) {
 Row(
     modifier = Modifier
@@ -406,6 +431,7 @@ Row(
         onPresent = onPresent,
         onEditLabel = onEditLabel,
         onEditActions = onEditActions,
+        onMarkNotDone = onMarkNotDone,
     )
 }
 }
@@ -421,6 +447,7 @@ private fun ScheduleRowLegacyActions(
     onPresent: () -> Unit,
     onEditLabel: () -> Unit,
     onEditActions: () -> Unit = {},
+    onMarkNotDone: (() -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier
@@ -444,6 +471,7 @@ private fun ScheduleRowLegacyActions(
             onPresent = onPresent,
             onEditLabel = onEditLabel,
             onEditActions = onEditActions,
+            onMarkNotDone = onMarkNotDone,
         )
     }
 }

@@ -246,6 +246,7 @@ private fun scheduleToolbarButtonAccent(button: ScheduleToolbarButton): Color = 
     ScheduleToolbarButton.ADD_LABEL -> AppTheme.colors.tertiary
     ScheduleToolbarButton.PLANNING_CENTER -> AppTheme.colors.presentation
     ScheduleToolbarButton.CALENDAR -> AppTheme.colors.calendar
+    ScheduleToolbarButton.RESET_PROGRESS -> AppTheme.colors.primary
 }
 
 @Composable
@@ -269,6 +270,7 @@ private fun scheduleToolbarButtonPainter(button: ScheduleToolbarButton): Painter
     ScheduleToolbarButton.ADD_LABEL -> painterResource(IconRes.drawable.ic_label)
     ScheduleToolbarButton.PLANNING_CENTER -> rememberVectorPainter(Icons.Default.CloudDownload)
     ScheduleToolbarButton.CALENDAR -> rememberVectorPainter(Icons.Default.CalendarMonth)
+    ScheduleToolbarButton.RESET_PROGRESS -> rememberVectorPainter(Icons.Default.RestartAlt)
 }
 
 /**
@@ -288,4 +290,5 @@ private fun scheduleToolbarButtonLabel(button: ScheduleToolbarButton): String = 
     ScheduleToolbarButton.ADD_LABEL -> stringResource(Res.string.add_label)
     ScheduleToolbarButton.PLANNING_CENTER -> stringResource(Res.string.planning_center_import_title)
     ScheduleToolbarButton.CALENDAR -> stringResource(Res.string.open_calendar_manager)
+    ScheduleToolbarButton.RESET_PROGRESS -> stringResource(Res.string.schedule_reset_progress)
 }

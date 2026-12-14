@@ -165,6 +165,7 @@ internal fun ScheduleRowList(
                             isLive = look.liveMark?.takeIf { it.onAir }?.rowId == item.id,
                             isSelected = item.id == selectedItemId,
                             isDone = item.id in viewModel.progress.doneIds,
+                            onMarkNotDone = { viewModel.markNotDone(item.id) },
                             note = viewModel.getNote(item.id),
                             onSelect = { if (!drag.isActive) onRowClick(item) },
                             onMoveUp   = { viewModel.moveItemUp(item.id) },
