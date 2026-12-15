@@ -95,6 +95,68 @@ class VerseEditTest {
     }
 
     @Test
+    fun `a verse stored as two rows takes an edit once, keeping both codes`() {
+        val rows = listOf(
+            BibleVerse("B044C019V040", 44, 19, 40, "First part."),
+            BibleVerse("B044C019V041", 44, 19, 40, "Second part."),
+        )
+
+        val edited = overlaid(rows, listOf(VerseEdit(44, 19, 40, "The whole verse.")))
+
+        assertEquals(listOf("The whole verse.", ""), edited.map { it.verseText })
+        assertEquals(listOf("B044C019V040", "B044C019V041"), edited.map { it.verseId })
+        assertEquals(emptyList(), overlaid(rows, listOf(VerseEdit(44, 19, 40, null))), "taken out whole")
+    }
+
+    @Test
+    fun `a restored verse never takes a code another verse holds`() {
+        // Psalm 7 as SoftProjector's Ohienko has it: the title took verse 1's code, and verse 2 is
+        // missing, so the verses before and after point at codes that are both taken.
+        val psalm = listOf(
+            BibleVerse("B019C007V001", 19, 7, 1, "A psalm of David."),
+            BibleVerse("B019C007V002", 19, 7, 3, "Lest he tear my soul."),
+        )
+
+        val restored = overlaid(psalm, listOf(VerseEdit(19, 7, 2, "O LORD my God.")))[1]
+
+        assertEquals(2, restored.verseNumber)
+        assertEquals("B019C007V0019", restored.verseId, "a piece of the verse before it")
+    }
+
+    @Test
+    fun `a restored verse takes its code from the verse after it when the one before leads to a taken code`() {
+        val verses = listOf(
+            BibleVerse("B001C001V002", 1, 1, 1, "One."),
+            BibleVerse("B001C001V003", 1, 1, 4, "Four."),
+        )
+
+        val restored = overlaid(verses, listOf(VerseEdit(1, 1, 2, "Two.")))[1]
+
+        assertEquals("B001C001V001", restored.verseId)
+    }
+
+    @Test
+    fun `a restored verse whose every possible code is taken is left out`() {
+        val taken = listOf(BibleVerse("B001C001V001", 1, 1, 1, "One.")) +
+            ('1'..'9').map { BibleVerse("B001C001V001$it", 1, 1, 1, "piece") } +
+            BibleVerse("B001C001V002", 1, 1, 3, "Three.")
+
+        assertEquals(taken, overlaid(taken, listOf(VerseEdit(1, 1, 2, "Two."))))
+    }
+
+    @Test
+    fun `a neighbour that is a piece, or would lead below verse 0, gives no code`() {
+        val verses = listOf(
+            BibleVerse("B001C001V0010", 1, 1, 1, "A piece."),
+            BibleVerse("B001C001V000", 1, 1, 5, "Five."),
+        )
+
+        val restored = overlaid(verses, listOf(VerseEdit(1, 1, 2, "Two.")))
+
+        assertEquals(verses, restored, "verse 1 is a piece and verse 5 would put verse 2 at -3")
+    }
+
+    @Test
     fun `search finds an edited verse by its new words`() {
         val b = bible()
         b.applyVerseEdits(listOf(VerseEdit(1, 1, 3, "And God said, Let there be light.")))

@@ -49,6 +49,19 @@ class DamagedRowTest {
     }
 
     @Test
+    fun `a book or chapter a digit off is damaged, a piece of a verse is not`() {
+        val rows = readDamagedRows(
+            sequenceOf(
+                "B47C001V001 47 1 1 A",
+                "B047C01V001 47 1 1 B",
+                "B047C001V0010 47 1 1 C",
+                "B047C001V00100 47 1 1 D",
+            ),
+        )
+        assertEquals(listOf("B47C001V001", "B047C01V001", "B047C001V00100"), rows.map { it.verseId })
+    }
+
+    @Test
     fun `the full list agrees with the report's count`() {
         assertEquals(checkSpbRows(file.asSequence()).total, readDamagedRows(file.asSequence()).size)
     }

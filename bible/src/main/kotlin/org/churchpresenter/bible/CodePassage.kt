@@ -70,6 +70,15 @@ fun Bible.getPassageByCodeIds(codeIds: List<String>): CodePassage? {
     )
 }
 
+/**
+ * Whether some row of this Bible holds the KJV verse [book] [chapter]:[verse], whole or a piece of it,
+ * by its own code or through [NumberingMap]; whatever number it is printed under.
+ */
+fun Bible.holdsCode(book: Int, chapter: Int, verse: Int): Boolean {
+    val code = VersePlace(book, chapter, verse).code
+    return rowsWithCode(code).isNotEmpty() || PIECE_DIGITS.any { rowsWithCode("$code$it").isNotEmpty() }
+}
+
 /** The rows [codeId] reaches here: its own, else its whole verse's for a piece, else by its numbers. */
 private fun Bible.rowsForCode(codeId: String): List<BibleVerse> =
     rowsWithCode(codeId)

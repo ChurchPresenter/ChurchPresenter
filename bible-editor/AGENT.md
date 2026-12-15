@@ -30,7 +30,7 @@ change model and that file are `:bible-edits`, which the Bible tab also reads: a
 | `ChapterRow.kt` | the open chapter as rows and the verse actions |
 | `Shelf.kt` | the shelf scan: every `.spb` in the Bible folder, with its title and abbreviation |
 | `ChapterStatus.kt` | each chapter's state in the picker, and the next missing verse in reading order |
-| `MissingVerse.kt` | verses this Bible lacks, by verse code, each book judged against the numbering it fits best |
+| `MissingVerse.kt` | verses this Bible lacks, by printed number, each book judged against the numbering it fits best; a verse missing at a chapter's end whose KJV code a row holds is not missing |
 | `Numbering.kt` | the numberings a book is judged against (KJV, Synodal, Septuagint, Hebrew, Vulgate…), their tables in `src/main/resources/versification/` |
 | `WordDiff.kt` | the word diff the editor and the history show |
 | `ui/` | the window: header, chapter picker, chapter, verse rows, history panel, missing-verses dialog |
@@ -69,8 +69,7 @@ Fonts, clock and locale are pinned; verse text is drawn in the pinned sans face 
 ships with the fixtures. The one state not shot is a verse's hover buttons — `captureTo` clears
 hover; the UI suites cover them.
 
-They exist although the editor is dev mode only: the person running the work asked for them,
-against the root rule that dev-mode features are not shot.
+The editor is production: Tools → Bible Editor, and the Bible tab's "Fix now" opens it.
 
 ## Gates
 

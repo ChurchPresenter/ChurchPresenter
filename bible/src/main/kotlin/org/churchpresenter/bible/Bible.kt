@@ -554,8 +554,8 @@ class Bible {
     /** Every row carrying the code [codeId] exactly, in reading order. */
     internal fun rowsWithCode(codeId: String): List<BibleVerse> = codeIndex[codeId].orEmpty()
 
-    /** Where [row] sits in the module's reading order; rows of another Bible sort last. */
-    internal fun readingPosition(row: BibleVerse): Int = rowOrder[row] ?: Int.MAX_VALUE
+    /** Where [row], one of this module's rows, sits in its reading order. */
+    internal fun readingPosition(row: BibleVerse): Int = rowOrder.getValue(row)
 
     /**
      * Returns the raw list of [BibleVerse] objects for the given book+chapter.

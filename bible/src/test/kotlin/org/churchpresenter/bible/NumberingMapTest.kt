@@ -205,6 +205,47 @@ class NumberingMapTest {
         assertTrue(acts.any { it.targets == listOf(VersePlace(44, 19, 40), VersePlace(44, 19, 41)) })
     }
 
+    /** A rule giving [verse] of Genesis 1 when every one of [tests] holds. */
+    private fun rule(verse: Int, vararg tests: String) =
+        NumberingRule(tests.map { assertNotNull(NumberingMap.parseTest(it)) }, listOf(VersePlace(1, 1, verse)))
+
+    @Test
+    fun `a rule's tests are read against the module's own chapters`() {
+        fun row(verse: Int, text: String) = BibleVerse(code(1, 1, verse), 1, 1, verse, text)
+        val chapters = mapOf(chapterKey(1, 1) to listOf(row(1, "one two three"), row(2, "four"), row(3, "")))
+        val rules = mapOf(
+            VersePlace(1, 1, 1) to listOf(rule(6, "1.1:1<1.1:2"), rule(5, "1.1:1>1.1:2")),
+            VersePlace(1, 1, 2) to listOf(rule(6, "1.1:1<1.1:2")),
+            VersePlace(1, 1, 3) to listOf(rule(7, "1.1:3=NotExist", "1.1:3=Last")),
+            VersePlace(1, 2, 1) to listOf(rule(8, "1.2:9=Last")),
+        )
+
+        val codes = numberedCodes(chapters, rules).entries.associate { it.key.verseNumber to it.value }
+
+        assertEquals(mapOf(1 to listOf(code(1, 1, 5)), 3 to listOf(code(1, 1, 7))), codes)
+    }
+
+    @Test
+    fun `a map line with a place it cannot read is left out`() {
+        assertTrue(NumberingMap.parse("44 19:40 | 44.19:40=Last | 19:x").isEmpty())
+        assertTrue(NumberingMap.parse("44 x:40 | 44.19:40=Last | 19:40").isEmpty())
+        assertTrue(NumberingMap.parse("44 19:40 | 44.19:40=Last").isEmpty())
+    }
+
+    @Test
+    fun `a Bible holds a code whole, by a piece, or not at all`() {
+        val pieces = load(
+            "pieces",
+            """
+            B047C010V004 | 47 | 10 | 4 | four
+            B047C010V0050 | 47 | 10 | 5 | rest
+            """,
+        )
+        assertTrue(pieces.holdsCode(47, 10, 4))
+        assertTrue(pieces.holdsCode(47, 10, 5), "by its piece")
+        assertFalse(pieces.holdsCode(47, 10, 6))
+    }
+
     @Test
     fun `an empty module has nothing to renumber`() {
         assertTrue(numberedCodes(emptyMap()).isEmpty())
