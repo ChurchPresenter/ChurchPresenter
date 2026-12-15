@@ -122,9 +122,12 @@ class UiMonkey : MainDesktopComposeHarness() {
     private fun ComposeUiTest.key(random: Random): String {
         val key = KEYS[random.nextInt(KEYS.size)]
         if (key in ACTIVATING_KEYS) {
-            val focused = onAllNodes(isFocused()).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()
-            val name = focused?.let(::nameOf)
-            if (name != null && isOffLimits(name)) return "key $key on \"$name\" -- skipped, off limits"
+            // Each root keeps its own focus: with a menu open, the button that opened it is focused in
+            // the window and an item in the menu's popup, and the key goes to the popup. Any of them
+            // being off limits skips the key; the last -- the root on top -- names it.
+            val focused = onAllNodes(isFocused()).fetchSemanticsNodes(atLeastOneRootRequired = false).map(::nameOf)
+            focused.firstOrNull(::isOffLimits)?.let { return "key $key on \"$it\" -- skipped, off limits" }
+            val name = focused.lastOrNull()
             if (name != null) {
                 return attempt("key $key on \"$name\"") { onAllNodes(isRoot())[0].performKeyInput { pressKey(key) } }
             }
@@ -171,6 +174,7 @@ class UiMonkey : MainDesktopComposeHarness() {
             // What quits, or opens a native file chooser.
             "quit", "exit", "open", "save", "browse", "choose", "select file", "import", "export",
             "select folder", "select image", "select video", "upload", "add files",
+            "add audio", "replace audio", "add tracks", "locate file",
             // What reaches the network.
             "update", "download", "contact", "send", "report", "share", "website", "connect",
             "sign in", "log in", "planning center",
