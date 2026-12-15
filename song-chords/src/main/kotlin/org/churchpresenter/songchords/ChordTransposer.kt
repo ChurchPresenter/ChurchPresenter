@@ -99,10 +99,11 @@ object ChordTransposer {
 
     /**
      * A whole line of `[key: value]`. The key stops at the first colon, so the value may hold as
-     * many more as a Windows path needs; it may not hold a bracket, which is what keeps the line
-     * distinguishable from a lyric with a chord in it.
+     * many more as a Windows path needs. The value may hold brackets — a camera is named
+     * `OBS Virtual Camera [UID: …]` on macOS; what keeps a lyric with a chord in it from reading as a
+     * directive is the key, which [backgroundDirectiveOf] checks against [BACKGROUND_KEY].
      */
-    private val DIRECTIVE_LINE = Regex("^\\[([^:\\[\\]]+):([^\\[\\]]*)]$")
+    private val DIRECTIVE_LINE = Regex("^\\[([^:\\[\\]]+):(.*)]$")
 
     /**
      * The keys a background directive may carry -- `background`, `background-color`,
