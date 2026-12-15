@@ -19,7 +19,7 @@ class DamagedRowsUiTest {
 
     @Test
     fun `a damaged row shows its id, its words, and what the verse reads now`() = open {
-        assertTrue(isShowing("Damaged row · id B040C017V0110", substring = true))
+        assertTrue(isShowing("Damaged row · id B040C017V11", substring = true))
         assertTrue(isShowing(DAMAGED_11))
         assertTrue(isShowing(DAMAGED_12))
         assertTrue(isShowing("Verse 12 already reads:", ignoreCase = true))
@@ -80,7 +80,7 @@ class DamagedRowsUiTest {
         rst = EditorFixture.rstDamaged(), openMatthew17 = false,
     ) { _, _ ->
         press("Next issue")
-        assertTrue(isShowing("Damaged row · id B040C017V0110", substring = true))
+        assertTrue(isShowing("Damaged row · id B040C017V11", substring = true))
         assertFalse(isShowing("Missing verses"))
         press("Next issue")
         press("Previous issue")

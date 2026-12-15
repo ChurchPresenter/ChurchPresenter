@@ -32,8 +32,12 @@ data class ChapterResult(val previewIds: List<String>, val verses: List<String>)
 internal val PARENTHESISED_ASIDE = Regex("\\([^)]*\\)")
 
 private val SPB_CODE_REGEX = Regex("^B(\\d{3})C(\\d{3})V(\\d{3})$")
+
+// A verse code may carry a fourth verse digit: SoftProjector's matched Bibles mark a piece of a verse
+// that way (`V0050` is the part of verse 5 another translation puts elsewhere). See CodePassage.kt.
 private val SPB_VERSE_LINE_REGEX =
-    Regex("^(B(\\d{3})C(\\d{3})V(\\d{3}))\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s+(.*)")
+    Regex("^(B(\\d{3})C(\\d{3})V(\\d{3}\\d?))\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s+(.*)")
+private val VERSE_CODE_REGEX = Regex("B(\\d{3})C(\\d{3})V(\\d{3})\\d?")
 internal val SPB_BOOK_HEADER_REGEX = Regex("^(\\d+)\\s+(.+?)\\s+(\\d+)$")
 
 /**
@@ -93,8 +97,12 @@ class Bible {
     // Maps code (BXXXCXXXVXXX) book/chapter to display book/chapter for cross-referencing
     private val codeToDisplayMap = HashMap<Long, Long>()
 
-    // Index: full internal code id (BXXXCXXXVXXX) -> the verse, for exact cross-Bible lookups
-    private val codeIndex = HashMap<String, BibleVerse>()
+    // Index: full internal code id (BXXXCXXXVXXX) -> every row carrying it, in reading order, for
+    // exact cross-Bible lookups. A module may give one code to two printed verses.
+    private val codeIndex = HashMap<String, MutableList<BibleVerse>>()
+
+    // Where each row sits in reading order, so a passage gathered from several codes reads in order.
+    private val rowOrder = java.util.IdentityHashMap<BibleVerse, Int>()
 
     /**
      * Why the last load failed, or null when it succeeded — see [BibleLoadError].
@@ -386,13 +394,15 @@ class Bible {
     private fun buildChapterIndex() {
         chapterIndex.clear()
         codeIndex.clear()
+        rowOrder.clear()
         // Group verses by (book, chapter) preserving their parsed order
         val grouped = LinkedHashMap<Long, MutableList<BibleVerse>>()
-        for (verse in operatorBible) {
+        for ((position, verse) in operatorBible.withIndex()) {
             grouped.getOrPut(chapterKey(verse.book, verse.chapter)) { mutableListOf() }.add(verse)
             // Index by the internal code id so a code reference resolves to this Bible's
             // own display numbering exactly, regardless of the code→display chapter map.
-            codeIndex[verse.verseId] = verse
+            codeIndex.getOrPut(verse.verseId) { mutableListOf() }.add(verse)
+            rowOrder[verse] = position
         }
         chapterIndex.putAll(grouped)
     }
@@ -511,20 +521,31 @@ class Bible {
     }
 
     /**
-     * Returns the number of distinct verses for a given book+chapter.
-     * O(1) via chapterIndex — safe to call from any thread.
+     * The last verse number the chapter prints, which is how far a list of its verses runs. Not the
+     * number of rows: a verse can be stored as several rows (see [getCodeIds]).
      */
     fun getVerseCountForChapter(book: Int, chapter: Int): Int =
-        chapterIndex[chapterKey(book, chapter)]?.size ?: 0
+        chapterIndex[chapterKey(book, chapter)]?.maxOfOrNull { it.verseNumber } ?: 0
 
-    // Get verse details for presenter screen
+    /**
+     * The book name, text and first code of the verse printed as [book] [chapter]:[verseNumber]; null
+     * when there is none. A verse stored as several rows reads as all of them, as [getChapter] shows it.
+     */
     fun getVerseDetails(book: Int, chapter: Int, verseNumber: Int): Triple<String, String, String>? {
-        // O(1) lookup via chapterIndex, then find specific verse number
-        val bibleVerse = chapterIndex[chapterKey(book, chapter)]
-            ?.firstOrNull { it.verseNumber == verseNumber } ?: return null
+        val rows = rowsPrintedAs(book, chapter, verseNumber).ifEmpty { return null }
         val bookName = books.firstOrNull { it.bookId == book.toString() }?.shownName ?: "Book $book"
-        return Triple(bookName, bibleVerse.verseText, bibleVerse.verseId)
+        return Triple(bookName, joinedText(rows), rows.first().verseId)
     }
+
+    /** The rows printed as [book] [chapter]:[verseNumber], in reading order. */
+    internal fun rowsPrintedAs(book: Int, chapter: Int, verseNumber: Int): List<BibleVerse> =
+        chapterIndex[chapterKey(book, chapter)]?.filter { it.verseNumber == verseNumber }.orEmpty()
+
+    /** Every row carrying the code [codeId] exactly, in reading order. */
+    internal fun rowsWithCode(codeId: String): List<BibleVerse> = codeIndex[codeId].orEmpty()
+
+    /** Where [row] sits in the module's reading order; rows of another Bible sort last. */
+    internal fun readingPosition(row: BibleVerse): Int = rowOrder[row] ?: Int.MAX_VALUE
 
     /**
      * Returns the raw list of [BibleVerse] objects for the given book+chapter.
@@ -575,11 +596,13 @@ class Bible {
     }
 
     /**
-     * Extracts the internal code book/chapter/verse from a verseId like "B019C023V001".
+     * Extracts the internal code book/chapter/verse from a verseId like "B019C023V001", or from a
+     * piece code like "B047C010V0050" (the verse it is a piece of).
      * Returns (book, chapter, verse) or null if the format doesn't match.
      */
     fun parseVerseCode(verseId: String): Triple<Int, Int, Int>? {
-        val m = Regex("B(\\d{3})C(\\d{3})V(\\d{3})").matchEntire(verseId) ?: return null
+        // A piece code (`V0050`) reads as the verse it is a piece of.
+        val m = VERSE_CODE_REGEX.matchEntire(verseId) ?: return null
         return Triple(m.groupValues[1].toInt(), m.groupValues[2].toInt(), m.groupValues[REGEX_GROUP_THIRD].toInt())
     }
 
@@ -609,7 +632,7 @@ class Bible {
         // (e.g. Synodal Psalm 135 vs KJV 136) always shows its native reference — never the
         // incoming code number.
         val codeId = "B%03dC%03dV%03d".format(codeBook, codeChapter, codeVerse)
-        codeIndex[codeId]?.let { bv ->
+        codeIndex[codeId]?.firstOrNull()?.let { bv ->
             val bookName = books.firstOrNull { it.bookId == bv.book.toString() }?.shownName ?: "Book ${bv.book}"
             return CodeLookupResult(bookName, bv.verseText, bv.verseId, bv.chapter, bv.verseNumber)
         }

@@ -1,5 +1,7 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bible.getCodeIds
 import org.churchpresenter.core.models.bible.SelectedVerse
 
 /**
@@ -22,35 +24,41 @@ internal suspend fun BibleViewModel.versesOnAirInStackOrder(onAir: List<Selected
     val anchor = onAir.firstOrNull() ?: return emptyList()
     val codes = codesOnAir(anchor)
     if (codes.isEmpty()) return emptyList()
-    val numbers = parseVerseNumbers(anchor.verseRange).ifEmpty { listOf(anchor.verseNumber) }
-    val range = if (numbers.size > 1) formatVerseRange(numbers) else ""
     val passage = _loadedTranslations.value.mapIndexedNotNull { place, translation ->
-        val found = codes.mapNotNull { (book, chapter, verse) ->
-            translation.bible.getVerseDetailsByCode(book, chapter, verse)
-        }
-        val first = found.firstOrNull() ?: return@mapIndexedNotNull null
-        SelectedVerse(
-            translationFileName = translation.fileName,
-            bibleAbbreviation = translation.bible.getBibleAbbreviation(),
-            bibleName = translation.bible.getBibleTitle(),
-            bookName = first.bookName,
-            chapter = first.displayChapter,
-            verseNumber = first.displayVerse,
-            verseText = found.joinToString(" ") { it.verseText },
-            verseRange = range,
-            // The first Bible carries its own id for the book, the others the shared code, as when picked
-            bookId = if (place == 0) translation.bible.getBookIdByName(first.bookName) ?: codes.first().first
-            else codes.first().first,
-        )
+        val verse = parallelVerse(translation, codes) ?: return@mapIndexedNotNull null
+        // The first Bible carries its own id for the book, the others the shared code, as when picked
+        if (place == 0) verse.copy(bookId = translation.bible.getBookIdByName(verse.bookName) ?: verse.bookId)
+        else verse
     }
     return passage.versePage(pageOnAir(passage, anchor), splitLongVersesEnabled, longVerseWordCount)
 }
 
-/** The code reference of each verse [anchor] shows, read in the Bible it came from; none when that Bible has left. */
-private fun BibleViewModel.codesOnAir(anchor: SelectedVerse): List<Triple<Int, Int, Int>> {
+/**
+ * The codes of every verse [anchor] shows, read in the Bible it came from; none when that Bible has
+ * left. A range that runs into the next chapter (`18-13:1` under chapter 12) is read in both.
+ */
+private fun BibleViewModel.codesOnAir(anchor: SelectedVerse): List<String> {
     val source = _loadedTranslations.value.firstOrNull { it.fileName == anchor.translationFileName }?.bible
-    val numbers = parseVerseNumbers(anchor.verseRange).ifEmpty { listOf(anchor.verseNumber) }
-    return numbers.mapNotNull { source?.getCodeReference(anchor.bookId, anchor.chapter, it) }
+        ?: return emptyList()
+    return versesOnAir(source, anchor).flatMap { (chapter, verse) ->
+        source.getCodeIds(anchor.bookId, chapter, verse)
+    }
+}
+
+/** A range that runs into a later chapter: `18-13:1` is verse 18 through chapter 13 verse 1. */
+private val INTO_LATER_CHAPTER = Regex("""(\d+)-(\d+):(\d+)""")
+
+/** The (chapter, verse) places [anchor] shows in [source]: its range, or its one verse. */
+private fun BibleViewModel.versesOnAir(source: Bible, anchor: SelectedVerse): List<Pair<Int, Int>> {
+    val later = INTO_LATER_CHAPTER.matchEntire(anchor.verseRange)
+        ?: return parseVerseNumbers(anchor.verseRange).ifEmpty { listOf(anchor.verseNumber) }
+            .map { anchor.chapter to it }
+    val (start, endChapter, endVerse) = later.groupValues.drop(1).map(String::toInt)
+    return (anchor.chapter..endChapter).flatMap { chapter ->
+        val from = if (chapter == anchor.chapter) start else 1
+        val to = if (chapter == endChapter) endVerse else source.getVerseCountForChapter(anchor.bookId, chapter)
+        (from..to).map { chapter to it }
+    }
 }
 
 /**

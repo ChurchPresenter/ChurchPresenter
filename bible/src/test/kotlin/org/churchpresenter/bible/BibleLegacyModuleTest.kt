@@ -318,16 +318,11 @@ class BibleLegacyModuleTest {
     }
 
     /**
-     * Documents a KNOWN GAP: `getVerseCountForChapter` counts stored rows, while `getChapter` merges
-     * rows sharing a display number — so a chapter holding a split verse reports one more verse than
-     * the list actually shows.
-     *
-     * The count is what callers use to bound a verse range, so the last number it offers has no row
-     * to select in such a chapter. Only reachable in modules that split a verse across two rows. The
-     * fix is to count distinct display numbers; this expectation then becomes the two the list shows.
+     * `getChapter` merges rows sharing a display number, and the count callers bound a verse range
+     * with has to agree with it: a verse stored as two rows is still one verse.
      */
     @Test
-    fun `a chapter with a split verse is counted a verse longer than it reads -- known gap`() {
+    fun `a chapter with a verse stored as two rows counts the verses it shows`() {
         val b = bible(
             """
             ##Title: Split Verse
@@ -340,7 +335,7 @@ class BibleLegacyModuleTest {
         )
 
         assertEquals(2, b.getChapter(19, 23).verses.size, "what the operator sees")
-        assertEquals(3, b.getVerseCountForChapter(19, 23), "current behaviour: the stored row count, not the shown one")
+        assertEquals(2, b.getVerseCountForChapter(19, 23), "the verses shown, not the rows stored")
     }
 
     // ── Reading just the book list ──────────────────────────────────────────────

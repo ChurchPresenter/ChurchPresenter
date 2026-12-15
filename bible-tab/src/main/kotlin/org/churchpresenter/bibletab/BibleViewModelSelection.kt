@@ -25,54 +25,15 @@ internal fun BibleViewModel.selectedVersesUnsplit(): List<SelectedVerse> {
     }
 }
 
-/** Ctrl/Shift-selected verses, joined into one primary entry plus one per parallel translation. */
+/**
+ * Ctrl/Shift-selected verses, joined into one primary entry plus one per parallel translation, each
+ * parallel one in its own chapter and range.
+ */
 private fun BibleViewModel.multiVerseSelection(bookId: Int): List<SelectedVerse> {
-    val verseList = mutableListOf<SelectedVerse>()
     val sortedIndices = _selectedVerseIndices.sorted()
-    val parallelTexts = _loadedBibles.value.drop(1).map { mutableListOf<String>() }
-    val verseNumbers = mutableListOf<Int>()
-    val parallelBookNames = MutableList(parallelTexts.size) { "" }
-    val parallelBookIds = MutableList(parallelTexts.size) { bookId }
-
-    for (idx in sortedIndices) {
-        val vNum = _verses.value.getOrNull(idx)?.let(::verseNumberOf) ?: continue
-        verseNumbers.add(vNum)
-
-        val codeRef = _primaryBible.value?.getCodeReference(bookId, _selectedChapter.value, vNum)
-        val sB = codeRef?.first ?: bookId
-        val sCh = codeRef?.second ?: _selectedChapter.value
-        val sV = codeRef?.third ?: vNum
-        _loadedBibles.value.drop(1).forEachIndexed { bibleIndex, bible ->
-            bible.takeIf { it.getVerseCount() > 0 }
-                ?.getVerseDetailsByCode(sB, sCh, sV)?.let { result ->
-                    if (parallelBookNames[bibleIndex].isEmpty()) {
-                        parallelBookNames[bibleIndex] = result.bookName
-                        parallelBookIds[bibleIndex] = sB
-                    }
-                    parallelTexts[bibleIndex].add(result.verseText)
-                }
-        }
-    }
-
-    val rangeStr = formatVerseRange(verseNumbers)
-
-    primaryPassage(sortedIndices, bookId)?.let(verseList::add)
-    parallelTexts.forEachIndexed { index, texts ->
-        if (texts.isNotEmpty()) verseList.add(
-            SelectedVerse(
-                translationFileName = _loadedTranslations.value[index + 1].fileName,
-                bibleAbbreviation = _loadedBibles.value[index + 1].getBibleAbbreviation(),
-                bibleName = _loadedBibles.value[index + 1].getBibleTitle(),
-                bookName = parallelBookNames[index],
-                chapter = _selectedChapter.value,
-                verseNumber = verseNumbers.first(),
-                verseText = texts.joinToString(" "),
-                verseRange = rangeStr,
-                bookId = parallelBookIds[index]
-            )
-        )
-    }
-    return verseList
+    val verseNumbers = sortedIndices.mapNotNull { idx -> _verses.value.getOrNull(idx)?.let(::verseNumberOf) }
+    val codes = codeIdsOf(_primaryBible.value, bookId, _selectedChapter.value, verseNumbers)
+    return listOfNotNull(primaryPassage(sortedIndices, bookId)) + parallelVerses(codes)
 }
 
 /** The primary translation's verses at [indices] joined into one passage; null when none has any text. */
@@ -124,27 +85,7 @@ private fun BibleViewModel.singleVerseSelection(bookId: Int): List<SelectedVerse
         )
     }
 
-    val codeRef = _primaryBible.value?.getCodeReference(bookId, _selectedChapter.value, verseNumber)
-    val secBook = codeRef?.first ?: bookId
-    val secChapter = codeRef?.second ?: _selectedChapter.value
-    val secVerse = codeRef?.third ?: verseNumber
-    _loadedTranslations.value.drop(1).forEach { loadedTranslation ->
-        val bible = loadedTranslation.bible
-        bible.takeIf { it.getVerseCount() > 0 }
-            ?.getVerseDetailsByCode(secBook, secChapter, secVerse)?.let { result ->
-            verseList.add(SelectedVerse(
-                translationFileName = loadedTranslation.fileName,
-                bibleAbbreviation = bible.getBibleAbbreviation(),
-                bibleName = bible.getBibleTitle(),
-                bookName = result.bookName,
-                chapter = result.displayChapter,
-                verseNumber = result.displayVerse,
-                verseText = result.verseText,
-                bookId = secBook
-            ))
-        }
-    }
-
+    verseList += parallelVerses(codeIdsOf(_primaryBible.value, bookId, _selectedChapter.value, listOf(verseNumber)))
     return verseList
 }
 
@@ -219,24 +160,8 @@ internal fun BibleViewModel.buildNextVerseList(
             )
         )
     }
-    val codeRef = _primaryBible.value?.getCodeReference(bookId, chapter, verseNumber)
-    val secBook = codeRef?.first ?: bookId
-    val secChapter = codeRef?.second ?: chapter
-    val secVerse = codeRef?.third ?: verseNumber
-    _loadedTranslations.value.drop(1).forEach { loadedTranslation ->
-        val bible = loadedTranslation.bible
-        bible.takeIf { it.getVerseCount() > 0 }
-            ?.getVerseDetailsByCode(secBook, secChapter, secVerse)?.let { result ->
-        verseList.add(SelectedVerse(
-                translationFileName = loadedTranslation.fileName,
-                bibleAbbreviation = bible.getBibleAbbreviation(),
-                bibleName = bible.getBibleTitle(),
-                bookName = result.bookName,
-                chapter = result.displayChapter,
-                verseNumber = result.displayVerse,
-                verseText = result.verseText
-            ))
-        }
-    }
+    // The look-ahead never carried a book id for the other translations; it still does not.
+    verseList += parallelVerses(codeIdsOf(_primaryBible.value, bookId, chapter, listOf(verseNumber)))
+        .map { it.copy(bookId = 0) }
     return verseList
 }

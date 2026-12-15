@@ -101,7 +101,8 @@ class SpbRowCheckTest {
     }
 
     @Test
-    fun `the row with the stray digit is the one missing from the loaded module`() {
+    fun `a row with a piece code loads as its verse`() {
+        // `V0050` is how SoftProjector's matched Bibles mark a piece of verse 5; see CodePassage.kt.
         val broken = SpbFixture.buildContent(
             title = "T",
             books = listOf(SpbFixture.Book(47, "2 Corinthians", 13)),
@@ -109,7 +110,6 @@ class SpbRowCheckTest {
         ) + "B047C010V0050\t47\t10\t5\tFive\n"
         val bible = SpbFixture.loadedBible(dir, broken)
 
-        assertEquals(listOf("4. Four"), bible.getChapter(47, 10).verses)
-        assertEquals(1, bible.rowReport.total)
+        assertEquals(listOf("4. Four", "5. Five"), bible.getChapter(47, 10).verses)
     }
 }
