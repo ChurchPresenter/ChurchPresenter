@@ -125,6 +125,23 @@ class ChordTransposerTest {
     }
 
     @Test
+    fun `a camera name holding brackets is still one directive`() {
+        assertEquals(
+            "background-camera-device-name" to "OBS Virtual Camera [UID: 7626645E-4425-469E-9D8B-97E0FA59AC75]",
+            ChordTransposer.backgroundDirectiveOf(
+                "[background-camera-device-name: OBS Virtual Camera [UID: 7626645E-4425-469E-9D8B-97E0FA59AC75]]",
+            ),
+        )
+    }
+
+    @Test
+    fun `a chord line with brackets is not a background directive`() {
+        for (line in listOf("[G] [C: x] [D]", "[Am]grace [F]", "[Verse 1: [x]]")) {
+            assertNull(ChordTransposer.backgroundDirectiveOf(line), "should not be a directive: \"$line\"")
+        }
+    }
+
+    @Test
     fun `a line that is not a background key is left as it was`() {
         for (line in listOf("[Verse 1]", "[Chorus: loud]", "[G]he said: hello", "background: color", "[]")) {
             assertNull(ChordTransposer.backgroundDirectiveOf(line), "should not be a directive: \"$line\"")
