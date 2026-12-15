@@ -107,6 +107,21 @@ class BibleViewModelOnAirTest {
     }
 
     @Test
+    fun `a page that matches nothing on air any more goes back to the first`() = bibleTab(
+        content = longTest,
+        secondContent = longSecond,
+        settings = {
+            it.withBibleEverywhere(it.bibleSettings.copy(splitLongVerses = true, longVerseWordCount = 10))
+        },
+    ) { vm, _ ->
+        val pages = versePageCount(long1, 10)
+
+        val read = vm.read(listOf(verse(SECOND_MODULE, "words that are on no page")))
+
+        assertEquals(splitIntoPages(long1, pages)[0], read.first().verseText)
+    }
+
+    @Test
     fun `with no splitting a long verse is read out whole`() =
         bibleTab(content = longTest, secondContent = longSecond) { vm, _ ->
             val read = vm.read(listOf(verse(SECOND_MODULE, long2)))

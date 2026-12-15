@@ -24,12 +24,7 @@ internal suspend fun BibleViewModel.versesOnAirInStackOrder(onAir: List<Selected
     val anchor = onAir.firstOrNull() ?: return emptyList()
     val codes = codesOnAir(anchor)
     if (codes.isEmpty()) return emptyList()
-    val passage = _loadedTranslations.value.mapIndexedNotNull { place, translation ->
-        val verse = parallelVerse(translation, codes) ?: return@mapIndexedNotNull null
-        // The first Bible carries its own id for the book, the others the shared code, as when picked
-        if (place == 0) verse.copy(bookId = translation.bible.getBookIdByName(verse.bookName) ?: verse.bookId)
-        else verse
-    }
+    val passage = _loadedTranslations.value.mapNotNull { parallelVerse(it, codes) }
     return passage.versePage(pageOnAir(passage, anchor), splitLongVersesEnabled, longVerseWordCount)
 }
 

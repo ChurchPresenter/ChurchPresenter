@@ -164,6 +164,22 @@ class BibleSplitVerseTest {
     }
 
     @Test
+    fun `a translation without the verse on air drops out of it`() {
+        val vm = viewModel("ua.spb", "en.spb")
+        val onAir = listOf(
+            SelectedVerse(translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 17,
+                verseText = "UA-12:17", bookId = 66),
+        )
+        File(dir, "en.spb").writeText("##Title: Test EN\n66 Revelation 13\n-----\nB066C013V001\t66\t13\t1\tEN-13:1\n")
+        val only = viewModel("ua.spb", "en.spb")
+
+        fun read(model: BibleViewModel) = runBlocking { model.versesOnAirInStackOrder(onAir) }.map { it.verseText }
+
+        assertEquals(listOf("UA-12:17", "EN-12:17"), read(vm))
+        assertEquals(listOf("UA-12:17"), read(only))
+    }
+
+    @Test
     fun `a passage on air that runs into the next chapter is read again whole`() {
         val vm = viewModel("en.spb", "ua.spb")
         val onAir = listOf(

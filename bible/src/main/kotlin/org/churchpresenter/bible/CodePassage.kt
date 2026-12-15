@@ -21,6 +21,7 @@ private val PIECE_CODE = Regex("(B\\d{3}C\\d{3}V\\d{3})\\d")
 /**
  * One translation's text for a set of codes, with the reference it prints for them.
  *
+ * @property book the book's number, which every module shares.
  * @property bookName the book's name in this translation.
  * @property verseText the text of every row found, once each, joined in reading order.
  * @property displayChapter the chapter this translation prints for the first row found.
@@ -29,6 +30,7 @@ private val PIECE_CODE = Regex("(B\\d{3}C\\d{3}V\\d{3})\\d")
  *   verse: `40-41`, `3,5`, or `42-21:1` when it runs into the next chapter. Empty for one verse.
  */
 data class CodePassage(
+    val book: Int,
     val bookName: String,
     val verseText: String,
     val displayChapter: Int,
@@ -62,6 +64,7 @@ fun Bible.getPassageByCodeIds(codeIds: List<String>): CodePassage? {
     val rows = codeIds.flatMap(::rowsForCode).distinctBy(::readingPosition).sortedBy(::readingPosition)
     val first = rows.firstOrNull() ?: return null
     return CodePassage(
+        book = first.book,
         bookName = getBookName(first.book) ?: "Book ${first.book}",
         verseText = joinedText(rows),
         displayChapter = first.chapter,

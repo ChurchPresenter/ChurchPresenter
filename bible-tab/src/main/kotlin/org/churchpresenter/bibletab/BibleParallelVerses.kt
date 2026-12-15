@@ -20,8 +20,7 @@ internal fun codeIdsOf(source: Bible?, bookId: Int, chapter: Int, verseNumbers: 
  * [translation]'s own passage for [codeIds], the codes of what is selected in another translation:
  * its text, chapter, first verse and range in its own numbering. Null when it holds none of them.
  *
- * [SelectedVerse.bookId] is the shared code's book, as it always was for a translation other than
- * the first.
+ * [SelectedVerse.bookId] is the book's number, which every module shares.
  */
 internal fun parallelVerse(translation: BibleViewModel.LoadedTranslation, codeIds: List<String>): SelectedVerse? {
     val bible = translation.bible
@@ -36,7 +35,7 @@ internal fun parallelVerse(translation: BibleViewModel.LoadedTranslation, codeId
         verseNumber = passage.displayVerse,
         verseText = passage.verseText,
         verseRange = passage.verseRange,
-        bookId = codeIds.firstOrNull()?.let(bible::parseVerseCode)?.first ?: 0,
+        bookId = passage.book,
     )
 }
 
