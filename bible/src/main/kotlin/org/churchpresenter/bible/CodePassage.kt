@@ -39,9 +39,16 @@ data class CodePassage(
 /**
  * The codes of the verse this Bible prints as [book] [chapter]:[verseNumber], in reading order: one,
  * or one per row where the verse is stored as several. Empty when the verse is not in the module.
+ *
+ * A code this Bible keeps no pieces of means the whole verse, so its pieces' codes follow it: another
+ * Bible that cuts the verse (`V005`, `V0050`) then shows all of it. A code this Bible does keep pieces
+ * of means only the part it holds.
  */
 fun Bible.getCodeIds(book: Int, chapter: Int, verseNumber: Int): List<String> =
-    rowsPrintedAs(book, chapter, verseNumber).map { it.verseId }.distinct()
+    rowsPrintedAs(book, chapter, verseNumber).flatMap(::codesOf).distinct().flatMap { code ->
+        val pieces = if (PIECE_CODE.matches(code)) emptyList() else PIECE_DIGITS.map { "$code$it" }
+        if (pieces.any { rowsWithCode(it).isNotEmpty() }) listOf(code) else listOf(code) + pieces
+    }
 
 /**
  * This Bible's passage for [codeIds], the codes of a verse or verses in another translation.
@@ -68,6 +75,9 @@ private fun Bible.rowsForCode(codeId: String): List<BibleVerse> =
     rowsWithCode(codeId)
         .ifEmpty { PIECE_CODE.matchEntire(codeId)?.let { rowsWithCode(it.groupValues[1]) }.orEmpty() }
         .ifEmpty { rowsByNumbers(codeId) }
+
+/** The fourth verse digits a piece code can end in. */
+private val PIECE_DIGITS = '0'..'9'
 
 /** The rows of the verse [codeId]'s numbers name here, as [Bible.getVerseDetailsByCode] finds it. */
 private fun Bible.rowsByNumbers(codeId: String): List<BibleVerse> {

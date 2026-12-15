@@ -150,6 +150,14 @@ class CodePassageTest {
     }
 
     @Test
+    fun `a whole verse brings every piece of it the other translation keeps`() {
+        val five = ukrainian.passageFor(plain, 47, 10, 5)
+
+        assertEquals("UA-4b UA-5", five.verseText, "the end of Ukrainian 10:4 and 10:5")
+        assertEquals("4-5", five.verseRange)
+    }
+
+    @Test
     fun `a verse reached by two codes is shown once`() {
         val codes = ukrainian.getCodeIds(47, 10, 4) + ukrainian.getCodeIds(47, 10, 5)
         val passage = assertNotNull(plain.getPassageByCodeIds(codes))

@@ -104,6 +104,10 @@ class Bible {
     // Where each row sits in reading order, so a passage gathered from several codes reads in order.
     private val rowOrder = java.util.IdentityHashMap<BibleVerse, Int>()
 
+    // The KJV codes a row holds where the module is numbered in another tradition and carries no
+    // codes of its own to say so; see NumberingMap.kt. A row not in here holds its own code.
+    private var numbered: Map<BibleVerse, List<String>> = emptyMap()
+
     /**
      * Why the last load failed, or null when it succeeded — see [BibleLoadError].
      *
@@ -399,13 +403,19 @@ class Bible {
         val grouped = LinkedHashMap<Long, MutableList<BibleVerse>>()
         for ((position, verse) in operatorBible.withIndex()) {
             grouped.getOrPut(chapterKey(verse.book, verse.chapter)) { mutableListOf() }.add(verse)
-            // Index by the internal code id so a code reference resolves to this Bible's
-            // own display numbering exactly, regardless of the code→display chapter map.
-            codeIndex.getOrPut(verse.verseId) { mutableListOf() }.add(verse)
             rowOrder[verse] = position
         }
         chapterIndex.putAll(grouped)
+        numbered = numberedCodes(chapterIndex)
+        // Index by code so a code reference resolves to this Bible's own display numbering exactly,
+        // regardless of the code→display chapter map.
+        for (verse in operatorBible) {
+            codesOf(verse).forEach { code -> codeIndex.getOrPut(code) { mutableListOf() }.add(verse) }
+        }
     }
+
+    /** The codes [row] holds: its own, or the KJV verses it holds in another numbering (see [numbered]). */
+    internal fun codesOf(row: BibleVerse): List<String> = numbered[row] ?: listOf(row.verseId)
 
     /** The module's books in header order, or empty when nothing has been loaded yet. */
     fun getBooks(): List<String> = books.map { it.shownName }
@@ -613,7 +623,7 @@ class Bible {
     fun getCodeReference(book: Int, chapter: Int, verseNumber: Int): Triple<Int, Int, Int>? {
         val verse = chapterIndex[chapterKey(book, chapter)]
             ?.firstOrNull { it.verseNumber == verseNumber } ?: return null
-        return parseVerseCode(verse.verseId)
+        return parseVerseCode(codesOf(verse).first())
     }
 
     /**
