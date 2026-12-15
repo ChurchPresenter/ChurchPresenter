@@ -431,8 +431,8 @@ class BibleTabScreenshotTest {
 
     // -- A translation with verse rows whose id cannot be read -------------------
 
-    /** The Bible fixture plus Genesis 1:4 written with a stray zero in its id (`V0040`). */
-    private val damagedContent = bibleFixture.trimEnd() + "\nB001C001V0040\t1\t1\t4\tAnd God saw the light.\n"
+    /** The Bible fixture plus Genesis 1:4 written with an id a digit short (`V04`). */
+    private val damagedContent = bibleFixture.trimEnd() + "\nB001C001V04\t1\t1\t4\tAnd God saw the light.\n"
 
     /** The warning above the tab: it names the file and how many verses are missing. */
     @Test
