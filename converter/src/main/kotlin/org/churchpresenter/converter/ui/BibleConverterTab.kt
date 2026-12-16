@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Preview
@@ -32,8 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.bibleformats.SpbVersePatcher
-import org.churchpresenter.bibleformats.malformedSpbIdCount
 import org.churchpresenter.bibleformats.XmlToSpbConverter
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -53,15 +50,11 @@ fun BibleConverterTab(
     val pickers = LocalConverterPickers.current
     val scope = rememberCoroutineScope()
     val model = remember { ConversionViewModel(scope, BibleXmlJob()) { onConverted(BIBLE_CONVERSION) } }
-    val fixModel = remember { ConversionViewModel(scope, SpbFixJob()) {} }
     val inputFiles = model.files
     val outputDir = model.outputDir
     val state = model.state
     val previewItems = model.preview.orEmpty()
     val logMessages = model.log
-    val spbFiles = fixModel.files
-    val fixState = fixModel.state
-    val fixLog = fixModel.log
 
     val scrollState = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize()) {
@@ -178,65 +171,6 @@ fun BibleConverterTab(
             else -> {}
         }
       }
-
-      SectionCard(Strings.fixVersesTitle, Strings.fixVersesDesc) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StandardButton(
-                text = Strings.selectSpbFiles,
-                icon = rememberVectorPainter(Icons.Default.FileOpen),
-                onClick = {
-                val files = pickers.files(Strings.spbBibleFiles, "spb", multiSelection = true)
-                fixModel.choose(files, Strings.fileCount(files.size))
-            },
-            )
-
-            when (fixState) {
-                ConvertState.SELECT -> {
-                    StandardButton(
-                        text = Strings.fixVerses,
-                        icon = rememberVectorPainter(Icons.Default.Build),
-                        onClick = {
-                        fixModel.runConvert()
-                    },
-                        enabled = spbFiles.isNotEmpty(),
-                    )
-                }
-                ConvertState.CONVERTING -> {
-                    StandardButton(
-                        text = Strings.fixingVerses,
-                        onClick = {},
-                        loading = true,
-                    )
-                }
-                ConvertState.DONE -> {
-                    StandardButton(
-                        text = Strings.startOver,
-                        onClick = {
-                        fixModel.startOver()
-                    },
-                        hierarchy = ButtonHierarchy.Secondary,
-                        intent = ButtonIntent.Neutral,
-                    )
-                }
-                ConvertState.PREVIEW -> {}
-            }
-
-            if (spbFiles.isNotEmpty()) {
-                Text(Strings.fileCount(spbFiles.size), style = AppTheme.typography.caption)
-            }
-        }
-
-        if (fixState == ConvertState.DONE && fixLog.isNotEmpty()) {
-            val fixedCount = fixLog.count { it.startsWith("OK") && it.contains("patched") }
-            val errCount = fixLog.count { it.startsWith("ERROR") }
-            Text(
-                Strings.doneFixed(fixedCount, errCount),
-                style = AppTheme.typography.subtitle,
-                color = if (errCount > 0) AppTheme.colors.error else AppTheme.colors.primary
-            )
-            fixLog.forEach { msg -> LogLine(msg) }
-        }
-      }
     }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
@@ -256,23 +190,6 @@ private class BibleXmlJob : ConversionJob<List<PreviewItem>> {
             listOf("OK: ${file.name} -> ${outFile.name}")
         } catch (e: Exception) {
             listOf("ERROR: ${file.name} - ${e.message}")
-        }
-    }
-}
-
-/** Patches damaged verse ids in chosen `.spb` Bibles in place; there is no preview. */
-private class SpbFixJob : ConversionJob<Unit> {
-    override fun preview(files: List<File>, destination: File?) = Unit
-
-    override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> = { file ->
-        try {
-            val count = SpbVersePatcher.applyPatches(file)
-            val left = malformedSpbIdCount(file)
-            val rest = if (left > 0) " \u2014 ${Strings.fixStillDamaged(left)}" else ""
-            if (count > 0) listOf("OK: ${file.name} \u2014 $count verse(s) patched$rest")
-            else listOf("OK: ${file.name} \u2014 no patches needed$rest")
-        } catch (e: Exception) {
-            listOf("ERROR: ${file.name} \u2014 ${e.message}")
         }
     }
 }

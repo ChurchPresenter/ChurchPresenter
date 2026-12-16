@@ -79,7 +79,7 @@ fun BibleTab(
     /** Opens the Bible settings page, from the button shown while no primary Bible is chosen. */
     onOpenBibleSettings: () -> Unit = {},
     /**
-     * Opens the verse fixer on the Bible whose file is at the path given, from the damaged-verses
+     * Opens the Bible editor on the Bible whose file is at the path given, from the damaged-verses
      * banner's Fix now; null leaves that button out.
      */
     onFixDamagedVerses: ((path: String) -> Unit)? = null,

@@ -103,7 +103,7 @@ class BibleRowWarningTest {
     }
 
     @Test
-    fun `fix now asks the app to open the verse fixer on that Bible's file`() =
+    fun `fix now asks the app to open the Bible editor on that Bible's file`() =
         bibleTab(content = damaged, offerFix = true) { _, reports ->
             onNodeWithText("Fix now").performClick()
             waitForIdle()

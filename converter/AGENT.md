@@ -23,7 +23,7 @@ Only these symbols — keep them public, and treat a signature change here as an
 | `ui.App` (as `ConverterApp`), `ui.Strings`, `ui.ConverterTab` | `dialogs/AboutDialog.kt`, `main.kt` — the Help-menu window |
 | `ui.SongSources`, `ui.BIBLE_CONVERSION` | `utils/UsageEventMappings.kt` — naming a conversion in usage events |
 
-The Bible converters (`XmlToSpbConverter`, `UsfxToSpbConverter`, `SpbVersePatcher`, the catalogue
+The Bible converters (`XmlToSpbConverter`, `UsfxToSpbConverter`, the catalogue
 naming) live in `:bible-formats`, which this module and the app both depend on.
 
 The app's own `data/SpsConverter.kt` is a different thing with a similar name — it is app code and

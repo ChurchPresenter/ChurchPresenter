@@ -12,7 +12,7 @@ Two halves that were always one job, split across a module boundary until now:
 
 | Package | Owns |
 |---|---|
-| `org.churchpresenter.bibleformats` | The format converters — `XmlToSpbConverter` (Zefania XML), `UsfxToSpbConverter` (eBible USFX), `BebliaParser`, `BookNames`, `SpbVersePatcher`/`VersePatches`, `BibleCatalogNaming` |
+| `org.churchpresenter.bibleformats` | The format converters — `XmlToSpbConverter` (Zefania XML), `UsfxToSpbConverter` (eBible USFX), `BebliaParser`, `BookNames`, `VersePatches` (text corrections applied while converting), `BibleCatalogNaming` |
 | `…bibleformats.catalog` | The sources and the installer — `BibleSource` and its three implementations (`EBibleSource`, `ZefaniaSource`, `BebliaSource`), the two index caches, `BibleInstallSupport`, `BibleLanguageNames` |
 
 **Why they had to move together.** The catalogue sources import the converters, and the converters

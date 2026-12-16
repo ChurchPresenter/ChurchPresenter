@@ -95,12 +95,6 @@ object Strings {
     val bibleDesc: String get() = bundle.getString("bible_desc")
     val selectXmlFiles: String get() = bundle.getString("select_xml_files")
     val xmlBibleFiles: String get() = bundle.getString("xml_bible_files")
-    val spbBibleFiles: String get() = bundle.getString("spb_bible_files")
-    val fixVersesTitle: String get() = bundle.getString("fix_verses_title")
-    val fixVersesDesc: String get() = bundle.getString("fix_verses_desc")
-    val selectSpbFiles: String get() = bundle.getString("select_spb_files")
-    val fixVerses: String get() = bundle.getString("fix_verses")
-    val fixingVerses: String get() = bundle.getString("fixing_verses")
 
     // Duplicate finder section
     val dupesTitle: String get() = bundle.getString("dupes_title")
@@ -193,7 +187,6 @@ object Strings {
     fun convertNSongs(n: Int): String = bundle.getString("convert_n_songs").format(n)
     fun doneConverted(ok: Int, failed: Int): String = bundle.getString("done_converted").format(ok, failed)
     fun doneDeleted(deleted: Int, failed: Int): String = bundle.getString("done_deleted").format(deleted, failed)
-    fun fixStillDamaged(n: Int): String = bundle.getString("fix_still_damaged").format(n)
     fun doneFixed(fixed: Int, failed: Int): String = bundle.getString("done_fixed").format(fixed, failed)
     fun doneRenamed(ok: Int, skipped: Int, failed: Int): String = bundle.getString("done_renamed").format(ok, skipped, failed)
     fun noDupesFound(scanned: Int): String = bundle.getString("no_dupes_found").format(scanned)
