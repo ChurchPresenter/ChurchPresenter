@@ -47,7 +47,7 @@ internal fun BibleRowWarningBanner(
     onHide: () -> Unit,
     onNeverRemind: () -> Unit,
     modifier: Modifier = Modifier,
-    /** Opens the verse fixer on a damaged Bible; null leaves the button out. */
+    /** Opens the Bible editor on a damaged Bible; null leaves the button out. */
     onFix: ((BibleRowWarning) -> Unit)? = null,
 ) {
     var showVerses by remember { mutableStateOf(false) }

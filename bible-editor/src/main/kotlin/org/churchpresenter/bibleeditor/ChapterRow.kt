@@ -45,7 +45,9 @@ sealed interface ChapterRow {
 fun BibleEditorState.chapterRows(): List<ChapterRow> {
     val key = selected?.key ?: return emptyList()
     val loaded = bible ?: return emptyList()
-    val verses = loaded.getChapterVerses(bookId, chapter).associate { it.verseNumber to it.verseText }
+    // A verse stored as several rows (a join another translation keeps apart) is read whole.
+    val verses = loaded.getChapterVerses(bookId, chapter).map { it.verseNumber }.distinct()
+        .associateWith { loaded.getVerseDetails(bookId, chapter, it)?.second.orEmpty() }
     val changes = history.changes
     val missingHere = missingInChapter()
     val addedHere = changes.keys

@@ -15,21 +15,6 @@ data class VersePatch(
     val matchText: String? = null   // if set, only apply when existing text matches this exactly
 )
 
-/**
- * A verse that is entirely missing from a file and must be inserted.
- * [verseId] is the canonical ID (e.g. "B019C146V006").
- * [bookNum], [displayChap], [displayVers] are the tab-separated display columns.
- * [insertAfterDisplayVers] locates the insertion point within the same chapter.
- */
-data class MissingVersePatch(
-    val verseId: String,
-    val bookNum: Int,
-    val displayChap: Int,
-    val displayVers: Int,
-    val verseText: String,
-    val insertAfterDisplayVers: Int
-)
-
 object VersePatches {
     /** Text corrections for known truncated/broken verses. */
     val PATCHES: Map<Triple<Int, Int, Int>, VersePatch> = mapOf(
@@ -47,24 +32,6 @@ object VersePatches {
         Triple(19, 146, 6) to VersePatch(
             matchText = "Смиренных возвышает Господь, а нечестивых унижает до землю.",
             correctedText = "Смиренных возвышает Господь, а нечестивых унижает до земли."
-        )
-    )
-
-    /** Wrong verse IDs that must be renamed. Key = bad ID in file, Value = correct ID. */
-    val ID_CORRECTIONS: Map<String, String> = mapOf(
-        "B019C147V096" to "B019C147V006"    // Psalm 146:6 — digit corruption (96 → 06)
-    )
-
-    /** Verses missing entirely from the file that must be inserted. */
-    val MISSING_VERSES: List<MissingVersePatch> = listOf(
-        // Psalm 145:6 (display) = B019C146V006 — absent from Russian Synodal SPB
-        MissingVersePatch(
-            verseId = "B019C146V006",
-            bookNum = 19,
-            displayChap = 145,
-            displayVers = 6,
-            verseText = "Сотворившего небо и землю, море и все, что в них, вечно хранящего верность,",
-            insertAfterDisplayVers = 5
         )
     )
 }

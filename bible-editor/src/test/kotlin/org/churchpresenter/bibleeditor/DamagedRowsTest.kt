@@ -272,7 +272,7 @@ class DamagedRowsTest {
         val twice = EditorFixture(
             EditorFixture.rstDamaged().trimEnd() + "\n" +
                 EditorFixture.rstDamaged().lines().last { it.endsWith(EditorFixture.DAMAGED_12) }
-                    .replace("V0120", "V0121").replace(EditorFixture.DAMAGED_12, "A third reading."),
+                    .replace("C017V12", "C017V13").replace(EditorFixture.DAMAGED_12, "A third reading."),
         )
         try {
             val dispatcher = UnconfinedTestDispatcher()

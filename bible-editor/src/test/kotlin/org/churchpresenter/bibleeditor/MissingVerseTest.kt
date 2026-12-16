@@ -76,6 +76,21 @@ class MissingVerseTest {
     }
 
     @Test
+    fun `a verse whose words another row holds is not missing at its chapter's end`() {
+        // Acts 19 as SoftProjector's Ohienko prints it: 40 verses, the last holding the KJV's 41 too.
+        val acts = chapter(ACTS, 19, 40) + SpbFixture.Verse(ACTS, 19, 40, "V41", codeVerse = 41)
+        assertEquals(emptyList(), findMissingVerses(bible(acts + chapter(JOHN, 3, 36))))
+    }
+
+    @Test
+    fun `a verse missing at a chapter's end whose words no row holds is still missing`() {
+        assertEquals(
+            listOf(MissingVerse(JOHN, 3, 36, atChapterEnd = true)),
+            findMissingVerses(bible(chapter(JOHN, 3, 35) + chapter(PSALMS, 23, 6))),
+        )
+    }
+
+    @Test
     fun `books outside the 66 and verses numbered 0 are not checked`() {
         val verses = chapter(JOHN, 3, 36) + SpbFixture.Verse(JOHN, 3, 0, "Title") + chapter(TOBIT, 1, 5)
         assertEquals(emptyList(), findMissingVerses(bible(verses)))
@@ -85,6 +100,7 @@ class MissingVerseTest {
         const val PSALMS = 19
         const val DANIEL = 27
         const val JOHN = 43
+        const val ACTS = 44
         const val ROMANS = 45
         const val TOBIT = 67
         val KJV_PSALM_3_TO_6 = listOf(8, 8, 12, 10)

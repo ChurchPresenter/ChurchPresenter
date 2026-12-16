@@ -3,10 +3,6 @@
 package org.churchpresenter.converter.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
 import java.io.File
 import kotlin.test.Test
@@ -88,9 +84,7 @@ class BibleConverterTabTest {
         }
 
     @Test
-    fun `spb files are checked for verse fixes and the result is reported`() = withTempDir("bible-tab-fix") { dir ->
-        val spb = File(dir, "clean.spb").apply { writeText("##spDataVersion:1\n-----\n") }
-        val missing = File(dir, "missing.spb")
+    fun `a finished conversion starts over from the file choice`() = withTempDir("bible-tab-again") { dir ->
         val bible = zefania(dir, "bible.xml")
         val pickers = FakePickers(files = listOf(bible))
         runComposeUiTest {
@@ -98,20 +92,8 @@ class BibleConverterTabTest {
             click(Strings.selectXmlFiles)
             click(Strings.convert)
             awaitShowing(Strings.doneConverted(1, 0))
-            pickers.files = listOf(spb, missing)
+            assertEquals(listOf("xml"), pickers.requestedExtensions)
 
-            click(Strings.selectSpbFiles)
-            assertEquals(listOf("xml", "spb"), pickers.requestedExtensions)
-            assertTrue(isShowing(Strings.fileCount(2)))
-
-            click(Strings.fixVerses)
-            awaitShowing(Strings.doneFixed(0, 1))
-            assertTrue(isShowing("OK: clean.spb — no patches needed"))
-            assertTrue(isShowing("ERROR: missing.spb", substring = true))
-
-            onAllNodesWithText(Strings.startOver).onLast().performScrollTo().performClick()
-            waitForIdle()
-            assertTrue(isShowing(Strings.fixVerses))
             click(Strings.startOver)
             assertTrue(isShowing(Strings.convert))
         }
@@ -123,7 +105,6 @@ class BibleConverterTabTest {
             setConverterContent(FakePickers()) { BibleConverterTab() }
             click(Strings.selectXmlFiles)
             click(Strings.selectFolder)
-            click(Strings.selectSpbFiles)
             click(Strings.browse)
             assertTrue(isShowing(Strings.sameAsInput))
         }

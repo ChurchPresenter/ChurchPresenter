@@ -34,27 +34,7 @@ suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, v
                 )
             )
         }
-        val codeRef = primaryBible.getCodeReference(bookId, chapter, verseNum)
-        val targetBook = codeRef?.first ?: bookId
-        val targetChapter = codeRef?.second ?: chapter
-        val targetVerse = codeRef?.third ?: verseNum
-        _loadedTranslations.value.drop(1).forEach { loadedTranslation ->
-            val bible = loadedTranslation.bible
-            bible.getVerseDetailsByCode(targetBook, targetChapter, targetVerse)?.let { result ->
-                verseList.add(
-                    SelectedVerse(
-                        translationFileName = loadedTranslation.fileName,
-                        bibleAbbreviation = bible.getBibleAbbreviation(),
-                        bibleName = bible.getBibleTitle(),
-                        bookName = result.bookName,
-                        chapter = result.displayChapter,
-                        verseNumber = result.displayVerse,
-                        verseText = result.verseText,
-                        bookId = targetBook,
-                    )
-                )
-            }
-        }
+        verseList += parallelVerses(codeIdsOf(primaryBible, bookId, chapter, listOf(verseNum)))
         verseList.versePage(currentVersePage(), splitLongVersesEnabled, longVerseWordCount)
     }
 }

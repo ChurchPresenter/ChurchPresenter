@@ -117,6 +117,25 @@ class BibleEditorStateTest {
     }
 
     @Test
+    fun `a verse stored as two rows reads whole, and typing its whole text back changes nothing`() {
+        val twoRows = EditorFixture(EditorFixture.rst().trimEnd() + "\nB040C017V0120 40 17 12 and more words\n")
+        try {
+            val state = BibleEditorState(
+                twoRows.bibles, listOf(twoRows.rst), twoRows.store, scope, dispatcher, clock = { NOW },
+            ).also { it.start() }
+            state.openMatthew17()
+            val twelve = state.chapterRows()[11] as ChapterRow.Verse
+
+            assertTrue(twelve.text.endsWith(" and more words"), "both rows, not the last one alone")
+            state.draft = twelve.text
+            state.saveDraft(twelve)
+            assertEquals(0, state.history.entries.size)
+        } finally {
+            twoRows.delete()
+        }
+    }
+
+    @Test
     fun `a blank draft saves nothing, and typing the file's text back clears the edit`() {
         val state = state()
         state.openMatthew17()

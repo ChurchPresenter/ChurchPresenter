@@ -17,13 +17,13 @@ import kotlin.test.assertTrue
 /**
  * The warning above the tab when a translation has verse rows with a damaged id.
  *
- * The fixture is the Bible the other suites use plus one Genesis 1:4 row whose id carries a stray
- * zero (`V0040`), which the loader cannot read — so the verse is missing, and this banner is the
- * only thing that says so.
+ * The fixture is the Bible the other suites use plus one Genesis 1:4 row whose id is a digit short
+ * (`V04`), which the loader cannot read — so the verse is missing, and this banner is the only thing
+ * that says so. (A fourth verse digit is not damage: it marks a piece of a verse, which loads.)
  */
 class BibleRowWarningTest {
 
-    private val damaged = bibleFixture.trimEnd() + "\nB001C001V0040\t1\t1\t4\tAnd God saw the light.\n"
+    private val damaged = bibleFixture.trimEnd() + "\nB001C001V04\t1\t1\t4\tAnd God saw the light.\n"
     private val title = "Some verses are missing from this Bible"
     private val focusLost = "Keyboard focus lost"
 
@@ -103,7 +103,7 @@ class BibleRowWarningTest {
     }
 
     @Test
-    fun `fix now asks the app to open the verse fixer on that Bible's file`() =
+    fun `fix now asks the app to open the Bible editor on that Bible's file`() =
         bibleTab(content = damaged, offerFix = true) { _, reports ->
             onNodeWithText("Fix now").performClick()
             waitForIdle()

@@ -143,8 +143,6 @@ class ConverterDemoTour {
         quietPanelClick(hasText("Preview"))
         point("Preview, then convert", "One Bible, ready to add", hasText("Convert 1", substring = true))
         quietPanelClick(hasText("Convert 1", substring = true))
-        say("bible-fix")
-        point("Fix Known Bible Verses", "For Bibles already converted", hasText("Fix Known Bible Verses"))
     }
 
     private fun DemoTour.duplicates(pickers: DemoPickers, library: File) {

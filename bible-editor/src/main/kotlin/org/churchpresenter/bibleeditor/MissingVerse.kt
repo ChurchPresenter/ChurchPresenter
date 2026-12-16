@@ -2,6 +2,7 @@ package org.churchpresenter.bibleeditor
 
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.BibleVerse
+import org.churchpresenter.bible.holdsCode
 
 /**
  * A verse the Bible's [Numbering] has and this Bible does not, by the numbers the file shows.
@@ -35,6 +36,10 @@ data class MissingCheck(val missing: List<MissingVerse>, val numbering: Numberin
  * is checked against that one instead. The numbers the file shows are what is matched, never the
  * verse codes an importer wrote. A chapter [target] has no verse of at all is left out: that is a missing chapter
  * or a different book order, not a verse to type in.
+ *
+ * The codes only ever take a verse off the list, and only at a chapter's end, where a shortfall is
+ * usually text joined elsewhere: a verse whose KJV code a row already holds is not missing (Ohienko
+ * prints Acts 19:41 in 19:40).
  */
 fun checkMissingVerses(target: Bible): MissingCheck {
     val books = allVerses(target)
@@ -50,7 +55,7 @@ fun checkMissingVerses(target: Bible): MissingCheck {
             .takeIf { issues(book, verses, tables.getValue(it)) < issues(book, verses, tables.getValue(numbering)) }
             ?: numbering
         missingIn(book, verses, tables.getValue(fit))
-    }
+    }.filterNot { it.atChapterEnd && target.holdsCode(it.book, it.chapter, it.verse) }
     return MissingCheck(missing, numbering)
 }
 

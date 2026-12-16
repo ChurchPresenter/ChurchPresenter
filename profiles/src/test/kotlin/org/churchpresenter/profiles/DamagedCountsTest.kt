@@ -23,8 +23,8 @@ class DamagedCountsTest {
         write(
             "bad.spb",
             "B047C010V004\t47\t10\t4\tFour",
-            "B047C010V0050\t47\t10\t5\tFive",
-            "B047C010V0060\t47\t10\t6\tSix",
+            "B047C010V05\t47\t10\t5\tFive",
+            "B047C010V06\t47\t10\t6\tSix",
         )
         write("good.spb", "B047C010V004\t47\t10\t4\tFour")
         assertEquals(

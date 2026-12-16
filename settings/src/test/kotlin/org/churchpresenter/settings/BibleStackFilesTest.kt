@@ -5,7 +5,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** The stacked Bibles that are on disk, which the Bible Verse Fixer offers first. */
+/** The stacked Bibles that are on disk, which the Bible editor offers first. */
 class BibleStackFilesTest {
 
     private val dir = Files.createTempDirectory("bible-stack-files").toFile()

@@ -45,6 +45,8 @@ that trap before this module existed.
 | `BibleBook.kt`, `BibleVerse.kt`, `BibleSearch.kt` | the three row types the API hands back |
 | `BibleTranslationNames.kt` | reading a module's title without loading it |
 | `VerseEdit.kt` | laying corrections over a loaded module (`Bible.applyVerseEdits`) — the Bible editor's, via `:bible-edits` |
+| `CodePassage.kt` | lining two translations up by verse code, as SoftProjector does: every code of a printed verse, piece codes (`V0050`), one translation's passage for another's codes |
+| `NumberingMap.kt` | lining up a module numbered in another tradition whose codes are its printed numbers, through `versification/tvtms-kjv.txt` (STEPBible's TVTMS; rebuilt by `tools/build_versification_map.py`, credit in `THIRD_PARTY_TVTMS.md`) |
 
 ## Test fixtures published from here
 

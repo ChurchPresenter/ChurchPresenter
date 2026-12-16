@@ -12,7 +12,6 @@ songs-request = Don't see your program? Open a feature request and attach a few 
 bible-intro = The Bibles tab converts Zeh-fah-nia X M L Bible files into ChurchPresenter's own Bible format.
 bible-licence = Just like downloading a Bible in Settings, licensing matters here. Bible translations are protected by copyright, and some can't be shown publicly, streamed or broadcast without a license. Only convert and display Bibles your church is licensed to use. If the file carries a copyright notice, the converter keeps it with the Bible.
 bible-convert = Select the X M L files you want to convert, check them in the preview, and then click Convert.
-bible-fix = Fix Known Bible Verses corrects verses known to be incomplete in Bibles you've already converted.
 dupes-intro = Over the years, a library can collect the same song more than once, especially after merging collections. The Duplicate Finder finds them.
 dupes-folder = Start by choosing the folder where your songs are kept.
 dupes-passes = It scans in three passes: by song number, by title, and by how similar the lyrics are.

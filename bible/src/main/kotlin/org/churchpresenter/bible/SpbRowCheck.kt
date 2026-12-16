@@ -1,11 +1,11 @@
 package org.churchpresenter.bible
 
 /**
- * One verse row whose id is not `B` + three digits + `C` + three digits + `V` + three digits.
+ * One verse row whose id [Bible] cannot read: not `B` + three digits + `C` + three digits + `V` +
+ * three digits, or four for a piece of a verse (`B047C010V0050`, see CodePassage.kt).
  *
- * [Bible] cannot read such a row — its verse pattern needs exactly three digits — so the verse is
- * missing from the module rather than shown wrongly. `B047C010V0050` for 2 Corinthians 10:5 is the
- * shape this was written for: a stray zero on the end of the verse.
+ * Such a row is dropped when the module loads, so the verse is missing from the module rather than
+ * shown wrongly. `B47C010V005` is the shape: a digit short.
  *
  * @property lineNumber the row's line in the file, counting from 1.
  * @property verseId the id as the file spells it.
@@ -39,6 +39,13 @@ data class SpbRowReport(val total: Int, val examples: List<SpbRowIssue>) {
 private val SPB_ROW_REGEX = Regex("""^B(\d+)C(\d+)V(\d+)\s+(\d+)\s+(\d+)\s+(\d+)(?:\s|$)""")
 
 private const val ID_DIGITS = 3
+
+/** A piece of a verse carries a fourth verse digit; see CodePassage.kt. */
+private val VERSE_ID_DIGITS = ID_DIGITS..ID_DIGITS + 1
+
+/** Whether [Bible] reads an id with these book, chapter and verse digits; the row check reports the rest. */
+private fun readableId(book: String, chapter: String, verse: String): Boolean =
+    book.length == ID_DIGITS && chapter.length == ID_DIGITS && verse.length in VERSE_ID_DIGITS
 private const val MAX_EXAMPLES = 50
 private const val GROUP_ID_BOOK = 1
 private const val GROUP_ID_VERSE = 3
@@ -61,8 +68,8 @@ internal class SpbRowChecker {
     fun check(line: String) {
         lineNumber++
         val m = SPB_ROW_REGEX.find(line) ?: return
-        val idGroups = (GROUP_ID_BOOK..GROUP_ID_VERSE).map { m.groupValues[it] }
-        if (idGroups.all { it.length == ID_DIGITS }) return
+        val (book, chapter, verse) = (GROUP_ID_BOOK..GROUP_ID_VERSE).map { m.groupValues[it] }
+        if (readableId(book, chapter, verse)) return
         total++
         if (examples.size < MAX_EXAMPLES) {
             examples += SpbRowIssue(
@@ -113,8 +120,8 @@ private const val DAMAGED_TEXT = 8
 fun readDamagedRows(lines: Sequence<String>): List<DamagedRow> =
     lines.withIndex().mapNotNull { (index, line) ->
         val m = DAMAGED_ROW_REGEX.find(line.trimEnd()) ?: return@mapNotNull null
-        val wellFormed = (DAMAGED_FIRST_CODE..DAMAGED_LAST_CODE).all { m.groupValues[it].length == ID_DIGITS }
-        if (wellFormed) return@mapNotNull null
+        val (book, chapter, verse) = (DAMAGED_FIRST_CODE..DAMAGED_LAST_CODE).map { m.groupValues[it] }
+        if (readableId(book, chapter, verse)) return@mapNotNull null
         DamagedRow(
             lineNumber = index + 1,
             verseId = m.groupValues[DAMAGED_ID_GROUP],

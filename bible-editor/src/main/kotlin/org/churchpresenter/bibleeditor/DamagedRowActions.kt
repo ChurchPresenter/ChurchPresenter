@@ -26,7 +26,7 @@ val BibleEditorState.openDamaged: List<DamagedRow>
 
 /** What the file has for [verse] of [book] [chapter] in the open Bible; null when it has none, or no Bible is open. */
 fun BibleEditorState.verseTextAt(book: Int, chapter: Int, verse: Int): String? =
-    bible?.getChapterVerses(book, chapter)?.firstOrNull { it.verseNumber == verse }?.verseText
+    bible?.getVerseDetails(book, chapter, verse)?.second
 
 /** Takes a damaged row out of the list for good; the file is not touched, and History can bring it back. */
 fun BibleEditorState.removeDamaged(row: DamagedRow) {

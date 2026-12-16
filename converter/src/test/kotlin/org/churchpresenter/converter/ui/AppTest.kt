@@ -27,7 +27,7 @@ class AppTest {
             click(Strings.tabAlias)
             assertTrue(isShowing(Strings.aliasTitle))
             click(Strings.tabBibles)
-            assertTrue(isShowing(Strings.fixVersesTitle))
+            assertTrue(isShowing(Strings.bibleTitle))
         }
     }
 

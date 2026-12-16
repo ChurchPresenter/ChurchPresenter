@@ -259,7 +259,7 @@ class BibleViewModelSelectedVersesTest {
             "the secondary shows what it has rather than dropping out entirely",
         )
         assertEquals("1-4", verses[0].verseRange, "the range describes the primary selection")
-        assertEquals("1-4", verses[1].verseRange)
+        assertEquals("1-2", verses[1].verseRange, "and each translation's range what it shows")
     }
 
     @Test

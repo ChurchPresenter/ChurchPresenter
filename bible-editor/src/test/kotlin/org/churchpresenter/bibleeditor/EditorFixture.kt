@@ -94,8 +94,9 @@ class EditorFixture(rstContent: String = rst()) {
         const val DAMAGED_12 = "And while they abode there in Galilee, Jesus said unto them."
 
         /**
-         * The RST plus two rows with a stray zero on their ids, as real files have: one for verse 11, which
-         * the Bible lacks, and one for verse 12, which it already has under a good id.
+         * The RST plus two rows whose ids the app cannot read, a verse digit short: one for verse 11, which
+         * the Bible lacks, and one for verse 12, which it already has under a good id. (A fourth verse
+         * digit is not damage: it marks a piece of a verse, which the app reads.)
          */
         fun rstDamaged(): String {
             val base = rst()
@@ -103,8 +104,8 @@ class EditorFixture(rstContent: String = rst()) {
             val twelve = base.lines().first { place.containsMatchIn(it) }
             val id = twelve.substringBefore(' ')
             val display = twelve.substringAfter(' ').substringBefore(" 12 ")
-            return base.trimEnd() + "\n" + id.dropLast(3) + "0110 $display 11 $DAMAGED_11\n" +
-                id + "0 $display 12 $DAMAGED_12\n"
+            return base.trimEnd() + "\n" + id.dropLast(3) + "11 $display 11 $DAMAGED_11\n" +
+                id.dropLast(3) + "12 $display 12 $DAMAGED_12\n"
         }
 
         fun rst(): String = SpbFixture.buildContent(
