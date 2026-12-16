@@ -276,6 +276,7 @@ internal class WickCatalogSource(private val root: File) {
                     "$system/SystemStorageDetails.kt", "$system/TabLabelsRow.kt",
                 ),
                 SettingsPage.BIBLE to listOf("$profiles/BibleSettingsTab.kt"),
+                SettingsPage.SONGS to listOf("$profiles/SongsSettingsTab.kt"),
                 SettingsPage.BACKGROUND to listOf("$profiles/BackgroundSettingsTab.kt"),
                 SettingsPage.PROFILES to listOf("$profiles/ProfilesSettingsTab.kt"),
                 SettingsPage.PROJECTION to listOf(

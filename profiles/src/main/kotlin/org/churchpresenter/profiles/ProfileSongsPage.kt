@@ -440,7 +440,6 @@ private fun SlidesGroup(song: SongSettings, lowerThird: Boolean, updateSong: ((S
             },
         )
         SectionLabelSwitch(song.layoutExtras.sectionLabel.enabled, updateSong)
-        HolyNamesRows(song, updateSong)
     }
 }
 

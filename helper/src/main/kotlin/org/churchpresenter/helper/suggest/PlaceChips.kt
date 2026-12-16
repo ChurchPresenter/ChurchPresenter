@@ -40,6 +40,7 @@ private fun tabChips(tab: Tabs): List<SuggestedRequest> = when (tab) {
 private fun pageChips(page: SettingsPage): List<SuggestedRequest> = when (page) {
     SettingsPage.SYSTEM -> listOf(SuggestedRequest.SHORTCUTS)
     SettingsPage.BIBLE -> listOf(SuggestedRequest.BIBLE_TRANSLATION)
+    SettingsPage.SONGS -> emptyList()
     SettingsPage.BACKGROUND -> listOf(SuggestedRequest.BACKGROUND)
     SettingsPage.PROFILES -> listOf(
         SuggestedRequest.TEXT_SIZE,

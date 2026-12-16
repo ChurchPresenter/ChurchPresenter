@@ -30,6 +30,7 @@ import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -123,9 +124,9 @@ internal fun ColumnScope.BibleBrowserPane(
     verseScrollAhead: Boolean = true,
     /** The schedule row a drag of a listed verse carries; null where verses cannot be dragged. */
     verseDragRow: ((Int) -> ScheduleItem?)? = null,
-    /** Drawn under the verse pane, inside the same column — the history panel. */
     /** Drawn left of the books -- the Bibles list, when it is on. */
     leadingColumn: (@Composable () -> Unit)? = null,
+    /** Drawn under the verse pane, inside the same column — the history panel. */
     footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -154,11 +155,7 @@ internal fun ColumnScope.BibleBrowserPane(
             }
             val verseArea: @Composable ColumnScope.() -> Unit = {
                 BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                val crossRefReserve = if (crossRefsDocked) crossRefWidthPx + with(density) { 8.dp.toPx() } else 0f
-                // The most the live pane can take, leaving the verse card its minimum. It depends only on
-                // the space around the pane, so it holds still while the pane itself is dragged.
-                val verseCardMinPx = with(density) { (100.dp + 6.dp).toPx() }
-                val maxSplitWidth = (constraints.maxWidth - crossRefReserve - verseCardMinPx).coerceAtLeast(0f)
+                val maxSplitWidth = maxSplitWidthPx(density, constraints.maxWidth, crossRefsDocked, crossRefWidthPx)
                 val effectiveSplitWidth = if (isSplitActive) splitWidthPx.coerceAtMost(maxSplitWidth) else 0f
                 Row(modifier = Modifier.fillMaxSize()) {
                     VerseCard(
@@ -523,4 +520,19 @@ private fun DockedCrossRefs(
         passageSpan = crossRefs.passageSpan,
         modifier = Modifier.width(with(density) { crossRefWidthPx.toDp() }).fillMaxHeight(),
     )
+}
+
+/**
+ * The most the live pane can take, leaving the verse card its minimum. It depends only on the space
+ * around the pane, so it holds still while the pane itself is dragged.
+ */
+private fun maxSplitWidthPx(
+    density: Density,
+    availablePx: Int,
+    crossRefsDocked: Boolean,
+    crossRefWidthPx: Float,
+): Float {
+    val crossRefReserve = if (crossRefsDocked) crossRefWidthPx + with(density) { 8.dp.toPx() } else 0f
+    val verseCardMinPx = with(density) { (100.dp + 6.dp).toPx() }
+    return (availablePx - crossRefReserve - verseCardMinPx).coerceAtLeast(0f)
 }

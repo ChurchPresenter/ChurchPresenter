@@ -1,6 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.strings.generated.resources.song_pane_lyrics
 import kotlinx.coroutines.launch
 import org.churchpresenter.settings.withPanelLanguageShown
 import org.churchpresenter.sharedui.models.Presenting

@@ -368,9 +368,6 @@ private fun SongAppearanceRow(
                 modifier = Modifier.testTag("song_songNumberBeforeTitle"),
             )
         }
-        if (element == SongStyleElement.TITLE) {
-            TitleCreditsControls(settings, onSettingsChange)
-        }
     }
 }
 
@@ -379,7 +376,7 @@ private fun SongAppearanceRow(
  * and size it is drawn in. A blank face means the title's own.
  */
 @Composable
-private fun TitleCreditsControls(
+internal fun TitleCreditsControls(
     settings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {

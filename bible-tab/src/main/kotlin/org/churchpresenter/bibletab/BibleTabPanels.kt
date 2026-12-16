@@ -23,7 +23,8 @@ internal fun BibleTabScope.BibleTabWebSearch(viewModel: BibleViewModel) {
         },
         expanded = expanded,
         onToggleExpanded = { ui.webSearchExpanded = !expanded },
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).let { if (expanded) it.height(WEB_SEARCH_HEIGHT) else it },
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            .let { if (expanded) it.height(WEB_SEARCH_HEIGHT) else it },
     )
 }
 

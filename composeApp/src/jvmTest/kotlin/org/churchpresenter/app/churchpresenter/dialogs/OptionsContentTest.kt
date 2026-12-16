@@ -189,9 +189,9 @@ class OptionsContentTest {
         assertEquals(TabLabelMargin.NORMAL_LARGE, result.saved?.tabLabelMargin)
     }
 
-    // Two, not three: the Song tab this branch removed used to sit at 2, so Background moved down.
+    // Three: Songs sits at 2, right after Bible, so Background follows it.
     @Test
-    fun `initialTab opens directly on that tab`() = dialog(initialTab = 2) {
+    fun `initialTab opens directly on that tab`() = dialog(initialTab = 3) {
         tab("Background").assertIsSelected()
     }
 
@@ -270,7 +270,7 @@ class OptionsContentTest {
 
     @Test
     fun `changing the background type dropdown on the Background tab feeds back into saved settings`() =
-        dialog(initialTab = 2) { result ->
+        dialog(initialTab = 3) { result ->
         // The tab opens on the Default surface, whose type segments sit in the editor beside the
         // rail. "Image" names exactly one of them; the rail rows carry their own type as a meta
         // line, so the segment is the only *clickable* node reading it on its own.
@@ -288,7 +288,7 @@ class OptionsContentTest {
 
     @Test
     fun `toggling API Key Protection on the Server tab feeds back into saved settings`() =
-        dialog(initialTab = 5) { result ->
+        dialog(initialTab = 6) { result ->
         // Ordinal 0 is Enable Server, which starts a real server on a real port — never touch it.
         onAllNodes(isToggleable())[1].performScrollTo().performClick()
         onNodeWithText("Apply").performClick()
@@ -297,7 +297,7 @@ class OptionsContentTest {
     }
 
     @Test
-    fun `editing the host field on the ATEM tab feeds back into saved settings`() = dialog(initialTab = 6) { result ->
+    fun `editing the host field on the ATEM tab feeds back into saved settings`() = dialog(initialTab = 7) { result ->
         onAllNodes(hasSetTextAction())[0].performScrollTo().performTextReplacement("test-atem-host")
         onNodeWithText("Apply").performClick()
 
@@ -306,7 +306,7 @@ class OptionsContentTest {
 
     @Test
     fun `adding a Companion Satellite connection without OBS feeds back into saved settings`() =
-        dialog(initialTab = 7) { result ->
+        dialog(initialTab = 8) { result ->
         onNodeWithText("+ Add Connection").performScrollTo().performClick()
         onNodeWithText("Apply").performClick()
 
@@ -315,7 +315,7 @@ class OptionsContentTest {
 
     @Test
     fun `the OBS and Companion Satellite tabs feed control changes back into saved settings`() = dialog(
-        initialTab = 7,
+        initialTab = 8,
         obsManager = OBSWebSocketManager(),
     ) { result ->
         onAllNodes(isToggleable())[0].performScrollTo().performClick() // OBS tab: "Connect to OBS Studio"

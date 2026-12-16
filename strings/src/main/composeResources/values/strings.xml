@@ -6054,4 +6054,8 @@
     <string name="song_title_credits_font">Credits font</string>
     <string name="song_title_credits_size">Credits size</string>
     <string name="song_title_credits">Credits under title</string>
+    <string name="songs_settings_editor">Song editor</string>
+    <string name="songs_settings_simple_editor">Simplified song editor</string>
+    <string name="songs_settings_simple_editor_sub">Opens a song in a plain editor with just the title, lyrics and credits. Either editor has a button to switch to the other.</string>
+    <string name="songs_settings_holy_names">Holy names</string>
 </resources>

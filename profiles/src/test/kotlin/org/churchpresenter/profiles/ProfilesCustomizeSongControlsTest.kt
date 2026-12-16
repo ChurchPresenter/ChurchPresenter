@@ -8,7 +8,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.TITLE_CREDITS_FONT_SIZE
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -149,23 +148,6 @@ class ProfilesCustomizeSongControlsTest {
             assertEquals(Constants.EVERY_PAGE, stored.titleLowerThirdDisplay)
             assertEquals(21, stored.titleLowerThirdFontSize)
             assertEquals(47, stored.titleFontSize, "the full screen's title size must be untouched")
-        }
-    }
-
-    @Test
-    fun `the title element names the author and composer under the title, in a size of their own`() {
-        profilesTab(output()) { get ->
-            openCustomizePane(CustomizePane.SONGS, CustomizeElement.SONG_TITLE)
-            onAllNodesWithText("Credits size").assertCountEquals(0)
-
-            toggleCheckbox("Author")
-            toggleCheckbox("Composer")
-            retypeNumberField(TITLE_CREDITS_FONT_SIZE, 28)
-
-            val credits = get().song().layoutExtras.titleCredits
-            assertTrue(credits.showAuthor && credits.showComposer)
-            assertEquals(28, credits.fontSize)
-            assertEquals(47, get().song().titleFontSize, "the title's own size must be untouched")
         }
     }
 

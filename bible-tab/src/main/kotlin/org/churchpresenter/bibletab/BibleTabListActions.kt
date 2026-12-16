@@ -4,8 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.showBibleTranslationAt
 
 /** The Bibles list for the browser's leading column, or null when it is off. */

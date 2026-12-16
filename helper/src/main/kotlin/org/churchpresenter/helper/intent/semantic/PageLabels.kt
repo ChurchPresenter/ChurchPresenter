@@ -25,6 +25,7 @@ import org.jetbrains.compose.resources.StringResource
 internal fun settingsPageLabel(page: SettingsPage): StringResource = when (page) {
     SettingsPage.SYSTEM -> Res.string.appearance
     SettingsPage.BIBLE -> Res.string.bible
+    SettingsPage.SONGS -> Res.string.songs
     SettingsPage.BACKGROUND -> Res.string.background
     SettingsPage.PROFILES -> Res.string.output_profiles_tab
     SettingsPage.PROJECTION -> Res.string.projection
