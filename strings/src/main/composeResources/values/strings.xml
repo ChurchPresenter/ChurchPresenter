@@ -6038,4 +6038,5 @@
     <string name="songs_settings_simple_editor">Simplified song editor</string>
     <string name="songs_settings_simple_editor_sub">Opens a song in a plain editor with just the title, lyrics and credits. Either editor has a button to switch to the other.</string>
     <string name="songs_settings_holy_names">Holy names</string>
+    <string name="bible_list_show">Show the Bibles list on the Bible tab</string>
 </resources>
