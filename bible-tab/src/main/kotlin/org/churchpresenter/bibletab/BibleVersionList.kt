@@ -11,8 +11,6 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -77,7 +75,6 @@ import org.jetbrains.compose.resources.stringResource
  * reloads on that and sends the verse already selected again, so whatever is live switches to the
  * new Bible straight away.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun BibleVersionsCard(
     storageDirectory: String,
@@ -125,24 +122,24 @@ private fun placeLabel(place: Int): String = when (place) {
     else -> stringResource(Res.string.bible_list_target_place, place + 1)
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlaceChips(placeCount: Int, target: Int, onTargetChange: (Int) -> Unit) {
     TooltipArea(
         tooltip = { ListTooltip(stringResource(Res.string.bible_list_target_hint)) },
         tooltipPlacement = TooltipPlacement.ComponentRect(Alignment.BottomCenter, offset = DpOffset(0.dp, 4.dp)),
     ) {
-        FlowRow(
+        // Numbered, so every place fits on one line however many the stack has.
+        Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             repeat(placeCount) { place ->
                 RaisedFilterChip(
                     selected = place == target,
                     onClick = { onTargetChange(place) },
                     label = {
-                        Text(placeLabel(place), style = AppTheme.typography.captionSmall)
+                        Text((place + 1).toString(), style = AppTheme.typography.captionSmall)
                     },
                 )
             }
