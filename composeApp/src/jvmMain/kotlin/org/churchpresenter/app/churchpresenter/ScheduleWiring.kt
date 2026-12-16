@@ -13,6 +13,7 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.app.churchpresenter.utils.ScheduleRowThumbnails
 import org.churchpresenter.schedule.LocalScheduleThumbnails
 import org.churchpresenter.schedule.ScheduleTab
+import org.churchpresenter.schedule.ScheduleRowButtons
 import org.churchpresenter.schedule.ScheduleToolbarIconSize
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
@@ -119,6 +120,13 @@ internal fun MainDesktopScope.ScheduleTabPane() {
                         hiddenScheduleButtons =
                             toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button)
                     )
+                }
+            },
+            rowButtons = ScheduleRowButtons(appSettings.hiddenScheduleRowButtons) { button ->
+                onSettingsChange { settings ->
+                    val hidden = settings.hiddenScheduleRowButtons
+                    val next = if (button.name in hidden) hidden - button.name else hidden + button.name
+                    settings.copy(hiddenScheduleRowButtons = next)
                 }
             },
             planningCenterImport = { isVisible, onDismiss ->

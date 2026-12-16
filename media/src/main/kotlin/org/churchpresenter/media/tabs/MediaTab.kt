@@ -124,6 +124,11 @@ fun MediaTab(
      * click does nothing.
      */
     selectedMediaItemVersion: Int = 0,
+    /**
+     * Whether [selectedMediaItem] was sent live -- a double-click or Go Live on its schedule row --
+     * rather than only clicked. A click previews it and leaves what is on screen alone.
+     */
+    selectedMediaItemGoLive: Boolean = false,
     presenterManager: MediaOutput? = null,
     /** Non-null while connected via Instance Link — builds the primary's /api/media/stream URL for
      *  a given schedule item id, used in place of a schedule item's local file path since that path
@@ -200,22 +205,27 @@ fun MediaTab(
             fileChooser = fileChooser,
         )
     }
-    tab.MediaTabEffects(
-        viewModel,
-        selectedMediaItem,
-        selectedMediaItemVersion,
-        instanceLinkMediaStreamUrl,
-        focusRequester,
-    )
 
     // The Go Live key acts only while the tab root itself has the keyboard, so the root takes it
     // when the tab opens and whenever media finishes loading -- the Load button or the file picker
     // would otherwise keep it, and Enter would press Load again.
     var rootFocused by remember { mutableStateOf(false) }
     LaunchedEffect(viewModel.mediaUrl, viewModel.isLoaded) { focusRequester.requestFocus() }
+    // Split view: the top card works a preview player of its own, and Go Live hands it over.
+    val split = appSettings.mediaSplitBrowse && presenterManager != null
+    val preview = remember { MediaViewModel() }
+    tab.MediaTabEffects(
+        live = viewModel,
+        preview = preview.takeIf { split },
+        scheduleItem = ScheduleMediaHandOver(selectedMediaItem, selectedMediaItemVersion, selectedMediaItemGoLive),
+        instanceLinkMediaStreamUrl = instanceLinkMediaStreamUrl,
+        focusRequester = focusRequester,
+    )
+    tab.splitLive = if (split) viewModel else null
+    val picked = if (split) preview else viewModel
     // Not for the media already on air: going live again would start it over.
-    val canGoLive = presenterManager != null && viewModel.isLoaded &&
-        !(presenterManager.isLive(Presenting.MEDIA) && presenterManager.mediaOnAir == viewModel.mediaUrl)
+    val canGoLive = presenterManager != null && picked.isLoaded &&
+        !(presenterManager.isLive(Presenting.MEDIA) && presenterManager.mediaOnAir == picked.mediaUrl)
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -226,13 +236,17 @@ fun MediaTab(
             .focusable()
             .onPreviewKeyEvent { keyEvent ->
                 tab.shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
-                    presenterManager?.let { tab.goLive(viewModel, it) }
+                    presenterManager?.let { tab.goLive(picked, it) }
                 } || tab.handleKey(viewModel, keyEvent)
             }
     ) {
-        tab.MediaTopCard(viewModel)
-        // Seek bar and preview share one card.
-        tab.MediaPreviewCard(viewModel, previewOutputPicker, Modifier.weight(1f))
+        tab.MediaTopCard(picked)
+        if (split) {
+            tab.MediaSplitBody(live = viewModel, preview = preview, modifier = Modifier.weight(1f))
+        } else {
+            // Seek bar and preview share one card.
+            tab.MediaPreviewCard(viewModel, previewOutputPicker, Modifier.weight(1f))
+        }
     }
 }
 
@@ -400,4 +414,4 @@ private fun fallbackPreviewOutput() = PreviewOutput(
     assignment = ScreenAssignment(),
 )
 
-private const val MILLIS_PER_SECOND = 1000.0
+internal const val MILLIS_PER_SECOND = 1000.0

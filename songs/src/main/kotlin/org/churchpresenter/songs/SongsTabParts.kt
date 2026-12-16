@@ -200,6 +200,8 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
         }
 
         SongLyricsSide(this)
+
+        if (showsLiveColumn) SongLiveColumn(this)
     }
 }
 
@@ -357,6 +359,8 @@ private fun SongsTabController.SongLyricsSide(row: RowScope) = with(row) {
         onAddToSchedule = onAddToSchedule,
         onPresenting = onPresenting,
         sendToPresenter = ::sendToPresenter,
+        followSelection = { followSelection() },
+        onToggleSplit = { onSettingsChange { s -> s.copy(songSplitBrowse = !s.songSplitBrowse) } },
         onMoveLanguage = { available, index, offset ->
             onSettingsChange { s -> s.moveSongLanguageAmong(available, index, offset) }
         },

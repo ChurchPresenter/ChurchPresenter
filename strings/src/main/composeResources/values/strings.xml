@@ -6054,4 +6054,11 @@
     <string name="song_title_credits_font">Credits font</string>
     <string name="song_title_credits_size">Credits size</string>
     <string name="song_title_credits">Credits under title</string>
+    <string name="split_browse_chip">Split</string>
+    <string name="split_browse_hint">Keep what is live in a column of its own while you browse</string>
+    <string name="split_preview_empty">Click an item to preview it here</string>
+    <string name="split_preview_hint">Double-click or Go Live to show it on screen</string>
+    <string name="split_preview_title">Preview</string>
+    <string name="schedule_option_row_buttons">Buttons on items</string>
+    <string name="split_preview_hint_media">Plays here without sound. Press Go Live to play it on screen.</string>
 </resources>

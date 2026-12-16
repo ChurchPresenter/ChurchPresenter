@@ -39,7 +39,7 @@ class MediaTabScheduleLiveTest {
         // in one handler, which is the whole cause.
         presenter.setPresentingMode(Presenting.MEDIA)
 
-        mediaTab(selectedMediaItem = clip(), presenterManager = presenter) { vm, _ ->
+        mediaTab(selectedMediaItem = clip(), selectedMediaItemGoLive = true, presenterManager = presenter) { vm, _ ->
             waitUntil { vm.isLoaded }
 
             assertFalse(
@@ -55,7 +55,11 @@ class MediaTabScheduleLiveTest {
         val presenter = FakeMediaOutput()
         presenter.setPresentingMode(Presenting.MEDIA)
 
-        mediaTab(selectedMediaItem = clip(url = "/media/sermon.mp4"), presenterManager = presenter) { vm, _ ->
+        mediaTab(
+            selectedMediaItem = clip(url = "/media/sermon.mp4"),
+            selectedMediaItemGoLive = true,
+            presenterManager = presenter,
+        ) { vm, _ ->
             waitUntil { vm.isLoaded }
 
             assertEquals("/media/sermon.mp4", vm.mediaUrl)
@@ -74,6 +78,23 @@ class MediaTabScheduleLiveTest {
 
             assertEquals(Presenting.NONE, presenter.onAir.value, "loading is not going live")
             assertFalse(presenter.clearDisplayRequested.value)
+        }
+    }
+
+    @Test
+    fun `in split view a clicked row loads into the preview, not the live player`() {
+        val presenter = FakeMediaOutput()
+        presenter.setPresentingMode(Presenting.MEDIA)
+        presenter.setCurrentMedia("/media/other.mp4", Constants.MEDIA_TYPE_LOCAL)
+        mediaTab(
+            selectedMediaItem = clip(url = "/media/sermon.mp4"),
+            presenterManager = presenter,
+            settings = { it.copy(mediaSplitBrowse = true) },
+        ) { vm, _ ->
+            waitForIdle()
+            assertFalse(vm.isLoaded, "the live player is left with what is on air")
+            assertFalse(presenter.clearDisplayRequested.value)
+            assertEquals("/media/other.mp4" to Constants.MEDIA_TYPE_LOCAL, presenter.currentMedia)
         }
     }
 }

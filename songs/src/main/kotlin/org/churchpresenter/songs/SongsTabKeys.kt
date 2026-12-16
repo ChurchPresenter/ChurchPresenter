@@ -40,7 +40,8 @@ internal fun SongsTabController.handleKey(keyEvent: KeyEvent, shortcuts: Shortcu
     // Section keys always push, and so do the line keys in line mode.
     val pushes = previousSection || nextSection || isLineMode
     when {
-        pushes && browsingAwayFromLive -> browsePausedHint = true
+        // In split browse nothing is pushed, so there is nothing to hold back.
+        pushes && browsingAwayFromLive && !browsePreviewOnly -> browsePausedHint = true
         previous -> previousKey(isLineMode)
         next -> nextKey(isLineMode)
         previousSection -> previousSectionKey()
@@ -53,6 +54,7 @@ internal fun SongsTabController.handleKey(keyEvent: KeyEvent, shortcuts: Shortcu
 private fun SongsTabController.handleSearchKey(keyEvent: KeyEvent, shortcuts: ShortcutMap): Boolean =
     when {
         shortcuts.matches(ShortcutAction.GO_LIVE, keyEvent) -> {
+            // A search that found nothing must not send whichever song happens to be highlighted.
             if (goLiveSelected()) tabFocusRequester.requestFocus()
             true
         }
@@ -70,7 +72,7 @@ private fun SongsTabController.browseSongs(forward: Boolean) {
 private fun SongsTabController.previousKey(isLineMode: Boolean) {
     if (isLineMode) {
         if (!live.titleSlideSelected && !viewModel.navigatePreviousLine()) backToTitleSlide()
-        sendToPresenter(goLive = isPresenting)
+        followSelection()
     } else if (!isPresenting) {
         live.titleSlideSelected = false
         viewModel.navigatePreviousSong()
@@ -80,7 +82,7 @@ private fun SongsTabController.previousKey(isLineMode: Boolean) {
 private fun SongsTabController.nextKey(isLineMode: Boolean) {
     if (isLineMode) {
         if (!leaveTitleSlide()) viewModel.navigateNextLine()
-        sendToPresenter(goLive = isPresenting)
+        followSelection()
     } else if (!isPresenting) {
         live.titleSlideSelected = false
         viewModel.navigateNextSong()
@@ -94,12 +96,12 @@ internal fun SongsTabController.previousSectionKey() {
         live.titleSlideSelected = false
         viewModel.navigatePreviousSong()
     }
-    sendToPresenter(goLive = isPresenting)
+    followSelection()
 }
 
 internal fun SongsTabController.nextSectionKey() {
     if (!leaveTitleSlide() && !viewModel.navigateNextSection() && !isPresenting) {
         viewModel.navigateNextSong()
     }
-    sendToPresenter(goLive = isPresenting)
+    followSelection()
 }

@@ -106,6 +106,9 @@ class PicturesViewModel private constructor(
     /** Files whose thumbnail could not be decoded, against the reason; see [PicturesState]. */
     val thumbnailFailures: Map<File, String> get() = state.thumbnailFailures
 
+    /** The picture last sent to the output from this tab, or null. */
+    val liveImagePath: String? get() = state.liveImagePath.value
+
     var selectedImageIndex: Int
         get() = state.selectedImageIndex.value
         set(value) { state.selectedImageIndex.value = value }

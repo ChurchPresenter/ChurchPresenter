@@ -95,7 +95,8 @@ internal fun presentationTab(
     remoteDialog: @Composable (onDismiss: () -> Unit) -> Unit = {},
     block: ComposeUiTest.(vm: PresentationViewModel, reports: PresentationReports) -> Unit,
 ) {
-    val appSettings = settings(AppSettings())
+    // The classic tab: split view, on by default for an operator, is driven by the tests about it.
+    val appSettings = settings(AppSettings(presentationSplitBrowse = false))
     val reports = PresentationReports()
     val vm = PresentationViewModel(appSettings)
     runComposeUiTest {

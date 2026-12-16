@@ -8,6 +8,22 @@ import org.churchpresenter.core.models.songs.SongTuning
 
 @Serializable
 data class AppSettings(
+    /** Whether the Songs tab keeps the live song's sections in a column of their own while another is browsed. */
+    val songSplitBrowse: Boolean = true,
+    /** Whether the Pictures tab previews a picture before it goes live, with what is live beside it. */
+    val picturesSplitBrowse: Boolean = true,
+    /** Whether the Presentation tab previews a slide before it goes live, with what is live beside it. */
+    val presentationSplitBrowse: Boolean = true,
+    /** Whether the Media tab previews a file before it plays on screen, with what is playing beside it. */
+    val mediaSplitBrowse: Boolean = true,
+    /** The buttons on each schedule item the operator has turned off, by `ScheduleRowButton` name. */
+    val hiddenScheduleRowButtons: Set<String> = emptySet(),
+    /** The Songs tab's split-view Live column, as wide as its left edge was dragged, in dp. */
+    val songLiveColumnWidthDp: Int = 240,
+    /** The split view's Preview and Live column in Pictures, Presentations and Media, as dragged, in dp. */
+    val picturesSplitWidthDp: Int = 320,
+    val presentationSplitWidthDp: Int = 320,
+    val mediaSplitWidthDp: Int = 320,
     /** Whether songs open in the simplified editor (title, author and one lyrics box) rather than the full one. */
     val simpleSongEditor: Boolean = false,
     /**
@@ -226,6 +242,6 @@ data class AppSettings(
          * Purely *additive* fields need no bump: `ignoreUnknownKeys` plus a default already handles
          * those in both directions.
          */
-        const val CURRENT_SETTINGS_VERSION = 27
+        const val CURRENT_SETTINGS_VERSION = 28
     }
 }

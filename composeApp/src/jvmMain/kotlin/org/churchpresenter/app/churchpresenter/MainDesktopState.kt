@@ -47,6 +47,9 @@ internal class MainDesktopState(
     var selectedPresentationItemVersion by mutableStateOf(0)
     var selectedMediaItem by mutableStateOf<ScheduleItem.MediaItem?>(null)
     var selectedMediaItemVersion by mutableStateOf(0)
+
+    /** Whether the media last handed over was sent live (a double-click or Go Live) or only opened. */
+    var selectedMediaItemGoLive by mutableStateOf(false)
     var selectedLowerThirdItem by mutableStateOf<ScheduleItem.LowerThirdItem?>(null)
     var selectedLowerThirdItemVersion by mutableStateOf(0)
     var selectedWebsiteItem by mutableStateOf<ScheduleItem.WebsiteItem?>(null)
@@ -83,6 +86,7 @@ internal class MainDesktopState(
         songAction: ScheduleSongAction = ScheduleSongAction.OPEN,
         songSource: String = "schedule",
         verseGoLive: Boolean = false,
+        mediaGoLive: Boolean = false,
     ): Boolean {
         when (item) {
             is ScheduleItem.SongItem -> {
@@ -101,7 +105,11 @@ internal class MainDesktopState(
                 selectedPresentationItem = item
                 selectedPresentationItemVersion++
             }
-            is ScheduleItem.MediaItem -> { selectedMediaItem = item; selectedMediaItemVersion++ }
+            is ScheduleItem.MediaItem -> {
+                selectedMediaItem = item
+                selectedMediaItemGoLive = mediaGoLive
+                selectedMediaItemVersion++
+            }
             is ScheduleItem.LowerThirdItem -> { selectedLowerThirdItem = item; selectedLowerThirdItemVersion++ }
             is ScheduleItem.WebsiteItem -> { selectedWebsiteItem = item; selectedWebsiteItemVersion++ }
             else -> return false

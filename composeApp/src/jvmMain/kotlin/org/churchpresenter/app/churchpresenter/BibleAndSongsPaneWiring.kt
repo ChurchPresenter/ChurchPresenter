@@ -84,6 +84,7 @@ internal fun MainDesktopScope.SongsTabPane() {
         },
         titleSlideFor = ::titleSlideSection,
         songEditor = { request -> AppSongEditor(request, theme, appSettings, onSettingsChange) },
+        outputVisible = presenterManager.showPresenterWindow.value,
         onSettingsChange = onSettingsChange,
         // The song folder is on the System page, which is the one Settings opens on.
         onOpenSettings = onShowSettings,

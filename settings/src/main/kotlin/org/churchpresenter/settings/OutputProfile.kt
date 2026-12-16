@@ -66,9 +66,9 @@ data class OutputProfile(
     val songMode: String = Constants.SONG_LANG_BOTH,
     val songTranslations: List<Int> = emptyList(),
     // Whether a lower third, an announcement or captions go up over what is on screen here, or
-    // replace it as they always did (the default).
+    // replace it as they always did. An announcement goes over it by default.
     val lowerThirdOverContent: Boolean = false,
-    val announcementsOverContent: Boolean = false,
+    val announcementsOverContent: Boolean = true,
     val captionsOverContent: Boolean = false,
     val songLookAhead: Boolean = false,
     val showChords: Boolean = true,

@@ -42,9 +42,13 @@ internal class SongsTabController(
     // are skipped unless something they read has changed.
     var appSettings by mutableStateOf(AppSettings())
     var isPresenting by mutableStateOf(false)
+    var outputVisible by mutableStateOf(true)
     var onAddToSchedule by mutableStateOf<AddSongToSchedule?>(null)
     var onPresenting by mutableStateOf<(Presenting) -> Unit>({})
     var typicalSongSeconds by mutableStateOf<(SongItem) -> Int?>({ null })
+
+    /** Asks for the songs folder -- a native folder chooser; null when it was cancelled. */
+    var chooseSongsFolder: suspend (title: String) -> String? = ::chooseFolderNatively
     var playCounts by mutableStateOf<SongPlayCounts?>(null)
     var songEditor by mutableStateOf<@Composable (SongEditorRequest) -> Unit>({})
     var density by mutableStateOf(Density(1f))
@@ -146,6 +150,7 @@ internal class SongsTabController(
         // instant sendSongSection instead — reusing the isDifferentSong condition already computed above.
         if (goLive && idx in items.indices) sendToInstanceLink(items[idx], isDifferentSong)
         live.songId = song?.songId
+        live.song = song
         live.sectionIndex = if (titleSlide != null) -1 else viewModel.selectedSectionIndex.value
         live.lineIndex = if (titleSlide != null) 0 else viewModel.selectedLineIndex.value
     }
@@ -260,7 +265,4 @@ internal class SongsTabController(
             else s.copy(windowedLayout = s.windowedLayout.copy(lyricsPanelWidthDp = widthDp))
         }
     }
-
-    /** Asks for the songs folder -- a native folder chooser; null when it was cancelled. */
-    var chooseSongsFolder: suspend (title: String) -> String? = ::chooseFolderNatively
 }

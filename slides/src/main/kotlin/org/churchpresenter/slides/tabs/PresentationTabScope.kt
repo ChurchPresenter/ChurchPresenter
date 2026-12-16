@@ -187,6 +187,9 @@ internal fun PresentationTabScope.PresentationLiveEffects(viewModel: Presentatio
     }
 
     LaunchedEffect(viewModel.selectedSlideIndex, viewModel.slideFiles.size) {
+        // Split view: picking a slide previews it, and only Go Live puts it on screen. Auto-play
+        // still steps the screen.
+        if (appSettings.presentationSplitBrowse && !viewModel.isPlaying) return@LaunchedEffect
         val idx = viewModel.selectedSlideIndex
         val enterAtLastStep = viewModel.consumeEnteredViaPreviousSlide()
         val anyScreenOnPresentation = presenterManager?.isLive(Presenting.PRESENTATION) == true ||

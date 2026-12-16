@@ -60,6 +60,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import org.churchpresenter.sharedui.composables.SplitBrowseChip
 import org.churchpresenter.slides.data.RecentPresentationFiles
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -170,6 +171,9 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
             }
         }
         if (presenterManager != null) {
+            SplitBrowseChip(appSettings.presentationSplitBrowse) {
+                onSettingsChange { s -> s.copy(presentationSplitBrowse = !s.presentationSplitBrowse) }
+            }
             PresentationGoLiveButton(viewModel, presenterManager)
         }
     }

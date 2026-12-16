@@ -71,10 +71,17 @@ class OverlayRenderTest {
         onAllNodesWithText(text, substring = true).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
     @Test
-    fun `by default the announcement replaces the verse`() = output(OutputProfile()) {
+    fun `by default the announcement goes over the verse`() = output(OutputProfile()) {
         assertTrue(shows(notice))
-        assertFalse(shows(verseText), "the verse must be taken down, as it always was")
+        assertTrue(shows(verseText), "the verse stays up under it")
     }
+
+    @Test
+    fun `an output set to replace the content with an announcement takes the verse down`() =
+        output(OutputProfile(announcementsOverContent = false)) {
+            assertTrue(shows(notice))
+            assertFalse(shows(verseText))
+        }
 
     @Test
     fun `an output set to put announcements over the content keeps the verse`() =

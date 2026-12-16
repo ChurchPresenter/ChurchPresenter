@@ -29,6 +29,9 @@ private const val VERSION_SONG_LANGUAGE_PLACES = 26
 /** Version 27: a look-ahead output's current lines are styled by Lyrics, not a style of their own. */
 private const val VERSION_LOOK_AHEAD_INTO_LYRICS = 27
 
+/** Split view's Live column in Songs, Pictures, Presentations and Media, and announcements over content, turned on. */
+private const val VERSION_LIVE_BY_DEFAULT = 28
+
 // Load, migrate, save, import and export, all against one file. The per-version steps it runs are
 // in
 // the Settings*Migrations.kt files beside it, the repairs in SettingsRepair.kt and the backups in
@@ -210,6 +213,7 @@ class SettingsManager internal constructor(
         }
         if (fromVersion < VERSION_SONG_LANGUAGE_PLACES) settings = migrateSongLanguagesToPlaces(settings)
         if (fromVersion < VERSION_LOOK_AHEAD_INTO_LYRICS) settings = migrateLookAheadIntoLyrics(settings)
+        if (fromVersion < VERSION_LIVE_BY_DEFAULT) settings = migrateLiveColumnsAndAnnouncements(settings)
         // The primary/secondary-bible output shorthand ("primary"/"secondary" bibleMode, converted
         // to a position in the stack) used to be migrated here as a typed, per-[ScreenAssignment]
         // step gated on `fromVersion < 6`. An output no longer carries `bibleMode` at all -- that

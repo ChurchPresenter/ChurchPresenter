@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.composables.ResizableSplitColumn
 import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.hosanna.composables.chip.InputChip
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
@@ -122,6 +123,12 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                     }
                 }
             }
+        }
+        if (appSettings.presentationSplitBrowse) {
+            ResizableSplitColumn(
+                savedWidthDp = appSettings.presentationSplitWidthDp,
+                onSave = { w -> onSettingsChange { it.copy(presentationSplitWidthDp = w) } },
+            ) { width -> PresentationSplitPane(viewModel, presenterManager, width) }
         }
     }
 }

@@ -14,12 +14,12 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.draw.alpha
+import org.churchpresenter.sharedui.composables.GoLiveButton
+import org.churchpresenter.sharedui.composables.SplitBrowseChip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -146,18 +146,16 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             }
         }
         if (presenterManager != null) {
-            val goLiveStr = stringResource(Res.string.go_live)
-            val goLiveKey = LocalShortcuts.current.label(ShortcutAction.GO_LIVE).ifEmpty { null }
-            Tooltip(text = goLiveStr, shortcut = goLiveKey) {
-                IconButton(
-                    icon = Icons.Default.Tv,
-                    contentDescription = stringResource(Res.string.go_live),
-                    onClick = { viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive) },
-                    modifier = Modifier.guideTarget(GuideTargets.PICTURES_GO_LIVE),
-                    enabled = viewModel.images.isNotEmpty(),
-                    hierarchy = ButtonHierarchy.Primary,
-                )
+            SplitBrowseChip(appSettings?.picturesSplitBrowse == true) {
+                onSettingsChange { s -> s.copy(picturesSplitBrowse = !s.picturesSplitBrowse) }
             }
+            GoLiveButton(
+                onClick = { viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive) },
+                enabled = viewModel.images.isNotEmpty(),
+                tooltipText = stringResource(Res.string.go_live),
+                modifier = Modifier.guideTarget(GuideTargets.PICTURES_GO_LIVE),
+                showsShortcut = true,
+            )
         }
     }
 }

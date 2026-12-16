@@ -84,6 +84,7 @@ class PicturesTabOptionsTest {
         block: ComposeUiTest.(Harness) -> Unit,
     ) {
         val settings = AppSettings(
+            picturesSplitBrowse = false,
             pictureSettings = PictureSettings(storageDirectory = startFolder?.absolutePath ?: ""),
         )
         val vm = PicturesViewModel(settings)

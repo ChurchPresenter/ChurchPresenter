@@ -2,6 +2,7 @@ package org.churchpresenter.media.composables
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toComposeImageBitmap
@@ -17,6 +18,13 @@ import androidx.compose.foundation.Image
 object SharedVideoOutput {
     val frame = mutableStateOf<ImageBitmap?>(null)
 }
+
+/**
+ * Whether a software player composed here writes its frames to [SharedVideoOutput] -- what every
+ * output shows. True everywhere but under [SoftwarePreviewPlayer], whose decoder exists only for the
+ * operator to look at a clip before it goes live, and must never reach the screens.
+ */
+internal val LocalPublishesToOutput = staticCompositionLocalOf { true }
 
 /**
  * A 1×1 transparent stand-in, drawn by [SharedVideoOutputDisplay] before any real frame exists.

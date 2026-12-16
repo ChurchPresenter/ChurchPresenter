@@ -71,6 +71,7 @@ internal fun ConvertFramesOffRenderThread(
     holder: MutableState<BufferedImage?>,
     out: MutableState<ImageBitmap?>,
 ) {
+    val publishes = LocalPublishesToOutput.current
     LaunchedEffect(Unit) {
         var lastVersion = 0L
         while (isActive) {
@@ -81,7 +82,7 @@ internal fun ConvertFramesOffRenderThread(
                 if (img != null) {
                     val bitmap = withContext(Dispatchers.Default) { img.toComposeImageBitmap() }
                     out.value = bitmap
-                    SharedVideoOutput.frame.value = bitmap
+                    if (publishes) SharedVideoOutput.frame.value = bitmap
                 }
             }
             delay(FRAME_INTERVAL_MS)

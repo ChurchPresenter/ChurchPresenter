@@ -116,7 +116,9 @@ class SongsTabParametersTest {
 
     @Test
     fun `the tab composes with every parameter given and recomposes with the same ones`() =
-        withLibrary({ AppSettings().withSongsEverywhere(SongSettings(storageDirectory = it.absolutePath)) }) { vm, s ->
+        withLibrary({
+            AppSettings(songSplitBrowse = false).withSongsEverywhere(SongSettings(storageDirectory = it.absolutePath))
+        }) { vm, s ->
             val c = Calls()
             var tick by mutableStateOf(0)
             runComposeUiTest {
@@ -145,7 +147,9 @@ class SongsTabParametersTest {
 
     @Test
     fun `the tab with only its required parameters survives a library change`() =
-        withLibrary({ AppSettings().withSongsEverywhere(SongSettings(storageDirectory = it.absolutePath)) }) { vm, s ->
+        withLibrary({
+            AppSettings(songSplitBrowse = false).withSongsEverywhere(SongSettings(storageDirectory = it.absolutePath))
+        }) { vm, s ->
             val selected = mutableListOf<LyricSection>()
             var tick by mutableStateOf(0)
             runComposeUiTest {

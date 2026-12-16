@@ -47,6 +47,8 @@ fun SongsTab(
     appSettings: AppSettings,
     /** How long a song usually stays on screen here, measured -- see `LiveDurationLog`. */
     typicalSongSeconds: (SongItem) -> Int? = { null },
+    /** Asks for the songs folder when Save finds none set; the platform's folder chooser by default. */
+    chooseSongsFolder: suspend (title: String) -> String? = ::chooseFolderNatively,
     /**
      * The song that has just gone live from this tab -- which is where songs are actually
      * presented from, rather than from a schedule row. The app records it for the usage report
@@ -80,14 +82,14 @@ fun SongsTab(
     onLineIndexChanged: (Int) -> Unit = {},
     onPresenting: (Presenting) -> Unit = { Presenting.NONE },
     isPresenting: Boolean = false,
+    /** Whether the output windows are showing -- off after the operator's Toggle Displays. */
+    outputVisible: Boolean = true,
     playCounts: SongPlayCounts? = null,
     dialogDismissSignal: Int = 0,
     /** What show-control steps ask of the tab, carried out as they arrive. */
     commands: Flow<SongCommand>? = null,
     /** Told, with the direction, when a step through the schedule finds the song at its end. */
     onAdvancePastEnd: (forward: Boolean) -> Unit = {},
-    /** Asks for the songs folder when Save finds none set; the platform's folder chooser by default. */
-    chooseSongsFolder: suspend (title: String) -> String? = ::chooseFolderNatively,
 ) {
     // Edit Song Dialog state (pure UI state — fine to keep here)
     val dialogs = rememberSongDialogRequests()
@@ -102,9 +104,9 @@ fun SongsTab(
     val currentLayout = if (isMaximized) appSettings.maximizedLayout else appSettings.windowedLayout
 
     val controller = remember(viewModel, dialogs, live) { SongsTabController(viewModel, dialogs, live) }
-    controller.chooseSongsFolder = chooseSongsFolder
     controller.appSettings = appSettings
     controller.isPresenting = isPresenting
+    controller.outputVisible = outputVisible
     controller.titleSlideFor = titleSlideFor
     controller.onSongWentLive = onSongWentLive
     controller.onInstanceLinkSendProject = onInstanceLinkSendProject
@@ -118,6 +120,7 @@ fun SongsTab(
     controller.onAddToSchedule = onAddToSchedule
     controller.onPresenting = onPresenting
     controller.typicalSongSeconds = typicalSongSeconds
+    controller.chooseSongsFolder = chooseSongsFolder
     controller.playCounts = playCounts
     controller.songEditor = songEditor
     controller.density = density

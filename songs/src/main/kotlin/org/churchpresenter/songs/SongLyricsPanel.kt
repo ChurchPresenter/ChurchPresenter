@@ -68,6 +68,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import org.churchpresenter.sharedui.composables.SectionLabelRow
+import org.churchpresenter.sharedui.composables.SplitBrowseChip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -162,12 +163,15 @@ internal fun RowScope.SongLyricsPanel(
     onAddToSchedule: ((Int, String, String, String) -> Unit)?,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    followSelection: () -> Unit,
     /** Moves one of the selected song's [available] languages in the install's Display order. */
     onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit = { _, _, _ -> },
     /** Names language [slot] install-wide -- blank goes back to "Language N". */
     onRenameLanguage: (slot: Int, name: String) -> Unit = { _, _ -> },
     /** Shows language [slot] in this panel, or hides it; the outputs are not affected. */
     onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit = { _, _ -> },
+    /** Turns split browse on or off -- the live song in a column of its own. Null leaves the chip out. */
+    onToggleSplit: (() -> Unit)? = null,
     /** What the empty library's buttons do. */
     library: SongLibraryActions = SongLibraryActions(),
     /** How many songs a folder chosen from the empty library loaded; 0 once a song is picked. */
@@ -197,6 +201,8 @@ internal fun RowScope.SongLyricsPanel(
             onMoveLanguage = onMoveLanguage,
             onRenameLanguage = onRenameLanguage,
             onShowLanguageInPanel = onShowLanguageInPanel,
+            splitBrowse = appSettings.songSplitBrowse,
+            onToggleSplit = onToggleSplit,
         )
         FocusLostBanner(
             focusRescue,
@@ -224,18 +230,7 @@ internal fun RowScope.SongLyricsPanel(
             )
         }
 
-        // Navigation hint — only in line mode, and drawn from the live bindings so a rebind is
-        // reflected here. Hidden when both pairs are unbound: a sentence naming keys that do
-        // nothing is worse than no hint.
-        val isLineModeHint = isSongLineMode(appSettings.operatorSongSettings())
-        if (isLineModeHint && lineNavHintStr.isNotEmpty()) {
-            Text(
-                text = lineNavHintStr,
-                style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp)
-            )
-        }
+        LineNavHint(isSongLineMode(appSettings.operatorSongSettings()), lineNavHintStr)
 
         // Where the keyboard is, when it is not on the list: in the search box, where the arrow keys
         // browse and nothing reaches the screen until Go Live; or held back from stepping a song that
@@ -279,7 +274,6 @@ internal fun RowScope.SongLyricsPanel(
                 currentSong = currentSong,
                 selectedSectionIndex = selectedSectionIndex,
                 selectedLineIndex = selectedLineIndex,
-                isPresenting = isPresenting,
                 live = live,
                 tabFocusRequester = tabFocusRequester,
                 lyricSections = lyricSections,
@@ -287,6 +281,7 @@ internal fun RowScope.SongLyricsPanel(
                 onLineSelected = onLineSelected,
                 onPresenting = onPresenting,
                 sendToPresenter = sendToPresenter,
+                followSelection = followSelection,
             )
         }
     }
@@ -309,6 +304,8 @@ private fun LyricsActionBar(
     onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit,
     onRenameLanguage: (slot: Int, name: String) -> Unit,
     onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
+    splitBrowse: Boolean = false,
+    onToggleSplit: (() -> Unit)? = null,
 ) {
     val editSongStr    = stringResource(Res.string.edit_song)
     val goLiveStr      = stringResource(Res.string.go_live)
@@ -323,44 +320,11 @@ private fun LyricsActionBar(
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
     ) {
-        // The install's song languages: their names and the order every output showing more than one
-        // follows. Always here, so a language can be added and named before any song is written in
-        // it -- the selected song's languages, every named one, and any just added to be named.
-        val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
-        val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
-        var added by remember { mutableIntStateOf(0) }
-        val languages = maxOf(songLanguages, named, added).coerceIn(1, MAX_SONG_TRANSLATIONS)
-        OrderSelector(
-            label = stringResource(Res.string.profile_box_languages),
-            entries = songSettings.languageDisplayOrder()
-                .filter { it < languages }
-                .map { slot ->
-                    OrderEntry(
-                        key = slot.toString(),
-                        name = songSettings.languageLabel(slot),
-                        placeholder = defaultSongLanguageName(slot),
-                        shown = slot !in panelHiddenLanguages,
-                    )
-                },
-            subtitle = stringResource(Res.string.song_language_places_subtitle),
-            moveUpLabel = stringResource(Res.string.move_language_up),
-            moveDownLabel = stringResource(Res.string.move_language_down),
-            onMove = { index, offset -> onMoveLanguage(languages, index, offset) },
-            rename = OrderRename(
-                label = stringResource(Res.string.song_translation_label),
-                hint = stringResource(Res.string.song_language_name_hint),
-                onRename = { key, name -> onRenameLanguage(key.toInt(), name) },
-                addLabel = stringResource(Res.string.song_add_translation),
-                onAdd = { added = languages + 1 }.takeIf { languages < MAX_SONG_TRANSLATIONS },
-            ),
-            shown = OrderShown(
-                label = stringResource(Res.string.song_language_panel_shown),
-                hint = stringResource(Res.string.song_language_panel_hint),
-                onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
-            ),
-            // As tall as the 34dp buttons beside it.
-            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+        LanguageOrderSelector(
+            currentSong, songSettings, panelHiddenLanguages, onMoveLanguage, onRenameLanguage, onShowLanguageInPanel,
         )
+
+        if (onToggleSplit != null) SplitBrowseChip(splitBrowse) { onToggleSplit(); tabFocusRequester.requestFocus() }
 
         if (currentSong != null) {
             Tooltip(text = editSongStr) {
@@ -477,7 +441,6 @@ private fun LyricsList(
     currentSong: SongItem?,
     selectedSectionIndex: Int,
     selectedLineIndex: Int,
-    isPresenting: Boolean,
     live: SongLiveState,
     tabFocusRequester: FocusRequester,
     lyricSections: () -> List<LyricSection>,
@@ -485,6 +448,8 @@ private fun LyricsList(
     onLineSelected: (Int) -> Unit,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    /** A click's send: the selection while it follows the screen, nothing in split browse. */
+    followSelection: () -> Unit,
 ) {
     if (currentSong == null) {
         NoSongSelected()
@@ -525,11 +490,11 @@ private fun LyricsList(
                     TitleSlideEntry(
                         currentSong = currentSong,
                         showSongNumber = appSettings.operatorSongSettings().titleSlideShowSongNumber,
-                        isPresenting = isPresenting,
                         live = live,
                         tabFocusRequester = tabFocusRequester,
                         onPresenting = onPresenting,
                         sendToPresenter = sendToPresenter,
+                        followSelection = followSelection,
                     )
                 }
             }
@@ -546,13 +511,13 @@ private fun LyricsList(
                         isPerLineMode = isSongLineMode(appSettings.operatorSongSettings()),
                         selectedSectionIndex = selectedSectionIndex,
                         selectedLineIndex = selectedLineIndex,
-                        isPresenting = isPresenting,
                         live = live,
                         tabFocusRequester = tabFocusRequester,
                         onSectionSelected = onSectionSelected,
                         onLineSelected = onLineSelected,
                         onPresenting = onPresenting,
                         sendToPresenter = sendToPresenter,
+                        followSelection = followSelection,
                     )
                     // No separator between sections: each one opens with its own labelled
                     // chip and rule, which is what divides them now.
@@ -580,11 +545,12 @@ private fun LyricsList(
 private fun TitleSlideEntry(
     currentSong: SongItem,
     showSongNumber: Boolean,
-    isPresenting: Boolean,
     live: SongLiveState,
     tabFocusRequester: FocusRequester,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    /** A click's send: the selection while it follows the screen, nothing in split browse. */
+    followSelection: () -> Unit,
 ) {
     val titleLine = songTitleLine(currentSong, showSongNumber)
     val creditLine = songCreditLine(currentSong)
@@ -610,7 +576,7 @@ private fun TitleSlideEntry(
                 // Clicking in this pane also takes the keyboard back: it is
                 // the operator saying "I am working here now", and a caret left
                 // in the search box means the verse keys still do nothing.
-                onClick = { sendTitleSlide(isPresenting); tabFocusRequester.requestFocus() },
+                onClick = { live.titleSlideSelected = true; followSelection(); tabFocusRequester.requestFocus() },
                 onDoubleClick = {
                     sendTitleSlide(true)
                     onPresenting(Presenting.LYRICS)
@@ -653,13 +619,14 @@ private fun LyricSectionEntry(
     isPerLineMode: Boolean,
     selectedSectionIndex: Int,
     selectedLineIndex: Int,
-    isPresenting: Boolean,
     live: SongLiveState,
     tabFocusRequester: FocusRequester,
     onSectionSelected: (Int) -> Unit,
     onLineSelected: (Int) -> Unit,
     onPresenting: (Presenting) -> Unit,
     sendToPresenter: (goLive: Boolean) -> Unit,
+    /** A click's send: the selection while it follows the screen, nothing in split browse. */
+    followSelection: () -> Unit,
 ) {
     val isSelected = !live.titleSlideSelected && sectionIndex == selectedSectionIndex
     val (hover, hovered) = rememberRowHover()
@@ -674,7 +641,7 @@ private fun LyricSectionEntry(
                 onClick = {
                     onSectionSelected(sectionIndex)
                     live.titleSlideSelected = false
-                    sendToPresenter(isPresenting)
+                    followSelection()
                     tabFocusRequester.requestFocus()
                 },
                 onDoubleClick = {
@@ -726,7 +693,7 @@ private fun LyricSectionEntry(
             onSectionSelected(sectionIndex)
             onLineSelected(lineIdx)
             live.titleSlideSelected = false
-            sendToPresenter(isPresenting)
+            followSelection()
             tabFocusRequester.requestFocus()
         } else null
         // Double-click on the words goes live too — at the clicked LINE,
@@ -765,3 +732,69 @@ private val LyricSectionShape = DefaultAppShapes.section
 
 /** The banners' side inset: the 8dp Back to Live and the lyrics sit in by. */
 private val LYRICS_BANNER_SIDE_PADDING = 8.dp
+
+/** The language order, names and panel visibility, with the languages the selected song and the install use. */
+@Composable
+private fun LanguageOrderSelector(
+    currentSong: SongItem?,
+    songSettings: SongSettings,
+    panelHiddenLanguages: List<Int>,
+    onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit,
+    onRenameLanguage: (slot: Int, name: String) -> Unit,
+    onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
+) {
+    // The install's song languages: their names and the order every output showing more than one
+    // follows. Always here, so a language can be added and named before any song is written in
+    // it -- the selected song's languages, every named one, and any just added to be named.
+    val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
+    val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
+    var added by remember { mutableIntStateOf(0) }
+    val languages = maxOf(songLanguages, named, added).coerceIn(1, MAX_SONG_TRANSLATIONS)
+    OrderSelector(
+        label = stringResource(Res.string.profile_box_languages),
+        entries = songSettings.languageDisplayOrder()
+            .filter { it < languages }
+            .map { slot ->
+                OrderEntry(
+                    key = slot.toString(),
+                    name = songSettings.languageLabel(slot),
+                    placeholder = defaultSongLanguageName(slot),
+                    shown = slot !in panelHiddenLanguages,
+                )
+            },
+        subtitle = stringResource(Res.string.song_language_places_subtitle),
+        moveUpLabel = stringResource(Res.string.move_language_up),
+        moveDownLabel = stringResource(Res.string.move_language_down),
+        onMove = { index, offset -> onMoveLanguage(languages, index, offset) },
+        rename = OrderRename(
+            label = stringResource(Res.string.song_translation_label),
+            hint = stringResource(Res.string.song_language_name_hint),
+            onRename = { key, name -> onRenameLanguage(key.toInt(), name) },
+            addLabel = stringResource(Res.string.song_add_translation),
+            onAdd = { added = languages + 1 }.takeIf { languages < MAX_SONG_TRANSLATIONS },
+        ),
+        shown = OrderShown(
+            label = stringResource(Res.string.song_language_panel_shown),
+            hint = stringResource(Res.string.song_language_panel_hint),
+            onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
+        ),
+        // As tall as the 34dp buttons beside it.
+        modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+    )
+}
+
+/**
+ * The line-mode navigation hint, drawn from the live bindings so a rebind is reflected here. Hidden
+ * outside line mode, and when both pairs are unbound: a sentence naming keys that do nothing is worse
+ * than no hint.
+ */
+@Composable
+private fun LineNavHint(lineMode: Boolean, hint: String) {
+    if (!lineMode || hint.isEmpty()) return
+    Text(
+        text = hint,
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
+        modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp),
+    )
+}

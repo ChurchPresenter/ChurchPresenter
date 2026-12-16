@@ -65,6 +65,8 @@ internal class MediaReports {
 internal fun mediaTab(
     settings: (AppSettings) -> AppSettings = { it },
     selectedMediaItem: ScheduleItem.MediaItem? = null,
+    /** Whether [selectedMediaItem] comes as a schedule go-live rather than a click. */
+    selectedMediaItemGoLive: Boolean = false,
     presenterManager: MediaOutput? = null,
     /** Which VLC world to compose in — see the note above. Defaults to "installed and working". */
     vlcAvailable: Boolean = true,
@@ -83,7 +85,8 @@ internal fun mediaTab(
     isBackground: (File, String?, BackgroundContent) -> Boolean = { _, _, _ -> false },
     block: ComposeUiTest.(vm: MediaViewModel, reports: MediaReports) -> Unit,
 ) {
-    val appSettings = settings(AppSettings())
+    // The classic tab: split view, on by default for an operator, is driven by the tests about it.
+    val appSettings = settings(AppSettings(mediaSplitBrowse = false))
     val reports = MediaReports()
     // The tab's very first line is `LocalMediaViewModel.current ?: return`, so without this the whole
     // composable is a no-op and every assertion below would be about an empty screen.
@@ -99,6 +102,7 @@ internal fun mediaTab(
                     MediaTab(
                         appSettings = appSettings,
                         selectedMediaItem = selectedMediaItem,
+                        selectedMediaItemGoLive = selectedMediaItemGoLive,
                         presenterManager = presenterManager,
                         onAddToSchedule = { url, title, type, subtitle ->
                             reports.scheduled += Triple(url, title, type)

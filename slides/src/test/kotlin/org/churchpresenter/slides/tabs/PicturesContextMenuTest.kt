@@ -58,7 +58,10 @@ class PicturesContextMenuTest {
             mkdirs()
             repeat(3) { solidImage(this, "pic$it.png", Color(it * 60, 0, 255 - it * 60)) }
         }
-        val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = folder.absolutePath))
+        val settings = AppSettings(
+            picturesSplitBrowse = false,
+            pictureSettings = PictureSettings(storageDirectory = folder.absolutePath),
+        )
         val vm = PicturesViewModel(settings).apply { runBlocking { openFolder(folder) } }
         val calls = Calls()
         val output = FakeSlidesOutput()
@@ -170,7 +173,10 @@ class PicturesContextMenuTest {
             mkdirs()
             repeat(2) { solidImage(this, "pic$it.png", Color(it * 60, 0, 0)) }
         }
-        val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = folder.absolutePath))
+        val settings = AppSettings(
+            picturesSplitBrowse = false,
+            pictureSettings = PictureSettings(storageDirectory = folder.absolutePath),
+        )
         val vm = PicturesViewModel(settings).apply { runBlocking { openFolder(folder) } }
         try {
             runComposeUiTest {

@@ -23,6 +23,9 @@ internal class PicturesState(appSettings: AppSettings?) {
 
     val selectedFolder = mutableStateOf<File?>(null)
 
+    /** The picture last sent to the output from this tab -- what the split view's Live panel shows. */
+    val liveImagePath = mutableStateOf<String?>(null)
+
     /** True when the chosen folder exists but its files could not be listed, e.g. no permission. */
     val folderUnreadable = mutableStateOf(false)
 

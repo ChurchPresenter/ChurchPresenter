@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.composables.ResizableSplitColumn
 import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -10,6 +11,9 @@ import org.churchpresenter.sharedui.composables.handleGoLiveKey
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -99,7 +103,9 @@ fun PicturesTab(
 ) {
     val folderDialogTitle = stringResource(Res.string.select_image_folder_dialog)
     val focusRequester = remember { FocusRequester() }
+    val split = appSettings?.picturesSplitBrowse == true
     PicturesEffects(
+        split = split,
         viewModel = viewModel,
         focusRequester = focusRequester,
         selectedPictureItem = selectedPictureItem,
@@ -181,11 +187,21 @@ fun PicturesTab(
             sidePadding = 4.dp,
         )
 
-        // ── Thumbnail grid ────────────────────────────────────────────
-        if (viewModel.images.isNotEmpty()) {
-            tabScope.PicturesGrid(viewModel)
-        } else {
-            tabScope.PicturesEmptyState(viewModel)
+        // ── Thumbnail grid, and in split view the Preview and Live column beside it ──
+        Row(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxHeight()) {
+                if (viewModel.images.isNotEmpty()) {
+                    tabScope.PicturesGrid(viewModel)
+                } else {
+                    tabScope.PicturesEmptyState(viewModel)
+                }
+            }
+            if (split) {
+                ResizableSplitColumn(
+                    savedWidthDp = appSettings.picturesSplitWidthDp,
+                    onSave = { w -> onSettingsChange { it.copy(picturesSplitWidthDp = w) } },
+                ) { width -> PicturesSplitPane(viewModel, presenterManager, width) }
+            }
         }
     }
 }
@@ -193,6 +209,8 @@ fun PicturesTab(
 /** Auto-scroll, loading a scheduled folder, and keeping the presenter in step. */
 @Composable
 private fun PicturesEffects(
+    /** Split view: picking a picture previews it, and only Go Live puts it on screen. */
+    split: Boolean,
     viewModel: PicturesViewModel,
     focusRequester: FocusRequester,
     selectedPictureItem: ScheduleItem.PictureItem?,
@@ -238,7 +256,9 @@ private fun PicturesEffects(
 
     // Sync presenter image when selection or presenting mode changes -- and when the pictures arrive: a
     // folder is listed off the event thread, so a row put live can reach here before its pictures have.
-    LaunchedEffect(viewModel.selectedImageIndex, viewModel.images.size, presenterManager) {
+    // Except in split view, where a pick is only a preview. A running slideshow still steps the screen there.
+    LaunchedEffect(viewModel.selectedImageIndex, viewModel.images.size, presenterManager, split) {
+        if (split && !viewModel.isPlaying) return@LaunchedEffect
         presenterManager?.let { viewModel.syncWithPresenter(it) }
     }
 

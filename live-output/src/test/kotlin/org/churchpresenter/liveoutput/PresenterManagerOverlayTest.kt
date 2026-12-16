@@ -181,9 +181,9 @@ class PresenterManagerOverlayTest {
         pm.setPresentingMode(Presenting.LYRICS)
         pm.setPresentingMode(Presenting.ANNOUNCEMENTS)
         pm.setPresentingMode(Presenting.LOWER_THIRD)
-        val lowerThirdOver = OutputProfile(lowerThirdOverContent = true)
+        val lowerThirdOver = OutputProfile(lowerThirdOverContent = true, announcementsOverContent = false)
         assertEquals(Presenting.ANNOUNCEMENTS, pm.unlockedModeFor(lowerThirdOver))
-        assertEquals(Presenting.LOWER_THIRD, pm.unlockedModeFor(OutputProfile()))
+        assertEquals(Presenting.LOWER_THIRD, pm.unlockedModeFor(OutputProfile(announcementsOverContent = false)))
     }
 
     @Test

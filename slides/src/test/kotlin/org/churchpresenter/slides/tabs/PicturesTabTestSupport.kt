@@ -121,6 +121,7 @@ internal fun picturesTab(
 ) {
     val appSettings = settings(
         AppSettings(
+            picturesSplitBrowse = false,
             pictureSettings = PictureSettings(storageDirectory = folder?.absolutePath ?: "")
         )
     )

@@ -114,3 +114,18 @@ private fun OutputProfile.withSongLanguagesAsPlaces(order: List<Int>): OutputPro
         songTranslations = slots.map { order.indexOf(it) }.filter { it >= 0 },
     )
 }
+
+/**
+ * Version 28: the split view's Live column is on in Songs, Pictures, Presentations and Media, and an
+ * announcement goes up over whatever is on screen on every profile. Each is still a switch; this sets
+ * it once for a file written while they were off by default, as a new install now has them.
+ */
+internal fun migrateLiveColumnsAndAnnouncements(settings: AppSettings): AppSettings = settings.copy(
+    songSplitBrowse = true,
+    picturesSplitBrowse = true,
+    presentationSplitBrowse = true,
+    mediaSplitBrowse = true,
+    projectionSettings = settings.projectionSettings.copy(
+        outputProfiles = settings.projectionSettings.outputProfiles.map { it.copy(announcementsOverContent = true) },
+    ),
+)

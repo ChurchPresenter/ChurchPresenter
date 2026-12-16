@@ -128,6 +128,11 @@ abstract class HappyPathHarness {
         secondaryBibleFile: String? = null,
         bibleSettings: BibleSettings = BibleSettings(),
     ): AppSettings = AppSettings(
+        // The classic tabs, where a click goes out: split view, on by default, has tests of its own.
+        songSplitBrowse = false,
+        picturesSplitBrowse = false,
+        presentationSplitBrowse = false,
+        mediaSplitBrowse = false,
         songSettings = songSettings.copy(storageDirectory = songsDir().absolutePath),
         bibleSettings = if (bibleFile == null) {
             bibleSettings

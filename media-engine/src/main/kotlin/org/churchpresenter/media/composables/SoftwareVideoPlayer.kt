@@ -1,6 +1,7 @@
 package org.churchpresenter.media.composables
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableIntState
@@ -290,6 +291,7 @@ private fun SoftwareMediaLoad(
 ) {
     val loadedUrl = loaded.url
     val loadedLoopVersion = loaded.loopVersion
+    val publishes = LocalPublishesToOutput.current
     LaunchedEffect(viewModel.mediaUrl, viewModel.loopRestartVersion, viewModel.vlcSubtitleReloadVersion) {
         val url = viewModel.mediaUrl
         // A reload forced by a subtitle format VLC has to burn in itself must not lose the
@@ -299,7 +301,7 @@ private fun SoftwareMediaLoad(
         loadedUrl.value = url
         loadedLoopVersion.intValue = viewModel.loopRestartVersion
         firstFrameCaptured.value = false  // reset so next file gets the 200 ms grace window
-        SharedVideoOutput.frame.value = null  // clear stale frame while new media loads
+        if (publishes) SharedVideoOutput.frame.value = null  // clear stale frame while new media loads
         // VLC's stop waits for its decoder threads. This player draws through callbacks, so it is
         // stopped on the thread that also releases it, and the load waits for that without
         // holding the event thread.
@@ -338,3 +340,16 @@ private fun SoftwareMediaLoad(
 
 /** What [SoftwareMediaLoad] last opened the player for: the url and the loop restart it began. */
 private class LoadedMedia(val url: MutableState<String>, val loopVersion: MutableIntState)
+
+/**
+ * A silent player of its own, for looking at a clip before it goes live -- the Media tab's split
+ * view. It decodes [viewModel] like [SoftwareVideoPlayer] and draws into [modifier], but its frames
+ * never reach [SharedVideoOutput], so nothing it plays can appear on an output; its audio is off.
+ * [viewModel] must be a view model of its own, never the one the outputs play.
+ */
+@Composable
+fun SoftwarePreviewPlayer(viewModel: MediaViewModel, modifier: Modifier = Modifier) {
+    CompositionLocalProvider(LocalPublishesToOutput provides false) {
+        SoftwareVideoPlayer(viewModel = viewModel, modifier = modifier, audioEnabled = false)
+    }
+}

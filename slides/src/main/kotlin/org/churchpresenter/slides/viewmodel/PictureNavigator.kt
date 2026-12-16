@@ -157,6 +157,7 @@ internal class PicturesLive(private val state: PicturesState) : PicturesPresenti
     ) {
         val currentImage = state.currentImage() ?: return
         presenterManager.setSelectedImagePath(currentImage.absolutePath)
+        state.liveImagePath.value = currentImage.absolutePath
         val nextIndex = state.selectedImageIndex.value + 1
         presenterManager.setNextImagePath(state.images.getOrNull(nextIndex)?.absolutePath)
         presenterManager.setPresentingMode(Presenting.PICTURES)
@@ -188,6 +189,7 @@ internal class PicturesLive(private val state: PicturesState) : PicturesPresenti
             val currentImage = state.currentImage()
             if (currentImage != null) {
                 presenterManager.setSelectedImagePath(currentImage.absolutePath)
+                state.liveImagePath.value = currentImage.absolutePath
                 val nextIndex = state.selectedImageIndex.value + 1
                 presenterManager.setNextImagePath(state.images.getOrNull(nextIndex)?.absolutePath)
             }

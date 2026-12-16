@@ -150,9 +150,12 @@ private fun RowScope.ScheduleRowActionButtons(
     onMarkNotDone: (() -> Unit)? = null,
 ) {
     val actionSize = if (isSection) IconButtonSize.Compact else IconButtonSize.Small
+    // The ones the operator has turned off in the options menu are left out.
+    val shown = LocalScheduleRowButtons.current
 
     @Composable
     fun removeButton() {
+        if (!shown.shows(ScheduleRowButton.REMOVE)) return
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_close),
             text = stringResource(Res.string.tooltip_remove),
@@ -167,7 +170,7 @@ private fun RowScope.ScheduleRowActionButtons(
         Spacer(modifier = Modifier.weight(1f))
     }
     if (onMarkNotDone != null) {
-        ScheduleRowActionButton(
+        if (shown.shows(ScheduleRowButton.MOVE_UP)) ScheduleRowActionButton(
             painter = rememberVectorPainter(Icons.Default.RestartAlt),
             text = stringResource(Res.string.schedule_row_mark_not_done),
             onClick = onMarkNotDone,
@@ -176,28 +179,28 @@ private fun RowScope.ScheduleRowActionButtons(
             tooltipBelow = removeFirst
         )
     }
-    ScheduleRowActionButton(
+    if (shown.shows(ScheduleRowButton.MOVE_UP)) ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_arrow_up),
         text = stringResource(Res.string.tooltip_move_up),
         onClick = onMoveUp,
         size = actionSize,
         tooltipBelow = removeFirst
     )
-    ScheduleRowActionButton(
+    if (shown.shows(ScheduleRowButton.MOVE_DOWN)) ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_arrow_down),
         text = stringResource(Res.string.tooltip_move_down),
         onClick = onMoveDown,
         size = actionSize,
         tooltipBelow = removeFirst
     )
-    ScheduleRowActionButton(
+    if (shown.shows(ScheduleRowButton.NOTE)) ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_note),
         text = stringResource(Res.string.tooltip_note),
         onClick = onToggleNote,
         size = actionSize,
         tooltipBelow = removeFirst
     )
-    if (!isSection && LocalShowControlEnabled.current) {
+    if (!isSection && LocalShowControlEnabled.current && shown.shows(ScheduleRowButton.CUE_ACTIONS)) {
         ScheduleRowActionButton(
             painter = rememberVectorPainter(Icons.Outlined.Bolt),
             text = stringResource(Res.string.tooltip_row_actions),
@@ -218,7 +221,7 @@ private fun RowScope.ScheduleRowActionButtons(
             size = actionSize,
             tooltipBelow = removeFirst
         )
-    } else {
+    } else if (shown.shows(ScheduleRowButton.GO_LIVE)) {
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_play),
             text = stringResource(Res.string.tooltip_go_live),
