@@ -45,9 +45,6 @@ internal class SongDialogRequests {
  */
 internal class SongLiveState {
     var songId by mutableStateOf<String?>(null)
-
-    /** The song [songId] names, as it was sent -- what the split view's live column lists. */
-    var song by mutableStateOf<SongItem?>(null)
     var sectionIndex by mutableStateOf(0)
     var lineIndex by mutableStateOf(0)
 

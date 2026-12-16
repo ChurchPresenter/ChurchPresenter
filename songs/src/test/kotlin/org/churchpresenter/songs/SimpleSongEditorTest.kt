@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -364,6 +365,48 @@ class SimpleSongEditorTest {
         assertEquals("Chorus\nsing", lyricsText())
         onNodeWithText("OK").performClick()
         assertEquals("Another", assertNotNull(saved).title)
+    }
+
+    @Test
+    fun `a song with no slides yet has nothing for the stage to draw`() =
+        editor(song = aSong(lyrics = emptyList()), appSettings = outputs) { _ ->
+            onNodeWithTag(SONG_STAGE_TAG).assertDoesNotExist()
+            onNodeWithText("0 slides").assertExists()
+        }
+
+    @Test
+    fun `a fresh install's own settings are enough to draw the stage`() =
+        editor(appSettings = AppSettings()) { _ ->
+            onNodeWithTag(SONG_STAGE_TAG).assertExists()
+        }
+
+    @Test
+    fun `typing a line of words moves the stage to the slide it is on`() = editor(appSettings = outputs) { _ ->
+        typeLyrics("Verse 1\nfirst\n\nsecond\n\nthird")
+        onNodeWithText("3 slides").assertExists()
+        onNodeWithTag(SONG_STAGE_TAG).assertExists()
+    }
+
+    @Test
+    fun `choosing a font from the bar makes it the song's own`() = editor { out ->
+        onNodeWithText("Arial").performClick()
+        waitForIdle()
+        // The list opens with the fonts that read well on a projector, each named with its kind.
+        onNodeWithText("Georgia", substring = true).performClick()
+        waitForIdle()
+        onNodeWithText("OK").performClick()
+        assertEquals("Georgia", assertNotNull(out.saved).textOverrides.font)
+    }
+
+    @Test
+    fun `choosing a colour from the bar makes it the song's own`() = editor { out ->
+        onNodeWithText("#FFFFFF").performClick()
+        waitForIdle()
+        onAllNodesWithText("OK").onLast().performClick()
+        waitForIdle()
+        onAllNodesWithText("OK").onLast().performClick()
+        waitForIdle()
+        assertNotNull(out.saved)
     }
 
     private companion object {

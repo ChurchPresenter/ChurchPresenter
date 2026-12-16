@@ -153,4 +153,36 @@ class SongTitleCreditsRenderTest {
         waitForIdle()
         onNodeWithText("John Newton", substring = true).assertDoesNotExist()
     }
+
+    @Test
+    fun `the credits ride under a title that shares its row with the song number`() = runComposeUiTest {
+        val withNumber = AppSettings(
+            songSettings = SongSettings(
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                songNumberCorner = Constants.NONE,
+                titlePosition = Constants.ABOVE_VERSE,
+                layoutExtras = SongLayoutExtras(titleCredits = SongTitleCredits(showAuthor = true)),
+            ),
+        )
+        draw {
+            SongPresenter(lyricSection = verse("Amazing grace").copy(songNumber = 42), appSettings = withNumber)
+        }
+        onNodeWithText("John Newton", substring = true).assertExists()
+        onNodeWithText("42", substring = true).assertExists()
+    }
+
+    @Test
+    fun `auto fit leaves room under the title for the credits line`() = runComposeUiTest {
+        val fitted = AppSettings(
+            songSettings = SongSettings(
+                titleDisplay = Constants.EVERY_PAGE,
+                lyricsFontSizeAutoFit = true,
+                layoutExtras = SongLayoutExtras(titleCredits = SongTitleCredits(showAuthor = true, fontSize = 30)),
+            ),
+        )
+        val sections = listOf(verse("Amazing grace how sweet the sound that saved a wretch like me"))
+        draw { SongPresenter(lyricSection = sections.first(), allLyricSections = sections, appSettings = fitted) }
+        onNodeWithText("John Newton", substring = true).assertExists()
+    }
 }

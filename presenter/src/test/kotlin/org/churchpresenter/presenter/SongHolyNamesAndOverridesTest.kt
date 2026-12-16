@@ -1,6 +1,7 @@
 package org.churchpresenter.presenter
 
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.songs.SongTextOverrides
 import org.churchpresenter.settings.SongSettings
 import kotlin.test.Test
@@ -54,6 +55,21 @@ class SongHolyNamesAndOverridesTest {
         val raised = section.withHolyNames(names)
         assertEquals(listOf("sing to God"), raised.lines)
         assertEquals(listOf("G  God"), raised.chordLines)
+    }
+
+    @Test
+    fun `a translation's lines are raised too`() {
+        val section = LyricSection(
+            lines = listOf("sing to god"),
+            translations = listOf(SectionTranslation(lines = listOf("chante a god"))),
+        )
+        assertEquals(listOf("chante a God"), section.withHolyNames(names).translations.single().lines)
+    }
+
+    @Test
+    fun `letters are only ever raised to the name's capitals, never lowered`() {
+        val mixed = HolyNameCapitalizer(listOf("Lamb of God"))
+        assertEquals("the LAMB oF GOD", mixed.apply("the lAMB oF gOD"))
     }
 
     @Test
