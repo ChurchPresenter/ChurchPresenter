@@ -64,6 +64,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
+import org.churchpresenter.sharedui.composables.measuresTrailing
+import org.churchpresenter.sharedui.composables.selectAllOnFirstClick
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -400,18 +402,20 @@ private fun SongListScope.SongSearchField(modifier: Modifier) {
         leadingIcon = painterResource(IconRes.drawable.ic_search),
         placeholder = stringResource(Res.string.search_songs),
         // Matches the labeled Song Book and Filter dropdowns beside it
-        inputModifier = Modifier.height(SONG_SEARCH_FIELD_HEIGHT),
+        inputModifier = Modifier.height(SONG_SEARCH_FIELD_HEIGHT).selectAllOnFirstClick(searchFocus),
         trailing = {
-            if (searchQuery.isNotEmpty()) {
-                // Focus goes back to the tab, not to this button — left on the IconButton, a
-                // following Enter or Space would just re-fire the clear. Matches BibleTab.
-                IconButton(
-                    icon = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.search_clear),
-                    onClick = { onSearchQueryChange(""); tabFocusRequester.requestFocus() },
-                    size = IconButtonSize.Compact,
-                    hierarchy = ButtonHierarchy.Tertiary,
-                )
+            Row(modifier = Modifier.measuresTrailing(searchFocus)) {
+                if (searchQuery.isNotEmpty()) {
+                    // Focus goes back to the tab, not to this button — left on the IconButton, a
+                    // following Enter or Space would just re-fire the clear. Matches BibleTab.
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.search_clear),
+                        onClick = { onSearchQueryChange(""); tabFocusRequester.requestFocus() },
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
+                }
             }
         },
     )
@@ -527,7 +531,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     ) {
         Text(
             text = if (song.number.isNotBlank()) "${song.number}. ${song.title}" else song.title,
-            style = AppTheme.typography.caption,
+            style = AppTheme.typography.bodyStrong,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

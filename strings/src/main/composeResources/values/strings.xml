@@ -6051,4 +6051,7 @@
     <string name="schedule_media_close_skip">Close without copying</string>
     <string name="schedule_media_close_title">Copy the schedule's media?</string>
     <string name="schedule_media_copying">Copying…</string>
+    <string name="song_title_credits_font">Credits font</string>
+    <string name="song_title_credits_size">Credits size</string>
+    <string name="song_title_credits">Credits under title</string>
 </resources>

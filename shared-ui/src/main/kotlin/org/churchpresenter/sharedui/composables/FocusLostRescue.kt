@@ -64,11 +64,12 @@ fun rememberFocusLostRescue(
     // focus again.
     LaunchedEffect(state.windowFocused) {
         val lost = state.windowFocused && !state.tabHasFocus && state.active
-        if (lost && guide?.wickTyping != true) {
+        if (lost && guide?.wickTyping != true && !state.anotherAppWindowFocused()) {
             state.restoreAwtFocusOwner()
             repeat(RESCUE_ATTEMPTS) {
-                // The click that brought the window back may have been into Wick's text box.
-                if (guide?.wickTyping == true) return@LaunchedEffect
+                // The click that brought the window back may have been into Wick's text box --
+                // or into another of the app's windows, a song editor say, which keeps the keys.
+                if (guide?.wickTyping == true || state.anotherAppWindowFocused()) return@LaunchedEffect
                 requester.requestFocus()
                 delay(RESCUE_INTERVAL_MS)
                 if (state.tabHasFocus) return@LaunchedEffect
@@ -78,7 +79,10 @@ fun rememberFocusLostRescue(
     return state
 }
 
-/** The rescue banner. Renders nothing while focus is healthy. */
+/**
+ * The rescue banner. Renders nothing while focus is healthy -- or, with [keepsPlace], stays drawn
+ * greyed out, so its coming and going never moves what is under it.
+ */
 @Composable
 fun FocusLostBanner(
     state: FocusLostRescueState,
