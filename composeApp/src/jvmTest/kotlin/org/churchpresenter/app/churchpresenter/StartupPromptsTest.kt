@@ -57,9 +57,12 @@ class StartupPromptsTest {
     }
 
     /** One start: the app comes up, its startup prompts run, and what is left open is read. */
-    private fun start(update: UpdateCheckResult = UpdateCheckResult.UpToDate): AppRootState {
+    private fun start(
+        update: UpdateCheckResult = UpdateCheckResult.UpToDate,
+        crashedLastRun: Boolean = false,
+    ): AppRootState {
         val root = AppRootState(application, scope, secondaryDisplays = { emptyList() }, SettingsManager(settingsDir))
-        root.beginStartupPrompts()
+        root.beginStartupPrompts(crashedLastRun)
         root.appReady = true
         runBlocking { root.openStartupPrompts(checkForUpdate = { update }, storyDelayMs = 0) }
         return root
@@ -104,6 +107,7 @@ class StartupPromptsTest {
             helper = if (wickIntroShowing) appSettings.helper.copy(introSeen = true) else appSettings.helper,
         )
         showSetupWizard = false
+        showCrashFeedback = false
         pendingUpdateResult = null
         showStoryPrompt = false
         settingsManager.saveSettings(appSettings)
@@ -162,6 +166,34 @@ class StartupPromptsTest {
         val opened = launchesAnswering(listOf(available, UpdateCheckResult.UpToDate, UpdateCheckResult.UpToDate))
 
         assertEquals(listOf(listOf("update"), emptyList(), listOf("wickIntro")), opened)
+    }
+
+    @Test
+    fun `the crash invitation has a start to itself, whatever else is due`() {
+        // A new install after a crash: the wizard is due, and so is an update.
+        val available = UpdateCheckResult.Available(UpdateInfo("99.0.0", releaseUrl = "", releaseNotes = ""))
+
+        val root = start(available, crashedLastRun = true)
+
+        assertEquals(listOf("ShowCrashFeedback"), root.openDialogs())
+        assertEquals(0L, root.appSettings.lastUpdateCheckTimestamp, "no check ran, so it is still due")
+    }
+
+    @Test
+    fun `an available update cannot join a start another dialog took`() {
+        SettingsManager(settingsDir).saveSettings(
+            AppSettings(eulaAcceptedVersion = CURRENT_EULA_VERSION, lastUpdateCheckTimestamp = 1L),
+        )
+        val available = UpdateCheckResult.Available(UpdateInfo("99.0.0", releaseUrl = "", releaseNotes = ""))
+
+        val root = start(available, crashedLastRun = true)
+
+        assertEquals(listOf("ShowCrashFeedback"), root.openDialogs())
+    }
+
+    @Test
+    fun `no crash invitation without opt-in analytics or after a clean run`() {
+        assertEquals(emptyList(), start(crashedLastRun = false).openDialogs().filter { it == "ShowCrashFeedback" })
     }
 
     @Test

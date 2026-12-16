@@ -3,6 +3,7 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.isDue
 import org.churchpresenter.settings.launched
 import org.churchpresenter.settings.promptAllowed
@@ -17,6 +18,9 @@ import org.churchpresenter.updater.UpdateChecker
  * The dialogs that open at startup without being asked for, spread across launches: one a start at
  * most, and a quiet start after it (StartupPromptPacing). The licence is not one of them — nothing
  * can be used before it is accepted.
+ *
+ * One dialog a launch, whatever it is: [claimStartupPrompt] says no once any prompt has taken this start,
+ * including the ones that ignore the pacing.
  */
 
 /**
@@ -26,6 +30,8 @@ import org.churchpresenter.updater.UpdateChecker
  * [ignoresPacing] is for what cannot wait a start: it still takes the start, so the next one is quiet.
  */
 internal enum class StartupPrompt(val ignoresPacing: Boolean = false) {
+    /** The invitation to send feedback after a crash; first in line, so nothing else shares its start. */
+    CRASH_FEEDBACK(ignoresPacing = true),
     SETUP_WIZARD,
 
     /** The first update check ever, shown whatever it found, to ask how often to check. */
@@ -39,17 +45,27 @@ internal enum class StartupPrompt(val ignoresPacing: Boolean = false) {
 
 /** Takes this start's dialog for [prompt], or says no: one already opened on this start or the one before. */
 internal fun AppRootState.claimStartupPrompt(prompt: StartupPrompt): Boolean {
+    if (startupPromptClaimed) return false
     val pacing = appSettings.startupPrompts
     if (!prompt.ignoresPacing && !pacing.promptAllowed()) return false
+    startupPromptClaimed = true
     appSettings = appSettings.copy(startupPrompts = pacing.prompted())
     settingsManager.saveSettings(appSettings)
     return true
 }
 
-/** Counts this start and lets the setup wizard, when due, take its dialog — before the window first shows it. */
-internal fun AppRootState.beginStartupPrompts() {
+/**
+ * Counts this start, then gives its one dialog to the crash feedback invitation when the last run
+ * ended badly, else to the setup wizard when due — before the window first shows either.
+ */
+internal fun AppRootState.beginStartupPrompts(crashedLastRun: Boolean = CrashReporter.didCrashLastRun) {
     appSettings = appSettings.copy(startupPrompts = appSettings.startupPrompts.launched())
     settingsManager.saveSettings(appSettings)
+    if (crashedLastRun && appSettings.analyticsReportingEnabled &&
+        claimStartupPrompt(StartupPrompt.CRASH_FEEDBACK)
+    ) {
+        showCrashFeedback = true
+    }
     if (showSetupWizard && !claimStartupPrompt(StartupPrompt.SETUP_WIZARD)) showSetupWizard = false
 }
 
@@ -65,8 +81,9 @@ internal suspend fun AppRootState.openStartupPrompts(
     val isFirstEverUpdateCheck = isFirstEverUpdateCheck(appSettings.lastUpdateCheckTimestamp)
     val updateCheckDue = appSettings.updateCheckInterval.isDueSince(appSettings.lastUpdateCheckTimestamp)
     // The first check ever always opens a dialog, so it runs only on a start that can show one.
-    val promptAllowed = appSettings.startupPrompts.promptAllowed()
-    if (shouldRunStartupUpdateCheck(updateCheckDue, isFirstEverUpdateCheck, promptAllowed)) {
+    // A start whose dialog is taken already skips the check, so a newer version is told of on one that is free.
+    val promptAllowed = !startupPromptClaimed && appSettings.startupPrompts.promptAllowed()
+    if (!startupPromptClaimed && shouldRunStartupUpdateCheck(updateCheckDue, isFirstEverUpdateCheck, promptAllowed)) {
         val result = checkForUpdate(appSettings.participateInPrereleases)
         appSettings = appSettings.copy(lastUpdateCheckTimestamp = System.currentTimeMillis())
         settingsManager.saveSettings(appSettings)

@@ -156,6 +156,7 @@ internal fun MainWindowScope.MainDesktopHost() {
             LocalShowControlDevMode provides devMode,
         ) {
             MainDesktop(
+                showCrashFeedbackAtStart = showCrashFeedback,
                 hostWindow = window,
                 appSettings = appSettings,
                 livePreviewAppSettings = effectiveAppSettings,
