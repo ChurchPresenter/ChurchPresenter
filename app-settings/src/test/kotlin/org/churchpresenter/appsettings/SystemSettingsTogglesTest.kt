@@ -25,7 +25,6 @@ import javax.swing.JOptionPane
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
-import org.churchpresenter.settings.BibleSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -120,23 +119,6 @@ class SystemSettingsTogglesTest {
             }
         } finally {
             unmockkAll()
-        }
-    }
-
-    @Test
-    fun `a folder's own Set All copies its path over every content folder`() {
-        val bibles = Files.createTempDirectory("set-all-bibles").toFile()
-        try {
-            runComposeUiTest {
-                val read = tab(AppSettings(bibleSettings = BibleSettings(storageDirectory = bibles.absolutePath)))
-                onAllNodesWithText("Set All")[0].performScrollTo().performClick()
-                waitForIdle()
-                val s = read()
-                assertEquals(bibles.absolutePath, s.songSettings.storageDirectory)
-                assertEquals(bibles.absolutePath, s.mediaStorageDirectory)
-            }
-        } finally {
-            bibles.deleteRecursively()
         }
     }
 

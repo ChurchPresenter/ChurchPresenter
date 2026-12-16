@@ -22,13 +22,19 @@ internal class SongDialogRequests {
     var creatingNew by mutableStateOf(false)
         private set
 
-    fun edit(song: SongItem?) { editing = song }
-    fun delete(song: SongItem?) { deleting = song }
-    fun createNew() { creatingNew = true }
+    /** Why the editor's last Save did not go through, until it is saved or closed. */
+    var saveError by mutableStateOf<String?>(null)
 
-    fun closeEditor() { editing = null }
+    /** Whether Save is waiting for a songs folder to be chosen. */
+    var folderPrompt by mutableStateOf(false)
+
+    fun edit(song: SongItem?) { editing = song; saveError = null }
+    fun delete(song: SongItem?) { deleting = song }
+    fun createNew() { creatingNew = true; saveError = null }
+
+    fun closeEditor() { editing = null; saveError = null; folderPrompt = false }
     fun closeDelete() { deleting = null }
-    fun closeNew() { creatingNew = false }
+    fun closeNew() { creatingNew = false; saveError = null; folderPrompt = false }
 }
 
 /**
@@ -39,6 +45,9 @@ internal class SongDialogRequests {
  */
 internal class SongLiveState {
     var songId by mutableStateOf<String?>(null)
+
+    /** The song [songId] names, as it was sent -- what the split view's live column lists. */
+    var song by mutableStateOf<SongItem?>(null)
     var sectionIndex by mutableStateOf(0)
     var lineIndex by mutableStateOf(0)
 

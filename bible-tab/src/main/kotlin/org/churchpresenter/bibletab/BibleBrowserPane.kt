@@ -124,10 +124,13 @@ internal fun ColumnScope.BibleBrowserPane(
     /** The schedule row a drag of a listed verse carries; null where verses cannot be dragged. */
     verseDragRow: ((Int) -> ScheduleItem?)? = null,
     /** Drawn under the verse pane, inside the same column — the history panel. */
+    /** Drawn left of the books -- the Bibles list, when it is on. */
+    leadingColumn: (@Composable () -> Unit)? = null,
     footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
         Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
+            leadingColumn?.invoke()
             BookCard(
                 books = books,
                 filteredBooks = filteredBooks,

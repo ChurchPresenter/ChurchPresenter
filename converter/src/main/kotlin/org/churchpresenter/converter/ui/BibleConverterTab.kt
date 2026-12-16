@@ -28,10 +28,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.bibleformats.XmlToSpbConverter
+import org.churchpresenter.converter.bible.EasyWorshipBible
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -50,6 +51,11 @@ fun BibleConverterTab(
     val pickers = LocalConverterPickers.current
     val scope = rememberCoroutineScope()
     val model = remember { ConversionViewModel(scope, BibleXmlJob()) { onConverted(BIBLE_CONVERSION) } }
+    // The app's own Bibles folder, when it has one, so a converted Bible is ready to use there.
+    val bibleLibrary = LocalBibleLibraryDirectory.current
+    LaunchedEffect(bibleLibrary) {
+        if (bibleLibrary.isNotBlank()) model.chooseOutputDir(File(bibleLibrary))
+    }
     val inputFiles = model.files
     val outputDir = model.outputDir
     val state = model.state
@@ -66,12 +72,13 @@ fun BibleConverterTab(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
       SectionCard(Strings.bibleTitle, Strings.bibleDesc) {
+        StepHeader(index = 1, complete = inputFiles.isNotEmpty(), label = Strings.bibleStepFiles)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StandardButton(
                 text = Strings.selectXmlFiles,
                 icon = rememberVectorPainter(Icons.Default.FileOpen),
                 onClick = {
-                val files = pickers.files(Strings.xmlBibleFiles, "xml", multiSelection = true)
+                val files = pickers.files(Strings.xmlBibleFiles, "xml", EasyWorshipBible.EXTENSION, multiSelection = true)
                 model.choose(files, Strings.fileCount(files.size))
             },
             )
@@ -88,17 +95,29 @@ fun BibleConverterTab(
                 hierarchy = ButtonHierarchy.Secondary,
                 intent = ButtonIntent.Neutral,
             )
-            if (inputFiles.isNotEmpty()) {
-                Text(Strings.fileCount(inputFiles.size), style = AppTheme.typography.caption)
-            }
         }
 
+        // The output folder is its own step, ahead of the list of Bibles chosen.
+        StepHeader(index = 2, complete = outputDir != null, label = Strings.bibleStepOutput)
         DestinationRow(
             path = outputDir?.absolutePath ?: Strings.sameAsInput,
             chosen = outputDir != null,
             warning = null,
             onBrowse = { pickers.directory()?.let { model.chooseOutputDir(it) } }
         )
+        if (inputFiles.isNotEmpty()) {
+            SelectedFilesCard(
+                summary = model.summary,
+                entries = rememberSelectedEntries(inputFiles),
+                onChange = {
+                    val files = pickers.files(
+                        Strings.xmlBibleFiles, "xml", EasyWorshipBible.EXTENSION, multiSelection = true,
+                    )
+                    model.choose(files, Strings.fileCount(files.size))
+                },
+                onClear = { model.startOver() },
+            )
+        }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state) {
@@ -179,14 +198,14 @@ fun BibleConverterTab(
     }
 }
 
-/** Zefania XML Bibles to `.spb`, written beside each input unless a folder was chosen. */
+/** Zefania XML and EasyWorship Bibles to `.spb`, written beside each input unless a folder was chosen. */
 private class BibleXmlJob : ConversionJob<List<PreviewItem>> {
     override fun preview(files: List<File>, destination: File?) = buildBiblePreview(files, destination)
 
     override fun converterFor(files: List<File>, destination: File?): (File) -> List<String> = { file ->
         try {
             val outFile = File(destination ?: file.parentFile, file.nameWithoutExtension + ".spb")
-            XmlToSpbConverter.convert(file, outFile)
+            EasyWorshipBible.convertAny(file, outFile)
             listOf("OK: ${file.name} -> ${outFile.name}")
         } catch (e: Exception) {
             listOf("ERROR: ${file.name} - ${e.message}")

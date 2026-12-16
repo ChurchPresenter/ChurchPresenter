@@ -32,6 +32,8 @@ suspend fun ScheduleViewModel.saveSchedule(
 ) {
     val existing = currentFilePath
     if (existing != null) {
+        // A schedule saved by hand keeps its files: they are copied into the library first.
+        copyMediaIntoLibrary()
         val file = File(existing)
         // Encoded here, where the rows are read; written off the event thread (a share can be slow).
         val text = encodedSchedule()
@@ -73,6 +75,7 @@ suspend fun ScheduleViewModel.saveScheduleAs(
         title = dialogTitle
     )
     if (file != null) {
+        copyMediaIntoLibrary()
         val text = encodedSchedule()
         withContext(Dispatchers.IO) {
             file.writeText(text)

@@ -42,3 +42,24 @@ internal fun parallelVerse(translation: BibleViewModel.LoadedTranslation, codeId
 /** Every translation after the first, each in its own passage for [codeIds]; see [parallelVerse]. */
 internal fun BibleViewModel.parallelVerses(codeIds: List<String>): List<SelectedVerse> =
     _loadedTranslations.value.drop(1).mapNotNull { parallelVerse(it, codeIds) }
+
+/**
+ * Every translation after the first, its passage for [codes] with each verse led by its number. A
+ * translation that prints several selected verses as one verse, as a split verse is, has nothing to
+ * tell apart and keeps its single passage as it is.
+ */
+internal fun BibleViewModel.numberedParallelVerses(
+    bookId: Int,
+    verseNumbers: List<Int>,
+    codes: List<String>,
+): List<SelectedVerse> = _loadedTranslations.value.drop(1).mapNotNull { translation ->
+    val whole = parallelVerse(translation, codes) ?: return@mapNotNull null
+    val found = verseNumbers.mapNotNull { number ->
+        val codeIds = codeIdsOf(_primaryBible.value, bookId, _selectedChapter.value, listOf(number))
+        translation.bible.getPassageByCodeIds(codeIds)?.let { number to it }
+    }
+    val printed = found.distinctBy { (_, passage) -> passage.displayChapter to passage.displayVerse }
+    if (found.size > 1 && printed.size == 1) whole else whole.copy(
+        verseText = printed.joinToString(" ") { (number, passage) -> numberedVerse(number, passage.verseText) },
+    )
+}

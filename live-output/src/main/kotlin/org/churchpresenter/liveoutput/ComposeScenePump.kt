@@ -94,6 +94,13 @@ class ComposeScenePump(
     private val shouldRender: () -> Boolean = { true },
     private val onPark: () -> Unit = {},
     /**
+     * Whether the whole tick -- render included -- counts against the frame interval, rather than
+     * only the time [OnFrame] took. On for NDI, which sends unclocked and wants each frame out as
+     * soon as it is drawn; off for the Browser Source, which must not render flat out when a render
+     * overruns its budget.
+     */
+    private val paceWholeTick: Boolean = false,
+    /**
      * Where the scene is built, rendered and closed — one thread, for the reason in the class doc.
      *
      * A parameter only so a test can see which thread the scene operations actually land on;
@@ -211,6 +218,7 @@ class ComposeScenePump(
 
     private suspend fun renderFrames(scene: ImageComposeScene, frame: FrameBuffer, onFrame: OnFrame) {
         var timeNanos = 0L
+        var lastFrameAt = 0L
         val intBuf = IntArray(width * height)
         var parked = false
         var lastRenderNanos: Long? = null
@@ -225,12 +233,18 @@ class ComposeScenePump(
                 // Keep the virtual clock on real time, so a client that connects after a long park
                 // does not resume mid-animation at a stale timestamp.
                 timeNanos += IDLE_POLL_MS * NANOS_PER_MILLI
+                lastFrameAt = 0L
                 delay(IDLE_POLL_MS)
                 continue
             }
 
             parked = false
-            timeNanos += frameNanos
+            // The scene's clock follows real time, not one tick per frame: when a render runs past
+            // its budget a per-frame step would slow every fade and slide-in down, so the output
+            // finished a transition well after the projector beside it had.
+            val tickStart = System.nanoTime()
+            timeNanos += if (lastFrameAt == 0L) frameNanos else (tickStart - lastFrameAt).coerceAtLeast(1L)
+            lastFrameAt = tickStart
             // These two together, in one hop, and not separately: `render` enters the same global
             // snapshot fan-out three more times per frame on its own (`javap -c` on
             // `BaseComposeScene`, ui-desktop 1.10.3 — recorded in `HungTestReporter`), so confining
@@ -245,10 +259,10 @@ class ComposeScenePump(
                 if (isDue(scene, lastRenderNanos)) scene.render(timeNanos) else null
             }
             if (img == null) {
-                pace { onUnchanged?.invoke() }
+                pace(tickStart) { onUnchanged?.invoke() }
             } else {
                 lastRenderNanos = System.nanoTime()
-                deliver(img, frame, intBuf, timeNanos / NANOS_PER_MILLI, onFrame)
+                deliver(readBack(img, frame, intBuf), intBuf, timeNanos / NANOS_PER_MILLI, tickStart, onFrame)
             }
         }
     }
@@ -259,16 +273,19 @@ class ComposeScenePump(
         return System.nanoTime() - lastRenderNanos >= unchangedRenderMs * NANOS_PER_MILLI
     }
 
-    /** Reads [img] back and hands it to [onFrame]. */
-    private suspend fun deliver(img: Image, frame: FrameBuffer, intBuf: IntArray, elapsedMs: Long, onFrame: OnFrame) {
-        val read = try {
+    /** Reads [img] back into [intBuf]; false when it could not be read. */
+    private suspend fun readBack(img: Image, frame: FrameBuffer, intBuf: IntArray): Boolean =
+        try {
             frame.readInto(img, intBuf)
         } finally {
             img.close()
         }
+
+    /** Hands [intBuf] to [onFrame], waiting out the rest of the tick that began at [tickStart]. */
+    private suspend fun deliver(read: Boolean, intBuf: IntArray, elapsedMs: Long, tickStart: Long, onFrame: OnFrame) {
         // A frame that could not be read back is skipped rather than sent: the buffer still
         // holds the previous one, and re-sending it would read as live content that has frozen.
-        pace {
+        pace(tickStart) {
             if (read) {
                 onFrame(intBuf, width, height, elapsedMs)
             } else {
@@ -277,8 +294,11 @@ class ComposeScenePump(
         }
     }
 
-    /** Runs [send] and waits out what is left of the tick. */
-    private suspend fun pace(send: suspend () -> Unit) {
+    /**
+     * Runs [send] and waits out what is left of the tick that began at [tickStart]: only what [send]
+     * took off it, or with [paceWholeTick] the render too.
+     */
+    private suspend fun pace(tickStart: Long, send: suspend () -> Unit) {
         val callbackStart = System.nanoTime()
         send()
         // Whatever the callback already waited comes off this tick. For NDI it waits a whole
@@ -286,17 +306,18 @@ class ComposeScenePump(
         // frames declare -- so delaying a full tick on top of that made a 30fps output deliver
         // about 15, and a fill+key one about 10, since that mode clocks two senders per tick.
         //
-        // Deliberately the callback's time and not the whole tick's: subtracting the render too
-        // would remove all pacing from any output whose render alone overruns its budget, and
-        // Browser Source has no downstream pacer to fall back on -- it would then render as
-        // fast as it possibly can, which is the opposite of what anyone wants from it.
+        // Deliberately the callback's time and not the whole tick's, unless [paceWholeTick]:
+        // subtracting the render too would remove all pacing from any output whose render alone
+        // overruns its budget, and Browser Source has no downstream pacer to fall back on -- it
+        // would then render as fast as it possibly can, which is the opposite of what anyone wants
+        // from it. NDI sends unclocked and asks for the whole tick.
         //
         // `yield` rather than `delay(0)` when nothing is left: `delay(0)` returns without
         // suspending, so the loop would never reschedule -- it pins a dispatcher thread, and
         // with no suspension point a `shouldRender` flag written by another thread may never
         // be observed at all. The park test catches exactly that.
-        val callbackMs = (System.nanoTime() - callbackStart) / NANOS_PER_MILLI
-        val remainingMs = tickDelayMs - callbackMs
+        val spentMs = (System.nanoTime() - if (paceWholeTick) tickStart else callbackStart) / NANOS_PER_MILLI
+        val remainingMs = tickDelayMs - spentMs
         if (remainingMs > 0) delay(remainingMs) else yield()
     }
 

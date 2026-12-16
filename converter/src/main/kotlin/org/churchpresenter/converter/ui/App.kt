@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +27,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.converter.bible.EasyWorshipBible
 import org.churchpresenter.converter.song.findFormatInputs
 import org.churchpresenter.converter.song.inputSize
 import org.churchpresenter.converter.song.matchesFormat
@@ -33,7 +35,6 @@ import org.churchpresenter.converter.song.outputNamesFor
 import org.churchpresenter.converter.song.SongFormatConverter
 import org.churchpresenter.converter.song.SongPreviewInfo
 import org.churchpresenter.converter.song.SpsToSongConverter
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -68,6 +69,10 @@ fun App(
     /** A [SongSources] id for the Songs tab to open on; a hidden or unknown one opens the default. */
     initialSongSource: String? = null,
     onConverted: (sourceId: String) -> Unit = {},
+    /** ChurchPresenter's song library folder, where an import offers to put its song book; blank standalone. */
+    songsDirectory: String = "",
+    /** ChurchPresenter's Bibles folder, where the Bible converter writes by default; blank standalone. */
+    biblesDirectory: String = "",
 ) {
     var selectedTab by remember { mutableStateOf(initialTab) }
     val tabs = listOf(Strings.tabBibles, Strings.tabSongs, Strings.tabDuplicates, Strings.tabRename, Strings.tabAlias)
@@ -82,8 +87,12 @@ fun App(
             ConverterTabRow(tabs, selectedTab) { selectedTab = it }
 
             when (selectedTab) {
-                0 -> BibleConverterTab(onConverted)
-                1 -> SongsTab(onConverted, initialSongSource)
+                0 -> CompositionLocalProvider(LocalBibleLibraryDirectory provides biblesDirectory) {
+                    BibleConverterTab(onConverted)
+                }
+                1 -> CompositionLocalProvider(LocalSongLibraryDirectory provides songsDirectory) {
+                    SongsTab(onConverted, initialSongSource)
+                }
                 2 -> DuplicateFinderTab()
                 3 -> BulkRenameTab()
                 4 -> SongAliasTab()
@@ -206,7 +215,7 @@ internal fun buildBiblePreview(files: List<File>, outputDir: File?): List<Previe
         val outDir = outputDir ?: file.parentFile
         val outFile = File(outDir, file.nameWithoutExtension + ".spb")
         val details = try {
-            val bible = XmlToSpbConverter.parse(file)
+            val bible = EasyWorshipBible.parseAny(file)
             val parts = mutableListOf<String>()
             parts.add("\"${bible.name}\"")
             parts.add("${bible.books.size} book(s)")
@@ -335,7 +344,9 @@ internal fun pickDirectory(): File? {
     return if (approved { chooser.showOpenDialog(null) }) chooser.selectedFile else null
 }
 
-internal fun findXmlFilesRecursive(dir: File): List<File> = findFilesRecursive(dir, "xml")
+/** The Bibles under [dir] the converter reads: Zefania XML and EasyWorship `.ewb`. */
+internal fun findXmlFilesRecursive(dir: File): List<File> =
+    (findFilesRecursive(dir, "xml") + findFilesRecursive(dir, EasyWorshipBible.EXTENSION)).sortedBy { it.absolutePath }
 
 private fun findFilesRecursive(dir: File, extension: String): List<File> =
     dir.walkTopDown()

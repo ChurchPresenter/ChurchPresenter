@@ -39,6 +39,8 @@ data class SongLayoutExtras(
      * [SongTitleSlideNumber].
      */
     val titleSlideNumber: SongTitleSlideNumber = SongTitleSlideNumber(),
+    /** The smaller credits line under the title on lyric pages -- see [SongTitleCredits]. */
+    val titleCredits: SongTitleCredits = SongTitleCredits(),
     /**
      * Where the title slide's other five elements sit -- see [SongTitleSlideOffsets].
      *
@@ -121,6 +123,18 @@ data class SongLayoutExtras(
      * a second group answering, as in a liturgy. A song's own `voice3:` wins over it.
      */
     val thirdVoiceColor: String = DEFAULT_THIRD_VOICE_COLOR,
+    /**
+     * Whether [holyNames] are capitalised where a song writes them in lowercase -- "god" drawn as
+     * "God", "holy spirit" as "Holy Spirit". Applied as the slide is drawn, like the case transform,
+     * so the stored lyrics never change and switching it off puts them back as they were written.
+     */
+    val capitalizeHolyNames: Boolean = false,
+    /**
+     * The names [capitalizeHolyNames] raises, each written the way it should appear. A list the
+     * operator edits rather than a fixed one: "lord" or "lamb" is not a holy name in every song,
+     * and a church singing in another language adds its own.
+     */
+    val holyNames: List<String> = DEFAULT_HOLY_NAMES,
     /**
      * The Lottie template the full-screen title slide plays instead of drawing its number, title and
      * credits itself; empty, or a file that is gone, draws the title slide as it always was. The
@@ -241,3 +255,27 @@ fun SongSettings.withElementShift(key: String, shift: SongElementShift): SongSet
         ),
     )
 }
+
+/** The names [SongLayoutExtras.holyNames] starts with, each as it should appear. */
+val DEFAULT_HOLY_NAMES: List<String> = listOf(
+    "God", "Jesus", "Christ", "Lord", "Holy Spirit", "Holy Ghost", "Messiah", "Savior", "Saviour",
+    "Redeemer", "Emmanuel", "Immanuel", "Yahweh", "Jehovah", "Almighty", "Lamb of God",
+    "King of Kings", "Lord of Lords", "Prince of Peace", "Alpha and Omega", "Calvary", "Zion",
+)
+
+/** The credits line's default size: about half the title's 70. */
+const val TITLE_CREDITS_FONT_SIZE = 36
+
+/**
+ * The credits drawn on a second, smaller line under the title on lyric pages, as the title slide
+ * draws them: the author, the composer. Off by default, so a profile looks as it did.
+ */
+@Serializable
+data class SongTitleCredits(
+    val showAuthor: Boolean = false,
+    val showComposer: Boolean = false,
+    /** The line's face; blank draws it in the title's. */
+    val fontType: String = "",
+    /** The line's size, in the title's own points. */
+    val fontSize: Int = TITLE_CREDITS_FONT_SIZE,
+)

@@ -8,6 +8,8 @@ import org.churchpresenter.core.models.songs.SongTuning
 
 @Serializable
 data class AppSettings(
+    /** Whether songs open in the simplified editor (title, author and one lyrics box) rather than the full one. */
+    val simpleSongEditor: Boolean = false,
     /**
      * Schema version of this settings document, used by `SettingsManager` to decide which
      * migrations still need to run. A file written before versioning existed has no such key and

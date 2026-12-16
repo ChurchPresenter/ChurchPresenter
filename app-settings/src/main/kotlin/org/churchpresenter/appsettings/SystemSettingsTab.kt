@@ -119,20 +119,6 @@ fun SystemSettingsTab(
 ) {
     val fileManager = FileManager()
 
-    val setAllDirectories: (String) -> Unit = { dir ->
-        onSettingsChange { s ->
-            s.copy(
-                bibleSettings = s.bibleSettings.copy(storageDirectory = dir),
-                songSettings = s.songSettings.copy(storageDirectory = dir),
-                pictureSettings = s.pictureSettings.copy(storageDirectory = dir),
-                streamingSettings = s.streamingSettings.copy(lowerThirdFolder = dir),
-                presentationStorageDirectory = dir,
-                mediaStorageDirectory = dir,
-                scheduleStorageDirectory = dir,
-            )
-        }
-    }
-
     val scrollState = rememberScrollState()
     Box(
         modifier = Modifier
@@ -156,8 +142,7 @@ fun SystemSettingsTab(
                 SystemStorageCard(
                     settings = settings,
                     onSettingsChange = onSettingsChange,
-                    fileManager = fileManager,
-                    onSetAll = setAllDirectories
+                    fileManager = fileManager
                 )
             }
             if (sideBySide) {

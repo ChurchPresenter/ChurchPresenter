@@ -14,6 +14,8 @@ dependencies {
     implementation(projects.composables)
     implementation(projects.coreModels)
     implementation(projects.settings)
+    // A song that could not be saved is logged, as well as shown in the editor.
+    implementation(projects.diagnostics)
     implementation(projects.theme)
     implementation(projects.songChords)
     // The song editor: its chord preview draws `ChordLine`, and its footer formats the typical

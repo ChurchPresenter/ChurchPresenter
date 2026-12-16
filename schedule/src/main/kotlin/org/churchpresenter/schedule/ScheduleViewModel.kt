@@ -37,6 +37,9 @@ class ScheduleViewModel(
     private val autoSaveIntervalMs: Long = AUTOSAVE_INTERVAL_MS,
     /** The folder Open and Save As start in -- the System settings' Schedules folder; blank for home. */
     internal val scheduleFolder: () -> String = { "" },
+    /** The Media and Pictures folders from System settings, where a saved schedule's files are copied. */
+    internal val mediaFolder: () -> String = { "" },
+    internal val picturesFolder: () -> String = { "" },
     /**
      * Returns once the key may be derived: the app passes the main window's first frame, so the
      * ~100 ms of PBKDF2 does not compete with startup. The default returns at once. A save or open

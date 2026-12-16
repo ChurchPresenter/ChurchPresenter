@@ -86,6 +86,8 @@ fun SongsTab(
     commands: Flow<SongCommand>? = null,
     /** Told, with the direction, when a step through the schedule finds the song at its end. */
     onAdvancePastEnd: (forward: Boolean) -> Unit = {},
+    /** Asks for the songs folder when Save finds none set; the platform's folder chooser by default. */
+    chooseSongsFolder: suspend (title: String) -> String? = ::chooseFolderNatively,
 ) {
     // Edit Song Dialog state (pure UI state — fine to keep here)
     val dialogs = rememberSongDialogRequests()
@@ -100,6 +102,7 @@ fun SongsTab(
     val currentLayout = if (isMaximized) appSettings.maximizedLayout else appSettings.windowedLayout
 
     val controller = remember(viewModel, dialogs, live) { SongsTabController(viewModel, dialogs, live) }
+    controller.chooseSongsFolder = chooseSongsFolder
     controller.appSettings = appSettings
     controller.isPresenting = isPresenting
     controller.titleSlideFor = titleSlideFor

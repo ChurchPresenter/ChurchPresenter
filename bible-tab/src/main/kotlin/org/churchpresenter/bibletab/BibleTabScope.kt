@@ -132,6 +132,11 @@ internal class BibleTabScope(
     var historyExpanded
         get() = ui.historyExpanded
         set(value) { ui.historyExpanded = value }
+    var bibleListFollow
+        get() = ui.bibleListFollow
+        set(value) { ui.bibleListFollow = value }
+    val webSearch
+        get() = ui.webSearch
     var selectedHistoryIdx
         get() = ui.selectedHistoryIdx
         set(value) { ui.selectedHistoryIdx = value }
@@ -347,10 +352,23 @@ internal class BibleLiveNavState {
     var liveNavPageStep    by mutableStateOf(false)
 }
 
-/** The history panel, detection list and search field state the tab remembers. */
+/** The history and web search panels, detection list and search field state the tab remembers. */
 @Stable
 internal class BibleTabUiState {
     var historyExpanded by mutableStateOf(true)
+
+    /** The web search's query, source and results, kept while the tab is open. */
+    val webSearch = WebSearchState()
+
+    /** Whether the web search panel under the history is open or folded to its heading. */
+    var webSearchExpanded by mutableStateOf(true)
+
+    /**
+     * What the Bibles list asked of the reload its click started: a single click previews the new
+     * Bible, so the verse is not re-sent when it loads ([BibleListFollow.HOLD]); a double-click puts
+     * it on screen once it has ([BibleListFollow.GO_LIVE]). Consumed by the first reload after it.
+     */
+    var bibleListFollow by mutableStateOf(BibleListFollow.NONE)
     var selectedHistoryIdx by mutableStateOf(-1)
     var selectedDetectionIdx by mutableStateOf(0)
 
@@ -496,3 +514,6 @@ internal fun BibleViewModel.tabStates() = BibleTabStates(
 
 /** A step the Bible tab takes as its arrow keys do, asked for from outside it by a macro. */
 enum class BibleStep { NEXT_VERSE, PREVIOUS_VERSE, NEXT_CHAPTER, PREVIOUS_CHAPTER }
+
+/** What the next reload of the Bibles should do with the selected verse -- see [BibleTabUiState.bibleListFollow]. */
+internal enum class BibleListFollow { NONE, HOLD, GO_LIVE }

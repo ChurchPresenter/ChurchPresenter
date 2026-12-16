@@ -31,7 +31,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -55,7 +54,6 @@ import org.churchpresenter.strings.generated.resources.media
 import org.churchpresenter.strings.generated.resources.no_directory_selected
 import org.churchpresenter.strings.generated.resources.pictures
 import org.churchpresenter.strings.generated.resources.presentation
-import org.churchpresenter.strings.generated.resources.set_all_directories
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.system_storage
 import org.churchpresenter.strings.generated.resources.system_storage_linked_count
@@ -295,7 +293,6 @@ internal fun SystemStorageCard(
     settings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     fileManager: FileManager,
-    onSetAll: (String) -> Unit,
 ) {
     val folders = storageFolders(settings, onSettingsChange)
     // A default folder not made yet is fine: the signage folder, say, is made the first time it is used.
@@ -353,18 +350,15 @@ internal fun SystemStorageCard(
                 }
                 else -> null
             }
-            var browseStart by remember { mutableStateOf<Dp?>(null) }
             StorageRow(
                 folder = folder,
                 status = statuses[index],
                 statusLine = statusLineFor(statuses[index], healthy),
-                onSetAll = onSetAll,
                 fileManager = fileManager,
-                onBrowsePlaced = { browseStart = it },
             )
             when (index) {
-                BIBLE_ROW -> BibleStorageDetail(folder.path, bibleFiles, browseStart, onSettingsChange)
-                SONGS_ROW -> SongsStorageDetail(folder.path, songScan, browseStart)
+                BIBLE_ROW -> BibleStorageDetail(folder.path, bibleFiles, onSettingsChange)
+                SONGS_ROW -> SongsStorageDetail(folder.path, songScan)
             }
             if (index < folders.lastIndex) {
                 HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = ROW_LINE_ALPHA))
@@ -418,9 +412,7 @@ private fun StorageRow(
     folder: StorageFolder,
     status: DirStatus,
     statusLine: StorageStatusLine,
-    onSetAll: (String) -> Unit,
     fileManager: FileManager,
-    onBrowsePlaced: (Dp) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     Row(
@@ -472,7 +464,6 @@ private fun StorageRow(
                     fileManager.chooseDirectory(currentDirectory = folder.path)?.let(folder.onPathChange)
                 }
             },
-            onPlaced = onBrowsePlaced,
         )
         val useDefault = folder.onUseDefault
         if (useDefault != null) {
@@ -481,16 +472,6 @@ private fun StorageRow(
                 onClick = useDefault,
                 intent = ButtonIntent.Success,
                 enabled = !folder.isDefault,
-            )
-        } else {
-            StandardButton(
-                text = stringResource(Res.string.set_all_directories),
-                onClick = { if (folder.path.isNotEmpty()) onSetAll(folder.path) },
-                // Green while the folder is usable: the button copies *this* path over the other
-                // content folders, so its colour is the same "this one is good" the row's dot and
-                // status line report.
-                intent = ButtonIntent.Success,
-                enabled = folder.path.isNotEmpty(),
             )
         }
     }

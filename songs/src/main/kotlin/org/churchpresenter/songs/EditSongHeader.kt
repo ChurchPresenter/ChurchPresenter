@@ -231,7 +231,7 @@ internal fun CardLabel(text: String) {
 
 /** A metadata field: its caption above, its value typed straight into the card. */
 @Composable
-private fun RowScope.FieldCard(
+internal fun RowScope.FieldCard(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -283,7 +283,7 @@ private const val NEW_SONGBOOK_KEY = "//new"
  * library with no song book folders can still take a new song.
  */
 @Composable
-private fun RowScope.SongbookCard(
+internal fun RowScope.SongbookCard(
     songbook: String,
     songbooks: List<String>,
     isVisible: Boolean,
