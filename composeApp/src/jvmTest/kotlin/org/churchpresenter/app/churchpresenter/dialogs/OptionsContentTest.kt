@@ -255,6 +255,16 @@ class OptionsContentTest {
     }
 
     @Test
+    fun `the Songs tab sits after Bible and its simple editor switch feeds back into saved settings`() =
+        dialog(initialTab = 2) { result ->
+            tab("Songs").assertIsSelected()
+            onNode(isToggleable() and hasText("Simplified song editor")).performScrollTo().performClick()
+            onNodeWithText("Apply").performClick()
+
+            assertEquals(false, result.saved?.simpleSongEditor)
+        }
+
+    @Test
     fun `toggling a checkbox on the Bible tab feeds back into saved settings`() = dialog(initialTab = 1) { result ->
         // The checkbox and its label are siblings, so the label is not clickable -- the toggleable
         // node is what has to be pressed. Index 0 is split browse mode, the first of the tab's two

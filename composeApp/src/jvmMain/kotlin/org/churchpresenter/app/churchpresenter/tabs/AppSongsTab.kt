@@ -12,6 +12,9 @@ import androidx.compose.ui.Modifier
 import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.dialogs.songEditorBackgroundButton
 import org.churchpresenter.songs.EditSongDialog
+import org.churchpresenter.songs.EditorWindowHost
+import org.churchpresenter.songs.modelessEditorWindow
+import org.churchpresenter.songs.ownedEditorWindow
 import org.churchpresenter.liveoutput.lottieBandPath
 import org.churchpresenter.settings.stageMonitorScreenIndices
 import org.churchpresenter.telemetry.isChordChartPresentation
@@ -40,6 +43,10 @@ fun AppSongEditor(
     theme: ThemeMode,
     appSettings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+    /** Opens the simplified editor's window; a test passes one that draws the editor in place. */
+    simpleWindow: EditorWindowHost = ::modelessEditorWindow,
+    /** Opens the full editor's window; likewise. */
+    fullWindow: EditorWindowHost = ::ownedEditorWindow,
 ) {
     // The song as typed in the editor just left, until this request closes.
     var carried by remember(request.isVisible, request.song) { mutableStateOf<SongItem?>(null) }
@@ -63,6 +70,7 @@ fun AppSongEditor(
             folderPrompt = request.folderPrompt,
             appSettings = appSettings,
             windowContent = { content -> GuideSpotlightHost(Modifier.fillMaxSize()) { content() } },
+            host = simpleWindow,
         )
         return
     }
@@ -89,6 +97,7 @@ fun AppSongEditor(
         onUseSimpleEditor = { typed -> switchEditor(simple = true, typed) },
         saveError = request.saveError,
         folderPrompt = request.folderPrompt,
+        host = fullWindow,
     )
 }
 

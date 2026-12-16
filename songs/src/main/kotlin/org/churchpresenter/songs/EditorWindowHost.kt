@@ -21,7 +21,7 @@ typealias EditorWindowHost =
 /** The simplified editor's window: above the main window, but not blocking it. */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-internal fun modelessEditorWindow(title: String, onClose: () -> Unit, content: @Composable () -> Unit) {
+fun modelessEditorWindow(title: String, onClose: () -> Unit, content: @Composable () -> Unit) {
     DialogWindow(
         onCloseRequest = onClose,
         state = rememberCenteredDialogState(LocalMainWindowState.current, EDITOR_WIDTH.dp, EDITOR_HEIGHT.dp),
@@ -36,7 +36,7 @@ internal fun modelessEditorWindow(title: String, onClose: () -> Unit, content: @
 
 /** The full editor's window, owned by the main window it was opened from. */
 @Composable
-internal fun ownedEditorWindow(title: String, onClose: () -> Unit, content: @Composable () -> Unit) {
+fun ownedEditorWindow(title: String, onClose: () -> Unit, content: @Composable () -> Unit) {
     OwnedDialogWindow(
         onCloseRequest = onClose,
         state = rememberCenteredDialogState(LocalMainWindowState.current, EDITOR_WIDTH.dp, EDITOR_HEIGHT.dp),
