@@ -459,7 +459,6 @@ private fun ColumnScope.BibleBrowser(
                 leadingColumn = bibleListColumn(viewModel, showBibleList),
             ) {
                 BibleTabHistory(viewModel)
-                BibleTabWebSearch(viewModel)
             }
         }
     }

@@ -6,7 +6,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.Bible
-import org.churchpresenter.bibleformats.BookNames
 import org.churchpresenter.bibletab.BibleViewModel.Companion.CANONICAL_BOOK_COUNT
 
 internal fun Bible.getCanonicalBooks(): List<String> = getBooks().take(BibleViewModel.CANONICAL_BOOK_COUNT)
@@ -117,17 +116,4 @@ fun BibleViewModel.addCanonicalRefToSchedule(
     val details = bible.getVerseDetailsByCode(bookId, chapter, verse) ?: return false
     onAdd(details.bookName, details.displayChapter, details.displayVerse, details.verseText, "", bookId)
     return true
-}
-
-/**
- * How web result [verse] reads in the loaded Bible: its book's name there (English where that Bible
- * has no such book), chapter and verse, and the Bible's own wording when it has the verse.
- */
-internal fun BibleViewModel.webVerseLabel(verse: WebVerse): WebVerseLabel {
-    val bible = _primaryBible.value
-    val book = bible?.getBookName(verse.book) ?: BookNames.ENGLISH[verse.book] ?: verse.book.toString()
-    val range = if (verse.verseEnd > verse.verse) "${verse.verse}-${verse.verseEnd}" else "${verse.verse}"
-    val local = bible?.getVerseDetailsByCode(verse.book, verse.chapter, verse.verse)
-        ?.verseText?.takeIf { it.isNotBlank() }
-    return WebVerseLabel("$book ${verse.chapter}:$range", local)
 }

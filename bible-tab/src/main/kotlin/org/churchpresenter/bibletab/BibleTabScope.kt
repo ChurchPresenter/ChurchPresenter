@@ -135,8 +135,6 @@ internal class BibleTabScope(
     var bibleListFollow
         get() = ui.bibleListFollow
         set(value) { ui.bibleListFollow = value }
-    val webSearch
-        get() = ui.webSearch
     var selectedHistoryIdx
         get() = ui.selectedHistoryIdx
         set(value) { ui.selectedHistoryIdx = value }
@@ -352,16 +350,10 @@ internal class BibleLiveNavState {
     var liveNavPageStep    by mutableStateOf(false)
 }
 
-/** The history and web search panels, detection list and search field state the tab remembers. */
+/** The history panel, detection list and search field state the tab remembers. */
 @Stable
 internal class BibleTabUiState {
     var historyExpanded by mutableStateOf(true)
-
-    /** The web search's query, source and results, kept while the tab is open. */
-    val webSearch = WebSearchState()
-
-    /** Whether the web search panel under the history is open or folded to its heading. */
-    var webSearchExpanded by mutableStateOf(true)
 
     /**
      * What the Bibles list asked of the reload its click started: a single click previews the new
