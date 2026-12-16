@@ -18,15 +18,10 @@ import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.resolvedFor
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogModalityType
-import androidx.compose.ui.window.DialogWindow
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.author
 import org.churchpresenter.strings.generated.resources.cancel
@@ -51,7 +46,6 @@ import org.jetbrains.compose.resources.stringResource
  *
  * [onUseFullEditor] hands the song as typed so far to the full editor, so switching keeps the edit.
  */
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun SimpleSongEditorDialog(
     isVisible: Boolean,
@@ -70,17 +64,14 @@ fun SimpleSongEditorDialog(
     /** What the outputs draw by, for the stage and the formatting bar's starting values. */
     appSettings: AppSettings? = null,
     windowContent: @Composable (content: @Composable () -> Unit) -> Unit = { it() },
+    /** Opens the window; the real one unless a test draws the content in place. */
+    host: EditorWindowHost = ::modelessEditorWindow,
 ) {
     if (!isVisible || song == null) return
-    DialogWindow(
-        onCloseRequest = onDismiss,
-        state = rememberCenteredDialogState(LocalMainWindowState.current, 1280.dp, 820.dp),
-        title = if (isNewSong) stringResource(Res.string.new_song) else stringResource(Res.string.edit_song),
-        resizable = true,
-        // Above the main window but not blocking it, as the full editor is.
-        modalityType = DialogModalityType.Modeless,
+    host(
+        if (isNewSong) stringResource(Res.string.new_song) else stringResource(Res.string.edit_song),
+        onDismiss,
     ) {
-        TakesKeyboard(window)
         windowContent {
             SimpleSongEditorContent(
                 song, songbooks, existingSongs, isNewSong, theme, isVisible, onDismiss, onSave, onUseFullEditor,

@@ -23,18 +23,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.edit_song
@@ -45,7 +42,6 @@ import org.churchpresenter.strings.generated.resources.song_stats
 import org.churchpresenter.strings.generated.resources.song_typical_live
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.PaneTab
 import org.churchpresenter.sharedui.composables.PaneTabRow
@@ -61,7 +57,6 @@ import org.churchpresenter.theme.AppTheme
 /** The Background button's slot: the app draws `:profiles`' `SongBackgroundButton` in it. */
 typealias SongBackgroundButtonSlot = @Composable (SongBackgroundButtonState) -> Unit
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun EditSongDialog(
     isVisible: Boolean,
@@ -111,17 +106,15 @@ fun EditSongDialog(
     saveError: String? = null,
     /** Set while Save waits for a songs folder: the warning asking for one. */
     folderPrompt: SongsFolderPrompt? = null,
+    /** Opens the window; the real one unless a test draws the content in place. */
+    host: EditorWindowHost = ::ownedEditorWindow,
 ) {
     if (!isVisible || song == null) return
 
-    val mainWindowState = LocalMainWindowState.current
-    OwnedDialogWindow(
-        onCloseRequest = onDismiss,
-        state = rememberCenteredDialogState(mainWindowState, 1280.dp, 820.dp),
-        title = if (isNewSong) stringResource(Res.string.new_song) else stringResource(Res.string.edit_song),
-        resizable = true,
+    host(
+        if (isNewSong) stringResource(Res.string.new_song) else stringResource(Res.string.edit_song),
+        onDismiss,
     ) {
-        TakesKeyboard(window)
         windowContent {
             EditSongContent(
                 song = song,

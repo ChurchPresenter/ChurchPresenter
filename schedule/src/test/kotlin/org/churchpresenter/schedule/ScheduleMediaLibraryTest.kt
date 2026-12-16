@@ -95,4 +95,64 @@ class ScheduleMediaLibraryTest {
         val plan = ScheduleMediaLibrary.plan(listOf(clip(video)), mediaDir = null, picturesDir = null)
         assertTrue(plan.isEmpty)
     }
+
+    @Test
+    fun `copying a file that is already there with the same size writes nothing again`() {
+        val video = file(usb, "again.mp4")
+        run(clip(video))
+        val copy = File(media, "again.mp4")
+        val stamp = copy.lastModified().also { copy.setLastModified(it - 60_000) }
+        val second = ScheduleMediaLibrary.plan(listOf(clip(video)), media, pictures)
+        ScheduleMediaLibrary.copy(second)
+        assertEquals(stamp - 60_000, copy.lastModified(), "the copy already in the library is kept as it is")
+    }
+
+    @Test
+    fun `a picture folder already inside the library is left alone`() {
+        val inside = File(pictures, "Slides").apply { mkdirs() }
+        file(inside, "a.jpg")
+        val row = run(folderRow(inside)).single() as ScheduleItem.PictureItem
+        assertEquals(inside.absolutePath, row.folderPath)
+    }
+
+    @Test
+    fun `a single picture whose file is gone is left alone`() {
+        val slides = File(usb, "Gone").apply { mkdirs() }
+        val row = run(folderRow(slides, File(slides, "missing.jpg"))).single() as ScheduleItem.PictureItem
+        assertEquals(slides.absolutePath, row.folderPath)
+    }
+
+    @Test
+    fun `two clips of the same name from different folders each get a place of their own`() {
+        val a = file(File(usb, "one"), "song.mp4", "aaa")
+        val b = file(File(usb, "two"), "song.mp4", "bbbb")
+        val rows = run(clip(a).copy(id = "a"), clip(b).copy(id = "b")).map { (it as ScheduleItem.MediaItem).mediaUrl }
+        assertEquals(2, rows.toSet().size)
+        assertEquals(setOf("aaa", "bbbb"), rows.map { File(it).readText() }.toSet())
+    }
+
+    @Test
+    fun `the schedule counts what is outside the library and copies it, pointing its rows at the copies`() {
+        val video = file(usb, "count.mp4")
+        val vm = ScheduleViewModel(mediaFolder = { media.absolutePath }, picturesFolder = { pictures.absolutePath })
+        vm.addOrPush(clip(video))
+        kotlinx.coroutines.runBlocking {
+            assertEquals(1, vm.libraryCopiesPending())
+            assertEquals(1, vm.copyMediaIntoLibrary())
+            assertEquals(0, vm.libraryCopiesPending(), "nothing is left outside once the rows follow the copies")
+            assertEquals(0, vm.copyMediaIntoLibrary(), "and a second pass has nothing to copy")
+        }
+        val row = vm.scheduleItems.single() as ScheduleItem.MediaItem
+        assertEquals(File(media, "count.mp4").absolutePath, row.mediaUrl)
+    }
+
+    @Test
+    fun `a schedule with no library folders set copies nothing`() {
+        val vm = ScheduleViewModel()
+        vm.addOrPush(clip(file(usb, "nofolder.mp4")))
+        kotlinx.coroutines.runBlocking {
+            assertEquals(0, vm.libraryCopiesPending())
+            assertEquals(0, vm.copyMediaIntoLibrary())
+        }
+    }
 }

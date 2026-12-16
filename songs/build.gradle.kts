@@ -48,6 +48,8 @@ dependencies {
     testFixturesImplementation(libs.kotlinx.coroutines.core)
 
     testImplementation(kotlin("test"))
+    // A stand-in AWT window for the editors' keyboard focus, which no headless run can open.
+    testImplementation(libs.mockk)
     testImplementation(testFixtures(projects.sharedUi))
     // The editor's suites draw the real Background button in its slot, as the app does.
     testImplementation(projects.profiles)

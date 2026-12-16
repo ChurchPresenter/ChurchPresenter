@@ -178,6 +178,14 @@ class SongFileMoveTest {
         assertTrue(File(old.sourceFile).exists(), "the mirror's files are not this machine's to change")
     }
 
+    @Test
+    fun `a song with no file and no songs folder to write into is not saved`() {
+        val vm = viewModel()
+        val old = vm.song("Amazing Grace").copy(sourceFile = "")
+
+        assertFalse(vm.updateSong(old, old.copy(title = "Elsewhere"), storageDir = ""))
+    }
+
     // ── A background for a whole songbook ───────────────────────────────────────
 
     @Test
