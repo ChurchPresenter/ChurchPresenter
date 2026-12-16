@@ -3,6 +3,10 @@ package org.churchpresenter.settings.utils
 import org.churchpresenter.core.models.schedule.TimerModes
 
 object Constants {
+    /** The main window's two arrangements -- see `AppSettings.mainLayoutMode`. */
+    const val MAIN_LAYOUT_COLUMNS = "Columns"
+    const val MAIN_LAYOUT_STACKED = "Stacked"
+
     /** Localhost port used to enforce single-instance via ServerSocket lock. */
     const val SINGLE_INSTANCE_PORT = 47632
 

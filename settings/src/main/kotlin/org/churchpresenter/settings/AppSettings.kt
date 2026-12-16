@@ -9,6 +9,22 @@ import org.churchpresenter.core.models.songs.SongTuning
 @Serializable
 data class AppSettings(
     /**
+     * How the main window arranges its panels: [Constants.MAIN_LAYOUT_COLUMNS] (schedule, tabs and
+     * live preview side by side, as it always was) or [Constants.MAIN_LAYOUT_STACKED] (schedule and
+     * live preview on top, the tabs underneath, as EasyWorship lays them out).
+     */
+    val mainLayoutMode: String = Constants.MAIN_LAYOUT_COLUMNS,
+    /** Whether the schedule and the live preview trade sides: schedule on the right. */
+    val mainLayoutSwapped: Boolean = false,
+    /** The stacked layout's top row height, dragged by the user. */
+    val stackedTopHeightDp: Int = 320,
+    /** Whether the schedule is popped out of the main window into a window of its own. */
+    val scheduleDetached: Boolean = false,
+    /** Whether the live preview is popped out of the main window into a window of its own. */
+    val previewDetached: Boolean = false,
+    val scheduleWindowBounds: FloatingWindowBounds = FloatingWindowBounds(),
+    val previewWindowBounds: FloatingWindowBounds = FloatingWindowBounds(width = 420),
+    /**
      * Schema version of this settings document, used by `SettingsManager` to decide which
      * migrations still need to run. A file written before versioning existed has no such key and
      * is therefore treated as version 0 — every migration runs, exactly as it did before.
