@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
+import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +51,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
+import org.churchpresenter.sharedui.composables.measuresTrailing
+import org.churchpresenter.sharedui.composables.selectAllOnFirstClick
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -78,8 +81,10 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.BibleVerseRowShape
-import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.bibleLiveTint
+import org.churchpresenter.sharedui.composables.LiveColumnHeader
+import org.churchpresenter.sharedui.composables.liveColumnCard
+import org.churchpresenter.strings.generated.resources.live_preview_title
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
@@ -165,7 +170,11 @@ internal fun LiveChapterPanel(
     verses: List<String>,
     liveVerseNumbers: Set<Int>,
     onVerseClicked: ((verseNumber: Int) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** A double-click: always puts the verse on screen, whatever the display was left as. */
+    onVerseDoubleClicked: ((verseNumber: Int) -> Unit)? = null,
+    /** What is live, named in the column's heading -- "John 3". */
+    heading: String = "",
 ) {
     val listState = rememberLazyListState()
 
@@ -181,50 +190,56 @@ internal fun LiveChapterPanel(
         if (scrollAmount > 0f) listState.scroll { scrollBy(scrollAmount) }
     }
 
-    Box(modifier = modifier.fillMaxWidth().fillMaxHeight().bibleListCard()) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(start = 8.dp, top = 8.dp, end = 12.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
-        ) {
-            itemsIndexed(verses) { _, verseStr ->
-                val verseNum = verseNumberOf(verseStr)
-                val isLive = verseNum != null && verseNum in liveVerseNumbers
-                val (hover, hovered) = rememberRowHover()
-                val numberInk = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
-                Text(
-                    text = styledVerseLine(verseStr, null, Color.Unspecified, numberInk),
-                    style = AppTheme.typography.body.copy(
-                        lineHeight = AppTheme.typography.body.fontSize * 1.55f,
-                    ),
-                    color = AppTheme.colors.onSurface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(BibleVerseRowShape)
-                        .background(
-                            when {
-                                isLive -> bibleLiveTint()
-                                hovered -> bibleRowColors(selected = false, hovered = true).background
-                                else -> Color.Transparent
-                            }
-                        )
-                        .hoverable(hover)
-                        .then(
-                            if (onVerseClicked != null && verseNum != null)
-                                Modifier.rowClick(interactionSource = hover, wash = false) {
-                                    onVerseClicked(verseNum)
+    Column(modifier = modifier.fillMaxWidth().fillMaxHeight().liveColumnCard()) {
+        LiveColumnHeader(stringResource(Res.string.live_preview_title), heading)
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(start = 8.dp, top = 4.dp, end = 12.dp, bottom = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            ) {
+                itemsIndexed(verses) { _, verseStr ->
+                    val verseNum = verseNumberOf(verseStr)
+                    val isLive = verseNum != null && verseNum in liveVerseNumbers
+                    val (hover, hovered) = rememberRowHover()
+                    val numberInk = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                    Text(
+                        text = styledVerseLine(verseStr, null, Color.Unspecified, numberInk),
+                        style = AppTheme.typography.body.copy(
+                            lineHeight = AppTheme.typography.body.fontSize * 1.55f,
+                        ),
+                        color = AppTheme.colors.onSurface,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(BibleVerseRowShape)
+                            .background(
+                                when {
+                                    isLive -> bibleLiveTint()
+                                    hovered -> bibleRowColors(selected = false, hovered = true).background
+                                    else -> Color.Transparent
                                 }
-                            else Modifier
-                        )
-                        .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
-                )
+                            )
+                            .hoverable(hover)
+                            .then(
+                                if (onVerseClicked != null && verseNum != null)
+                                    Modifier.initialPassCombinedClickable(
+                                        onClick = { onVerseClicked(verseNum) },
+                                        onDoubleClick = onVerseDoubleClicked?.let { { it(verseNum) } },
+                                    )
+                                else Modifier
+                            )
+                            .padding(
+                                start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp),
+                            )
+                    )
+                }
             }
+            VerticalScrollbar(
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                adapter = rememberScrollbarAdapter(listState)
+            )
         }
-        VerticalScrollbar(
-            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
-        )
     }
 }
 
@@ -262,19 +277,21 @@ internal fun BibleSearchField(
         leadingIcon = painterResource(IconRes.drawable.ic_search),
         placeholder = placeholder,
         // Matches the labeled Scope and Mode dropdowns beside it
-        inputModifier = Modifier.height(SEARCH_FIELD_HEIGHT),
+        inputModifier = Modifier.height(SEARCH_FIELD_HEIGHT).selectAllOnFirstClick(focus),
         trailing = {
-            if (value.isNotEmpty()) {
-                IconButton(
-                    icon = painterResource(IconRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.search_clear),
-                    onClick = onClear,
-                    modifier = Modifier.testTag("bible_searchClear"),
-                    size = IconButtonSize.Compact,
-                    hierarchy = ButtonHierarchy.Tertiary,
-                )
+            Row(modifier = Modifier.measuresTrailing(focus), verticalAlignment = Alignment.CenterVertically) {
+                if (value.isNotEmpty()) {
+                    IconButton(
+                        icon = painterResource(IconRes.drawable.ic_close),
+                        contentDescription = stringResource(Res.string.search_clear),
+                        onClick = onClear,
+                        modifier = Modifier.testTag("bible_searchClear"),
+                        size = IconButtonSize.Compact,
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
+                }
+                modeChip()
             }
-            modeChip()
         },
     )
 }

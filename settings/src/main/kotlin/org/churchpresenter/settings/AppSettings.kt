@@ -8,6 +8,12 @@ import org.churchpresenter.core.models.songs.SongTuning
 
 @Serializable
 data class AppSettings(
+    /** The Bible and Songs tabs' panels, where they have been moved to; empty is the default. */
+    val bibleLayout: PanelLayout = PanelLayout(),
+    val songLayout: PanelLayout = PanelLayout(),
+    /** The Custom Layout tab: the other tabs' panels the operator put together, by tab name. */
+    val customLayout: PanelLayout = PanelLayout(),
+    val panelLayoutStyle: PanelLayoutStyle = PanelLayoutStyle.SIMPLE,
     /** Whether the Songs tab keeps the live song's sections in a column of their own while another is browsed. */
     val songSplitBrowse: Boolean = true,
     /** Whether the Pictures tab previews a picture before it goes live, with what is live beside it. */

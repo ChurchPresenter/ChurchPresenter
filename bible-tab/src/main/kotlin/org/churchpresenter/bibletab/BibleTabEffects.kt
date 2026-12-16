@@ -112,6 +112,11 @@ internal fun BibleTabScope.BibleSplitLiveEffects(viewModel: BibleViewModel) {
 
     LaunchedEffect(liveNavToken) {
         if (liveNavToken == 0 || liveNavTargetVerse == 0) return@LaunchedEffect
+        // The display taken off: a step only moves the mark, as a single click does.
+        if (displayOff) {
+            liveVerseNumbers = setOf(liveNavTargetVerse)
+            return@LaunchedEffect
+        }
         val verses = viewModel.getVersesForDisplay(liveBookName, liveChapterNum, liveNavTargetVerse)
         if (verses.isNotEmpty()) {
             val primary = verses.first()

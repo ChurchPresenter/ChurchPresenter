@@ -239,6 +239,8 @@ fun bibleTab(
      * here, so a suite about the tab's own keys and clicks starts with the keyboard on the tab.
      */
     focusSearchOnOpen: Boolean = false,
+    /** Draws the Bibles list beside the books, as dev mode does. */
+    showBibleList: Boolean = false,
     /** The app's way to the Bible settings page, from the tab with no primary Bible. */
     onOpenBibleSettings: () -> Unit = {},
     block: ComposeUiTest.(vm: BibleViewModel, reports: BibleReports) -> Unit,
@@ -326,6 +328,7 @@ fun bibleTab(
                             dialogDismissSignal = dialogDismissSignal.value,
                             engineStatus = engineStatus,
                             isPresenting = isPresenting,
+                            showBibleList = showBibleList,
                         )
                         }
                         }
@@ -348,6 +351,7 @@ object BibleLabel {
     const val GO_LIVE = "Go Live"
     const val ADD_TO_SCHEDULE = "Add to Schedule"
     const val HISTORY = "History"
+    const val HISTORY_EMPTY = "Verses you put on screen are listed here."
     const val CROSS_REFS = "Refs"
     const val CROSS_REFS_EMPTY = "No cross references"
 

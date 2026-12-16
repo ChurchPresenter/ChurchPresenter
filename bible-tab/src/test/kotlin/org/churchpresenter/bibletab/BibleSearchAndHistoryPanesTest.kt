@@ -113,8 +113,7 @@ class BibleSearchAndHistoryPanesTest {
     }
 
     @Test
-    fun `history collapses, clears and reports its entries`() = runComposeUiTest {
-        var expanded by mutableStateOf(true)
+    fun `history clears and reports its entries, and keeps its heading when empty`() = runComposeUiTest {
         var entries by mutableStateOf(
             listOf(
                 BibleViewModel.HistoryEntry("John", 3, 16, "For God so loved", verseRange = "16-17"),
@@ -126,9 +125,10 @@ class BibleSearchAndHistoryPanesTest {
             MaterialTheme {
                 Box(Modifier.size(500.dp, 400.dp)) {
                     BibleHistoryPanel(
-                        entries = entries, expanded = expanded, selectedIndex = 1,
-                        onToggleExpanded = { events += "toggle" }, onClear = { events += "clear" },
+                        entries = entries, selectedIndex = 1,
+                        onClear = { events += "clear" },
                         onEntryClick = { events += "click $it" }, onEntryDoubleClick = { events += "double $it" },
+                        onClose = {},
                     )
                 }
             }
@@ -136,16 +136,14 @@ class BibleSearchAndHistoryPanesTest {
         waitForIdle()
         assertTrue(has("John 3:16-17") && has("Genesis 1:1"))
 
-        onAllNodes(hasText("History"), useUnmergedTree = true)[0].performClick()
         onAllNodes(hasContentDescription("Clear"), useUnmergedTree = true)[0].performClick()
         waitForIdle()
-        assertTrue("toggle" in events && "clear" in events, events.toString())
+        assertTrue("clear" in events, events.toString())
 
-        expanded = false
-        waitForIdle()
         entries = emptyList()
         waitForIdle()
-        assertTrue(!has("History"))
+        assertTrue(has("HISTORY"), "the panel keeps its heading, to be dragged by")
+        assertTrue(onAllNodes(hasContentDescription("Clear")).fetchSemanticsNodes().isEmpty())
     }
 
     @Test

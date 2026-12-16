@@ -67,7 +67,7 @@ class BibleLivePanelEdgeCasesTest {
         ),
     )
 
-    private fun ComposeUiTest.scope(output: BibleOutput? = null): BibleTabScope {
+    private fun ComposeUiTest.scope(output: BibleOutput? = null, onScreen: Boolean = true): BibleTabScope {
         var built: BibleTabScope? = null
         setContent {
             val focus = remember { FocusRequester() }
@@ -98,7 +98,7 @@ class BibleLivePanelEdgeCasesTest {
                         Density(1f), true, mutableStateOf({}),
                     ),
                     displayedVersesState = mutableStateOf(emptyList()),
-                    currentIsPresentingState = mutableStateOf(false),
+                    currentIsPresentingState = mutableStateOf(onScreen),
                     scope = coroutines,
                     shortcuts = ShortcutMap.DEFAULT,
                 )

@@ -91,7 +91,9 @@ class SongNotesAndOrderTest {
 
             // Verse 1 is split across two slides and sung twice; its cue is on the first slide only.
             onAllNodesWithTag(SECTION_CUE_TAG + "[Verse 1]").assertCountEquals(2)
-            onAllNodesWithText("Key change").assertCountEquals(2)
+            // Verse 1's own cue, twice: once per time it is sung, not once per slide. (Verse 2's
+            // last time is the song's final section, below the fold of the test window.)
+            onAllNodesWithText("Piano only").assertCountEquals(2)
             onAllNodesWithTag(SECTION_CUE_TAG + "{Chorus}").assertCountEquals(0)
         }
 

@@ -1,6 +1,11 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.strings.generated.resources.live_preview_title
+import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.song_pane_lyrics
+import org.churchpresenter.sharedui.composables.resolved
+import org.churchpresenter.sharedui.composables.DockPanels
+import org.churchpresenter.sharedui.composables.DockPanel
 import kotlinx.coroutines.launch
 import org.churchpresenter.settings.withPanelLanguageShown
 import org.churchpresenter.sharedui.models.Presenting
@@ -187,23 +192,47 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
             // move it, and nothing here may swallow them. Same rule as BibleTab.
             .onPreviewKeyEvent { keyEvent -> handleKey(keyEvent, shortcuts) }
     ) {
-        // Left panel — Search and song list (fills remaining space)
-        SongListSide(this)
-
-        // Vertical drag handle — resize lyrics panel
-        DragHandle(onDragEnd = { saveLyricsPanelWidth() }) { delta ->
-            lyricsPanelPx = (lyricsPanelPx - delta)
-                .coerceIn(
-                    with(density) { 150.dp.toPx() },
-                    with(density) { 800.dp.toPx() }
-                )
+        val ids = listOfNotNull(SONG_DOCK_LIST, SONG_DOCK_LYRICS, SONG_DOCK_LIVE.takeIf { showsLiveColumn })
+        val columns = appSettings.songLayout.resolved(ids).columns
+        // The handle sits on the lyrics panel's side facing the list, wherever the two have been put.
+        val lyricsFirst =
+            columns.indexOfFirst { SONG_DOCK_LYRICS in it } < columns.indexOfFirst { SONG_DOCK_LIST in it }
+        val handle: @Composable () -> Unit = {
+            DragHandle(onDragEnd = { saveLyricsPanelWidth() }) { delta ->
+                lyricsPanelPx = (lyricsPanelPx + if (lyricsFirst) delta else -delta)
+                    .coerceIn(
+                        with(density) { 150.dp.toPx() },
+                        with(density) { 800.dp.toPx() }
+                    )
+            }
         }
-
-        SongLyricsSide(this)
-
-        if (showsLiveColumn) SongLiveColumn(this)
+        val lyricsTitle = stringResource(Res.string.song_pane_lyrics)
+        DockPanels(
+            panels = listOfNotNull(
+                DockPanel(SONG_DOCK_LIST, stringResource(Res.string.songs), fill = true) { SongListSide(this) },
+                DockPanel(SONG_DOCK_LYRICS, lyricsTitle) {
+                    if (!lyricsFirst) handle()
+                    SongLyricsSide(this)
+                    if (lyricsFirst) handle()
+                },
+                if (showsLiveColumn) {
+                    DockPanel(SONG_DOCK_LIVE, stringResource(Res.string.live_preview_title)) { SongLiveColumn(this) }
+                } else {
+                    null
+                },
+            ),
+            layout = appSettings.songLayout,
+            style = appSettings.panelLayoutStyle,
+            onLayoutChange = { layout -> onSettingsChange { s -> s.copy(songLayout = layout) } },
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }
+
+/** The Songs tab's dockable columns, by the ids their layout is saved under. */
+internal const val SONG_DOCK_LIST = "list"
+internal const val SONG_DOCK_LYRICS = "lyrics"
+internal const val SONG_DOCK_LIVE = "live"
 
 @Composable
 private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
@@ -360,7 +389,6 @@ private fun SongsTabController.SongLyricsSide(row: RowScope) = with(row) {
         onPresenting = onPresenting,
         sendToPresenter = ::sendToPresenter,
         followSelection = { followSelection() },
-        onToggleSplit = { onSettingsChange { s -> s.copy(songSplitBrowse = !s.songSplitBrowse) } },
         onMoveLanguage = { available, index, offset ->
             onSettingsChange { s -> s.moveSongLanguageAmong(available, index, offset) }
         },
@@ -370,6 +398,7 @@ private fun SongsTabController.SongLyricsSide(row: RowScope) = with(row) {
         onShowLanguageInPanel = { slot, shown ->
             onSettingsChange { s -> s.withPanelLanguageShown(slot, shown) }
         },
+        onToggleSplit = { onSettingsChange { s -> s.copy(songSplitBrowse = !s.songSplitBrowse) } },
         library = SongLibraryActions(
             onChooseFolder = { folder ->
                 libraryJustLoaded = true

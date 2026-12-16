@@ -94,5 +94,8 @@ class AccessibleNamesTest : MainDesktopComposeHarness() {
     fun `the DICTIONARY tab names every control`() = assertEveryControlNamed(Tabs.DICTIONARY)
 
     @Test
+    fun `the CUSTOM_LAYOUT tab names every control`() = assertEveryControlNamed(Tabs.CUSTOM_LAYOUT)
+
+    @Test
     fun `the COMPANION_SURFACE tab names every control`() = assertEveryControlNamed(Tabs.COMPANION_SURFACE)
 }

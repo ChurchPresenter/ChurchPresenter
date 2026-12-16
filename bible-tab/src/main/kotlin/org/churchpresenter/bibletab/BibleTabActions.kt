@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
@@ -68,7 +67,14 @@ internal fun BibleTabScope.scheduleCurrentVerse(viewModel: BibleViewModel) {
 }
 
 /** A verse clicked in the split-browse live panel goes straight to the output. */
-internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum: Int) {
+internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum: Int, goLive: Boolean = false) {
+    // With the display taken off, a single click only marks the verse: the screen stays as the
+    // operator left it until a double-click or Go Live.
+    if (displayOff && !goLive) {
+        liveVerseNumbers = setOf(verseNum)
+        liveNavTargetVerse = verseNum
+        return
+    }
     scope.launch {
         val shown = viewModel.getVersesForDisplay(liveBookName, liveChapterNum, verseNum)
         if (shown.isNotEmpty()) {
@@ -128,14 +134,3 @@ internal fun BibleTabScope.toggleStt() {
     else sttManager?.connect(appSettings.sttSettings.serverUrl)
     focusRequester.requestFocus()
 }
-
-/**
- * What dragging a verse of the filtered list carries to the schedule; null when the tab cannot add
- * to it, which leaves the rows undraggable.
- */
-internal fun BibleTabScope.verseDragRow(viewModel: BibleViewModel): ((Int) -> ScheduleItem?)? =
-    if (onAddToSchedule == null) {
-        null
-    } else {
-        { index -> filteredVerses.getOrNull(index)?.let { viewModel.scheduleRowFor(verses.indexOf(it)) } }
-    }

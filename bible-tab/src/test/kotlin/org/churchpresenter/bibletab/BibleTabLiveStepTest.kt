@@ -46,6 +46,7 @@ class BibleTabLiveStepTest {
     fun `stepping down in the live panel counts, mirrors and releases hold`() {
         val output = FakeBibleOutput().apply { setBibleHold(true) }
         bibleTab(
+            isPresenting = true,
             settings = ::split,
             presenter = output,
             statistics = statistics,
@@ -65,6 +66,7 @@ class BibleTabLiveStepTest {
     @Test
     fun `stepping onto the second half of a long verse does not count the verse again`() =
         bibleTab(
+            isPresenting = true,
             content = esther,
             settings = { app ->
                 app.withBibleEverywhere(app.bibleSettings.copy(splitBrowseMode = true, splitLongVerses = true))
@@ -82,6 +84,7 @@ class BibleTabLiveStepTest {
     fun `clicking the live panel counts, mirrors and releases hold`() {
         val output = FakeBibleOutput().apply { setBibleHold(true) }
         bibleTab(
+            isPresenting = true,
             settings = ::split,
             presenter = output,
             statistics = statistics,

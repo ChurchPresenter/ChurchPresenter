@@ -56,21 +56,7 @@ class BibleTabHistoryEntryTest {
     }
 
     @Test
-    fun `the history header folds the list away and back`() = bibleTab { _, _ ->
-        goLiveWith(verseOne)
-        assertTrue(hasEntry("Genesis 1:1"))
-
-        onNodeWithText(BibleLabel.HISTORY).performClick()
-        waitForIdle()
-        assertFalse(hasEntry("Genesis 1:1"), "folded away")
-
-        onNodeWithText(BibleLabel.HISTORY).performClick()
-        waitForIdle()
-        assertTrue(hasEntry("Genesis 1:1"), "and back")
-    }
-
-    @Test
-    fun `clearing history removes the panel`() = bibleTab { vm, _ ->
+    fun `clearing history empties the list`() = bibleTab { vm, _ ->
         goLiveWith(verseOne)
 
         actionButton("Clear").performClick()

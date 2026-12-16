@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
@@ -318,18 +319,19 @@ class SongsTabEditorTest {
     }
 
     @Test
-    fun `the editor being open hides the way back to the live song`() {
+    fun `the editor being open greys out the way back to the live song`() {
         val spy = EditorSpy()
         songsTab(songEditor = spy.slot, isPresenting = true) { _, _ ->
             clickRow("Amazing Grace")
             clickAction("Go Live")
             search("Be Thou")
-            assertTrue(onAllNodes(hasText("Back to Live")).fetchSemanticsNodes().isNotEmpty())
+            assertTrue(onAllNodes(hasText("Back to Live") and isEnabled()).fetchSemanticsNodes().isNotEmpty())
 
             clickAction("Edit Song")
 
             assertTrue(
-                onAllNodes(hasText("Back to Live")).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty(),
+                onAllNodes(hasText("Back to Live") and isEnabled())
+                    .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty(),
             )
         }
     }

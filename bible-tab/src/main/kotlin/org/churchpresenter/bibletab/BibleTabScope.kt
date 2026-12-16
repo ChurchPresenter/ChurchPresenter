@@ -103,6 +103,13 @@ internal class BibleTabScope(
     val selectedModeIndex get() = states.selectedModeIndex.value
     val verseSelectionToken get() = states.verseSelectionToken.value
     val currentIsPresenting get() = currentIsPresentingState.value
+
+    /**
+     * The operator has taken the Bible off screen -- Clear Display, or Toggle Displays off. A single
+     * click or a step key in the live panel then only marks the verse; only a double-click or Go Live
+     * puts it back on screen.
+     */
+    val displayOff get() = !currentIsPresenting || !ui.outputVisible
     val splitBrowseMode get() = appSettings.bibleSettings.splitBrowseMode
     val isSplitActive get() = splitBrowseMode
     val crossRefsAvailable get() = appSettings.bibleSettings.crossReferencesEnabled
@@ -129,9 +136,6 @@ internal class BibleTabScope(
     var liveNavPageStep
         get() = live.liveNavPageStep
         set(value) { live.liveNavPageStep = value }
-    var historyExpanded
-        get() = ui.historyExpanded
-        set(value) { ui.historyExpanded = value }
     var bibleListFollow
         get() = ui.bibleListFollow
         set(value) { ui.bibleListFollow = value }
@@ -355,13 +359,13 @@ internal class BibleLiveNavState {
 /** The history and web search panels, detection list and search field state the tab remembers. */
 @Stable
 internal class BibleTabUiState {
-    var historyExpanded by mutableStateOf(true)
+    /** Whether the output windows are showing -- off after the operator's Toggle Displays. */
+    var outputVisible by mutableStateOf(true)
 
     /** The web search's query, source and results, kept while the tab is open. */
     val webSearch = WebSearchState()
-
-    /** Whether the web search panel under the history is open or folded to its heading. */
-    var webSearchExpanded by mutableStateOf(true)
+    var selectedHistoryIdx by mutableStateOf(-1)
+    var selectedDetectionIdx by mutableStateOf(0)
 
     /**
      * What the Bibles list asked of the reload its click started: a single click previews the new
@@ -369,8 +373,6 @@ internal class BibleTabUiState {
      * it on screen once it has ([BibleListFollow.GO_LIVE]). Consumed by the first reload after it.
      */
     var bibleListFollow by mutableStateOf(BibleListFollow.NONE)
-    var selectedHistoryIdx by mutableStateOf(-1)
-    var selectedDetectionIdx by mutableStateOf(0)
 
     // True while the caret is in the search box: the arrow keys browse from there, and nothing
     // reaches the output until Go Live.
@@ -512,8 +514,8 @@ internal fun BibleViewModel.tabStates() = BibleTabStates(
     verseSelectionToken = verseSelectionToken,
 )
 
-/** A step the Bible tab takes as its arrow keys do, asked for from outside it by a macro. */
-enum class BibleStep { NEXT_VERSE, PREVIOUS_VERSE, NEXT_CHAPTER, PREVIOUS_CHAPTER }
-
 /** What the next reload of the Bibles should do with the selected verse -- see [BibleTabUiState.bibleListFollow]. */
 internal enum class BibleListFollow { NONE, HOLD, GO_LIVE }
+
+/** A step the Bible tab takes as its arrow keys do, asked for from outside it by a macro. */
+enum class BibleStep { NEXT_VERSE, PREVIOUS_VERSE, NEXT_CHAPTER, PREVIOUS_CHAPTER }

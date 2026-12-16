@@ -23,8 +23,9 @@ import org.churchpresenter.sharedui.testing.showsExactly
 class BibleTabGoLiveTest {
 
     @Test
-    fun `there is no history panel until something has gone live`() = bibleTab { _, _ ->
-        assertFalse(showsExactly(BibleLabel.HISTORY), "no history header on a fresh tab")
+    fun `the history panel is there from the start, saying what it will list`() = bibleTab { _, _ ->
+        assertTrue(showsExactly(BibleLabel.HISTORY.uppercase()), "the History panel, under Web search")
+        assertTrue(showsExactly(BibleLabel.HISTORY_EMPTY), "with nothing in it yet")
     }
 
     @Test
@@ -42,7 +43,7 @@ class BibleTabGoLiveTest {
 
         assertEquals(1, vm.history.size, "one history entry")
         assertEquals("Genesis 1:3", vm.history.first().displayText)
-        assertTrue(showsExactly(BibleLabel.HISTORY), "and the history panel appeared")
+        assertFalse(showsExactly(BibleLabel.HISTORY_EMPTY), "and the history lists it")
     }
 
     @Test
@@ -123,16 +124,16 @@ class BibleTabGoLiveTest {
     }
 
     @Test
-    fun `clearing the history removes the panel`() = bibleTab { vm, _ ->
+    fun `clearing the history empties the panel`() = bibleTab { vm, _ ->
         actionButton(BibleLabel.GO_LIVE).performClick()
         waitForIdle()
-        assertTrue(showsExactly(BibleLabel.HISTORY), "history is there to clear")
+        assertTrue(hasActionButton(BibleLabel.CLEAR_HISTORY), "history is there to clear")
 
         actionButton(BibleLabel.CLEAR_HISTORY).performClick()
         waitForIdle()
 
         assertTrue(vm.history.isEmpty())
-        assertFalse(showsExactly(BibleLabel.HISTORY), "and the panel went away with it")
+        assertTrue(showsExactly(BibleLabel.HISTORY_EMPTY), "and the panel says it is empty")
     }
 
     @Test

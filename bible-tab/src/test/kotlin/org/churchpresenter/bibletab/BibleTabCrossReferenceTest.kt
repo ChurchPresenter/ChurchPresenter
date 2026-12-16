@@ -400,7 +400,12 @@ class BibleTabCrossReferenceTest {
 
     @Test
     fun `the column follows a click in the live panel, not the browser`() =
-        bibleTab(content = passageModule, settings = ::withSplitPanel, crossReferences = passageReferences()) { vm, _ ->
+        bibleTab(
+            isPresenting = true,
+            content = passageModule,
+            settings = ::withSplitPanel,
+            crossReferences = passageReferences(),
+        ) { vm, _ ->
             // Move the browser to John while the live panel still holds Genesis. This is the state
             // where reading the browse selection names the wrong book entirely.
             goLiveOn("1. In the beginning God created the heaven and the earth.")
@@ -420,7 +425,12 @@ class BibleTabCrossReferenceTest {
 
     @Test
     fun `a live panel click continues the passage being read`() =
-        bibleTab(content = passageModule, settings = ::withSplitPanel, crossReferences = passageReferences()) { _, _ ->
+        bibleTab(
+            isPresenting = true,
+            content = passageModule,
+            settings = ::withSplitPanel,
+            crossReferences = passageReferences(),
+        ) { _, _ ->
             goLiveOn("1. In the beginning God created the heaven and the earth.")
             livePanelVerse("2. And the earth was without form, and void.").performClick()
             waitForIdle()

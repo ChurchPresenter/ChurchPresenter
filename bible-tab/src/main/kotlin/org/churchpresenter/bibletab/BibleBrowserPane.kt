@@ -2,6 +2,14 @@ package org.churchpresenter.bibletab
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Box
+import org.churchpresenter.settings.PanelLayout
+import org.churchpresenter.settings.PanelLayoutStyle
+import org.churchpresenter.sharedui.composables.DockPanel
+import org.churchpresenter.sharedui.composables.DockPlacement
+import org.churchpresenter.sharedui.composables.DockPanels
+import org.churchpresenter.strings.generated.resources.bible_list_title
+import org.churchpresenter.strings.generated.resources.bible_history
+import org.churchpresenter.strings.generated.resources.bible_web_search
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -11,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
@@ -37,6 +44,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
+import org.churchpresenter.strings.generated.resources.verse
 import org.churchpresenter.strings.generated.resources.copy_verse
 import org.churchpresenter.strings.generated.resources.go_live
 import org.churchpresenter.icons.generated.resources.ic_copy
@@ -117,33 +125,33 @@ internal fun ColumnScope.BibleBrowserPane(
     liveChapterVerses: List<String>,
     liveVerseNumbers: Set<Int>,
     onLiveVerseClicked: (Int) -> Unit,
+    /**
+     * A double-click in the live panel: on screen, even with the display taken off. Null while the
+     * display is on, where a single click already goes out and must not wait to rule a double out.
+     */
+    onLiveVerseDoubleClicked: ((Int) -> Unit)? = null,
     /** The verse card's header: its label (when [showLabel]) and the actions beside it. */
     verseHeader: @Composable (showLabel: Boolean) -> Unit,
     /** Whether picking a verse near the bottom scrolls the next ones into view (Settings → Bible). */
     verseScrollAhead: Boolean = true,
+    /** The live panel's heading in split mode -- the book and chapter that is live. */
+    liveHeading: String = "",
+    /** Drawn left of the books, with its own drag handle -- the Bibles list, when it is on. */
+    leadingColumn: (@Composable () -> Unit)? = null,
+    /** Where the columns sit and which are popped out, and where a change to that goes. */
+    dockLayout: PanelLayout = PanelLayout(),
+    dockStyle: PanelLayoutStyle = PanelLayoutStyle.SIMPLE,
+    onDockLayoutChange: (PanelLayout) -> Unit = {},
+    /** The Web search and History panels, each a dock panel of its own -- under the verses at first. */
+    webSearchPanel: @Composable (Modifier) -> Unit = {},
+    historyPanel: @Composable (Modifier) -> Unit = {},
     /** The schedule row a drag of a listed verse carries; null where verses cannot be dragged. */
     verseDragRow: ((Int) -> ScheduleItem?)? = null,
-    /** Drawn under the verse pane, inside the same column — the history panel. */
-    /** Drawn left of the books -- the Bibles list, when it is on. */
-    leadingColumn: (@Composable () -> Unit)? = null,
-    footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
         Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
-            leadingColumn?.invoke()
-            BookCard(
-                books = books,
-                filteredBooks = filteredBooks,
-                selectedBookIndex = selectedBookIndex,
-                bookWidthPx = bookWidthPx,
-                onBookWidthChange = onBookWidthChange,
-                onSaveColumnWidths = onSaveColumnWidths,
-                onBookSelected = onBookSelected,
-            )
-
             val chapterCard: @Composable () -> Unit = {
                 ChapterCard(
-                    underHeader = isSplitActive,
                     filteredChapters = filteredChapters,
                     selectedChapter = selectedChapter,
                     chapterWidthPx = chapterWidthPx,
@@ -186,7 +194,8 @@ internal fun ColumnScope.BibleBrowserPane(
                         menuHeading = VerseMenuHeading(
                             books.getOrNull(selectedBookIndex).orEmpty(), selectedChapter, translationTitle,
                         ),
-                        header = { if (!isSplitActive) verseHeader(true) },
+                        // Split mode moves the actions to a row of their own above; the card keeps its heading.
+                        header = { if (isSplitActive) VerseHeading() else verseHeader(true) },
                         verseScrollAhead = verseScrollAhead, verseDragRow = verseDragRow,
                     )
 
@@ -211,35 +220,96 @@ internal fun ColumnScope.BibleBrowserPane(
                         }
                         LiveChapterPanel(
                             verses = liveChapterVerses,
-                            liveVerseNumbers = liveVerseNumbers,
-                            onVerseClicked = onLiveVerseClicked,
+                            liveVerseNumbers = liveVerseNumbers, heading = liveHeading,
+                            onVerseClicked = onLiveVerseClicked, onVerseDoubleClicked = onLiveVerseDoubleClicked,
                             modifier = Modifier.width(with(density) { effectiveSplitWidth.toDp() }).fillMaxHeight(),
                         )
                     }
                 }
                 }
-
-                footer()
             }
 
-            if (isSplitActive) {
-                // Split mode leaves the verse card narrow, so the header gets a row of its own
-                // spanning the chapters, the verses and the live pane, without the Verse label.
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
-                        verseHeader(false)
-                    }
-                    Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                        chapterCard()
-                        Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
-                    }
-                }
-            } else {
-                chapterCard()
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
-            }
+            DockPanels(
+                panels = bibleDockPanels(
+                    leadingColumn = leadingColumn,
+                    bookCard = {
+                    BookCard(
+                        books, filteredBooks, selectedBookIndex, bookWidthPx,
+                        onBookWidthChange, onSaveColumnWidths, onBookSelected,
+                    )
+                    },
+                    chapterCard = chapterCard,
+                    verseArea = verseArea,
+                    isSplitActive = isSplitActive,
+                    verseHeader = verseHeader,
+                    webSearchPanel = webSearchPanel,
+                    historyPanel = historyPanel,
+                ).filterNot { it.id in dockLayout.hidden },
+                layout = dockLayout,
+                style = dockStyle,
+                onLayoutChange = onDockLayoutChange,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
 }
+
+/** The Bible tab's columns as dock panels: the Bibles list when it is on, books, chapters, verses. */
+@Composable
+private fun bibleDockPanels(
+    leadingColumn: (@Composable () -> Unit)?,
+    bookCard: @Composable () -> Unit,
+    chapterCard: @Composable () -> Unit,
+    verseArea: @Composable ColumnScope.() -> Unit,
+    isSplitActive: Boolean,
+    verseHeader: @Composable (showLabel: Boolean) -> Unit,
+    webSearchPanel: @Composable (Modifier) -> Unit,
+    historyPanel: @Composable (Modifier) -> Unit,
+): List<DockPanel> = listOfNotNull(
+    leadingColumn?.let { list -> DockPanel(BIBLE_DOCK_BIBLES, stringResource(Res.string.bible_list_title)) { list() } },
+    DockPanel(BIBLE_DOCK_BOOKS, stringResource(Res.string.book)) { bookCard() },
+    DockPanel(BIBLE_DOCK_CHAPTERS, stringResource(Res.string.chapter)) { chapterCard() },
+    DockPanel(BIBLE_DOCK_VERSES, stringResource(Res.string.verse), fill = true) {
+        // Split mode leaves the verse card narrow, so the header gets a row of its own above the
+        // verses and the live pane, without the Verse label.
+        Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+            if (isSplitActive) {
+                Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
+                    verseHeader(false)
+                }
+            }
+            verseArea()
+        }
+    },
+    // Under the verses the first time a saved layout meets them, as the one card there used to be.
+    DockPanel(
+        BIBLE_DOCK_WEB_SEARCH,
+        stringResource(Res.string.bible_web_search),
+        fill = true,
+        placement = DockPlacement(under = BIBLE_DOCK_VERSES, height = WEB_SEARCH_SHARE),
+    ) {
+        webSearchPanel(Modifier.weight(1f).fillMaxHeight())
+    },
+    DockPanel(
+        BIBLE_DOCK_HISTORY,
+        stringResource(Res.string.bible_history),
+        fill = true,
+        placement = DockPlacement(under = BIBLE_DOCK_WEB_SEARCH, height = HISTORY_SHARE),
+    ) {
+        historyPanel(Modifier.weight(1f).fillMaxHeight())
+    },
+)
+
+/** The Web search and History panels' first shares of the verses' column, the verses taking 1. */
+private const val WEB_SEARCH_SHARE = 0.55f
+private const val HISTORY_SHARE = 0.3f
+
+/** The Bible tab's dockable columns, by the ids their layout is saved under. */
+const val BIBLE_DOCK_BIBLES = "bibles"
+const val BIBLE_DOCK_BOOKS = "books"
+const val BIBLE_DOCK_CHAPTERS = "chapters"
+const val BIBLE_DOCK_VERSES = "verses"
+const val BIBLE_DOCK_WEB_SEARCH = "web_search"
+const val BIBLE_DOCK_HISTORY = "history"
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -411,9 +481,6 @@ private fun VerseContextMenu(
     }
 }
 
-/** The chapter list's top inset under the action row -- the list's own side inset. */
-private val CHAPTER_LIST_TOP_INSET = 6.dp
-
 @Composable
 private fun BookCard(
     books: List<String>,
@@ -449,7 +516,6 @@ private fun BookCard(
 
 @Composable
 private fun ChapterCard(
-    underHeader: Boolean,
     filteredChapters: List<String>,
     selectedChapter: Int,
     chapterWidthPx: Float,
@@ -462,15 +528,10 @@ private fun ChapterCard(
         modifier = Modifier.width(with(density) { chapterWidthPx.toDp() }).fillMaxHeight().bibleListCard(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Beside the Book card the heading is the same height as the Book heading, keeping chapter 1
-        // level with the first book. Under the action row there is nothing to line up with, so the
-        // list starts at the top like the verses.
-        if (underHeader) {
-            Spacer(Modifier.height(CHAPTER_LIST_TOP_INSET))
-        } else {
-            Box(Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT), contentAlignment = Alignment.Center) {
-                BibleListHeaderLabel(stringResource(Res.string.chapter))
-            }
+        // Headed in every layout, as the Bibles and Book cards are -- under split mode's action row
+        // too, where it lines up with the Verse heading beside it.
+        Box(Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT), contentAlignment = Alignment.Center) {
+            BibleListHeaderLabel(stringResource(Res.string.chapter))
         }
         BibleBrowserColumn(
             items = filteredChapters,
@@ -523,4 +584,15 @@ private fun DockedCrossRefs(
         passageSpan = crossRefs.passageSpan,
         modifier = Modifier.width(with(density) { crossRefWidthPx.toDp() }).fillMaxHeight(),
     )
+}
+
+/** The verse card's heading alone, level with the Chapter heading, for when its actions sit above. */
+@Composable
+private fun VerseHeading() {
+    Box(
+        Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = 16.dp, end = 10.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BibleListHeaderLabel(stringResource(Res.string.verse))
+    }
 }

@@ -324,6 +324,8 @@ private fun GeneralCard(
                 onMarginChange = { margin -> onSettingsChange { s -> s.copy(tabLabelMargin = margin) } },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
+            PanelLayoutRows(settings, onSettingsChange)
+            HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.analytics_reporting,
                 hint = stringResource(Res.string.analytics_reporting_hint),

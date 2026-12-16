@@ -5,6 +5,7 @@ package org.churchpresenter.songs
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import kotlin.test.Test
@@ -33,8 +34,9 @@ class SongsTabBackToLiveTest {
 
     private val backToLive = "Back to Live"
 
+    /** The button is always drawn, so the lyrics never move; what changes is whether it is enabled. */
     private fun ComposeUiTest.hasBackToLive(): Boolean =
-        onAllNodes(hasText(backToLive)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        onAllNodes(hasText(backToLive) and isEnabled()).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
     /** Puts [title] live, which is what stamps it as the live song. */
     private fun ComposeUiTest.goLiveWith(title: String) {

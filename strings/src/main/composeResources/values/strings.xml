@@ -6061,4 +6061,25 @@
     <string name="split_preview_title">Preview</string>
     <string name="schedule_option_row_buttons">Buttons on items</string>
     <string name="split_preview_hint_media">Plays here without sound. Press Go Live to play it on screen.</string>
+    <string name="dock_back">Dock back</string>
+    <string name="dock_close">Remove %1$s from this layout</string>
+    <string name="dock_move">Drag to move %1$s</string>
+    <string name="dock_pop_out">Pop %1$s out into its own window</string>
+    <string name="tab_custom_layout">Custom Layout</string>
+    <string name="bible_history_empty">Verses you put on screen are listed here.</string>
+    <string name="bible_panel_hide">Hide this panel (turn it back on in Options, System, Column layout)</string>
+    <string name="panel_layout_docking">Docking</string>
+    <string name="panel_layout_reset_bible">Reset Bible columns</string>
+    <string name="panel_layout_reset_hint">Put a tab's columns back where they started.</string>
+    <string name="panel_layout_reset_songs">Reset Songs columns</string>
+    <string name="panel_layout_reset">Reset columns</string>
+    <string name="panel_layout_simple">Simple</string>
+    <string name="panel_layout_style_hint">How the Bible and Songs columns are moved. Simple: drag a column by its heading. Docking: each column gets a title bar to drag it by and a button to open it in its own window. Drop a column on another's edge to put it beside it, or on its top or bottom half to stack them.</string>
+    <string name="panel_layout_style">Column layout</string>
+    <string name="panel_show_bible_history_hint">The History panel on the Bible tab. Its X hides it until this is turned back on; verses are still recorded.</string>
+    <string name="panel_show_bible_history">Show Bible history</string>
+    <string name="panel_show_bible_web_search_hint">The Web search panel on the Bible tab. Its X hides it until this is turned back on.</string>
+    <string name="panel_show_bible_web_search">Show Bible web search</string>
+    <string name="custom_layout_add">Add panel</string>
+    <string name="custom_layout_empty">Build your own workspace: add the panels you want side by side, then drag their title bars to arrange them.</string>
 </resources>

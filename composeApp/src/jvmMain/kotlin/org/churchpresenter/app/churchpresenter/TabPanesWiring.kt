@@ -89,6 +89,7 @@ internal fun MainDesktopScope.TabContentPane(tab: Tabs) {
             viewModel = companionSatelliteViewModel
         )
         Tabs.DICTIONARY -> DictionaryTabPane()
+        Tabs.CUSTOM_LAYOUT -> CustomLayoutTabPane()
         Tabs.SIGNAGE -> signage?.let { input ->
             SignageTab(
                 controller = input.controller,

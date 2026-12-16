@@ -1,16 +1,16 @@
 package org.churchpresenter.bibletab
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 
-/** The Web search panel under the history, wired to the tab. */
+/*
+ * The Bible tab's Web search and History panels, each a dock panel of its own, wired to the tab.
+ */
+
 @Composable
-internal fun BibleTabScope.BibleTabWebSearch(viewModel: BibleViewModel) {
-    val expanded = ui.webSearchExpanded
+internal fun BibleTabScope.BibleTabWebSearch(viewModel: BibleViewModel, modifier: Modifier) {
     BibleWebSearchPane(
         state = webSearch,
         bibleName = viewModel.primaryBible.value?.getBibleTitle().orEmpty(),
@@ -21,10 +21,41 @@ internal fun BibleTabScope.BibleTabWebSearch(viewModel: BibleViewModel) {
                 if (found) focusRequester.requestFocus()
             }
         },
-        expanded = expanded,
-        onToggleExpanded = { ui.webSearchExpanded = !expanded },
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).let { if (expanded) it.height(WEB_SEARCH_HEIGHT) else it },
+        onClose = { hideBiblePanel(BIBLE_DOCK_WEB_SEARCH) },
+        modifier = modifier,
     )
 }
 
-private val WEB_SEARCH_HEIGHT = 300.dp
+@Composable
+internal fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel, modifier: Modifier) {
+    BibleHistoryPanel(
+        entries = viewModel.history,
+        selectedIndex = selectedHistoryIdx,
+        onClear = { viewModel.clearHistory() },
+        onEntryClick = { idx ->
+            selectedHistoryIdx = idx
+            viewModel.history.getOrNull(idx)?.let {
+                viewModel.selectVerseByDetails(it.bookName, it.chapter, it.verseNumber, it.verseRange)
+            }
+            focusRequester.requestFocus()
+        },
+        onEntryDoubleClick = { idx ->
+            selectedHistoryIdx = idx
+            viewModel.history.getOrNull(idx)?.let {
+                viewModel.selectVerseByDetails(
+                    it.bookName, it.chapter, it.verseNumber, it.verseRange,
+                    goLiveSource = "history",
+                )
+            }
+            focusRequester.requestFocus()
+        },
+        onClose = { hideBiblePanel(BIBLE_DOCK_HISTORY) },
+        modifier = modifier.guideTarget(GuideTargets.BIBLE_HISTORY),
+    )
+}
+
+/** Takes the panel [id] off the tab; Settings > System > Column layout brings it back. */
+internal fun BibleTabScope.hideBiblePanel(id: String) {
+    onSettingsChange { s -> s.copy(bibleLayout = s.bibleLayout.copy(hidden = s.bibleLayout.hidden + id)) }
+    focusRequester.requestFocus()
+}

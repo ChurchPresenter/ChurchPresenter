@@ -356,6 +356,7 @@ private fun tabLabel(tab: Tabs) = when (tab) {
     Tabs.STT -> "STT"
     Tabs.DICTIONARY -> "Dictionary"
     Tabs.SIGNAGE -> "Signage"
+    Tabs.CUSTOM_LAYOUT -> "Custom Layout"
     Tabs.CROSSWORD -> "Crossword"
     Tabs.COMPANION_SURFACE -> "Companion"
 }

@@ -125,18 +125,21 @@ fun BibleTab(
     sttManager: STTManager? = null,
     engineStatus: BibleEngineStatus? = null,
     dialogDismissSignal: Int = 0,
-    /** Verse and chapter steps asked of the tab from outside it -- a macro's. */
-    steps: Flow<BibleStep>? = null,
     /**
      * The Bibles list beside the books: double-click a Bible to put it on screen. The app always
      * shows it; tests that are not about it leave it off.
      */
     showBibleList: Boolean = false,
+    /** Whether the output windows are showing; see [BibleTabScope.displayOff]. */
+    outputVisible: Boolean = true,
+    /** Verse and chapter steps asked of the tab from outside it -- a macro's. */
+    steps: Flow<BibleStep>? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
     val crossRefs = rememberBibleTabCrossRefs(viewModel, appSettings, crossReferences, verseSequenceLog)
     val live = remember { BibleLiveNavState() }
     val ui = remember { BibleTabUiState() }
+    ui.outputVisible = outputVisible
     val fallbackDisplayedVerses = remember { mutableStateOf<List<SelectedVerse>>(emptyList()) }
     val widths = rememberBibleColumnWidths(appSettings, onSettingsChange)
     val displayedVersesState = bibleOutput?.displayedVerses ?: fallbackDisplayedVerses

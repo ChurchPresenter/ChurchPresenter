@@ -214,11 +214,12 @@ internal fun RowScope.SongLyricsPanel(
         // Compares songId, not index/position, so this stays correct even when the live
         // song has been filtered out of the visible list by a search.
         //
-        // Hidden while the Edit Song dialog (or new/delete) is open: that dialog is a separate
-        // top-level window sitting in front of this panel, so the button's effect -- updating this
-        // panel's own selection -- happens somewhere the user looking at the dialog cannot see,
-        // and looks like it did nothing. There is nothing useful to "go back to" here until that
-        // dialog closes and this panel is visible again.
+        // Always drawn, greyed out when there is nothing to go back to: a button that came and
+        // went pushed the lyrics below it down and up again each time, under the operator's eye.
+        //
+        // Greyed out too while the Edit Song dialog (or new/delete) is open: that dialog is a
+        // separate top-level window in front of this panel, so the button's effect -- updating
+        // this panel's own selection -- would happen where the user cannot see it.
         val dialogOpen = dialogs.editing != null || dialogs.creatingNew || dialogs.deleting != null
         val showBackToLive = isPresenting && live.songId != null && currentSong?.songId != live.songId
         if (showBackToLive && !dialogOpen) {

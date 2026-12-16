@@ -32,6 +32,8 @@ class BibleTabSplitViewTest {
     ) = bibleTab(
         settings = { it.copy(bibleSettings = it.bibleSettings.copy(splitBrowseMode = true)) },
         presenter = presenter,
+        // On screen: the live panel's clicks and steps go out only while the Bible is.
+        isPresenting = true,
         block = block,
     )
 

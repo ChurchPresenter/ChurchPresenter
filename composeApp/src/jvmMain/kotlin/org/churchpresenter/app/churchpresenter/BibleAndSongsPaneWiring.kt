@@ -63,6 +63,7 @@ private fun MainDesktopScope.BibleTabWithServices() {
         sttManager = sttManager,
         engineStatus = bibleEngineClient,
         showBibleList = true,
+        outputVisible = presenterManager.showPresenterWindow.value,
         steps = flows.bibleStepFlow,
     )
 }
@@ -84,7 +85,6 @@ internal fun MainDesktopScope.SongsTabPane() {
         },
         titleSlideFor = ::titleSlideSection,
         songEditor = { request -> AppSongEditor(request, theme, appSettings, onSettingsChange) },
-        outputVisible = presenterManager.showPresenterWindow.value,
         onSettingsChange = onSettingsChange,
         // The song folder is on the System page, which is the one Settings opens on.
         onOpenSettings = onShowSettings,
@@ -103,6 +103,7 @@ internal fun MainDesktopScope.SongsTabPane() {
         onLineIndexChanged = live.onLineIndexChanged,
         onPresenting = live.presenting,
         isPresenting = slideContent == Presenting.LYRICS,
+        outputVisible = presenterManager.showPresenterWindow.value,
         // Likewise :songs' seam.
         playCounts = remember(statisticsManager) { statisticsManager?.let { SongPlayCounts(it::getSongPlayCount) } },
         dialogDismissSignal = dialogDismissSignal,

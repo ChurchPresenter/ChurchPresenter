@@ -67,7 +67,8 @@ class BibleColumnResizeTest {
         settings = { it.copy(bibleSettings = it.bibleSettings.copy(splitBrowseMode = true)) },
     ) { _, reports ->
         val live = bounds(genesisOne, index = 1)
-        val x = live.left - px(8) - px(4)
+        // The live verses start one row's padding inside the card, which the handle sits just outside of.
+        val x = live.left - px(18)
 
         dragAt(x, live.center.y, -px(30))
 

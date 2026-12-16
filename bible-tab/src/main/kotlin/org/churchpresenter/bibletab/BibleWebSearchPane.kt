@@ -1,12 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_arrow_down
-import org.churchpresenter.icons.generated.resources.ic_arrow_up
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -151,8 +144,7 @@ internal fun BibleWebSearchPane(
     label: (WebVerse) -> WebVerseLabel,
     /** Selects [WebVerse] in the loaded Bible; false when that Bible does not have it. */
     onOpen: (WebVerse) -> Boolean,
-    expanded: Boolean,
-    onToggleExpanded: () -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val searcher = LocalWebVerseSearcher.current
@@ -187,8 +179,8 @@ internal fun BibleWebSearchPane(
         }
     }
     Column(modifier.bibleListCard()) {
-        WebSearchHeading(state, expanded, onToggleExpanded)
-        if (expanded) Column(
+        WebSearchHeading(state, onClose)
+        Column(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -223,7 +215,7 @@ internal fun BibleWebSearchPane(
  * search beside it. Choosing one puts the keyboard back in the search box with its words selected.
  */
 @Composable
-private fun WebSearchHeading(state: WebSearchState, expanded: Boolean, onToggleExpanded: () -> Unit) {
+private fun WebSearchHeading(state: WebSearchState, onClose: () -> Unit) {
     fun choose(source: WebSearchSource) {
         state.source = source
         state.focus.focusAndSelectAll()
@@ -246,13 +238,7 @@ private fun WebSearchHeading(state: WebSearchState, expanded: Boolean, onToggleE
             }
         }
         Spacer(modifier = Modifier.weight(1f))
-        IconButton(
-            icon = painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
-            contentDescription = stringResource(Res.string.bible_web_search),
-            onClick = onToggleExpanded,
-            size = IconButtonSize.Compact,
-            hierarchy = ButtonHierarchy.Tertiary,
-        )
+        PanelCloseButton(onClose)
     }
 }
 
