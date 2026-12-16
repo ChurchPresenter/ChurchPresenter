@@ -21,7 +21,6 @@ import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.qa.QAManager
 import org.churchpresenter.stt.STTManager
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.theme.ThemeMode
@@ -49,6 +48,8 @@ import org.churchpresenter.theme.AppTheme
  * @param livePreviewAppSettings Same as [appSettings] except backgroundSettings may be swapped for a
  *   mirrored-from-primary copy (Instance Link) — used ONLY by the live preview, never for editing or
  *   persistence, so the Options dialog still shows this instance's own local background settings.
+ * @param showCrashFeedbackAtStart Whether the crash feedback dialog opens with the window: only when
+ *   this start's one unasked dialog went to it (see [StartupPrompt.CRASH_FEEDBACK]).
  * @param onRequestDeveloperMenuUnlock Invoked after D is pressed seven times in a row, revealing the
  *   Developer menu in packaged builds for this session.
  */
@@ -82,10 +83,9 @@ fun MainDesktop(
     companionSatelliteViewModel: CompanionSatelliteViewModel,
     onRequestDeveloperMenuUnlock: () -> Unit = {},
     signage: SignageTabInput? = null,
+    showCrashFeedbackAtStart: Boolean = false,
 ) {
-    val state = rememberMainDesktopState {
-        CrashReporter.didCrashLastRun && appSettings.analyticsReportingEnabled
-    }
+    val state = rememberMainDesktopState { showCrashFeedbackAtStart }
     val vms = rememberMainDesktopViewModels(appSettings, publish, link)
     val hasCompanionTabConnections = appSettings.companionSatelliteConnections
         .any { it.showInTab && it.host.isNotBlank() }

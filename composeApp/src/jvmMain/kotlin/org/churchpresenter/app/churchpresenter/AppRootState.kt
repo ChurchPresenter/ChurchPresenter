@@ -268,6 +268,12 @@ internal class AppRootState(
     var contactDialogInitialType by mutableStateOf<String?>(null)
     var showStoryPrompt by mutableStateOf(false)
 
+    /** The crash feedback dialog, which opens with the main window when it won this start's one dialog. */
+    var showCrashFeedback by mutableStateOf(false)
+
+    /** Whether this start has already given its one unasked dialog to something; never saved. */
+    var startupPromptClaimed = false
+
     // Set once the startup update check has run, so nothing waiting on it opens before its result.
     var startupChecksDone by mutableStateOf(false)
 
