@@ -13,7 +13,7 @@ data class AppSettings(
     /**
      * How the main window arranges its panels: [Constants.MAIN_LAYOUT_COLUMNS] (schedule, tabs and
      * live preview side by side, as it always was) or [Constants.MAIN_LAYOUT_STACKED] (schedule and
-     * live preview on top, the tabs underneath, as EasyWorship lays them out).
+     * live preview on top, the tabs underneath).
      */
     val mainLayoutMode: String = Constants.MAIN_LAYOUT_COLUMNS,
     /** Whether the schedule and the live preview trade sides: schedule on the right. */

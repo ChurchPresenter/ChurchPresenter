@@ -5993,7 +5993,7 @@
     <string name="menu_detach_live_preview">Live preview in its own window</string>
     <string name="menu_detach_schedule">Schedule in its own window</string>
     <string name="menu_layout_columns">Side by side (classic)</string>
-    <string name="menu_layout_stacked">Schedule and live on top (EasyWorship style)</string>
+    <string name="menu_layout_stacked">Schedule and live on top</string>
     <string name="menu_layout_swap">Swap schedule and live preview</string>
     <string name="menu_layout">Layout</string>
     <string name="menu_show_live_preview">Show live preview</string>

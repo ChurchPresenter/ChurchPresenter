@@ -382,7 +382,7 @@ private fun ColumnPanels(pieces: PanelPieces, swapped: Boolean) {
 }
 
 /**
- * EasyWorship's arrangement: the schedule and the live preview side by side on top, the tabs
+ * The stacked arrangement: the schedule and the live preview side by side on top, the tabs
  * underneath, with a divider between that sets the top row's height. The schedule keeps its own
  * resizable width and the preview fills the rest; with the preview hidden the schedule fills the row,
  * and with both hidden the tabs take the whole window.
