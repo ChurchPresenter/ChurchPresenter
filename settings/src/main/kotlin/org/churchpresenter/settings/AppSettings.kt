@@ -8,6 +8,8 @@ import org.churchpresenter.core.models.songs.SongTuning
 
 @Serializable
 data class AppSettings(
+    /** Whether songs open in the simplified editor (title, author and one lyrics box) rather than the full one. */
+    val simpleSongEditor: Boolean = true,
     /**
      * How the main window arranges its panels: [Constants.MAIN_LAYOUT_COLUMNS] (schedule, tabs and
      * live preview side by side, as it always was) or [Constants.MAIN_LAYOUT_STACKED] (schedule and

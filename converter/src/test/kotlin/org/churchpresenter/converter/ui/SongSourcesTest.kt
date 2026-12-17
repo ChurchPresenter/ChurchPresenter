@@ -53,7 +53,7 @@ class SongSourcesTest {
     @Test
     fun `a hidden format keeps the converter behind it`() {
         val hidden = SongSources.all.filter { it.hidden }.map { it.id }
-        assertEquals(listOf("easyworship", "mediashout", "propresenter"), hidden)
+        assertEquals(listOf("mediashout", "propresenter"), hidden)
         assertTrue(hidden.all { id -> SongFormatConverters.all.any { it.id == id } }, hidden.toString())
     }
 

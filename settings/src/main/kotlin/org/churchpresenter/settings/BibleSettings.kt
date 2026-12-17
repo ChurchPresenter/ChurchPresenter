@@ -68,6 +68,12 @@ data class BibleTranslationSettings(
      * only way to get a label.
      */
     val showAbbreviation: Boolean = false,
+    /**
+     * How [showAbbreviation]'s label sits in the reference: one of the `Constants.TRANSLATION_LABEL_*`
+     * styles. Before the reference by default, so settings written before this choice existed draw
+     * exactly what they did.
+     */
+    val translationLabelStyle: String = Constants.TRANSLATION_LABEL_BEFORE,
     val referenceBold: Boolean = false,
     val referenceItalic: Boolean = false,
     val referenceUnderline: Boolean = false,
@@ -365,6 +371,8 @@ data class BibleSettings(
 
     /** Whether the Bible tab shows the "Left off" note above the verses. One per install. */
     val showLeftOffNote: Boolean = false,
+    /** Whether the Bible tab lists the installed Bibles beside the books, to pick one by clicking it. */
+    val showBiblesList: Boolean = false,
 
     /** Where a weekly study stopped, as typed on the Bible tab: the same whatever book or Bible is open. */
     val leftOffNote: String = "",

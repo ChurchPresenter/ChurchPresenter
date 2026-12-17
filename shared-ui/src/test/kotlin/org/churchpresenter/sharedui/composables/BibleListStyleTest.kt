@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Box
@@ -87,9 +88,9 @@ class BibleListStyleTest {
     }
 
     @Test
-    fun `the live tint is a faint wash of the error color`() {
-        val (tint, error) = read(ThemeMode.LIGHT) { bibleLiveTint() to MaterialTheme.colorScheme.error }
-        assertEquals(error.copy(alpha = tint.alpha), tint)
+    fun `the live tint is a faint wash of the theme's live color`() {
+        val (tint, live) = read(ThemeMode.LIGHT) { bibleLiveTint() to AppTheme.colors.live }
+        assertEquals(live.copy(alpha = tint.alpha), tint)
         assertTrue(tint.alpha < 0.5f)
     }
 

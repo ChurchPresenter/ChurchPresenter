@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,24 +25,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.edit_song
 import org.churchpresenter.strings.generated.resources.new_song
 import org.churchpresenter.strings.generated.resources.save
+import org.churchpresenter.strings.generated.resources.simple_editor_open
 import org.churchpresenter.strings.generated.resources.song_stats
 import org.churchpresenter.strings.generated.resources.song_typical_live
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.PaneTab
 import org.churchpresenter.sharedui.composables.PaneTabRow
@@ -97,15 +97,23 @@ fun EditSongDialog(
      * editor's controls. Draws the content as it is by default.
      */
     windowContent: @Composable (content: @Composable () -> Unit) -> Unit = { it() },
+    /**
+     * Opens the simplified editor over the song as typed so far; null leaves the footer's
+     * Simple editor button out.
+     */
+    onUseSimpleEditor: ((SongItem) -> Unit)? = null,
+    /** Why the last Save did not go through, shown beside the buttons; null when it did. */
+    saveError: String? = null,
+    /** Set while Save waits for a songs folder: the warning asking for one. */
+    folderPrompt: SongsFolderPrompt? = null,
+    /** Opens the window; the real one unless a test draws the content in place. */
+    host: EditorWindowHost = ::ownedEditorWindow,
 ) {
     if (!isVisible || song == null) return
 
-    val mainWindowState = LocalMainWindowState.current
-    OwnedDialogWindow(
-        onCloseRequest = onDismiss,
-        state = rememberCenteredDialogState(mainWindowState, 1280.dp, 820.dp),
-        title = if (isNewSong) stringResource(Res.string.new_song) else stringResource(Res.string.edit_song),
-        resizable = true
+    host(
+        if (isNewSong) stringResource(Res.string.new_song) else stringResource(Res.string.edit_song),
+        onDismiss,
     ) {
         windowContent {
             EditSongContent(
@@ -125,9 +133,12 @@ fun EditSongDialog(
                 languageNames = languageNames,
                 appSettings = appSettings,
                 onDismiss = onDismiss,
-                onSave = onSave
+                onSave = onSave,
+                onUseSimpleEditor = onUseSimpleEditor,
+                saveError = saveError,
             )
         }
+        SongsFolderPromptDialog(folderPrompt)
     }
 }
 
@@ -174,7 +185,11 @@ fun EditSongContent(
     /** What the outputs draw by -- see [EditSongDialog]. */
     appSettings: AppSettings? = null,
     onDismiss: () -> Unit,
-    onSave: (SongItem, SongTuning) -> Unit
+    onSave: (SongItem, SongTuning) -> Unit,
+    /** See [EditSongDialog]. */
+    onUseSimpleEditor: ((SongItem) -> Unit)? = null,
+    /** See [EditSongDialog]. */
+    saveError: String? = null,
 ) {
     val state = remember(isVisible, song) { EditSongState(song) }
     state.isNewSong = isNewSong
@@ -241,9 +256,11 @@ fun EditSongContent(
                 EditSongFooter(
                     stats = rememberSongStats(state.paneValue.text),
                     typicalSeconds = typicalSeconds,
+                    saveError = saveError,
                     // A new song needs a title; with no song book it is kept at the top of the folder.
                     saveEnabled = !isDuplicate && (!isNewSong || state.title.isNotBlank()),
                     onDismiss = onDismiss,
+                    onUseSimpleEditor = onUseSimpleEditor?.let { open -> { open(state.toSongItem()) } },
                     onSave = {
                         val updatedSong = state.toSongItem()
                         onSave(updatedSong, tuningDraft.toSongTuning())
@@ -343,8 +360,10 @@ private fun EditSongChordPreview(state: EditSongState, showChords: Boolean, modi
 private fun EditSongFooter(
     stats: SongStats,
     typicalSeconds: Int?,
+    saveError: String?,
     saveEnabled: Boolean,
     onDismiss: () -> Unit,
+    onUseSimpleEditor: (() -> Unit)?,
     onSave: () -> Unit,
 ) {
     Row(
@@ -356,14 +375,16 @@ private fun EditSongFooter(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        if (onUseSimpleEditor != null) {
+            StandardButton(
+                text = stringResource(Res.string.simple_editor_open),
+                onClick = onUseSimpleEditor,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        }
         val counts = stringResource(Res.string.song_stats, stats.sections, stats.lines, stats.words)
         val typical = typicalSeconds?.let { stringResource(Res.string.song_typical_live, formatDuration(it)) }
-        Text(
-            text = listOfNotNull(counts, typical).joinToString(" · "),
-            style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.weight(1f),
-        )
+        FooterMessage(listOfNotNull(counts, typical).joinToString(" · "), saveError)
         StandardButton(
             text = stringResource(Res.string.cancel),
             onClick = onDismiss,
@@ -376,4 +397,20 @@ private fun EditSongFooter(
             enabled = saveEnabled,
         )
     }
+}
+
+/**
+ * The footer's line of text: what the song adds up to, or -- after a Save that did not go through --
+ * why not, in the error colour, so a song is never silently left unsaved.
+ */
+@Composable
+internal fun RowScope.FooterMessage(info: String, error: String?) {
+    Text(
+        text = error ?: info,
+        style = AppTheme.typography.caption,
+        color = if (error != null) AppTheme.colors.error else AppTheme.colors.onSurfaceVariant,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f),
+    )
 }

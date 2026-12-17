@@ -29,8 +29,30 @@ internal fun SongSettings.withTextOverrides(overrides: SongTextOverrides): SongS
             secondVoiceColor = overrides.secondVoiceColor.ifBlank { layoutExtras.secondVoiceColor },
             thirdVoiceColor = overrides.thirdVoiceColor.ifBlank { layoutExtras.thirdVoiceColor },
         ),
-    )
+    ).withStyleOverrides(overrides)
 }
+
+/** Bold, italic, underline, shadow, outline, alignment and fitting, where the song sets them. */
+private fun SongSettings.withStyleOverrides(overrides: SongTextOverrides): SongSettings = copy(
+    lyricsBold = overrides.bold ?: lyricsBold,
+    lyricsLowerThirdBold = overrides.bold ?: lyricsLowerThirdBold,
+    lyricsItalic = overrides.italic ?: lyricsItalic,
+    lyricsLowerThirdItalic = overrides.italic ?: lyricsLowerThirdItalic,
+    lyricsUnderline = overrides.underline ?: lyricsUnderline,
+    lyricsLowerThirdUnderline = overrides.underline ?: lyricsLowerThirdUnderline,
+    lyricsShadow = overrides.shadow ?: lyricsShadow,
+    lyricsLowerThirdShadow = overrides.shadow ?: lyricsLowerThirdShadow,
+    lyricsHorizontalAlignment = overrides.alignment.ifBlank { lyricsHorizontalAlignment },
+    lyricsLowerThirdHorizontalAlignment = overrides.alignment.ifBlank { lyricsLowerThirdHorizontalAlignment },
+    lyricsFontSizeAutoFit = overrides.autoSize ?: lyricsFontSizeAutoFit,
+    lyricsLowerThirdFontSizeAutoFit = overrides.autoSize ?: lyricsLowerThirdFontSizeAutoFit,
+    outlines = overrides.outline?.let { on ->
+        outlines.copy(
+            lyrics = outlines.lyrics.copy(enabled = on),
+            lyricsLowerThird = outlines.lyricsLowerThird.copy(enabled = on),
+        )
+    } ?: outlines,
+)
 
 /** The colours the second and third voices are drawn in, as these settings pick them. */
 internal fun SongLayoutExtras.voiceColors(): VoiceColors =

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.SettingsRemote
@@ -60,6 +61,7 @@ import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.options
 import org.churchpresenter.strings.generated.resources.projection
 import org.churchpresenter.strings.generated.resources.server_settings
+import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.output_profiles_tab
 import org.churchpresenter.strings.generated.resources.obs_settings
 import org.churchpresenter.strings.generated.resources.atem_settings
@@ -82,6 +84,7 @@ import org.churchpresenter.app.churchpresenter.BuildConfig
 import org.churchpresenter.app.churchpresenter.builtInRelayEndpoints
 import org.churchpresenter.liveoutput.settings.DetectedScreen
 import org.churchpresenter.profiles.ProfilesSettingsTab
+import org.churchpresenter.profiles.SongsSettingsTab
 import org.churchpresenter.liveoutput.settings.ProjectionSettingsTab
 import org.churchpresenter.liveoutput.settings.detectScreensFromAwt
 import org.churchpresenter.serverui.ServerSettingsTab
@@ -106,17 +109,19 @@ private val FALLBACK_HEIGHT = 900.dp
 // Values must equal each tab's own position in SettingsTabStrip's row: PrimaryScrollableTabRow's
 // selectedTabIndex/tabIndicatorOffset key off *position*, so a value that outruns its row slot
 // draws the selection indicator over a different tab than the one whose content is showing.
-private const val TAB_BACKGROUND = 2
-private const val TAB_PROFILES = 3
-private const val TAB_PROJECTION = 4
-private const val TAB_SERVER = 5
-private const val TAB_ATEM = 6
-private const val TAB_INTEGRATIONS = 7
+private const val TAB_SONGS = 2
+private const val TAB_BACKGROUND = 3
+private const val TAB_PROFILES = 4
+private const val TAB_PROJECTION = 5
+private const val TAB_SERVER = 6
+private const val TAB_ATEM = 7
+private const val TAB_INTEGRATIONS = 8
 
 /** Where [page] sits in the dialog's tab row — what [OptionsDialog]'s `initialTab` takes. */
 internal fun optionsTabIndexOf(page: SettingsPage): Int = when (page) {
     SettingsPage.SYSTEM -> 0
     SettingsPage.BIBLE -> 1
+    SettingsPage.SONGS -> TAB_SONGS
     SettingsPage.BACKGROUND -> TAB_BACKGROUND
     SettingsPage.PROFILES -> TAB_PROFILES
     SettingsPage.PROJECTION -> TAB_PROJECTION
@@ -221,7 +226,7 @@ internal fun OptionsDialogContent(
     devMode: Boolean = false,
 ) {
     var currentSettings by remember { mutableStateOf(initialSettings ?: settingsManager.loadSettings()) }
-    val companionSatelliteTabIndex = if (obsManager != null) 8 else 7
+    val companionSatelliteTabIndex = if (obsManager != null) 9 else 8
     val tabCount = companionSatelliteTabIndex + 1
     var selectedTabIndex by remember(initialTab) { mutableStateOf(initialTab) }
     val safeTabIndex = selectedTabIndex.coerceIn(0, tabCount - 1)
@@ -329,6 +334,7 @@ private fun SettingsTabStrip(
             listOfNotNull(
                 StripTab(0, stringResource(Res.string.appearance), Icons.Filled.Palette, SettingsPage.SYSTEM),
                 StripTab(1, stringResource(Res.string.bible), Icons.AutoMirrored.Filled.MenuBook, SettingsPage.BIBLE),
+                StripTab(TAB_SONGS, stringResource(Res.string.songs), Icons.Filled.MusicNote, SettingsPage.SONGS),
                 StripTab(
                     TAB_BACKGROUND,
                     stringResource(Res.string.background),
@@ -400,6 +406,10 @@ private fun SettingsTabContent(
             companionServer = companionServer,
         )
         1 -> BibleSettingsTab(
+            settings = settings,
+            onSettingsChange = onSettingsChange,
+        )
+        TAB_SONGS -> SongsSettingsTab(
             settings = settings,
             onSettingsChange = onSettingsChange,
         )

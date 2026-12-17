@@ -79,6 +79,8 @@ internal class MainDesktopViewModels(
     val scheduleViewModel = ScheduleViewModel(
         onScheduleChanged = { items -> publish.value.onScheduleChanged?.invoke(items) },
         scheduleFolder = { settings.value.scheduleStorageDirectory },
+        mediaFolder = { settings.value.mediaStorageDirectory },
+        picturesFolder = { settings.value.pictureSettings.storageDirectory },
         warmCipherAfter = StartupArchiveRunner::awaitFirstFrameDrawn,
     )
 

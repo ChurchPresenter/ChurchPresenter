@@ -165,6 +165,13 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
     // selected -- another verse of the chapter, say, after a swap or a visit -- must not replace what is on air
     val tokenOnEntry = remember { verseSelectionToken }
     LaunchedEffect(verseSelectionToken) {
+        // A Bibles-list click's reload: a double-click puts the verse live in the new Bible, in any
+        // mode; a single click only previews it, so the screen is left as it was.
+        when (bibleListFollow.also { bibleListFollow = BibleListFollow.NONE }) {
+            BibleListFollow.GO_LIVE -> { goLiveWithHistory(viewModel, source = "bible_list"); return@LaunchedEffect }
+            BibleListFollow.HOLD -> return@LaunchedEffect
+            BibleListFollow.NONE -> Unit
+        }
         if (viewModel.multiVerseEnabled.value && currentIsPresenting) return@LaunchedEffect
         if (verseSelectionToken == tokenOnEntry && currentIsPresenting) return@LaunchedEffect
         // A change to the stack is not a change of selection. What is on air follows it from what is

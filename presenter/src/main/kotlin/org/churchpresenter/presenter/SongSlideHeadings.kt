@@ -16,8 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.sharedui.composables.TextBackdropPainter
+import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.remember
 import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.sharedui.utils.styledDisplayText
 import org.churchpresenter.settings.utils.Constants
@@ -94,9 +98,42 @@ internal fun SongSlide.TitlePart(
     fillWidth: Boolean = true,
 ) {
     val titlePainter = rememberTextBackdropPainter(titleProfileHere.backdrop)
+    val credits = titleCreditsText(section.author, section.composer, ss)
+    if (credits == null) {
+        TitleText(modifier, visibilityAlpha, fillWidth, titlePainter)
+        return
+    }
+    // The credits ride under the title, moved with it, so the two read as one heading.
+    Column(
+        modifier.songElementMove(ss, SongStyleElement.TITLE, isLowerThird, titleLanguage, scaleFactor)
+            .alpha(visibilityAlpha),
+    ) {
+        TitleText(
+            Modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier), 1f, fillWidth, titlePainter,
+            moved = false,
+        )
+        TitleCreditsText(credits, fillWidth)
+    }
+}
+
+/** The title's own line. [moved] false where the column around it already carries the title's move. */
+@Composable
+private fun SongSlide.TitleText(
+    modifier: Modifier,
+    visibilityAlpha: Float,
+    fillWidth: Boolean,
+    titlePainter: TextBackdropPainter,
+    moved: Boolean = true,
+) {
     OutlinedText(
         modifier = modifier
-            .songElementMove(ss, SongStyleElement.TITLE, isLowerThird, titleLanguage, scaleFactor)
+            .then(
+                if (moved) {
+                    Modifier.songElementMove(ss, SongStyleElement.TITLE, isLowerThird, titleLanguage, scaleFactor)
+                } else {
+                    Modifier
+                },
+            )
             .alpha(visibilityAlpha)
             .then(titlePainter.modifier),
         outline = keyedOutline(titleProfileHere.outline),
@@ -114,6 +151,33 @@ internal fun SongSlide.TitlePart(
         ),
         color = titleColorHere,
         style = titleTextStyleHere
+    )
+}
+
+/**
+ * The credits line under the title: the title's colour and alignment, in its own face and size --
+ * the profile's credits face, or the title's when that is blank.
+ */
+@Composable
+private fun SongSlide.TitleCreditsText(credits: String, fillWidth: Boolean) {
+    val face = ss.layoutExtras.titleCredits.fontType
+    val family = if (face.isBlank()) titleFontFamilyHere else remember(face) { systemFontFamilyOrDefault(face) }
+    OutlinedText(
+        modifier = if (fillWidth) Modifier.fillMaxWidth() else Modifier,
+        outline = keyedOutline(titleProfileHere.outline),
+        scaleFactor = scaleFactor,
+        fillWidth = fillWidth,
+        textAlign = titleAlignHere,
+        fontFamily = family,
+        fontSize = (ss.layoutExtras.titleCredits.fontSize * scaleFactor).sp,
+        text = styledDisplayText(
+            credits,
+            titleProfileHere.transform,
+            spacingEm(titleProfileHere.letterSpacing, ss.layoutExtras.titleCredits.fontSize),
+            spacingEm(titleProfileHere.wordSpacing, ss.layoutExtras.titleCredits.fontSize),
+        ),
+        color = titleColorHere,
+        style = titleTextStyleHere.copy(fontSize = (ss.layoutExtras.titleCredits.fontSize * scaleFactor).sp),
     )
 }
 

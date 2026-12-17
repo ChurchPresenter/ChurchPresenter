@@ -10,7 +10,7 @@ import org.churchpresenter.sharedui.models.Tabs
 value class GuideTarget(val id: String)
 
 /** The pages of the Settings dialog, by what they are rather than by where they sit in its tab row. */
-enum class SettingsPage { SYSTEM, BIBLE, BACKGROUND, PROFILES, PROJECTION, SERVER, ATEM, INTEGRATIONS }
+enum class SettingsPage { SYSTEM, BIBLE, SONGS, BACKGROUND, PROFILES, PROJECTION, SERVER, ATEM, INTEGRATIONS }
 
 /** Every target the app tags. One place, so the helper and the tagged sites cannot drift apart. */
 object GuideTargets {

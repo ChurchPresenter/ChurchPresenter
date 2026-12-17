@@ -89,6 +89,7 @@ fun SongsTab(onConverted: (sourceId: String) -> Unit = {}, initialSourceId: Stri
             when (source.id) {
                 SongSources.SOFTPROJECTOR -> SoftProjectorPanel(onConverted)
                 SongSources.DOCUMENTS -> DocumentsPanel(source, onConverted)
+                SongSources.EASYWORSHIP -> EasyWorshipPanel(source, onConverted)
                 else -> BatchFilePanel(source, SongFormatConverters.byId(source.id), onConverted)
             }
         }

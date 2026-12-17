@@ -207,6 +207,8 @@ fun songsTab(
     commands: Flow<SongCommand>? = null,
     /** Told, with the direction, when a step through the schedule finds the song at its end. */
     onAdvancePastEnd: (forward: Boolean) -> Unit = {},
+    /** What the songs-folder chooser answers when a Save asks for one; cancelled unless a test says. */
+    chooseSongsFolder: suspend (title: String) -> String? = { null },
     block: ComposeUiTest.(vm: SongsViewModel, reports: TabReports) -> Unit,
 ) {
     val dir = Files.createTempDirectory("cp-songs-tab").toFile()
@@ -283,6 +285,7 @@ fun songsTab(
                             onSongWentLive = onSongWentLive,
                             titleSlideFor = titleSlideFor,
                             songEditor = songEditor,
+                            chooseSongsFolder = chooseSongsFolder,
                             onInstanceLinkSendProject = onInstanceLinkSendProject,
                             onInstanceLinkSendSongSection = onInstanceLinkSendSongSection,
                             typicalSongSeconds = typicalSongSeconds,

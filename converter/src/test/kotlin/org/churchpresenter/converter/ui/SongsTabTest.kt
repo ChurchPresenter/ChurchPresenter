@@ -116,7 +116,7 @@ class SongsTabTest {
     @Test
     fun `a hidden source asked for opens the default instead`() {
         runComposeUiTest {
-            setConverterContent(FakePickers()) { SongsTab(initialSourceId = SongSources.EASYWORSHIP) }
+            setConverterContent(FakePickers()) { SongsTab(initialSourceId = SongSources.MEDIASHOUT) }
             assertTrue(isShowing(Strings.sourceDescription(SongSources.SONGBEAMER)))
         }
     }

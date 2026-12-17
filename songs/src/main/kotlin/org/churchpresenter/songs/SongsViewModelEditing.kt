@@ -6,6 +6,7 @@ import org.churchpresenter.core.models.songs.SongFileName
 import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.diagnostics.Log
 import java.io.File
 
 private const val SONG_NUMBER_DIGITS = 4
@@ -73,39 +74,39 @@ fun <T> SongsViewModel.editInBackground(edit: SongsViewModel.() -> T, onDone: (T
 
 fun SongsViewModel.updateSong(
     oldSong: SongItem,
-    newSong: SongItem
+    newSong: SongItem,
+    storageDir: String = appSettings.songSettings.storageDirectory,
 ): Boolean {
     if (remoteModeActive) return false
-    try {
-        val storageDir = appSettings.songSettings.storageDirectory
-        var songToSave = newSong
+    return savingSong { writeEditedSong(oldSong, newSong, storageDir) }
+}
 
-        // Handle .song file moves/renames when songbook, title, or number change
-        if (oldSong.sourceFile.isNotEmpty() && storageDir.isNotEmpty()) {
-            songToSave = moveSongFile(oldSong, newSong, storageDir) ?: songToSave
-        }
+private fun SongsViewModel.writeEditedSong(oldSong: SongItem, newSong: SongItem, storageDir: String): Boolean {
+    var songToSave = newSong
 
-        // Update in memory
-        songsDataState.value.updateSong(oldSong, songToSave)
+    // Handle .song file moves/renames when songbook, title, or number change
+    if (oldSong.sourceFile.isNotEmpty() && storageDir.isNotEmpty()) {
+        songToSave = moveSongFile(oldSong, newSong, storageDir) ?: songToSave
+    }
 
-        // Save to file (pass BOTH old and new song)
-        val saved = songsDataState.value.saveSongToFile(oldSong, songToSave, storageDir)
+    // Update in memory
+    songsDataState.value.updateSong(oldSong, songToSave)
 
-        if (saved) {
-            // Re-selected by applyFilters once the list is shown again.
-            pendingSelectSourceFile = songToSave.sourceFile
-            // The library in memory already holds the edit: show it now, rather than re-reading
-            // every song file to find the one just written -- seconds to minutes on a large library.
-            // The folder watcher still notices the write and checks the folder behind it.
-            val edited = songsDataState.value
-            viewModelScope.launch { applySongList(edited.getSongs(), edited) }
-            return true
-        }
-
-        return false
-    } catch (_: Exception) {
+    // Save to file (pass BOTH old and new song)
+    val saved = songsDataState.value.saveSongToFile(oldSong, songToSave, storageDir)
+    if (!saved) {
+        val which = oldSong.sourceFile.ifEmpty { oldSong.title }
+        Log.warn(SONG_SAVE_LOG_TAG, "Song not saved: nothing written for $which")
         return false
     }
+    // Re-selected by applyFilters once the list is shown again.
+    pendingSelectSourceFile = songToSave.sourceFile
+    // The library in memory already holds the edit: show it now, rather than re-reading
+    // every song file to find the one just written -- seconds to minutes on a large library.
+    // The folder watcher still notices the write and checks the folder behind it.
+    val edited = songsDataState.value
+    viewModelScope.launch { applySongList(edited.getSongs(), edited) }
+    return true
 }
 
 /**
@@ -141,25 +142,21 @@ fun SongsViewModel.applyBackgroundToSongbook(
     return written
 }
 
-fun SongsViewModel.createSong(song: SongItem): Boolean {
-    if (remoteModeActive) return false
-    try {
-        val storageDir = appSettings.songSettings.storageDirectory
-        if (storageDir.isEmpty()) return false
-
+fun SongsViewModel.createSong(
+    song: SongItem,
+    storageDir: String = appSettings.songSettings.storageDirectory,
+): Boolean {
+    if (remoteModeActive || storageDir.isEmpty()) return false
+    return savingSong {
         // No song book is the top of the songs folder.
         val targetDir = if (song.songbook.isBlank()) File(storageDir) else File(storageDir, song.songbook)
         if (!targetDir.exists()) targetDir.mkdirs()
 
         val filePath = File(targetDir, buildSongFileName(song.number, song.title)).absolutePath
-
-        val parser = SongFileParser()
-        parser.writeSongFile(song.copy(sourceFile = filePath), filePath)
+        SongFileParser().writeSongFile(song.copy(sourceFile = filePath), filePath)
 
         loadSongs()
-        return true
-    } catch (_: Exception) {
-        return false
+        true
     }
 }
 

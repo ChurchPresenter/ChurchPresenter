@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -28,10 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
@@ -121,12 +116,11 @@ internal fun rememberSongScan(fileManager: FileManager, directory: String): Song
 
 /**
  * The indented strip under a folder's row, where that folder reports on its own contents: what it
- * holds under the path field, its [action] under the Browse button ([actionStart], measured from
- * the row; until it is known the action simply follows the chips), and anything [below] both.
+ * holds under the path field, its [action] at the right-hand end -- ending where the Browse button
+ * above it ends -- and anything [below] both.
  */
 @Composable
 private fun StorageDetail(
-    actionStart: Dp?,
     action: @Composable () -> Unit = {},
     below: @Composable () -> Unit = {},
     contents: @Composable () -> Unit,
@@ -136,15 +130,10 @@ private fun StorageDetail(
             .fillMaxWidth()
             .padding(start = STORAGE_DETAIL_INDENT, end = 16.dp, bottom = 11.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(STORAGE_ROW_GAP)) {
-            val width = actionStart?.let {
-                (it + STORAGE_ROW_PADDING - STORAGE_DETAIL_INDENT - STORAGE_ROW_GAP).coerceAtLeast(0.dp)
-            }
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(STORAGE_ROW_GAP)) {
             Box(
                 // Weighted, so the action is measured first and never wraps; the chips give way instead.
-                modifier = Modifier.weight(1f, fill = false)
-                    .then(if (width != null) Modifier.width(width) else Modifier)
-                    .heightIn(min = DETAIL_ACTION_HEIGHT),
+                modifier = Modifier.weight(1f).heightIn(min = DETAIL_ACTION_HEIGHT),
                 contentAlignment = Alignment.CenterStart,
             ) { contents() }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { action() }
@@ -153,14 +142,12 @@ private fun StorageDetail(
     }
 }
 
-/** A row's Browse button, which reports where it starts so the detail strip below can line up with it. */
+/** A row's Browse button. */
 @Composable
-internal fun BrowseButton(onClick: () -> Unit, onPlaced: (Dp) -> Unit) {
-    val density = LocalDensity.current
+internal fun BrowseButton(onClick: () -> Unit) {
     StandardButton(
         text = stringResource(Res.string.browse_directory),
         onClick = onClick,
-        modifier = Modifier.onPlaced { onPlaced(with(density) { it.positionInParent().x.toDp() }) },
     )
 }
 
@@ -205,13 +192,12 @@ private fun DetectedLabel(empty: Boolean) {
 internal fun BibleStorageDetail(
     directory: String,
     files: MutableState<List<String>?>,
-    actionStart: Dp?,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     if (directory.isEmpty()) return
     val found = files.value
     if (found == null) {
-        StorageDetail(actionStart) { ScanningRow(stringResource(Res.string.scanning_directory)) }
+        StorageDetail { ScanningRow(stringResource(Res.string.scanning_directory)) }
         return
     }
     var showCatalog by remember(directory) { mutableStateOf(false) }
@@ -219,7 +205,6 @@ internal fun BibleStorageDetail(
     // Checked off the event thread: a share that is gone or slow must not hold the settings window.
     val isFolder = rememberFileExists(directory) == true
     StorageDetail(
-        actionStart = actionStart,
         action = {
             // Offered only once a real folder is in place: downloads are written the moment they
             // finish, so there must be no doubt about where they are going.
@@ -263,10 +248,10 @@ internal fun BibleStorageDetail(
 }
 
 @Composable
-internal fun SongsStorageDetail(directory: String, scan: SongScan, actionStart: Dp?) {
+internal fun SongsStorageDetail(directory: String, scan: SongScan) {
     if (directory.isEmpty()) return
     if (scan.scanning) {
-        StorageDetail(actionStart) { ScanningRow(stringResource(Res.string.scanning_directory)) }
+        StorageDetail { ScanningRow(stringResource(Res.string.scanning_directory)) }
         return
     }
     val samplesScope = rememberCoroutineScope()
@@ -276,7 +261,6 @@ internal fun SongsStorageDetail(directory: String, scan: SongScan, actionStart: 
         stringResource(Res.string.song_folder_with_count, name, count)
     }
     StorageDetail(
-        actionStart = actionStart,
         action = {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

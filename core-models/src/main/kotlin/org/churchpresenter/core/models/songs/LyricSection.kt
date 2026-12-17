@@ -26,7 +26,8 @@ data class LyricSection(
     /**
      * The song's credits, for a title slide to draw -- carried for the same reason [bpm], [capo]
      * and [background] are: the presenter is handed a section, never the [SongItem] it came from.
-     * Blank on every other kind of section, which draws none of them.
+     * A lyric slide carries [author] and [composer] too, for the line a profile can draw under the
+     * title; [ccli] only the title slide.
      */
     val author: String = "",
     val composer: String = "",

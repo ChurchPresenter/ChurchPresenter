@@ -14,6 +14,8 @@ dependencies {
     implementation(projects.composables)
     implementation(projects.coreModels)
     implementation(projects.settings)
+    // A song that could not be saved is logged, as well as shown in the editor.
+    implementation(projects.diagnostics)
     implementation(projects.theme)
     implementation(projects.songChords)
     // The song editor: its chord preview draws `ChordLine`, and its footer formats the typical
@@ -46,6 +48,8 @@ dependencies {
     testFixturesImplementation(libs.kotlinx.coroutines.core)
 
     testImplementation(kotlin("test"))
+    // A stand-in AWT window for the editors' keyboard focus, which no headless run can open.
+    testImplementation(libs.mockk)
     testImplementation(testFixtures(projects.sharedUi))
     // The editor's suites draw the real Background button in its slot, as the app does.
     testImplementation(projects.profiles)

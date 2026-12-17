@@ -66,6 +66,7 @@ internal fun ColumnScope.BibleTabContent(
     viewModel: BibleViewModel,
     tab: BibleTabScope,
     focusRescue: FocusLostRescueState,
+    showBibleList: Boolean = false,
 ) {
     with(tab) {
         if (loadErrors.isNotEmpty()) {
@@ -169,7 +170,7 @@ internal fun ColumnScope.BibleTabContent(
                 onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
             )
         } else {
-            BibleBrowser(viewModel, tab, focusRescue)
+            BibleBrowser(viewModel, tab, focusRescue, showBibleList)
         }
     }
 }
@@ -357,7 +358,12 @@ private fun BibleKeyboardBanners(
 
 /** The book, chapter and verse browser, with the history panel under it. */
 @Composable
-private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabScope, focusRescue: FocusLostRescueState) {
+private fun ColumnScope.BibleBrowser(
+    viewModel: BibleViewModel,
+    tab: BibleTabScope,
+    focusRescue: FocusLostRescueState,
+    showBibleList: Boolean,
+) {
     with(tab) {
         val crossRefCountStr = stringResource(Res.string.bible_cross_references_count)
         val crossRefPopoverTitleStr = stringResource(Res.string.bible_cross_references_popover_title)
@@ -450,6 +456,7 @@ private fun ColumnScope.BibleBrowser(viewModel: BibleViewModel, tab: BibleTabSco
                 liveVerseNumbers = liveVerseNumbers,
                 onLiveVerseClicked = { verseNum -> liveVerseClicked(viewModel, verseNum) },
                 verseHeader = { showLabel -> BibleTabVerseHeader(viewModel, showLabel) },
+                leadingColumn = bibleListColumn(viewModel, showBibleList),
             ) {
                 BibleTabHistory(viewModel)
             }

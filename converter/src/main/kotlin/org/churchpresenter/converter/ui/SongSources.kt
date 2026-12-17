@@ -43,7 +43,7 @@ object SongSources {
     /** Alphabetical, so the rail is scanned by name — the documents group stays last. */
     val all: List<SongSource> = listOf(
         SongSource(EASYSLIDES, SourceGroup.SONGS, "EasySlides", ".xml", "ES"),
-        SongSource(EASYWORSHIP, SourceGroup.SONGS, "EasyWorship", ".db/.ews", "EW", hidden = true),
+        SongSource(EASYWORSHIP, SourceGroup.SONGS, "EasyWorship", ".db/.ews", "EW"),
         SongSource(FREESHOW, SourceGroup.SONGS, "FreeShow", ".show", "FS"),
         SongSource(FREEWORSHIP, SourceGroup.SONGS, "Free Worship", ".xml", "FW"),
         SongSource(MEDIASHOUT, SourceGroup.SONGS, "MediaShout", ".sc7x", "MS", hidden = true),
