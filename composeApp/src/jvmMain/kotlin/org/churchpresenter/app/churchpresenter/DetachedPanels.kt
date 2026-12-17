@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.rememberWindowState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -35,12 +36,35 @@ import org.jetbrains.compose.resources.stringResource
 private const val BOUNDS_SAVE_DELAY_MS = 600L
 
 /**
+ * Opens a window for a popped-out panel: its [title], its [state] (position and size), what closing it
+ * does ([onClose]) and what it holds. The real one is [panelWindow]; a test hands in a stand-in, since
+ * a headless run has no display to open a window on.
+ */
+internal typealias DetachedWindowHost = @Composable (
+    title: String,
+    state: WindowState,
+    onClose: () -> Unit,
+    content: @Composable () -> Unit,
+) -> Unit
+
+/** The window a popped-out panel really gets. */
+@Composable
+internal fun panelWindow(title: String, state: WindowState, onClose: () -> Unit, content: @Composable () -> Unit) {
+    Window(
+        onCloseRequest = onClose,
+        state = state,
+        title = title,
+        icon = painterResource(IconRes.drawable.ic_app_icon),
+    ) { content() }
+}
+
+/**
  * The panels popped out of the main window (View → Layout), each in a window of its own: the schedule,
  * and the live preview at whatever width its window is. Closing a window docks its panel back, and
  * each window's position and size are kept for the next time.
  *
  * [windowFrame] dresses a new window as the main one is -- its theme and interface size -- since a
- * window starts from the display's own.
+ * window starts from the display's own. [host] opens each window.
  */
 @Composable
 internal fun DetachedPanels(
@@ -48,12 +72,14 @@ internal fun DetachedPanels(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     slots: MainDesktopPanelSlots,
     windowFrame: @Composable (content: @Composable () -> Unit) -> Unit,
+    host: DetachedWindowHost = ::panelWindow,
 ) {
     if (appSettings.scheduleDetached) {
         DetachedPanelWindow(
             title = stringResource(Res.string.detached_schedule_title),
             bounds = appSettings.scheduleWindowBounds,
             windowFrame = windowFrame,
+            host = host,
             onBoundsChange = { b -> onSettingsChange { it.copy(scheduleWindowBounds = b) } },
             onDock = { onSettingsChange { it.copy(scheduleDetached = false) } },
         ) {
@@ -65,6 +91,7 @@ internal fun DetachedPanels(
             title = stringResource(Res.string.detached_preview_title),
             bounds = appSettings.previewWindowBounds,
             windowFrame = windowFrame,
+            host = host,
             onBoundsChange = { b -> onSettingsChange { it.copy(previewWindowBounds = b) } },
             onDock = { onSettingsChange { it.copy(previewDetached = false) } },
         ) {
@@ -82,6 +109,7 @@ private fun DetachedPanelWindow(
     title: String,
     bounds: FloatingWindowBounds,
     windowFrame: @Composable (content: @Composable () -> Unit) -> Unit,
+    host: DetachedWindowHost,
     onBoundsChange: (FloatingWindowBounds) -> Unit,
     onDock: () -> Unit,
     content: @Composable () -> Unit,
@@ -106,12 +134,7 @@ private fun DetachedPanelWindow(
             }
         }
     }
-    Window(
-        onCloseRequest = onDock,
-        state = state,
-        title = title,
-        icon = painterResource(IconRes.drawable.ic_app_icon),
-    ) {
+    host(title, state, onDock) {
         windowFrame {
             Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
                 content()
