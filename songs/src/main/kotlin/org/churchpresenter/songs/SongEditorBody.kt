@@ -72,7 +72,7 @@ private val LEFT_PANE_WIDTH = 380.dp
 private val STAGE_MAX_WIDTH = 1100.dp
 
 /**
- * The editor's body, laid out as EasyWorship's song editor is: on the left the song's Words -- one
+ * The editor's body: on the left the song's Words -- one
  * box, sections headed `[Verse 1]`, `[Chorus]` -- or its Slides, one card each; on the right the
  * slide being worked on, drawn by the projector's own renderer in the song's look.
  *

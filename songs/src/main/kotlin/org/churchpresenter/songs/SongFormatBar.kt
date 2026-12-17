@@ -56,7 +56,7 @@ private val FIELD_HEIGHT = 30.dp
 private val SIZE_LABEL_WIDTH = 44.dp
 
 /**
- * The song editor's formatting bar, as EasyWorship's sits above its slides: font, size, colour,
+ * The song editor's formatting bar, above its slides: font, size, colour,
  * bold, italic, underline, shadow, outline, alignment and auto resize, for the whole song.
  *
  * Each control shows what the song is drawn with -- its own setting where it has one, the
@@ -144,7 +144,7 @@ private fun StyleToggles(
     }
 }
 
-/** The size as a percentage of the profile's, a step down and a step up, as EasyWorship's A▼ A▲. */
+/** The size as a percentage of the profile's, a step down and a step up (A▼ A▲). */
 @Composable
 private fun SizeControls(percent: Int, onChange: (Int) -> Unit) {
     val range = SongTextOverrides.MIN_SIZE_PERCENT..SongTextOverrides.MAX_SIZE_PERCENT

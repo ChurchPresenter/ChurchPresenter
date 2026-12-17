@@ -7,7 +7,7 @@ import org.churchpresenter.songchords.ChordTransposer
 /*
  * The simplified song editor's lyrics, as plain text, and the song file's lyrics they stand for.
  *
- * The simple form is what EasyWorship users type: a section starts with its name alone on a line
+ * The simple form is the plain way to type a song: a section starts with its name alone on a line
  * ("Verse 1", "Chorus", "Bridge") and an empty line starts the next slide. The file form is the one
  * every other part of the app reads: `[Verse 1]` and `{Chorus}` headers -- braces marking a chorus --
  * and `[---]` between the slides of a section, with blank lines meaning nothing.
