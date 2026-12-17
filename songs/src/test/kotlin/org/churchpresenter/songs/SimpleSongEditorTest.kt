@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -26,6 +27,7 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.theme.ThemeMode
+import java.awt.GraphicsEnvironment
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -392,10 +394,14 @@ class SimpleSongEditorTest {
         onNodeWithText("Arial").performClick()
         waitForIdle()
         // The list opens with the fonts that read well on a projector, each named with its kind.
-        onNodeWithText("Georgia", substring = true).performClick()
+        // Which of them exist depends on the machine, so take the first one this machine has.
+        val installed = GraphicsEnvironment.getLocalGraphicsEnvironment().availableFontFamilyNames.toSet()
+        val font = listOf("Georgia", "Verdana", "Tahoma", "DejaVu Sans", "Liberation Sans", "Noto Sans")
+            .first { it in installed }
+        onAllNodesWithText(font, substring = true).onFirst().performClick()
         waitForIdle()
         onNodeWithText("OK").performClick()
-        assertEquals("Georgia", assertNotNull(out.saved).textOverrides.font)
+        assertTrue(assertNotNull(out.saved).textOverrides.font.contains(font))
     }
 
     @Test
