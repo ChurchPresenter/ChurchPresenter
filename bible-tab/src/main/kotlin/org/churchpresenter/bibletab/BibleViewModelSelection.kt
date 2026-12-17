@@ -33,15 +33,22 @@ private fun BibleViewModel.multiVerseSelection(bookId: Int): List<SelectedVerse>
     val sortedIndices = _selectedVerseIndices.sorted()
     val verseNumbers = sortedIndices.mapNotNull { idx -> _verses.value.getOrNull(idx)?.let(::verseNumberOf) }
     val codes = codeIdsOf(_primaryBible.value, bookId, _selectedChapter.value, verseNumbers)
-    return listOfNotNull(primaryPassage(sortedIndices, bookId)) + parallelVerses(codes)
+    // Each verse leads with its number once there is more than one to tell apart.
+    val numbered = sortedIndices.size > 1
+    val parallel = if (numbered) numberedParallelVerses(bookId, verseNumbers, codes) else parallelVerses(codes)
+    return listOfNotNull(primaryPassage(sortedIndices, bookId, numbered)) + parallel
 }
 
 /** The primary translation's verses at [indices] joined into one passage; null when none has any text. */
-internal fun BibleViewModel.primaryPassage(indices: List<Int>, bookId: Int): SelectedVerse? {
+internal fun BibleViewModel.primaryPassage(indices: List<Int>, bookId: Int, numbered: Boolean = false): SelectedVerse? {
     val lines = indices.mapNotNull { _verses.value.getOrNull(it) }.filter { verseNumberOf(it) != null }
-    val texts = lines.map(::verseTextOf).filter { it.isNotEmpty() }
-    if (texts.isEmpty()) return null
     val verseNumbers = lines.mapNotNull(::verseNumberOf)
+    val texts = lines.mapNotNull { line ->
+        verseTextOf(line).takeIf { it.isNotEmpty() }?.let { text ->
+            if (numbered) numberedVerse(verseNumberOf(line) ?: 0, text) else text
+        }
+    }
+    if (texts.isEmpty()) return null
     return SelectedVerse(
         translationFileName = _loadedTranslations.value.firstOrNull()?.fileName.orEmpty(),
         bibleAbbreviation = _primaryBible.value?.getBibleAbbreviation() ?: "",

@@ -54,6 +54,7 @@ internal fun MainDesktopScope.BibleTabPane() {
         dialogDismissSignal = dialogDismissSignal,
         sttManager = sttManager,
         engineStatus = bibleEngineClient,
+        showBibleList = appSettings.bibleSettings.showBiblesList,
         steps = flows.bibleStepFlow,
     )
 }
@@ -74,7 +75,7 @@ internal fun MainDesktopScope.SongsTabPane() {
             }
         },
         titleSlideFor = ::titleSlideSection,
-        songEditor = { request -> AppSongEditor(request, theme, appSettings) },
+        songEditor = { request -> AppSongEditor(request, theme, appSettings, onSettingsChange) },
         onSettingsChange = onSettingsChange,
         // The song folder is on the System page, which is the one Settings opens on.
         onOpenSettings = onShowSettings,

@@ -325,10 +325,8 @@ class ComposeScenePumpTest {
     /**
      * A slow frame callback eats into the tick, it does not extend it.
      *
-     * NDI's own `clock_video` already paces the sender to the frame rate its frames declare, so
-     * `onFrame` blocks inside the runtime for most of a tick. Waiting a full `tickDelayMs` on top
-     * of that halved the delivered rate -- a 30fps output ran at about 15. The delay is now what is
-     * left of the tick, so the two pacers compose instead of adding.
+     * A callback that waits -- a network send -- would otherwise have a full `tickDelayMs` added on
+     * top, halving the delivered rate. The delay is what is left of the tick.
      */
     @Test
     fun `a slow frame callback does not add to the tick period`() {

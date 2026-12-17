@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -135,4 +136,39 @@ class SearchFieldFocusTest {
 
         assertEquals(1, live, "the press took the keyboard off the field and onto the tab")
     }
+
+    @Test
+    fun `the first click into the box selects the whole query and the next one places the caret`() =
+        runComposeUiTest {
+            val focus = SearchFieldFocus()
+            setContent {
+                MaterialTheme {
+                    Column {
+                        var value by rememberSearchFieldValue("psalm 23", focus)
+                        BasicTextField(
+                            value,
+                            { value = it },
+                            singleLine = true,
+                            modifier = Modifier.testTag("field").selectAllOnFirstClick(focus)
+                                .focusRequester(focus.requester),
+                        )
+                        BasicTextField("", {}, singleLine = true, modifier = Modifier.testTag("other"))
+                    }
+                }
+            }
+            onNodeWithTag("field").performMouseInput { click(centerLeft + Offset(2f, 0f)) }
+            waitForIdle()
+            onNodeWithTag("field").assertIsFocused()
+            onNodeWithTag("field").assert(selection(TextRange(0, 8)))
+
+            onNodeWithTag("field").performMouseInput { click(centerLeft + Offset(2f, 0f)) }
+            waitForIdle()
+            onNodeWithTag("field").assert(selection(TextRange(0)))
+
+            onNodeWithTag("other").requestFocus()
+            waitForIdle()
+            onNodeWithTag("field").performMouseInput { click(centerLeft + Offset(2f, 0f)) }
+            waitForIdle()
+            onNodeWithTag("field").assert(selection(TextRange(0, 8)))
+        }
 }

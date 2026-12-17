@@ -2,6 +2,7 @@ package org.churchpresenter.schedule
 
 import java.io.File
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -59,5 +60,37 @@ class ScheduleTabActionsDefaultsTest {
         actions.selectItem("id")
         actions.setServiceStart("10:00")
         assertTrue(actions.currentTiming().isEmpty())
+    }
+
+    @Test
+    fun `the default library actions find nothing to copy and copy nothing`() = kotlinx.coroutines.runBlocking {
+        val actions = ScheduleTabActions()
+        assertEquals(0, actions.libraryCopiesPending())
+        actions.copyMediaIntoLibrary()
+    }
+
+    @Test
+    fun `a view model's actions count and copy what its rows play from outside the library`() {
+        val root = java.nio.file.Files.createTempDirectory("tab-actions-library").toFile()
+        try {
+            val media = File(root, "Media").apply { mkdirs() }
+            val clip = File(root, "usb/clip.mp4").apply { parentFile.mkdirs(); writeText("x") }
+            val vm = ScheduleViewModel(mediaFolder = { media.absolutePath }, picturesFolder = { "" })
+            vm.addOrPush(
+                ScheduleItem.MediaItem(
+                    id = "clip", mediaUrl = clip.absolutePath, mediaTitle = "clip",
+                    mediaType = org.churchpresenter.settings.utils.Constants.MEDIA_TYPE_LOCAL,
+                ),
+            )
+            val actions = vm.tabActions(ScheduleFileCommands({}, {}, {}))
+            kotlinx.coroutines.runBlocking {
+                assertEquals(1, actions.libraryCopiesPending())
+                actions.copyMediaIntoLibrary()
+                assertEquals(0, actions.libraryCopiesPending())
+            }
+            assertTrue(File(media, "clip.mp4").isFile)
+        } finally {
+            root.deleteRecursively()
+        }
     }
 }

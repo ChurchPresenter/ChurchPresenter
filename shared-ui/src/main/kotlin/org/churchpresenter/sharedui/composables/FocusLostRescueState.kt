@@ -9,6 +9,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.awt.EventQueue
+import java.awt.KeyboardFocusManager
 import java.awt.Toolkit
 import java.awt.Window as AwtWindow
 import java.awt.event.WindowEvent
@@ -40,6 +41,15 @@ class FocusLostRescueState(
     /** True while the rescue banner should be shown: keys are (or may be) dead. */
     val bannerVisible: Boolean
         get() = active && (!tabHasFocus || !windowFocused)
+
+    /**
+     * Whether another of the app's windows -- a song editor, a dialog -- has the keyboard. The rescue
+     * stands down then: taking focus back to the tab would pull the keys out of what is being typed in.
+     */
+    internal fun anotherAppWindowFocused(): Boolean {
+        val focused = KeyboardFocusManager.getCurrentKeyboardFocusManager().focusedWindow ?: return false
+        return hostWindow != null && focused != hostWindow
+    }
 
     /** Wire this to the tab root's `onFocusChanged { onFocusChanged(it.hasFocus) }`. */
     fun onFocusChanged(hasFocus: Boolean) {
@@ -111,7 +121,7 @@ class FocusLostRescueState(
                 delay(FOCUS_POLL_INTERVAL_MS.toLong())
                 waitedMs += FOCUS_POLL_INTERVAL_MS
             }
-            if (w.isFocused) {
+            if (w.isFocused && !anotherAppWindowFocused()) {
                 EventQueue.invokeLater {
                     // Key events reach Compose only when the AWT focus owner is the Compose
                     // CANVAS — never the frame. mostRecentFocusOwner can be null after a

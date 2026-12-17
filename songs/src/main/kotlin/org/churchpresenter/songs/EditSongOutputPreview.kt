@@ -180,7 +180,7 @@ private fun PreviewCaption(kind: String, profileName: String) {
  * lower-third output is the picture behind it, which is not the song's to show.
  */
 @Composable
-private fun OutputPreview(
+internal fun OutputPreview(
     settings: AppSettings,
     output: OutputSize,
     slides: List<LyricSection>,

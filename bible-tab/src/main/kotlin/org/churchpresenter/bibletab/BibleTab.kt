@@ -127,6 +127,11 @@ fun BibleTab(
     dialogDismissSignal: Int = 0,
     /** Verse and chapter steps asked of the tab from outside it -- a macro's. */
     steps: Flow<BibleStep>? = null,
+    /**
+     * The Bibles list beside the books: double-click a Bible to put it on screen. The app always
+     * shows it; tests that are not about it leave it off.
+     */
+    showBibleList: Boolean = false,
 ) {
     val focusRequester = remember { FocusRequester() }
     val crossRefs = rememberBibleTabCrossRefs(viewModel, appSettings, crossReferences, verseSequenceLog)
@@ -207,7 +212,7 @@ fun BibleTab(
             .focusable()
             .onPreviewKeyEvent { tab.handleKeyEvent(viewModel, it) }
     ) {
-        BibleTabContent(viewModel, tab, focusRescue)
+        BibleTabContent(viewModel, tab, focusRescue, showBibleList)
     }
 }
 

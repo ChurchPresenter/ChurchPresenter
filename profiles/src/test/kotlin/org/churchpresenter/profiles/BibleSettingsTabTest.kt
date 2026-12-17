@@ -171,6 +171,7 @@ class BibleSettingsTabTest {
         const val ITALIC_BRACKETS = 4
         const val SEARCH_IN = 5
         const val SEARCH_MATCH_ONLY = 6
+        const val BIBLES_LIST = 7
     }
 
     /** Clicks checkbox [index] and returns the bible settings that produced. */
@@ -242,6 +243,19 @@ class BibleSettingsTabTest {
         onAllNodes(isToggleable())[Box.ITALIC_BRACKETS].assertIsOn()
         assertEquals(before.copy(italicBrackets = true), after)
         assertEquals(false, toggle(Box.ITALIC_BRACKETS, harness).italicBrackets)
+    }
+
+    @Test
+    fun `the Bibles list starts off and toggles only its own flag`() = runComposeUiTest {
+        val harness = showTab()
+        val before = harness.current.bibleSettings
+        onAllNodes(isToggleable())[Box.BIBLES_LIST].assertIsOff()
+
+        val after = toggle(Box.BIBLES_LIST, harness)
+
+        onAllNodes(isToggleable())[Box.BIBLES_LIST].assertIsOn()
+        assertEquals(before.copy(showBiblesList = true), after)
+        assertEquals(false, toggle(Box.BIBLES_LIST, harness).showBiblesList)
     }
 
     @Test

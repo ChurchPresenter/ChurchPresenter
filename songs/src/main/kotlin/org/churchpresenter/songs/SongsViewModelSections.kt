@@ -74,6 +74,8 @@ fun SongsViewModel.getLyricSections(song: SongItem): List<LyricSection> {
     return sections.mapIndexed { index, section ->
         (if (index == lastSung) section.copy(isLastSection = true) else section)
             .withBackgroundsOf(song).withTextOverridesOf(song).withAliasOf(song)
+            // The credits too, for a profile that draws them under the title on every page.
+            .copy(author = song.author, composer = song.composer)
     }
 }
 

@@ -112,8 +112,8 @@ class BibleViewModelSelectedVerseEdgeTest {
 
         val selected = vm.getSelectedVerses()
 
-        assertEquals("English 1", selected[0].verseText, "blank primary verses drop out of the joined text")
-        assertEquals("Русский 1 Русский 2 Русский 3", selected[1].verseText)
+        assertEquals("¹ English 1", selected[0].verseText, "blank primary verses drop out of the joined text")
+        assertEquals("¹ Русский 1 ² Русский 2 ³ Русский 3", selected[1].verseText)
     }
 
     @Test
@@ -126,6 +126,6 @@ class BibleViewModelSelectedVerseEdgeTest {
         val selected = vm.getSelectedVerses()
 
         assertEquals(1, selected.size, "an all-blank primary selection contributes no primary line")
-        assertEquals("Русский 2 Русский 3", selected.single().verseText)
+        assertEquals("² Русский 2 ³ Русский 3", selected.single().verseText)
     }
 }

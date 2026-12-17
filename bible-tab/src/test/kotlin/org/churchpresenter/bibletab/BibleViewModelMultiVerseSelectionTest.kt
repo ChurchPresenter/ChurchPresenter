@@ -90,7 +90,7 @@ class BibleViewModelMultiVerseSelectionTest {
         val selected = model.getSelectedVerses()
 
         assertEquals(1, selected.size)
-        assertEquals("English 1:1 English 1:2", selected[0].verseText)
+        assertEquals("¹ English 1:1 ² English 1:2", selected[0].verseText)
         assertEquals(1, selected[0].verseNumber)
         assertEquals("1-2", selected[0].verseRange)
     }
@@ -112,7 +112,7 @@ class BibleViewModelMultiVerseSelectionTest {
 
         val selected = model.getSelectedVerses()
 
-        assertEquals("English 1:2 English 1:3 English 1:4", selected[0].verseText)
+        assertEquals("² English 1:2 ³ English 1:3 ⁴ English 1:4", selected[0].verseText)
         assertEquals("2-4", selected[0].verseRange)
     }
 
@@ -125,8 +125,8 @@ class BibleViewModelMultiVerseSelectionTest {
         val selected = model.getSelectedVerses()
 
         assertEquals(2, selected.size)
-        assertEquals("English 1:1 English 1:2", selected[0].verseText)
-        assertEquals("Русский 1:1 Русский 1:2", selected[1].verseText)
+        assertEquals("¹ English 1:1 ² English 1:2", selected[0].verseText)
+        assertEquals("¹ Русский 1:1 ² Русский 1:2", selected[1].verseText)
         assertEquals("1-2", selected[1].verseRange)
         assertEquals("Иоанна", selected[1].bookName)
     }
@@ -161,7 +161,7 @@ class BibleViewModelMultiVerseSelectionTest {
         val selected = model.getSelectedVerses()
 
         assertEquals(1, selected.size)
-        assertEquals("English 1:1 English 1:2", selected[0].verseText)
+        assertEquals("¹ English 1:1 ² English 1:2", selected[0].verseText)
     }
 
     @Test
@@ -268,9 +268,9 @@ class BibleViewModelMultiVerseSelectionTest {
         val selected = model.getSelectedVerses()
 
         assertEquals(2, selected.size)
-        assertEquals("English 1:1 English 1:2", selected[0].verseText)
+        assertEquals("¹ English 1:1 ² English 1:2", selected[0].verseText)
         assertEquals(
-            "\u0420\u0443\u0441\u0441\u043a\u0438\u0439 1:1",
+            "\u00b9 \u0420\u0443\u0441\u0441\u043a\u0438\u0439 1:1",
             selected[1].verseText,
             "the secondary carries only what it actually has",
         )

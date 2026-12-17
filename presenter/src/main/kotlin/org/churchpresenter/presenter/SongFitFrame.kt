@@ -229,6 +229,12 @@ private fun SongLook.reservedHeadingHeight(autoFitTextMeasurer: TextMeasurer, re
         if (longestTitle.isNotEmpty()) {
             reserved += autoFitTextMeasurer.measure(longestTitle, titleStyle, density = referenceDensity).size.height
         }
+        // The credits line under the title takes its height from the lyrics too.
+        allLyricSections.firstNotNullOfOrNull { titleCreditsText(it.author, it.composer, ss) }?.let { credits ->
+            val creditsStyle =
+                TextStyle(fontSize = ss.layoutExtras.titleCredits.fontSize.sp, fontFamily = titleFontFamily)
+            reserved += autoFitTextMeasurer.measure(credits, creditsStyle, density = referenceDensity).size.height
+        }
     }
     reserved += reservedNumberHeight(autoFitTextMeasurer, referenceDensity)
     return reserved

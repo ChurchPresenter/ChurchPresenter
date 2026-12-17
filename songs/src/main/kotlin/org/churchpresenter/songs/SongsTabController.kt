@@ -260,4 +260,7 @@ internal class SongsTabController(
             else s.copy(windowedLayout = s.windowedLayout.copy(lyricsPanelWidthDp = widthDp))
         }
     }
+
+    /** Asks for the songs folder -- a native folder chooser; null when it was cancelled. */
+    var chooseSongsFolder: suspend (title: String) -> String? = ::chooseFolderNatively
 }

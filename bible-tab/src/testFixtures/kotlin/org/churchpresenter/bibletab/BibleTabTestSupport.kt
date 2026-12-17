@@ -241,6 +241,8 @@ fun bibleTab(
     focusSearchOnOpen: Boolean = false,
     /** The app's way to the Bible settings page, from the tab with no primary Bible. */
     onOpenBibleSettings: () -> Unit = {},
+    /** Whether the Bibles list is drawn beside the books, as the Bible setting says. */
+    showBibleList: Boolean = false,
     block: ComposeUiTest.(vm: BibleViewModel, reports: BibleReports) -> Unit,
 ) {
     val dir = Files.createTempDirectory("cp-bible-tab").toFile()
@@ -326,6 +328,7 @@ fun bibleTab(
                             dialogDismissSignal = dialogDismissSignal.value,
                             engineStatus = engineStatus,
                             isPresenting = isPresenting,
+                            showBibleList = showBibleList,
                         )
                         }
                         }

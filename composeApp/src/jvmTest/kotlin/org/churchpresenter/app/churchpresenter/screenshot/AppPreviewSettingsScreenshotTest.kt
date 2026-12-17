@@ -109,10 +109,10 @@ class AppPreviewSettingsScreenshotTest {
     fun bible() = settingsTab("bible", 1)
 
     @Test
-    fun background() = settingsTab("background", 2)
+    fun background() = settingsTab("background", 3)
 
     @Test
-    fun profiles() = settingsTab("profiles", 3)
+    fun profiles() = settingsTab("profiles", 4)
 
     @Test
     fun `profiles with several`() = settingsTab(
@@ -131,31 +131,31 @@ class AppPreviewSettingsScreenshotTest {
     )
 
     @Test
-    fun `profiles songs section`() = settingsTab("profiles_songs", 3) {
+    fun `profiles songs section`() = settingsTab("profiles_songs", 4) {
         onAllNodesWithText("Songs").let { it[it.fetchSemanticsNodes().lastIndex] }.performClick()
     }
 
     @Test
-    fun `profiles background section`() = settingsTab("profiles_background", 3) {
+    fun `profiles background section`() = settingsTab("profiles_background", 4) {
         onAllNodesWithText("Background").let { it[it.fetchSemanticsNodes().lastIndex] }.performClick()
     }
 
     @Test
-    fun `profiles lower third mode`() = settingsTab("profiles_lower_third", 3) {
+    fun `profiles lower third mode`() = settingsTab("profiles_lower_third", 4) {
         onAllNodesWithText("Lower third")[0].performClick()
     }
 
     @Test
-    fun projection() = settingsTab("projection", 4)
+    fun projection() = settingsTab("projection", 5)
 
     @Test
-    fun server() = settingsTab("server", 5)
+    fun server() = settingsTab("server", 6)
 
     @Test
-    fun atem() = settingsTab("atem", 6)
+    fun atem() = settingsTab("atem", 7)
 
     @Test
-    fun `companion satellite`() = settingsTab("companion_satellite", 7)
+    fun `companion satellite`() = settingsTab("companion_satellite", 8)
 
     // The dialog's own tab row follows the General → Tab labels setting, so it is shot in the two
     // styles the System tab does not open with, and at the widest spacing, on the System tab where

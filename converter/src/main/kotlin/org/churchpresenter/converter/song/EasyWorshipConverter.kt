@@ -91,12 +91,23 @@ object EasyWorshipConverter {
             return SongConversionResult(emptyList(), listOf("${input.name}: ${error.message}"))
         }
         if (songs.isEmpty()) return SongConversionResult(emptyList(), listOf("No songs in ${input.name}"))
+        return write(songs, outputDir)
+    }
+
+    /**
+     * Writes [songs] -- all of a library or the ones picked from it -- into [outputDir], one `.song`
+     * file each, numbering any titles that repeat so none overwrites another.
+     */
+    fun write(songs: List<EasyWorshipSong>, outputDir: File): SongConversionResult {
+        outputDir.mkdirs()
         val taken = mutableSetOf<String>()
-        val written = songs.map { song ->
-            val parsed = ParsedSong(song.title, song.author, song.copyright, sections = song.sections)
+        // A song EasyWorship holds no words for would be an empty file: it is reported instead.
+        val (withWords, empty) = songs.partition { it.sections.isNotEmpty() }
+        val written = withWords.map { song ->
+            val parsed = ParsedSong(song.title, song.author, song.copyright, sections = song.sections, ccli = song.ccli)
             SongOutput.write(outputDir, parsed, taken)
         }
-        return SongConversionResult(written)
+        return SongConversionResult(written, empty.map { "${it.title}: no lyrics in $WORDS_DATABASE, skipped" })
     }
 
     fun isSqlite(file: File): Boolean {
@@ -110,6 +121,11 @@ object EasyWorshipConverter {
     private fun libraryFile(directory: File): File =
         directory.walkTopDown().firstOrNull { it.isFile && it.name.equals(SONGS_DATABASE, ignoreCase = true) }
             ?: throw IllegalArgumentException("No $SONGS_DATABASE in ${directory.name}")
+
+    /** Whether [table] in [database] has a column called [column]. */
+    private fun hasColumn(database: File, table: String, column: String): Boolean =
+        readRows(database, "PRAGMA table_info($table)") { it.getString("name") }
+            .any { it.equals(column, ignoreCase = true) }
 
     /** Runs [sql] on [database] and hands each row to [read], closing everything on the way out. */
     private fun <T> readRows(database: File, sql: String, read: (ResultSet) -> T): List<T> =
@@ -133,13 +149,18 @@ object EasyWorshipConverter {
             it.getInt(COLUMN_ID) to it.getString(COLUMN_TITLE).orEmpty()
         }.toMap()
 
-        val query = "SELECT rowid, title, author, copyright, vendor_id FROM song ORDER BY rowid"
+        // EasyWorship 7 keeps the CCLI number in reference_number (vendor_id is a 0/1 flag beside
+        // it); a library without that column is read from vendor_id, as before.
+        val numberColumn = if (hasColumn(songsDatabase, "song", "reference_number")) "reference_number" else "vendor_id"
+        val query = "SELECT rowid, title, author, copyright, $numberColumn FROM song ORDER BY rowid"
         return readRows(songsDatabase, query) { rows ->
+            val number = rows.getString(COLUMN_NUMBER).orEmpty().trim()
             songOf(
                 title = rows.getString(COLUMN_TITLE).orEmpty(),
                 author = rows.getString(COLUMN_AUTHOR).orEmpty(),
                 copyright = rows.getString(COLUMN_COPYRIGHT).orEmpty(),
-                ccli = rows.getString(COLUMN_NUMBER).orEmpty(),
+                // A reference that is not a number ("Den Danske") is not a CCLI song number.
+                ccli = if (numberColumn == "vendor_id" || number.all { it.isDigit() }) number else "",
                 rtf = words[rows.getInt(COLUMN_ID)].orEmpty(),
             )
         }

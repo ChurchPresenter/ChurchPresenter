@@ -160,7 +160,7 @@ class BibleViewModelBilingualTest {
 
         val verses = vm.getSelectedVerses()
         assertEquals(2, verses.size)
-        assertEquals("English verse 1 English verse 2 English verse 3", verses[0].verseText)
+        assertEquals("¹ English verse 1 ² English verse 2 ³ English verse 3", verses[0].verseText)
         assertEquals("1-3", verses[0].verseRange)
         assertEquals(1, verses[0].verseNumber, "the range starts at the first selected verse")
     }
@@ -171,7 +171,7 @@ class BibleViewModelBilingualTest {
         vm.shiftClickVerse(2)
 
         val secondary = vm.getSelectedVerses()[1]
-        assertEquals("Русский стих 1 Русский стих 2 Русский стих 3", secondary.verseText)
+        assertEquals("¹ Русский стих 1 ² Русский стих 2 ³ Русский стих 3", secondary.verseText)
         assertEquals("1-3", secondary.verseRange, "both languages must report the same range")
     }
 
@@ -182,7 +182,7 @@ class BibleViewModelBilingualTest {
 
         val primary = vm.getSelectedVerses().first()
         assertEquals("1,3", primary.verseRange)
-        assertEquals("English verse 1 English verse 3", primary.verseText)
+        assertEquals("¹ English verse 1 ³ English verse 3", primary.verseText)
     }
 
     @Test
@@ -193,7 +193,7 @@ class BibleViewModelBilingualTest {
         vm.ctrlClickVerse(0)
 
         val primary = vm.getSelectedVerses().first()
-        assertEquals("English verse 1 English verse 2 English verse 4", primary.verseText)
+        assertEquals("¹ English verse 1 ² English verse 2 ⁴ English verse 4", primary.verseText)
         assertEquals("1,2,4", primary.verseRange)
     }
 
@@ -204,7 +204,7 @@ class BibleViewModelBilingualTest {
 
         val primary = vm.getSelectedVerses().first()
         assertEquals("1-4", primary.verseRange)
-        assertTrue(primary.verseText.startsWith("English verse 1"))
+        assertTrue(primary.verseText.startsWith("¹ English verse 1"))
         assertTrue(primary.verseText.endsWith("English verse 4"))
     }
 

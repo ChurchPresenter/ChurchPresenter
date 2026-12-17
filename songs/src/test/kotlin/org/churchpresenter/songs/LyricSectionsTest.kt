@@ -602,4 +602,14 @@ class LyricSectionsTest {
         assertTrue(sections.size > 1)
         assertTrue(sections.all { it.alias == "Ch 12" && it.songNumber == 12 })
     }
+
+    @Test
+    fun `every section carries the song's author and composer, for the credits line under the title`() {
+        val sections = vm.getLyricSections(
+            song(listOf("Verse 1", "Line one", "Verse 2", "Line two"))
+                .copy(author = "Isaac Watts", composer = "Lowell Mason"),
+        )
+        assertTrue(sections.isNotEmpty())
+        assertTrue(sections.all { it.author == "Isaac Watts" && it.composer == "Lowell Mason" }, sections.toString())
+    }
 }

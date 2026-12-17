@@ -222,7 +222,9 @@ internal fun MainWindowScope.ToolWindows() {
                 initialTab = converterInitialTab,
                 initialSongSource = converterInitialSource,
                 raiseKey = converterRaise,
-                onClose = { showConverterWindow = false }
+                onClose = { showConverterWindow = false },
+                songsDirectory = appSettings.songSettings.storageDirectory,
+                biblesDirectory = appSettings.bibleSettings.storageDirectory,
             )
         }
         if (showSongLibraryWindow) {

@@ -64,7 +64,7 @@ internal fun bibleSelectedInk(): Color =
 
 @Composable
 @ReadOnlyComposable
-fun bibleLiveTint(): Color = AppTheme.colors.error.copy(alpha = LIVE_TINT_ALPHA)
+fun bibleLiveTint(): Color = AppTheme.colors.live.copy(alpha = LIVE_TINT_ALPHA)
 
 @Composable
 @ReadOnlyComposable

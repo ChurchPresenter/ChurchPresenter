@@ -23,4 +23,11 @@ data class SongEditorRequest(
     val languageNames: List<String>,
     val onDismiss: () -> Unit,
     val onSave: (SongItem, SongTuning) -> Unit,
+    /** Why the last Save did not go through -- shown in the editor, which stays open -- or null. */
+    val saveError: String? = null,
+    /** Set while Save waits for a songs folder to be chosen: the editor shows the warning. */
+    val folderPrompt: SongsFolderPrompt? = null,
 )
+
+/** The editor's warning that no songs folder is set yet, and its two answers. */
+class SongsFolderPrompt(val onChoose: () -> Unit, val onCancel: () -> Unit)
