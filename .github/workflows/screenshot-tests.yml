@@ -1,0 +1,30 @@
+name: Screenshot tests
+
+# Blocks a PR that adds UI without screenshot tests (config/screenshots/check_screenshot_tests.py):
+#   - a public composable added to :composables must be named in a *ScreenshotTest*.kt there;
+#   - a feature, output, integration or app module that gains a composable must add or change one of
+#     its own *ScreenshotTest*.kt files or screenshots/*.png in the same PR.
+# A dev-mode-only feature gets no screenshots until it leaves the box (AGENT.md): label the PR
+# `no-screenshots` to skip the check for it.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshot-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: New UI has screenshot tests
+        if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'no-screenshots')
+        run: |
+          python3 -I config/screenshots/check_screenshot_tests.py \
+            "origin/${{ github.base_ref }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

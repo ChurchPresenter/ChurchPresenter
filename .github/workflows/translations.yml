@@ -1,14 +1,13 @@
 name: Translations
 
-# Advisory only: reports locales that lag behind the English strings, or whose placeholders differ.
-# The step is continue-on-error and this check is not a required context, so it can never block a
-# merge. The translations are managed separately (see "Translations" in AGENT.md); this only makes
-# the gap visible.
+# Two checks. "New strings are translated" blocks: a key the PR adds to the English strings.xml
+# must also be in every values-<code>/strings.xml. "Report translation gaps" is advisory only
+# (continue-on-error): it reports locales that lag behind English, or whose placeholders differ.
 on:
   pull_request:
     paths:
       - "strings/src/main/composeResources/**"
-      - "config/translations/check_translations.py"
+      - "config/translations/**"
       - ".github/workflows/translations.yml"
   workflow_dispatch:
 
@@ -21,6 +20,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: New strings are translated
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -I config/translations/check_new_strings.py \
+            "origin/${{ github.base_ref }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
       - name: Report translation gaps
+        if: always()
         continue-on-error: true
         run: python3 -I config/translations/check_translations.py | tee -a "$GITHUB_STEP_SUMMARY"

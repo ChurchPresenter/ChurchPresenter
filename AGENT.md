@@ -16,6 +16,9 @@ Only add strings to the default English `values/strings.xml` (in `:strings`). Do
 look up anything in a non-English `values-*/` folder, and do not translate unless the user explicitly
 says "get translations" or "translate". Translations are managed separately; machine translations
 cause quality problems.
+- The **Translations** workflow fails a PR that adds an English key missing from any `values-*/`
+  file (`config/translations/check_new_strings.py`). When a change adds strings, say so and that they
+  need translating before merge; do not translate them yourself unless asked.
 
 ### ViewModels are never passed around
 A ViewModel stays inside the composable that owns it. Do not pass one to another class, tab or
@@ -45,6 +48,46 @@ A built but unapproved feature goes in the preview sidebar's **Dev mode only** b
 - Screenshots show production only; a screen with a dev-mode feature is shot with dev mode off. The
   feature gets screenshots when it leaves the box, which only the person running the work decides.
 - Dev mode is `shouldShowDeveloperMenu`: a dev build, D pressed seven times, or `forceDevWindow`.
+
+### Where UI comes from: the `:theme` module's foundations, then the `:composables` module, then Material 3, then your own
+Every color, corner radius, type style, spacing, padding, gap, elevation and state alpha comes from
+the `:theme` module, whatever the component's source:
+
+| Need | Read |
+|---|---|
+| Color | `AppTheme.colors` |
+| Corner radius | `AppTheme.shapes`; as a `Dp`, `AppRadius` |
+| Type style | `AppTheme.typography` |
+| Spacing, padding, gap | the `:theme` module's spacing tokens (it has none yet: add them there first) |
+| Elevation | `AppTheme.elevation` |
+| Hover, pressed, disabled | `StateAlpha` |
+
+Never `MaterialTheme.colorScheme` or `MaterialTheme.typography` directly, and never a literal
+(`8.dp`, `RoundedCornerShape(6.dp)`, `Color(0xFF…)`). A token the design needs and the theme lacks
+is added to the `:theme` module (`theme/AGENT.md`).
+
+For the components themselves, use the first of these that fits, and move down only when the one
+above has nothing:
+1. **The `:composables` module** (`composables/`, package `org.churchpresenter.hosanna.composables`):
+   `StandardButton`, `IconButton`, `CircularButton`, `TextField`, `Dropdown`, `ComboBox`,
+   `AlertDialog`, `Panel`, `ListRow`, `Tooltip`… (`composables/AGENT.md` has the folder table). If one
+   is nearly right, the fix is an option or a slot on it (ask before changing the `:composables`
+   module), not a copy beside it. A new public composable in the `:composables` module ships with
+   its screenshot test (a `*ScreenshotTest*.kt` under `composables/src/test`, both themes).
+2. **Material 3**, styled from `AppTheme` tokens: only for what the `:composables` module does not
+   offer. Never Material 2, and never a Material component that the `:composables` module already
+   wraps.
+3. **Your own, last**: built on Compose foundation from `AppTheme` tokens. If more than one screen
+   needs it, it belongs in the `:composables` module.
+
+### New UI ships with screenshot tests
+A PR that adds UI adds its screenshots: a new public composable in the `:composables` module is
+named in that module's screenshot test, and a feature, output, integration or app module that gains
+a composable (a tab, dialog, window, panel or menu) adds or re-records its own `*ScreenshotTest*.kt`
+and committed `screenshots/*.png` in the same PR. The **Screenshot tests** workflow
+(`config/screenshots/check_screenshot_tests.py`) fails a PR that does not. Tests are still written
+after the UI is approved (see "Wait for UI approval"); a dev-mode-only feature gets none until it
+leaves the box, and its PR is labeled `no-screenshots`.
 
 ### Icons and accessibility
 - Icons are real assets (`painterResource()`), never text or emoji.
