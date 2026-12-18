@@ -4,6 +4,7 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -19,9 +20,11 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -56,12 +59,14 @@ class MainDesktopPanelsUiTest {
                     MainDesktopPanels(
                         appSettings = settings,
                         onSettingsChange = { seen.changes += it },
+                        opensWindows = false,
                         slots = MainDesktopPanelSlots(
                             scheduleSidebar = { modifier -> Box(modifier.testTag("schedule")) },
                             mainTabArea = { modifier -> Box(modifier.testTag("tabs")) },
                             previewSidebar = { geometry ->
                                 seen.geometries += geometry
-                                Box(Modifier.fillMaxHeight().testTag("preview"))
+                                // A stand-in with a size of its own, so where it sits can be told.
+                                Box(Modifier.fillMaxHeight().width(80.dp).testTag("preview"))
                             },
                         ),
                     )
@@ -155,5 +160,117 @@ class MainDesktopPanelsUiTest {
         onAllNodesWithContentDescription(collapse)[1].performClick()
         waitForIdle()
         assertEquals(2, latest, "the toggle after the swap reaches the new handler")
+    }
+
+    private val stacked = AppSettings(mainLayoutMode = Constants.MAIN_LAYOUT_STACKED)
+
+    private fun ComposeUiTest.bounds(tag: String) = onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+
+    private fun AppSettings.withCollapsed(schedule: Boolean, preview: Boolean) = copy(
+        maximizedLayout = maximizedLayout.copy(
+            schedulePanelCollapsed = schedule,
+            previewPanelCollapsed = preview,
+        ),
+    )
+
+    @Test
+    fun `the stacked layout puts the schedule and the preview over the tabs`() = panels(settings = stacked) {
+        val schedule = bounds("schedule")
+        val preview = bounds("preview")
+        val tabs = bounds("tabs")
+        assertTrue(schedule.bottom <= tabs.top && preview.bottom <= tabs.top, "both sit above the tabs")
+        assertTrue(schedule.right <= preview.left, "the schedule first, the preview filling the rest")
+        assertEquals(onRoot().fetchSemanticsNode().boundsInRoot.width, tabs.width, "the tabs span the window")
+    }
+
+    @Test
+    fun `the stacked layout swapped puts the preview first`() =
+        panels(settings = stacked.copy(mainLayoutSwapped = true)) {
+            assertTrue(bounds("preview").right <= bounds("schedule").left)
+        }
+
+    @Test
+    fun `stacked with the preview hidden the schedule fills the row`() =
+        panels(settings = stacked.withCollapsed(schedule = false, preview = true)) {
+            onNodeWithTag("preview").assertDoesNotExist()
+            assertEquals(onRoot().fetchSemanticsNode().boundsInRoot.width, bounds("schedule").width)
+        }
+
+    @Test
+    fun `stacked with both hidden the tabs take the whole window`() =
+        panels(settings = stacked.withCollapsed(schedule = true, preview = true)) {
+            onNodeWithTag("schedule").assertDoesNotExist()
+            onNodeWithTag("preview").assertDoesNotExist()
+            assertEquals(onRoot().fetchSemanticsNode().boundsInRoot.height, bounds("tabs").height)
+        }
+
+    @Test
+    fun `dragging the divider under the stacked panels saves the height of the top row`() =
+        panels(settings = stacked) { seen ->
+            val before = bounds("tabs").top
+            val start = Offset(bounds("tabs").center.x, before - 2f)
+            onRoot().performMouseInput {
+                moveTo(start)
+                press()
+                repeat(5) { moveBy(Offset(0f, 8f)) }
+                release()
+            }
+            waitForIdle()
+            assertTrue(bounds("tabs").top > before, "the tabs moved down with the divider")
+            assertNotEquals(stacked.stackedTopHeightDp, seen.applied(stacked).stackedTopHeightDp)
+        }
+
+    @Test
+    fun `swapped columns mirror the panels`() = panels(settings = AppSettings(mainLayoutSwapped = true)) {
+        assertTrue(bounds("preview").right <= bounds("tabs").left)
+        assertTrue(bounds("tabs").right <= bounds("schedule").left)
+    }
+
+    @Test
+    fun `a schedule popped out leaves the main window, tabs and preview behind`() =
+        panels(settings = AppSettings(scheduleDetached = true)) {
+            onNodeWithTag("schedule").assertDoesNotExist()
+            onNodeWithTag("tabs").assertExists()
+            onNodeWithTag("preview").assertExists()
+        }
+
+    @Test
+    fun `a preview popped out leaves the main window, schedule and tabs behind`() =
+        panels(settings = AppSettings(previewDetached = true)) { seen ->
+            onNodeWithTag("preview").assertDoesNotExist()
+            onNodeWithTag("schedule").assertExists()
+            assertTrue(seen.geometries.isEmpty())
+        }
+
+    @Test
+    fun `stacked with the schedule popped out has only the preview above the tabs`() =
+        panels(settings = stacked.copy(scheduleDetached = true)) {
+            onNodeWithTag("schedule").assertDoesNotExist()
+            assertTrue(bounds("preview").bottom <= bounds("tabs").top)
+        }
+
+    @Test
+    fun `Show schedule from the menu reopens a panel that was collapsed`() = runComposeUiTest {
+        var settings by mutableStateOf(AppSettings().withCollapsed(schedule = true, preview = false))
+        setContent {
+            MaterialTheme {
+                MainDesktopPanels(
+                    appSettings = settings,
+                    onSettingsChange = {},
+                    opensWindows = false,
+                    slots = MainDesktopPanelSlots(
+                        scheduleSidebar = { modifier -> Box(modifier.testTag("schedule")) },
+                        mainTabArea = { modifier -> Box(modifier.testTag("tabs")) },
+                        previewSidebar = { Box(Modifier.fillMaxHeight().testTag("preview")) },
+                    ),
+                )
+            }
+        }
+        waitForIdle()
+        onNodeWithTag("schedule").assertDoesNotExist()
+        settings = AppSettings().withCollapsed(schedule = false, preview = false)
+        waitForIdle()
+        mainClock.advanceTimeBy(1_000)
+        onNodeWithTag("schedule").assertExists()
     }
 }

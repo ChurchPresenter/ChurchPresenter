@@ -1,5 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.sharedui.utils.AppWindowRoot
+
 import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
@@ -164,7 +166,12 @@ fun MainDesktop(
                 .focusable()
                 .onPreviewKeyEvent { keyEvent -> handleMainDesktopKey(keyEvent, keyContext()) }
         ) {
-            MainDesktopPanels(appSettings, onSettingsChange, remember(scope) { panelSlots() })
+            MainDesktopPanels(
+                appSettings,
+                onSettingsChange,
+                remember(scope) { panelSlots() },
+                windowFrame = { content -> AppWindowRoot(theme) { content() } },
+            )
         }
 
         MainDesktopDialogs()
