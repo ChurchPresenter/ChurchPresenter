@@ -72,7 +72,10 @@ above has nothing:
    `StandardButton`, `IconButton`, `CircularButton`, `TextField`, `Dropdown`, `ComboBox`,
    `AlertDialog`, `Panel`, `ListRow`, `Tooltip`… (`composables/AGENT.md` has the folder table). If one
    is nearly right, the fix is an option or a slot on it (ask before changing the `:composables`
-   module), not a copy beside it.
+   module), not a copy beside it. A new public composable in the `:composables` module ships with
+   its screenshot test (a `*ScreenshotTest*.kt` under `composables/src/test`, both themes); the
+   **Composable screenshots** workflow (`config/screenshots/check_new_composables.py`) fails a PR
+   without one. This is for the `:composables` module only, not feature code.
 2. **Material 3**, styled from `AppTheme` tokens: only for what the `:composables` module does not
    offer. Never Material 2, and never a Material component that the `:composables` module already
    wraps.

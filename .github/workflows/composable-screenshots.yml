@@ -1,0 +1,29 @@
+name: Composable screenshots
+
+# Blocks: a public composable a PR adds to the :composables module must be named in a
+# *ScreenshotTest*.kt under composables/src/test. Composables that already existed are not checked.
+on:
+  pull_request:
+    paths:
+      - "composables/src/**"
+      - "config/screenshots/check_new_composables.py"
+      - ".github/workflows/composable-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  composable-screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: New composables have screenshot tests
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -I config/screenshots/check_new_composables.py \
+            "origin/${{ github.base_ref }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
