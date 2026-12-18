@@ -10,7 +10,6 @@ import io.mockk.mockk
 import io.mockk.slot
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.theme.ThemeMode
-import javax.swing.AbstractButton
 import javax.swing.JCheckBoxMenuItem
 import javax.swing.JMenu
 import javax.swing.JMenuBar
@@ -69,7 +68,6 @@ private fun navigationTopBar(
     onZoomIn: () -> Unit = {},
     onZoomOut: () -> Unit = {},
     onActualSize: () -> Unit = {},
-    layout: MainLayoutMenu? = null,
     block: JMenuBar.() -> Unit,
 ) = runComposeUiTest {
     val window = mockk<ComposeWindow>(relaxed = true)
@@ -127,7 +125,6 @@ private fun navigationTopBar(
                 onZoomIn = onZoomIn,
                 onZoomOut = onZoomOut,
                 onActualSize = onActualSize,
-                layout = layout,
             )
         }
     }
@@ -652,66 +649,6 @@ class NavigationTopBarTest {
             assertEquals('L'.code, getMenu(3).mnemonic)
             assertEquals('H'.code, getMenu(4).mnemonic)
         }
-    }
-
-    private fun JMenuBar.layoutSubmenu(): JMenu =
-        (0 until getMenu(2).itemCount).mapNotNull { getMenu(2).getItem(it) as? JMenu }.single { it.text == "Layout" }
-
-    private val arranged = MainLayoutState(
-        stacked = false,
-        swapped = false,
-        scheduleShown = true,
-        previewShown = true,
-    )
-
-    @Test
-    fun `view menu has no Layout submenu unless it is handed one`() {
-        navigationTopBar {
-            val view = getMenu(2)
-            assertTrue((0 until view.itemCount).none { (view.getItem(it) as? JMenu)?.text == "Layout" })
-        }
-    }
-
-    @Test
-    fun `layout submenu ticks the arrangement it was given`() {
-        val state = MainLayoutState(
-            stacked = true,
-            swapped = true,
-            scheduleShown = false,
-            previewShown = true,
-            scheduleDetached = true,
-            previewDetached = false,
-        )
-        navigationTopBar(layout = MainLayoutMenu(state) {}) {
-            val items = layoutSubmenu().menuComponents.filterIsInstance<AbstractButton>()
-            assertEquals(
-                listOf(false, true, true, false, true, true, false),
-                items.map { it.isSelected },
-                "columns, stacked, swap, show schedule, show preview, pop out schedule, pop out preview",
-            )
-            assertEquals("Schedule and live on top", items[1].text)
-        }
-    }
-
-    @Test
-    fun `every layout row hands back the arrangement with just its own choice changed`() {
-        val picked = mutableListOf<MainLayoutState>()
-        val start = arranged.copy(stacked = false)
-        navigationTopBar(layout = MainLayoutMenu(start) { picked += it }) {
-            layoutSubmenu().menuComponents.filterIsInstance<AbstractButton>().forEach { it.doClick(0) }
-        }
-        assertEquals(
-            listOf(
-                start.copy(stacked = false),
-                start.copy(stacked = true),
-                start.copy(swapped = true),
-                start.copy(scheduleShown = false),
-                start.copy(previewShown = false),
-                start.copy(scheduleDetached = true),
-                start.copy(previewDetached = true),
-            ),
-            picked,
-        )
     }
 }
 

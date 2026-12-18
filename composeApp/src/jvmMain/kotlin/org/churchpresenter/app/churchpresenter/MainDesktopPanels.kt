@@ -7,11 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.gestures.Orientation
-import org.churchpresenter.sharedui.composables.DragHandle
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -87,14 +82,7 @@ internal fun MainDesktopPanels(
     appSettings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     slots: MainDesktopPanelSlots,
-    /** Dresses a popped-out panel's window as the main one is; see [DetachedPanels]. */
-    windowFrame: @Composable (content: @Composable () -> Unit) -> Unit = { it() },
-    /** Whether popped-out panels get their windows; off in tests, which have no display to open one on. */
-    opensWindows: Boolean = true,
 ) {
-    if (opensWindows) DetachedPanels(appSettings, onSettingsChange, slots, windowFrame)
-    // A panel in a window of its own leaves this one: no width, no handle, no room kept for it.
-    val (scheduleAway, previewAway) = appSettings.scheduleDetached to appSettings.previewDetached
     Column(modifier = Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val onSettingsChangeState = rememberUpdatedState(onSettingsChange)
@@ -103,10 +91,7 @@ internal fun MainDesktopPanels(
         val isMaximized = isMaximizedPlacement(windowState?.placement)
         val currentLayout = if (isMaximized) appSettings.maximizedLayout else appSettings.windowedLayout
 
-        // Keyed on the stored flag as well: View → Layout's Show schedule writes it from outside.
-        var scheduleCollapsed by remember(isMaximized, currentLayout.schedulePanelCollapsed) {
-            mutableStateOf(currentLayout.schedulePanelCollapsed)
-        }
+        var scheduleCollapsed by remember(isMaximized) { mutableStateOf(currentLayout.schedulePanelCollapsed) }
 
         // Schedule panel width — loaded from settings, local state for smooth dragging.
         // Keyed ONLY on isMaximized (not the persisted width, which saveScheduleWidth()
@@ -118,9 +103,7 @@ internal fun MainDesktopPanels(
         // legitimately take over (switching between windowed and maximized).
         val schedulePanelPxState = rememberPanelWidthPx(isMaximized, currentLayout.schedulePanelWidthDp)
         var schedulePanelPx by schedulePanelPxState
-        var previewCollapsed by remember(isMaximized, currentLayout.previewPanelCollapsed) {
-            mutableStateOf(currentLayout.previewPanelCollapsed)
-        }
+        var previewCollapsed by remember(isMaximized) { mutableStateOf(currentLayout.previewPanelCollapsed) }
         val previewPanelPxState = rememberPanelWidthPx(isMaximized, currentLayout.previewPanelWidthDp)
         var previewPanelPx by previewPanelPxState
 
@@ -166,8 +149,8 @@ internal fun MainDesktopPanels(
             // SideEffect below has clamped them down.
             fun panelCapPx(otherPanelPx: Float) = computePanelCapPx(availablePx, otherPanelPx, reservePx, absMaxPx)
 
-            val maxSchedulePx = panelCapPx(if (previewCollapsed || previewAway) 0f else previewPanelPx)
-            val maxPreviewPx = panelCapPx(if (scheduleCollapsed || scheduleAway) 0f else schedulePanelPx)
+            val maxSchedulePx = panelCapPx(if (previewCollapsed) 0f else previewPanelPx)
+            val maxPreviewPx = panelCapPx(if (scheduleCollapsed) 0f else schedulePanelPx)
 
             // Drag handlers below live across many separate gestures (their
             // pointerInput key no longer churns per-drag — see comment there), so
@@ -187,64 +170,67 @@ internal fun MainDesktopPanels(
                 previewPanelPx = clampPanelWidth(previewPanelPx, maxPreviewPx)
             }
 
-            val toggleSchedule = {
-                scheduleCollapsed = !scheduleCollapsed
-                onSettingsChangeState.value { s -> withSchedulePanelCollapsed(s, isMaximized, scheduleCollapsed) }
-            }
-            val togglePreview = {
-                previewCollapsed = !previewCollapsed
-                onSettingsChangeState.value { s -> withPreviewPanelCollapsed(s, isMaximized, previewCollapsed) }
-            }
-            val pieces = PanelPieces(
-                schedule = { fill ->
-                    if (!scheduleAway && isPanelRendered(scheduleCollapsed, scheduleVisibleFraction.value)) {
-                        slots.scheduleSidebar(
-                            if (fill != null) {
-                                fill.fillMaxHeight()
-                            } else {
-                                Modifier
-                                    .sidePanelWidth {
-                                        val fraction = scheduleVisibleFraction.value
-                                        panelRenderWidthPx(schedulePanelPx, maxScheduleState.value, fraction)
-                                    }
-                                    .fillMaxHeight()
+            Row(modifier = Modifier.fillMaxSize()) {
+                // Collapsible schedule panel
+                if (isPanelRendered(scheduleCollapsed, scheduleVisibleFraction.value)) {
+                    slots.scheduleSidebar(
+                        Modifier
+                            .sidePanelWidth {
+                                val fraction = scheduleVisibleFraction.value
+                                panelRenderWidthPx(schedulePanelPx, maxScheduleState.value, fraction)
                             }
-                        )
-                    }
-                },
-                scheduleHandle = { onRight ->
-                    if (!scheduleAway) PanelHandle(
-                        scheduleCollapsed, schedulePanelPxState, maxScheduleState, SCHEDULE_MIN_WIDTH, onRight,
-                        ::saveScheduleWidth, toggleSchedule,
+                            .fillMaxHeight()
                     )
-                },
-                previewHandle = { onRight ->
-                    if (!previewAway) PanelHandle(
-                        previewCollapsed, previewPanelPxState, maxPreviewState, PREVIEW_MIN_WIDTH, onRight,
-                        ::savePreviewWidth, togglePreview,
+                }
+
+                // Drag handle + collapse toggle between schedule and main content
+                SidePanelHandle(
+                    collapsed = scheduleCollapsed,
+                    panelPx = schedulePanelPxState,
+                    capPx = maxScheduleState,
+                    minWidth = SCHEDULE_MIN_WIDTH,
+                    invert = false,
+                    onResizeEnd = ::saveScheduleWidth,
+                    onToggleCollapsed = {
+                        scheduleCollapsed = !scheduleCollapsed
+                        onSettingsChangeState.value { s ->
+                            withSchedulePanelCollapsed(s, isMaximized, scheduleCollapsed)
+                        }
+                    },
+                    collapsedIcon = IconRes.drawable.ic_arrow_right,
+                    expandedIcon = IconRes.drawable.ic_arrow_left,
+                )
+
+                slots.mainTabArea(Modifier.weight(1f).fillMaxHeight())
+
+                // Right drag handle + collapse toggle for preview panel.
+                // Inverted: this panel is on the right, so dragging left widens it.
+                SidePanelHandle(
+                    collapsed = previewCollapsed,
+                    panelPx = previewPanelPxState,
+                    capPx = maxPreviewState,
+                    minWidth = PREVIEW_MIN_WIDTH,
+                    invert = true,
+                    onResizeEnd = ::savePreviewWidth,
+                    onToggleCollapsed = {
+                        previewCollapsed = !previewCollapsed
+                        onSettingsChangeState.value { s ->
+                            withPreviewPanelCollapsed(s, isMaximized, previewCollapsed)
+                        }
+                    },
+                    collapsedIcon = IconRes.drawable.ic_arrow_left,
+                    expandedIcon = IconRes.drawable.ic_arrow_right,
+                )
+
+                // Collapsible preview panel (right sidebar)
+                slots.previewSidebar(
+                    PreviewPanelGeometry(
+                        collapsed = previewCollapsed,
+                        visibleFraction = previewVisibleFraction.value,
+                        previewPanelPx = previewPanelPx,
+                        maxPreviewPx = maxPreviewState.value,
                     )
-                },
-                preview = {
-                    if (!previewAway) slots.previewSidebar(
-                        PreviewPanelGeometry(
-                            collapsed = previewCollapsed,
-                            visibleFraction = previewVisibleFraction.value,
-                            previewPanelPx = previewPanelPx,
-                            maxPreviewPx = maxPreviewState.value,
-                        )
-                    )
-                },
-                previewFilling = { widthPx ->
-                    slots.previewSidebar(PreviewPanelGeometry(false, 1f, widthPx, widthPx))
-                },
-                tabs = slots.mainTabArea,
-            )
-            val swapped = appSettings.mainLayoutSwapped
-            if (appSettings.mainLayoutMode == Constants.MAIN_LAYOUT_STACKED) {
-                val hidden = (scheduleCollapsed || scheduleAway) to (previewCollapsed || previewAway)
-                StackedPanels(pieces, swapped, hidden.first, hidden.second, appSettings, onSettingsChangeState)
-            } else {
-                ColumnPanels(pieces, swapped)
+                )
             }
         }
     }
@@ -320,115 +306,3 @@ private fun SidePanelHandle(
         ),
     )
 }
-
-/**
- * A side panel's handle on the [onRight] or left side of what it resizes. Inverted on the right,
- * where dragging left widens the panel; its arrows point the way the panel would move.
- */
-@Suppress("LongParameterList")
-@Composable
-private fun PanelHandle(
-    collapsed: Boolean,
-    panelPx: MutableState<Float>,
-    capPx: State<Float>,
-    minWidth: Dp,
-    onRight: Boolean,
-    onResizeEnd: () -> Unit,
-    onToggle: () -> Unit,
-) = SidePanelHandle(
-    collapsed = collapsed,
-    panelPx = panelPx,
-    capPx = capPx,
-    minWidth = minWidth,
-    invert = onRight,
-    onResizeEnd = onResizeEnd,
-    onToggleCollapsed = onToggle,
-    collapsedIcon = if (onRight) IconRes.drawable.ic_arrow_left else IconRes.drawable.ic_arrow_right,
-    expandedIcon = if (onRight) IconRes.drawable.ic_arrow_right else IconRes.drawable.ic_arrow_left,
-)
-
-/**
- * The panels' contents and handles, already wired to their widths and collapsed state, for a
- * layout to place. [schedule] takes a filling modifier, or null for its own resizable width;
- * [previewFilling] draws the live preview at a width the layout measured for it.
- */
-private class PanelPieces(
-    val schedule: @Composable (fill: Modifier?) -> Unit,
-    val scheduleHandle: @Composable (onRight: Boolean) -> Unit,
-    val previewHandle: @Composable (onRight: Boolean) -> Unit,
-    val preview: @Composable () -> Unit,
-    val previewFilling: @Composable (widthPx: Float) -> Unit,
-    val tabs: @Composable (Modifier) -> Unit,
-)
-
-/** Side by side, as the app always laid them out: schedule, tabs, preview -- or mirrored when [swapped]. */
-@Composable
-private fun ColumnPanels(pieces: PanelPieces, swapped: Boolean) {
-    Row(modifier = Modifier.fillMaxSize()) {
-        if (!swapped) {
-            pieces.schedule(null)
-            pieces.scheduleHandle(false)
-            pieces.tabs(Modifier.weight(1f).fillMaxHeight())
-            pieces.previewHandle(true)
-            pieces.preview()
-        } else {
-            pieces.preview()
-            pieces.previewHandle(false)
-            pieces.tabs(Modifier.weight(1f).fillMaxHeight())
-            pieces.scheduleHandle(true)
-            pieces.schedule(null)
-        }
-    }
-}
-
-/**
- * The stacked arrangement: the schedule and the live preview side by side on top, the tabs
- * underneath, with a divider between that sets the top row's height. The schedule keeps its own
- * resizable width and the preview fills the rest; with the preview hidden the schedule fills the row,
- * and with both hidden the tabs take the whole window.
- */
-@Composable
-private fun StackedPanels(
-    pieces: PanelPieces,
-    swapped: Boolean,
-    scheduleCollapsed: Boolean,
-    previewCollapsed: Boolean,
-    appSettings: AppSettings,
-    onSettingsChange: State<((AppSettings) -> AppSettings) -> Unit>,
-) {
-    val density = LocalDensity.current
-    var topPx by remember(density) { mutableStateOf(with(density) { appSettings.stackedTopHeightDp.dp.toPx() }) }
-    var totalHeightPx by remember { mutableStateOf(0f) }
-    Column(modifier = Modifier.fillMaxSize().onSizeChanged { totalHeightPx = it.height.toFloat() }) {
-        if (!(scheduleCollapsed && previewCollapsed)) {
-            Row(modifier = Modifier.fillMaxWidth().height(with(density) { topPx.toDp() })) {
-                val previewSide: @Composable () -> Unit = {
-                    var widthPx by remember { mutableStateOf(0f) }
-                    Box(Modifier.weight(1f).fillMaxHeight().onSizeChanged { widthPx = it.width.toFloat() }) {
-                        if (!previewCollapsed) pieces.previewFilling(widthPx)
-                    }
-                }
-                when {
-                    previewCollapsed -> pieces.schedule(Modifier.weight(1f))
-                    !swapped -> { pieces.schedule(null); pieces.scheduleHandle(false); previewSide() }
-                    else -> { previewSide(); pieces.scheduleHandle(true); pieces.schedule(null) }
-                }
-            }
-            DragHandle(
-                orientation = Orientation.Vertical,
-                onDragEnd = {
-                    val dp = with(density) { topPx.toDp().value.toInt() }
-                    onSettingsChange.value { it.copy(stackedTopHeightDp = dp) }
-                },
-            ) { delta ->
-                val maxPx = (totalHeightPx - with(density) { STACKED_MIN_TABS_HEIGHT.toPx() })
-                    .coerceAtLeast(with(density) { STACKED_MIN_TOP_HEIGHT.toPx() })
-                topPx = (topPx + delta).coerceIn(with(density) { STACKED_MIN_TOP_HEIGHT.toPx() }, maxPx)
-            }
-        }
-        pieces.tabs(Modifier.weight(1f).fillMaxWidth())
-    }
-}
-
-private val STACKED_MIN_TOP_HEIGHT = 160.dp
-private val STACKED_MIN_TABS_HEIGHT = 240.dp

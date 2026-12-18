@@ -5,16 +5,7 @@ import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.MenuBarScope
-import androidx.compose.ui.window.MenuScope
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.menu_detach_live_preview
-import org.churchpresenter.strings.generated.resources.menu_detach_schedule
-import org.churchpresenter.strings.generated.resources.menu_show_live_preview
-import org.churchpresenter.strings.generated.resources.menu_show_schedule
-import org.churchpresenter.strings.generated.resources.menu_layout_swap
-import org.churchpresenter.strings.generated.resources.menu_layout_stacked
-import org.churchpresenter.strings.generated.resources.menu_layout_columns
-import org.churchpresenter.strings.generated.resources.menu_layout
 import org.churchpresenter.strings.generated.resources.language_arabic
 import org.churchpresenter.strings.generated.resources.language_belarusian
 import org.churchpresenter.strings.generated.resources.language_chinese
@@ -114,8 +105,6 @@ fun FrameWindowScope.NavigationTopBar(
     onZoomIn: () -> Unit = {},
     onZoomOut: () -> Unit = {},
     onActualSize: () -> Unit = {},
-    /** View → Layout: how the main window arranges its panels. Null leaves the submenu out. */
-    layout: MainLayoutMenu? = null,
     onLanguageChange: (Language) -> Unit = {},
     onNewSchedule: () -> Unit = {},
     onOpenSchedule: () -> Unit = {},
@@ -186,7 +175,7 @@ fun FrameWindowScope.NavigationTopBar(
             ),
         )
         ViewMenu(theme, currentTheme, hasCustomTheme, onCustomizeTheme,
-            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator, layout)
+            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator)
         LanguageMenu(onLanguageChange)
         HelpMenu(helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
             onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates)
@@ -340,10 +329,8 @@ private fun MenuBarScope.ViewMenu(
     onCustomizeTheme: () -> Unit,
     zoom: ZoomActions,
     accel: (ShortcutAction) -> KeyShortcut?,
-    layout: MainLayoutMenu?,
 ) {
     Menu(stringResource(Res.string.menu_view), mnemonic = 'V') {
-        layout?.let { LayoutMenu(it) }
         // Every preset, from the enum. This was ten RadioButtonItems written out by hand, which
         // compiled perfectly while silently offering fewer themes than the app shipped.
         ThemeMode.entries.filter { it != ThemeMode.CUSTOM }.forEach { mode ->
@@ -514,62 +501,4 @@ private fun MenuBarScope.DeveloperMenu(
         Item(stringResource(Res.string.menu_developer_wick_intro), onClick = onOpenWickIntro)
         Item(stringResource(Res.string.menu_developer_log_retention), onClick = onOpenLogRetention)
     }
-}
-
-/** What View → Layout shows; [onChange] is handed the choice made, the rest left as it was. */
-class MainLayoutMenu(val state: MainLayoutState, val onChange: (MainLayoutState) -> Unit)
-
-/** The main window's arrangement as View → Layout offers it. */
-data class MainLayoutState(
-    val stacked: Boolean,
-    val swapped: Boolean,
-    val scheduleShown: Boolean,
-    val previewShown: Boolean,
-    val scheduleDetached: Boolean = false,
-    val previewDetached: Boolean = false,
-)
-
-@Composable
-private fun MenuScope.LayoutMenu(layout: MainLayoutMenu) {
-    val state = layout.state
-    Menu(stringResource(Res.string.menu_layout)) {
-        RadioButtonItem(
-            text = stringResource(Res.string.menu_layout_columns),
-            selected = !state.stacked,
-            onClick = { layout.onChange(state.copy(stacked = false)) },
-        )
-        RadioButtonItem(
-            text = stringResource(Res.string.menu_layout_stacked),
-            selected = state.stacked,
-            onClick = { layout.onChange(state.copy(stacked = true)) },
-        )
-        Separator()
-        CheckboxItem(
-            text = stringResource(Res.string.menu_layout_swap),
-            checked = state.swapped,
-            onCheckedChange = { layout.onChange(state.copy(swapped = it)) },
-        )
-        CheckboxItem(
-            text = stringResource(Res.string.menu_show_schedule),
-            checked = state.scheduleShown,
-            onCheckedChange = { layout.onChange(state.copy(scheduleShown = it)) },
-        )
-        CheckboxItem(
-            text = stringResource(Res.string.menu_show_live_preview),
-            checked = state.previewShown,
-            onCheckedChange = { layout.onChange(state.copy(previewShown = it)) },
-        )
-        Separator()
-        CheckboxItem(
-            text = stringResource(Res.string.menu_detach_schedule),
-            checked = state.scheduleDetached,
-            onCheckedChange = { layout.onChange(state.copy(scheduleDetached = it)) },
-        )
-        CheckboxItem(
-            text = stringResource(Res.string.menu_detach_live_preview),
-            checked = state.previewDetached,
-            onCheckedChange = { layout.onChange(state.copy(previewDetached = it)) },
-        )
-    }
-    Separator()
 }
