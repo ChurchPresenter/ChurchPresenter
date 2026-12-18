@@ -73,14 +73,21 @@ above has nothing:
    `AlertDialog`, `Panel`, `ListRow`, `Tooltip`… (`composables/AGENT.md` has the folder table). If one
    is nearly right, the fix is an option or a slot on it (ask before changing the `:composables`
    module), not a copy beside it. A new public composable in the `:composables` module ships with
-   its screenshot test (a `*ScreenshotTest*.kt` under `composables/src/test`, both themes); the
-   **Composable screenshots** workflow (`config/screenshots/check_new_composables.py`) fails a PR
-   without one. This is for the `:composables` module only, not feature code.
+   its screenshot test (a `*ScreenshotTest*.kt` under `composables/src/test`, both themes).
 2. **Material 3**, styled from `AppTheme` tokens: only for what the `:composables` module does not
    offer. Never Material 2, and never a Material component that the `:composables` module already
    wraps.
 3. **Your own, last**: built on Compose foundation from `AppTheme` tokens. If more than one screen
    needs it, it belongs in the `:composables` module.
+
+### New UI ships with screenshot tests
+A PR that adds UI adds its screenshots: a new public composable in the `:composables` module is
+named in that module's screenshot test, and a feature, output, integration or app module that gains
+a composable (a tab, dialog, window, panel or menu) adds or re-records its own `*ScreenshotTest*.kt`
+and committed `screenshots/*.png` in the same PR. The **Screenshot tests** workflow
+(`config/screenshots/check_screenshot_tests.py`) fails a PR that does not. Tests are still written
+after the UI is approved (see "Wait for UI approval"); a dev-mode-only feature gets none until it
+leaves the box, and its PR is labeled `no-screenshots`.
 
 ### Icons and accessibility
 - Icons are real assets (`painterResource()`), never text or emoji.
