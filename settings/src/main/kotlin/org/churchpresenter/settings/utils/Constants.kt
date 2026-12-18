@@ -3,16 +3,16 @@ package org.churchpresenter.settings.utils
 import org.churchpresenter.core.models.schedule.TimerModes
 
 object Constants {
-    /** The main window's two arrangements -- see `AppSettings.mainLayoutMode`. */
-    const val MAIN_LAYOUT_COLUMNS = "Columns"
-    const val MAIN_LAYOUT_STACKED = "Stacked"
-
     /**
      * Where a verse reference names its translation, when it names one at all
      * ([BibleTranslationSettings.showAbbreviation]): before it ("KJV John 3:16", as it always was),
      * or after it in brackets, by abbreviation ("John 3:16 (KJV)") or by full name
      * ("John 3:16 (King James Version)").
      */
+    /** The main window's two arrangements -- see `AppSettings.mainLayoutMode`. */
+    const val MAIN_LAYOUT_COLUMNS = "Columns"
+    const val MAIN_LAYOUT_STACKED = "Stacked"
+
     const val TRANSLATION_LABEL_BEFORE = "TranslationBefore"
     const val TRANSLATION_LABEL_AFTER_ABBREVIATION = "TranslationAfterAbbreviation"
     const val TRANSLATION_LABEL_AFTER_NAME = "TranslationAfterName"
