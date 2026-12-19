@@ -72,7 +72,8 @@ class OrderSelectorRenameTest {
     private fun ComposeUiTest.has(text: String) =
         onAllNodes(hasText(text), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    private fun ComposeUiTest.field(index: Int) = onAllNodes(hasSetTextAction() and hasContentDescription("Language name"))[index]
+    private fun ComposeUiTest.field(index: Int) =
+        onAllNodes(hasSetTextAction() and hasContentDescription("Language name"))[index]
 
     @Test
     fun `each row is a name field, an unnamed one showing what it is called until named`() = runComposeUiTest {
