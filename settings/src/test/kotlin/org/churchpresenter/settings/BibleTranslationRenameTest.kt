@@ -89,7 +89,7 @@ class BibleTranslationRenameTest {
     fun `a rename survives a settings round trip`() {
         val json = Json {
             encodeDefaults = true
-        ignoreUnknownKeys = true
+            ignoreUnknownKeys = true
         }
         val settings = AppSettings(bibleSettings = renamed("Authorised", "AV"))
 

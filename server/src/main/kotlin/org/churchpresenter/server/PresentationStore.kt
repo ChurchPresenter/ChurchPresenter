@@ -132,9 +132,9 @@ internal class PresentationStore(
                 _presentationCatalog.value = catalog
                 broadcast(
                     WebSocketMessage(
-                    type = Constants.WS_EVENT_PRESENTATION_UPDATED,
-                    payload = json.encodeToString(PresentationCatalogResponse.serializer(), catalog),
-                ),
+                        type = Constants.WS_EVENT_PRESENTATION_UPDATED,
+                        payload = json.encodeToString(PresentationCatalogResponse.serializer(), catalog),
+                    ),
                 )
             } catch (e: IOException) {
                 e.printStackTrace()

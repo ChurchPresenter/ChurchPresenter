@@ -94,9 +94,9 @@ internal class DemoCompanion : AutoCloseable {
         runCatching {
             synchronized(sock) {
                 sock.getOutputStream().apply {
-                write((line + "\n").toByteArray())
-            flush()
-            }
+                    write((line + "\n").toByteArray())
+                    flush()
+                }
             }
         }
     }

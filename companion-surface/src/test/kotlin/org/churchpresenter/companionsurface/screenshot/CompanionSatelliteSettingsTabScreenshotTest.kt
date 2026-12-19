@@ -166,7 +166,7 @@ class CompanionSatelliteSettingsTabScreenshotTest {
     ) = bothThemes(SECTION, name) { mode, file ->
         val fake = FakeCompanion(registration).also {
             fakes += it
-        it.start()
+            it.start()
         }
         val model = viewModel()
         model.connectAll(connectionFor(host = LOOPBACK, port = fake.port))
@@ -273,7 +273,7 @@ class CompanionSatelliteSettingsTabScreenshotTest {
                 }
             }.apply {
                 isDaemon = true
-            start()
+                start()
             }
         }
 

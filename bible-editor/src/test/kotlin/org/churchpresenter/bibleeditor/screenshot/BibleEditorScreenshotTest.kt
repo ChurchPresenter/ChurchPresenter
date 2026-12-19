@@ -34,7 +34,7 @@ class BibleEditorScreenshotTest {
         "loading_shelf",
         Shot(
             io = { GateDispatcher(allowed = 0) },
-        openMatthew17 = false,
+            openMatthew17 = false,
         ),
     )
 
@@ -48,7 +48,7 @@ class BibleEditorScreenshotTest {
         "loading_bible",
         Shot(
             io = { GateDispatcher(allowed = 1) },
-        openMatthew17 = false,
+            openMatthew17 = false,
         ),
     ) {
         awaitText("Russian Synodal")
@@ -82,7 +82,7 @@ class BibleEditorScreenshotTest {
             Shot(
                 history = emptyList(),
                 io = { GateDispatcher(allowed = 2) },
-            openMatthew17 = false,
+                openMatthew17 = false,
             ),
         ) {
             awaitText("Checking…")
@@ -109,7 +109,7 @@ class BibleEditorScreenshotTest {
             Shot(
                 history = emptyList(),
                 rst = EditorFixture.rstShortMark(),
-            openMatthew17 = false,
+                openMatthew17 = false,
             ),
         ) {
             click("Matthew")

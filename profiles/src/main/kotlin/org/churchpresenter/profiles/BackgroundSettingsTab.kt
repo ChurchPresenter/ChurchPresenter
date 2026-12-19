@@ -326,7 +326,7 @@ private fun BackgroundEditorHeader(
                     onConfigChange(
                         config.copy(
                             backgroundType =
-                                if (inheriting) Constants.BACKGROUND_COLOR else inheritType,
+                            if (inheriting) Constants.BACKGROUND_COLOR else inheritType,
                             gradientEnabled = false,
                         ),
                     )
@@ -430,34 +430,34 @@ private fun BackgroundStagePreview(
             )
             if (config.backgroundType != Constants.BACKGROUND_LOTTIE) {
                 Text(
-                text = stringResource(Res.string.song_background_sample_line),
-                // Sized off the output's own default rather than a theme style: a line set in
-                // bodyMedium is the dialog's idea of body text, which on a band a tenth of the
-                // screen tall comes out several times the size the output draws it at.
-                fontSize = (
-                    if (coverage == BackgroundCoverage.FULL_SCREEN) {
-                        SAMPLE_FULL_SCREEN_SIZE
-                    } else {
-                        SAMPLE_LOWER_THIRD_SIZE
-                    }
-                    ) * stageScale,
-                fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.shine,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    // Every lower-third surface puts its text in the band it paints, the default
-                    // lower third included.
-                    .align(
+                    text = stringResource(Res.string.song_background_sample_line),
+                    // Sized off the output's own default rather than a theme style: a line set in
+                    // bodyMedium is the dialog's idea of body text, which on a band a tenth of the
+                    // screen tall comes out several times the size the output draws it at.
+                    fontSize = (
                         if (coverage == BackgroundCoverage.FULL_SCREEN) {
-                            Alignment.Center
+                            SAMPLE_FULL_SCREEN_SIZE
                         } else {
-                            Alignment.BottomCenter
-                        },
-                    )
-                    .padding(horizontal = 24.dp, vertical = 14.dp),
-            )
+                            SAMPLE_LOWER_THIRD_SIZE
+                        }
+                        ) * stageScale,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppTheme.colors.shine,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        // Every lower-third surface puts its text in the band it paints, the default
+                        // lower third included.
+                        .align(
+                            if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                                Alignment.Center
+                            } else {
+                                Alignment.BottomCenter
+                            },
+                        )
+                        .padding(horizontal = 24.dp, vertical = 14.dp),
+                )
             }
             Text(
                 text = stringResource(

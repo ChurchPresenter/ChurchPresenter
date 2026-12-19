@@ -74,12 +74,12 @@ class MessageDialogContentTest {
     @Test
     fun `a typed message goes live until cleared, and Go Live waits for text`() =
         dialog(templates = emptyList()) { seen ->
-        onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
-        assertNull(seen.live, "nothing to put up yet")
-        field(MESSAGE_TEXT_TAG).performTextInput("Car lights on")
-        onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
-        assertEquals(Cue.Message("Car lights on"), seen.live)
-    }
+            onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
+            assertNull(seen.live, "nothing to put up yet")
+            field(MESSAGE_TEXT_TAG).performTextInput("Car lights on")
+            onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
+            assertEquals(Cue.Message("Car lights on"), seen.live)
+        }
 
     @Test
     fun `saving adds a message, and saving a picked one updates it`() = dialog(templates = emptyList()) { seen ->

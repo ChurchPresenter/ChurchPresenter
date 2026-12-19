@@ -72,13 +72,13 @@ class ProfileMergeCardTest {
             // In a scrolling column, as the settings dialog holds it: rows are found by scrolling to them.
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 ProfileMergeCard(
-                profile = profile,
-                proj = proj(profile),
-                tiles = tiles,
-                onMergeChange = { profile = profile.copy(merge = it) },
-                onMac = onMac,
-                deckLinkSize = { null },
-            )
+                    profile = profile,
+                    proj = proj(profile),
+                    tiles = tiles,
+                    onMergeChange = { profile = profile.copy(merge = it) },
+                    onMac = onMac,
+                    deckLinkSize = { null },
+                )
             }
         }
         waitForIdle()
@@ -214,7 +214,7 @@ class ProfileMergeCardTest {
                 ProjectionSettings(
                     screenAssignments = listOf(display(0)),
                     ndiOutputs = listOf(ndi(), ndi()),
-                outputProfiles = listOf(it),
+                    outputProfiles = listOf(it),
                 )
             },
             tiles = ndiTiles + tile(OutputKind.SCREEN, 0, "Lobby TV"),

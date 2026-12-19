@@ -56,7 +56,7 @@ class QARemoteContentControlsTest {
                     qaSettings = state.qaSettings,
                     onSettingsChange = { transform ->
                         state = transform(state)
-                    current = state.qaSettings
+                        current = state.qaSettings
                     },
                     onDismiss = {},
                 )

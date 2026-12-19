@@ -261,9 +261,9 @@ private class GradientGeometry(builder: LottieBuilder, val cfg: LottieGenConfig)
             put(
                 "o",
                 buildJsonObject {
-                put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(FULL_PERCENT_D))
-            },
+                    put("a", JsonPrimitive(0))
+                    put("k", JsonPrimitive(FULL_PERCENT_D))
+                },
             )
             put("r", JsonPrimitive(1))
             put("bm", JsonPrimitive(0))
@@ -271,59 +271,59 @@ private class GradientGeometry(builder: LottieBuilder, val cfg: LottieGenConfig)
             put(
                 "s",
                 buildJsonObject {
-                put("a", JsonPrimitive(0))
-            put("k", jsonArrayOf(-barW / 2, 0.0))
-            },
+                    put("a", JsonPrimitive(0))
+                    put("k", jsonArrayOf(-barW / 2, 0.0))
+                },
             )
             put(
                 "e",
                 buildJsonObject {
-                put("a", JsonPrimitive(0))
-            put("k", jsonArrayOf(barW / 2, 0.0))
-            },
+                    put("a", JsonPrimitive(0))
+                    put("k", jsonArrayOf(barW / 2, 0.0))
+                },
             )
             put(
                 "g",
                 buildJsonObject {
-                put("p", JsonPrimitive(GRADIENT_STOP_COUNT))
-                put(
-                    "k",
-                    buildJsonObject {
-                    put("a", JsonPrimitive(0))
+                    put("p", JsonPrimitive(GRADIENT_STOP_COUNT))
                     put(
                         "k",
-                        buildJsonArray {
-                        // Colour stops: the same colour throughout; only the opacity moves.
-                        add(JsonPrimitive(0.0))
-                        add(JsonPrimitive(r))
-                        add(JsonPrimitive(g))
-                        add(JsonPrimitive(b))
-                        add(JsonPrimitive(fadeRatio))
-                        add(JsonPrimitive(r))
-                        add(JsonPrimitive(g))
-                        add(JsonPrimitive(b))
-                        add(JsonPrimitive(1 - fadeRatio))
-                        add(JsonPrimitive(r))
-                        add(JsonPrimitive(g))
-                        add(JsonPrimitive(b))
-                        add(JsonPrimitive(1.0))
-                        add(JsonPrimitive(r))
-                        add(JsonPrimitive(g))
-                        add(JsonPrimitive(b))
-                        // Opacity stops.
-                        add(JsonPrimitive(0.0))
-                        add(JsonPrimitive(0.0))
-                        add(JsonPrimitive(fadeRatio))
-                        add(JsonPrimitive(1.0))
-                        add(JsonPrimitive(1 - fadeRatio))
-                        add(JsonPrimitive(1.0))
-                        add(JsonPrimitive(1.0))
-                        add(JsonPrimitive(0.0))
-                    },
+                        buildJsonObject {
+                            put("a", JsonPrimitive(0))
+                            put(
+                                "k",
+                                buildJsonArray {
+                                    // Colour stops: the same colour throughout; only the opacity moves.
+                                    add(JsonPrimitive(0.0))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    add(JsonPrimitive(fadeRatio))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    add(JsonPrimitive(1 - fadeRatio))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    // Opacity stops.
+                                    add(JsonPrimitive(0.0))
+                                    add(JsonPrimitive(0.0))
+                                    add(JsonPrimitive(fadeRatio))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(1 - fadeRatio))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(0.0))
+                                },
+                            )
+                        },
                     )
                 },
-                )
-            },
             )
         }
     }

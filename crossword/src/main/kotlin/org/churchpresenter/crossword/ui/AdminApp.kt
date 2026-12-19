@@ -240,13 +240,13 @@ private fun ActionBar(state: AdminState) {
             StandardButton(
                 text = Strings.importTxt,
                 onClick = {
-                openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
-                    scope.launch {
-                        state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
-                        state.say("Imported ${file.name}")
+                    openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
+                        scope.launch {
+                            state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
+                            state.say("Imported ${file.name}")
+                        }
                     }
-                }
-            },
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }
@@ -291,9 +291,9 @@ private fun ActionBar(state: AdminState) {
             StandardButton(
                 text = Strings.exportAll,
                 onClick = {
-                state.say(exportAllLevels())
-                state.refreshLevels()
-            },
+                    state.say(exportAllLevels())
+                    state.refreshLevels()
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }
@@ -304,9 +304,9 @@ private fun ActionBar(state: AdminState) {
             StandardButton(
                 text = Strings.decodeAll,
                 onClick = {
-                state.say(decodeAllLevels())
-                state.refreshLevels()
-            },
+                    state.say(decodeAllLevels())
+                    state.refreshLevels()
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }

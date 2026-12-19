@@ -20,7 +20,7 @@ class DeckLinkBridgeTest {
     private var loads = 0
     private val bridge = DeckLinkBridge(card, loadLibrary = {
         loads++
-    true
+        true
     }, settle = {})
     private val absent = DeckLinkBridge(card, loadLibrary = { false })
 

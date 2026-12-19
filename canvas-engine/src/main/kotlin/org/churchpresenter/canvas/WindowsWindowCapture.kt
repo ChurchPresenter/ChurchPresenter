@@ -100,12 +100,12 @@ object WindowsWindowCapture {
                 null
             } else {
                 printWindowToImage(
-                user32,
+                    user32,
                     gdi32,
                     hwndPtr,
-                width = rect.right - rect.left,
-                height = rect.bottom - rect.top,
-            )
+                    width = rect.right - rect.left,
+                    height = rect.bottom - rect.top,
+                )
             }
         }.getOrNull()
     }

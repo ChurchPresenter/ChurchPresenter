@@ -110,9 +110,9 @@ class EBibleCatalogCacheTest {
         // reaching the install dialog with something to show.
         val client = HttpClient(
             MockEngine {
-            requests++
-        throw IOException("connection reset")
-        },
+                requests++
+                throw IOException("connection reset")
+            },
         )
 
         assertIs<BibleCatalogOutcome.NetworkError>(fetch(client, now = 1_000))

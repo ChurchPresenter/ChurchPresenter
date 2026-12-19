@@ -576,16 +576,16 @@ private fun ScreenOutputs(
         null
     } else {
         primaryOutputScreenIndex(
-        matchedByBounds = findScreenIndexByBounds(
-            screens,
-            slot.assignment.targetBoundsX,
-            slot.assignment.targetBoundsY,
-            slot.assignment.targetBoundsW,
-            slot.assignment.targetBoundsH,
-        ),
-        savedDisplay = slot.assignment.targetDisplay,
-        screenCount = screens.size,
-        positionalFallback = positionalFallback,
+            matchedByBounds = findScreenIndexByBounds(
+                screens,
+                slot.assignment.targetBoundsX,
+                slot.assignment.targetBoundsY,
+                slot.assignment.targetBoundsW,
+                slot.assignment.targetBoundsH,
+            ),
+            savedDisplay = slot.assignment.targetDisplay,
+            screenCount = screens.size,
+            positionalFallback = positionalFallback,
         )
     }
 
@@ -733,12 +733,12 @@ private fun KeyOutputWindow(
                         },
                 ) {
                     CrossfadedOutput(
-                    env.presenterManager,
+                        env.presenterManager,
                         slot.profile,
                         slot.effectiveMode,
                         slot.crossfadeMs,
                         slot.outputSettings,
-                ) { mode ->
+                    ) { mode ->
                         OutputModeContent(
                             mode,
                             slot.profile,

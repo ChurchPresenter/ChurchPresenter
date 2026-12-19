@@ -73,7 +73,7 @@ class BibleTabSwappedInputsTest {
 
     private fun stt() = STTManager().also {
         managers += it
-    it.applyConnected()
+        it.applyConnected()
     }
 
     private fun inputs(settings: AppSettings, up: Boolean) = Inputs(

@@ -606,7 +606,7 @@ class PlanningCenterImportViewModelTest {
         coEvery { PlanningCenterClient.downloadFile(any(), any(), any()) } answers {
             val destination = secondArg<File>().apply {
                 parentFile.mkdirs()
-            writeBytes(byteArrayOf(1))
+                writeBytes(byteArrayOf(1))
             }
             PlanningCenterClient.FileDownloadOutcome.Success(destination)
         }

@@ -46,14 +46,14 @@ class KeynoteSlideCompositionTest {
             F.GEOMETRY_POSITION,
             ProtoWriter().apply {
                 floatField(F.POINT_X, x)
-            floatField(F.POINT_Y, y)
+                floatField(F.POINT_Y, y)
             }.toByteArray(),
         )
         bytesField(
             F.GEOMETRY_SIZE,
             ProtoWriter().apply {
                 floatField(F.SIZE_WIDTH, w)
-            floatField(F.SIZE_HEIGHT, h)
+                floatField(F.SIZE_HEIGHT, h)
             }.toByteArray(),
         )
     }.toByteArray()

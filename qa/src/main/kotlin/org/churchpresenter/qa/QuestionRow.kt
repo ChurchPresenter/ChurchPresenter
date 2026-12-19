@@ -311,7 +311,7 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
             icon = Icons.Default.Close,
             onClick = {
                 editText = question.text
-            editing = false
+                editing = false
             },
         )
     }

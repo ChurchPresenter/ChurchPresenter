@@ -90,7 +90,7 @@ class PlayerEventsEdgeTest {
             "",
             { _, _ ->
                 asked = true
-            org.churchpresenter.sharedui.utils.CommandResult(0, "")
+                org.churchpresenter.sharedui.utils.CommandResult(0, "")
             },
             detect = { "" },
         )

@@ -126,7 +126,7 @@ private class RemoteClientsFile {
 
     private val jsonFormat = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     fun load(): RemoteClientLists {

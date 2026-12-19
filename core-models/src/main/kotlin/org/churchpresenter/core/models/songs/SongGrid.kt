@@ -46,8 +46,8 @@ object SongGrid {
         if (words.isEmpty()) return true
         val haystack = (
             listOf(number, title, author, composer, tune, ccliNumber, songbook) +
-            extraTranslations().map { it.title }
-        )
+                extraTranslations().map { it.title }
+            )
             .joinToString(" ") { it.lowercase() }
         return words.all { it in haystack }
     }

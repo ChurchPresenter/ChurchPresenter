@@ -133,7 +133,7 @@ class PresentationViewModelRemoteTest {
         val first = viewModel()
         first.loadPresentationFromRemote("sched-cache", remotePath, slideCount = 2) {
             fetches++
-        slideBytes(it)
+            slideBytes(it)
         }
         awaitUntil("first download") { !first.isLoading && first.slideFiles.size == 2 }
         assertEquals(2, fetches)
@@ -141,7 +141,7 @@ class PresentationViewModelRemoteTest {
         val second = viewModel()
         second.loadPresentationFromRemote("sched-cache", remotePath, slideCount = 2) {
             fetches++
-        slideBytes(it)
+            slideBytes(it)
         }
         awaitUntil("second load") { !second.isLoading && second.slideFiles.size == 2 }
         assertEquals(2, fetches, "the cached slides must be reused on reconnect")

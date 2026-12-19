@@ -58,7 +58,7 @@ class OrderSelectorRenameTest {
                             addLabel = "Add a language",
                             onAdd = {
                                 renames.adds += 1
-                            Unit
+                                Unit
                             }.takeIf { canAdd },
                         ),
                     )

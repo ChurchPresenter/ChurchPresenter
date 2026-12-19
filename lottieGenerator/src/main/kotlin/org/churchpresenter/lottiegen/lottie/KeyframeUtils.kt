@@ -14,16 +14,16 @@ object Easing {
         put(
             "o",
             buildJsonObject {
-            put("x", buildJsonArray { add(JsonPrimitive(0.4)) })
-            put("y", buildJsonArray { add(JsonPrimitive(0.0)) })
-        },
+                put("x", buildJsonArray { add(JsonPrimitive(0.4)) })
+                put("y", buildJsonArray { add(JsonPrimitive(0.0)) })
+            },
         )
         put(
             "i",
             buildJsonObject {
-            put("x", buildJsonArray { add(JsonPrimitive(0.2)) })
-            put("y", buildJsonArray { add(JsonPrimitive(1.0)) })
-        },
+                put("x", buildJsonArray { add(JsonPrimitive(0.2)) })
+                put("y", buildJsonArray { add(JsonPrimitive(1.0)) })
+            },
         )
     }
 
@@ -31,16 +31,16 @@ object Easing {
         put(
             "o",
             buildJsonObject {
-            put("x", buildJsonArray { add(JsonPrimitive(0.0)) })
-            put("y", buildJsonArray { add(JsonPrimitive(0.0)) })
-        },
+                put("x", buildJsonArray { add(JsonPrimitive(0.0)) })
+                put("y", buildJsonArray { add(JsonPrimitive(0.0)) })
+            },
         )
         put(
             "i",
             buildJsonObject {
-            put("x", buildJsonArray { add(JsonPrimitive(1.0)) })
-            put("y", buildJsonArray { add(JsonPrimitive(1.0)) })
-        },
+                put("x", buildJsonArray { add(JsonPrimitive(1.0)) })
+                put("y", buildJsonArray { add(JsonPrimitive(1.0)) })
+            },
         )
     }
 }

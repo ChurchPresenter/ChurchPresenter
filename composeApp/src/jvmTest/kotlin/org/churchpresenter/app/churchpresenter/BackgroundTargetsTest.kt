@@ -81,7 +81,7 @@ class BackgroundTargetsTest {
                     pending = pending,
                     onConfirm = {
                         confirmed += it
-                    pending = null
+                        pending = null
                     },
                     onDismiss = { pending = null },
                 )

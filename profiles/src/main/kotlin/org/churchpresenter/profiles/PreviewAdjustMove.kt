@@ -59,11 +59,11 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                     from?.let {
                         model.region?.onChange?.invoke(
                             it.movedBy(
-                        total,
-                        regionWidthPx,
-                        regionHeightPx,
-                        vertical = false,
-                    ),
+                                total,
+                                regionWidthPx,
+                                regionHeightPx,
+                                vertical = false,
+                            ),
                         )
                     }
                 },
@@ -75,11 +75,11 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                         snap != null -> model.alignment.onChange(snap)
                         region != null -> model.region?.onChange?.invoke(
                             region.movedBy(
-                            total,
-                            regionWidthPx,
-                            regionHeightPx,
-                            true,
-                        ),
+                                total,
+                                regionWidthPx,
+                                regionHeightPx,
+                                true,
+                            ),
                         )
                     }
                 },

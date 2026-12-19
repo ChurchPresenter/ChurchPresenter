@@ -442,8 +442,14 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                     StandardButton(
                         Strings.saveAllLowerThirds,
                         {
-                        SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
-                    },
+                            SwingUtilities.invokeLater {
+                                pickers.openDirectory()?.let {
+                                    viewModel.batchDownloadAll(
+                                        it,
+                                    )
+                                }
+                            }
+                        },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
                     )

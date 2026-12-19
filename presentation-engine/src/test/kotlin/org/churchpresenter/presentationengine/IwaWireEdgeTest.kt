@@ -18,7 +18,7 @@ class IwaWireEdgeTest {
     fun `present fields are listed and absent ones read as empty`() {
         val bytes = ProtoWriter().apply {
             varintField(3, 1)
-        floatField(4, 2f)
+            floatField(4, 2f)
         }.toByteArray()
         val message = assertNotNull(IwaMessage.parse(bytes))
         assertTrue(message.has(3))
@@ -78,9 +78,9 @@ class IwaWireEdgeTest {
                 bytesField(
                     2,
                     ProtoWriter().apply {
-                    type?.let { varintField(1, it.toLong()) }
-                    varintField(3, declaredLengths?.get(i) ?: body.size.toLong())
-                }.toByteArray(),
+                        type?.let { varintField(1, it.toLong()) }
+                        varintField(3, declaredLengths?.get(i) ?: body.size.toLong())
+                    }.toByteArray(),
                 )
             }
         }.toByteArray()

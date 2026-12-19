@@ -385,24 +385,24 @@ internal fun PlanningCenterImportDialogContent(
                 } else {
                     val itemsListState = rememberLazyListState()
                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    LazyColumn(
-                        state = itemsListState,
-                        modifier = Modifier.fillMaxSize().padding(end = 12.dp),
-                    ) {
-                        items(viewModel.planItems) { entry ->
-                            PcoPlanItemRow(entry, viewModel, isFetchingArrangement) { pco ->
-                                isFetchingArrangement = pco.id
-                                scope.launch {
-                                    onAddSongRequested(pco, newSongPrefill(viewModel, pco))
-                                    isFetchingArrangement = null
+                        LazyColumn(
+                            state = itemsListState,
+                            modifier = Modifier.fillMaxSize().padding(end = 12.dp),
+                        ) {
+                            items(viewModel.planItems) { entry ->
+                                PcoPlanItemRow(entry, viewModel, isFetchingArrangement) { pco ->
+                                    isFetchingArrangement = pco.id
+                                    scope.launch {
+                                        onAddSongRequested(pco, newSongPrefill(viewModel, pco))
+                                        isFetchingArrangement = null
+                                    }
                                 }
                             }
                         }
-                    }
-                    VerticalScrollbar(
-                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = itemsListState),
-                    )
+                        VerticalScrollbar(
+                            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                            adapter = rememberScrollbarAdapter(scrollState = itemsListState),
+                        )
                     }
                 }
             } else {

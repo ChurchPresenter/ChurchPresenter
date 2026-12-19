@@ -404,7 +404,7 @@ class ScheduleItemSerializationTest {
         // `displayText`, which is a default computed from the other fields.
         val terse = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = false
+            encodeDefaults = false
         }
 
         allKinds().forEach {

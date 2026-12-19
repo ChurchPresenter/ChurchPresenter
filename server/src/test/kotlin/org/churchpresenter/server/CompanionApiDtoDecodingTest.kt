@@ -54,8 +54,8 @@ class CompanionApiDtoDecodingTest {
         assertEquals(
             "s9",
             json.decodeFromString<ScheduleSongDto>(
-            """{"id":"s9","songNumber":9,"title":"Nine","songbook":"Hymns"}""",
-        ).id,
+                """{"id":"s9","songNumber":9,"title":"Nine","songbook":"Hymns"}""",
+            ).id,
         )
     }
 
@@ -149,8 +149,8 @@ class CompanionApiDtoDecodingTest {
         assertEquals(
             "For God so loved",
             json.decodeFromString<LiveStateDto>(
-            """{"contentType":"BIBLE","verseText":"For God so loved"}""",
-        ).verseText,
+                """{"contentType":"BIBLE","verseText":"For God so loved"}""",
+            ).verseText,
         )
 
     @Test

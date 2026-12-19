@@ -132,16 +132,16 @@ class HelperStateTest {
         state.run(
             HelperAction.Highlight(tour),
             HelperActionExecutor {
-            opened += it
-        ActionOutcome.Done()
-        },
+                opened += it
+                ActionOutcome.Done()
+            },
         )
         assertEquals(GuideTargets.mainTab(Tabs.SONGS), state.session.activeTarget)
         state.nextStep(
             HelperActionExecutor {
-            opened += it
-        ActionOutcome.Done()
-        },
+                opened += it
+                ActionOutcome.Done()
+            },
             said = "Next",
         )
         assertEquals(listOf<HelperAction>(HelperAction.SelectTab(Tabs.SONGS)), opened)
@@ -159,7 +159,7 @@ class HelperStateTest {
     fun `closing and clearing end everything`() {
         val state = HelperState().apply {
             isOpen = true
-        confirmingHide = true
+            confirmingHide = true
         }
         state.run(HelperAction.Highlight(tour), done)
         state.close()

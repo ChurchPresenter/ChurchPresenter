@@ -45,7 +45,7 @@ class LyricsFieldClickTest {
     private fun ComposeUiTest.wheel(by: Float) {
         onRoot().performMouseInput {
             moveTo(Offset(100f, 150f))
-        scroll(by)
+            scroll(by)
         }
         waitForIdle()
     }

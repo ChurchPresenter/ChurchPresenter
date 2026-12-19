@@ -69,12 +69,12 @@ internal fun MainWindowScope.WebPlannerWiring() {
                 }
                 when (
                     val outcome = remoteApproval(
-                    access,
-                    type = RemoteEventType.PLANNER_CONNECT,
-                    title = "",
-                    clientId = clientId,
-                    clientLabel = label,
-                )
+                        access,
+                        type = RemoteEventType.PLANNER_CONNECT,
+                        title = "",
+                        clientId = clientId,
+                        clientLabel = label,
+                    )
                 ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
@@ -83,10 +83,10 @@ internal fun MainWindowScope.WebPlannerWiring() {
                     }
                     is RemoteApproval.Ask -> remoteEventQueue.add(
                         Triple(
-                        outcome.event,
-                        { allow() },
-                        { pending.decision.complete(false) },
-                    ),
+                            outcome.event,
+                            { allow() },
+                            { pending.decision.complete(false) },
+                        ),
                     )
                 }
             }

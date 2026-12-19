@@ -151,7 +151,7 @@ fun DragHandle(
                 onDragStarted = { dragging = true },
                 onDragStopped = {
                     dragging = false
-                onDragEnd()
+                    onDragEnd()
                 },
             ),
         contentAlignment = Alignment.Center,

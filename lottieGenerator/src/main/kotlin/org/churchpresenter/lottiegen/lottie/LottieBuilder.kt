@@ -43,23 +43,23 @@ class LottieBuilder(
     fun addMarker(name: String, startFrame: Int, durationFrames: Int) {
         markers.add(
             buildJsonObject {
-            put("cm", JsonPrimitive(name))
-            put("tm", JsonPrimitive(startFrame))
-            put("dr", JsonPrimitive(durationFrames))
-        },
+                put("cm", JsonPrimitive(name))
+                put("tm", JsonPrimitive(startFrame))
+                put("dr", JsonPrimitive(durationFrames))
+            },
         )
     }
 
     fun addImageAsset(id: String, dataUrl: String, w: Int, h: Int) {
         assets.add(
             buildJsonObject {
-            put("id", JsonPrimitive(id))
-            put("w", JsonPrimitive(w))
-            put("h", JsonPrimitive(h))
-            put("u", JsonPrimitive(""))
-            put("p", JsonPrimitive(dataUrl))
-            put("e", JsonPrimitive(1))
-        },
+                put("id", JsonPrimitive(id))
+                put("w", JsonPrimitive(w))
+                put("h", JsonPrimitive(h))
+                put("u", JsonPrimitive(""))
+                put("p", JsonPrimitive(dataUrl))
+                put("e", JsonPrimitive(1))
+            },
         )
     }
 
@@ -69,11 +69,11 @@ class LottieBuilder(
         if (fonts.none { (it["fName"] as? JsonPrimitive)?.content == fName }) {
             fonts.add(
                 buildJsonObject {
-                put("fName", JsonPrimitive(fName))
-                put("fFamily", JsonPrimitive(family))
-                put("fStyle", JsonPrimitive(style))
-                put("ascent", JsonPrimitive(SYNTHETIC_FONT_ASCENT))
-            },
+                    put("fName", JsonPrimitive(fName))
+                    put("fFamily", JsonPrimitive(family))
+                    put("fStyle", JsonPrimitive(style))
+                    put("ascent", JsonPrimitive(SYNTHETIC_FONT_ASCENT))
+                },
             )
         }
         return fName
@@ -197,8 +197,8 @@ class LottieBuilder(
             put(
                 "fonts",
                 buildJsonObject {
-                put("list", buildJsonArray { fonts.forEach { add(it) } })
-            },
+                    put("list", buildJsonArray { fonts.forEach { add(it) } })
+                },
             )
             // Embedded glyph outlines: players without the named fonts installed (or any
             // way to resolve them) fall back to these and still render crisp vector text.

@@ -80,7 +80,7 @@ class PanelResizeHandleTest {
                         },
                         onResizeEnd = {
                             reports.ends++
-                        savedPx = widthPx
+                            savedPx = widthPx
                         },
                         onToggleCollapsed = { reports.toggles++ },
                         icon = ColorPainter(Color.Gray),

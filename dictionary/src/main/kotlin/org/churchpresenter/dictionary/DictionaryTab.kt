@@ -120,9 +120,9 @@ fun DictionaryTab(
             getEntry = { number -> entryIndex[number] },
             onAddToSchedule = onAddToSchedule?.let { cb ->
                 {
-                    e ->
-                        cb(e.number, e.word, e.transliteration, e.definition)
-                    }
+                        e ->
+                    cb(e.number, e.word, e.transliteration, e.definition)
+                }
             },
             onGoLive = onGoLive,
             onPickEntry = viewModel::selectByNumber,

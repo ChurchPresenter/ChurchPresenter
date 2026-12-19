@@ -60,7 +60,7 @@ class SourcePropertiesOmtTest {
                         status = status,
                         discover = {
                             looks.incrementAndGet()
-                        network
+                            network
                         },
                         lookStepMs = 1,
                     )

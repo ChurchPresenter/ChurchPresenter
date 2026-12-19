@@ -42,7 +42,7 @@ class BackgroundSettingsTabRecompositionTest {
         }
         block { next ->
             state = next
-        waitForIdle()
+            waitForIdle()
         }
     }
 

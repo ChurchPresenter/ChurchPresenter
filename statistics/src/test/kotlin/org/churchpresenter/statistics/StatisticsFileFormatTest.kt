@@ -35,7 +35,7 @@ class StatisticsFileFormatTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     @BeforeTest

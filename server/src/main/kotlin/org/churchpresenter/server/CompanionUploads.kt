@@ -39,7 +39,7 @@ private val UPLOADABLE_EXTENSIONS = PresentationLoader.SUPPORTED_EXTENSIONS
 internal fun CompanionServer.parseRemoteItem(body: String): ScheduleItem? =
     // 1. flat format: {"item":{"songNumber":42,"title":"…","songbook":"…"}}
     runCatching { parseFlatRemoteItem(body) }.getOrNull()
-    // 2. legacy sealed-class format with discriminator
+        // 2. legacy sealed-class format with discriminator
         ?: runCatching { json.decodeFromString(AddToScheduleRequest.serializer(), body).item }.getOrNull()
 
 private fun CompanionServer.parseFlatRemoteItem(body: String): ScheduleItem? {
@@ -73,8 +73,8 @@ private fun CompanionServer.presentationItemFor(dto: RemoteItemDto): ScheduleIte
         ?: _schedule.value.firstOrNull { s ->
             s.type == "presentation" && (
                 s.id == dto.id ||
-                s.filePath?.hashCode()?.toUInt()?.toString(16) == dto.id
-            )
+                    s.filePath?.hashCode()?.toUInt()?.toString(16) == dto.id
+                )
         }?.filePath
         ?: return null
     val catalog = presentations._presentationCatalogs[dto.id]
@@ -147,11 +147,11 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
         scope.launch {
             onInstantAction.emit(
                 CompanionServer.RemoteInstantAction(
-            actionType = "upload",
-            title = RemoteLabel.Text(file.name),
-            detail = RemoteLabel.Size(fileBytes.size.toLong()),
-            clientId = uploadClientId,
-        ),
+                    actionType = "upload",
+                    title = RemoteLabel.Text(file.name),
+                    detail = RemoteLabel.Size(fileBytes.size.toLong()),
+                    clientId = uploadClientId,
+                ),
             )
         }
         call.respondText(

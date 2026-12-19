@@ -80,7 +80,7 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
                     stringResource(Res.string.bible_editor_double_click_hint),
                     Modifier.padding(start = 50.dp, top = 22.dp),
                     fontSize = AppTheme.typography.caption.fontSize,
-                        color = editorColors().faint,
+                    color = editorColors().faint,
                 )
             }
         }
@@ -102,7 +102,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
                 "$book ${state.chapter}",
                 color = colors.ink,
                 fontFamily = ScriptureFamily,
-                    fontSize = AppTheme.typography.display.fontSize,
+                fontSize = AppTheme.typography.display.fontSize,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
@@ -186,7 +186,7 @@ private fun CareNote(onHide: () -> Unit) {
             Modifier.weight(1f),
             fontSize = AppTheme.typography.caption.fontSize,
             lineHeight = 19.sp,
-                color = colors.dim,
+            color = colors.dim,
         )
         EditorIconButton(
             painterResource(IconRes.drawable.ic_close),
@@ -207,7 +207,7 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
         row is ChapterRow.Damaged -> DamagedRowCard(state, row)
         row is ChapterRow.Gap -> GapRow(row.verse, row.joinedTo) {
             state.clearEditing()
-        state.addingAt = row.verse
+            state.addingAt = row.verse
         }
         row is ChapterRow.Verse -> VerseLine(state, row, now)
     }

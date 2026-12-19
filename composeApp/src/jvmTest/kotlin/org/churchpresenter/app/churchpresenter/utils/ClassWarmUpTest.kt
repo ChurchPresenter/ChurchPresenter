@@ -68,7 +68,7 @@ class ClassWarmUpTest {
                 )
                     .forEach {
                         out.putNextEntry(JarEntry(it))
-                    out.closeEntry()
+                        out.closeEntry()
                     }
             }
 

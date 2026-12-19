@@ -65,9 +65,9 @@ class ShutdownHooksTest {
         assertEquals(
             null,
             escapedFrom {
-            done += "stopped tunnel"
-            error("could not release the rest")
-        },
+                done += "stopped tunnel"
+                error("could not release the rest")
+            },
         )
         assertTrue(done.contains("stopped tunnel"))
     }

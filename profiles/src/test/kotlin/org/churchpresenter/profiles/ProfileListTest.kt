@@ -44,7 +44,7 @@ class ProfileListTest {
                     id = "youth",
                     name = "Youth night",
                     parentId = "main",
-                        overrides = setOf("look.slide.qa"),
+                    overrides = setOf("look.slide.qa"),
                     look = OutputLook(slide = SlideLook(qa = false)),
                 ),
                 OutputProfile(id = "stream", name = "Livestream"),

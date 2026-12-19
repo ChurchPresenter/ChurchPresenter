@@ -45,8 +45,8 @@ object DumpKeynote {
         out.println("Objects by type (top $HISTOGRAM_ROWS):")
         index.typeHistogram().entries.sortedByDescending { it.value }.take(HISTOGRAM_ROWS)
             .forEach { (type, count) ->
-            out.println("  type $type: $count")
-        }
+                out.println("  type $type: $count")
+            }
         out.println("Data files: ${index.dataFileNames.size}")
 
         val document = index.firstOfType(KnFields.TYPE_KN_DOCUMENT)
@@ -66,7 +66,7 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
         out.println("Document id=${document.first} → show=$showRef (type ${showRef?.let { index.typeOf(it) }})")
         val show = showRef?.let { index.message(it) } ?: run {
             out.println("Show unreadable")
-        return
+            return
         }
         val size = show.message(KnFields.SHOW_SIZE)
         out.println("Show size: ${size?.float(KnFields.SIZE_WIDTH)} x ${size?.float(KnFields.SIZE_HEIGHT)}")
@@ -112,7 +112,7 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
             val text = storageRef?.let { index.message(it) }?.strings(KnFields.STORAGE_TEXT)
             out.println(
                 "$indent  placeholder $label=$ref type=${index.typeOf(ref)} " +
-                "phFields=${ph?.fieldNumbers()?.sorted()} storage=$storageRef text=$text",
+                    "phFields=${ph?.fieldNumbers()?.sorted()} storage=$storageRef text=$text",
             )
         }
     }
@@ -139,14 +139,14 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
             if (sub != null) {
                 out.println(
                     "$indent    movie.$f fields=${sub.fieldNumbers().sorted()} " +
-                    "ref=${sub.varint(KnFields.REFERENCE_IDENTIFIER)} " +
-                    "dataRef=${sub.varint(KnFields.DATA_REFERENCE_IDENTIFIER)} " +
-                    "str=${sub.string(1)}",
+                        "ref=${sub.varint(KnFields.REFERENCE_IDENTIFIER)} " +
+                        "dataRef=${sub.varint(KnFields.DATA_REFERENCE_IDENTIFIER)} " +
+                        "str=${sub.string(1)}",
                 )
             } else {
                 out.println(
                     "$indent    movie.$f scalar varint=${movie?.varint(f)} " +
-                    "bool=${movie?.bool(f)} float=${movie?.float(f)} double=${movie?.double(f)}",
+                        "bool=${movie?.bool(f)} float=${movie?.float(f)} double=${movie?.double(f)}",
                 )
             }
         }
@@ -160,12 +160,12 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
                 val anim = build.message(KnFields.BUILD_ATTRIBUTES)?.message(KnFields.BUILD_ATTRS_ANIMATION)
                 out.println(
                     "$indent    build $buildId drawable=" +
-                    "${ref(build.message(KnFields.BUILD_DRAWABLE))} " +
-                    "delivery=${build.string(KnFields.BUILD_DELIVERY)} " +
-                    "type=${anim?.string(KnFields.ANIM_ATTRS_TYPE)} " +
-                    "effect=${anim?.string(KnFields.ANIM_ATTRS_EFFECT)} " +
-                    "dur=${anim?.double(KnFields.ANIM_ATTRS_DURATION)} " +
-                    "dir=${anim?.varint(KnFields.ANIM_ATTRS_DIRECTION)}",
+                        "${ref(build.message(KnFields.BUILD_DRAWABLE))} " +
+                        "delivery=${build.string(KnFields.BUILD_DELIVERY)} " +
+                        "type=${anim?.string(KnFields.ANIM_ATTRS_TYPE)} " +
+                        "effect=${anim?.string(KnFields.ANIM_ATTRS_EFFECT)} " +
+                        "dur=${anim?.double(KnFields.ANIM_ATTRS_DURATION)} " +
+                        "dir=${anim?.varint(KnFields.ANIM_ATTRS_DIRECTION)}",
                 )
             }
         }
@@ -175,10 +175,10 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
             chunks.mapNotNull { id -> index.message(id)?.let { id to it } }.forEach { (chunkId, chunk) ->
                 out.println(
                     "$indent    chunk $chunkId build=" +
-                    "${ref(chunk.message(KnFields.BUILD_CHUNK_BUILD))} " +
-                    "auto=${chunk.bool(KnFields.BUILD_CHUNK_AUTOMATIC)} " +
-                    "delay=${chunk.double(KnFields.BUILD_CHUNK_DELAY)} " +
-                    "dur=${chunk.double(KnFields.BUILD_CHUNK_DURATION)}",
+                        "${ref(chunk.message(KnFields.BUILD_CHUNK_BUILD))} " +
+                        "auto=${chunk.bool(KnFields.BUILD_CHUNK_AUTOMATIC)} " +
+                        "delay=${chunk.double(KnFields.BUILD_CHUNK_DELAY)} " +
+                        "dur=${chunk.double(KnFields.BUILD_CHUNK_DURATION)}",
                 )
             }
         }

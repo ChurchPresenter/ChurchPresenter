@@ -118,17 +118,17 @@ internal fun activeStageTypes(
     when (slideContent) {
         Presenting.BIBLE -> {
             add(StageMonitorContentType.BIBLE)
-        add(StageMonitorContentType.NEXT)
+            add(StageMonitorContentType.NEXT)
         }
         Presenting.LYRICS -> {
             add(StageMonitorContentType.SONGS)
-        add(StageMonitorContentType.NEXT)
+            add(StageMonitorContentType.NEXT)
         }
         Presenting.PRESENTATION ->
             {
                 add(StageMonitorContentType.PRESENTATION)
-            add(StageMonitorContentType.PRESENTATION_NOTES)
-        }
+                add(StageMonitorContentType.PRESENTATION_NOTES)
+            }
         Presenting.PICTURES -> add(StageMonitorContentType.PICTURES)
         Presenting.MEDIA -> add(StageMonitorContentType.MEDIA)
         Presenting.LOWER_THIRD -> add(StageMonitorContentType.LOWER_THIRD)

@@ -82,9 +82,9 @@ fun SavePresetDialogContent(
     val replaces = existingNames.firstOrNull { it.equals(trimmed, ignoreCase = true) }
     val confirm = {
         if (canSave) {
-        onConfirm(trimmed)
-    onDismiss()
-    }
+            onConfirm(trimmed)
+            onDismiss()
+        }
     }
 
     SheetScaffold(
@@ -122,7 +122,7 @@ fun SavePresetDialogContent(
                         val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
                         if (event.type == KeyEventType.KeyDown && enter) {
                             confirm()
-                        true
+                            true
                         } else {
                             false
                         }

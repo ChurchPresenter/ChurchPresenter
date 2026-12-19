@@ -38,7 +38,7 @@ class OBSSettingsTabTest {
                         settings = state,
                         onSettingsChange = { transform ->
                             state = transform(state)
-                        current = state
+                            current = state
                         },
                         obsManager = obsManager,
                     )

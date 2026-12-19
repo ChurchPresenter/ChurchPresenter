@@ -357,15 +357,15 @@ internal fun JoinCalendarContent(
                 parsed = parsed,
                 onTextChange = {
                     text = it
-                file = null
-                failed = false
+                    file = null
+                    failed = false
                 },
                 onPaste = {
                     io.paste()?.let {
-                    text = it.trim()
-                file = null
-                failed = false
-                }
+                        text = it.trim()
+                        file = null
+                        failed = false
+                    }
                 },
                 onOpenFile = {
                     scope.launch {

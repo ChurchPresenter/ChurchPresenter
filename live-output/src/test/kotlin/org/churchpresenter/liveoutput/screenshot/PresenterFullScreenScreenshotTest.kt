@@ -514,9 +514,9 @@ class PresenterFullScreenScreenshotTest {
     fun `underlined lyrics`() =
         shoot("song_underlined") {
             SongPresenter(
-            lyricSection = song(),
-            appSettings = songSettings(lyricsUnderline = true),
-        )
+                lyricSection = song(),
+                appSettings = songSettings(lyricsUnderline = true),
+            )
         }
 
     @Test
@@ -886,9 +886,9 @@ class PresenterFullScreenScreenshotTest {
     fun `a long passage`() =
         shoot("bible_long") {
             BiblePresenter(
-            selectedVerses = listOf(verse(text = LONG_PASSAGE)),
-            appSettings = bibleSettings(),
-        )
+                selectedVerses = listOf(verse(text = LONG_PASSAGE)),
+                appSettings = bibleSettings(),
+            )
         }
 
     @Test
@@ -1596,7 +1596,7 @@ class PresenterFullScreenScreenshotTest {
             "a wretch like me",
         )
 
-                val LINE_PLATE = TextBackdrop(
+        val LINE_PLATE = TextBackdrop(
             lineBackground = true,
             lineBackgroundColor = "#1B3A6B",
             lineBackgroundOpacity = 85,

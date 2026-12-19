@@ -49,7 +49,7 @@ internal fun ScheduleMediaOnCloseDialog(
                 enabled = !copying,
                 onClick = {
                     copying = true
-                onCopyAndClose()
+                    onCopyAndClose()
                 },
             ) {
                 if (copying) {

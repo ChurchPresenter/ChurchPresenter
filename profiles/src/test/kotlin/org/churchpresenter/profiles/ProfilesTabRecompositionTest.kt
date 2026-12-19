@@ -38,7 +38,7 @@ class ProfilesTabRecompositionTest {
         }
         block({ state }, { next ->
             state = next
-        waitForIdle()
+            waitForIdle()
         })
     }
 

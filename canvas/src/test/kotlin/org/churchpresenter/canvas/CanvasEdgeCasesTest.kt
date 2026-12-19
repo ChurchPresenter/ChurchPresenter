@@ -112,7 +112,7 @@ class CanvasEdgeCasesTest {
         canvasTab(
             seed = {
                 addScene("Scene")
-            layers.forEach { addSource(it) }
+                layers.forEach { addSource(it) }
             },
             settings = { it.copy(windowedLayout = it.windowedLayout.copy(schedulePanelWidthDp = 280 + tick)) },
             liveSceneId = { vm -> vm.currentSceneId.value.takeIf { tick % 2 == 1 } },

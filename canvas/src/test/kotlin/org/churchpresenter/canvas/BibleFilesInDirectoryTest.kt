@@ -25,7 +25,7 @@ class BibleFilesInDirectoryTest {
 
     private fun file(path: String) = File(dir, path).apply {
         parentFile.mkdirs()
-    writeText("x")
+        writeText("x")
     }
 
     @Test

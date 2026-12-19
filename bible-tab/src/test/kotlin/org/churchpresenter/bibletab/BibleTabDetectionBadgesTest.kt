@@ -62,15 +62,15 @@ class BibleTabDetectionBadgesTest {
         detectedVersion: String? = null,
     ) = onEngineScripture(
         EngineScripture(
-        bookId = 43,
-        chapter = 3,
-        verseStart = verseStart,
-        verseEnd = null,
-        verseText = "For God so loved the world.",
-        matchType = matchType,
-        tracks = tracks,
-        detectedVersion = detectedVersion,
-    ),
+            bookId = 43,
+            chapter = 3,
+            verseStart = verseStart,
+            verseEnd = null,
+            verseText = "For God so loved the world.",
+            matchType = matchType,
+            tracks = tracks,
+            detectedVersion = detectedVersion,
+        ),
     )
 
     /** Every content description on screen — the badges publish themselves this way. */

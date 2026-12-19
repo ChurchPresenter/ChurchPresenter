@@ -139,11 +139,11 @@ class BibleSearchAndNumberingTest {
 
         assertTrue(
             bible.searchBible(
-            false,
-            Regex("shepherd", RegexOption.IGNORE_CASE),
-            book = 19,
-            chapter = 1,
-        ).isEmpty(),
+                false,
+                Regex("shepherd", RegexOption.IGNORE_CASE),
+                book = 19,
+                chapter = 1,
+            ).isEmpty(),
         )
     }
 
@@ -235,8 +235,8 @@ class BibleSearchAndNumberingTest {
         assertEquals(
             22,
             found.displayChapter,
-                "and it must be shown as this Bible's own Psalm 22 — showing 23 would name a psalm the reader is " +
-                    "not looking at",
+            "and it must be shown as this Bible's own Psalm 22 — showing 23 would name a psalm the reader is " +
+                "not looking at",
         )
         assertEquals(1, found.displayVerse)
     }

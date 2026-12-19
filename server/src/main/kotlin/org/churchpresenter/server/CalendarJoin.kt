@@ -43,7 +43,7 @@ data class CalendarJoin(
         private val TOKEN = Regex("^[A-Za-z0-9_-]+$")
         private val json = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = true
+            encodeDefaults = true
         }
 
         /**

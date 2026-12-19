@@ -331,9 +331,9 @@ class AutoFitUtilsTest {
     fun `the info line costs height, so it cannot make the chart bigger`() {
         val pairs = zoneHeights.map {
             chartSize(height = it, hasInfoLine = true) to chartSize(
-            height = it,
-            hasInfoLine = false,
-        )
+                height = it,
+                hasInfoLine = false,
+            )
         }
 
         assertTrue(pairs.all { (with, without) -> with <= without }, "the info row gained space somewhere: $pairs")
@@ -348,9 +348,9 @@ class AutoFitUtilsTest {
         val withWords = listOf("[G]Amazing [C]grace how [D]sweet the [Em]sound")
         val pairs = zoneHeights.map {
             chartSize(
-            lines = introOnly,
-            height = it,
-        ) to chartSize(lines = withWords, height = it)
+                lines = introOnly,
+                height = it,
+            ) to chartSize(lines = withWords, height = it)
         }
 
         assertTrue(

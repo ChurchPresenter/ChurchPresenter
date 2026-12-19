@@ -109,7 +109,7 @@ class ScheduleSongGoLiveTest {
                         onVerseSelected = { presenter.setSelectedVerses(it) },
                         onSongItemSelected = {
                             pushed += it
-                        presenter.setLyricSection(it)
+                            presenter.setLyricSection(it)
                         },
                         onSectionIndexChanged = { presenter.setSongDisplaySectionIndex(it) },
                         onLineIndexChanged = { presenter.setSongDisplayLineIndex(it) },
@@ -160,7 +160,7 @@ class ScheduleSongGoLiveTest {
                         onVerseSelected = { presenter.setSelectedVerses(it) },
                         onSongItemSelected = {
                             pushed += it
-                        presenter.setLyricSection(it)
+                            presenter.setLyricSection(it)
                         },
                     ),
                     flows = RemoteControlFlows(remoteSelectSongFlow = remoteSongs),

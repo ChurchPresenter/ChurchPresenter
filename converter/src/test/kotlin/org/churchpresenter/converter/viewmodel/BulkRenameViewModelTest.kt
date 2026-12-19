@@ -35,7 +35,7 @@ class BulkRenameViewModelTest {
         val built = mutableListOf<Triple<Boolean, Boolean, String>>()
         val vm = model { _, strip, verse, case ->
             built += Triple(strip, verse, case)
-        emptyList()
+            emptyList()
         }
         vm.chooseFolder(dir)
 
@@ -56,7 +56,7 @@ class BulkRenameViewModelTest {
         var builds = 0
         val vm = model { _, _, _, _ ->
             builds++
-        emptyList()
+            emptyList()
         }
         vm.chooseFolder(dir)
         vm.runPreview()

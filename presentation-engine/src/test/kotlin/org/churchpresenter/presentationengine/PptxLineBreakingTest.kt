@@ -217,7 +217,7 @@ class PptxLineBreakingTest {
                     }
                     paragraph.addNewTextRun().apply {
                         setText("Item")
-                    fontSize = size
+                        fontSize = size
                     }
                 }
                 val canvas = BufferedImage(300, 120, BufferedImage.TYPE_INT_ARGB)

@@ -177,11 +177,11 @@ class SceneSourceRendererContentTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.BibleSource(
-                    id = "b3",
-                    name = "B",
-                    verseText = "Some verse",
-                    referenceText = "",
-                ),
+                        id = "b3",
+                        name = "B",
+                        verseText = "Some verse",
+                        referenceText = "",
+                    ),
                 )
             }
         }
@@ -298,11 +298,11 @@ class SceneSourceRendererContentTest {
                 MaterialTheme {
                     SceneSourceRenderer(
                         SceneSource.CameraSource(
-                        id = "cam1",
-                        name = "Cam",
-                        devicePath = "",
-                        deviceName = "",
-                    ),
+                            id = "cam1",
+                            name = "Cam",
+                            devicePath = "",
+                            deviceName = "",
+                        ),
                     )
                 }
             }

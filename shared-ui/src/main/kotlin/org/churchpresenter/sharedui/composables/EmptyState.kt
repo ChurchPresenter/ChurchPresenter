@@ -201,7 +201,7 @@ fun EmptyStateSecondaryButton(label: String, icon: DrawableResource, onClick: ()
     StandardButton(
         text = label,
         onClick = onClick,
-            hierarchy = ButtonHierarchy.Secondary,
+        hierarchy = ButtonHierarchy.Secondary,
         intent = ButtonIntent.Neutral,
         icon = painterResource(icon),
     )

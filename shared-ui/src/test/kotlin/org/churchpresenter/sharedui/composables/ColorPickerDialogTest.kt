@@ -66,7 +66,7 @@ class ColorPickerDialogTest {
                 brightness = 0f,
                 onChanged = { s, v ->
                     saturation = s
-                brightness = v
+                    brightness = v
                 },
                 modifier = Modifier.testTag("sv").size(200.dp),
             )
@@ -91,7 +91,7 @@ class ColorPickerDialogTest {
                 brightness = 1f,
                 onChanged = { s, v ->
                     saturation = s
-                brightness = v
+                    brightness = v
                 },
                 modifier = Modifier.testTag("sv").size(200.dp),
             )
@@ -115,7 +115,7 @@ class ColorPickerDialogTest {
                 brightness = 0f,
                 onChanged = { s, v ->
                     saturation = s
-                brightness = v
+                    brightness = v
                 },
                 modifier = Modifier.testTag("sv").size(200.dp),
             )
@@ -178,7 +178,7 @@ class ColorPickerDialogTest {
         }
         onNodeWithTag("hue").performTouchInput {
             down(Offset(0f, 0f))
-        up()
+            up()
         }
         assertApprox(0f, requireNotNull(hue), "start hue")
     }

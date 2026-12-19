@@ -217,57 +217,57 @@ class EditorPanelsTest {
     @Test
     fun `the toolbar opens new, open, save as and export, and confirms discarding`() =
         runDesktopComposeUiTest(1400, 1200) {
-        val specs = File(temp, ".churchpresenter/churchpresenter-lottiegen/style-specs").apply { mkdirs() }
-        StyleSpecStorage.save(StyleSpec(id = "91", name = "Kept"), File(specs, "kept.json"))
-        StyleSpecStorage.save(StyleSpec(id = "92", name = "Gone"), File(specs, "gone.json"))
-        val state = FakeEditorState()
-        showDark { ProjectToolbarActions(state) }
+            val specs = File(temp, ".churchpresenter/churchpresenter-lottiegen/style-specs").apply { mkdirs() }
+            StyleSpecStorage.save(StyleSpec(id = "91", name = "Kept"), File(specs, "kept.json"))
+            StyleSpecStorage.save(StyleSpec(id = "92", name = "Gone"), File(specs, "gone.json"))
+            val state = FakeEditorState()
+            showDark { ProjectToolbarActions(state) }
 
-        click(Strings.editorNew)
-        click(Strings.editorNewBlank)
-        click(Strings.editorNew)
-        pick(Strings.byKey("editor_new_from_vine"))
-        assertEquals(listOf("new null", "new ${EditorViewModel_VINE}"), state.calls)
+            click(Strings.editorNew)
+            click(Strings.editorNewBlank)
+            click(Strings.editorNew)
+            pick(Strings.byKey("editor_new_from_vine"))
+            assertEquals(listOf("new null", "new ${EditorViewModel_VINE}"), state.calls)
 
-        state.dirty = true
-        waitForIdle()
-        click(Strings.editorNew)
-        assertTrue(hasNode(Strings.editorUnsavedTitle))
-        click(Strings.cancelBtn)
-        click(Strings.editorNew)
-        click(Strings.editorDiscard)
-        assertTrue(hasNode(Strings.editorNewTitle))
-        click(Strings.cancelBtn)
+            state.dirty = true
+            waitForIdle()
+            click(Strings.editorNew)
+            assertTrue(hasNode(Strings.editorUnsavedTitle))
+            click(Strings.cancelBtn)
+            click(Strings.editorNew)
+            click(Strings.editorDiscard)
+            assertTrue(hasNode(Strings.editorNewTitle))
+            click(Strings.cancelBtn)
 
-        click(Strings.editorOpen)
-        click(Strings.editorDiscard)
-        assertTrue(hasNode("kept") && hasNode("gone"))
-        clickDescription(Strings.editorDelete)
-        assertFalse(hasNode("gone"))
-        click("kept")
-        assertEquals("open kept.json", state.calls.last())
+            click(Strings.editorOpen)
+            click(Strings.editorDiscard)
+            assertTrue(hasNode("kept") && hasNode("gone"))
+            clickDescription(Strings.editorDelete)
+            assertFalse(hasNode("gone"))
+            click("kept")
+            assertEquals("open kept.json", state.calls.last())
 
-        click(Strings.editorSave)
-        assertTrue(hasNode(Strings.editorProjectName.uppercase()))
-        typeLast("Draft", "  ")
-        pick(Strings.editorSave)
-        assertEquals(listOf("save", "saveAs Untitled"), state.calls.takeLast(2))
-        click(Strings.editorSaveAs)
-        click(Strings.cancelBtn)
-    }
+            click(Strings.editorSave)
+            assertTrue(hasNode(Strings.editorProjectName.uppercase()))
+            typeLast("Draft", "  ")
+            pick(Strings.editorSave)
+            assertEquals(listOf("save", "saveAs Untitled"), state.calls.takeLast(2))
+            click(Strings.editorSaveAs)
+            click(Strings.cancelBtn)
+        }
 
     @Test
     fun `open says when there are no projects, and a saved project needs no name`() =
         runDesktopComposeUiTest(1400, 1200) {
-        val state = FakeEditorState(saveSucceeds = true)
-        showDark { ProjectToolbarActions(state) }
-        click(Strings.editorOpen)
-        assertTrue(hasNode(Strings.editorNoProjects))
-        click(Strings.cancelBtn)
-        click(Strings.editorSave)
-        assertEquals(listOf("save"), state.calls)
-        assertFalse(hasNode(Strings.editorProjectName.uppercase()))
-    }
+            val state = FakeEditorState(saveSucceeds = true)
+            showDark { ProjectToolbarActions(state) }
+            click(Strings.editorOpen)
+            assertTrue(hasNode(Strings.editorNoProjects))
+            click(Strings.cancelBtn)
+            click(Strings.editorSave)
+            assertEquals(listOf("save"), state.calls)
+            assertFalse(hasNode(Strings.editorProjectName.uppercase()))
+        }
 
     @Test
     fun `exporting to a chosen file reports what to commit, and a cancel stays in the dialog`() =

@@ -111,10 +111,10 @@ class LocalLibraryContentTest {
     @Test
     fun `a search matching nothing shows the empty state`() =
         dialog(downloadedFiles = listOf(File("worship-loop.mp4"))) {
-        onNodeWithText("Filter by file name…").performTextInput("no such file")
+            onNodeWithText("Filter by file name…").performTextInput("no such file")
 
-        onNodeWithText("Nothing downloaded yet — use Search to add photos or videos.").assertExists()
-    }
+            onNodeWithText("Nothing downloaded yet — use Search to add photos or videos.").assertExists()
+        }
 
     @Test
     fun `clicking a downloaded entry selects it and dismisses the dialog`() = dialog(
@@ -129,11 +129,11 @@ class LocalLibraryContentTest {
     @Test
     fun `Cancel dismisses without selecting anything`() =
         dialog(downloadedFiles = listOf(File("worship-loop.mp4"))) { result ->
-        onNodeWithText("Cancel").performClick()
+            onNodeWithText("Cancel").performClick()
 
-        assertNull(result.selected)
-        assertEquals(1, result.dismissed)
-    }
+            assertNull(result.selected)
+            assertEquals(1, result.dismissed)
+        }
 
     @Test
     fun `the photo library title is used for photos`() = dialog(mediaType = StockMediaClient.StockMediaType.PHOTO) {

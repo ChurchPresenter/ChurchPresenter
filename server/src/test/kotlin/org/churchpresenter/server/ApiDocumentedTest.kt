@@ -86,7 +86,7 @@ class ApiDocumentedTest {
             .filter { it.name.startsWith("WS_EVENT_") || it.name.startsWith("WS_CMD_") }
             .map {
                 it.isAccessible = true
-            it.name to it.get(null) as String
+                it.name to it.get(null) as String
             }
         assertTrue(values.size > 20, "the constants were not read: $values")
 

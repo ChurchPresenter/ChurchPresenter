@@ -85,7 +85,7 @@ internal fun OutputProfilePicker(
                     label = stringResource(Res.string.output_profile_dont_use),
                     onClick = {
                         expanded = false
-                    onDontUse()
+                        onDontUse()
                     },
                 )
             }
@@ -93,7 +93,7 @@ internal fun OutputProfilePicker(
                 label = stringResource(Res.string.output_profile_blank),
                 onClick = {
                     expanded = false
-                onPick(BLANK_OUTPUT_PROFILE_ID)
+                    onPick(BLANK_OUTPUT_PROFILE_ID)
                 },
             )
             profiles.forEach { profile ->
@@ -101,7 +101,7 @@ internal fun OutputProfilePicker(
                     label = profile.name.ifBlank { profile.id },
                     onClick = {
                         expanded = false
-                    onPick(profile.id)
+                        onPick(profile.id)
                     },
                 )
             }

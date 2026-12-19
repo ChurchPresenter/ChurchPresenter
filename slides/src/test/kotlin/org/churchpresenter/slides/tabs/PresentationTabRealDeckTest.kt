@@ -99,14 +99,14 @@ class PresentationTabRealDeckTest {
     @Test
     fun `adding a loaded deck to the schedule reports its real file details`() =
         withRealDeck(pages = 4) { vm, reports, file ->
-        presentationButton(PresentationLabel.ADD_TO_SCHEDULE).performClick()
-        waitForIdle()
+            presentationButton(PresentationLabel.ADD_TO_SCHEDULE).performClick()
+            waitForIdle()
 
-        assertEquals(
-            listOf("${file.absolutePath}:${file.nameWithoutExtension}:4:pdf"),
-            reports.scheduled,
-        )
-    }
+            assertEquals(
+                listOf("${file.absolutePath}:${file.nameWithoutExtension}:4:pdf"),
+                reports.scheduled,
+            )
+        }
 
     @Test
     fun `clear removes the loaded deck and reports to the host`() = withRealDeck(pages = 2) { vm, reports, _ ->

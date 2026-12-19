@@ -139,8 +139,8 @@ class SetupSummaryTest {
     fun `the summary reports both folders together`() = runBlocking {
         val bibles = dir("s-bibles").also {
             it.bible("kjv")
-        it.bible("web")
-        it.bible("asv")
+            it.bible("web")
+            it.bible("asv")
         }
         val songs = dir("s-songs")
         File(songs, "Hymnal").mkdirs().also { File(songs, "Hymnal/a.song").writeText("x") }
@@ -162,7 +162,7 @@ class SetupSummaryTest {
         var folder = root
         repeat(6) { level ->
             folder = File(folder, "level$level").apply { mkdirs() }
-        folder.song("song$level")
+            folder.song("song$level")
         }
 
         assertEquals(3, countSongs(root.absolutePath))

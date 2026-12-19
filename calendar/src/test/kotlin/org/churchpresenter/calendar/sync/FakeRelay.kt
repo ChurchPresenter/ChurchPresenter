@@ -13,8 +13,8 @@ class FakeRelay(
 ) : RelayTransport {
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
-    classDiscriminator = "type"
+        encodeDefaults = true
+        classDiscriminator = "type"
     }
 
     var desktopToken: String? = null
@@ -114,7 +114,7 @@ class FakeRelay(
                 }
                 state.tombstones.forEach { t ->
                     rev += 1
-                tombstones[t.id] = t
+                    tombstones[t.id] = t
                 }
                 rev += 1
                 presetsBox = state.presetsBox

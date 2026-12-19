@@ -229,21 +229,21 @@ private fun SignageHeader(
 
 /** What a screen card's controls do, through [controller]; [onPreviewOpen] says which picture is open big. */
 private fun screenActions(controller: SignageController, onPreviewOpen: (String?) -> Unit) = ScreenActions(
-        onPlay = controller::play,
-        onIdentify = { controller.controls.identify(it) },
-        onRename = controller.controls::rename,
-        onRemove = controller::remove,
-        onWipe = controller::wipe,
-        onUpdate = controller.controls::update,
-        onPreviewOpen = onPreviewOpen,
-        onTestWebPages = { controller.controls.testWebPages(it) },
-        onSchedule = controller.plans::setSchedule,
-        onOrientation = controller.plans::setOrientation,
-        onKioskPin = controller.plans::setKioskPin,
-        onGesture = controller.plans::setGesture,
-        onPower = { id, action -> controller.power.run(id, action) },
-        onTv = { id, on -> controller.power.tv(id, on) },
-    )
+    onPlay = controller::play,
+    onIdentify = { controller.controls.identify(it) },
+    onRename = controller.controls::rename,
+    onRemove = controller::remove,
+    onWipe = controller::wipe,
+    onUpdate = controller.controls::update,
+    onPreviewOpen = onPreviewOpen,
+    onTestWebPages = { controller.controls.testWebPages(it) },
+    onSchedule = controller.plans::setSchedule,
+    onOrientation = controller.plans::setOrientation,
+    onKioskPin = controller.plans::setKioskPin,
+    onGesture = controller.plans::setGesture,
+    onPower = { id, action -> controller.power.run(id, action) },
+    onTv = { id, on -> controller.power.tv(id, on) },
+)
 
 /** What the playlist panel and the Add menu do, through [controller]. */
 private fun folderActions(

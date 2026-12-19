@@ -22,13 +22,13 @@ class FontFileIndexTest {
     private fun font(name: String, under: File = dir): File =
         File(under, name).apply {
             parentFile.mkdirs()
-        writeBytes(byteArrayOf(0))
+            writeBytes(byteArrayOf(0))
         }
 
     private fun index(scans: AtomicInteger = AtomicInteger(), dirs: List<File> = listOf(dir)) =
         FontFileIndex({
             scans.incrementAndGet()
-        dirs
+            dirs
         }, maxDepth = 2) { it.nameWithoutExtension.lowercase() }
 
     /**
@@ -84,9 +84,9 @@ class FontFileIndexTest {
         try {
             val answers = (1..LOOKUPS).map {
                 pool.submit<File?> {
-                start.await()
-            index.find("arial")
-            }
+                    start.await()
+                    index.find("arial")
+                }
             }
             start.countDown()
 

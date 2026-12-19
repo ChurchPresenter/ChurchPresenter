@@ -106,10 +106,10 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         MacroFieldLabel(
             stringResource(
-            Res.string.macro_builder_step_header,
-            model.step + 1,
-            stringResource(group.title),
-        ),
+                Res.string.macro_builder_step_header,
+                model.step + 1,
+                stringResource(group.title),
+            ),
         )
         Text(
             stringResource(action.kind?.label ?: Res.string.action_unknown),

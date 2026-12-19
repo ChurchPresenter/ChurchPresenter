@@ -38,10 +38,10 @@ class DictionaryViewModelSearchTest {
         every { anyConstructed<InterlinearRepository>().getVersesInChapter(any(), any()) } returns emptyList()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+            )
         } returns emptySet()
     }
 
@@ -255,10 +255,10 @@ class DictionaryViewModelSearchTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        )
+                43,
+                null,
+                null,
+            )
         } returns setOf("G26", "G5485")
         every { anyConstructed<InterlinearRepository>().getStrongsForBookChapter(43, 3, null) } returns setOf("G26")
         every { anyConstructed<InterlinearRepository>().getStrongsForBookChapter(43, 3, 16) } returns setOf("G26")
@@ -278,10 +278,10 @@ class DictionaryViewModelSearchTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+            )
         } returns emptySet()
         d.filterEntryListByBook(43)
         assertTrue(d.searchResults.isEmpty())
@@ -292,10 +292,10 @@ class DictionaryViewModelSearchTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+            )
         } returns setOf("G26")
         d.filterEntryListByBook(43)
         assertEquals(1, d.searchResults.size)
@@ -327,10 +327,10 @@ class DictionaryViewModelSearchTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        )
+                43,
+                null,
+                null,
+            )
         } returns setOf("G26", "G5485")
         d.onEntrySelected(DictionaryFixture.agape)
 
@@ -344,10 +344,10 @@ class DictionaryViewModelSearchTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        )
+                43,
+                null,
+                null,
+            )
         } returns setOf("G5485")
         d.onEntrySelected(DictionaryFixture.agape)
 
@@ -361,10 +361,10 @@ class DictionaryViewModelSearchTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+            )
         } returns emptySet()
         d.onEntrySelected(DictionaryFixture.agape)
 

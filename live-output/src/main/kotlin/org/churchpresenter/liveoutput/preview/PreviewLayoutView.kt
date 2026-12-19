@@ -225,13 +225,13 @@ private fun AreaControls(
                 Constants.MIDDLE to Res.string.middle,
                 Constants.BOTTOM to Res.string.bottom,
             ).forEach { (place, label) ->
-                    StandardButton(
-                        text = stringResource(label),
-                        onClick = { edits.onRoot(root.updatedAt(path) { it.copy(place = place) }) },
-                        hierarchy = ButtonHierarchy.Tertiary,
-                        enabled = area.place != place,
-                    )
-                }
+                StandardButton(
+                    text = stringResource(label),
+                    onClick = { edits.onRoot(root.updatedAt(path) { it.copy(place = place) }) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    enabled = area.place != place,
+                )
+            }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             StandardButton(

@@ -165,15 +165,15 @@ fun ControlPanel(
         AlertDialog(
             onDismissRequest = {
                 showBatchImport = false
-            batchImportText = ""
+                batchImportText = ""
             },
             title = {
                 Text(
-                Strings.batchImportTitle,
-                fontSize = AppTheme.typography.title.fontSize,
-                fontWeight = FontWeight.Bold,
-                color = Tokens.TitleText,
-            )
+                    Strings.batchImportTitle,
+                    fontSize = AppTheme.typography.title.fontSize,
+                    fontWeight = FontWeight.Bold,
+                    color = Tokens.TitleText,
+                )
             },
             text = {
                 Column {
@@ -205,7 +205,7 @@ fun ControlPanel(
                     Strings.cancelBtn,
                     {
                         showBatchImport = false
-                    batchImportText = ""
+                        batchImportText = ""
                     },
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,

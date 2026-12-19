@@ -373,58 +373,58 @@ class PlanSelection : PlanSelectionState {
     override var selectedAttachmentIds by mutableStateOf<Map<String, Set<String>>>(emptyMap())
         internal set
 
-        override fun toggleScriptureSelected(itemId: String, index: Int) {
-            val current = selectedScriptureIndices[itemId] ?: emptySet()
-            val updated = if (index in current) current - index else current + index
-            selectedScriptureIndices = selectedScriptureIndices + (itemId to updated)
-        }
+    override fun toggleScriptureSelected(itemId: String, index: Int) {
+        val current = selectedScriptureIndices[itemId] ?: emptySet()
+        val updated = if (index in current) current - index else current + index
+        selectedScriptureIndices = selectedScriptureIndices + (itemId to updated)
+    }
 
-        override fun toggleItemSelected(pcoItemId: String) {
-            var newSelected = false
-            planItems = planItems.map {
-                if (it.pco.id == pcoItemId) {
-                    newSelected = !it.selected
-                    it.copy(selected = newSelected)
-                } else {
-                    it
-                }
-            }
-            // The row's own checkbox is the master for its attached files too — checking/unchecking
-            // it should select/deselect all of them, not leave their checkboxes independently stale.
-            attachmentsByItemId[pcoItemId]?.let { files ->
-                selectedAttachmentIds = selectedAttachmentIds +
-                    (pcoItemId to if (newSelected) files.map { file -> file.id }.toSet() else emptySet())
+    override fun toggleItemSelected(pcoItemId: String) {
+        var newSelected = false
+        planItems = planItems.map {
+            if (it.pco.id == pcoItemId) {
+                newSelected = !it.selected
+                it.copy(selected = newSelected)
+            } else {
+                it
             }
         }
-
-        /** True only when every row, detected scripture and attachment checkbox is currently checked. */
-        override val allSelected: Boolean
-            get() = planItems.isNotEmpty() &&
-                planItems.all { it.selected } &&
-                detectedScripturesByItemId.all { (id, verses) -> selectedScriptureIndices[id]?.size == verses.size } &&
-                attachmentsByItemId.all { (id, files) -> selectedAttachmentIds[id]?.size == files.size }
-
-        /** Master checkbox handler — selects or clears every row/scripture/attachment checkbox at once. */
-        override fun setAllSelected(selectAll: Boolean) {
-            planItems = planItems.map { it.copy(selected = selectAll) }
-            selectedScriptureIndices = detectedScripturesByItemId.mapValues { (_, verses) ->
-                if (selectAll) verses.indices.toSet() else emptySet()
-            }
-            selectedAttachmentIds = attachmentsByItemId.mapValues { (_, files) ->
-                if (selectAll) files.map { it.id }.toSet() else emptySet()
-            }
+        // The row's own checkbox is the master for its attached files too — checking/unchecking
+        // it should select/deselect all of them, not leave their checkboxes independently stale.
+        attachmentsByItemId[pcoItemId]?.let { files ->
+            selectedAttachmentIds = selectedAttachmentIds +
+                (pcoItemId to if (newSelected) files.map { file -> file.id }.toSet() else emptySet())
         }
+    }
 
-        /** Marks an item as resolved to a just-created (or matched) local song, for the dialog's list state. */
-        override fun markItemResolved(pcoItemId: String, songId: String) {
-            planItems = planItems.map { if (it.pco.id == pcoItemId) it.copy(matchedSongId = songId) else it }
-        }
+    /** True only when every row, detected scripture and attachment checkbox is currently checked. */
+    override val allSelected: Boolean
+        get() = planItems.isNotEmpty() &&
+            planItems.all { it.selected } &&
+            detectedScripturesByItemId.all { (id, verses) -> selectedScriptureIndices[id]?.size == verses.size } &&
+            attachmentsByItemId.all { (id, files) -> selectedAttachmentIds[id]?.size == files.size }
 
-        override fun toggleAttachmentSelected(itemId: String, attachmentId: String) {
-            val current = selectedAttachmentIds[itemId] ?: emptySet()
-            val updated = if (attachmentId in current) current - attachmentId else current + attachmentId
-            selectedAttachmentIds = selectedAttachmentIds + (itemId to updated)
+    /** Master checkbox handler — selects or clears every row/scripture/attachment checkbox at once. */
+    override fun setAllSelected(selectAll: Boolean) {
+        planItems = planItems.map { it.copy(selected = selectAll) }
+        selectedScriptureIndices = detectedScripturesByItemId.mapValues { (_, verses) ->
+            if (selectAll) verses.indices.toSet() else emptySet()
         }
+        selectedAttachmentIds = attachmentsByItemId.mapValues { (_, files) ->
+            if (selectAll) files.map { it.id }.toSet() else emptySet()
+        }
+    }
+
+    /** Marks an item as resolved to a just-created (or matched) local song, for the dialog's list state. */
+    override fun markItemResolved(pcoItemId: String, songId: String) {
+        planItems = planItems.map { if (it.pco.id == pcoItemId) it.copy(matchedSongId = songId) else it }
+    }
+
+    override fun toggleAttachmentSelected(itemId: String, attachmentId: String) {
+        val current = selectedAttachmentIds[itemId] ?: emptySet()
+        val updated = if (attachmentId in current) current - attachmentId else current + attachmentId
+        selectedAttachmentIds = selectedAttachmentIds + (itemId to updated)
+    }
 }
 
 private fun loadSongCatalog(): List<SongItem> {

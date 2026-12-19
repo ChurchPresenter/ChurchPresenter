@@ -29,33 +29,33 @@ internal suspend fun handleAtemStillUpload(
     server: CompanionServer,
     scope: CoroutineScope,
 ) {
-                if (!call.allowedTo(server, DevicePermission.CONTROL_OUTPUT)) return
-                val name = call.parameters["name"].orEmpty()
-                val file = namedLowerThirdOrRespond(call, server, name) ?: return
-                val atem = configuredAtemOrRespond(call, server) ?: return
-                val slotParam = call.request.queryParameters["slot"]?.toIntOrNull()
-                val slot = if (slotParam != null) slotParam - 1 else atem.defaultStillSlot
-                // Optional key-on after upload: present key>0 ⇒ key it; absent/0 ⇒ upload only
-                val key = atemKeyTarget(call, server, atem)
-                if (key.on) {
-                    server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
-                    call.respond(HttpStatusCode.BadRequest, """{"error":${server.atem.jsonStr(it)}}""")
-                    return
-                }
-                }
-                // Tracked, not dropped: the transfer outlives this response, so something has to
-                // be able to stop it -- see AtemBridge.cancelUpload.
-                server.atem.trackUpload(scope.launch { uploadStillFrame(file, atem, slot, key, name) })
-                val keyInfo = when {
-                    !key.on -> ""
-                    key.useDsk -> ""","dsk":${key.keyer + 1}"""
-                    else -> ""","me":${key.mixEffect + 1},"key":${key.keyer + 1}"""
-                }
-                call.respondText(
-                    """{"status":"uploading","type":"still","name":${server.atem.jsonStr(name)},"slot":${slot + 1}""" +
-                        """$keyInfo}""",
-                    ContentType.Application.Json,
-                )
+    if (!call.allowedTo(server, DevicePermission.CONTROL_OUTPUT)) return
+    val name = call.parameters["name"].orEmpty()
+    val file = namedLowerThirdOrRespond(call, server, name) ?: return
+    val atem = configuredAtemOrRespond(call, server) ?: return
+    val slotParam = call.request.queryParameters["slot"]?.toIntOrNull()
+    val slot = if (slotParam != null) slotParam - 1 else atem.defaultStillSlot
+    // Optional key-on after upload: present key>0 ⇒ key it; absent/0 ⇒ upload only
+    val key = atemKeyTarget(call, server, atem)
+    if (key.on) {
+        server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
+            call.respond(HttpStatusCode.BadRequest, """{"error":${server.atem.jsonStr(it)}}""")
+            return
+        }
+    }
+    // Tracked, not dropped: the transfer outlives this response, so something has to
+    // be able to stop it -- see AtemBridge.cancelUpload.
+    server.atem.trackUpload(scope.launch { uploadStillFrame(file, atem, slot, key, name) })
+    val keyInfo = when {
+        !key.on -> ""
+        key.useDsk -> ""","dsk":${key.keyer + 1}"""
+        else -> ""","me":${key.mixEffect + 1},"key":${key.keyer + 1}"""
+    }
+    call.respondText(
+        """{"status":"uploading","type":"still","name":${server.atem.jsonStr(name)},"slot":${slot + 1}""" +
+            """$keyInfo}""",
+        ContentType.Application.Json,
+    )
 }
 
 /** Renders the named lower third to a single ATEM still and uploads it into [slot]. */

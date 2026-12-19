@@ -149,54 +149,54 @@ abstract class MainDesktopComposeHarness {
             // The bindings, as MainWindow provides them from the settings.
             val shortcuts = ShortcutMap.from(appSettings.keyboardShortcutSettings)
             CompositionLocalProvider(LocalShortcuts provides shortcuts, LocalMediaViewModel provides media) {
-            MaterialTheme {
-                MainDesktop(
-                    appSettings = appSettings,
-                    onQuickBackgroundPicked = { wiring.quickPicked += it },
-                    onSettingsChange = { wiring.settingsChanges += it },
-                    onRequestDeveloperMenuUnlock = { wiring.developerUnlocks++ },
-                    presenterManager = presenterManager,
-                    companionSatelliteViewModel = CompanionSatelliteViewModel(),
-                    // A test run is a dev build, so the dev mode only features are on unless a test turns them off.
-                    live = LiveOutputCallbacks(
-                        presenting = {},
-                        onVerseSelected = {},
-                        onSongItemSelected = {},
-                        onRunMacro = { wiring.macrosRun += it },
-                        onAdvancePastEnd = { wiring.advancePastEnds += it },
-                        devMode = devMode,
-                    ),
-                    publish = MainDesktopPublishers(
-                        onScheduleActionsReady = { actions = it },
-                        onSongsLoaded = { wiring.songsLoaded += it.size },
-                        onScenesChanged = { wiring.scenesChanged += it.size },
-                        onScheduleChanged = { wiring.scheduleChanged += it.size },
-                        onScheduleViewChanged = { wiring.scheduleViews += it },
-                        onPicturesLoaded = { id, _, _, _ -> wiring.picturesLoaded += id },
-                        onPresentationSlidesLoaded = { id, _, _, _, _, _ -> wiring.slidesLoaded += id },
-                        onTabChange = { wiring.tabChanges += it },
-                    ),
-                    flows = RemoteControlFlows(
-                        selectPictureImageFlow = flows.selectPicture,
-                        selectSlideFlow = flows.selectSlide,
-                        nextPictureFlow = flows.nextPicture,
-                        previousPictureFlow = flows.previousPicture,
-                        nextSlideFlow = flows.nextSlide,
-                        previousSlideFlow = flows.previousSlide,
-                        remotePresentationPlayPauseFlow = flows.playPause,
-                        remotePresentationLoopToggleFlow = flows.loopToggle,
-                        remotePresentationGotoFlow = flows.goto,
-                        selectBibleVerseFlow = flows.selectBibleVerse,
-                        remoteSelectSongFlow = flows.remoteSelectSong,
-                        remoteSelectPictureFlow = flows.remoteSelectPicture,
-                        remoteSelectPresentationFlow = flows.remoteSelectPresentation,
-                        uploadPresentationFlow = flows.uploadPresentation,
-                        selectTabFlow = flows.selectTab,
-                        showReferenceFlow = flows.showReference,
-                        slideCommandFlow = flows.slideCommand,
-                    ),
-                )
-            }
+                MaterialTheme {
+                    MainDesktop(
+                        appSettings = appSettings,
+                        onQuickBackgroundPicked = { wiring.quickPicked += it },
+                        onSettingsChange = { wiring.settingsChanges += it },
+                        onRequestDeveloperMenuUnlock = { wiring.developerUnlocks++ },
+                        presenterManager = presenterManager,
+                        companionSatelliteViewModel = CompanionSatelliteViewModel(),
+                        // A test run is a dev build, so the dev mode only features are on unless a test turns them off.
+                        live = LiveOutputCallbacks(
+                            presenting = {},
+                            onVerseSelected = {},
+                            onSongItemSelected = {},
+                            onRunMacro = { wiring.macrosRun += it },
+                            onAdvancePastEnd = { wiring.advancePastEnds += it },
+                            devMode = devMode,
+                        ),
+                        publish = MainDesktopPublishers(
+                            onScheduleActionsReady = { actions = it },
+                            onSongsLoaded = { wiring.songsLoaded += it.size },
+                            onScenesChanged = { wiring.scenesChanged += it.size },
+                            onScheduleChanged = { wiring.scheduleChanged += it.size },
+                            onScheduleViewChanged = { wiring.scheduleViews += it },
+                            onPicturesLoaded = { id, _, _, _ -> wiring.picturesLoaded += id },
+                            onPresentationSlidesLoaded = { id, _, _, _, _, _ -> wiring.slidesLoaded += id },
+                            onTabChange = { wiring.tabChanges += it },
+                        ),
+                        flows = RemoteControlFlows(
+                            selectPictureImageFlow = flows.selectPicture,
+                            selectSlideFlow = flows.selectSlide,
+                            nextPictureFlow = flows.nextPicture,
+                            previousPictureFlow = flows.previousPicture,
+                            nextSlideFlow = flows.nextSlide,
+                            previousSlideFlow = flows.previousSlide,
+                            remotePresentationPlayPauseFlow = flows.playPause,
+                            remotePresentationLoopToggleFlow = flows.loopToggle,
+                            remotePresentationGotoFlow = flows.goto,
+                            selectBibleVerseFlow = flows.selectBibleVerse,
+                            remoteSelectSongFlow = flows.remoteSelectSong,
+                            remoteSelectPictureFlow = flows.remoteSelectPicture,
+                            remoteSelectPresentationFlow = flows.remoteSelectPresentation,
+                            uploadPresentationFlow = flows.uploadPresentation,
+                            selectTabFlow = flows.selectTab,
+                            showReferenceFlow = flows.showReference,
+                            slideCommandFlow = flows.slideCommand,
+                        ),
+                    )
+                }
             }
         }
         waitForIdle()

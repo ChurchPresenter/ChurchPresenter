@@ -157,7 +157,7 @@ object TrainingDataLogger {
                                     n.startsWith(FLAG_PREFIX) || n.startsWith(LiveHistoryLogger.PREFIX)
                                 )
                         ) || n == ENGINE_ERRORS_FILE || n.endsWith(".db") || n.endsWith(".db.tmp")
-                )
+                    )
                 if (dated && file.lastModified() < cutoff) file.delete()
             }
         }

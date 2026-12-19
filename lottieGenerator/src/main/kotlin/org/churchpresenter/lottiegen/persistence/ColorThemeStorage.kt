@@ -11,7 +11,7 @@ object ColorThemeStorage {
 
     private val json = Json {
         prettyPrint = true
-    ignoreUnknownKeys = true
+        ignoreUnknownKeys = true
     }
 
     private fun themesFile(): File {

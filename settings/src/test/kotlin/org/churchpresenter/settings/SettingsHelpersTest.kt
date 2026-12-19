@@ -270,19 +270,19 @@ class BibleSettingsSwapTest {
         .migrateTranslations()
         .updateTranslation(0) {
             it.copy(
-            textColor = "#111111",
-            textFontSize = 40,
-            textFontType = "Georgia",
-            textBold = true,
-        )
+                textColor = "#111111",
+                textFontSize = 40,
+                textFontType = "Georgia",
+                textBold = true,
+            )
         }
         .updateTranslation(1) {
             it.copy(
-            textColor = "#222222",
-            textFontSize = 80,
-            textFontType = "Arial",
-            textBold = false,
-        )
+                textColor = "#222222",
+                textFontSize = 80,
+                textFontType = "Arial",
+                textBold = false,
+            )
         }
 
     @Test

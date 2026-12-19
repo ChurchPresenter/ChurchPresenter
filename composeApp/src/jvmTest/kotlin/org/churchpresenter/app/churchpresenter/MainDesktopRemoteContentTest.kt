@@ -20,10 +20,10 @@ class MainDesktopRemoteContentTest {
     fun `an open deck with slides is published`() {
         assertTrue(
             shouldPublishPresentation(
-            remoteControlEnabled = true,
-            hasSelectedPresentation = true,
-            slideCount = 12,
-        ),
+                remoteControlEnabled = true,
+                hasSelectedPresentation = true,
+                slideCount = 12,
+            ),
         )
     }
 
@@ -31,10 +31,10 @@ class MainDesktopRemoteContentTest {
     fun `nothing is published while remote control is off`() {
         assertFalse(
             shouldPublishPresentation(
-            remoteControlEnabled = false,
-            hasSelectedPresentation = true,
-            slideCount = 12,
-        ),
+                remoteControlEnabled = false,
+                hasSelectedPresentation = true,
+                slideCount = 12,
+            ),
         )
     }
 
@@ -42,10 +42,10 @@ class MainDesktopRemoteContentTest {
     fun `nothing is published when no deck is open`() {
         assertFalse(
             shouldPublishPresentation(
-            remoteControlEnabled = true,
-            hasSelectedPresentation = false,
-            slideCount = 12,
-        ),
+                remoteControlEnabled = true,
+                hasSelectedPresentation = false,
+                slideCount = 12,
+            ),
         )
     }
 
@@ -54,10 +54,10 @@ class MainDesktopRemoteContentTest {
         // A phone handed an empty slide list has nothing it could navigate.
         assertFalse(
             shouldPublishPresentation(
-            remoteControlEnabled = true,
-            hasSelectedPresentation = true,
-            slideCount = 0,
-        ),
+                remoteControlEnabled = true,
+                hasSelectedPresentation = true,
+                slideCount = 0,
+            ),
         )
     }
 

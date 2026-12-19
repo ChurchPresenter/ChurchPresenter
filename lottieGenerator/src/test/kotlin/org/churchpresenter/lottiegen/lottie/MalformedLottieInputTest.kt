@@ -24,29 +24,29 @@ class MalformedLottieInputTest {
         put(
             "t",
             buildJsonObject {
-            put(
-                "d",
-                buildJsonObject {
                 put(
-                    "k",
-                    buildJsonArray {
-                    add(
-                        buildJsonObject {
+                    "d",
+                    buildJsonObject {
                         put(
-                            "s",
-                            buildJsonObject {
-                            fName?.let { put("f", it) }
-                            text?.let { put("t", it) }
-                        },
+                            "k",
+                            buildJsonArray {
+                                add(
+                                    buildJsonObject {
+                                        put(
+                                            "s",
+                                            buildJsonObject {
+                                                fName?.let { put("f", it) }
+                                                text?.let { put("t", it) }
+                                            },
+                                        )
+                                    },
+                                )
+                                add(JsonPrimitive("not a keyframe"))
+                            },
                         )
                     },
-                    )
-                    add(JsonPrimitive("not a keyframe"))
-                },
                 )
             },
-            )
-        },
         )
     }
 
@@ -67,7 +67,7 @@ class MalformedLottieInputTest {
             buildJsonObject { put("ty", "5") },
             buildJsonObject {
                 put("ty", "5")
-            put("t", buildJsonObject { put("d", JsonPrimitive(1)) })
+                put("t", buildJsonObject { put("d", JsonPrimitive(1)) })
             },
         )
         val chars = assertNotNull(GlyphExtractor.buildCharsArray(layers, listOf(font("Sans", "Verdana"))))
@@ -80,7 +80,7 @@ class MalformedLottieInputTest {
         assertNull(
             GlyphExtractor.buildCharsArray(
                 listOf(textLayer("Other", "x")),
-            listOf(font("Sans", "Verdana", "Bold")),
+                listOf(font("Sans", "Verdana", "Bold")),
             ),
         )
     }
@@ -92,10 +92,10 @@ class MalformedLottieInputTest {
             put(
                 "assets",
                 buildJsonArray {
-                add(buildJsonObject { put("layers", JsonArray(listOf(textLayer("Sans", "inner")))) })
-                add(buildJsonObject { put("id", "image") })
-                add(JsonPrimitive("junk"))
-            },
+                    add(buildJsonObject { put("layers", JsonArray(listOf(textLayer("Sans", "inner")))) })
+                    add(buildJsonObject { put("id", "image") })
+                    add(JsonPrimitive("junk"))
+                },
             )
         }
         assertEquals(listOf("top", "inner"), LottieTextShaping.staticTexts(lottie))

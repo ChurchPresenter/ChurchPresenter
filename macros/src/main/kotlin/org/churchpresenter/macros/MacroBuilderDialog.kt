@@ -192,27 +192,27 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
             text = stringResource(Res.string.macro_builder_import),
             hierarchy = ButtonHierarchy.Secondary,
             onClick = {
-            scope.launch {
-                val file = fileChooser.chooseSingle(null, listOf(filter), title, false)
-                    ?: return@launch
-                val read = withContext(Dispatchers.IO) { runCatching { file.readText() }.getOrNull() }
-                val macros = read?.let(::macrosFromJson)
-                importFailed = macros == null
-                macros?.let(model::import)
-            }
-        },
+                scope.launch {
+                    val file = fileChooser.chooseSingle(null, listOf(filter), title, false)
+                        ?: return@launch
+                    val read = withContext(Dispatchers.IO) { runCatching { file.readText() }.getOrNull() }
+                    val macros = read?.let(::macrosFromJson)
+                    importFailed = macros == null
+                    macros?.let(model::import)
+                }
+            },
         )
         StandardButton(
             text = stringResource(Res.string.macro_builder_export),
             hierarchy = ButtonHierarchy.Secondary,
             onClick = {
-            scope.launch {
-                val file = fileChooser.save(null, "macros.$MACRO_EXTENSION", listOf(filter), title)
-                    ?: return@launch
-                val text = macrosToJson(model.saved())
-                withContext(Dispatchers.IO) { runCatching { file.writeText(text) } }
-            }
-        },
+                scope.launch {
+                    val file = fileChooser.save(null, "macros.$MACRO_EXTENSION", listOf(filter), title)
+                        ?: return@launch
+                    val text = macrosToJson(model.saved())
+                    withContext(Dispatchers.IO) { runCatching { file.writeText(text) } }
+                }
+            },
         )
     }
 }

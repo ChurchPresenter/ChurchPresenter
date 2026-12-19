@@ -158,11 +158,11 @@ internal class LottieOutputFrames(
             emptyMap()
         } else {
             holds.keys
-            .mapNotNull(::variantFor)
-            .associateBy { IntSize(it.width, it.height) }
-            .entries.sortedByDescending { it.key.width.toLong() * it.key.height }
-            .take(MAX_OUTPUT_VARIANTS)
-            .associate { it.key to it.value }
+                .mapNotNull(::variantFor)
+                .associateBy { IntSize(it.width, it.height) }
+                .entries.sortedByDescending { it.key.width.toLong() * it.key.height }
+                .take(MAX_OUTPUT_VARIANTS)
+                .associate { it.key to it.value }
         }
         (entries.keys - needed.keys).forEach(::closeEntry)
         if (content == null) return

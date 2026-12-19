@@ -95,90 +95,90 @@ fun PresenterOutputContent(
     val displayedDictionaryEntry by presenterManager.displayedDictionaryEntry
     val presenterNotes by presenterManager.presenterNotes
 
-        val primaryRole = screenAssignment.primaryOutputRole
-        val showBg = showsOutputBackground(profile)
-        CompositionLocalProvider(LocalMediaViewModel provides mediaViewModel) {
-            if (profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR) {
-                LaunchedEffect(Unit) { UsageEvents.recordOncePerRun(UsageEvent.STAGE_MONITOR) }
-                // Stage monitor: dedicated presenter-confidence layout
-                StageMonitorScreen(
-                    sm = outputSettings.stageMonitorSettings,
-                    slideContent = slideContent,
-                    showChords = profile.showChords,
-                    announcementActive = effectiveMode == Presenting.ANNOUNCEMENTS ||
-                        presenterManager.isLive(Presenting.ANNOUNCEMENTS),
-                    currentLyricSection = displayedLyricSection,
-                    allLyricSections = songPosition.allSections,
-                    songDisplaySectionIndex = songPosition.sectionIndex,
-                    displayedVerses = displayedVerses,
-                    nextVerses = nextVerses,
-                    announcementText = displayedAnnouncementText,
-                    displayedImagePath = displayedImagePath,
-                    displayedSlide = displayedSlide,
-                    presenterNotes = presenterNotes,
-                    activeScene = activeScene,
-                    displayedQuestion = displayedQuestion,
-                    qaSettings = outputSettings.qaSettings,
-                    displayedDictionaryEntry = displayedDictionaryEntry,
-                    dictionarySettings = outputSettings.dictionarySettings,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            } else {
-                PresenterScreen(
-                    modifier = Modifier.fillMaxSize(),
-                    appSettings = outputSettings,
-                    outputRole = primaryRole,
-                    isLowerThird = profile.isLowerThird,
-                    showBackground = showBg,
+    val primaryRole = screenAssignment.primaryOutputRole
+    val showBg = showsOutputBackground(profile)
+    CompositionLocalProvider(LocalMediaViewModel provides mediaViewModel) {
+        if (profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR) {
+            LaunchedEffect(Unit) { UsageEvents.recordOncePerRun(UsageEvent.STAGE_MONITOR) }
+            // Stage monitor: dedicated presenter-confidence layout
+            StageMonitorScreen(
+                sm = outputSettings.stageMonitorSettings,
+                slideContent = slideContent,
+                showChords = profile.showChords,
+                announcementActive = effectiveMode == Presenting.ANNOUNCEMENTS ||
+                    presenterManager.isLive(Presenting.ANNOUNCEMENTS),
+                currentLyricSection = displayedLyricSection,
+                allLyricSections = songPosition.allSections,
+                songDisplaySectionIndex = songPosition.sectionIndex,
+                displayedVerses = displayedVerses,
+                nextVerses = nextVerses,
+                announcementText = displayedAnnouncementText,
+                displayedImagePath = displayedImagePath,
+                displayedSlide = displayedSlide,
+                presenterNotes = presenterNotes,
+                activeScene = activeScene,
+                displayedQuestion = displayedQuestion,
+                qaSettings = outputSettings.qaSettings,
+                displayedDictionaryEntry = displayedDictionaryEntry,
+                dictionarySettings = outputSettings.dictionarySettings,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            PresenterScreen(
+                modifier = Modifier.fillMaxSize(),
+                appSettings = outputSettings,
+                outputRole = primaryRole,
+                isLowerThird = profile.isLowerThird,
+                showBackground = showBg,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .onPreviewKeyEvent { keyEvent ->
+                            if (keyEvent.type == KeyEventType.KeyDown && keyEvent.key == Key.Escape) {
+                                mediaViewModel.pause()
+                                presenterManager.requestClearDisplay()
+                                true
+                            } else { false }
+                        },
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .onPreviewKeyEvent { keyEvent ->
-                                if (keyEvent.type == KeyEventType.KeyDown && keyEvent.key == Key.Escape) {
-                                    mediaViewModel.pause()
-                                    presenterManager.requestClearDisplay()
-                                    true
-                                } else { false }
-                            },
-                    ) {
-                        var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
-                        val screenCrossfadeActive = isScreenCrossfadeActive(
+                    var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
+                    val screenCrossfadeActive = isScreenCrossfadeActive(
                         outputSettings.bibleSettings,
-                            outputSettings.songSettings,
-                            effectiveMode,
-                            prevEffectiveMode,
+                        outputSettings.songSettings,
+                        effectiveMode,
+                        prevEffectiveMode,
                     )
-                        if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
-                        val modeContent: @Composable (Presenting) -> Unit = { mode ->
-                            PresenterModeContent(
-                                mode = mode,
-                                profile = profile,
-                                presenterManager = presenterManager,
-                                appSettings = outputSettings,
-                                mediaViewModel = mediaViewModel,
-                                sttManager = sttManager,
-                                serverUrl = serverUrl,
-                                qaDisplayUrl = qaDisplayUrl,
-                                lottieComposition = lottieComposition,
-                                clearAnnouncementOnFinish = clearAnnouncementOnFinish,
-                                outputRole = primaryRole,
-                                showBg = showBg,
-                            )
-                        }
-                        Crossfade(
-                            targetState = effectiveMode,
-                            animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
-                        ) { mode -> modeContent(mode) }
-                        OverlayModes(presenterManager, profile, effectiveMode, modeContent)
-
-                        ReleaseLiveBrowserOffWebsite(presenterManager, slideContent)
-
-                        if (screenNumber != null && identifyingScreen) IdentifyScreenOverlay(screenNumber)
+                    if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
+                    val modeContent: @Composable (Presenting) -> Unit = { mode ->
+                        PresenterModeContent(
+                            mode = mode,
+                            profile = profile,
+                            presenterManager = presenterManager,
+                            appSettings = outputSettings,
+                            mediaViewModel = mediaViewModel,
+                            sttManager = sttManager,
+                            serverUrl = serverUrl,
+                            qaDisplayUrl = qaDisplayUrl,
+                            lottieComposition = lottieComposition,
+                            clearAnnouncementOnFinish = clearAnnouncementOnFinish,
+                            outputRole = primaryRole,
+                            showBg = showBg,
+                        )
                     }
+                    Crossfade(
+                        targetState = effectiveMode,
+                        animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
+                    ) { mode -> modeContent(mode) }
+                    OverlayModes(presenterManager, profile, effectiveMode, modeContent)
+
+                    ReleaseLiveBrowserOffWebsite(presenterManager, slideContent)
+
+                    if (screenNumber != null && identifyingScreen) IdentifyScreenOverlay(screenNumber)
                 }
             }
         }
+    }
 }
 
 /** Drops the live browser reference once the slide is no longer a web page. */

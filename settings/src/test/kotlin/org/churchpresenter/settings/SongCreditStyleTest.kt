@@ -16,7 +16,7 @@ class SongCreditStyleTest {
 
     private val json = Json {
         encodeDefaults = true
-    ignoreUnknownKeys = true
+        ignoreUnknownKeys = true
     }
 
     @Test

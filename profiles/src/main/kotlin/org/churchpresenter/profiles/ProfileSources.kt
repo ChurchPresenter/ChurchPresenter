@@ -90,7 +90,7 @@ internal fun <T> swapped(list: List<T>, from: Int, to: Int): List<T> {
     if (from !in list.indices || to !in list.indices) return list
     return list.toMutableList().also {
         it[from] = list[to]
-    it[to] = list[from]
+        it[to] = list[from]
     }
 }
 

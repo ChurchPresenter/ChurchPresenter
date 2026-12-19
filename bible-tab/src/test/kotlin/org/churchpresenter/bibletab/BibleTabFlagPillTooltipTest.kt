@@ -67,7 +67,7 @@ class BibleTabFlagPillTooltipTest {
      */
     private fun connectedStt() = STTManager().also {
         managers.add(it)
-    it.applyConnected()
+        it.applyConnected()
     }
 
     private fun engine(helpDev: Boolean = true) =

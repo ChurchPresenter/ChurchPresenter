@@ -132,19 +132,19 @@ internal fun SongElementOptions(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         LabeledControl(stringResource(Res.string.song_chunk)) {
-        SegmentedButton(
-            items = listOf(
-                SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_VERSE, stringResource(Res.string.song_chunk_verse)),
-                SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_LINE, stringResource(Res.string.song_chunk_line)),
-            ),
-            selectedValue = song.chunkFor(element, target),
-            onValueChange = { mode ->
-                onSettingsChange { s -> s.copy(songSettings = s.songSettings.withChunk(element, target, mode)) }
-            },
-            buttonWidth = SCOPE_BUTTON_WIDTH,
-            buttonHeight = 30.dp,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-        )
+            SegmentedButton(
+                items = listOf(
+                    SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_VERSE, stringResource(Res.string.song_chunk_verse)),
+                    SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_LINE, stringResource(Res.string.song_chunk_line)),
+                ),
+                selectedValue = song.chunkFor(element, target),
+                onValueChange = { mode ->
+                    onSettingsChange { s -> s.copy(songSettings = s.songSettings.withChunk(element, target, mode)) }
+                },
+                buttonWidth = SCOPE_BUTTON_WIDTH,
+                buttonHeight = 30.dp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+            )
         }
         LabeledControl(stringResource(Res.string.song_language_scope)) {
             SongLanguageScopeButtons(settings, onSettingsChange, target, outputMode, onOutputModeChange)
@@ -168,45 +168,45 @@ private fun SongTitleSlideOptions(
     onOutputModeChange: ((String) -> Unit)? = null,
 ) {
     val song = settings.songSettings
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        LabeledCheckbox(
+            checked = song.shownOnTitleSlide(element) == true,
+            onCheckedChange = { on ->
+                onSettingsChange { s -> s.copy(songSettings = s.songSettings.withShownOnTitleSlide(element, on)) }
+            },
+            label = stringResource(Res.string.song_show_on_title_slide),
+            modifier = Modifier.testTag("song_show_on_title_slide"),
+        )
+        // The number only: on the title's row ahead of it, or on a row of its own above.
+        if (element == SongStyleElement.TITLE_SLIDE_NUMBER) {
+            val cornered = song.layoutExtras.titleSlideNumber.cornerFor(target.isLowerThird) != Constants.NONE
             LabeledCheckbox(
-                checked = song.shownOnTitleSlide(element) == true,
+                checked = song.titleSlideNumberBeforeTitle,
                 onCheckedChange = { on ->
-                    onSettingsChange { s -> s.copy(songSettings = s.songSettings.withShownOnTitleSlide(element, on)) }
+                    onSettingsChange { s ->
+                        s.copy(songSettings = s.songSettings.copy(titleSlideNumberBeforeTitle = on))
+                    }
                 },
-                label = stringResource(Res.string.song_show_on_title_slide),
-                modifier = Modifier.testTag("song_show_on_title_slide"),
+                // Nothing to lead when the number is not in the flow at all.
+                enabled = song.titleSlideShowSongNumber && !cornered,
+                label = stringResource(Res.string.show_song_number_before_title),
+                modifier = Modifier.testTag("song_titleSlideNumberBeforeTitle"),
             )
-            // The number only: on the title's row ahead of it, or on a row of its own above.
-            if (element == SongStyleElement.TITLE_SLIDE_NUMBER) {
-                val cornered = song.layoutExtras.titleSlideNumber.cornerFor(target.isLowerThird) != Constants.NONE
-                LabeledCheckbox(
-                    checked = song.titleSlideNumberBeforeTitle,
-                    onCheckedChange = { on ->
-                        onSettingsChange { s ->
-                            s.copy(songSettings = s.songSettings.copy(titleSlideNumberBeforeTitle = on))
-                        }
-                    },
-                    // Nothing to lead when the number is not in the flow at all.
-                    enabled = song.titleSlideShowSongNumber && !cornered,
-                    label = stringResource(Res.string.show_song_number_before_title),
-                    modifier = Modifier.testTag("song_titleSlideNumberBeforeTitle"),
-                )
-            }
-            // The title only: the output's language, the same setting the lyric slides read,
-            // decides which of the song's titles the slide opens with -- both, or one of them.
-            // Nothing else on the slide has a translation.
-            if (element == SongStyleElement.TITLE) {
-                LabeledControl(stringResource(Res.string.song_language_scope)) {
-                    SongLanguageScopeButtons(settings, onSettingsChange, target, outputMode, onOutputModeChange)
-                }
+        }
+        // The title only: the output's language, the same setting the lyric slides read,
+        // decides which of the song's titles the slide opens with -- both, or one of them.
+        // Nothing else on the slide has a translation.
+        if (element == SongStyleElement.TITLE) {
+            LabeledControl(stringResource(Res.string.song_language_scope)) {
+                SongLanguageScopeButtons(settings, onSettingsChange, target, outputMode, onOutputModeChange)
             }
         }
+    }
     // Where the title slide's number goes, which is the whole point of separating it from the lyric
     // slides' one: the same corner-and-nudge pair those have, over this slide's own fields.
     if (element == SongStyleElement.TITLE_SLIDE_NUMBER) {
@@ -321,23 +321,23 @@ private fun SongAppearanceRow(
                 if (element == SongStyleElement.NUMBER) Res.string.show_number else Res.string.show_title,
             ),
         ) {
-        SegmentedButton(
-            items = listOf(
-                SegmentedButtonItem(Constants.NONE, stringResource(Res.string.none)),
-                SegmentedButtonItem(Constants.FIRST_PAGE, stringResource(Res.string.first_page)),
-                SegmentedButtonItem(Constants.EVERY_PAGE, stringResource(Res.string.every_page)),
-            ),
-            selectedValue = show,
-            onValueChange = { value ->
-                onSettingsChange { s ->
-                    s.copy(songSettings = s.songSettings.withShow(element, target, value))
-                }
-            },
-            buttonWidth = SCOPE_BUTTON_WIDTH,
-            buttonHeight = 30.dp,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            modifier = Modifier.testTag("song_show_${element.name.lowercase()}"),
-        )
+            SegmentedButton(
+                items = listOf(
+                    SegmentedButtonItem(Constants.NONE, stringResource(Res.string.none)),
+                    SegmentedButtonItem(Constants.FIRST_PAGE, stringResource(Res.string.first_page)),
+                    SegmentedButtonItem(Constants.EVERY_PAGE, stringResource(Res.string.every_page)),
+                ),
+                selectedValue = show,
+                onValueChange = { value ->
+                    onSettingsChange { s ->
+                        s.copy(songSettings = s.songSettings.withShow(element, target, value))
+                    }
+                },
+                buttonWidth = SCOPE_BUTTON_WIDTH,
+                buttonHeight = 30.dp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                modifier = Modifier.testTag("song_show_${element.name.lowercase()}"),
+            )
         }
         // The number only. A corner takes it out of the row it shares with the title, so there is
         // no such choice to offer for the title itself.

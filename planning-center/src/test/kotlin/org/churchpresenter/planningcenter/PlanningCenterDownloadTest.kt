@@ -92,8 +92,8 @@ class PlanningCenterDownloadTest {
                 val code = runCatching {
                     (
                         java.net.URI("http://127.0.0.1:$port/attachment.pdf").toURL().openConnection()
-                        as java.net.HttpURLConnection
-                    ).run {
+                            as java.net.HttpURLConnection
+                        ).run {
                         connectTimeout = 200
                         readTimeout = 200
                         requestMethod = "GET"

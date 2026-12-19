@@ -43,7 +43,7 @@ class TextStyleToggleButtonTest {
                     fontWeight = FontWeight.Bold,
                     onClick = {
                         clicks++
-                    bold = !bold
+                        bold = !bold
                     },
                 )
             }

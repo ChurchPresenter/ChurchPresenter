@@ -32,9 +32,9 @@ class GuardActionTest {
         assertEquals(
             self,
             appToWatch(state()) {
-            asked += it
-        self
-        },
+                asked += it
+                self
+            },
         )
         assertEquals(listOf(10L), asked)
         assertEquals(null, appToWatch(GuardState.inMemory()) { self }, "no app of this build wrote it")

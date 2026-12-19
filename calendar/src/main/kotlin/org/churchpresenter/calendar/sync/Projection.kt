@@ -66,7 +66,7 @@ object Projection {
 
     private val catalogJson = Json {
         encodeDefaults = true
-    explicitNulls = false
+        explicitNulls = false
     }
 
     /** `catalog:<songbook>` for the first part, `catalog:<songbook>:<part>` after. */

@@ -306,7 +306,7 @@ class SyncFollowerTest {
         const val TOKEN = "desk-token"
         val RELAY_JSON = Json {
             encodeDefaults = true
-        classDiscriminator = "type"
+            classDiscriminator = "type"
         }
     }
 }

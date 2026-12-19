@@ -63,7 +63,7 @@ internal fun BibleViewModel.numberedParallelVerses(
         whole
     } else {
         whole.copy(
-        verseText = printed.joinToString(" ") { (number, passage) -> numberedVerse(number, passage.verseText) },
-    )
+            verseText = printed.joinToString(" ") { (number, passage) -> numberedVerse(number, passage.verseText) },
+        )
     }
 }

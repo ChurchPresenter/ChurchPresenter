@@ -153,47 +153,47 @@ private fun PicturesTabScope.PictureThumbnail(
         val menuOpen = remember { mutableStateOf(false) }
         var menuAt by remember { mutableStateOf(IntOffset.Zero) }
         Box {
-        Column(
-            modifier = modifier
-                .alpha(if (isDraggingThis) PICTURES_DRAGGED_ITEM_ALPHA else 1f)
-                .hoverLift(AppTheme.shapes.control)
-                .border(2.dp, borderColor, AppTheme.shapes.control)
-                .clip(AppTheme.shapes.control)
-                .then(reorderDrag(viewModel, imageFile, drag))
-                // A plain drag carries the picture out as a file, which the schedule takes as one
-                // row; Shift+drag is still the reorder above, which takes the press first.
-                .dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
-                    if (isDragActive) null else fileDragData(listOf(imageFile))
-                }
-                .onSecondaryPress { pos ->
-                    menuAt = IntOffset(pos.x.roundToInt(), pos.y.roundToInt())
-                    menuOpen.value = true
-                }
-                // Final pass, so the hide eye in the nameplate gets its own click
-                // first: taken in the initial pass, a click on the eye selected the
-                // picture instead, and put it on screen when live.
-                .finalPassCombinedClickable(
-                    onClick = {
-                        if (!isDragActive) viewModel.selectImage(viewModel.images.indexOf(imageFile))
-                    },
-                    onDoubleClick = {
-                        if (!isDragActive) {
-                            viewModel.selectImage(viewModel.images.indexOf(imageFile))
-                            if (presenterManager != null) {
-                                viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive)
+            Column(
+                modifier = modifier
+                    .alpha(if (isDraggingThis) PICTURES_DRAGGED_ITEM_ALPHA else 1f)
+                    .hoverLift(AppTheme.shapes.control)
+                    .border(2.dp, borderColor, AppTheme.shapes.control)
+                    .clip(AppTheme.shapes.control)
+                    .then(reorderDrag(viewModel, imageFile, drag))
+                    // A plain drag carries the picture out as a file, which the schedule takes as one
+                    // row; Shift+drag is still the reorder above, which takes the press first.
+                    .dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
+                        if (isDragActive) null else fileDragData(listOf(imageFile))
+                    }
+                    .onSecondaryPress { pos ->
+                        menuAt = IntOffset(pos.x.roundToInt(), pos.y.roundToInt())
+                        menuOpen.value = true
+                    }
+                    // Final pass, so the hide eye in the nameplate gets its own click
+                    // first: taken in the initial pass, a click on the eye selected the
+                    // picture instead, and put it on screen when live.
+                    .finalPassCombinedClickable(
+                        onClick = {
+                            if (!isDragActive) viewModel.selectImage(viewModel.images.indexOf(imageFile))
+                        },
+                        onDoubleClick = {
+                            if (!isDragActive) {
+                                viewModel.selectImage(viewModel.images.indexOf(imageFile))
+                                if (presenterManager != null) {
+                                    viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive)
+                                }
                             }
-                        }
-                    },
-                ),
-        ) {
-            PictureTileImage(viewModel, imageFile, isHidden)
-            PictureNameplate(viewModel, imageFile, index, isSelected, isHidden)
-        }
-        // A menu opens below what it is anchored to, so it is anchored to the point that was
-        // pressed: anchored to the whole tile, it opened a tile's height below the cursor.
-        Box(Modifier.offset { menuAt }.size(0.dp)) {
-            PictureContextMenu(viewModel, imageFile, index, menuOpen)
-        }
+                        },
+                    ),
+            ) {
+                PictureTileImage(viewModel, imageFile, isHidden)
+                PictureNameplate(viewModel, imageFile, index, isSelected, isHidden)
+            }
+            // A menu opens below what it is anchored to, so it is anchored to the point that was
+            // pressed: anchored to the whole tile, it opened a tile's height below the cursor.
+            Box(Modifier.offset { menuAt }.size(0.dp)) {
+                PictureContextMenu(viewModel, imageFile, index, menuOpen)
+            }
         }
     }
 }
@@ -332,9 +332,9 @@ private suspend fun AwaitPointerEventScope.followReorderDrag(
                 val target = tab.gridState.layoutInfo.visibleItemsInfo
                     .firstOrNull { info ->
                         drag.dragCursorInGrid.x >= info.offset.x &&
-                        drag.dragCursorInGrid.x <= info.offset.x + info.size.width &&
-                        drag.dragCursorInGrid.y >= info.offset.y &&
-                        drag.dragCursorInGrid.y <= info.offset.y + info.size.height
+                            drag.dragCursorInGrid.x <= info.offset.x + info.size.width &&
+                            drag.dragCursorInGrid.y >= info.offset.y &&
+                            drag.dragCursorInGrid.y <= info.offset.y + info.size.height
                     }
                 if (target != null) drag.dropTargetIndex = target.index
             }

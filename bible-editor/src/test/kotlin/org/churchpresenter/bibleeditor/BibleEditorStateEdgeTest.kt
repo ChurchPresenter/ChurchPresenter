@@ -177,7 +177,7 @@ class BibleEditorStateEdgeTest {
         fixture.saveHistory(
             EditorFixture.savedFixes() + EditEntry(
                 3, 0, "rst.spb", MATTHEW, 16, 2,
-            after = VerseChange(text = "x"),
+                after = VerseChange(text = "x"),
             ),
         )
         val state = started()

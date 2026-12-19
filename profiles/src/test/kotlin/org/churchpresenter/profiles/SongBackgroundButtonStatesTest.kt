@@ -99,24 +99,24 @@ class SongBackgroundButtonStatesTest {
     @Test
     fun `a colour typed without its hash gets one, and is cut to a hex colour's length`() =
         button(emptyList()) { state ->
-        state.background = navy
-        state.expanded = true
-        waitForIdle()
-        onNode(hasSetTextAction() and hasText("#101830")).performTextReplacement(" abcdef12 ")
-        waitForIdle()
-        assertEquals(SongBackground(type = SongBackgroundType.COLOR, color = "#abcdef"), state.background)
-    }
+            state.background = navy
+            state.expanded = true
+            waitForIdle()
+            onNode(hasSetTextAction() and hasText("#101830")).performTextReplacement(" abcdef12 ")
+            waitForIdle()
+            assertEquals(SongBackground(type = SongBackgroundType.COLOR, color = "#abcdef"), state.background)
+        }
 
     @Test
     fun `the panel's scope picker moves the edit to another section`() =
         button(listOf("Whole song", "Verse 1")) { state ->
-        state.expanded = true
-        waitForIdle()
-        onNodeWithTag(SONG_BACKGROUND_SCOPE_TAG).performClick()
-        waitForIdle()
-        val verse = onAllNodesWithText("Verse 1")
-        verse[verse.fetchSemanticsNodes().size - 1].performClick()
-        waitForIdle()
-        assertEquals(1, state.scope)
-    }
+            state.expanded = true
+            waitForIdle()
+            onNodeWithTag(SONG_BACKGROUND_SCOPE_TAG).performClick()
+            waitForIdle()
+            val verse = onAllNodesWithText("Verse 1")
+            verse[verse.fetchSemanticsNodes().size - 1].performClick()
+            waitForIdle()
+            assertEquals(1, state.scope)
+        }
 }

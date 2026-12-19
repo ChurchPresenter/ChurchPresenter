@@ -52,15 +52,15 @@ class ProfilePagesRecompositionTest {
             val present = mutableSetOf<String>()
             setContent {
                 val onChange = remember { {
-                    t: (AppSettings) -> AppSettings ->
+                        t: (AppSettings) -> AppSettings ->
                     writes++
-                state = t(state)
+                    state = t(state)
                 }
                 }
                 val onProfile = remember { {
-                    p: OutputProfile ->
+                        p: OutputProfile ->
                     writes++
-                current = p
+                    current = p
                 }
                 }
                 MaterialTheme {
@@ -79,11 +79,11 @@ class ProfilePagesRecompositionTest {
             waitForIdle()
             edits.forEach { edit ->
                 state = edit(state)
-            waitForIdle()
+                waitForIdle()
             }
             profileEdits.forEach { edit ->
                 current = edit(current)
-            waitForIdle()
+                waitForIdle()
             }
             state = state.copy(schedulePanelWidthDp = state.schedulePanelWidthDp + 1)
             waitForIdle()

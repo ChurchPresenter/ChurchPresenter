@@ -40,7 +40,7 @@ class LiveDurationLog(
 
     private val json = Json {
         ignoreUnknownKeys = true
-    prettyPrint = true
+        prettyPrint = true
     }
     private val lock = Any()
     private val readings: MutableMap<String, MutableList<Int>> = load()

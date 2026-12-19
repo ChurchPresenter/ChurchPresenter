@@ -72,10 +72,10 @@ class STTSettingsContentTest {
         dialog {
             assertTrue(
                 Constants.BOTTOM !in listOf(
-                Constants.TOP_LEFT, Constants.TOP_CENTER, Constants.TOP_RIGHT,
-                Constants.CENTER_LEFT, Constants.CENTER, Constants.CENTER_RIGHT,
-                Constants.BOTTOM_LEFT, Constants.BOTTOM_CENTER, Constants.BOTTOM_RIGHT,
-            ),
+                    Constants.TOP_LEFT, Constants.TOP_CENTER, Constants.TOP_RIGHT,
+                    Constants.CENTER_LEFT, Constants.CENTER, Constants.CENTER_RIGHT,
+                    Constants.BOTTOM_LEFT, Constants.BOTTOM_CENTER, Constants.BOTTOM_RIGHT,
+                ),
             )
         }
     }

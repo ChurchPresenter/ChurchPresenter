@@ -109,7 +109,7 @@ internal fun MediaTabScope.MediaTabEffects(
             when (it.mediaType) {
                 Constants.MEDIA_TYPE_URL -> {
                     selectedSourceType = Constants.MEDIA_TYPE_URL
-                urlInput = it.mediaUrl
+                    urlInput = it.mediaUrl
                 }
                 else -> selectedSourceType = Constants.MEDIA_TYPE_LOCAL
             }

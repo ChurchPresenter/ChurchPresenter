@@ -76,12 +76,12 @@ fun SubtitleOverlay(
         Color.White
     } else {
         parseHexColor(
-                     if (mediaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
-                         "#1E1E2E"
-                     } else {
-                         mediaSettings.backgroundColor
-                     },
-                 ).copy(alpha = bgOpacity)
+            if (mediaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+                "#1E1E2E"
+            } else {
+                mediaSettings.backgroundColor
+            },
+        ).copy(alpha = bgOpacity)
     }
     val fontFamily = systemFontFamilyOrDefault(mediaSettings.fontType)
     val boxAlignment = sttPositionToAlignment(mediaSettings.position)

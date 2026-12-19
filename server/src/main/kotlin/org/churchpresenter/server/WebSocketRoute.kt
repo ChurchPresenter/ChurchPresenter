@@ -32,129 +32,129 @@ internal fun Route.webSocketRoute(
     json: Json,
     scope: CoroutineScope,
 ) {
-                webSocket(Constants.ENDPOINT_WS) {
-                    val queryKey = call.request.queryParameters[Constants.QUERY_PARAM_API_KEY]
-                    val headerKey = call.request.headers[Constants.HEADER_API_KEY]
-                    if (server._apiKeyEnabled.value && server._apiKey.value.isNotEmpty()) {
-                        val provided = queryKey ?: headerKey ?: ""
-                        if (!MessageDigest.isEqual(provided.toByteArray(), server._apiKey.value.toByteArray())) {
-                            InstanceLinkLogger.log(
-                                InstanceLinkLogSide.PRIMARY,
-                                "follower_unauthorized",
-                                mapOf("reason" to "bad_api_key"),
-                            )
-                            send(Frame.Text("{\"error\":\"Unauthorized\"}"))
-                            return@webSocket
-                        }
-                    }
-                    val wsClientId = call.request.headers[Constants.HEADER_DEVICE_ID]
-                        ?: call.request.queryParameters[Constants.HEADER_DEVICE_ID]
-                        ?: ""
-                    // A blocked device gets no session at all: no live feed to watch, and no socket
-                    // to send commands down. Checked before the follower registration below so a
-                    // blocked instance never appears in the connected-followers count either.
-                    if (server.isClientBlocked(wsClientId)) {
+    webSocket(Constants.ENDPOINT_WS) {
+        val queryKey = call.request.queryParameters[Constants.QUERY_PARAM_API_KEY]
+        val headerKey = call.request.headers[Constants.HEADER_API_KEY]
+        if (server._apiKeyEnabled.value && server._apiKey.value.isNotEmpty()) {
+            val provided = queryKey ?: headerKey ?: ""
+            if (!MessageDigest.isEqual(provided.toByteArray(), server._apiKey.value.toByteArray())) {
+                InstanceLinkLogger.log(
+                    InstanceLinkLogSide.PRIMARY,
+                    "follower_unauthorized",
+                    mapOf("reason" to "bad_api_key"),
+                )
+                send(Frame.Text("{\"error\":\"Unauthorized\"}"))
+                return@webSocket
+            }
+        }
+        val wsClientId = call.request.headers[Constants.HEADER_DEVICE_ID]
+            ?: call.request.queryParameters[Constants.HEADER_DEVICE_ID]
+            ?: ""
+        // A blocked device gets no session at all: no live feed to watch, and no socket
+        // to send commands down. Checked before the follower registration below so a
+        // blocked instance never appears in the connected-followers count either.
+        if (server.isClientBlocked(wsClientId)) {
+            InstanceLinkLogger.log(
+                InstanceLinkLogSide.PRIMARY,
+                "follower_unauthorized",
+                mapOf("reason" to "blocked", "deviceId" to wsClientId),
+            )
+            send(Frame.Text("{\"error\":\"Blocked\"}"))
+            return@webSocket
+        }
+        val isInstanceLinkFollower = call.request.headers[Constants.HEADER_CLIENT_ROLE] ==
+            Constants.CLIENT_ROLE_INSTANCE_LINK
+        // A follower instance is another desktop, not a phone, so only the remaining
+        // sessions count as the mobile app being used.
+        if (!isInstanceLinkFollower) UsageEvents.recordOncePerRun(UsageEvent.MOBILE_APP_CONNECTED)
+        if (isInstanceLinkFollower && wsClientId.isNotEmpty()) {
+            server._connectedInstanceLinkFollowers.update { it + wsClientId }
+            InstanceLinkLogger.log(
+                InstanceLinkLogSide.PRIMARY,
+                "follower_connected",
+                mapOf("deviceId" to wsClientId),
+            )
+        }
+
+        // Subscribed to the server.broadcast flow BEFORE the connect snapshot is written, and
+        // released only once it has been: server.broadcastChannel has no replay, so a change
+        // emitted while the snapshot was still being sent used to land on a flow this
+        // session had not subscribed to yet and was lost outright -- the client then
+        // showed stale content until its next reconnect. Broadcasts that arrive during
+        // the snapshot queue in the flow's own buffer instead, so the whole snapshot
+        // still reaches the client ahead of any of them.
+        val snapshotSent = CompletableDeferred<Unit>()
+        val subscribed = CompletableDeferred<Unit>()
+        val broadcastJob = scope.launch {
+            server.broadcastChannel
+                .onSubscription { subscribed.complete(Unit) }
+                .collect { message ->
+                    snapshotSent.await()
+                    send(Frame.Text(if (isInstanceLinkFollower) message else phoneFrame(message, json)))
+                }
+        }
+        // A scope already cancelled (server stopping) never runs the block above, so the
+        // wait is released by the job ending too rather than hanging the handler; the
+        // fallback is exactly the old behaviour, a snapshot and no broadcasts.
+        broadcastJob.invokeOnCompletion { subscribed.complete(Unit) }
+        // Tied to this session rather than only to the `finally` below, because the
+        // snapshot sends between here and there are outside it: a client that vanishes
+        // mid-snapshot throws out of the handler before that `try` is ever entered, and
+        // the collector -- launched on the server-lifetime scope, not this session's --
+        // would be left parked on snapshotSent.await() for as long as the server runs,
+        // holding this session with it. One leaked coroutine per aborted connect, in
+        // exactly the reconnect churn this whole change is about.
+        coroutineContext.job.invokeOnCompletion { broadcastJob.cancel() }
+        subscribed.await()
+
+        sendConnectSnapshot(server, json, toPhone = !isInstanceLinkFollower)
+        // The snapshot is complete; anything the collector queued during it now flows.
+        snapshotSent.complete(Unit)
+
+        // Ack for commands that carried a commandId (InstanceLink controller mode) —
+        // no-op for clients that don't send one, so mobile behavior is unchanged.
+
+        try {
+            for (frame in incoming) {
+                if (frame is Frame.Text) {
+                    guardFrame(wsClientId) {
+                        val msg = json.decodeFromString(WebSocketMessage.serializer(), frame.readText())
                         InstanceLinkLogger.log(
                             InstanceLinkLogSide.PRIMARY,
-                            "follower_unauthorized",
-                            mapOf("reason" to "blocked", "deviceId" to wsClientId),
+                            "ws_command_received",
+                            mapOf("type" to msg.type, "deviceId" to wsClientId),
                         )
-                        send(Frame.Text("{\"error\":\"Blocked\"}"))
-                        return@webSocket
-                    }
-                    val isInstanceLinkFollower = call.request.headers[Constants.HEADER_CLIENT_ROLE] ==
-                        Constants.CLIENT_ROLE_INSTANCE_LINK
-                    // A follower instance is another desktop, not a phone, so only the remaining
-                    // sessions count as the mobile app being used.
-                    if (!isInstanceLinkFollower) UsageEvents.recordOncePerRun(UsageEvent.MOBILE_APP_CONNECTED)
-                    if (isInstanceLinkFollower && wsClientId.isNotEmpty()) {
-                        server._connectedInstanceLinkFollowers.update { it + wsClientId }
-                        InstanceLinkLogger.log(
-                            InstanceLinkLogSide.PRIMARY,
-                            "follower_connected",
-                            mapOf("deviceId" to wsClientId),
-                        )
-                    }
-
-                    // Subscribed to the server.broadcast flow BEFORE the connect snapshot is written, and
-                    // released only once it has been: server.broadcastChannel has no replay, so a change
-                    // emitted while the snapshot was still being sent used to land on a flow this
-                    // session had not subscribed to yet and was lost outright -- the client then
-                    // showed stale content until its next reconnect. Broadcasts that arrive during
-                    // the snapshot queue in the flow's own buffer instead, so the whole snapshot
-                    // still reaches the client ahead of any of them.
-                    val snapshotSent = CompletableDeferred<Unit>()
-                    val subscribed = CompletableDeferred<Unit>()
-                    val broadcastJob = scope.launch {
-                        server.broadcastChannel
-                            .onSubscription { subscribed.complete(Unit) }
-                            .collect { message ->
-                                snapshotSent.await()
-                                send(Frame.Text(if (isInstanceLinkFollower) message else phoneFrame(message, json)))
-                            }
-                    }
-                    // A scope already cancelled (server stopping) never runs the block above, so the
-                    // wait is released by the job ending too rather than hanging the handler; the
-                    // fallback is exactly the old behaviour, a snapshot and no broadcasts.
-                    broadcastJob.invokeOnCompletion { subscribed.complete(Unit) }
-                    // Tied to this session rather than only to the `finally` below, because the
-                    // snapshot sends between here and there are outside it: a client that vanishes
-                    // mid-snapshot throws out of the handler before that `try` is ever entered, and
-                    // the collector -- launched on the server-lifetime scope, not this session's --
-                    // would be left parked on snapshotSent.await() for as long as the server runs,
-                    // holding this session with it. One leaked coroutine per aborted connect, in
-                    // exactly the reconnect churn this whole change is about.
-                    coroutineContext.job.invokeOnCompletion { broadcastJob.cancel() }
-                    subscribed.await()
-
-                    sendConnectSnapshot(server, json, toPhone = !isInstanceLinkFollower)
-                    // The snapshot is complete; anything the collector queued during it now flows.
-                    snapshotSent.complete(Unit)
-
-                    // Ack for commands that carried a commandId (InstanceLink controller mode) —
-                    // no-op for clients that don't send one, so mobile behavior is unchanged.
-
-                    try {
-                    for (frame in incoming) {
-                        if (frame is Frame.Text) {
-                            guardFrame(wsClientId) {
-                                val msg = json.decodeFromString(WebSocketMessage.serializer(), frame.readText())
-                                InstanceLinkLogger.log(
-                                    InstanceLinkLogSide.PRIMARY,
-                                    "ws_command_received",
-                                    mapOf("type" to msg.type, "deviceId" to wsClientId),
-                                )
-                                // Blocked *during* this session — the handshake check above cannot
-                                // see a decision the operator makes while the socket is already open.
-                                if (server.isClientBlocked(wsClientId)) {
-                                    InstanceLinkLogger.log(
-                                        InstanceLinkLogSide.PRIMARY,
-                                        "ws_command_refused",
-                                        mapOf("type" to msg.type, "deviceId" to wsClientId, "reason" to "blocked"),
-                                    )
-                                    sendCommandAck(msg.commandId, ok = false, reason = "blocked", json = json)
-                                    return@guardFrame
-                                }
-                                handleWsCommand(msg, server, wsClientId, json, scope)
-                        }
-                        }
-                    }
-                    } finally {
-                        broadcastJob.cancel()
-                        if (isInstanceLinkFollower && wsClientId.isNotEmpty()) {
-                            server._connectedInstanceLinkFollowers.update { it - wsClientId }
+                        // Blocked *during* this session — the handshake check above cannot
+                        // see a decision the operator makes while the socket is already open.
+                        if (server.isClientBlocked(wsClientId)) {
                             InstanceLinkLogger.log(
                                 InstanceLinkLogSide.PRIMARY,
-                                "follower_disconnected",
-                                mapOf("deviceId" to wsClientId),
+                                "ws_command_refused",
+                                mapOf("type" to msg.type, "deviceId" to wsClientId, "reason" to "blocked"),
                             )
+                            sendCommandAck(msg.commandId, ok = false, reason = "blocked", json = json)
+                            return@guardFrame
                         }
+                        handleWsCommand(msg, server, wsClientId, json, scope)
                     }
                 }
+            }
+        } finally {
+            broadcastJob.cancel()
+            if (isInstanceLinkFollower && wsClientId.isNotEmpty()) {
+                server._connectedInstanceLinkFollowers.update { it - wsClientId }
+                InstanceLinkLogger.log(
+                    InstanceLinkLogSide.PRIMARY,
+                    "follower_disconnected",
+                    mapOf("deviceId" to wsClientId),
+                )
+            }
+        }
+    }
 
-                // ── Lower Third Sequencer (Bitfocus Companion) ───────────────────
-                // One HTTP call runs the whole timed sequence: ATEM key on → play
-                // the lower third → key off when the animation ends.
+    // ── Lower Third Sequencer (Bitfocus Companion) ───────────────────
+    // One HTTP call runs the whole timed sequence: ATEM key on → play
+    // the lower third → key off when the animation ends.
 }
 
 /** Acks a command that carried a commandId (InstanceLink controller mode); a no-op without one. */
@@ -164,30 +164,30 @@ internal suspend fun DefaultWebSocketServerSession.sendCommandAck(
     reason: String? = null,
     json: Json,
 ) {
-                if (commandId == null) return
-                try {
-                    send(
-                        Frame.Text(
-                            json.encodeToString(
-                        WebSocketMessage.serializer(),
-                        WebSocketMessage(
-                            type = Constants.WS_EVENT_COMMAND_ACK,
-                            payload = json.encodeToString(
-                                CommandAckPayload.serializer(),
-                                CommandAckPayload(commandId, ok, reason),
-                            ),
+    if (commandId == null) return
+    try {
+        send(
+            Frame.Text(
+                json.encodeToString(
+                    WebSocketMessage.serializer(),
+                    WebSocketMessage(
+                        type = Constants.WS_EVENT_COMMAND_ACK,
+                        payload = json.encodeToString(
+                            CommandAckPayload.serializer(),
+                            CommandAckPayload(commandId, ok, reason),
                         ),
                     ),
-                        ),
-                    )
-                } catch (_: Exception) {
-                    // session already closing — the follower's timeout covers this
-                }
-                InstanceLinkLogger.log(
-                    InstanceLinkLogSide.PRIMARY,
-                    "command_ack",
-                    mapOf("commandId" to commandId, "ok" to ok, "reason" to reason),
-                )
+                ),
+            ),
+        )
+    } catch (_: Exception) {
+        // session already closing — the follower's timeout covers this
+    }
+    InstanceLinkLogger.log(
+        InstanceLinkLogSide.PRIMARY,
+        "command_ack",
+        mapOf("commandId" to commandId, "ok" to ok, "reason" to reason),
+    )
 }
 
 /** The first part of the connect snapshot: the song and Bible catalogues, then the schedule. */
@@ -204,7 +204,7 @@ private suspend fun DefaultWebSocketServerSession.sendCatalogsAndSchedule(
         Frame.Text(
             json.encodeToString(
                 WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SONGS_UPDATED, songs),
+                WebSocketMessage(Constants.WS_EVENT_SONGS_UPDATED, songs),
             ),
         ),
     )
@@ -213,11 +213,11 @@ private suspend fun DefaultWebSocketServerSession.sendCatalogsAndSchedule(
             Frame.Text(
                 json.encodeToString(
                     WebSocketMessage.serializer(),
-            WebSocketMessage(
-                Constants.WS_EVENT_BIBLE_UPDATED,
-                json.encodeToString(BibleCatalogResponse.serializer(), bibleCatalog),
-            ),
+                    WebSocketMessage(
+                        Constants.WS_EVENT_BIBLE_UPDATED,
+                        json.encodeToString(BibleCatalogResponse.serializer(), bibleCatalog),
                     ),
+                ),
             ),
         )
     }
@@ -225,11 +225,11 @@ private suspend fun DefaultWebSocketServerSession.sendCatalogsAndSchedule(
         Frame.Text(
             json.encodeToString(
                 WebSocketMessage.serializer(),
-        WebSocketMessage(
-            Constants.WS_EVENT_SCHEDULE_UPDATED,
-            json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(schedule, schedule.size)),
-        ),
+                WebSocketMessage(
+                    Constants.WS_EVENT_SCHEDULE_UPDATED,
+                    json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(schedule, schedule.size)),
                 ),
+            ),
         ),
     )
 }
@@ -250,11 +250,11 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
             Frame.Text(
                 json.encodeToString(
                     WebSocketMessage.serializer(),
-            WebSocketMessage(
-                Constants.WS_EVENT_PRESENTATION_UPDATED,
-                json.encodeToString(PresentationCatalogResponse.serializer(), presentationCatalog),
-            ),
+                    WebSocketMessage(
+                        Constants.WS_EVENT_PRESENTATION_UPDATED,
+                        json.encodeToString(PresentationCatalogResponse.serializer(), presentationCatalog),
                     ),
+                ),
             ),
         )
     }
@@ -263,11 +263,11 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
             Frame.Text(
                 json.encodeToString(
                     WebSocketMessage.serializer(),
-            WebSocketMessage(
-                Constants.WS_EVENT_PICTURES_UPDATED,
-                json.encodeToString(PictureFolderResponse.serializer(), pictureCatalog),
-            ),
+                    WebSocketMessage(
+                        Constants.WS_EVENT_PICTURES_UPDATED,
+                        json.encodeToString(PictureFolderResponse.serializer(), pictureCatalog),
                     ),
+                ),
             ),
         )
     }
@@ -281,7 +281,7 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
         Frame.Text(
             json.encodeToString(
                 WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_BACKGROUNDS_UPDATED, payload = ""),
+                WebSocketMessage(Constants.WS_EVENT_BACKGROUNDS_UPDATED, payload = ""),
             ),
         ),
     )
@@ -293,7 +293,7 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
         Frame.Text(
             json.encodeToString(
                 WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED, payload = ""),
+                WebSocketMessage(Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED, payload = ""),
             ),
         ),
     )
@@ -301,13 +301,13 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
         Frame.Text(
             json.encodeToString(
                 WebSocketMessage.serializer(),
-        WebSocketMessage(
-            type = Constants.WS_EVENT_PRESENTATION_SLIDE_CHANGED,
-            payload =
-                """{"id":"${server._currentPresentationId}","index":${server._currentSlideIndex},"total":""" +
-                    """${server._currentSlideTotalCount},"isPlaying":${server._presentationIsPlaying},"isLive":""" +
+                WebSocketMessage(
+                    type = Constants.WS_EVENT_PRESENTATION_SLIDE_CHANGED,
+                    payload =
+                    """{"id":"${server._currentPresentationId}","index":${server._currentSlideIndex},"total":""" +
+                        """${server._currentSlideTotalCount},"isPlaying":${server._presentationIsPlaying},"isLive":""" +
                         """${server._presentationIsLive}}""",
-        ),
+                ),
             ),
         ),
     )
@@ -316,11 +316,11 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
             Frame.Text(
                 json.encodeToString(
                     WebSocketMessage.serializer(),
-            WebSocketMessage(
-                Constants.WS_EVENT_LIVE_STATE_CHANGED,
-                json.encodeToString(LiveStateDto.serializer(), state),
-            ),
+                    WebSocketMessage(
+                        Constants.WS_EVENT_LIVE_STATE_CHANGED,
+                        json.encodeToString(LiveStateDto.serializer(), state),
                     ),
+                ),
             ),
         )
     }

@@ -50,16 +50,16 @@ internal fun withBibleColumnWidths(
     if (isMaximized) {
         settings.copy(
             maximizedLayout = settings.maximizedLayout.copy(
-        bibleColWidthBook = bookWidthDp,
-        bibleColWidthChapter = chapterWidthDp,
-    ),
+                bibleColWidthBook = bookWidthDp,
+                bibleColWidthChapter = chapterWidthDp,
+            ),
         )
     } else {
         settings.copy(
             windowedLayout = settings.windowedLayout.copy(
-        bibleColWidthBook = bookWidthDp,
-        bibleColWidthChapter = chapterWidthDp,
-    ),
+                bibleColWidthBook = bookWidthDp,
+                bibleColWidthChapter = chapterWidthDp,
+            ),
         )
     }
 
@@ -98,13 +98,13 @@ fun BibleTab(
     onFixDamagedVerses: ((path: String) -> Unit)? = null,
     onAddToSchedule: (
         (
-        bookName: String,
-        chapter: Int,
-        verseNumber: Int,
-        verseText: String,
-        verseRange: String,
-        bookId: Int,
-    ) -> Unit
+            bookName: String,
+            chapter: Int,
+            verseNumber: Int,
+            verseText: String,
+            verseRange: String,
+            bookId: Int,
+        ) -> Unit
     )? = null,
     selectedVerseItem: ScheduleItem.BibleVerseItem? = null,
     /**
@@ -119,12 +119,12 @@ fun BibleTab(
 
     onInstanceLinkSendVerse: (
         (
-        bookName: String,
-        chapter: Int,
-        verseNumber: Int,
-        verseText: String,
-        verseRange: String,
-    ) -> Unit
+            bookName: String,
+            chapter: Int,
+            verseNumber: Int,
+            verseText: String,
+            verseRange: String,
+        ) -> Unit
     )? = null,
 
     onInstanceLinkSendBibleHold: ((hold: Boolean) -> Unit)? = null,

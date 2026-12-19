@@ -261,7 +261,7 @@ fun SetupWizardContent(
                                 onOpenConverter = onOpenConverter,
                                 onOpenBibleConverter = onOpenBibleConverter,
                                 folders = WizardFolders(bibleDirectory, songsDirectory, fileManager),
-                                                    onSettingsChange = onSettingsChange,
+                                onSettingsChange = onSettingsChange,
                                 onGoToStep = { target ->
                                     goingForward = target > step
                                     step = target

@@ -78,10 +78,10 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
         get() = with(names) { listOfNotNull(color, size, font, bold, italic, shadow, backdrop, outline) } +
             if (names.shadow != null) {
                 listOf(
-                "${names.shadow}Color",
-                "${names.shadow}Size",
-                "${names.shadow}Opacity",
-            )
+                    "${names.shadow}Color",
+                    "${names.shadow}Size",
+                    "${names.shadow}Opacity",
+                )
             } else {
                 emptyList()
             }

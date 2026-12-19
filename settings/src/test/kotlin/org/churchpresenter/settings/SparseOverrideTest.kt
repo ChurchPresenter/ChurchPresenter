@@ -28,11 +28,11 @@ class SparseOverrideTest {
         val diff = diffObjects(
             buildJsonObject {
                 put("marginTop", 54)
-            put("fontSize", 40)
+                put("fontSize", 40)
             },
             buildJsonObject {
                 put("marginTop", 54)
-            put("fontSize", 72)
+                put("fontSize", 72)
             },
         )
 
@@ -54,18 +54,18 @@ class SparseOverrideTest {
                 put(
                     "backdrop",
                     buildJsonObject {
-                    put("color", "#000000")
-                put("dim", 0)
-                },
+                        put("color", "#000000")
+                        put("dim", 0)
+                    },
                 )
             },
             buildJsonObject {
                 put(
                     "backdrop",
                     buildJsonObject {
-                    put("color", "#000000")
-                put("dim", 40)
-                },
+                        put("color", "#000000")
+                        put("dim", 40)
+                    },
                 )
             },
         )
@@ -89,18 +89,18 @@ class SparseOverrideTest {
             put(
                 "zones",
                 buildJsonObject {
-            put("a", 1)
-        put("b", 2)
-        },
+                    put("a", 1)
+                    put("b", 2)
+                },
             )
         }
         val mine = buildJsonObject {
             put(
                 "zones",
                 buildJsonObject {
-            put("a", 1)
-        put("b", 9)
-        },
+                    put("a", 1)
+                    put("b", 9)
+                },
             )
         }
 
@@ -128,7 +128,7 @@ class SparseOverrideTest {
         val merged = mergeObjects(
             buildJsonObject {
                 put("marginTop", 54)
-            put("fontSize", 40)
+                put("fontSize", 40)
             },
             buildJsonObject { put("fontSize", 72) },
         )
@@ -144,9 +144,9 @@ class SparseOverrideTest {
                 put(
                     "backdrop",
                     buildJsonObject {
-                    put("color", "#000000")
-                put("dim", 0)
-                },
+                        put("color", "#000000")
+                        put("dim", 0)
+                    },
                 )
             },
             buildJsonObject { put("backdrop", buildJsonObject { put("dim", 40) }) },

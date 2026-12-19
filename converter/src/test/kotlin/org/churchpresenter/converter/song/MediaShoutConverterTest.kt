@@ -66,7 +66,7 @@ class MediaShoutConverterTest {
         """{"TypeId":"Cue","Properties":{"Name":"$title",
            |"Type":{"${'$'}type":"polino.model.Enums.CueType, polino.model","${'$'}value":1}},
            |"Pages":[${pages.joinToString(",")}]}
-""".trimMargin().replace("\n", "")
+        """.trimMargin().replace("\n", "")
 
     @Test
     fun `a script yields one song per lyric cue, with a section per page`() {
@@ -88,7 +88,7 @@ class MediaShoutConverterTest {
     fun `a cue that is not a song is left where it is`() {
         val notASong = """{"TypeId":"Cue","Properties":{"Name":"Sermon","Type":{"${'$'}value":3}},
             |"Pages":[${page("Point 1", "Three things")}]}
-""".trimMargin().replace("\n", "")
+        """.trimMargin().replace("\n", "")
         val file = script("""{"Cues":[$notASong,${lyricCue("Hymn", page("Verse 1", "line"))}]}""")
 
         assertEquals(listOf("Hymn"), MediaShoutConverter.parse(file).map { it.title })

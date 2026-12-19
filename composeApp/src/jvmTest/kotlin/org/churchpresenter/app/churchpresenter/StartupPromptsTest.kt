@@ -149,9 +149,9 @@ class StartupPromptsTest {
         root.appReady = true
         runBlocking {
             root.openStartupPrompts(checkForUpdate = {
-            checks++
-        UpdateCheckResult.UpToDate
-        })
+                checks++
+                UpdateCheckResult.UpToDate
+            })
         }
 
         assertEquals(false, root.eulaAccepted)

@@ -91,11 +91,11 @@ internal class PresentationTabScope(
                 when {
                     goesBack(shortcuts, keyEvent) -> {
                         viewModel.previousSlide(onInstanceLinkSendPreviousSlide)
-                    true
+                        true
                     }
                     goesForward(shortcuts, keyEvent) -> {
                         viewModel.nextSlide(onInstanceLinkSendNextSlide)
-                    true
+                        true
                     }
                     else -> false
                 }
@@ -106,15 +106,15 @@ internal class PresentationTabScope(
         return when {
             goesBack(shortcuts, keyEvent) -> {
                 goPrevious(viewModel)
-            true
+                true
             }
             goesForward(shortcuts, keyEvent) -> {
                 goNext(viewModel)
-            true
+                true
             }
             shortcuts.matches(ShortcutAction.PRESENTATION_PLAY_PAUSE, keyEvent) -> {
                 viewModel.togglePlayPause()
-            true
+                true
             }
             // Clicker blank-screen button ('b' or '.' depending on model): toggle the
             // same Blank Output state as the eye button — a truly blank output

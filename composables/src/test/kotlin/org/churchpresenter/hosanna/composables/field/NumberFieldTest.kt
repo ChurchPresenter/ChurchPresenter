@@ -110,7 +110,7 @@ class NumberFieldTest {
         mainClock.advanceTimeByFrame()
         onNodeWithContentDescription("Increase").performMouseInput {
             moveTo(center)
-        press()
+            press()
         }
         mainClock.advanceTimeBy(HoldRepeatDefaults.DELAY_MILLIS + HoldRepeatDefaults.REPEAT_MILLIS * 3)
         onNodeWithContentDescription("Increase").performMouseInput { release() }
@@ -161,14 +161,14 @@ class NumberFieldTest {
         val value = numberField(50.0)
         input().performMouseInput {
             moveTo(center)
-        scroll(-1f)
+            scroll(-1f)
         }
         waitForIdle()
         assertEquals(50.0, value())
         input().requestFocus()
         input().performMouseInput {
             moveTo(center)
-        scroll(-1f)
+            scroll(-1f)
         }
         waitForIdle()
         assertEquals(51.0, value())

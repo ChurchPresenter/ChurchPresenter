@@ -94,7 +94,7 @@ class DamagedRowsTest {
         assertEquals(DAMAGED_11, state.history.entries.single().original)
         assertTrue(
             (state.chapterRows().first { it is ChapterRow.Damaged && it.verse == 11 } as ChapterRow.Damaged)
-            .dismissed,
+                .dismissed,
         )
 
         state.bringBackDamaged(row)
@@ -243,8 +243,8 @@ class DamagedRowsTest {
     fun `a row beyond the chapter's last verse still has a place`() {
         val withLate = EditorFixture(
             EditorFixture.rstDamaged().trimEnd() + "\n" +
-            EditorFixture.rstDamaged().lines().last { it.endsWith(EditorFixture.DAMAGED_12) }
-                .replace(" 17 12 ", " 17 40 "),
+                EditorFixture.rstDamaged().lines().last { it.endsWith(EditorFixture.DAMAGED_12) }
+                    .replace(" 17 12 ", " 17 40 "),
         )
         try {
             val dispatcher = UnconfinedTestDispatcher()

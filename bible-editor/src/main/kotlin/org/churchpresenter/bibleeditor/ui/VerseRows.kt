@@ -115,7 +115,7 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
                         stringResource(Res.string.bible_editor_gap_end_caution, joinedTo),
                         Modifier.padding(top = 2.dp),
                         fontSize = AppTheme.typography.captionSmall.fontSize,
-                            lineHeight = 16.sp,
+                        lineHeight = 16.sp,
                         color = colors.dim,
                     )
                 }
@@ -124,13 +124,13 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
                 stringResource(Res.string.bible_editor_type_verse, verse),
                 onAdd,
                 height = 30.dp,
-                    fontSize = AppTheme.typography.caption.fontSize,
+                fontSize = AppTheme.typography.caption.fontSize,
                 leading = {
                     Icon(
                         painterResource(IconRes.drawable.ic_edit),
                         null,
                         Modifier.size(11.dp),
-                    tint = colors.ink,
+                        tint = colors.ink,
                     )
                 },
             )
@@ -176,8 +176,8 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
             if (!isNew && canSave) {
                 Column(
                     Modifier.padding(top = 8.dp).fillMaxWidth().clip(AppTheme.shapes.m)
-                    .background(colors.well)
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .background(colors.well)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
                     Caption(
                         stringResource(Res.string.bible_editor_your_change),
@@ -235,11 +235,11 @@ private fun DraftField(state: BibleEditorState, focus: FocusRequester, onSave: (
                 when {
                     event.key == Key.Escape -> {
                         state.clearEditing()
-                    true
+                        true
                     }
                     event.key == Key.Enter && (event.isMetaPressed || event.isCtrlPressed) -> {
                         onSave()
-                    true
+                        true
                     }
                     else -> false
                 }
@@ -256,10 +256,10 @@ internal fun VerseLine(state: BibleEditorState, row: ChapterRow.Verse, now: Long
     var focusInside by remember { mutableStateOf(false) }
     val startEdit = {
         if (!row.removed) {
-        state.clearEditing()
-    state.editing = row.verse
-    state.draft = row.text
-    }
+            state.clearEditing()
+            state.editing = row.verse
+            state.draft = row.text
+        }
     }
     val openHistory = {
         state.historyOpen = true
@@ -329,7 +329,7 @@ private fun VerseTag(row: ChapterRow.Verse, now: Long, onClick: () -> Unit) {
             Text(
                 stamp(it.time, now),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-            color = colors.faint,
+                color = colors.faint,
             )
         }
     }
@@ -351,18 +351,18 @@ private fun VerseActions(row: ChapterRow.Verse, onEdit: () -> Unit, onHistory: (
         painterResource(IconRes.drawable.ic_edit),
         stringResource(
             Res.string.bible_editor_edit_title,
-        row.verse,
+            row.verse,
         ),
-            onEdit,
+        onEdit,
     )
     if (row.last != null) {
         EditorIconButton(
             rememberVectorPainter(Icons.Filled.History),
-                stringResource(
-                    Res.string.bible_editor_history_of,
+            stringResource(
+                Res.string.bible_editor_history_of,
                 row.verse,
-                ),
-                    onHistory,
+            ),
+            onHistory,
         )
     }
     EditorIconButton(

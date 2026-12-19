@@ -44,7 +44,7 @@ class EasyWorshipBibleTest {
                 )
                 st.execute(
                     "CREATE TABLE books (rowid INTEGER PRIMARY KEY, name TEXT, " +
-                    "abbrev_name TEXT, verse_info BLOB)",
+                        "abbrev_name TEXT, verse_info BLOB)",
                 )
                 st.execute("CREATE TABLE streams (rowid INTEGER PRIMARY KEY, stream BLOB)")
             }

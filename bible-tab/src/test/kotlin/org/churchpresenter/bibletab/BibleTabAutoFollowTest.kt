@@ -58,13 +58,13 @@ class BibleTabAutoFollowTest {
      */
     private fun BibleViewModel.detect(verseStart: Int = 17, verseEnd: Int? = null) = onEngineScripture(
         EngineScripture(
-        bookId = 43,
-        chapter = 3,
-        verseStart = verseStart,
-        verseEnd = verseEnd,
-        verseText = "For God so loved the world.",
-        matchType = "explicit",
-    ),
+            bookId = 43,
+            chapter = 3,
+            verseStart = verseStart,
+            verseEnd = verseEnd,
+            verseText = "For God so loved the world.",
+            matchType = "explicit",
+        ),
     )
 
     private fun engine(

@@ -171,7 +171,7 @@ fun PreviewPanel(
             onPlayPause = { isPlaying = !isPlaying },
             onSeek = {
                 seekValue = it
-            isPlaying = false
+                isPlaying = false
             },
         )
     }

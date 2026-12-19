@@ -111,7 +111,7 @@ private fun TemplateRow(
         Text(
             Strings.bandEnumLabel("style", style.name),
             fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.SemiBold,
             color = if (selected) Tokens.Accent else Tokens.PrimaryText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -120,7 +120,7 @@ private fun TemplateRow(
         Text(
             Strings.bandTemplateColors(count),
             fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Bold,
             color = Tokens.LabelText,
         )
         SelectedMark(selected)
@@ -134,7 +134,7 @@ private fun CountBadge(text: String) {
         fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.Bold,
         color = Tokens.Accent,
-            maxLines = 1,
+        maxLines = 1,
         modifier = Modifier
             .clip(AppTheme.shapes.swatch)
             .background(Tokens.LogoChipBg)

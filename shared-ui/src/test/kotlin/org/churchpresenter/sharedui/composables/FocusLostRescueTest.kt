@@ -100,7 +100,7 @@ class FocusLostRescueTest {
         val inner = Panel().apply { add(canvas) }
         val outer = Panel().apply {
             add(Panel())
-        add(inner)
+            add(inner)
         }
         assertSame(canvas, findAwtCanvas(outer))
     }
@@ -109,7 +109,7 @@ class FocusLostRescueTest {
     fun `findAwtCanvas returns null when no Canvas exists anywhere in the tree`() {
         val outer: Container = Panel().apply {
             add(Panel())
-        add(Panel())
+            add(Panel())
         }
         assertNull(findAwtCanvas(outer))
     }

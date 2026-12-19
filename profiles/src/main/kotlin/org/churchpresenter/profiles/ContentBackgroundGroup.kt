@@ -269,11 +269,11 @@ private fun LevelChip(text: String, inEffect: Boolean) {
     ) {
         if (inEffect) {
             Icon(
-            Icons.Filled.Check,
-            contentDescription = null,
-            tint = scheme.primary,
-            modifier = Modifier.size(12.dp),
-        )
+                Icons.Filled.Check,
+                contentDescription = null,
+                tint = scheme.primary,
+                modifier = Modifier.size(12.dp),
+            )
         }
         Text(
             text,

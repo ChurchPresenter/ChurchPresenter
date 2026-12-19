@@ -109,9 +109,9 @@ class SignageMediaTest {
         val trashed = mutableListOf<File>()
         assertTrue(
             SignageMedia.discard(signage, "Folders/Easter") {
-            trashed += it
-        true
-        },
+                trashed += it
+                true
+            },
         )
         assertEquals(listOf(signage.resolve("Folders/Easter").toFile()), trashed)
         assertTrue(SignageMedia.discard(signage, "Folders/Easter", trash = null))
@@ -128,7 +128,7 @@ class SignageMediaTest {
         var asked = false
         val trash: (File) -> Boolean = {
             asked = true
-        true
+            true
         }
         assertFalse(SignageMedia.discard(signage, original.parent.toString(), trash))
         assertFalse(SignageMedia.discard(signage, "../pictures/Easter", trash))

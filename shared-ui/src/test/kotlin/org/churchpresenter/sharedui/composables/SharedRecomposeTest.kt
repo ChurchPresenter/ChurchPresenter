@@ -50,7 +50,7 @@ class SharedRecomposeTest {
                     GoLiveButton(
                         onClick = {
                             lives++
-                        gen
+                            gen
                         },
                         tooltipText = "Go Live",
                         enabled = f.enabled,
@@ -68,7 +68,7 @@ class SharedRecomposeTest {
         }
         repeat(3) {
             f.flip()
-        waitForIdle()
+            waitForIdle()
         }
         onNodeWithContentDescription("Go Live").performClick()
         waitForIdle()
@@ -91,7 +91,7 @@ class SharedRecomposeTest {
                         checked = f.on,
                         onCheckedChange = {
                             f.on = it
-                        gen
+                            gen
                         },
                         label = "Box",
                         enabled = f.enabled,
@@ -116,7 +116,7 @@ class SharedRecomposeTest {
         }
         repeat(3) {
             f.flip()
-        waitForIdle()
+            waitForIdle()
         }
         onNodeWithText("Box").performClick()
         waitForIdle()
@@ -145,7 +145,7 @@ class SharedRecomposeTest {
         }
         repeat(3) {
             f.flip()
-        waitForIdle()
+            waitForIdle()
         }
         onNodeWithContentDescription("Bold").assertExists()
     }
@@ -171,7 +171,7 @@ class SharedRecomposeTest {
         }
         repeat(3) {
             f.flip()
-        waitForIdle()
+            waitForIdle()
         }
         onNodeWithText("Section 3").assertExists()
     }

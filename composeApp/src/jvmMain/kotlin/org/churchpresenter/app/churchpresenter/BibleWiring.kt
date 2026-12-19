@@ -49,15 +49,15 @@ internal fun MainDesktopScope.BibleWiring() {
         if (shouldRunBibleEngine(sttConnected, bibleEngineSettings.enabled, engineBibles)) {
             bibleEngineClient.start(
                 EngineStart(
-                sttUrl = appSettings.sttSettings.serverUrl,
-                bibleRoot = appSettings.bibleSettings.storageDirectory,
-                bibleFiles = engineBibles,
-                runLocal = bibleEngineSettings.runLocal,
-                host = bibleEngineSettings.host,
-                port = bibleEngineSettings.port,
-                level = bibleViewModel.textMatchLevel.value.name.lowercase(),
-                continuationSpeed = bibleViewModel.continuationSpeed.value.name.lowercase(),
-            ),
+                    sttUrl = appSettings.sttSettings.serverUrl,
+                    bibleRoot = appSettings.bibleSettings.storageDirectory,
+                    bibleFiles = engineBibles,
+                    runLocal = bibleEngineSettings.runLocal,
+                    host = bibleEngineSettings.host,
+                    port = bibleEngineSettings.port,
+                    level = bibleViewModel.textMatchLevel.value.name.lowercase(),
+                    continuationSpeed = bibleViewModel.continuationSpeed.value.name.lowercase(),
+                ),
             )
         } else {
             bibleEngineClient.stop()
@@ -120,14 +120,14 @@ private fun MainDesktopScope.AutoFollowWiring() {
             val primary = verses.first()
             bibleViewModel.logLiveReference(
                 LiveReference(
-                displayBookIndex = bibleViewModel.selectedBookIndex.value,
-                chapter = primary.chapter,
-                verseStart = primary.verseNumber,
-                verseEnd = null,
-                source = "auto",
-                autoFollow = true,
-                matchType = bibleViewModel.autoFollowLiveMatchType.value,
-            ),
+                    displayBookIndex = bibleViewModel.selectedBookIndex.value,
+                    chapter = primary.chapter,
+                    verseStart = primary.verseNumber,
+                    verseEnd = null,
+                    source = "auto",
+                    autoFollow = true,
+                    matchType = bibleViewModel.autoFollowLiveMatchType.value,
+                ),
             )
         }
     }

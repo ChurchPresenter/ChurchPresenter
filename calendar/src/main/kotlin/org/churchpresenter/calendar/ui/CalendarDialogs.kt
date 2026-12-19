@@ -189,7 +189,7 @@ private fun ServiceDialog(
         },
         onDelete = existing?.let {
             {
-                wholeSeries ->
+                    wholeSeries ->
                 state.deleteService(it.id, wholeSeries)
                 onClose()
             }
@@ -233,35 +233,41 @@ private fun AddItemDialog(
         },
         onAdd = { picked, plannedSeconds, timing ->
             dialogScope.launch {
-            // A typed reference knows only the name it was typed as; settle its book now, the
-            // way go-live would, so the row carries the id and the Bible's own spelling.
-            val items = picked.map { it.withBookResolved(state.bibleBooks, host.resolveBookId) }
-            if (replacing != null) {
-                state.replaceItem(target.id, replacing.id, items)
-            } else {
-                state.addItems(target.id, items)
-            }
-            // The panel's length and timing apply to what was just added; a countdown's own
-            // length is its planned length whether or not one was typed.
-            items.forEach { item ->
-                (plannedSeconds ?: item.timerSeconds())?.let { state.setPlannedSeconds(target.id, item.id, it) }
-                // A song has usually been sung here before, a clip knows how long it is, and a
-                // picture folder is its count times the slideshow interval; nobody should have
-                // to type any of them in. Failing all of those, the preferences' default for
-                // its kind. Only for a row that arrived without a length, and off the composing
-                // thread.
-                if (plannedSeconds == null && item.timerSeconds() == null) {
-                    val fallback = state.document.preferences.defaultLengthFor(item)
-                    dialogScope.launch {
-                        (host.itemRunSeconds(item) ?: fallback)?.let { state.setPlannedSeconds(target.id, item.id, it) }
+                // A typed reference knows only the name it was typed as; settle its book now, the
+                // way go-live would, so the row carries the id and the Bible's own spelling.
+                val items = picked.map { it.withBookResolved(state.bibleBooks, host.resolveBookId) }
+                if (replacing != null) {
+                    state.replaceItem(target.id, replacing.id, items)
+                } else {
+                    state.addItems(target.id, items)
+                }
+                // The panel's length and timing apply to what was just added; a countdown's own
+                // length is its planned length whether or not one was typed.
+                items.forEach { item ->
+                    (plannedSeconds ?: item.timerSeconds())?.let { state.setPlannedSeconds(target.id, item.id, it) }
+                    // A song has usually been sung here before, a clip knows how long it is, and a
+                    // picture folder is its count times the slideshow interval; nobody should have
+                    // to type any of them in. Failing all of those, the preferences' default for
+                    // its kind. Only for a row that arrived without a length, and off the composing
+                    // thread.
+                    if (plannedSeconds == null && item.timerSeconds() == null) {
+                        val fallback = state.document.preferences.defaultLengthFor(item)
+                        dialogScope.launch {
+                            (host.itemRunSeconds(item) ?: fallback)?.let {
+                                state.setPlannedSeconds(
+                                    target.id,
+                                    item.id,
+                                    it,
+                                )
+                            }
+                        }
+                    }
+                    if (!timing.isDefault() && item !is ScheduleItem.LabelItem) {
+                        state.setTiming(target.id, item.id, timing)
                     }
                 }
-                if (!timing.isDefault() && item !is ScheduleItem.LabelItem) {
-                    state.setTiming(target.id, item.id, timing)
-                }
+                onClose()
             }
-            onClose()
-        }
         },
         onDismiss = onClose,
     )

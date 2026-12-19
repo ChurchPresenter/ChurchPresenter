@@ -37,16 +37,16 @@ fun wordDiff(before: String, after: String): List<DiffSpan> {
         when {
             a[i] == b[j] -> {
                 push(a[i], DiffKind.SAME)
-            i++
-            j++
+                i++
+                j++
             }
             lcs[i + 1][j] >= lcs[i][j + 1] -> {
                 push(a[i], DiffKind.DELETED)
-            i++
+                i++
             }
             else -> {
                 push(b[j], DiffKind.INSERTED)
-            j++
+                j++
             }
         }
     }

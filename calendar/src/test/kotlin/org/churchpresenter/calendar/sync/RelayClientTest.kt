@@ -22,7 +22,7 @@ class RelayClientTest {
         val recorded = mutableListOf<Map<String, String>>()
         val spy = RelayTransport { m, u, h, b ->
             recorded += h
-        relay.send(m, u, h, b)
+            relay.send(m, u, h, b)
         }
         val spied = RelayClient("https://relay.example", "inst", "install-1", spy, clientKey = "ck")
         spied.register()

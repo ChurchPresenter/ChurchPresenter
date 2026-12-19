@@ -122,7 +122,7 @@ internal object OscReader {
         's' -> readString(buf)
         'b' -> ByteArray(buf.getInt()).also {
             buf.get(it)
-        buf.position(buf.position() + padding(it.size))
+            buf.position(buf.position() + padding(it.size))
         }
         else -> null
     }

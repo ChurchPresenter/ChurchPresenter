@@ -78,7 +78,7 @@ class EditorFixture(rstContent: String = rst()) {
                 MATTHEW, 1, MATTHEW_1_VERSES,
                 listOf(
                     "The book of the generation of Jesus Christ.",
-                "Abraham begat Isaac.",
+                    "Abraham begat Isaac.",
                 ),
             ) +
                 chapter(MARK, 1, MARK_1_VERSES, listOf("The beginning of the gospel of Jesus Christ."))

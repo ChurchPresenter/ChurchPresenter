@@ -29,14 +29,14 @@ fun ScheduleViewModel.addBibleVerse(
 ) {
     addOrPush(
         ScheduleItem.BibleVerseItem(
-        id = UUID.randomUUID().toString(),
-        bookName = bookName,
-        chapter = chapter,
-        verseNumber = verseNumber,
-        verseText = verseText,
-        verseRange = verseRange,
-        bookId = bookId,
-    ),
+            id = UUID.randomUUID().toString(),
+            bookName = bookName,
+            chapter = chapter,
+            verseNumber = verseNumber,
+            verseText = verseText,
+            verseRange = verseRange,
+            bookId = bookId,
+        ),
     )
 }
 

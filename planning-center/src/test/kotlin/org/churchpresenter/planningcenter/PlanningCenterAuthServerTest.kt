@@ -34,9 +34,9 @@ class PlanningCenterAuthServerTest {
         runCatching {
             Socket().apply {
                 connect(
-            InetSocketAddress("127.0.0.1", Constants.PLANNING_CENTER_OAUTH_PORT),
-            200,
-        )
+                    InetSocketAddress("127.0.0.1", Constants.PLANNING_CENTER_OAUTH_PORT),
+                    200,
+                )
             }.close()
         }.isSuccess
 

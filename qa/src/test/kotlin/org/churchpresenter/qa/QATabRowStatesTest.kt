@@ -48,7 +48,7 @@ class QATabRowStatesTest {
             settings = voting(),
             seed = {
                 askAll("nobody voted")
-            approveQuestion(questions.single().id)
+                approveQuestion(questions.single().id)
             },
         ) { _, _, _ ->
             assertFalse(showsContainingText("▲"), renderedText().toString())

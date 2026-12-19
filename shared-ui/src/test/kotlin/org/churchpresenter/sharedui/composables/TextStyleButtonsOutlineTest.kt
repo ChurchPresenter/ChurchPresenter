@@ -45,7 +45,7 @@ class TextStyleButtonsOutlineTest {
                     outline = state,
                     onOutlineChange = {
                         state = it
-                    current = it
+                        current = it
                     },
                 )
             }
@@ -162,7 +162,7 @@ class TextStyleButtonsOutlineTest {
                     outline = state,
                     onOutlineChange = {
                         state = it
-                    outline = it
+                        outline = it
                     },
                 )
             }

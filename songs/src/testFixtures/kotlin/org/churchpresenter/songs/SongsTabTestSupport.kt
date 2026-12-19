@@ -123,6 +123,30 @@ class TabReports {
     var settingsAfterChange: AppSettings? = null
 }
 
+/** Writes each fixture song into its songbook's folder under [dir]. */
+private fun writeSongs(dir: File, songs: List<SongFixture>) {
+    val parser = SongFileParser()
+    songs.forEach { s ->
+        val book = File(dir, s.songbook).apply { mkdirs() }
+        parser.writeSongFile(
+            SongItem(
+                number = s.number,
+                title = s.title,
+                songbook = s.songbook,
+                author = s.author,
+                lyrics = s.lyrics,
+                secondaryTitle = s.secondaryTitle,
+                secondaryLyrics = s.secondaryLyrics,
+                sectionOrder = s.sectionOrder,
+                notes = s.notes,
+                sectionNotes = s.sectionNotes,
+                alias = s.alias,
+            ),
+            File(book, "${s.number} - ${s.title}.song").absolutePath,
+        )
+    }
+}
+
 /**
  * Writes [songs] into a temp songbook folder, builds a real [SongsViewModel] over it, composes
  * `SongsTab`, and runs [block].
@@ -212,26 +236,7 @@ fun songsTab(
 ) {
     val dir = Files.createTempDirectory("cp-songs-tab").toFile()
     try {
-        val parser = SongFileParser()
-        songs.forEach { s ->
-            val book = File(dir, s.songbook).apply { mkdirs() }
-            parser.writeSongFile(
-                SongItem(
-                    number = s.number,
-                    title = s.title,
-                    songbook = s.songbook,
-                    author = s.author,
-                    lyrics = s.lyrics,
-                    secondaryTitle = s.secondaryTitle,
-                    secondaryLyrics = s.secondaryLyrics,
-                    sectionOrder = s.sectionOrder,
-                    notes = s.notes,
-                    sectionNotes = s.sectionNotes,
-                    alias = s.alias,
-                ),
-                File(book, "${s.number} - ${s.title}.song").absolutePath,
-            )
-        }
+        writeSongs(dir, songs)
         val settings = AppSettings(
             keyboardShortcutSettings = KeyboardShortcutSettings(focusSearchOnTabOpen = focusSearchOnOpen),
         ).withSongsEverywhere(songSettings.copy(storageDirectory = dir.absolutePath))
@@ -244,13 +249,13 @@ fun songsTab(
                     it
                 } else {
                     it.copy(
-                    projectionSettings = it.projectionSettings.copy(
-                        outputProfiles = listOf(
-                            OutputProfile(id = "stage", displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR),
+                        projectionSettings = it.projectionSettings.copy(
+                            outputProfiles = listOf(
+                                OutputProfile(id = "stage", displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR),
+                            ),
+                            screenAssignments = listOf(ScreenAssignment(activeProfileId = "stage")),
                         ),
-                        screenAssignments = listOf(ScreenAssignment(activeProfileId = "stage")),
-                    ),
-                )
+                    )
                 }
             }
         val vm = SongsViewModel(
@@ -265,40 +270,44 @@ fun songsTab(
             setContent {
                 PinnedFonts {
                     ThemedForTest(themeMode) {
-                      CompositionLocalProvider(LocalShortcuts provides shortcuts) {
-                       key(tabVisit.value) {
-                        SongsTab(
-                            viewModel = vm,
-                            appSettings = settingsOverride.value ?: settings,
-                            onOpenSettings = onOpenSettings,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                reports.settingsAfterChange = transform(reports.settingsAfterChange ?: settings)
-                            },
-                            onAddToSchedule =
-                                if (withOnAddToSchedule) { { _, title, _, _ -> reports.scheduled += title } } else null,
-                            onSongItemSelected = { reports.selectedSection = it },
-                            onAllSectionsChanged = { reports.allSections += it },
-                            onSectionIndexChanged = { reports.sectionIndex = it },
-                            onLineIndexChanged = { reports.lineIndex = it },
-                            onPresenting = { reports.presenting += it },
-                            isPresenting = isPresenting,
-                            playCounts = playCounts,
-                            onSongWentLive = onSongWentLive,
-                            titleSlideFor = titleSlideFor,
-                            songEditor = songEditor,
-                            chooseSongsFolder = chooseSongsFolder,
-                            onInstanceLinkSendProject = onInstanceLinkSendProject,
-                            onInstanceLinkSendSongSection = onInstanceLinkSendSongSection,
-                            typicalSongSeconds = typicalSongSeconds,
-                            selectedSongItem = scheduleSelection.value,
-                            selectedSongItemVersion = scheduleSelectionVersion.value,
-                            selectedSongItemAction = scheduleAction.value,
-                            commands = commands,
-                            onAdvancePastEnd = onAdvancePastEnd,
-                        )
-                       }
-                      }
+                        CompositionLocalProvider(LocalShortcuts provides shortcuts) {
+                            key(tabVisit.value) {
+                                SongsTab(
+                                    viewModel = vm,
+                                    appSettings = settingsOverride.value ?: settings,
+                                    onOpenSettings = onOpenSettings,
+                                    onSettingsChange = { transform ->
+                                        reports.settingsChanges++
+                                        reports.settingsAfterChange = transform(reports.settingsAfterChange ?: settings)
+                                    },
+                                    onAddToSchedule =
+                                    if (withOnAddToSchedule) {
+                                        { _, title, _, _ -> reports.scheduled += title }
+                                    } else {
+                                        null
+                                    },
+                                    onSongItemSelected = { reports.selectedSection = it },
+                                    onAllSectionsChanged = { reports.allSections += it },
+                                    onSectionIndexChanged = { reports.sectionIndex = it },
+                                    onLineIndexChanged = { reports.lineIndex = it },
+                                    onPresenting = { reports.presenting += it },
+                                    isPresenting = isPresenting,
+                                    playCounts = playCounts,
+                                    onSongWentLive = onSongWentLive,
+                                    titleSlideFor = titleSlideFor,
+                                    songEditor = songEditor,
+                                    chooseSongsFolder = chooseSongsFolder,
+                                    onInstanceLinkSendProject = onInstanceLinkSendProject,
+                                    onInstanceLinkSendSongSection = onInstanceLinkSendSongSection,
+                                    typicalSongSeconds = typicalSongSeconds,
+                                    selectedSongItem = scheduleSelection.value,
+                                    selectedSongItemVersion = scheduleSelectionVersion.value,
+                                    selectedSongItemAction = scheduleAction.value,
+                                    commands = commands,
+                                    onAdvancePastEnd = onAdvancePastEnd,
+                                )
+                            }
+                        }
                     }
                 }
             }

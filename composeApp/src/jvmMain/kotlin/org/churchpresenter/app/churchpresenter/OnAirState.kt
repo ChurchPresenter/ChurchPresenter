@@ -68,7 +68,7 @@ internal fun scheduleRowOnAir(item: ScheduleItem, state: OnAirState): Boolean = 
         Presenting.ANNOUNCEMENTS in state.content && (item.isTimer || item.text == state.announcementText)
     is ScheduleItem.LowerThirdItem ->
         Presenting.LOWER_THIRD in state.content &&
-        state.lowerThirdName.isNotEmpty() && state.lowerThirdName in setOf(item.presetLabel, item.presetId)
+            state.lowerThirdName.isNotEmpty() && state.lowerThirdName in setOf(item.presetLabel, item.presetId)
     is ScheduleItem.DictionaryItem ->
         (Presenting.DICTIONARY in state.content || Presenting.ANNOUNCEMENTS in state.content) &&
             item.word == state.dictionaryWord

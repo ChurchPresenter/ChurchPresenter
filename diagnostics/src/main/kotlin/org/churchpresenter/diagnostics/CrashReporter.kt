@@ -295,7 +295,7 @@ object CrashReporter {
         // Create lock file for this run
         try {
             runningFile.parentFile?.mkdirs()
-        runningFile.createNewFile()
+            runningFile.createNewFile()
         } catch (_: Exception) {}
 
         // Delete lock file on clean exit
@@ -598,10 +598,10 @@ object CrashReporter {
             if (!Sentry.isEnabled()) return
             Sentry.addBreadcrumb(
                 Breadcrumb().apply {
-                this.message = message
-                this.category = category
-                this.level = level
-            },
+                    this.message = message
+                    this.category = category
+                    this.level = level
+                },
             )
         } catch (_: Exception) {}
     }
@@ -667,10 +667,10 @@ object CrashReporter {
             val eventId = Sentry.captureEvent(event)
             Sentry.feedback().capture(
                 Feedback(comment).apply {
-                setAssociatedEventId(eventId)
-                if (name.isNotBlank()) this.name = name
-                if (email.isNotBlank()) contactEmail = email
-            },
+                    setAssociatedEventId(eventId)
+                    if (name.isNotBlank()) this.name = name
+                    if (email.isNotBlank()) contactEmail = email
+                },
             )
             Sentry.flush(FLUSH_TIMEOUT_MS)
         } catch (_: Exception) {}

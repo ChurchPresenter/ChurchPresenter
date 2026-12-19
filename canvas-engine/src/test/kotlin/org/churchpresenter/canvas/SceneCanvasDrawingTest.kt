@@ -333,8 +333,8 @@ class SceneCanvasDrawingTest {
         val drawn = draw("rectangle") {
             onNodeWithTag(canvasTag).performMouseInput {
                 moveTo(Offset(80f, 80f))
-            press()
-            release()
+                press()
+                release()
             }
             waitForIdle()
         }

@@ -166,8 +166,8 @@ internal class AppShowHost(
             0
         } else {
             requireNotNull(action.screen.trim().toIntOrNull()) {
-            "No screen called ${action.screen}"
-        } - 1
+                "No screen called ${action.screen}"
+            } - 1
         }
         val holds = presenterManager.screenHolds.value
         // Absent toggles: release what is held, otherwise hold. "all" releases only when every screen is held.

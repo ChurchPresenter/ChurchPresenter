@@ -231,7 +231,7 @@ class BackgroundSettingsTabTest {
 
         val json = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = true
+            encodeDefaults = true
         }
         val restored = json.decodeFromString<AppSettings>(json.encodeToString(settings()))
         assertEquals("#654321", restored.backgroundSettings.defaultBackgroundColor)
@@ -246,7 +246,7 @@ class BackgroundSettingsTabTest {
     fun `the quick-tray override is not written to settings json`() = backgroundTab { settings ->
         val json = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = true
+            encodeDefaults = true
         }
         val encoded = json.encodeToString(settings())
         assertEquals(

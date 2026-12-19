@@ -237,7 +237,7 @@ internal object AutostartEntries {
             <true/>
         </dict>
         </plist>
-        """.trimIndent()
+    """.trimIndent()
 
     internal fun linuxDesktopContent(exe: String): String = """
         [Desktop Entry]
@@ -245,7 +245,7 @@ internal object AutostartEntries {
         Name=${AutoStartManager.APP_NAME}
         Exec="${escapeExec(exe)}"
         X-GNOME-Autostart-enabled=true
-        """.trimIndent()
+    """.trimIndent()
 
     internal fun escapeXml(s: String): String = s
         .replace("&", "&amp;")

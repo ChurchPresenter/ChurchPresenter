@@ -152,11 +152,11 @@ internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = Schedul
         addLowerThird(presetId, presetLabel, pauseAtFrame, pauseDurationMs)
     },
     addAnnouncement = {
-        text, textColor, backgroundColor, fontSize, fontType, bold, italic, underline,
-        shadow, shadowColor, shadowSize, shadowOpacity, horizontalAlignment, position,
-        animationType, animationDuration, loopCount, isTimer, timerHours, timerMinutes,
-        timerSeconds, timerTextColor, timerExpiredText, timerMode, targetHour,
-        targetMinute, targetSecond, liveClockFormat, backdrop, outline, showForSeconds,
+            text, textColor, backgroundColor, fontSize, fontType, bold, italic, underline,
+            shadow, shadowColor, shadowSize, shadowOpacity, horizontalAlignment, position,
+            animationType, animationDuration, loopCount, isTimer, timerHours, timerMinutes,
+            timerSeconds, timerTextColor, timerExpiredText, timerMode, targetHour,
+            targetMinute, targetSecond, liveClockFormat, backdrop, outline, showForSeconds,
         ->
         addAnnouncement(
             text, textColor, backgroundColor, fontSize, fontType, bold, italic,

@@ -259,8 +259,8 @@ class SongsViewModel(
                     null
                 } else {
                     withContext(ioDispatcher) {
-                    SongFileParser.readSongCache(storageDir)
-                }
+                        SongFileParser.readSongCache(storageDir)
+                    }
                 }
                 // Phase 1: the cache, for instant display at startup -- only while nothing is shown.
                 // On a reload the cache is older than what is on screen, and showing it put an

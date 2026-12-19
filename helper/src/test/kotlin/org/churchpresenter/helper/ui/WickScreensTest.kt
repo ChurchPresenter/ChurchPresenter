@@ -47,7 +47,7 @@ class WickScreensTest {
     private val done = mutableListOf<HelperAction>()
     private val executor = HelperActionExecutor {
         done += it
-    ActionOutcome.Done()
+        ActionOutcome.Done()
     }
 
     private fun ComposeUiTest.setup(state: HelperState, screens: List<HelperScreen>) {

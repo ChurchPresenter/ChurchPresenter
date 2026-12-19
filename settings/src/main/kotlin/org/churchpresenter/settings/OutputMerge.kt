@@ -176,10 +176,10 @@ fun ProjectionSettings.resolveMerge(
         saved
     } else {
         saved.copy(
-        tiles = saved.tiles.map { it.copy(correction = TileCorrection()) },
-        relaxed = false,
-        testPattern = TestPattern.OFF,
-    )
+            tiles = saved.tiles.map { it.copy(correction = TileCorrection()) },
+            relaxed = false,
+            testPattern = TestPattern.OFF,
+        )
     }
     val tiles = merge.tiles.distinctBy { it.output }
     val members = tiles.map { tile ->

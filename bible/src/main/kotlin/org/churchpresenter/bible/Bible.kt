@@ -184,11 +184,11 @@ class Bible {
             val name = parsedBookNames[b] ?: "Book $b"
             books.add(
                 BibleBook(
-                book = name,
-                bookId = b.toString(),
-                chapterCount = parsedChapterCounts[b] ?: 0,
-                abbreviation = generateAbbreviation(name),
-            ),
+                    book = name,
+                    bookId = b.toString(),
+                    chapterCount = parsedChapterCounts[b] ?: 0,
+                    abbreviation = generateAbbreviation(name),
+                ),
             )
         }
     }
@@ -382,11 +382,11 @@ class Bible {
                 ?: "Book $b"
             books.add(
                 BibleBook(
-                book = name,
-                bookId = b.toString(),
-                chapterCount = state.bookChapterMap[b]?.maxOrNull() ?: 0,
-                abbreviation = generateAbbreviation(name),
-            ),
+                    book = name,
+                    bookId = b.toString(),
+                    chapterCount = state.bookChapterMap[b]?.maxOrNull() ?: 0,
+                    abbreviation = generateAbbreviation(name),
+                ),
             )
         }
     }
@@ -517,15 +517,15 @@ class Bible {
 
         bsl.add(
             BibleSearch(
-            book = bookName,
-            chapter = chapter,
-            verse = verse,
-            verseText = "$bookName $chapter:$verse ${bv.verseText}",
-            bookId = bv.book,
-            chapterNumber = bv.chapter,
-            verseNumber = bv.verseNumber,
-            matchedText = bv.verseText,
-        ),
+                book = bookName,
+                chapter = chapter,
+                verse = verse,
+                verseText = "$bookName $chapter:$verse ${bv.verseText}",
+                bookId = bv.book,
+                chapterNumber = bv.chapter,
+                verseNumber = bv.verseNumber,
+                matchedText = bv.verseText,
+            ),
         )
     }
 

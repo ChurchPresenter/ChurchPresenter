@@ -96,8 +96,8 @@ class ThemeTest {
             failures.isEmpty(),
             "unreadable colour pairings: " + failures.joinToString {
                 "${it.first} ${it.second} = %.2f:1".format(
-                it.third,
-            )
+                    it.third,
+                )
             },
         )
     }

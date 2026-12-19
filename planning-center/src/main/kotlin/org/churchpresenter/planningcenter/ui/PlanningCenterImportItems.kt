@@ -77,96 +77,96 @@ internal fun PcoImportHeader(
     settings: PlanningCenterSettings,
     onDisconnect: () -> Unit,
 ) {
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    Dropdown(
-        entries = viewModel.serviceTypes.map { it.id to it.name }.map {
-            MenuEntry.Item(key = it.first, label = it.second)
-        },
-        selectedKey = viewModel.selectedServiceTypeId,
-        onSelect = { id -> viewModel.selectServiceType(id) },
-        modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_SERVICE_TYPE),
-        label = stringResource(Res.string.planning_center_import_service_type),
-    )
-    if (viewModel.plans.isNotEmpty() && !viewModel.isLoadingPlans) {
-        Spacer(Modifier.width(12.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Dropdown(
-            entries = viewModel.plans.map { plan ->
-                plan.id to "${plan.title}${if (plan.dates.isNotBlank()) " — ${plan.dates}" else ""}"
-            }.map { MenuEntry.Item(key = it.first, label = it.second) },
-            selectedKey = viewModel.selectedPlanId ?: "",
-            onSelect = { viewModel.selectPlan(it) },
-            modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_PLAN),
-            label = stringResource(Res.string.planning_center_import_select_plan),
+            entries = viewModel.serviceTypes.map { it.id to it.name }.map {
+                MenuEntry.Item(key = it.first, label = it.second)
+            },
+            selectedKey = viewModel.selectedServiceTypeId,
+            onSelect = { id -> viewModel.selectServiceType(id) },
+            modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_SERVICE_TYPE),
+            label = stringResource(Res.string.planning_center_import_service_type),
+        )
+        if (viewModel.plans.isNotEmpty() && !viewModel.isLoadingPlans) {
+            Spacer(Modifier.width(12.dp))
+            Dropdown(
+                entries = viewModel.plans.map { plan ->
+                    plan.id to "${plan.title}${if (plan.dates.isNotBlank()) " — ${plan.dates}" else ""}"
+                }.map { MenuEntry.Item(key = it.first, label = it.second) },
+                selectedKey = viewModel.selectedPlanId ?: "",
+                onSelect = { viewModel.selectPlan(it) },
+                modifier = Modifier.weight(1f).guideTarget(GuideTargets.PCO_PLAN),
+                label = stringResource(Res.string.planning_center_import_select_plan),
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Box(
+            modifier = Modifier.size(8.dp).clip(CircleShape).background(AppTheme.colors.success),
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            stringResource(
+                Res.string.planning_center_status_connected,
+                settings.connectedPersonName.ifBlank { "?" },
+            ),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.success,
+        )
+        Spacer(Modifier.width(10.dp))
+        StandardButton(
+            text = stringResource(Res.string.planning_center_disconnect),
+            onClick = onDisconnect,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
     }
-    Spacer(Modifier.width(12.dp))
-    Box(
-        modifier = Modifier.size(8.dp).clip(CircleShape).background(AppTheme.colors.success),
-    )
-    Spacer(Modifier.width(6.dp))
-    Text(
-        stringResource(
-            Res.string.planning_center_status_connected,
-            settings.connectedPersonName.ifBlank { "?" },
-        ),
-        style = AppTheme.typography.caption,
-        color = AppTheme.colors.success,
-    )
-    Spacer(Modifier.width(10.dp))
-    StandardButton(
-        text = stringResource(Res.string.planning_center_disconnect),
-        onClick = onDisconnect,
-        hierarchy = ButtonHierarchy.Secondary,
-        intent = ButtonIntent.Neutral,
-    )
-}
 }
 
 /** The items heading, with select all. */
 @Composable
 internal fun PcoItemsHeader(viewModel: PlanningCenterImportViewModel) {
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    Text(
-        stringResource(Res.string.planning_center_import_items),
-        style = AppTheme.typography.subtitle,
-        fontWeight = FontWeight.Bold,
-    )
-    Spacer(Modifier.width(12.dp))
-    val selectAllInteraction = remember { MutableInteractionSource() }
-    val canSelect = viewModel.planItems.isNotEmpty()
     Row(
-        modifier = Modifier.toggleRow(
-            checked = viewModel.allSelected,
-            onCheckedChange = { viewModel.setAllSelected(it) },
-            interaction = selectAllInteraction,
-            role = Role.Checkbox,
-            enabled = canSelect,
-        ),
+        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CheckboxControl(
-            checked = viewModel.allSelected,
-            onCheckedChange = null,
-            enabled = canSelect,
-            interactionSource = selectAllInteraction,
-            modifier = Modifier.minimumTouchTarget(),
-        )
         Text(
-            if (viewModel.allSelected) {
-                stringResource(Res.string.planning_center_import_deselect_all)
-            } else {
-                stringResource(Res.string.planning_center_import_select_all)
-            },
-            style = AppTheme.typography.caption,
+            stringResource(Res.string.planning_center_import_items),
+            style = AppTheme.typography.subtitle,
+            fontWeight = FontWeight.Bold,
         )
+        Spacer(Modifier.width(12.dp))
+        val selectAllInteraction = remember { MutableInteractionSource() }
+        val canSelect = viewModel.planItems.isNotEmpty()
+        Row(
+            modifier = Modifier.toggleRow(
+                checked = viewModel.allSelected,
+                onCheckedChange = { viewModel.setAllSelected(it) },
+                interaction = selectAllInteraction,
+                role = Role.Checkbox,
+                enabled = canSelect,
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CheckboxControl(
+                checked = viewModel.allSelected,
+                onCheckedChange = null,
+                enabled = canSelect,
+                interactionSource = selectAllInteraction,
+                modifier = Modifier.minimumTouchTarget(),
+            )
+            Text(
+                if (viewModel.allSelected) {
+                    stringResource(Res.string.planning_center_import_deselect_all)
+                } else {
+                    stringResource(Res.string.planning_center_import_select_all)
+                },
+                style = AppTheme.typography.caption,
+            )
+        }
     }
-}
 }
 
 /**
@@ -180,72 +180,72 @@ internal fun PcoPlanItemRow(
     isFetchingArrangement: String?,
     onAddSong: (PlanningCenterClient.PlanItem) -> Unit,
 ) {
-val pco = entry.pco
+    val pco = entry.pco
 // Scoped to the whole row (not just the button's branch) so the
 // attachments list below can also check it — a real accordion.
-var expanded by remember(pco.id) { mutableStateOf(false) }
-val hasScripture = viewModel.detectedScripturesByItemId[pco.id]?.isNotEmpty() == true
-val isExpandable = pco.itemType == PcoItemType.ITEM && !hasScripture &&
-    viewModel.attachmentsByItemId.containsKey(pco.id) &&
-    (viewModel.attachmentsByItemId[pco.id]?.size ?: 0) > 0
-Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-    Row(
-        modifier = Modifier.fillMaxWidth()
-            .then(
-                if (isExpandable) Modifier.rowClick { expanded = !expanded } else Modifier,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        when (pco.itemType) {
-            PcoItemType.SONG -> SongItemCells(entry, viewModel, isFetchingArrangement, onAddSong)
-            PcoItemType.HEADER -> {
-                CheckboxControl(
-                    checked = entry.selected,
-                    onCheckedChange = { viewModel.toggleItemSelected(pco.id) },
-                )
-                PlanItemTypeIcon(
-                    Icons.AutoMirrored.Filled.Label,
-                    tint = AppTheme.colors.warning,
-                )
-                Text(
-                    pco.title,
-                    style = AppTheme.typography.subtitle,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
-                )
+    var expanded by remember(pco.id) { mutableStateOf(false) }
+    val hasScripture = viewModel.detectedScripturesByItemId[pco.id]?.isNotEmpty() == true
+    val isExpandable = pco.itemType == PcoItemType.ITEM && !hasScripture &&
+        viewModel.attachmentsByItemId.containsKey(pco.id) &&
+        (viewModel.attachmentsByItemId[pco.id]?.size ?: 0) > 0
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .then(
+                    if (isExpandable) Modifier.rowClick { expanded = !expanded } else Modifier,
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            when (pco.itemType) {
+                PcoItemType.SONG -> SongItemCells(entry, viewModel, isFetchingArrangement, onAddSong)
+                PcoItemType.HEADER -> {
+                    CheckboxControl(
+                        checked = entry.selected,
+                        onCheckedChange = { viewModel.toggleItemSelected(pco.id) },
+                    )
+                    PlanItemTypeIcon(
+                        Icons.AutoMirrored.Filled.Label,
+                        tint = AppTheme.colors.warning,
+                    )
+                    Text(
+                        pco.title,
+                        style = AppTheme.typography.subtitle,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                PcoItemType.MEDIA -> {
+                    // PCO "media" items reference video/audio that lives
+                    // in the Media Library, not the Attachments API — the
+                    // "attachments" this endpoint would return are incidental
+                    // files, not the actual media, so there's nothing usable
+                    // to import. Show the row disabled — a greyed,
+                    // uncheckable checkbox and muted title (e.g. YouTube/
+                    // Vimeo videos, which are external links, not files).
+                    // Non-null (no-op) onCheckedChange keeps the same
+                    // minimumInteractiveComponentSize footprint as the
+                    // interactive rows so the checkbox stays aligned.
+                    CheckboxControl(checked = false, enabled = false, onCheckedChange = {})
+                    PlanItemTypeIcon(
+                        Icons.Filled.PlayCircle,
+                        tint = AppTheme.colors.onSurface.copy(alpha = 0.4f),
+                    )
+                    Text(
+                        pco.title,
+                        modifier = Modifier.weight(1f),
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+                        textDecoration = TextDecoration.LineThrough,
+                    )
+                }
+                else -> GenericItemCells(entry, viewModel, hasScripture)
             }
-            PcoItemType.MEDIA -> {
-                // PCO "media" items reference video/audio that lives
-                // in the Media Library, not the Attachments API — the
-                // "attachments" this endpoint would return are incidental
-                // files, not the actual media, so there's nothing usable
-                // to import. Show the row disabled — a greyed,
-                // uncheckable checkbox and muted title (e.g. YouTube/
-                // Vimeo videos, which are external links, not files).
-                // Non-null (no-op) onCheckedChange keeps the same
-                // minimumInteractiveComponentSize footprint as the
-                // interactive rows so the checkbox stays aligned.
-                CheckboxControl(checked = false, enabled = false, onCheckedChange = {})
-                PlanItemTypeIcon(
-                    Icons.Filled.PlayCircle,
-                    tint = AppTheme.colors.onSurface.copy(alpha = 0.4f),
-                )
-                Text(
-                    pco.title,
-                    modifier = Modifier.weight(1f),
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
-                    textDecoration = TextDecoration.LineThrough,
-                )
-            }
-            else -> GenericItemCells(entry, viewModel, hasScripture)
         }
+
+        ItemScriptures(pco, viewModel)
+
+        if (expanded && pco.itemType == PcoItemType.ITEM) ItemAttachments(pco, viewModel)
     }
-
-    ItemScriptures(pco, viewModel)
-
-    if (expanded && pco.itemType == PcoItemType.ITEM) ItemAttachments(pco, viewModel)
-}
 }
 
 /** A song row: matched to the library, or offering to add it. */
@@ -343,56 +343,56 @@ private fun RowScope.GenericItemCells(
 /** The scripture references detected in an item, each with its own checkbox. */
 @Composable
 private fun ItemScriptures(pco: PlanningCenterClient.PlanItem, viewModel: PlanningCenterImportViewModel) {
-val scriptures = viewModel.detectedScripturesByItemId[pco.id].orEmpty()
-if (scriptures.isNotEmpty()) {
-    val selectedScriptureIdx = viewModel.selectedScriptureIndices[pco.id].orEmpty()
-    scriptures.forEachIndexed { index, verse ->
-        LabeledCheckbox(
-            checked = index in selectedScriptureIdx,
-            onCheckedChange = { viewModel.toggleScriptureSelected(pco.id, index) },
-            label = verse.displayReference,
-            modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
-        )
+    val scriptures = viewModel.detectedScripturesByItemId[pco.id].orEmpty()
+    if (scriptures.isNotEmpty()) {
+        val selectedScriptureIdx = viewModel.selectedScriptureIndices[pco.id].orEmpty()
+        scriptures.forEachIndexed { index, verse ->
+            LabeledCheckbox(
+                checked = index in selectedScriptureIdx,
+                onCheckedChange = { viewModel.toggleScriptureSelected(pco.id, index) },
+                label = verse.displayReference,
+                modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
+            )
+        }
     }
-}
 }
 
 /** An expanded item's attachments, each with its own checkbox; unsupported files are struck through. */
 @Composable
 private fun ItemAttachments(pco: PlanningCenterClient.PlanItem, viewModel: PlanningCenterImportViewModel) {
-val attachments = viewModel.attachmentsByItemId[pco.id].orEmpty()
-val selectedIds = viewModel.selectedAttachmentIds[pco.id].orEmpty()
-attachments.forEach { att ->
-    val ext = att.filename.substringAfterLast('.', "").lowercase()
-    val supported = isSupportedAttachment(att.filename)
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        CheckboxControl(
-            checked = supported && att.id in selectedIds,
-            enabled = supported,
-            onCheckedChange = { viewModel.toggleAttachmentSelected(pco.id, att.id) },
-        )
-        val thumbUrl = att.thumbnailUrl
-        if (thumbUrl != null && isImageExtension(ext)) {
-            AttachmentThumbnail(thumbUrl, viewModel)
-        } else {
-            PlanItemTypeIcon(attachmentExtensionIcon(ext))
-        }
-        Text(
-            att.filename,
-            style = AppTheme.typography.caption,
-            color = if (supported) {
-                Color.Unspecified
+    val attachments = viewModel.attachmentsByItemId[pco.id].orEmpty()
+    val selectedIds = viewModel.selectedAttachmentIds[pco.id].orEmpty()
+    attachments.forEach { att ->
+        val ext = att.filename.substringAfterLast('.', "").lowercase()
+        val supported = isSupportedAttachment(att.filename)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            CheckboxControl(
+                checked = supported && att.id in selectedIds,
+                enabled = supported,
+                onCheckedChange = { viewModel.toggleAttachmentSelected(pco.id, att.id) },
+            )
+            val thumbUrl = att.thumbnailUrl
+            if (thumbUrl != null && isImageExtension(ext)) {
+                AttachmentThumbnail(thumbUrl, viewModel)
             } else {
-                AppTheme.colors.onSurface.copy(alpha = 0.4f)
-            },
-            textDecoration = if (supported) null else TextDecoration.LineThrough,
-        )
+                PlanItemTypeIcon(attachmentExtensionIcon(ext))
+            }
+            Text(
+                att.filename,
+                style = AppTheme.typography.caption,
+                color = if (supported) {
+                    Color.Unspecified
+                } else {
+                    AppTheme.colors.onSurface.copy(alpha = 0.4f)
+                },
+                textDecoration = if (supported) null else TextDecoration.LineThrough,
+            )
+        }
     }
-}
 }
 
 /** A green "✓ Matched" tag shown on song rows already matched to the local library. */

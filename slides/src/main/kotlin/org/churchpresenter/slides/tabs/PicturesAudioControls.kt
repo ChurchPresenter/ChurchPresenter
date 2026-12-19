@@ -228,21 +228,21 @@ private fun AudioMoreMenu(viewModel: PicturesViewModel) {
                 label = stringResource(Res.string.pictures_audio_replace),
                 onClick = {
                     open = false
-                replace()
+                    replace()
                 },
             )
             MenuItem(
                 label = stringResource(Res.string.pictures_audio_add_tracks),
                 onClick = {
                     open = false
-                add()
+                    add()
                 },
             )
             MenuItem(
                 label = stringResource(Res.string.pictures_audio_remove),
                 onClick = {
                     open = false
-                viewModel.removeAudio()
+                    viewModel.removeAudio()
                 },
             )
         }

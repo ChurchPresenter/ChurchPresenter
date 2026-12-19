@@ -25,8 +25,8 @@ abstract class ReferenceWatcherFixture {
     protected fun sticky(book: Int? = null, chapter: Int? = null, expiresAt: Long = 0L) =
         TestSticky().also {
             it.watchBook = book
-        it.watchChapter = chapter
-        it.watchExpiresAt = expiresAt
+            it.watchChapter = chapter
+            it.watchExpiresAt = expiresAt
         }
 
     /** Feeds utterances in order through one sticky context; returns all refs emitted. */

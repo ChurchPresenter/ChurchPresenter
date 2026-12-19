@@ -28,7 +28,7 @@ class MediaShoutEdgeCasesTest {
     private val temp: File = Files.createTempDirectory("mediashout-edges").toFile()
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
+        isLenient = true
     }
 
     @AfterTest
@@ -78,7 +78,7 @@ class MediaShoutEdgeCasesTest {
         val bare = """{"Properties":{"Name":"Bare","Type":1},"Pages":[${page(""""Name":"V1"""", textItem("x"))}]}"""
         val wrapped = """{"Properties":{"Name":"Wrapped","Type":{"${'$'}value":1}},
             |"Pages":[${page(""""Name":"V1"""", textItem("y"))}]}
-""".trimMargin().replace("\n", "")
+        """.trimMargin().replace("\n", "")
         assertEquals(listOf("Bare", "Wrapped"), songsOf("""{"Cues":[$bare,$wrapped]}""").map { it.title })
     }
 
@@ -86,7 +86,7 @@ class MediaShoutEdgeCasesTest {
     fun `a cue type that is neither a number nor a wrapper is not a song`() {
         val cue = """{"Properties":{"Name":"Odd","Type":["array"]},
             |"Pages":[${page(""""Name":"V1"""", textItem("x"))}]}
-""".trimMargin().replace("\n", "")
+        """.trimMargin().replace("\n", "")
         assertTrue(songsOf("""{"Cues":[$cue]}""").isEmpty())
     }
 

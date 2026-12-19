@@ -103,17 +103,17 @@ class WebTabBrowserBridgeTest {
     @Test
     fun `typing into the type-to-page field with a live browser injects JavaScript per character`() =
         webTab { presenter, _ ->
-        val browser = mockk<CefBrowser>(relaxed = true)
-        presenter.setPresentingMode(Presenting.WEBSITE)
-        presenter.setLiveBrowser(browser)
-        waitForIdle()
+            val browser = mockk<CefBrowser>(relaxed = true)
+            presenter.setPresentingMode(Presenting.WEBSITE)
+            presenter.setLiveBrowser(browser)
+            waitForIdle()
 
-        onNodeWithText(WebLabel.TYPE_TO_PAGE_PLACEHOLDER).performTextInput("hi")
-        waitForIdle()
+            onNodeWithText(WebLabel.TYPE_TO_PAGE_PLACEHOLDER).performTextInput("hi")
+            waitForIdle()
 
-        onNodeWithText("hi").assertExists()
-        verify(exactly = 2) { browser.executeJavaScript(any(), "", 0) }
-    }
+            onNodeWithText("hi").assertExists()
+            verify(exactly = 2) { browser.executeJavaScript(any(), "", 0) }
+        }
 
     @Test
     fun `typing a quote and a backslash escapes them for JavaScript`() = webTab { presenter, _ ->

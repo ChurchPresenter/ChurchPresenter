@@ -144,12 +144,12 @@ private fun fittedFontSize(
             style.fontSize
         } else {
             calculateAutoFitFontSize(
-            textMeasurer = measurer,
-            text = text,
-            baseStyle = baseStyle,
-            availableWidth = maxWidth.value.toInt(),
-            availableHeight = maxHeight.value.toInt(),
-        ).coerceAtMost(style.fontSize)
+                textMeasurer = measurer,
+                text = text,
+                baseStyle = baseStyle,
+                availableWidth = maxWidth.value.toInt(),
+                availableHeight = maxHeight.value.toInt(),
+            ).coerceAtMost(style.fontSize)
         }
     }
 }

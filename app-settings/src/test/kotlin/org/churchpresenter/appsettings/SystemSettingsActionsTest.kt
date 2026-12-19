@@ -355,7 +355,7 @@ class SystemSettingsActionsTest {
     private fun uploads(): List<File> = listOf("device_uploads", "device_presentations", "device_media").map {
         File(appDir, "$it/phone/file.bin").apply {
             parentFile.mkdirs()
-        writeText("x")
+            writeText("x")
         }.parentFile.parentFile
     }
 
@@ -376,7 +376,7 @@ class SystemSettingsActionsTest {
         val trees = uploads()
         val other = File(appDir, "lottie_presets/keep.json").apply {
             parentFile.mkdirs()
-        writeText("{}")
+            writeText("{}")
         }
         val ui = FakeUi(confirms = listOf(true))
 

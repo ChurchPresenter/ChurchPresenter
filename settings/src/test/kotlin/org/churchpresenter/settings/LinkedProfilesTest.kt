@@ -34,7 +34,7 @@ class LinkedProfilesTest {
     private fun follower(
         overrides: Set<String> = emptySet(),
         fontSize: Int = 70,
-            showQa: Boolean = true,
+        showQa: Boolean = true,
     ) = OutputProfile(
         id = "youth",
         name = "Youth night",
@@ -119,7 +119,7 @@ class LinkedProfilesTest {
         val chained = OutputProfile(
             id = "c",
             parentId = "youth",
-                overrides = setOf("look.media.pictures"),
+            overrides = setOf("look.media.pictures"),
             look = OutputLook(media = MediaLook(pictures = false)),
         )
         val resolved = proj(master(), follower(), orphan.copy(id = "o"), chained).withLinksResolved()
@@ -185,9 +185,9 @@ class LinkedProfilesTest {
             follower(
                 setOf(
                     "look.slide.qa",
-                "bibleSettings.translations[kjv.spb].textFontSize",
+                    "bibleSettings.translations[kjv.spb].textFontSize",
                 ),
-                    50,
+                50,
                 false,
             ),
         )
@@ -207,7 +207,7 @@ class LinkedProfilesTest {
             master(fontSize = 90),
             follower(setOf("look.slide.qa"), showQa = false),
             second,
-                other,
+            other,
         ).withLinksResolved()
         val unlinked = start.unlinkProfile("youth")
         val youth = unlinked.p("youth")

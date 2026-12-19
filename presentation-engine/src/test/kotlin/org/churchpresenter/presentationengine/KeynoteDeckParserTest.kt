@@ -56,12 +56,12 @@ class KeynoteDeckParserTest {
     private fun show(width: Float, height: Float, nodeIds: List<Long>): ByteArray {
         val size = Fixtures.ProtoWriter().apply {
             floatField(1, width)
-        floatField(2, height)
+            floatField(2, height)
         }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
         return Fixtures.ProtoWriter().apply {
             bytesField(3, tree)
-        bytesField(4, size)
+            bytesField(4, size)
         }.toByteArray()
     }
 
@@ -87,15 +87,15 @@ class KeynoteDeckParserTest {
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
         val point = Fixtures.ProtoWriter().apply {
             floatField(1, x)
-        floatField(2, y)
+            floatField(2, y)
         }.toByteArray()
         val size = Fixtures.ProtoWriter().apply {
             floatField(1, w)
-        floatField(2, h)
+            floatField(2, h)
         }.toByteArray()
         return Fixtures.ProtoWriter().apply {
             bytesField(1, point)
-        bytesField(2, size)
+            bytesField(2, size)
         }.toByteArray()
     }
 
@@ -432,7 +432,7 @@ class KeynoteDeckParserTest {
         val heightOnly = Fixtures.ProtoWriter().apply { floatField(2, 1080f) }.toByteArray()
         val zeroHeight = Fixtures.ProtoWriter().apply {
             floatField(1, 1920f)
-        floatField(2, 0f)
+            floatField(2, 0f)
         }.toByteArray()
         for (size in listOf(widthOnly, heightOnly, zeroHeight)) {
             val file = deck(Triple(1L, 1, document(2L)), Triple(2L, 2, sizedShow(size)), *slideObjects)
@@ -444,7 +444,7 @@ class KeynoteDeckParserTest {
     fun `a show with no slide tree yields nothing`() {
         val size = Fixtures.ProtoWriter().apply {
             floatField(1, 1920f)
-        floatField(2, 1080f)
+            floatField(2, 1080f)
         }.toByteArray()
         val noTree = Fixtures.ProtoWriter().apply { bytesField(4, size) }.toByteArray()
         assertNull(KeynoteDeckParser.parse(deck(Triple(1L, 1, document(2L)), Triple(2L, 2, noTree))))

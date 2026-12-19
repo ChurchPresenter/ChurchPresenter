@@ -126,7 +126,7 @@ class LowerThirdFolderTest {
 
         lowerThirdTab(folder = dir, onOpenLottieGen = { folder, saved ->
             openedOn = folder
-        onSaved = saved
+            onSaved = saved
         }) { _ ->
             onNodeWithText("Generate").performClick()
             waitForIdle()

@@ -146,7 +146,7 @@ private fun StartRows(
                         // service moves, and a hover answers "so when is that?" without arithmetic.
                         hint = clockText(at, use24Hour),
                         selected = pickedStart == at,
-                                onClick = {
+                        onClick = {
                             onChange(draft.copy(startText = clockText(at, use24Hour), followsPrevious = false))
                         },
                     )
@@ -205,7 +205,7 @@ private fun RunRows(draft: TimingDraft, measuredSeconds: Int?, onChange: (Timing
                     label = stringResource(Res.string.calendar_usually, formatDuration(measuredSeconds)),
                     hint = stringResource(Res.string.calendar_timing_usually_hint),
                     selected = draft.runSeconds() == measuredSeconds,
-                        onClick = { onChange(draft.copy(durationText = formatDuration(measuredSeconds))) },
+                    onClick = { onChange(draft.copy(durationText = formatDuration(measuredSeconds))) },
                 )
             }
             RUN_CHOICES.forEach { seconds ->

@@ -71,7 +71,7 @@ internal fun BackgroundConfigFill(
     val blurred = if (blurRadius > 0.dp) {
         Modifier.graphicsLayer {
             scaleX = BLUR_OVERSCAN
-        scaleY = BLUR_OVERSCAN
+            scaleY = BLUR_OVERSCAN
         }.blur(blurRadius)
     } else {
         Modifier

@@ -60,7 +60,7 @@ internal fun obsTab(
                 settings = state,
                 onSettingsChange = { transform ->
                     state = transform(state)
-                current = state
+                    current = state
                 },
                 obsManager = manager,
             )
@@ -163,7 +163,7 @@ internal fun ComposeUiTest.sceneFieldFor(mode: Presenting): SemanticsNodeInterac
     val boxes = obsFields().fetchSemanticsNodes(atLeastOneRootRequired = false)
         .filter {
             it.boundsInRoot.left >= captionBounds.right && it.boundsInRoot.top < captionBounds.bottom &&
-            it.boundsInRoot.bottom > captionBounds.top
+                it.boundsInRoot.bottom > captionBounds.top
         }
         .minByOrNull { it.boundsInRoot.left }
         ?: error("no scene box to the right of \"$label\"")
@@ -209,7 +209,7 @@ internal class BlackHoleSocket : AutoCloseable {
             }
         }.apply {
             isDaemon = true
-        start()
+            start()
         }
     }
 

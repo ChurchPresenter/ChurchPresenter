@@ -140,11 +140,11 @@ class TextBlockBackdropUniformWidthTest {
         var own = emptyList<Int>()
         runComposeUiTest {
             showBordered(uniform = true)
-        shared = bandWidths()
+            shared = bandWidths()
         }
         runComposeUiTest {
             showBordered(uniform = false)
-        own = bandWidths()
+            own = bandWidths()
         }
 
         assertEquals(own, shared, "the block plate is one shape either way")
@@ -156,7 +156,7 @@ class TextBlockBackdropUniformWidthTest {
         var widths = emptyList<Int>()
         runComposeUiTest {
             show(uniform = false)
-        widths = bandWidths()
+            widths = bandWidths()
         }
 
         assertEquals(lines.size, widths.size, "one band per line, got $widths")
@@ -171,7 +171,7 @@ class TextBlockBackdropUniformWidthTest {
         var widths = emptyList<Int>()
         runComposeUiTest {
             show(uniform = true)
-        widths = bandWidths()
+            widths = bandWidths()
         }
 
         assertEquals(lines.size, widths.size, "one band per line, got $widths")
@@ -186,11 +186,11 @@ class TextBlockBackdropUniformWidthTest {
         var shared = emptyList<Int>()
         runComposeUiTest {
             show(uniform = false)
-        own = bandWidths()
+            own = bandWidths()
         }
         runComposeUiTest {
             show(uniform = true)
-        shared = bandWidths()
+            shared = bandWidths()
         }
 
         // Every band, not just the first: the widest line's own band already equals the shared

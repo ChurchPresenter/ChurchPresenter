@@ -336,40 +336,40 @@ internal fun QATabScope.ClearAllDialog() {
                     text = stringResource(Res.string.qa_export_clear),
                     hierarchy = ButtonHierarchy.Tertiary,
                     onClick = {
-                    // Close the confirm dialog before the save dialog opens and snapshot
-                    // the questions so a concurrent clear cannot empty the export
-                    showClearConfirm = false
-                    val toExport = questions.toList()
-                    coroutineScope.launch {
-                        val path = FileChooser.platformInstance.save(
-                            location = null,
-                            suggestedName = "questions.txt",
-                            filters = listOf(FileNameExtensionFilter("Text files", "txt")),
-                            title = strExportTitle,
-                        )
-                        // Cancelling the save dialog aborts the clear — never delete unexported questions
-                        if (path != null) {
-                            try {
-                                withContext(Dispatchers.IO) {
-                                    path.toFile().writeText(
-                                        toExport.joinToString("\n") { q ->
-                                            val time = SimpleDateFormat("HH:mm", Locale.getDefault())
-                                                .format(Date(q.timestamp))
-                                            "[$time] [${q.status}] ${encodeQuestionLine(q.text)}"
-                                        },
-                                    )
+                        // Close the confirm dialog before the save dialog opens and snapshot
+                        // the questions so a concurrent clear cannot empty the export
+                        showClearConfirm = false
+                        val toExport = questions.toList()
+                        coroutineScope.launch {
+                            val path = FileChooser.platformInstance.save(
+                                location = null,
+                                suggestedName = "questions.txt",
+                                filters = listOf(FileNameExtensionFilter("Text files", "txt")),
+                                title = strExportTitle,
+                            )
+                            // Cancelling the save dialog aborts the clear — never delete unexported questions
+                            if (path != null) {
+                                try {
+                                    withContext(Dispatchers.IO) {
+                                        path.toFile().writeText(
+                                            toExport.joinToString("\n") { q ->
+                                                val time = SimpleDateFormat("HH:mm", Locale.getDefault())
+                                                    .format(Date(q.timestamp))
+                                                "[$time] [${q.status}] ${encodeQuestionLine(q.text)}"
+                                            },
+                                        )
+                                    }
+                                } catch (e: IOException) {
+                                    CrashReporter.reportException(e, context = "QATab.exportAndClear")
+                                    return@launch
                                 }
-                            } catch (e: IOException) {
-                                CrashReporter.reportException(e, context = "QATab.exportAndClear")
-                                return@launch
+                                qaManager.clearAll()
+                                output.setDisplayedQuestion(null)
+                                output.setShowQRCodeOnDisplay(false)
+                                presenting(Presenting.NONE)
                             }
-                            qaManager.clearAll()
-                            output.setDisplayedQuestion(null)
-                            output.setShowQRCodeOnDisplay(false)
-                            presenting(Presenting.NONE)
                         }
-                    }
-                },
+                    },
                 )
                 StandardButton(
                     text = stringResource(Res.string.cancel),

@@ -168,7 +168,7 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
                 countString(
                     unsaved,
                     Res.string.bible_editor_save_changes_one,
-                Res.string.bible_editor_save_changes_other,
+                    Res.string.bible_editor_save_changes_other,
                 )
             } else {
                 stringResource(Res.string.bible_editor_saved)

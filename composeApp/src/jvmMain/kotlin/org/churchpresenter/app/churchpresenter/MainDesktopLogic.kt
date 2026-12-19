@@ -28,9 +28,9 @@ internal fun computeVisibleTabs(
 ): List<Tabs> =
     (
         MENU_TABS.filter { tab ->
-        tab.name !in hiddenTabs && (tab != Tabs.COMPANION_SURFACE || hasCompanionTabConnections)
-    } + listOfNotNull(Tabs.CROSSWORD.takeIf { showCrosswordTab })
-    )
+            tab.name !in hiddenTabs && (tab != Tabs.COMPANION_SURFACE || hasCompanionTabConnections)
+        } + listOfNotNull(Tabs.CROSSWORD.takeIf { showCrosswordTab })
+        )
         .ifEmpty { listOf(Tabs.BIBLE) }
 
 internal fun clampedTabIndex(selectedTabIndex: Int, visibleTabs: List<Tabs>): Int =

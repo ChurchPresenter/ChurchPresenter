@@ -172,9 +172,9 @@ class OmtHardwareTest {
             val red = IntArray(SIZE * SIZE) { HALF_RED }
             assertNotNull(
                 pollFor(FRAME_ATTEMPTS) {
-                sender.send(red, SIZE, SIZE)
-            receiver.receive()
-            },
+                    sender.send(red, SIZE, SIZE)
+                    receiver.receive()
+                },
                 "no red frame",
             )
 

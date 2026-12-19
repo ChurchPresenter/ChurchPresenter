@@ -105,7 +105,7 @@ class SoftwarePlaybackTest {
         val player = Player()
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        audio.setVolume(0.25f)
+            audio.setVolume(0.25f)
         }
         setContent { SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = true) }
         waitForIdle()
@@ -118,7 +118,7 @@ class SoftwarePlaybackTest {
         val player = Player()
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        position.setDuration(60_000L)
+            position.setDuration(60_000L)
         }
         setContent {
             SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = false, stopOn = Runnable::run)

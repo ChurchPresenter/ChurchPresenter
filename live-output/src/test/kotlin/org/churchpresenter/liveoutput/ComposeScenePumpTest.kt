@@ -207,7 +207,7 @@ class ComposeScenePumpTest {
             fps = 60,
             shouldRender = {
                 polls.incrementAndGet()
-            false
+                false
             },
             onPark = { parks.incrementAndGet() },
         ) { Box(modifier = Modifier.fillMaxSize()) }

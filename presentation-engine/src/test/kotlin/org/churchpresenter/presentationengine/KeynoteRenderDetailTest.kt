@@ -57,14 +57,14 @@ class KeynoteRenderDetailTest {
             F.GEOMETRY_POSITION,
             ProtoWriter().apply {
                 floatField(F.POINT_X, x)
-            floatField(F.POINT_Y, y)
+                floatField(F.POINT_Y, y)
             }.toByteArray(),
         )
         bytesField(
             F.GEOMETRY_SIZE,
             ProtoWriter().apply {
                 floatField(F.SIZE_WIDTH, w)
-            floatField(F.SIZE_HEIGHT, h)
+                floatField(F.SIZE_HEIGHT, h)
             }.toByteArray(),
         )
         if (angle != null) floatField(F.GEOMETRY_ANGLE, angle)
@@ -196,8 +196,8 @@ class KeynoteRenderDetailTest {
         val image = BufferedImage(w, h, BufferedImage.TYPE_INT_RGB)
         image.createGraphics().apply {
             paint = color
-        fillRect(0, 0, w, h)
-        dispose()
+            fillRect(0, 0, w, h)
+            dispose()
         }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "png", out)

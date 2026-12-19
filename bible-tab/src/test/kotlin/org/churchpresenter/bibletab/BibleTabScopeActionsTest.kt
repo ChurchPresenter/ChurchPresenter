@@ -204,7 +204,7 @@ class BibleTabScopeActionsTest {
     fun `the mic disconnects a connected feed`() = runComposeUiTest {
         val stt = STTManager().also {
             managers += it
-        it.applyConnected()
+            it.applyConnected()
         }
         val tab = scope(stt = stt)
 

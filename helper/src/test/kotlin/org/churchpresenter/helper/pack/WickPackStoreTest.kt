@@ -25,7 +25,7 @@ class WickPackStoreTest {
         cacheFile = { cache },
         fetch = { url ->
             fetched += url
-        answer
+            answer
         },
         nowMillis = { now },
     )

@@ -75,7 +75,7 @@ class TitleBarsTest {
         val set = mutableListOf<Pair<Int, Int>>()
         setDwmTitleBar(dark) { attribute, value ->
             set += attribute to value
-        0
+            0
         }
 
         assertEquals(

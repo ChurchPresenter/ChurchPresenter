@@ -215,84 +215,84 @@ fun ContactUsDialogContent(
     // Same reason as openUrl: a test watches the copy instead of taking the real clipboard.
     copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
-        Panel(
-            modifier = Modifier.fillMaxWidth(),
-            color = AppTheme.colors.surface,
-        ) {
-            Column(modifier = Modifier.fillMaxWidth().padding(24.dp)) {
-                Text(
-                    text = stringResource(Res.string.contact_us_title),
-                    style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface,
-                )
+    Panel(
+        modifier = Modifier.fillMaxWidth(),
+        color = AppTheme.colors.surface,
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(24.dp)) {
+            Text(
+                text = stringResource(Res.string.contact_us_title),
+                style = AppTheme.typography.headline,
+                color = AppTheme.colors.onSurface,
+            )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(20.dp))
 
-                Column(
-                    modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    // Type selector — pill chips that wrap, mirroring the website's
-                    // contact form (a native dropdown here felt out of place).
-                    Column {
-                        FieldLabel(stringResource(Res.string.contact_type_label))
-                        Spacer(modifier = Modifier.height(6.dp))
-                        @OptIn(ExperimentalLayoutApi::class)
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            types.forEach { type ->
-                                TypePill(
-                                    label = type.first,
-                                    selected = selectedType == type,
-                                    onClick = { onSelectedTypeChange(type) },
-                                )
-                            }
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // Type selector — pill chips that wrap, mirroring the website's
+                // contact form (a native dropdown here felt out of place).
+                Column {
+                    FieldLabel(stringResource(Res.string.contact_type_label))
+                    Spacer(modifier = Modifier.height(6.dp))
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        types.forEach { type ->
+                            TypePill(
+                                label = type.first,
+                                selected = selectedType == type,
+                                onClick = { onSelectedTypeChange(type) },
+                            )
                         }
                     }
-
-                    TextField(
-                        value = name,
-                        onValueChange = onNameChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(Res.string.contact_name_label),
-                    )
-
-                    TextField(
-                        value = email,
-                        onValueChange = onEmailChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(Res.string.contact_email_label),
-                    )
-
-                    TextField(
-                        value = message,
-                        onValueChange = onMessageChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(Res.string.contact_message_label),
-                        multiline = true,
-                    )
                 }
 
-                ContactUsStatus(status, sentText)
+                TextField(
+                    value = name,
+                    onValueChange = onNameChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.contact_name_label),
+                )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
+                TextField(
+                    value = email,
+                    onValueChange = onEmailChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.contact_email_label),
+                )
 
-                ContactUsActions(
-                    canSend = name.isNotBlank() && message.isNotBlank() && status != SendStatus.Sending,
-                    onOpenInBrowser = { runCatching { openUrl(ContactReporter.WEB_CONTACT_URL) } },
-                    onCopyLink = copyText,
-                    onDismiss = onDismiss,
-                    onSend = onSend,
+                TextField(
+                    value = message,
+                    onValueChange = onMessageChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.contact_message_label),
+                    multiline = true,
                 )
             }
+
+            ContactUsStatus(status, sentText)
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(16.dp))
+
+            ContactUsActions(
+                canSend = name.isNotBlank() && message.isNotBlank() && status != SendStatus.Sending,
+                onOpenInBrowser = { runCatching { openUrl(ContactReporter.WEB_CONTACT_URL) } },
+                onCopyLink = copyText,
+                onDismiss = onDismiss,
+                onSend = onSend,
+            )
         }
     }
+}
 
 @Composable
 private fun FieldLabel(text: String) {

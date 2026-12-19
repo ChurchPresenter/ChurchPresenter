@@ -106,11 +106,11 @@ internal fun AppRootState.HelperHost(
     // or another window carries the lamp, it is that window's: this one could not be typed into.
     if (helperState.session.otherLamps == 0) {
         WickLamp(
-        modifier.padding(bottom = lift).onGloballyPositioned {
-            cornerBottom = it.boundsInRoot().bottom + liftPx
-        },
-        WickPlace.Main(helperCurrentTab),
-    )
+            modifier.padding(bottom = lift).onGloballyPositioned {
+                cornerBottom = it.boundsInRoot().bottom + liftPx
+            },
+            WickPlace.Main(helperCurrentTab),
+        )
     }
     if (wickIntroShowing) {
         WickIntro(

@@ -119,8 +119,8 @@ object FileKitFileChooser : FileChooser() {
                     when (mode) {
                         PickerMode.DIRECTORY ->
                             FileKit
-                            .openDirectoryPicker(directory = directory, dialogSettings = settings)
-                            ?.file?.let { listOf(it) }
+                                .openDirectoryPicker(directory = directory, dialogSettings = settings)
+                                ?.file?.let { listOf(it) }
                         PickerMode.MULTIPLE_FILES -> FileKit.openFilePicker(
                             type = type,
                             mode = FileKitMode.Multiple(),

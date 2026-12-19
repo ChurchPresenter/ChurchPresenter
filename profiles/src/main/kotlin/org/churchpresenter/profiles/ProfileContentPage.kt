@@ -78,61 +78,61 @@ private fun contentSwitches(profile: OutputProfile): ContentGroups {
     val scripture = buildList {
         add(
             ContentSwitch(stringResource(Res.string.bible), profile.showBible) { p, v ->
-            // Keeping the language mode it had when switched back on is not possible -- off is one
-            // of its values -- so on is "both", which every presenter reads as "whatever is picked".
-            p.copy(bibleMode = if (v == p.showBible) p.bibleMode else languageMode(v))
-        },
+                // Keeping the language mode it had when switched back on is not possible -- off is one
+                // of its values -- so on is "both", which every presenter reads as "whatever is picked".
+                p.copy(bibleMode = if (v == p.showBible) p.bibleMode else languageMode(v))
+            },
         )
         add(
             ContentSwitch(stringResource(Res.string.songs), profile.showSongs) { p, v ->
-            if (v == p.showSongs) p else p.copy(songMode = languageMode(v), songLookAhead = v && p.songLookAhead)
-        },
+                if (v == p.showSongs) p else p.copy(songMode = languageMode(v), songLookAhead = v && p.songLookAhead)
+            },
         )
         if (profile.showSongs) {
             add(
                 ContentSwitch(stringResource(Res.string.profile_song_look_ahead), profile.songLookAhead) { p, v ->
-                p.copy(songLookAhead = v && p.showSongs)
-            },
+                    p.copy(songLookAhead = v && p.showSongs)
+                },
             )
         }
         if (stageMonitor) addAll(stageChordSwitches(profile))
         add(
             ContentSwitch(stringResource(Res.string.tab_dictionary), profile.look.slide.dictionary) { p, v ->
-            p.withLook { withSlide { copy(dictionary = v) } }
-        },
+                p.withLook { withSlide { copy(dictionary = v) } }
+            },
         )
     }
     val media = mediaSwitches(profile)
     val overlays = buildList {
         add(
             ContentSwitch(stringResource(Res.string.content_announcements), profile.look.announcements) { p, v ->
-            p.withLook { copy(announcements = v) }
-        },
+                p.withLook { copy(announcements = v) }
+            },
         )
         if (profile.look.announcements) {
             val label = stringResource(Res.string.profile_announcements_over_content)
             add(
                 ContentSwitch(label, profile.announcementsOverContent, isContent = false) { p, v ->
-                p.copy(announcementsOverContent = v)
-            },
+                    p.copy(announcementsOverContent = v)
+                },
             )
         }
         add(
             ContentSwitch(stringResource(Res.string.tab_qa), profile.look.slide.qa) { p, v ->
-            p.withLook { withSlide { copy(qa = v) } }
-        },
+                p.withLook { withSlide { copy(qa = v) } }
+            },
         )
         add(
             ContentSwitch(stringResource(Res.string.profile_nav_live_captions), profile.look.captions) { p, v ->
-            p.withLook { copy(captions = v) }
-        },
+                p.withLook { copy(captions = v) }
+            },
         )
         if (profile.look.captions) {
             val label = stringResource(Res.string.profile_captions_over_content)
             add(
                 ContentSwitch(label, profile.captionsOverContent, isContent = false) { p, v ->
-                p.copy(captionsOverContent = v)
-            },
+                    p.copy(captionsOverContent = v)
+                },
             )
         }
     }

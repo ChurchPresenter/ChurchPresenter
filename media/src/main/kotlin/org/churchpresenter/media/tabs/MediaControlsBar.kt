@@ -170,7 +170,7 @@ private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel) {
 @Composable
 private fun MediaTabScope.MediaLoopControls(
     viewModel: MediaViewModel,
-    ) {
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -311,10 +311,10 @@ private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
                     if (viewModel.isMuted ||
                         viewModel.volume == 0f
                     ) {
-                            IconRes.drawable.ic_volume_off
-                        } else {
-                            IconRes.drawable.ic_volume_up
-                        },
+                        IconRes.drawable.ic_volume_off
+                    } else {
+                        IconRes.drawable.ic_volume_up
+                    },
                 ),
                 contentDescription = muteLabel,
                 onClick = { viewModel.audio.toggleMute() },

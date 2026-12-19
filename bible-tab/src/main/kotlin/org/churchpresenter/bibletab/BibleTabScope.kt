@@ -46,23 +46,23 @@ internal class BibleTabScope(
     val onFixDamagedVerses: ((path: String) -> Unit)? = null,
     val onAddToSchedule: (
         (
-        bookName: String,
-        chapter: Int,
-        verseNumber: Int,
-        verseText: String,
-        verseRange: String,
-        bookId: Int,
-    ) -> Unit
+            bookName: String,
+            chapter: Int,
+            verseNumber: Int,
+            verseText: String,
+            verseRange: String,
+            bookId: Int,
+        ) -> Unit
     )?,
     val onVerseSelected: (List<SelectedVerse>) -> Unit,
     val onInstanceLinkSendVerse: (
         (
-        bookName: String,
-        chapter: Int,
-        verseNumber: Int,
-        verseText: String,
-        verseRange: String,
-    ) -> Unit
+            bookName: String,
+            chapter: Int,
+            verseNumber: Int,
+            verseText: String,
+            verseRange: String,
+        ) -> Unit
     )?,
     val onInstanceLinkSendBibleHold: ((hold: Boolean) -> Unit)?,
     val onPresenting: (Presenting) -> Unit,
@@ -234,14 +234,14 @@ internal class BibleTabScope(
             val (verseStart, verseEnd) = verseSpan(primaryVerse.verseRange, primaryVerse.verseNumber)
             viewModel.logLiveReference(
                 LiveReference(
-                displayBookIndex = viewModel.selectedBookIndex.value,
-                chapter = primaryVerse.chapter,
-                verseStart = verseStart,
-                verseEnd = verseEnd,
-                source = source,
-                autoFollow = viewModel.autoFollowEnabled.value,
-                matchType = matchType,
-            ),
+                    displayBookIndex = viewModel.selectedBookIndex.value,
+                    chapter = primaryVerse.chapter,
+                    verseStart = verseStart,
+                    verseEnd = verseEnd,
+                    source = source,
+                    autoFollow = viewModel.autoFollowEnabled.value,
+                    matchType = matchType,
+                ),
             )
 
             viewModel.logGoLiveCorrection(viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart)
@@ -263,9 +263,9 @@ internal class BibleTabScope(
         }
         bibleOutput?.let {
             if (it.bibleHold.value) {
-            it.setBibleHold(false)
-            onInstanceLinkSendBibleHold?.invoke(false)
-        }
+                it.setBibleHold(false)
+                onInstanceLinkSendBibleHold?.invoke(false)
+            }
         }
         ui.heldForSearch = false
         onPresenting(Presenting.BIBLE)
@@ -309,7 +309,7 @@ internal class BibleTabScope(
         val movingDown = step == BibleStep.NEXT_VERSE
 
         val movingThroughVerses = movingUp || movingDown
-                if (splitBrowseMode && liveChapterVerses.isNotEmpty() && movingThroughVerses) {
+        if (splitBrowseMode && liveChapterVerses.isNotEmpty() && movingThroughVerses) {
             val refVerse = if (liveNavTargetVerse > 0) {
                 liveNavTargetVerse
             } else {

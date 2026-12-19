@@ -209,11 +209,11 @@ class PlanningCenterScriptureDetectorTest {
             verses = mapOf(
                 (43 to 3) to listOf(
                     BibleVerse(
-                    book = 43,
-                    chapter = 3,
-                    verseNumber = 16,
-                    verseText = "For God so loved the world",
-                ),
+                        book = 43,
+                        chapter = 3,
+                        verseNumber = 16,
+                        verseText = "For God so loved the world",
+                    ),
                 ),
             ),
         )

@@ -180,10 +180,10 @@ class RowActionsDialogContentTest {
     @Test
     fun `a wait takes seconds, and anything that is not a number is ignored`() =
         editor(listOf(Action.Wait(1.0))) { seen ->
-        type("Seconds", "x")
-        type("Seconds", "1.5")
-        assertEquals(listOf(Action.Wait(1.5)), save(seen))
-    }
+            type("Seconds", "x")
+            type("Seconds", "1.5")
+            assertEquals(listOf(Action.Wait(1.5)), save(seen))
+        }
 
     @Test
     fun `an ATEM key is upstream or downstream, counted from one, on or off`() =
@@ -255,19 +255,19 @@ class RowActionsDialogContentTest {
     @Test
     fun `a timer counts down seconds, to a time, or up`() =
         editor(listOf(Action.Timer(TimerModes.DURATION, 300))) { seen ->
-        type("Seconds", "90")
-        assertEquals(listOf(Action.Timer(TimerModes.DURATION, 90)), save(seen))
-        pick("Mode", "Until a time")
-        val until = onNodeWithText("UNTIL (HH:MM)")
-        until.requestFocus()
-        waitForIdle()
-        listOf(Key.One, Key.Zero, Key.Three, Key.Zero).forEach { key -> until.performKeyInput { pressKey(key) } }
-        waitForIdle()
-        assertEquals(listOf(Action.Timer(TimerModes.CLOCK, 90, "10:30")), save(seen))
-        pick("Mode", "Count up")
-        onNodeWithTag(rowActionFieldTag("Until (HH:mm)")).assertDoesNotExist()
-        assertEquals(TimerModes.COUNT_UP, (save(seen).single() as Action.Timer).mode)
-    }
+            type("Seconds", "90")
+            assertEquals(listOf(Action.Timer(TimerModes.DURATION, 90)), save(seen))
+            pick("Mode", "Until a time")
+            val until = onNodeWithText("UNTIL (HH:MM)")
+            until.requestFocus()
+            waitForIdle()
+            listOf(Key.One, Key.Zero, Key.Three, Key.Zero).forEach { key -> until.performKeyInput { pressKey(key) } }
+            waitForIdle()
+            assertEquals(listOf(Action.Timer(TimerModes.CLOCK, 90, "10:30")), save(seen))
+            pick("Mode", "Count up")
+            onNodeWithTag(rowActionFieldTag("Until (HH:mm)")).assertDoesNotExist()
+            assertEquals(TimerModes.COUNT_UP, (save(seen).single() as Action.Timer).mode)
+        }
 
     @Test
     fun `go live and preview pick a content row, and one from a newer build is shown but not edited`() = editor(

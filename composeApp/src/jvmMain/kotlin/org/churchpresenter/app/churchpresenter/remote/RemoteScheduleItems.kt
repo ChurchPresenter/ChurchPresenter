@@ -149,21 +149,21 @@ internal suspend fun emitRemoteTabSelection(
     // The Songs tab goes live with the song itself: its first section, in one push.
     is ScheduleItem.SongItem -> {
         songFlow.emit(RemoteSongSelection(item, goLive = true, source = source))
-    true
+        true
     }
     is ScheduleItem.PictureItem -> {
         pictureFlow.emit(item)
-    true
+        true
     }
     is ScheduleItem.PresentationItem -> {
         presentationFlow.emit(item)
-    true
+        true
     }
     // Without this a projected video set the presenter to MEDIA mode and played nothing: the file
     // is loaded by the Media tab, which only learns of it by being handed the item.
     is ScheduleItem.MediaItem -> {
         mediaFlow.emit(item)
-    true
+        true
     }
     else -> false
 }

@@ -161,9 +161,9 @@ private fun CrossReferenceCard(
                 .then(
                     if (row.available) {
                         Modifier.initialPassCombinedClickable(
-                        onClick = onClick,
-                        onDoubleClick = onDoubleClick,
-                    )
+                            onClick = onClick,
+                            onDoubleClick = onDoubleClick,
+                        )
                     } else {
                         Modifier
                     },
@@ -469,7 +469,7 @@ internal object CrossRefPopoverPosition : PopupPositionProvider {
             below
         } else {
             (anchorBounds.top - gap - popupContentSize.height)
-            .coerceIn(0, (windowSize.height - popupContentSize.height).coerceAtLeast(0))
+                .coerceIn(0, (windowSize.height - popupContentSize.height).coerceAtLeast(0))
         }
         return IntOffset(x, y)
     }

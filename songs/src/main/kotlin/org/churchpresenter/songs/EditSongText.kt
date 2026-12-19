@@ -69,12 +69,12 @@ internal fun insertSnippet(value: TextFieldValue, snippet: String, ownLine: Bool
         snippet
     } else {
         buildString {
-        if (before.isNotEmpty() && !before.endsWith("\n\n")) {
-            append(if (before.endsWith("\n")) "\n" else "\n\n")
+            if (before.isNotEmpty() && !before.endsWith("\n\n")) {
+                append(if (before.endsWith("\n")) "\n" else "\n\n")
+            }
+            append(snippet)
+            if (!after.startsWith("\n")) append("\n")
         }
-        append(snippet)
-        if (!after.startsWith("\n")) append("\n")
-    }
     }
     return TextFieldValue(before + piece + after, TextRange(start + piece.length))
 }

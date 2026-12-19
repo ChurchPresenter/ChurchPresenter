@@ -83,7 +83,7 @@ class EmbeddedPlaybackTest {
     fun `playing while the view model is playing is left alone`() {
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        play()
+            play()
         }
         val timer = mutableStateOf<javax.swing.Timer?>(null)
         val (mp, _) = player()
@@ -132,7 +132,7 @@ class EmbeddedPlaybackTest {
     fun `the end of the file finishes the clip`() {
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        play()
+            play()
         }
         val (mp, _) = player()
         events(vm).finished(mp)
@@ -144,7 +144,7 @@ class EmbeddedPlaybackTest {
     fun `a playback error pauses the clip`() {
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        play()
+            play()
         }
         val (mp, _) = player()
         events(vm).error(mp)
@@ -175,7 +175,7 @@ class EmbeddedPlaybackTest {
         val (mp, media) = player()
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        audio.setVolume(0.3f)
+            audio.setVolume(0.3f)
         }
         loadEmbedded(mp, vm, audioEnabled = true)
         verify { mp.audio().setVolume(30) }
@@ -188,7 +188,7 @@ class EmbeddedPlaybackTest {
         val (mp, _) = player()
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        play()
+            play()
         }
         loadEmbedded(mp, vm, audioEnabled = true)
         verify { mp.audio().setMute(false) }
@@ -226,8 +226,8 @@ class EmbeddedPlaybackTest {
         val (mp, media) = player()
         val vm = MediaViewModel().apply {
             loadMedia(url, "url")
-        looping.setLooping(true)
-        play()
+            looping.setLooping(true)
+            play()
         }
         setContent { EmbeddedPlayback(vm, mp, audioEnabled = false) }
         waitForIdle()

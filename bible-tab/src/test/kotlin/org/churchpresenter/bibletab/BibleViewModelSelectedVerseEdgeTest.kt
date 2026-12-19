@@ -32,31 +32,31 @@ class BibleViewModelSelectedVerseEdgeTest {
             dir,
             name = "p.spb",
             content = SpbFixture.buildContent(
-            title = "Primary",
-            books = listOf(SpbFixture.Book(43, "John", 3)),
-            verses = listOf(
-                SpbFixture.Verse(43, 3, 1, "English 1"),
-                SpbFixture.Verse(43, 3, 2, ""), // blank in the primary
-                SpbFixture.Verse(43, 3, 3, ""), // also blank, for an all-blank multi-selection
-                SpbFixture.Verse(43, 3, 4, "English 4"),
+                title = "Primary",
+                books = listOf(SpbFixture.Book(43, "John", 3)),
+                verses = listOf(
+                    SpbFixture.Verse(43, 3, 1, "English 1"),
+                    SpbFixture.Verse(43, 3, 2, ""), // blank in the primary
+                    SpbFixture.Verse(43, 3, 3, ""), // also blank, for an all-blank multi-selection
+                    SpbFixture.Verse(43, 3, 4, "English 4"),
+                ),
             ),
-        ),
         )
         // Secondary has all four verses.
         SpbFixture.spbFile(
             dir,
             name = "s.spb",
             content = SpbFixture.buildContent(
-            title = "Secondary",
-            books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
-            verses = (1..4).map { SpbFixture.Verse(43, 3, it, "Русский $it") },
-        ),
+                title = "Secondary",
+                books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
+                verses = (1..4).map { SpbFixture.Verse(43, 3, it, "Русский $it") },
+            ),
         )
         vm = BibleViewModel(
             AppSettings(
                 bibleSettings = BibleSettings(
-                storageDirectory = dir.absolutePath, primaryBible = "p.spb", secondaryBible = "s.spb",
-            ),
+                    storageDirectory = dir.absolutePath, primaryBible = "p.spb", secondaryBible = "s.spb",
+                ),
             ),
         )
         awaitUntil("load") { vm.books.value.isNotEmpty() && vm.isFullyLoaded }

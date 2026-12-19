@@ -174,9 +174,9 @@ private fun bandLanguageTexts(
         ""
     } else {
         listOfNotNull(
-        section.shownNumber()?.takeIf { showNumber }?.let { if (section.alias.isBlank()) "$it." else it },
-        titleOf(shown.first()).takeIf { it.isNotBlank() },
-    ).joinToString(" ")
+            section.shownNumber()?.takeIf { showNumber }?.let { if (section.alias.isBlank()) "$it." else it },
+            titleOf(shown.first()).takeIf { it.isNotBlank() },
+        ).joinToString(" ")
     }
     val linesOf = { language: Int -> pick(allLines.getOrElse(language) { emptyList() }) }
     return when {

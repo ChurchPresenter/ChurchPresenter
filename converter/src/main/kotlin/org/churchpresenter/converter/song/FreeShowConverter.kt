@@ -31,7 +31,7 @@ object FreeShowConverter {
 
     private val json = Json {
         isLenient = true
-    ignoreUnknownKeys = true
+        ignoreUnknownKeys = true
     }
 
     fun parse(file: File): FreeShowSong {

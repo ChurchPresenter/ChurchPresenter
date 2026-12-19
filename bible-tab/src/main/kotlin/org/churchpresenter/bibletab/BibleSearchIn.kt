@@ -81,7 +81,7 @@ internal fun SearchInDropdown(
 internal fun BibleTabScope.searchInSlot(options: List<SearchInOption>): (@Composable (Modifier) -> Unit)? =
     options.takeIf { it.isNotEmpty() }?.let {
         {
-            modifier ->
+                modifier ->
             SearchInDropdown(
                 options = options,
                 selectedFile = appSettings.bibleSettings.searchTranslationFile,

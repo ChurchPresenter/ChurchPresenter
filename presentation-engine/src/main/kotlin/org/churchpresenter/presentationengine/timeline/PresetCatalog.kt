@@ -135,12 +135,12 @@ internal object PresetCatalog {
             dir
         } else {
             when (dir) {
-            Direction.UP -> Direction.DOWN
-            Direction.DOWN -> Direction.UP
-            Direction.LEFT -> Direction.RIGHT
-            Direction.RIGHT -> Direction.LEFT
-            else -> dir
-        }
+                Direction.UP -> Direction.DOWN
+                Direction.DOWN -> Direction.UP
+                Direction.LEFT -> Direction.RIGHT
+                Direction.RIGHT -> Direction.LEFT
+                else -> dir
+            }
         }
     }
 

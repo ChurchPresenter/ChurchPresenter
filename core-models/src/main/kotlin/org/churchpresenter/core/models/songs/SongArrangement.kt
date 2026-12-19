@@ -65,15 +65,15 @@ internal fun unescapeNotes(value: String): String = buildString {
         when {
             c == '\\' && next == 'n' -> {
                 append('\n')
-            i += 2
+                i += 2
             }
             c == '\\' && next == '\\' -> {
                 append('\\')
-            i += 2
+                i += 2
             }
             else -> {
                 append(c)
-            i++
+                i++
             }
         }
     }

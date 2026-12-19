@@ -83,7 +83,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
                 "%.1fs / %.1fs".format(seekValue * total, total),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
-                    color = Tokens.Accent,
+                color = Tokens.Accent,
                 maxLines = 1,
             )
         }
@@ -105,7 +105,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = Tokens.DimText,
-                    textAlign = TextAlign.Center,
+                textAlign = TextAlign.Center,
                 maxLines = 2,
             )
         }
@@ -117,7 +117,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             onPlayPause = { isPlaying = !isPlaying },
             onSeek = {
                 seekValue = it
-            isPlaying = false
+                isPlaying = false
             },
         )
     }

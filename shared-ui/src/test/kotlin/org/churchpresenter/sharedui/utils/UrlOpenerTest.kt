@@ -74,12 +74,12 @@ class UrlOpenerTest {
             url = "",
             browseSupported = {
                 tried = true
-            true
+                true
             },
             browse = { tried = true },
             exec = {
                 tried = true
-            true
+                true
             },
         )
         assertFalse(opened)
@@ -96,7 +96,7 @@ class UrlOpenerTest {
             browse = { browsed = it },
             exec = {
                 execCalls++
-            true
+                true
             },
         )
         assertTrue(opened)
@@ -114,7 +114,7 @@ class UrlOpenerTest {
             browse = { error("must not be called") },
             exec = {
                 ran = it
-            true
+                true
             },
         )
         assertTrue(opened)
@@ -131,7 +131,7 @@ class UrlOpenerTest {
             browse = { throw UnsupportedOperationException("The BROWSE action is not supported") },
             exec = {
                 ran = it
-            true
+                true
             },
         )
         assertTrue(opened, "a throwing desktop is a reason to try the shell, not to give up")
@@ -160,7 +160,7 @@ class UrlOpenerTest {
             browse = { error("must not be called") },
             exec = {
                 tried += it
-            false
+                false
             },
         )
         assertFalse(opened, "nothing accepted the url")
@@ -181,7 +181,7 @@ class UrlOpenerTest {
             browse = { error("must not be called") },
             exec = {
                 tried += it
-            true
+                true
             },
         )
         assertEquals(1, tried.size, "the first command took it: $tried")
@@ -198,7 +198,7 @@ class UrlOpenerTest {
             browse = { URI(bad) },
             exec = {
                 ran = it
-            true
+                true
             },
         )
         assertTrue(opened)
@@ -221,7 +221,7 @@ class UrlOpenerTest {
             browse = { error("a settings uri is not a browser link") },
             exec = {
                 execed += it
-            true
+                true
             },
         )
 
@@ -240,7 +240,7 @@ class UrlOpenerTest {
             browse = { error("a settings uri is not a browser link") },
             exec = {
                 execed += it
-            true
+                true
             },
         )
 

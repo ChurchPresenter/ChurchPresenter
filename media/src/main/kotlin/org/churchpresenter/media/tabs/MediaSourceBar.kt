@@ -153,25 +153,25 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
                     title = selectFileLabel,
                     filters = listOf(
                         FileNameExtensionFilter(
-                        mediaFilesLabel,
-                        "mp4",
-                        "mov",
-                        "avi",
-                        "mkv",
-                        "wmv",
-                        "flv",
-                        "webm",
-                        "m4v",
-                        "mp3",
-                        "wav",
-                        "flac",
-                        "aac",
-                        "ogg",
-                        "wma",
-                        "m4a",
-                        "aiff",
-                        "opus",
-                    ),
+                            mediaFilesLabel,
+                            "mp4",
+                            "mov",
+                            "avi",
+                            "mkv",
+                            "wmv",
+                            "flv",
+                            "webm",
+                            "m4v",
+                            "mp3",
+                            "wav",
+                            "flac",
+                            "aac",
+                            "ogg",
+                            "wma",
+                            "m4a",
+                            "aiff",
+                            "opus",
+                        ),
                     ),
                     selectDirectory = false,
                 )
@@ -377,10 +377,10 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
                         path.startsWith("https://") ||
                         path.startsWith("rtsp://")
                     ) {
-                            path
-                        } else {
-                            java.io.File(path).name
-                        }
+                        path
+                    } else {
+                        java.io.File(path).name
+                    }
                     RecentChip(
                         name = displayName,
                         isActive = isActive,

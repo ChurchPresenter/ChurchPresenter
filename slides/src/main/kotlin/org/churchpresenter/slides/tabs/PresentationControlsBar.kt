@@ -236,8 +236,8 @@ private fun PresentationTabScope.PresentationLoopButton(viewModel: PresentationV
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s ->
                     s.copy(
-                    presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
-                )
+                        presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
+                    )
                 }
             },
             size = IconButtonSize.Small,
@@ -321,12 +321,12 @@ private fun PresentationTabScope.PresentationAnimationDropdown(viewModel: Presen
                 s.copy(
                     presentationSettings = s.presentationSettings.copy(
                         animationType = when (selected) {
-                    fadeText -> Constants.ANIMATION_FADE
-                    slideLeftText -> Constants.ANIMATION_SLIDE_LEFT
-                    slideRightText -> Constants.ANIMATION_SLIDE_RIGHT
-                    noneText -> Constants.ANIMATION_NONE
-                    else -> Constants.ANIMATION_CROSSFADE
-                },
+                            fadeText -> Constants.ANIMATION_FADE
+                            slideLeftText -> Constants.ANIMATION_SLIDE_LEFT
+                            slideRightText -> Constants.ANIMATION_SLIDE_RIGHT
+                            noneText -> Constants.ANIMATION_NONE
+                            else -> Constants.ANIMATION_CROSSFADE
+                        },
                     ),
                 )
             }

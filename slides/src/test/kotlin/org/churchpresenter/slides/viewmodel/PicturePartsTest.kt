@@ -128,7 +128,7 @@ class PicturePartsTest {
         var calls = 0
         val thumbs = PictureThumbnails(state, Dispatchers.Unconfined) {
             calls++
-        error("decoder closed")
+            error("decoder closed")
         }
         val file = File(dir, "x.png").apply { writeText("x") }
         assertNotNull(thumbs.decodeThumbnail(file, attempts = 2))

@@ -103,10 +103,10 @@ class PreviewSidebarDevModeTest {
         setContent {
             MaterialTheme {
                 LiveToolStrip {
-            LiveToolDivider()
-        PreviewModeToggle(on) {}
-        }
-        }
+                    LiveToolDivider()
+                    PreviewModeToggle(on) {}
+                }
+            }
         }
         onNodeWithTag(PREVIEW_MODE_TOGGLE_TAG).assertIsNotSelected()
         on = true

@@ -423,34 +423,34 @@ private fun QrMessageField(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-Column(modifier = modifier) {
-    Text(
-        stringResource(Res.string.qa_qr_message_label),
-        style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurface,
-    )
-    Spacer(Modifier.height(4.dp))
-    TextField(
-        value = qaSettings.qrCodeMessage,
-        onValueChange = {
-            onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
-        },
-        modifier = Modifier.fillMaxWidth(),
-        placeholder = stringResource(Res.string.qa_qr_message_default),
-        trailing = {
-            IconButton(
-                icon = Icons.Default.Refresh,
-                contentDescription = stringResource(Res.string.qa_qr_message_reset),
-                onClick = {
-                    onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
-                },
-                size = IconButtonSize.Compact,
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        },
-    )
-    Spacer(Modifier.height(8.dp))
-}
+    Column(modifier = modifier) {
+        Text(
+            stringResource(Res.string.qa_qr_message_label),
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurface,
+        )
+        Spacer(Modifier.height(4.dp))
+        TextField(
+            value = qaSettings.qrCodeMessage,
+            onValueChange = {
+                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = stringResource(Res.string.qa_qr_message_default),
+            trailing = {
+                IconButton(
+                    icon = Icons.Default.Refresh,
+                    contentDescription = stringResource(Res.string.qa_qr_message_reset),
+                    onClick = {
+                        onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
+                    },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            },
+        )
+        Spacer(Modifier.height(8.dp))
+    }
 }
 
 /** With the tunnel up: which address the QR code shows, and stopping the tunnel. */
@@ -462,44 +462,44 @@ private fun QaPublicToggle(
     onQaDisplayUrlChanged: (String) -> Unit,
     onStopTunnel: () -> Unit,
 ) {
-Text(
-    stringResource(Res.string.qa_qr_code_shows),
-    style = AppTheme.typography.captionSmall,
-    color = AppTheme.colors.onSurfaceVariant,
-)
-Spacer(Modifier.height(4.dp))
-
-Row(
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
-    modifier = Modifier.fillMaxWidth(),
-) {
-    val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl
-    StandardButton(
-        text = stringResource(Res.string.qa_local),
-        onClick = { onQaDisplayUrlChanged(serverUrl) },
-        modifier = Modifier.weight(1f),
-        hierarchy = if (isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
-        intent = if (isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+    Text(
+        stringResource(Res.string.qa_qr_code_shows),
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurfaceVariant,
     )
-    StandardButton(
-        text = stringResource(Res.string.qa_public),
-        onClick = { onQaDisplayUrlChanged(tunnelUrl) },
-        modifier = Modifier.weight(1f),
-        hierarchy = if (!isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
-        intent = if (!isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
-    )
-}
+    Spacer(Modifier.height(4.dp))
 
-Spacer(Modifier.height(8.dp))
-StandardButton(
-    text = stringResource(Res.string.qa_disable_public_access),
-    onClick = {
-        onStopTunnel()
-        onQaDisplayUrlChanged(serverUrl)
-    },
-    modifier = Modifier.fillMaxWidth(),
-    intent = ButtonIntent.Critical,
-)
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl
+        StandardButton(
+            text = stringResource(Res.string.qa_local),
+            onClick = { onQaDisplayUrlChanged(serverUrl) },
+            modifier = Modifier.weight(1f),
+            hierarchy = if (isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_public),
+            onClick = { onQaDisplayUrlChanged(tunnelUrl) },
+            modifier = Modifier.weight(1f),
+            hierarchy = if (!isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (!isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+        )
+    }
+
+    Spacer(Modifier.height(8.dp))
+    StandardButton(
+        text = stringResource(Res.string.qa_disable_public_access),
+        onClick = {
+            onStopTunnel()
+            onQaDisplayUrlChanged(serverUrl)
+        },
+        modifier = Modifier.fillMaxWidth(),
+        intent = ButtonIntent.Critical,
+    )
 }
 
 /**

@@ -118,9 +118,9 @@ class OutputGuardWiringTest {
         var starts = 0
         setContent {
             link = rememberOutputGuard(enabled, startGuard = {
-            starts++
-        null
-        })
+                starts++
+                null
+            })
         }
 
         waitUntil(timeoutMillis = 5_000) { link != null }

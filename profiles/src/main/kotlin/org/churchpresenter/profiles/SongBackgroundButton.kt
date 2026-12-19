@@ -162,7 +162,7 @@ fun SongBackgroundButton(
                         // tray tile: Save is the only route that keeps an edit.
                         onDismiss = {
                             revert()
-                        onExpandedChange(false)
+                            onExpandedChange(false)
                         },
                         scopes = scopes,
                         scopeIndex = scopeIndex,
@@ -171,7 +171,7 @@ fun SongBackgroundButton(
                             SongBackgroundPanelFooter(
                                 onCancel = {
                                     revert()
-                                onExpandedChange(false)
+                                    onExpandedChange(false)
                                 },
                                 onSave = { onExpandedChange(false) },
                             )

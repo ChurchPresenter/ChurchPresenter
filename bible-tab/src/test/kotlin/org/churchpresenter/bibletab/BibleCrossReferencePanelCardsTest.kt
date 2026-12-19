@@ -110,7 +110,7 @@ class BibleCrossReferencePanelCardsTest {
         assertTrue("add 1" in clicks && "close" in clicks, clicks.toString())
         assertTrue(
             onAllNodes(hasContentDescription("Add to Schedule Gen 1:1"), useUnmergedTree = true)
-            .fetchSemanticsNodes().isEmpty(),
+                .fetchSemanticsNodes().isEmpty(),
         )
 
         span = null

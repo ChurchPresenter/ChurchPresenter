@@ -27,17 +27,17 @@ internal enum class BibleSttStatus {
  */
 internal fun bibleSttStatus(signals: BibleSttSignals): BibleSttStatus = with(signals) {
     when {
-    engineStartFailed -> BibleSttStatus.ENGINE_UNAVAILABLE
-    noBibleSelected -> BibleSttStatus.NO_BIBLE
-    sttConnected && !engineConnected -> BibleSttStatus.ENGINE_CONNECTING
-    engineConnected && engineSttDown -> BibleSttStatus.ENGINE_STT_DOWN
-    sttConnected && !sttReceiving && !hasDetectedReferences -> BibleSttStatus.WAITING_FOR_STT
-    sttConnected -> BibleSttStatus.LISTENING
-    sttReconnecting -> BibleSttStatus.RECONNECTING
-    sttConnectError -> BibleSttStatus.UNREACHABLE
-    sttConnecting -> BibleSttStatus.CONNECTING
-    else -> BibleSttStatus.NOT_CONNECTED
-}
+        engineStartFailed -> BibleSttStatus.ENGINE_UNAVAILABLE
+        noBibleSelected -> BibleSttStatus.NO_BIBLE
+        sttConnected && !engineConnected -> BibleSttStatus.ENGINE_CONNECTING
+        engineConnected && engineSttDown -> BibleSttStatus.ENGINE_STT_DOWN
+        sttConnected && !sttReceiving && !hasDetectedReferences -> BibleSttStatus.WAITING_FOR_STT
+        sttConnected -> BibleSttStatus.LISTENING
+        sttReconnecting -> BibleSttStatus.RECONNECTING
+        sttConnectError -> BibleSttStatus.UNREACHABLE
+        sttConnecting -> BibleSttStatus.CONNECTING
+        else -> BibleSttStatus.NOT_CONNECTED
+    }
 }
 
 /** What [bibleSttStatus] reads: the engine's, the speech feed's and the selection's state. */

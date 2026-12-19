@@ -38,7 +38,7 @@ class SongFormatAdaptersTest {
     private fun file(name: String, body: String): File =
         File(temp, name).apply {
             parentFile.mkdirs()
-        writeText(body, Charsets.UTF_8)
+            writeText(body, Charsets.UTF_8)
         }
 
     // ── SongBeamer ────────────────────────────────────────────────────────────
@@ -304,7 +304,7 @@ class SongFormatAdaptersTest {
         val model = """{"Cues":[{"Properties":{"Name":"Amazing Grace","Type":1},
             |"Pages":[{"Properties":{"Name":"Verse 1"},"Items":[{"TypeId":"VisualItem+Text",
             |"Properties":{"Text":"$rtf"}}]}]}]}
-""".trimMargin().replace("\n", "")
+        """.trimMargin().replace("\n", "")
         val zip = ByteArrayOutputStream().also { out ->
             ZipOutputStream(out).use { stream ->
                 stream.putNextEntry(ZipEntry("scriptModel.json"))
@@ -317,7 +317,7 @@ class SongFormatAdaptersTest {
         header.putInt(20).putInt(0).putInt(20).putInt(zip.size)
         return File(temp, name).apply {
             parentFile.mkdirs()
-        writeBytes(header.array() + zip)
+            writeBytes(header.array() + zip)
         }
     }
 

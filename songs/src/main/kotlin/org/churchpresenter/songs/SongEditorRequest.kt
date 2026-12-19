@@ -20,10 +20,10 @@ data class SongEditorRequest(
     val onChordsVisibleChange: (Boolean) -> Unit,
     val onApplyBackgroundToSongbook: (
         (
-        songbook: String,
-        background: SongBackground,
-                                       lowerThirdBackground: SongBackground,
-    ) -> Unit
+            songbook: String,
+            background: SongBackground,
+            lowerThirdBackground: SongBackground,
+        ) -> Unit
     )? = null,
     val languageNames: List<String>,
     val onDismiss: () -> Unit,

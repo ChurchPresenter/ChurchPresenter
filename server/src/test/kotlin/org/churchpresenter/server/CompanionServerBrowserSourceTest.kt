@@ -99,9 +99,9 @@ class CompanionServerBrowserSourceTest {
     fun `the path index is 1-based -- index 1 is the first configured output`() {
         server.updateBrowserSourceOutputs(
             listOf(
-            ScreenAssignment(browserSourceEnabled = true),
-            ScreenAssignment(browserSourceEnabled = false),
-        ),
+                ScreenAssignment(browserSourceEnabled = true),
+                ScreenAssignment(browserSourceEnabled = false),
+            ),
         )
         assertEquals(HttpStatusCode.OK, get("${Constants.ENDPOINT_BROWSER_SOURCE}/1").status)
         assertEquals(HttpStatusCode.NotFound, get("${Constants.ENDPOINT_BROWSER_SOURCE}/2").status)
@@ -113,8 +113,8 @@ class CompanionServerBrowserSourceTest {
         server.updateApiKey(enabled = false, key = "secret123")
         server.updateBrowserSourceOutputs(
             listOf(
-            ScreenAssignment(browserSourceEnabled = true, browserSourceApiKeyRequired = true),
-        ),
+                ScreenAssignment(browserSourceEnabled = true, browserSourceApiKeyRequired = true),
+            ),
         )
 
         assertEquals(HttpStatusCode.Unauthorized, get("${Constants.ENDPOINT_BROWSER_SOURCE}/1").status)
@@ -130,8 +130,8 @@ class CompanionServerBrowserSourceTest {
         server.updateApiKey(enabled = true, key = "secret123")
         server.updateBrowserSourceOutputs(
             listOf(
-            ScreenAssignment(browserSourceEnabled = true, browserSourceApiKeyRequired = false),
-        ),
+                ScreenAssignment(browserSourceEnabled = true, browserSourceApiKeyRequired = false),
+            ),
         )
         assertEquals(HttpStatusCode.OK, get("${Constants.ENDPOINT_BROWSER_SOURCE}/1").status)
     }
@@ -200,9 +200,9 @@ class CompanionServerBrowserSourceTest {
         server.updateBrowserSourceOutputs(
             listOf(
                 ScreenAssignment(
-            browserSourceEnabled = true,
-            browserSourceApiKeyRequired = true,
-        ),
+                    browserSourceEnabled = true,
+                    browserSourceApiKeyRequired = true,
+                ),
             ),
         )
         val reason = connectAndGetCloseReason(1)

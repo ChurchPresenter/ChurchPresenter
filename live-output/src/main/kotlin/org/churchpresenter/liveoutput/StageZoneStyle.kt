@@ -87,10 +87,10 @@ internal fun buildTextStyle(
         textDecoration = if (underline) TextDecoration.Underline else TextDecoration.None,
         shadow = if (shadow) {
             Shadow(
-            color = shadowColor.copy(alpha = shadowOpacity / 100f),
-            offset = Offset(shadowSize / SHADOW_OFFSET_DIVISOR, shadowSize / SHADOW_OFFSET_DIVISOR),
-            blurRadius = shadowSize / 5f,
-        )
+                color = shadowColor.copy(alpha = shadowOpacity / 100f),
+                offset = Offset(shadowSize / SHADOW_OFFSET_DIVISOR, shadowSize / SHADOW_OFFSET_DIVISOR),
+                blurRadius = shadowSize / 5f,
+            )
         } else {
             null
         },

@@ -118,9 +118,9 @@ fun CompanionServer.updateSongs(songs: List<SongItem>) {
     _catalog.value = catalog
     broadcast(
         WebSocketMessage(
-        type = Constants.WS_EVENT_SONGS_UPDATED,
-        payload = json.encodeToString(SongCatalogResponse.serializer(), catalog),
-    ),
+            type = Constants.WS_EVENT_SONGS_UPDATED,
+            payload = json.encodeToString(SongCatalogResponse.serializer(), catalog),
+        ),
     )
 }
 
@@ -132,9 +132,9 @@ fun CompanionServer.updateBible(bible: Bible, translation: String, filePath: Str
     _bibleCatalog.value = catalog
     broadcast(
         WebSocketMessage(
-        type = Constants.WS_EVENT_BIBLE_UPDATED,
-        payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog),
-    ),
+            type = Constants.WS_EVENT_BIBLE_UPDATED,
+            payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog),
+        ),
     )
 }
 

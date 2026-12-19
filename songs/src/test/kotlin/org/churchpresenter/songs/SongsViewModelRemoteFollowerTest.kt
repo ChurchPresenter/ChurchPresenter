@@ -65,7 +65,7 @@ class SongsViewModelRemoteFollowerTest {
             catalog = catalog(),
             fetchLyrics = { n, s ->
                 fetchCount.incrementAndGet()
-            detailFor(n, s)
+                detailFor(n, s)
             },
         )
         awaitUntil("the mirrored catalog") { vm.filteredSongItems.value.isNotEmpty() }

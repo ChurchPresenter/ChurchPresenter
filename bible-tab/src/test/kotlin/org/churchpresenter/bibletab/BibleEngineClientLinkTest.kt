@@ -258,14 +258,14 @@ class BibleEngineClientLinkTest {
 
         c.start(
             EngineStart(
-            sttUrl = "http://127.0.0.1:1",
+                sttUrl = "http://127.0.0.1:1",
                 bibleRoot = "",
                 bibleFiles = emptyList(),
-            runLocal = false,
+                runLocal = false,
                 host = "127.0.0.1",
                 port = engine.port,
                 level = "off",
-        ),
+            ),
         )
         awaitUntil("the second link to come up") {
             engine.connectionCount.get() > beforeCount && c.connected.value

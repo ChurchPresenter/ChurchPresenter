@@ -71,10 +71,10 @@ class SceneImageSourceTest {
                 MaterialTheme {
                     SceneSourceRenderer(
                         SceneSource.ImageSource(
-                        id = "i1",
-                        name = "Photo",
-                        filePath = file.absolutePath,
-                    ),
+                            id = "i1",
+                            name = "Photo",
+                            filePath = file.absolutePath,
+                        ),
                     )
                 }
             }
@@ -103,10 +103,10 @@ class SceneImageSourceTest {
                 MaterialTheme {
                     SceneSourceRenderer(
                         SceneSource.ImageSource(
-                        id = "i3",
-                        name = "Photo",
-                        filePath = file.absolutePath,
-                    ),
+                            id = "i3",
+                            name = "Photo",
+                            filePath = file.absolutePath,
+                        ),
                     )
                 }
             }

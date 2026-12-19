@@ -96,7 +96,7 @@ internal fun ComposeUiTest.typeAndEnter(current: String, value: String) {
 internal fun ComposeUiTest.tapBelow(text: String, dy: Dp, fraction: Float = 0.5f) {
     node(text).performTouchInput {
         val touch = this
-    touch.click(Offset(width * fraction, height + dy.toPx()))
+        touch.click(Offset(width * fraction, height + dy.toPx()))
     }
     settle()
 }

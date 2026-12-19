@@ -75,8 +75,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                         onChange(
                             element.copy(
                                 verticesEm = element.verticesEm.replaceAt(index) {
-                            listOf(new, it.getOrElse(1) { 0.0 })
-                        },
+                                    listOf(new, it.getOrElse(1) { 0.0 })
+                                },
                             ),
                         )
                     },
@@ -89,8 +89,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                         onChange(
                             element.copy(
                                 verticesEm = element.verticesEm.replaceAt(index) {
-                            listOf(it.getOrElse(0) { 0.0 }, new)
-                        },
+                                    listOf(it.getOrElse(0) { 0.0 }, new)
+                                },
                             ),
                         )
                     },
@@ -100,8 +100,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                     icon = rememberVectorPainter(Icons.Default.Delete),
                     contentDescription = Strings.editorDelete,
                     onClick = {
-                    onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
-                },
+                        onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
+                    },
                     size = IconButtonSize.Small,
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,
@@ -171,16 +171,16 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
         StandardButton(
             text = Strings.editorImageImport,
             onClick = {
-            pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
-                onChange(
-                    element.copy(
-                        dataUri = imported.dataUri,
-                        naturalW = imported.width,
-                        naturalH = imported.height,
-                    ),
-                )
-            }
-        },
+                pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
+                    onChange(
+                        element.copy(
+                            dataUri = imported.dataUri,
+                            naturalW = imported.width,
+                            naturalH = imported.height,
+                        ),
+                    )
+                }
+            },
             hierarchy = ButtonHierarchy.Tertiary,
         )
         OptionDropdown(
@@ -233,8 +233,8 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                     icon = rememberVectorPainter(Icons.Default.Delete),
                     contentDescription = Strings.editorDelete,
                     onClick = {
-                    onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
-                },
+                        onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
+                    },
                     size = IconButtonSize.Small,
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,
@@ -270,9 +270,9 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
         StandardButton(
             text = Strings.editorAddVertex,
             onClick = {
-            val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
-            onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
-        },
+                val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
+                onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
+            },
             hierarchy = ButtonHierarchy.Tertiary,
         )
         CheckboxRow(
@@ -522,11 +522,11 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
                     element.copy(
                         animator = if (it) {
                             TextAnimatorSpec(
-                            TextAnimatorKind.SEQUENTIAL_REVEAL,
+                                TextAnimatorKind.SEQUENTIAL_REVEAL,
                                 0.0,
                                 NEW_REVEAL_SPAN_PCT,
                                 NEW_REVEAL_EASE,
-                        )
+                            )
                         } else {
                             null
                         },

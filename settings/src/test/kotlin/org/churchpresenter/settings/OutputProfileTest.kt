@@ -199,7 +199,7 @@ class OutputProfileTest {
     fun `placements survive a save and a load`() {
         val json = Json {
             encodeDefaults = true
-        ignoreUnknownKeys = true
+            ignoreUnknownKeys = true
         }
         val profile = lowerThird.copy(
             lowerThirdPlacements = mapOf(

@@ -61,10 +61,10 @@ class DetectionEngineVersionTest {
     private fun engine(withCorpus: Boolean) =
         if (withCorpus) {
             DetectionEngine(
-            listOf(detecting),
-            versionCorpus = { corpus },
-            versionScoringExecutor = { it.run() },
-        )
+                listOf(detecting),
+                versionCorpus = { corpus },
+                versionScoringExecutor = { it.run() },
+            )
         } else {
             DetectionEngine(listOf(detecting), versionScoringExecutor = { it.run() })
         }

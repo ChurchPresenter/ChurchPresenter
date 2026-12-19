@@ -75,12 +75,12 @@ class BibleSearchAndHistoryPanesTest {
             BibleSearchMode.REFERENCE to "Reference",
             BibleSearchMode.TEXT to "Text",
         ).forEach { (m, label) ->
-                mode = m
-                waitForIdle()
-                assertTrue(has(label), label)
-                onAllNodes(hasText(label), useUnmergedTree = true)[0].performClick()
-                waitForIdle()
-            }
+            mode = m
+            waitForIdle()
+            assertTrue(has(label), label)
+            onAllNodes(hasText(label), useUnmergedTree = true)[0].performClick()
+            waitForIdle()
+        }
         assertEquals(3, cycles)
 
         wide = false

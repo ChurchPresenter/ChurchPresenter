@@ -27,7 +27,7 @@ class HostingTest {
         var asked: SongItem? = null
         withLibrary(songEditor = { request ->
             asked = request.song
-        Text("editing ${request.song.title}")
+            Text("editing ${request.song.title}")
         }) { _ ->
             onAllNodesWithContentDescription("Edit song")[0].performClick()
             waitForIdle()
@@ -77,7 +77,7 @@ class HostingTest {
         var request: SongEditorRequest? = null
         withLibrary(songEditor = {
             request = it
-        Text("editing ${it.song.title}")
+            Text("editing ${it.song.title}")
         }) { _ ->
             onAllNodesWithContentDescription("Edit song")[0].performClick()
             waitForIdle()

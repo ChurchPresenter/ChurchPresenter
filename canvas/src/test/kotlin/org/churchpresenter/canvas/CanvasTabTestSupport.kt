@@ -119,23 +119,23 @@ internal fun canvasTab(
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
                             CompositionLocalProvider(LocalWentLive provides { reports.wentLive += it }) {
-                            CanvasTab(
-                                appSettings = settings(AppSettings()),
-                                onSettingsChange = { change ->
-                                    reports.settingsChanges++
-                                    reports.settings = change(reports.settings)
-                                },
-                                onPresentScene = { reports.presented += it },
-                                sceneViewModel = vm,
-                                onAddToSchedule = { id, name -> reports.scheduled += id to name },
-                                onSavePreset = if (offerSavePreset) {
-                                    { id, name -> reports.presets += id to name }
-                                } else {
-                                    null
-                                },
-                                liveSceneId = liveSceneId(vm),
-                                cameraHost = cameraHost,
-                            )
+                                CanvasTab(
+                                    appSettings = settings(AppSettings()),
+                                    onSettingsChange = { change ->
+                                        reports.settingsChanges++
+                                        reports.settings = change(reports.settings)
+                                    },
+                                    onPresentScene = { reports.presented += it },
+                                    sceneViewModel = vm,
+                                    onAddToSchedule = { id, name -> reports.scheduled += id to name },
+                                    onSavePreset = if (offerSavePreset) {
+                                        { id, name -> reports.presets += id to name }
+                                    } else {
+                                        null
+                                    },
+                                    liveSceneId = liveSceneId(vm),
+                                    cameraHost = cameraHost,
+                                )
                             }
                         }
                     }

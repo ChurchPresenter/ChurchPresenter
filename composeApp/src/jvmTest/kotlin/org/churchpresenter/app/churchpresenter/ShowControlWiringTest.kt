@@ -100,7 +100,7 @@ class ShowControlWiringTest {
         val seen = mutableListOf<Triple<List<Action>, String, Int>>()
         val run = { list: List<Action>, key: String, depth: Int ->
             seen += Triple(list, key, depth)
-        Unit
+            Unit
         }
         runRowActionsChained("r1", emptyList(), -1, run)
         runRowActionsChained("r1", obs, -1, run)

@@ -216,7 +216,7 @@ class QATabScreenshotTest {
         questions.first { it.text == APPROVED_TEXT }.let { approveQuestion(it.id) }
         questions.first { it.text == QUESTIONS[1] }.let {
             approveQuestion(it.id)
-        markDone(it.id)
+            markDone(it.id)
         }
         questions.first { it.text == QUESTIONS[3] }.let { denyQuestion(it.id) }
     }

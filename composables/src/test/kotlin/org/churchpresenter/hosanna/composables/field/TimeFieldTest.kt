@@ -42,7 +42,7 @@ class TimeFieldTest {
                     minutes,
                     {
                         minutes = it
-                    onChange(it)
+                        onChange(it)
                     },
                     "From",
                     labels,

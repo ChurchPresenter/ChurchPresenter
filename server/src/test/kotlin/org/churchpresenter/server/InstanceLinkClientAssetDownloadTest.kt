@@ -62,7 +62,7 @@ class InstanceLinkClientAssetDownloadTest {
     private fun startFake(answer: (String) -> Pair<HttpStatusCode, ByteArray>) =
         FakePrimary(answer).also {
             it.start()
-        fakePrimary = it
+            fakePrimary = it
         }
 
     private fun followerOf(port: Int, apiKey: String): InstanceLinkClient {

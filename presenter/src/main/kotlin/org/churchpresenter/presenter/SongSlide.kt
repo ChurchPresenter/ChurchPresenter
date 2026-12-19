@@ -335,12 +335,12 @@ internal class SongSlide(
             primaryLyricStyling
         } else {
             songLineStyling(
-            profile = ss.elementStyle(lyricsElement, songTarget, language),
-            autoFitFontSize = if (autoFitEnabled) autoFitFontSize else null,
-            scaleFactor = scaleFactor,
-            isKey = isKey,
-            shadowOf = this::scaleElementShadow,
-        )
+                profile = ss.elementStyle(lyricsElement, songTarget, language),
+                autoFitFontSize = if (autoFitEnabled) autoFitFontSize else null,
+                scaleFactor = scaleFactor,
+                isKey = isKey,
+                shadowOf = this::scaleElementShadow,
+            )
         }
     }
     val languageLaStyling = List(MAX_SONG_TRANSLATIONS) { slot ->
@@ -357,12 +357,12 @@ internal class SongSlide(
             primaryLaStyling
         } else {
             songLineStyling(
-            profile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget, language),
-            autoFitFontSize = if (laAutoFitEnabled) autoFitFontSize else null,
-            scaleFactor = scaleFactor,
-            isKey = isKey,
-            shadowOf = this::scaleElementShadow,
-        )
+                profile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget, language),
+                autoFitFontSize = if (laAutoFitEnabled) autoFitFontSize else null,
+                scaleFactor = scaleFactor,
+                isKey = isKey,
+                shadowOf = this::scaleElementShadow,
+            )
         }
     }
 
@@ -371,8 +371,8 @@ internal class SongSlide(
     // between the lyrics and what was meant to touch them.
     val heldBelowLyrics = (
         sectionLabelPosition == Constants.BELOW_LYRICS &&
-        sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide) != null
-    ) ||
+            sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide) != null
+        ) ||
         (titleConfigured && effectiveTitlePosition == Constants.BELOW_LYRICS) ||
         (numberConfigured && !numberInCorner && effectiveSongNumberPosition == Constants.BELOW_LYRICS)
 
@@ -385,12 +385,12 @@ internal class SongSlide(
 
     // Determine which positions have content for balancing
     val hasBottomContent = (titleConfigured && effectiveTitlePosition == Constants.BELOW_VERSE) ||
-            (
-                numberConfigured && !numberInCorner &&
-                    effectiveSongNumberPosition == Constants.BELOW_VERSE
+        (
+            numberConfigured && !numberInCorner &&
+                effectiveSongNumberPosition == Constants.BELOW_VERSE
             ) ||
-            sectionLabelPosition == Constants.BELOW_VERSE ||
-            (lookAheadEnabled && nextSectionPosition == Constants.BELOW_VERSE)
+        sectionLabelPosition == Constants.BELOW_VERSE ||
+        (lookAheadEnabled && nextSectionPosition == Constants.BELOW_VERSE)
 }
 
 /** Only animate the text content — background is never inside this block. */
@@ -506,12 +506,12 @@ internal fun SongFrame.SlideBoxes(section: LyricSection, lineIndex: Int, alpha: 
                 blocks = blocks,
                 songBlocks = songBlocks,
                 texts = SongBoxTexts(
-                title = titleText.takeIf {
-                    shouldShowText(titleDisplay, section, allLyricSections, displaySectionIndex)
-                },
-                number = section.shownNumber()?.takeIf {
-                    shouldShowText(numberDisplay, section, allLyricSections, displaySectionIndex)
-                },
+                    title = titleText.takeIf {
+                        shouldShowText(titleDisplay, section, allLyricSections, displaySectionIndex)
+                    },
+                    number = section.shownNumber()?.takeIf {
+                        shouldShowText(numberDisplay, section, allLyricSections, displaySectionIndex)
+                    },
                     label = sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide = false),
                 ),
             ),

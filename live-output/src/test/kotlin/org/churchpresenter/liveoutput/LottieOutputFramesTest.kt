@@ -248,7 +248,7 @@ class LottieOutputFramesTest {
             RandomAccessFile(file, "rw").use { raf ->
                 listOf(30L, 42L).forEach {
                     raf.seek(it)
-                raf.writeInt(0)
+                    raf.writeInt(0)
                 }
             }
         }

@@ -390,44 +390,44 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-            Dropdown(
-                entries = animItems.map { MenuEntry.Item(key = it, label = it) },
-                selectedKey = viewModel.selectedAnim,
-                onSelect = { sel ->
-                    val key = when (sel) {
-                        slideFromLeftText -> Constants.ANIMATION_SLIDE_FROM_LEFT
-                        slideFromRightText -> Constants.ANIMATION_SLIDE_FROM_RIGHT
-                        slideFromTopText -> Constants.ANIMATION_SLIDE_FROM_TOP
-                        slideFromBottomText -> Constants.ANIMATION_SLIDE_FROM_BOTTOM
-                        fadeText -> Constants.ANIMATION_FADE
-                        else -> Constants.ANIMATION_NONE
-                    }
-                    viewModel.animationType = key
+                Dropdown(
+                    entries = animItems.map { MenuEntry.Item(key = it, label = it) },
+                    selectedKey = viewModel.selectedAnim,
+                    onSelect = { sel ->
+                        val key = when (sel) {
+                            slideFromLeftText -> Constants.ANIMATION_SLIDE_FROM_LEFT
+                            slideFromRightText -> Constants.ANIMATION_SLIDE_FROM_RIGHT
+                            slideFromTopText -> Constants.ANIMATION_SLIDE_FROM_TOP
+                            slideFromBottomText -> Constants.ANIMATION_SLIDE_FROM_BOTTOM
+                            fadeText -> Constants.ANIMATION_FADE
+                            else -> Constants.ANIMATION_NONE
+                        }
+                        viewModel.animationType = key
+                        viewModel.saveToSettings(onSettingsChange)
+                    },
+                    modifier = Modifier.width(150.dp),
+                    label = stringResource(Res.string.announcement_animation),
+                )
+                HintedNumberField(
+                    label = stringResource(Res.string.announcement_loop_count),
+                    hint = stringResource(Res.string.announcement_loop_tooltip),
+                    value = viewModel.loopCount,
+                    range = 0..99,
+                    tag = ANNOUNCEMENT_LOOP_COUNT_TAG,
+                ) { v ->
+                    viewModel.loopCount = v
                     viewModel.saveToSettings(onSettingsChange)
-                },
-                modifier = Modifier.width(150.dp),
-                label = stringResource(Res.string.announcement_animation),
-            )
-            HintedNumberField(
-                label = stringResource(Res.string.announcement_loop_count),
-                hint = stringResource(Res.string.announcement_loop_tooltip),
-                value = viewModel.loopCount,
-                range = 0..99,
-                tag = ANNOUNCEMENT_LOOP_COUNT_TAG,
-            ) { v ->
-                viewModel.loopCount = v
-                viewModel.saveToSettings(onSettingsChange)
-            }
-            HintedNumberField(
-                label = stringResource(Res.string.announcement_show_for),
-                hint = stringResource(Res.string.announcement_show_for_tooltip),
-                value = viewModel.showForSeconds,
-                range = 0..ANNOUNCEMENT_MAX_SHOW_FOR_SECONDS,
-                tag = ANNOUNCEMENT_SHOW_FOR_TAG,
-            ) { v ->
-                viewModel.showForSeconds = v
-                viewModel.saveToSettings(onSettingsChange)
-            }
+                }
+                HintedNumberField(
+                    label = stringResource(Res.string.announcement_show_for),
+                    hint = stringResource(Res.string.announcement_show_for_tooltip),
+                    value = viewModel.showForSeconds,
+                    range = 0..ANNOUNCEMENT_MAX_SHOW_FOR_SECONDS,
+                    tag = ANNOUNCEMENT_SHOW_FOR_TAG,
+                ) { v ->
+                    viewModel.showForSeconds = v
+                    viewModel.saveToSettings(onSettingsChange)
+                }
             } // end inner Row (animation, loop count, show for)
             val speedLabel = stringResource(Res.string.announcement_animation_speed)
             SectionLabel(speedLabel)

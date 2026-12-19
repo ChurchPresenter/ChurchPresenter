@@ -51,7 +51,7 @@ class SceneVideoCacheTest {
         val opened = AtomicInteger()
         val cache = SceneVideoCache {
             opened.incrementAndGet()
-        FakePlayer()
+            FakePlayer()
         }
 
         val editor = cache.acquire(spec(), volume = 1f)
@@ -78,7 +78,7 @@ class SceneVideoCacheTest {
         val opened = AtomicInteger()
         val cache = SceneVideoCache {
             opened.incrementAndGet()
-        FakePlayer()
+            FakePlayer()
         }
 
         cache.acquire(spec(), volume = 1f)
@@ -108,7 +108,7 @@ class SceneVideoCacheTest {
         val player = FakePlayer()
         val cache = SceneVideoCache {
             opened.incrementAndGet()
-        player
+            player
         }
 
         cache.acquire(spec(), volume = 1f)

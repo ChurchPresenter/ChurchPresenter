@@ -101,9 +101,9 @@ class ZefaniaRepositoryIndexTest {
             requests.add(request)
             val built = headersOf(
                 *buildList {
-                add(HttpHeaders.ContentType to listOf("application/json"))
-                headers.forEach { (k, v) -> add(k to listOf(v)) }
-            }.toTypedArray(),
+                    add(HttpHeaders.ContentType to listOf("application/json"))
+                    headers.forEach { (k, v) -> add(k to listOf(v)) }
+                }.toTypedArray(),
             )
             respond(content = body, status = status, headers = built)
         },

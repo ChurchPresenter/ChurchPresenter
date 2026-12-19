@@ -61,9 +61,9 @@ class CompanionServerBrowserSourceTransposeTest {
         client = HttpClient(CIO) { install(WebSockets) }
         server.updateBrowserSourceOutputs(
             listOf(
-            ScreenAssignment(browserSourceEnabled = true),
-            ScreenAssignment(browserSourceEnabled = true),
-        ),
+                ScreenAssignment(browserSourceEnabled = true),
+                ScreenAssignment(browserSourceEnabled = true),
+            ),
         )
     }
 

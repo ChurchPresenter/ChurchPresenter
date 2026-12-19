@@ -178,7 +178,7 @@ private fun ElementKindSections(
                     FitWidthDropdown(element.fitWidthTo) { new ->
                         update {
                             (it as PathElement)
-                        .copy(fitWidthTo = new)
+                                .copy(fitWidthTo = new)
                         }
                     }
                     RepeatEditor(element.repeat) { new -> update { (it as PathElement).copy(repeat = new) } }
@@ -201,7 +201,7 @@ private fun ElementKindSections(
                     GrowFromEditor(element.growFrom) { new ->
                         update {
                             (it as BackgroundElement)
-                        .copy(growFrom = new)
+                                .copy(growFrom = new)
                         }
                     }
                     CheckboxRow(
@@ -310,20 +310,20 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
             StandardButton(
                 text = "${Strings.editorAddOverride}: ${EditorLabels.align(align)}",
                 onClick = {
-                onChange(
-                    placement.copy(
-                        alignOverrides = placement.alignOverrides +
-                            (
-                                align to PlacementOverride(
-                                anchorIn = placement.anchorIn,
-                                line = placement.line,
-                                offsetXEm = placement.offsetXEm,
-                                offsetYEm = placement.offsetYEm,
-                            )
-                            ),
-                    ),
-                )
-            },
+                    onChange(
+                        placement.copy(
+                            alignOverrides = placement.alignOverrides +
+                                (
+                                    align to PlacementOverride(
+                                        anchorIn = placement.anchorIn,
+                                        line = placement.line,
+                                        offsetXEm = placement.offsetXEm,
+                                        offsetYEm = placement.offsetYEm,
+                                    )
+                                    ),
+                        ),
+                    )
+                },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         } else {
@@ -341,8 +341,8 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                     StandardButton(
                         text = Strings.editorRemoveOverride,
                         onClick = {
-                        onChange(placement.copy(alignOverrides = placement.alignOverrides - align))
-                    },
+                            onChange(placement.copy(alignOverrides = placement.alignOverrides - align))
+                        },
                         hierarchy = ButtonHierarchy.Tertiary,
                         intent = ButtonIntent.Critical,
                     )

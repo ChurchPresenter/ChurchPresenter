@@ -115,12 +115,12 @@ class ShapeHelpersTest {
         assertEquals(
             listOf(0.0, 0.0),
             tr.getValue("p").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() },
+                .map { it.jsonPrimitive.content.toDouble() },
         )
         assertEquals(
             listOf(100.0, 100.0),
             tr.getValue("s").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() },
+                .map { it.jsonPrimitive.content.toDouble() },
         )
         assertEquals(100, tr.getValue("o").jsonObject.getValue("k").jsonPrimitive.content.toInt())
         assertEquals(0, tr.getValue("r").jsonObject.getValue("k").jsonPrimitive.content.toInt())
@@ -136,8 +136,8 @@ class ShapeHelpersTest {
                     put(
                         "k",
                         buildJsonArray {
-                add(JsonPrimitive(9.0))
-                add(JsonPrimitive(9.0))
+                            add(JsonPrimitive(9.0))
+                            add(JsonPrimitive(9.0))
                         },
                     )
                 },
@@ -145,9 +145,9 @@ class ShapeHelpersTest {
             put(
                 "o",
                 buildJsonObject {
-                put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(25))
-            },
+                    put("a", JsonPrimitive(0))
+                    put("k", JsonPrimitive(25))
+                },
             )
         }
         val tr = makeGroup(listOf(makeRect(4.0, 4.0)), transform = supplied).groupTransform()
@@ -155,13 +155,13 @@ class ShapeHelpersTest {
         assertEquals(
             listOf(9.0, 9.0),
             tr.getValue("p").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() },
+                .map { it.jsonPrimitive.content.toDouble() },
         )
         assertEquals(25, tr.getValue("o").jsonObject.getValue("k").jsonPrimitive.content.toInt())
         assertEquals(
             listOf(100.0, 100.0),
             tr.getValue("s").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() },
+                .map { it.jsonPrimitive.content.toDouble() },
         )
     }
 

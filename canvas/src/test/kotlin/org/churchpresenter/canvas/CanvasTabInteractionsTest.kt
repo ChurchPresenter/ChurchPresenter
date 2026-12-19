@@ -56,7 +56,7 @@ class CanvasTabInteractionsTest {
     fun `a layer off the canvas says so on hover`() =
         canvasTab(seed = {
             addScene("Scene")
-        addSource(offCanvas)
+            addSource(offCanvas)
         }) { _, _ ->
             val warning = "Outside the canvas — not visible"
             val before = countOf(warning)

@@ -78,16 +78,16 @@ class BoxHandlesDragTest {
     @Test
     fun `every grip of the picked box resizes it on its own edges`() =
         handles(snap = false, selected = "c") { boxes, _ ->
-        BoxGrip.entries.forEach { grip ->
-            val before = boxes.getValue("c")
-            drag(adjustBoxGripTag(grip), Offset(grip.dx * 20f, grip.dy * 20f))
-            val after = boxes.getValue("c")
-            if (grip.dx != 0) assertTrue(after.widthPercent > before.widthPercent, "$grip widens: $after")
-            if (grip.dx == 0) assertEquals(before.widthPercent, after.widthPercent, "$grip keeps the width")
-            if (grip.dy != 0) assertTrue(after.heightPercent > before.heightPercent, "$grip heightens: $after")
-            if (grip.dy == 0) assertEquals(before.heightPercent, after.heightPercent, "$grip keeps the height")
+            BoxGrip.entries.forEach { grip ->
+                val before = boxes.getValue("c")
+                drag(adjustBoxGripTag(grip), Offset(grip.dx * 20f, grip.dy * 20f))
+                val after = boxes.getValue("c")
+                if (grip.dx != 0) assertTrue(after.widthPercent > before.widthPercent, "$grip widens: $after")
+                if (grip.dx == 0) assertEquals(before.widthPercent, after.widthPercent, "$grip keeps the width")
+                if (grip.dy != 0) assertTrue(after.heightPercent > before.heightPercent, "$grip heightens: $after")
+                if (grip.dy == 0) assertEquals(before.heightPercent, after.heightPercent, "$grip keeps the height")
+            }
         }
-    }
 
     @Test
     fun `a snapping box lands where the same drag unsnapped would, snapped to the other boxes`() {

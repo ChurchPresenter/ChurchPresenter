@@ -30,7 +30,7 @@ class ContactReporterPayloadTest {
     /** Configured as ContactReporter configures its own encoder. */
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     private fun encode(request: ContactReporter.ContactRequest) =

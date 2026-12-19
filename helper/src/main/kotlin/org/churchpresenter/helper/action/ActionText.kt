@@ -128,8 +128,8 @@ fun HelperAction.describe(undoLabel: HelperText? = null): HelperText = when (thi
     is HelperAction.OpenShortcutRow -> helperText(Res.string.helper_open_shortcuts)
     HelperAction.UndoLast ->
         undoLabel
-        ?.let { helperText(Res.string.helper_confirm_undo, it) }
-        ?: helperText(Res.string.helper_nothing_to_undo)
+            ?.let { helperText(Res.string.helper_confirm_undo, it) }
+            ?: helperText(Res.string.helper_nothing_to_undo)
 }
 
 /** The short label a choice between actions shows: the scope, when the choices differ only in that. */

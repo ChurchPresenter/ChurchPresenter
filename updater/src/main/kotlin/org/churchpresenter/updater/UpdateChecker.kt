@@ -112,9 +112,9 @@ object UpdateChecker {
             UpdateCheckResult.UpToDate
         } else {
             withContext(Dispatchers.IO) {
-            val body = fetchReleasesFrom(apiUrl) ?: return@withContext UpdateCheckResult.UpToDate
-            selectUpdate(body, includePrereleases, identity.appVersion)
-        }
+                val body = fetchReleasesFrom(apiUrl) ?: return@withContext UpdateCheckResult.UpToDate
+                selectUpdate(body, includePrereleases, identity.appVersion)
+            }
         }
 
     internal fun fetchReleasesFrom(apiUrl: String): String? {

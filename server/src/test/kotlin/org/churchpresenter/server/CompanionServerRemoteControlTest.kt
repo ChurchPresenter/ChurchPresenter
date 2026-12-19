@@ -169,15 +169,15 @@ class CompanionServerRemoteControlTest {
         val asked = mutableListOf<ScheduleItem>()
         collecting(server.onAddToSchedule) {
             asked.add(it.item)
-        it.decision.complete(allow)
+            it.decision.complete(allow)
         }
         collecting(server.onProject) {
             asked.add(it.item)
-        it.decision.complete(allow)
+            it.decision.complete(allow)
         }
         collecting(server.onAddBatchToSchedule) {
             asked.addAll(it.items)
-        it.decision.complete(allow)
+            it.decision.complete(allow)
         }
         return asked
     }
@@ -689,9 +689,9 @@ class CompanionServerRemoteControlTest {
             .mapNotNull {
                 runCatching {
                     json.decodeFromString(
-                CommandAckPayload.serializer(),
-                it.payload,
-            )
+                        CommandAckPayload.serializer(),
+                        it.payload,
+                    )
                 }.getOrNull()
             }
             .firstOrNull { it.commandId == commandId }
@@ -795,7 +795,7 @@ class CompanionServerRemoteControlTest {
         val asked = mutableListOf<ScheduleItem>()
         collecting(server.onAddToSchedule) {
             asked.add(it.item)
-        it.decision.complete(true)
+            it.decision.complete(true)
         }
 
         val replies = sendOverWebSocket(
@@ -907,7 +907,7 @@ class CompanionServerRemoteControlTest {
         val asked = CompletableDeferred<PendingRemoveRequest>()
         collecting(server.onRemoveFromSchedule) {
             asked.complete(it)
-        it.decision.complete(true)
+            it.decision.complete(true)
         }
 
         sendOverWebSocket(command(Constants.WS_CMD_REMOVE_FROM_SCHEDULE, """{"id":"row-1"}"""))
@@ -926,7 +926,7 @@ class CompanionServerRemoteControlTest {
         val asked = CompletableDeferred<PendingRemoveRequest>()
         collecting(server.onRemoveFromSchedule) {
             asked.complete(it)
-        it.decision.complete(false)
+            it.decision.complete(false)
         }
 
         sendOverWebSocket(command(Constants.WS_CMD_REMOVE_FROM_SCHEDULE, """{"id":"already-gone"}"""))
@@ -960,9 +960,9 @@ class CompanionServerRemoteControlTest {
             setOf("next_slide", "previous_slide", "next_picture", "previous_picture"),
             runBlocking {
                 withTimeoutOrNull(2_000) {
-                while (fired.size < 4) delay(10)
-            fired.toSet()
-            }
+                    while (fired.size < 4) delay(10)
+                    fired.toSet()
+                }
             },
             "these are the buttons under the operator's thumb during a service",
         )
@@ -1384,7 +1384,7 @@ class CompanionServerRemoteControlTest {
         val prompts = mutableListOf<PendingConnectionRequest>()
         collecting(server.onPresentationRemoteConnect) {
             prompts.add(it)
-        it.decision.complete(true)
+            it.decision.complete(true)
         }
 
         val response = runBlocking {
@@ -1488,9 +1488,9 @@ class CompanionServerRemoteControlTest {
             setOf("freeze", "play-pause", "loop", "go-live"),
             runBlocking {
                 withTimeoutOrNull(2_000) {
-                while (fired.size < 4) delay(10)
-            fired.toSet()
-            }
+                    while (fired.size < 4) delay(10)
+                    fired.toSet()
+                }
             },
         )
     }

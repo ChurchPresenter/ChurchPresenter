@@ -83,7 +83,7 @@ class TooltipTest {
         wait(500)
         onNodeWithContentDescription("Settings").performMouseInput {
             press()
-        release()
+            release()
         }
         wait(200)
         onNodeWithText("Settings").assertDoesNotExist()

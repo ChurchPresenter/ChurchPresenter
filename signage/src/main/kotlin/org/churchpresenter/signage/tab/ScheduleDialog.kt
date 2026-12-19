@@ -291,21 +291,21 @@ private fun ShowsPicker(
                 )
             }
         }
-            Menu(
-                expanded = open,
-                onDismiss = { open = false },
-            ) {
-                names.forEach { name ->
-                    MenuItem(
-                        label = name,
-                        leading = { Swatch(colourOf(name)) },
-                        onClick = {
-                            open = false
-                            onShows(name)
-                        },
-                    )
-                }
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
+            names.forEach { name ->
+                MenuItem(
+                    label = name,
+                    leading = { Swatch(colourOf(name)) },
+                    onClick = {
+                        open = false
+                        onShows(name)
+                    },
+                )
             }
+        }
     }
 }
 

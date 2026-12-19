@@ -108,10 +108,10 @@ class ApplyRemoteLiveStateRemoteFetchTest {
 
         val presenter = apply(
             LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-1",
-            pictureIndex = 0,
-        ),
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-1",
+                pictureIndex = 0,
+            ),
         )
 
         val cachedPath = presenter.selectedImagePath.value
@@ -134,10 +134,10 @@ class ApplyRemoteLiveStateRemoteFetchTest {
 
         val first = apply(
             LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-2",
-            pictureIndex = 0,
-        ),
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-2",
+                pictureIndex = 0,
+            ),
         )
         val firstPath = first.selectedImagePath.value
 
@@ -150,10 +150,10 @@ class ApplyRemoteLiveStateRemoteFetchTest {
         )
         val second = apply(
             LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-2",
-            pictureIndex = 0,
-        ),
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-2",
+                pictureIndex = 0,
+            ),
         )
 
         assertEquals(firstPath, second.selectedImagePath.value, "the cache file path must be stable across applies")
@@ -164,10 +164,10 @@ class ApplyRemoteLiveStateRemoteFetchTest {
         clearPictureCache("apply-remote-fetch-missing", 0)
         val presenter = apply(
             LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-missing",
-            pictureIndex = 0,
-        ),
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-missing",
+                pictureIndex = 0,
+            ),
         )
 
         // Unlike every other branch in this function, a failed PICTURES fetch returns before

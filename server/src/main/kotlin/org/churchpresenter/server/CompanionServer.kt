@@ -127,9 +127,9 @@ class CompanionServer(
                     value.events.collect { _ ->
                         broadcast(
                             WebSocketMessage(
-                            type = Constants.WS_EVENT_QUESTIONS_UPDATED,
-                            payload = "",
-                        ),
+                                type = Constants.WS_EVENT_QUESTIONS_UPDATED,
+                                payload = "",
+                            ),
                         )
                     }
                 }
@@ -720,69 +720,69 @@ class CompanionServer(
     }
 
     private fun Application.configurePipeline() {
-            install(ContentNegotiation) { json(json) }
-            // Protocol-level pings on every /ws client (mobile companions answer them
-            // automatically — invisible to application code). A client that stops ponging is
-            // closed within ~timeoutMillis, which both frees its broadcast collector and clears
-            // ghost entries from _connectedInstanceLinkFollowers instead of leaving half-open
-            // TCP sessions "connected" indefinitely.
-            install(WebSockets) {
-                pingPeriodMillis = WEBSOCKET_PING_PERIOD_MS
-                timeoutMillis = WEBSOCKET_TIMEOUT_MS
+        install(ContentNegotiation) { json(json) }
+        // Protocol-level pings on every /ws client (mobile companions answer them
+        // automatically — invisible to application code). A client that stops ponging is
+        // closed within ~timeoutMillis, which both frees its broadcast collector and clears
+        // ghost entries from _connectedInstanceLinkFollowers instead of leaving half-open
+        // TCP sessions "connected" indefinitely.
+        install(WebSockets) {
+            pingPeriodMillis = WEBSOCKET_PING_PERIOD_MS
+            timeoutMillis = WEBSOCKET_TIMEOUT_MS
+        }
+        install(PartialContent)
+        install(CORS) {
+            allowMethod(HttpMethod.Get)
+            allowMethod(HttpMethod.Post)
+            allowMethod(HttpMethod.Delete)
+            allowHeader(HttpHeaders.ContentType)
+            allowHeader(Constants.HEADER_API_KEY)
+            allowHeader(Constants.HEADER_DEVICE_ID)
+            allowHeader(Constants.HEADER_APP_VERSION)
+            allowHeader(Constants.HEADER_CLIENT_ROLE)
+            allowHeader("X-QA-Password")
+            allowHeader(Constants.HEADER_PRESENTATION_PASSWORD)
+            exposeHeader(Constants.HEADER_SERVER_VERSION)
+            anyHost()
+        }
+        install(StatusPages) {
+            exception<Throwable> { call, cause ->
+                cause.printStackTrace()
+                call.respondText("Internal server error")
             }
-            install(PartialContent)
-            install(CORS) {
-                allowMethod(HttpMethod.Get)
-                allowMethod(HttpMethod.Post)
-                allowMethod(HttpMethod.Delete)
-                allowHeader(HttpHeaders.ContentType)
-                allowHeader(Constants.HEADER_API_KEY)
-                allowHeader(Constants.HEADER_DEVICE_ID)
-                allowHeader(Constants.HEADER_APP_VERSION)
-                allowHeader(Constants.HEADER_CLIENT_ROLE)
-                allowHeader("X-QA-Password")
-                allowHeader(Constants.HEADER_PRESENTATION_PASSWORD)
-                exposeHeader(Constants.HEADER_SERVER_VERSION)
-                anyHost()
-            }
-            install(StatusPages) {
-                exception<Throwable> { call, cause ->
-                    cause.printStackTrace()
-                    call.respondText("Internal server error")
-                }
-            }
-            routing {
-                // Outside the API key check — devices must be able to fetch the CA cert first.
-                certificateRoutes()
+        }
+        routing {
+            // Outside the API key check — devices must be able to fetch the CA cert first.
+            certificateRoutes()
 
-                // ── API endpoints (require API key when enabled) ────────────────────────────
-                infoAndSongRoutes(this@CompanionServer, json, scope)
-                scheduleRoutes(this@CompanionServer, _schedule, json, scope)
-                bibleAndDictionaryRoutes(
-                    this@CompanionServer,
-                    _bible,
-                    _bibleCatalog,
-                    json,
-                    scope,
-                )
-                presentationRoutes(this@CompanionServer, json, scope)
-                presentationRemoteRoutes(this@CompanionServer, presentations._presentationNotes, scope)
-                calendarSyncRoutes(this@CompanionServer, json)
-                mediaAndAssetRoutes(this@CompanionServer, json, scope)
-                webSocketRoute(this@CompanionServer, json, scope)
-                lowerThirdAndAtemRoutes(this@CompanionServer, json, scope)
-                browserSourceRoutes(
-                    this@CompanionServer,
-                    browserSource._browserSourceFrameFlows,
-                    browserSource._browserSourceSessions,
-                )
-                browserSourceTransposeRoutes(this@CompanionServer)
-                qaRoutes(this@CompanionServer, json, scope)
-                scheduleViewRoutes(this@CompanionServer, json)
-                plannerRoutes(this@CompanionServer)
-                signageRoutes(this@CompanionServer)
-                drawingRoutes(this@CompanionServer, scope)
-            }
+            // ── API endpoints (require API key when enabled) ────────────────────────────
+            infoAndSongRoutes(this@CompanionServer, json, scope)
+            scheduleRoutes(this@CompanionServer, _schedule, json, scope)
+            bibleAndDictionaryRoutes(
+                this@CompanionServer,
+                _bible,
+                _bibleCatalog,
+                json,
+                scope,
+            )
+            presentationRoutes(this@CompanionServer, json, scope)
+            presentationRemoteRoutes(this@CompanionServer, presentations._presentationNotes, scope)
+            calendarSyncRoutes(this@CompanionServer, json)
+            mediaAndAssetRoutes(this@CompanionServer, json, scope)
+            webSocketRoute(this@CompanionServer, json, scope)
+            lowerThirdAndAtemRoutes(this@CompanionServer, json, scope)
+            browserSourceRoutes(
+                this@CompanionServer,
+                browserSource._browserSourceFrameFlows,
+                browserSource._browserSourceSessions,
+            )
+            browserSourceTransposeRoutes(this@CompanionServer)
+            qaRoutes(this@CompanionServer, json, scope)
+            scheduleViewRoutes(this@CompanionServer, json)
+            plannerRoutes(this@CompanionServer)
+            signageRoutes(this@CompanionServer)
+            drawingRoutes(this@CompanionServer, scope)
+        }
     }
 
     /** Every route the running server answers, as Ktor registered them; empty while stopped. */

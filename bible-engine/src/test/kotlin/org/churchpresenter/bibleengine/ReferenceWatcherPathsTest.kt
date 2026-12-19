@@ -161,8 +161,8 @@ class ReferenceWatcherPathsTest {
     fun `an expired sticky is cleared before the utterance is read`() {
         val s = TestSticky().also {
             it.watchBook = 40
-        it.watchChapter = 5
-        it.watchExpiresAt = 500L
+            it.watchChapter = 5
+            it.watchExpiresAt = 500L
         }
 
         ReferenceWatcher.process("3 стих", s, now = 1_000L)
@@ -175,8 +175,8 @@ class ReferenceWatcherPathsTest {
     fun `a sticky with no expiry set is never cleared`() {
         val s = TestSticky().also {
             it.watchBook = 40
-        it.watchChapter = 5
-        it.watchExpiresAt = 0L
+            it.watchChapter = 5
+            it.watchExpiresAt = 0L
         }
 
         val refs = ReferenceWatcher.process("3 стих", s, now = 9_999_999L)

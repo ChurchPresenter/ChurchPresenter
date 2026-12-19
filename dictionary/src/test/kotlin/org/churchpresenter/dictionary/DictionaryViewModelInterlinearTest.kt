@@ -46,10 +46,10 @@ class DictionaryViewModelInterlinearTest {
         every { anyConstructed<InterlinearRepository>().getVersesInChapter(any(), any()) } returns emptyList()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+            )
         } returns emptySet()
     }
 
@@ -304,10 +304,10 @@ class DictionaryViewModelInterlinearTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        )
+                43,
+                null,
+                null,
+            )
         } returns setOf("G5485")
         d.filterEntryListByBook(43)
 
@@ -322,10 +322,10 @@ class DictionaryViewModelInterlinearTest {
         val d = loaded()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        )
+                43,
+                null,
+                null,
+            )
         } returns setOf("G26", "G5485")
         d.filterEntryListByBook(43)
 

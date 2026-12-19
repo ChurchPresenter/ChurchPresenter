@@ -38,11 +38,11 @@ class StartupArchiveTest {
         userDir = File(root, "user").apply { mkdirs() }
         jar = File(root, "app/a.jar").apply {
             parentFile.mkdirs()
-        writeText("jar")
+            writeText("jar")
         }
         java = File(root, "runtime/bin/java.exe").apply {
             parentFile.mkdirs()
-        writeText("x")
+            writeText("x")
         }
         classList = File(root, "app.classlist").apply { writeText("java/lang/Object") }
     }
@@ -294,7 +294,7 @@ class StartupArchiveTest {
 
         val outcome = subject.start { script ->
             launched = script
-        777L
+            777L
         }
 
         assertEquals(DumpOutcome.Started, outcome)
@@ -360,7 +360,7 @@ class StartupArchiveTest {
     fun `clean-up removes other versions' archives, stamps, locks and temporary files, even read-only ones`() {
         val old = File(programData, "app-26.1.1.jsa").apply {
             writeText("old")
-        setReadOnly()
+            setReadOnly()
         }
         val oldStamp = File(programData, "app-26.1.1.stamp").apply { writeText("x") }
         val oldTemp = File(programData, "app-26.1.1.jsa.tmp").apply { writeText("x") }
@@ -450,7 +450,7 @@ class StartupArchiveTest {
         assumeTrue(isWindows)
         archiveFile().apply {
             writeText("stale")
-        setReadOnly()
+            setReadOnly()
         }
         File(programData, "app-26.1.2.stamp").writeText("another install\n")
         val temp = File(programData, "app-26.1.2.jsa.tmp").path
@@ -522,12 +522,12 @@ class StartupArchiveTest {
         override fun uptimeMs() = uptime
         override fun launch(script: File): Long? {
             events += "launch"
-        return pid
+            return pid
         }
         override fun report(inspection: ArchiveInspection) { events += "report ${inspection.reportLine}" }
         override fun onProcessEnd(pid: Long, then: () -> Unit) {
             events += "watch $pid"
-        ended = then
+            ended = then
         }
     }
 

@@ -157,18 +157,18 @@ private fun CanvasTabScope.CanvasSceneList(sceneViewModel: SceneViewModel, listM
     }
     val canvasOutputs =
         mergedOutputs + assignments.zip(assignmentBounds).mapIndexedNotNull { index, (assignment, bounds) ->
-        if (assignment.targetDisplay == Constants.KEY_TARGET_NONE || bounds.width <= 0 || bounds.height <= 0) {
-            null
-        } else {
-            CanvasOutputSize(
-                label = assignment.screenName.ifBlank {
-                    stringResource(Res.string.canvas_size_screen, index + 1)
-                },
-                width = bounds.width,
-                height = bounds.height,
-            )
+            if (assignment.targetDisplay == Constants.KEY_TARGET_NONE || bounds.width <= 0 || bounds.height <= 0) {
+                null
+            } else {
+                CanvasOutputSize(
+                    label = assignment.screenName.ifBlank {
+                        stringResource(Res.string.canvas_size_screen, index + 1)
+                    },
+                    width = bounds.width,
+                    height = bounds.height,
+                )
+            }
         }
-    }
 
     @OptIn(ExperimentalFoundationApi::class)
     LazyColumn(

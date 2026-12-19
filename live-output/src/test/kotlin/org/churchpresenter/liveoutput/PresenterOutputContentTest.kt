@@ -97,10 +97,10 @@ class PresenterOutputContentTest {
         }
         setContent(
             ComposeContent(
-            Presenting.NONE,
-            OutputProfile(bibleMode = Constants.SONG_LANG_BOTH, songMode = Constants.SONG_LANG_BOTH),
-            manager,
-        ),
+                Presenting.NONE,
+                OutputProfile(bibleMode = Constants.SONG_LANG_BOTH, songMode = Constants.SONG_LANG_BOTH),
+                manager,
+            ),
         )
         onNodeWithText("For God so loved the world", substring = true).assertDoesNotExist()
         onNodeWithText("Amazing grace how sweet", substring = true).assertDoesNotExist()

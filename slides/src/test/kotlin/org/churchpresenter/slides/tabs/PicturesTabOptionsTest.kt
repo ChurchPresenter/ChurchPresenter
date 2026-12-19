@@ -43,7 +43,7 @@ class PicturesTabOptionsTest {
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
         writePaths = { f, p ->
             RecentPictureFolders.file = f
-        RecentPictureFolders.pinnedFile = p
+            RecentPictureFolders.pinnedFile = p
         },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
@@ -112,7 +112,7 @@ class PicturesTabOptionsTest {
                             presenterManager = output,
                             onSettingsChange = {
                                 calls.settingsChanges++
-                            calls.lastSettings = it(settings)
+                                calls.lastSettings = it(settings)
                             },
                             viewModel = vm,
                         )

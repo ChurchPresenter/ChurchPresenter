@@ -56,27 +56,27 @@ internal fun ScheduleRowDragHandle(
     /** Thumbnails are on: a chip takes a tile's width too, so every title starts at one x. */
     thumbnailSlot: Boolean,
 ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .pointerHoverIcon(PointerIcon.Hand)
+            .then(dragHandleModifier),
+    ) {
+        Icon(
+            painter = painterResource(IconRes.drawable.ic_drag_dots),
+            contentDescription = null,
+            tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
             modifier = Modifier
-                .pointerHoverIcon(PointerIcon.Hand)
-                .then(dragHandleModifier),
-        ) {
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_drag_dots),
-                contentDescription = null,
-                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
-                modifier = Modifier
-                    .width(4.dp)
-                    .height(16.dp),
-            )
-            if (!isSection) {
-                val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
-                if (thumbnail != null) {
-                    ScheduleRowThumbnail(item, thumbnail, density, chipBg, chipFg)
-                } else {
-                    Box(
+                .width(4.dp)
+                .height(16.dp),
+        )
+        if (!isSection) {
+            val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
+            if (thumbnail != null) {
+                ScheduleRowThumbnail(item, thumbnail, density, chipBg, chipFg)
+            } else {
+                Box(
                     modifier = if (thumbnailSlot) Modifier.width(density.thumbnailWidth()) else Modifier,
                     contentAlignment = Alignment.Center,
                 ) {
@@ -95,9 +95,9 @@ internal fun ScheduleRowDragHandle(
                         )
                     }
                 }
-                }
             }
         }
+    }
 }
 
 /** A row's thumbnail tile (#1050). */
@@ -193,56 +193,56 @@ internal fun ScheduleRowTitle(
     onMarkNotDone: (() -> Unit)? = null,
 ) {
     val isSection = item is ScheduleItem.LabelItem
-        Box(modifier = modifier) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .initialPassCombinedClickable(
-                        onClick = { onSelect() },
-                        onDoubleClick = if (!isSection) { { onPresent() } } else null,
-                    ),
+    Box(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .initialPassCombinedClickable(
+                    onClick = { onSelect() },
+                    onDoubleClick = if (!isSection) { { onPresent() } } else null,
+                ),
 
-                verticalArrangement = Arrangement.Center,
-            ) {
-                if (isSection) {
-                    Text(
-                        text = item.displayText,
-                        style = AppTheme.typography.label,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.sp,
-                        color = look.sectionText,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } else {
-                    ScheduleItemContent(
-                        item = item,
-                        density = look.density,
-                        isSelected = look.isSelected,
-                        timing = look.timing,
-                        clock = look.clock,
-                        isLive = look.isLive,
-                    )
-                }
-            }
-
-            if (!legacyRowActions) {
-                ScheduleRowHoverActions(
-                    isSection = isSection,
-                    alpha = actionsAlpha,
-                    cardBg = cardBg,
-                    onSelect = onSelect,
-                    onMoveUp = onMoveUp,
-                    onMoveDown = onMoveDown,
-                    onToggleNote = onToggleNote,
-                    onRemove = onRemove,
-                    onPresent = onPresent,
-                    onEditLabel = onEditLabel,
-                    onEditActions = onEditActions,
-                    onMarkNotDone = onMarkNotDone,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (isSection) {
+                Text(
+                    text = item.displayText,
+                    style = AppTheme.typography.label,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp,
+                    color = look.sectionText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                ScheduleItemContent(
+                    item = item,
+                    density = look.density,
+                    isSelected = look.isSelected,
+                    timing = look.timing,
+                    clock = look.clock,
+                    isLive = look.isLive,
                 )
             }
         }
+
+        if (!legacyRowActions) {
+            ScheduleRowHoverActions(
+                isSection = isSection,
+                alpha = actionsAlpha,
+                cardBg = cardBg,
+                onSelect = onSelect,
+                onMoveUp = onMoveUp,
+                onMoveDown = onMoveDown,
+                onToggleNote = onToggleNote,
+                onRemove = onRemove,
+                onPresent = onPresent,
+                onEditLabel = onEditLabel,
+                onEditActions = onEditActions,
+                onMarkNotDone = onMarkNotDone,
+            )
+        }
+    }
 }
 
 @Composable

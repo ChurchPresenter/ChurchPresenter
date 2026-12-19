@@ -106,7 +106,7 @@ internal fun PanelResizeHandle(
                         onDragStart = { dragging = true },
                         onDragEnd = {
                             dragging = false
-                        onResizeEnd()
+                            onResizeEnd()
                         },
                         onDragCancel = { dragging = false },
                     ) { _, amount ->

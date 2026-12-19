@@ -104,7 +104,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll(question)
-        toggleSession()
+            toggleSession()
         }) { _, _, _ ->
             openHistory()
             clickQaLabel(QALabel.EXPORT_TO_FILE)
@@ -128,7 +128,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll("stays in history")
-        toggleSession()
+            toggleSession()
         }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.EXPORT_TO_FILE)
@@ -148,7 +148,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll("prior session question")
-        toggleSession()
+            toggleSession()
         }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
@@ -168,7 +168,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll("prior session question")
-        toggleSession()
+            toggleSession()
         }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
@@ -185,7 +185,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll("prior session question")
-        toggleSession()
+            toggleSession()
         }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
@@ -202,7 +202,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll("prior session question")
-        toggleSession()
+            toggleSession()
         }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
@@ -219,7 +219,7 @@ class QATabFileChooserTest {
 
         qaTab(seed = {
             askAll("Exported question")
-        toggleSession()
+            toggleSession()
         }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.EXPORT_TO_FILE)

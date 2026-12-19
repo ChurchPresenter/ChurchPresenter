@@ -50,7 +50,7 @@ class ToggleMenuTest {
                         total = items.size,
                         onShowAll = {
                             menu.showAllClicks++
-                        menu.shown = items.toSet()
+                            menu.shown = items.toSet()
                         },
                     )
                     items.forEach { item ->

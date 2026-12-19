@@ -168,7 +168,7 @@ private fun StepRow(
                 Text(
                     (index + 1).toString(),
                     fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Bold,
                 )
             }
             GroupBadge(group)

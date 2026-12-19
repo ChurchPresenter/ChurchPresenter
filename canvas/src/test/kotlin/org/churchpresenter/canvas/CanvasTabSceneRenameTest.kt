@@ -130,7 +130,7 @@ class CanvasTabSceneRenameTest {
     fun `renaming one scene leaves the others alone`() =
         canvasTab(seed = {
             addScene("First")
-        addScene("Second")
+            addScene("Second")
         }) { vm, _ ->
             waitForIdle()
 

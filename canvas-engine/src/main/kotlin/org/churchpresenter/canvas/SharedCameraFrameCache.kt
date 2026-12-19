@@ -500,11 +500,11 @@ fun applyCaptureOverride(requested: List<String>, override: CaptureOverride): Li
         requested
     } else {
         buildList {
-        var i = 0
-        while (i < requested.size) {
-            if (requested[i] == "-framerate") i += 2 else add(requested[i++])
+            var i = 0
+            while (i < requested.size) {
+                if (requested[i] == "-framerate") i += 2 else add(requested[i++])
+            }
         }
-    }
     }
     return withoutFramerate +
         (override.framerate?.let { listOf("-framerate", it) } ?: emptyList()) +

@@ -113,9 +113,9 @@ val LocalWickCorner = staticCompositionLocalOf<(@Composable (Modifier) -> Unit)?
  */
 val LocalSpotlightHost = staticCompositionLocalOf<@Composable (Modifier, @Composable BoxScope.() -> Unit) -> Unit> {
     {
-        modifier, content ->
-            Box(modifier) { content() }
-        }
+            modifier, content ->
+        Box(modifier) { content() }
+    }
 }
 
 /** The color a tagged control is highlighted in while a tour points at it; set by the spotlight host. */

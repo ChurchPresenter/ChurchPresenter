@@ -219,9 +219,9 @@ class SettingsCompanionMigrationTest {
             it.saveSettings(once)
             it.flushSettings()
             File(
-            home,
-            ".churchpresenter/settings.json",
-        ).readText()
+                home,
+                ".churchpresenter/settings.json",
+            ).readText()
         }
         val twice = manager.migrateAndDecode(json.replace(Regex(""""settingsVersion":\d+,?"""), ""))
 

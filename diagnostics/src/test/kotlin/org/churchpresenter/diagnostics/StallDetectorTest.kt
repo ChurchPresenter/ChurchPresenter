@@ -155,7 +155,7 @@ class StallDetectorTest {
             budgetMs = { 100 },
             stack = {
                 taken++
-            listOf(StackTraceElement("Compose", "step$taken", null, -1))
+                listOf(StackTraceElement("Compose", "step$taken", null, -1))
             },
             report = { },
             onStall = { stalls += it },

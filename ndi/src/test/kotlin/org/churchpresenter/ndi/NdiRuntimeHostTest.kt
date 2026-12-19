@@ -21,7 +21,7 @@ class NdiRuntimeHostTest {
         var loadAttempts = 0
         val h = NdiRuntimeHost(locate = { null }, loader = {
             loadAttempts++
-        null
+            null
         })
         assertEquals(NdiRuntimeStatus.NotInstalled, h.start())
         assertEquals(0, loadAttempts)
@@ -90,7 +90,7 @@ class NdiRuntimeHostTest {
         var seen: String? = null
         NdiRuntimeHost(locate = {
             seen = it
-        null
+            null
         }, loader = { null }).start("/home/op/ndi")
         assertEquals("/home/op/ndi", seen)
     }

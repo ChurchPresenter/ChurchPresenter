@@ -86,11 +86,11 @@ internal fun MediaPreviewControls(
     ) {
         IconButton(
             icon = painterResource(
-                    if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
-                ),
+                if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
+            ),
             contentDescription = stringResource(
-                    if (isPlaying) Res.string.pause else Res.string.play,
-                ),
+                if (isPlaying) Res.string.pause else Res.string.play,
+            ),
             onClick = onTogglePlayPause,
             hierarchy = ButtonHierarchy.Secondary,
         )

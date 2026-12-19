@@ -49,12 +49,12 @@ class KeynoteDrawableParsingTest {
     private fun show(nodeIds: List<Long>): ByteArray {
         val size = ProtoWriter().apply {
             floatField(1, 1920f)
-        floatField(2, 1080f)
+            floatField(2, 1080f)
         }.toByteArray()
         val tree = ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
         return ProtoWriter().apply {
             bytesField(3, tree)
-        bytesField(4, size)
+            bytesField(4, size)
         }.toByteArray()
     }
 
@@ -68,15 +68,15 @@ class KeynoteDrawableParsingTest {
     private fun geometry(x: Float = 0f, y: Float = 0f, w: Float = 100f, h: Float = 50f): ByteArray {
         val point = ProtoWriter().apply {
             floatField(1, x)
-        floatField(2, y)
+            floatField(2, y)
         }.toByteArray()
         val size = ProtoWriter().apply {
             floatField(1, w)
-        floatField(2, h)
+            floatField(2, h)
         }.toByteArray()
         return ProtoWriter().apply {
             bytesField(1, point)
-        bytesField(2, size)
+            bytesField(2, size)
         }.toByteArray()
     }
 

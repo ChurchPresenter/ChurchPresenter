@@ -174,8 +174,8 @@ internal fun SongTitleSlideContent(
         unboxed
     } else {
         unboxed
-        .filterNot { it.element == SongStyleElement.TITLE_SLIDE_NUMBER }
-        .map { it.copy(number = null) }
+            .filterNot { it.element == SongStyleElement.TITLE_SLIDE_NUMBER }
+            .map { it.copy(number = null) }
     }
     val fallbackTitleFont =
         if (target.isLowerThird) settings.titleLowerThirdFontType else settings.titleFontType
@@ -304,22 +304,22 @@ private fun TitleSlideText(
             withStyle(outlineColor?.let { numberSpan.copy(color = it) } ?: numberSpan) {
                 append(
                     styledDisplayText(
-                    number,
-                    numberStyle.transform,
-                    spacingEm(numberStyle.letterSpacing, numberStyle.fontSize),
-                    spacingEm(numberStyle.wordSpacing, numberStyle.fontSize),
-                ),
+                        number,
+                        numberStyle.transform,
+                        spacingEm(numberStyle.letterSpacing, numberStyle.fontSize),
+                        spacingEm(numberStyle.wordSpacing, numberStyle.fontSize),
+                    ),
                 )
             }
             append(NUMBER_GAP)
         }
         append(
             styledDisplayText(
-            line.text,
-            style.transform,
-            spacingEm(style.letterSpacing, style.fontSize),
-            spacingEm(style.wordSpacing, style.fontSize),
-        ),
+                line.text,
+                style.transform,
+                spacingEm(style.letterSpacing, style.fontSize),
+                spacingEm(style.wordSpacing, style.fontSize),
+            ),
         )
     }
     // The number's outline where it shares this line: the two elements are drawn as one paragraph,

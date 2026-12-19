@@ -80,7 +80,7 @@ class PicturesTabExtraTest {
     fun `a saved slide-right setting is shown as Slide Right`() =
         picturesTab(
             settings =
-                { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_RIGHT)) },
+            { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_RIGHT)) },
         ) { _, _ ->
             assertTrue(showsContainingText("ANIMATION TYPE:Slide Right"), renderedText().toString())
         }
@@ -97,7 +97,7 @@ class PicturesTabExtraTest {
     fun `re-choosing Crossfade from the dropdown is a real choice, not a no-op`() =
         picturesTab(
             settings =
-                { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_LEFT)) },
+            { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_LEFT)) },
         ) { vm, reports ->
             openAnimationDropdown()
             onNodeWithText("Crossfade").performClick()

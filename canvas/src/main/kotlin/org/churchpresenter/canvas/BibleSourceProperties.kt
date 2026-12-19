@@ -78,9 +78,9 @@ internal fun BibleProperties(
                 emptyList()
             } else {
                 bibleFilesInDirectory(storageDir)
-                .map { fileName ->
-                    fileName to readTranslationTitle(File(storageDir, fileName), customNames[fileName])
-                }
+                    .map { fileName ->
+                        fileName to readTranslationTitle(File(storageDir, fileName), customNames[fileName])
+                    }
             }
         }
     }

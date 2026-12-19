@@ -334,8 +334,8 @@ class SettingsManagerTest {
         assertEquals(
             original,
             backup.readText(),
-                "the oldest snapshot for a version is the one taken before any lossy rewrite, so it is the one " +
-                    "worth keeping",
+            "the oldest snapshot for a version is the one taken before any lossy rewrite, so it is the one " +
+                "worth keeping",
         )
     }
 
@@ -382,7 +382,7 @@ class SettingsManagerTest {
                 {"targetDisplay":1,"bibleMode":"secondary"},
                 {"targetDisplay":2,"bibleMode":"both"},
                 {"targetDisplay":3,"bibleMode":"off"}]}}
-""".trimIndent().replace("\n", ""),
+            """.trimIndent().replace("\n", ""),
         )
         val outputs = migrated.projectionSettings.screenAssignments.map { migrated.profileOf(it) }
 

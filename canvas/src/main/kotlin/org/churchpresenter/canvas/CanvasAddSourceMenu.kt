@@ -60,7 +60,7 @@ internal fun CanvasTabScope.AddSourceButton(sceneViewModel: SceneViewModel) {
                 contentDescription = stringResource(Res.string.canvas_add_source),
                 onClick = {
                     showAddMenu = true
-                activeTool = "select"
+                    activeTool = "select"
                 },
                 size = IconButtonSize.Small,
                 hierarchy = ButtonHierarchy.Tertiary,

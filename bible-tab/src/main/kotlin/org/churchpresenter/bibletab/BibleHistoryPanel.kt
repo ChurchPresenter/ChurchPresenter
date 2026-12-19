@@ -64,86 +64,86 @@ internal fun BibleHistoryPanel(
     onEntryClick: (Int) -> Unit,
     onEntryDoubleClick: (Int) -> Unit,
 ) {
-        if (entries.isEmpty()) return
+    if (entries.isEmpty()) return
     // Its own card under the verse card; the gap lives here so an empty history leaves none.
     Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).bibleListCard()) {
-            Row(
-                modifier = Modifier.fillMaxWidth()
-                    .clickable(onClick = onToggleExpanded)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = AppTheme.colors.onSurfaceVariant,
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .clickable(onClick = onToggleExpanded)
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+                tint = AppTheme.colors.onSurfaceVariant,
+            )
+            Text(
+                text = stringResource(Res.string.bible_history),
+                style = AppTheme.typography.captionStrong,
+                color = AppTheme.colors.onSurface,
+                modifier = Modifier.padding(start = 4.dp),
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Tooltip(text = stringResource(Res.string.bible_history_clear)) {
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_delete),
+                    contentDescription = stringResource(Res.string.bible_history_clear),
+                    onClick = onClear,
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
-                Text(
-                    text = stringResource(Res.string.bible_history),
-                    style = AppTheme.typography.captionStrong,
-                    color = AppTheme.colors.onSurface,
-                    modifier = Modifier.padding(start = 4.dp),
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                Tooltip(text = stringResource(Res.string.bible_history_clear)) {
-                    IconButton(
-                        icon = painterResource(IconRes.drawable.ic_delete),
-                        contentDescription = stringResource(Res.string.bible_history_clear),
-                        onClick = onClear,
-                        hierarchy = ButtonHierarchy.Tertiary,
-                    )
-                }
-            }
-            AnimatedVisibility(visible = expanded) {
-                val historyListState = rememberLazyListState()
-                LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
-                val markerColor = AppTheme.colors.marker
-                Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
-                    LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
-                        itemsIndexed(entries) { idx, entry ->
-                            Text(
-                                text = buildAnnotatedString {
-                                    withStyle(
-                                        SpanStyle(
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = AppTheme.colors.primary,
-                                        ),
-                                    ) { append(entry.displayText) }
-                                    append("  ${entry.verseText}")
-                                },
-                                style = AppTheme.typography.caption,
-                                color = AppTheme.colors.onSurface,
-                                maxLines = 1,
-                                modifier = Modifier.fillMaxWidth()
-                                    .background(
-                                        if (idx == selectedIndex) {
-                                            AppTheme.colors.surfaceVariant
-                                        } else if (idx % 2 == 0) {
-                                            AppTheme.colors.surface
-                                        } else {
-                                            AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
-                                        },
-                                    )
-                                    .drawBehind {
-                                        if (idx == selectedIndex) {
-                                            drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
-                                        }
-                                    }
-                                    .initialPassCombinedClickable(
-                                        onClick = { onEntryClick(idx) },
-                                        onDoubleClick = { onEntryDoubleClick(idx) },
-                                    )
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    VerticalScrollbar(
-                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = historyListState),
-                    )
-                }
             }
         }
+        AnimatedVisibility(visible = expanded) {
+            val historyListState = rememberLazyListState()
+            LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
+            val markerColor = AppTheme.colors.marker
+            Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
+                LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
+                    itemsIndexed(entries) { idx, entry ->
+                        Text(
+                            text = buildAnnotatedString {
+                                withStyle(
+                                    SpanStyle(
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = AppTheme.colors.primary,
+                                    ),
+                                ) { append(entry.displayText) }
+                                append("  ${entry.verseText}")
+                            },
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurface,
+                            maxLines = 1,
+                            modifier = Modifier.fillMaxWidth()
+                                .background(
+                                    if (idx == selectedIndex) {
+                                        AppTheme.colors.surfaceVariant
+                                    } else if (idx % 2 == 0) {
+                                        AppTheme.colors.surface
+                                    } else {
+                                        AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
+                                    },
+                                )
+                                .drawBehind {
+                                    if (idx == selectedIndex) {
+                                        drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
+                                    }
+                                }
+                                .initialPassCombinedClickable(
+                                    onClick = { onEntryClick(idx) },
+                                    onDoubleClick = { onEntryDoubleClick(idx) },
+                                )
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+                VerticalScrollbar(
+                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                    adapter = rememberScrollbarAdapter(scrollState = historyListState),
+                )
+            }
+        }
+    }
 }

@@ -381,7 +381,7 @@ private fun MoreColorsGrid(
             )
         }) + entries.map { entry ->
             {
-                modifier: Modifier ->
+                    modifier: Modifier ->
                 OptionalColorCell(
                     entry = entry,
                     enabled = enabled,

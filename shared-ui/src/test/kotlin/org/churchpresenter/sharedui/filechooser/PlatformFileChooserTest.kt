@@ -214,7 +214,7 @@ class PlatformFileChooserTest {
 
         showOwned(frame) {
             owner = it
-        JFileChooser.CANCEL_OPTION
+            JFileChooser.CANCEL_OPTION
         }
 
         assertEquals(frame, owner, "an unowned dialog loses the app icon and the modality")
@@ -1124,7 +1124,7 @@ class PlatformFileChooserTest {
             attempt = { "native" },
             fallback = {
                 fellBack = true
-            "swing"
+                "swing"
             },
         )
 
@@ -1142,7 +1142,7 @@ class PlatformFileChooserTest {
             attempt = { throw IllegalStateException("no native dialog library") },
             fallback = {
                 fellBack = true
-            "swing"
+                "swing"
             },
         )
 
@@ -1160,7 +1160,7 @@ class PlatformFileChooserTest {
             context = "test",
             attempt = {
                 attempted = true
-            "native"
+                "native"
             },
             fallback = { "swing" },
         )
@@ -1182,7 +1182,7 @@ class PlatformFileChooserTest {
                     attempt = { throw CancellationException("operator dismissed the dialog") },
                     fallback = {
                         fellBack = true
-                    "swing"
+                        "swing"
                     },
                 )
             }

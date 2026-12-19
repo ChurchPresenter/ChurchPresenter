@@ -189,7 +189,7 @@ internal fun SongSlide.TitleAndNumberRow(position: String, invisible: Boolean = 
     // "configured" = setting is not None (could appear on some slides)
     val hasTitleHere = titleConfigured && effectiveTitlePosition == position
     val hasNumberHere = numberConfigured && !numberInCorner &&
-            effectiveSongNumberPosition == position
+        effectiveSongNumberPosition == position
     if (!hasTitleHere && !hasNumberHere) return
 
     // Alpha: fully invisible when used as a balancing spacer,

@@ -41,7 +41,7 @@ class StyleDialogButtonsTest {
                     outline = state,
                     onChange = {
                         state = it
-                    outcome.writes += it
+                        outcome.writes += it
                     },
                     onDismiss = { outcome.dismissed++ },
                 )

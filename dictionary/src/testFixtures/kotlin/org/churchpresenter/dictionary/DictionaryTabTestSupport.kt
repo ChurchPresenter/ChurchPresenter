@@ -139,31 +139,31 @@ fun dictionaryTab(
                         // The tab paints no ground of its own — in the app it sits on the window's
                         // `colorScheme.background`.
                         Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        DictionaryTab(
-                            viewModel = vm,
-                            appSettings = appSettings,
-                            onSettingsChange = { change ->
-                                val before = reports.settings.lastOrNull() ?: appSettings ?: AppSettings()
-                                reports.settings += change(before)
-                            },
-                            onAddToSchedule = if (withOnAddToSchedule) {
-                                { number, word, transliteration, definition ->
-                                reports.scheduled += listOf(number, word, transliteration, definition)
+                            Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                                DictionaryTab(
+                                    viewModel = vm,
+                                    appSettings = appSettings,
+                                    onSettingsChange = { change ->
+                                        val before = reports.settings.lastOrNull() ?: appSettings ?: AppSettings()
+                                        reports.settings += change(before)
+                                    },
+                                    onAddToSchedule = if (withOnAddToSchedule) {
+                                        { number, word, transliteration, definition ->
+                                            reports.scheduled += listOf(number, word, transliteration, definition)
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    onGoLive = if (withOnGoLive) { { reports.live += it } } else null,
+                                    liveEntryNumber = liveEntryNumber,
+                                    getVerseText = getVerseText,
+                                    getBookName = getBookName,
+                                    onWordClick = { reports.wordClicks += it },
+                                    onVerseClick = { book, chapter, verse ->
+                                        reports.verseClicks += Triple(book, chapter, verse)
+                                    },
+                                )
                             }
-                            } else {
-                                null
-                            },
-                            onGoLive = if (withOnGoLive) { { reports.live += it } } else null,
-                            liveEntryNumber = liveEntryNumber,
-                            getVerseText = getVerseText,
-                            getBookName = getBookName,
-                            onWordClick = { reports.wordClicks += it },
-                            onVerseClick = { book, chapter, verse ->
-                                reports.verseClicks += Triple(book, chapter, verse)
-                            },
-                        )
-                        }
                         }
                     }
                 }

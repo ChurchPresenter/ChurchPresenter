@@ -216,8 +216,8 @@ class RemoteItemDtoTest {
         assertIs<ScheduleItem.SongItem>(parse("""{"songNumber":1,$laterFields}"""))
         assertIs<ScheduleItem.BibleVerseItem>(
             parse(
-            """{"bookName":"John","chapter":3,"verseNumber":16,$laterFields}""",
-        ),
+                """{"bookName":"John","chapter":3,"verseNumber":16,$laterFields}""",
+            ),
         )
         assertIs<ScheduleItem.PictureItem>(
             parse(
@@ -229,8 +229,8 @@ class RemoteItemDtoTest {
         )
         assertIs<ScheduleItem.MediaItem>(
             parse(
-            """{"mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}""",
-        ),
+                """{"mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}""",
+            ),
         )
         assertIs<ScheduleItem.DictionaryItem>(parse("""{"strongsNumber":"G1","announcementText":"x","url":"u"}"""))
         assertIs<ScheduleItem.AnnouncementItem>(parse("""{"announcementText":"x","url":"u"}"""))

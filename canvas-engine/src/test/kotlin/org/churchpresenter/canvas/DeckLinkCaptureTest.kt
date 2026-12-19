@@ -77,7 +77,7 @@ class DeckLinkCaptureTest {
 
     private fun frame(w: Int, h: Int) = IntArray(2 + w * h) { 0xFF00FF00.toInt() }.also {
         it[0] = w
-    it[1] = h
+        it[1] = h
     }
 
     @Test

@@ -91,7 +91,7 @@ class ProfileTargetingTest {
                 onAllNodes(
                     androidx.compose.ui.test.hasText(
                         "Only ",
-                    substring = true,
+                        substring = true,
                     ),
                 ).fetchSemanticsNodes().isNotEmpty(),
             )

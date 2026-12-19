@@ -121,7 +121,7 @@ internal fun MainDesktopScope.ScheduleTabPane() {
                 onSettingsChange { settings ->
                     settings.copy(
                         hiddenScheduleButtons =
-                            toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button),
+                        toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button),
                     )
                 }
             },

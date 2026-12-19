@@ -61,7 +61,7 @@ class RotatedShapeLayerTest {
             } else {
                 slide.createTextBox().apply {
                     anchor = Rectangle(20, 340, 200, 40)
-                text = "Words"
+                    text = "Words"
                 }.shapeId
             }
             Fixtures.addTiming(slide, listOf(Fixtures.TimingTarget(built.toLong())))

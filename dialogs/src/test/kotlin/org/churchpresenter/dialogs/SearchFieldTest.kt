@@ -39,7 +39,7 @@ class SearchFieldTest {
                     value = value,
                     onValueChange = {
                         value = it
-                    current = it
+                        current = it
                     },
                     placeholder = placeholder,
                 )

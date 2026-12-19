@@ -140,21 +140,21 @@ class ProfileOverlayPagesTest {
     @Test
     fun `subtitles say which files they reach, and set text, box, place and lines`() =
         profilesTab(profileDocument()) { get ->
-        openCustomizePane(CustomizePane.SUBTITLES)
-        onNodeWithText("Applies to SRT/WebVTT subtitle files", substring = true).assertExists()
-        stepUp("Size")
-        stepUp("Opacity")
-        tap(screenPositionTag(Constants.TOP_CENTER))
-        stepUp("Lines")
-        stepUp("Line spacing")
-        val media = get().profile().mediaSettings
-        val d = MediaSettings()
-        assertEquals(d.fontSize + 2, media.fontSize)
-        assertEquals(d.backgroundOpacity + 5, media.backgroundOpacity)
-        assertEquals(Constants.TOP_CENTER, media.position)
-        assertEquals(d.maxLines + 1, media.maxLines)
-        assertEquals(d.lineSpacing + 10, media.lineSpacing)
-    }
+            openCustomizePane(CustomizePane.SUBTITLES)
+            onNodeWithText("Applies to SRT/WebVTT subtitle files", substring = true).assertExists()
+            stepUp("Size")
+            stepUp("Opacity")
+            tap(screenPositionTag(Constants.TOP_CENTER))
+            stepUp("Lines")
+            stepUp("Line spacing")
+            val media = get().profile().mediaSettings
+            val d = MediaSettings()
+            assertEquals(d.fontSize + 2, media.fontSize)
+            assertEquals(d.backgroundOpacity + 5, media.backgroundOpacity)
+            assertEquals(Constants.TOP_CENTER, media.position)
+            assertEquals(d.maxLines + 1, media.maxLines)
+            assertEquals(d.lineSpacing + 10, media.lineSpacing)
+        }
 
     @Test
     fun `Q&A sets the question's look and its code's colours`() = profilesTab(profileDocument()) { get ->

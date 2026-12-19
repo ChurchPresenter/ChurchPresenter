@@ -241,7 +241,7 @@ class CaptureParsingEdgeCasesTest {
         val asked = mutableListOf<List<String>>()
         val windows = openWindowsFor("windows 11") { command, _ ->
             asked += command
-        CommandResult(0, "")
+            CommandResult(0, "")
         }
 
         assertTrue(asked.isEmpty(), "no xprop, wmctrl or osascript is run")

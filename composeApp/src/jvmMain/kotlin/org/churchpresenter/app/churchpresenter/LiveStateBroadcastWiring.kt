@@ -128,13 +128,13 @@ internal fun liveHistoryEntryOf(
                 none
             } else {
                 LiveHistoryEntry(
-                contentType = mode.name,
-                songNumber = section.songNumber,
-                songTitle = section.title,
-                sectionIndex = pm.songDisplaySectionIndex.value,
-                sectionType = section.type.ifEmpty { null },
-                lineIndex = pm.songDisplayLineIndex.value,
-            )
+                    contentType = mode.name,
+                    songNumber = section.songNumber,
+                    songTitle = section.title,
+                    sectionIndex = pm.songDisplaySectionIndex.value,
+                    sectionType = section.type.ifEmpty { null },
+                    lineIndex = pm.songDisplayLineIndex.value,
+                )
             }
         }
         Presenting.BIBLE -> {
@@ -144,10 +144,10 @@ internal fun liveHistoryEntryOf(
                 none
             } else {
                 LiveHistoryEntry(
-                contentType = mode.name,
-                verseCode = verseCode?.let { (b, c, v) -> "B%03dC%03dV%03d".format(Locale.ROOT, b, c, v) },
-                reference = "${verse.bookName} ${verse.chapter}:$verses",
-            )
+                    contentType = mode.name,
+                    verseCode = verseCode?.let { (b, c, v) -> "B%03dC%03dV%03d".format(Locale.ROOT, b, c, v) },
+                    reference = "${verse.bookName} ${verse.chapter}:$verses",
+                )
             }
         }
         Presenting.PRESENTATION -> {

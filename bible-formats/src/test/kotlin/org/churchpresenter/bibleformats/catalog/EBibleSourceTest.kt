@@ -68,10 +68,10 @@ class EBibleSourceTest {
     private fun httpServing(body: String, status: HttpStatusCode = HttpStatusCode.OK) = HttpClient(
         MockEngine {
             respond(
-            content = body,
-            status = status,
-            headers = headersOf(HttpHeaders.ContentType, "text/csv"),
-        )
+                content = body,
+                status = status,
+                headers = headersOf(HttpHeaders.ContentType, "text/csv"),
+            )
         },
     )
 
@@ -195,9 +195,9 @@ class EBibleSourceTest {
                 System.clearProperty(stagingProperty)
             } else {
                 System.setProperty(
-                stagingProperty,
-                original,
-            )
+                    stagingProperty,
+                    original,
+                )
             }
         }
     }
@@ -538,13 +538,13 @@ class EBibleSourceTest {
         <v id="2"/>Now the earth was formless and void.<ve/></book>
         <book id="MAT"><c id="1"/><v id="1"/>This is the record of the genealogy of Jesus Christ.<ve/></book>
         </usfx>
-""".trimIndent()
+    """.trimIndent()
 
     private fun bookNames() = """<?xml version="1.0" encoding="utf-8"?><BookNames>
         <book code="GEN" abbr="Gen" short="Genesis" long="Genesis"/>
         <book code="MAT" abbr="Mat" short="Matthew" long="Matthew"/>
         </BookNames>
-""".trimIndent()
+    """.trimIndent()
 
     private fun zipOf(vararg entries: Pair<String, String>): ByteArray {
         val out = ByteArrayOutputStream()

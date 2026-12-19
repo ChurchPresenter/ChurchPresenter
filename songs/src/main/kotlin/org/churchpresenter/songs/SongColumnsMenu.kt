@@ -61,7 +61,7 @@ internal fun SongListScope.SongColumnsButton(
                 // button, it would keep its focus tint and read as still pressed.
                 onClick = {
                     onExpandedChange(true)
-                tabFocusRequester.requestFocus()
+                    tabFocusRequester.requestFocus()
                 },
                 // Kept at the 36dp the toolbar key had.
                 modifier = Modifier.size(36.dp),

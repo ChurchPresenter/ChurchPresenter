@@ -102,19 +102,19 @@ class PresenterWindowsLayoutTest {
         }
         setContent {
             CompositionLocalProvider(LocalSimulateMissingOutputs provides simulateMissing) {
-            PresenterWindows(
-                screens = screens,
-                presenterManager = manager,
-                mediaViewModel = media,
-                appSettings = settings,
-                identifyingScreen = identifying,
-                serverUrl = "http://127.0.0.1:1",
-                qaDisplayUrl = "http://127.0.0.1:1/qa",
-                sttManager = STTManager(),
-                defaultScreenDevice = { operator },
-                window = host,
-                onSimulatedWindowMoved = { index, frame -> moves += index to frame },
-            )
+                PresenterWindows(
+                    screens = screens,
+                    presenterManager = manager,
+                    mediaViewModel = media,
+                    appSettings = settings,
+                    identifyingScreen = identifying,
+                    serverUrl = "http://127.0.0.1:1",
+                    qaDisplayUrl = "http://127.0.0.1:1/qa",
+                    sttManager = STTManager(),
+                    defaultScreenDevice = { operator },
+                    window = host,
+                    onSimulatedWindowMoved = { index, frame -> moves += index to frame },
+                )
             }
         }
         waitForIdle()

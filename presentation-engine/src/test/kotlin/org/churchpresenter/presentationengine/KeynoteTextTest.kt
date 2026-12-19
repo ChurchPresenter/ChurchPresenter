@@ -41,12 +41,12 @@ class KeynoteTextTest {
     private fun show(nodeIds: List<Long>): ByteArray {
         val size = Fixtures.ProtoWriter().apply {
             floatField(1, 1920f)
-        floatField(2, 1080f)
+            floatField(2, 1080f)
         }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
         return Fixtures.ProtoWriter().apply {
             bytesField(3, tree)
-        bytesField(4, size)
+            bytesField(4, size)
         }.toByteArray()
     }
 
@@ -68,15 +68,15 @@ class KeynoteTextTest {
     private fun geometry(x: Float, y: Float): ByteArray {
         val point = Fixtures.ProtoWriter().apply {
             floatField(1, x)
-        floatField(2, y)
+            floatField(2, y)
         }.toByteArray()
         val size = Fixtures.ProtoWriter().apply {
             floatField(1, 400f)
-        floatField(2, 200f)
+            floatField(2, 200f)
         }.toByteArray()
         return Fixtures.ProtoWriter().apply {
             bytesField(1, point)
-        bytesField(2, size)
+            bytesField(2, size)
         }.toByteArray()
     }
 

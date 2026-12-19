@@ -262,11 +262,11 @@ class CompanionServerTest {
                 server.updateSchedule(
                     listOf(
                         ScheduleItem.LabelItem(
-                        id = "after-connect",
-                        text = "Broadcast Me",
-                        textColor = "#FFF",
-                        backgroundColor = "#000",
-                    ),
+                            id = "after-connect",
+                            text = "Broadcast Me",
+                            textColor = "#FFF",
+                            backgroundColor = "#000",
+                        ),
                     ),
                 )
 

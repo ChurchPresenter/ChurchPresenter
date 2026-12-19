@@ -64,13 +64,13 @@ class ZefaniaSourceTest {
         <VERS vnumber="2">Now the earth was formless and void.</VERS></CHAPTER>
         </BIBLEBOOK>
         </XMLBIBLE>
-""".trimIndent()
+    """.trimIndent()
 
     private fun emptyXmlBible() = """<?xml version="1.0" encoding="utf-8"?>
         <XMLBIBLE biblename="Empty">
         <INFORMATION><title>Empty</title><language>ENG</language></INFORMATION>
         </XMLBIBLE>
-""".trimIndent()
+    """.trimIndent()
 
     private fun zipOf(vararg entries: Pair<String, String>): ByteArray {
         val out = ByteArrayOutputStream()
@@ -277,7 +277,7 @@ class ZefaniaSourceTest {
             <INFORMATION><title>Hollow</title><language>ENG</language></INFORMATION>
             <BIBLEBOOK bnumber="1" bname="Genesis"></BIBLEBOOK>
             </XMLBIBLE>
-""".trimIndent()
+        """.trimIndent()
         val bytes = zipOf("module.xml" to xml)
 
         assertEquals(BibleInstallOutcome.ConversionFailed, install(httpServingBytes(bytes)))
@@ -429,12 +429,12 @@ class ZefaniaSourceTest {
             """"type":"blob","sha":"abc123","size":4242}]}"""
         val http = HttpClient(
             MockEngine {
-            respond(
-                content = tree,
-                status = HttpStatusCode.OK,
-                headers = headersOf(HttpHeaders.ContentType, "application/json"),
-            )
-        },
+                respond(
+                    content = tree,
+                    status = HttpStatusCode.OK,
+                    headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                )
+            },
         )
 
         // ZefaniaSource.catalog() always asks ZefaniaRepositoryIndex for the real archive at its

@@ -61,9 +61,9 @@ object MarkdownToSongConverter {
     // UNICODE_CASE; this one takes no options, so the flag has to be in the pattern.
     private val sectionLabelRegex = Regex(
         """(?iu)^(?:#{1,4}\s+)?(?:\*\*)?""" +
-        """(verse|vers|strophe|куплет|строфа|chorus|refrain|припев|хор|bridge|мост|""" +
-        """pre-chorus|prechorus|ending|outro|окончание|конец|intro|вступление|coda|tag)""" +
-        """(?:\s+(\d+))?(?:\*\*)?[:\s]*$""",
+            """(verse|vers|strophe|куплет|строфа|chorus|refrain|припев|хор|bridge|мост|""" +
+            """pre-chorus|prechorus|ending|outro|окончание|конец|intro|вступление|coda|tag)""" +
+            """(?:\s+(\d+))?(?:\*\*)?[:\s]*$""",
     )
 
     private val authorRegex = Regex(
@@ -271,11 +271,11 @@ object MarkdownToSongConverter {
             }
             copyrightRegex.find(line)?.let {
                 copyright = it.groupValues[1].trim()
-            metaLineIndices.add(i)
+                metaLineIndices.add(i)
             }
             composerRegex.find(line)?.let {
                 composer = it.groupValues[1].trim()
-            metaLineIndices.add(i)
+                metaLineIndices.add(i)
             }
         }
 

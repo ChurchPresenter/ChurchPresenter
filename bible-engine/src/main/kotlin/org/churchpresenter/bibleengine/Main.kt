@@ -13,15 +13,15 @@ fun main(args: Array<String>) {
         when (args[i]) {
             "--stt-url" -> {
                 Config.sttServerUrl = args.getOrElse(i + 1) { "" }
-            i += 2
+                i += 2
             }
             "--bible-root" -> {
                 Config.bibleRoot = args.getOrElse(i + 1) { "" }
-            i += 2
+                i += 2
             }
             "--port" -> {
                 args.getOrNull(i + 1)?.toIntOrNull()?.let { Config.outputPort = it }
-            i += 2
+                i += 2
             }
             else -> i++
         }

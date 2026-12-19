@@ -100,16 +100,16 @@ object CrosswordDecoder {
             when {
                 line.startsWith("#") -> {
                     title = line.removePrefix("#").trim()
-                inLayout = false
+                    inLayout = false
                 }
                 line.isBlank() -> Unit
                 line.equals("ACROSS:", ignoreCase = true) -> {
                     direction = CrosswordDirection.ACROSS
-                inLayout = false
+                    inLayout = false
                 }
                 line.equals("DOWN:", ignoreCase = true) -> {
                     direction = CrosswordDirection.DOWN
-                inLayout = false
+                    inLayout = false
                 }
                 line.equals("LAYOUT:", ignoreCase = true) -> inLayout = true
                 inLayout -> putLayoutEntry(line, layout)

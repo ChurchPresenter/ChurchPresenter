@@ -64,7 +64,7 @@ class ScreenCaptureCacheTest {
         val opened = AtomicInteger()
         val cache = ScreenCaptureCache {
             opened.incrementAndGet()
-        image()
+            image()
         }
 
         val editor = cache.acquire(source(id = "editor"))

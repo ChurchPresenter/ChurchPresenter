@@ -117,8 +117,8 @@ class CompanionServerMessageTest {
         assertEquals(
             "Car KX12 has its lights on",
             runBlocking { response.bodyAsText() }.let {
-            json.parseToJsonElement(it).jsonObject.getValue("text").jsonPrimitive.content
-        },
+                json.parseToJsonElement(it).jsonObject.getValue("text").jsonPrimitive.content
+            },
         )
         assertEquals(RemoteMessage("Car KX12 has its lights on", null, 30), next.awaited())
     }
@@ -209,9 +209,9 @@ class ResolveMessageTest {
                 text = "Child {number}",
                 template = "Nursery",
                 durationSeconds = 5,
-            tokens = mapOf("number" to "3"),
+                tokens = mapOf("number" to "3"),
             ),
-                saved,
+            saved,
         )
         assertEquals(RemoteMessage("Child 3", "Nursery", 5), message)
     }

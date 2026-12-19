@@ -54,7 +54,7 @@ class ControlPanelTest {
         val state = FakeLottieGenState()
         showDark {
             val tick = rebindTick()
-        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
         }
         openAll(this)
         click(CANVAS_PRESETS[4].label)
@@ -165,7 +165,7 @@ class ControlPanelTest {
         val state = FakeLottieGenState()
         showDark {
             val tick = rebindTick()
-        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
         }
         openAll(this)
         val before = state.config
@@ -197,7 +197,7 @@ class ControlPanelTest {
         )
         showDark {
             val tick = rebindTick()
-        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
         }
         click(Strings.saveColors)
         click("Mine")
@@ -225,18 +225,18 @@ class ControlPanelTest {
     @Test
     fun `without an output folder the library offers the library save and no presets line`() =
         runDesktopComposeUiTest(1400, 2600) {
-        val state = FakeLottieGenState(
-            initial = LottieGenConfig(hideName = true, hideInfo = true, hideDetail = true, detailText = "x"),
-        )
-        showDark {
-            val tick = rebindTick()
-        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            val state = FakeLottieGenState(
+                initial = LottieGenConfig(hideName = true, hideInfo = true, hideDetail = true, detailText = "x"),
+            )
+            showDark {
+                val tick = rebindTick()
+                ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            }
+            assertTrue(hasNode(Strings.noPresets))
+            assertFalse(hasNode(Strings.saveLowerThird))
+            click(Strings.saveToLibrary)
+            assertEquals(listOf("savePreset"), state.calls.filterNot { it == "thumbnails" })
         }
-        assertTrue(hasNode(Strings.noPresets))
-        assertFalse(hasNode(Strings.saveLowerThird))
-        click(Strings.saveToLibrary)
-        assertEquals(listOf("savePreset"), state.calls.filterNot { it == "thumbnails" })
-    }
 
     @Test
     fun `the choosers feed the logo import, the download and the batch save, and a cancel does nothing`() =
@@ -273,7 +273,7 @@ class ControlPanelTest {
         val state = FakeLottieGenState()
         showDark {
             val tick = rebindTick()
-        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
         }
         click(Strings.batchImport)
         assertTrue(hasNode(Strings.batchImportTitle))

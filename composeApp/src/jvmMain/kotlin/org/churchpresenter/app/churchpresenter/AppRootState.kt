@@ -99,8 +99,8 @@ internal class AppRootState(
     val verseSequenceLog = VerseSequenceLog()
     var appSettings by mutableStateOf(
         settingsManager.loadSettings().let {
-        it.copy(presentationRemoteSettings = it.presentationRemoteSettings.copy(remoteControlEnabled = false))
-    },
+            it.copy(presentationRemoteSettings = it.presentationRemoteSettings.copy(remoteControlEnabled = false))
+        },
     )
 
     init {

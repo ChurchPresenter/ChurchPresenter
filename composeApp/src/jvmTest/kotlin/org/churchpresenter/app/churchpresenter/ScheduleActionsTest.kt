@@ -130,7 +130,7 @@ class ScheduleActionsTest {
         val slots = mutableListOf<Int?>()
         val tab = ScheduleTabActions(insertingAt = { index, block ->
             slots += index
-        block()
+            block()
         })
         val actions = scheduleActionsFrom(tab, presentScene = {}, playSlideshow = { _, _ -> })
         actions.insertingAt(1) {}

@@ -209,7 +209,7 @@ internal fun resolveBackground(
             videoPath = live.video,
             color = parseHexColor(live.color),
             gradientEndColor =
-                if (live.type == SongBackgroundType.GRADIENT) parseHexColor(live.colorEnd) else null,
+            if (live.type == SongBackgroundType.GRADIENT) parseHexColor(live.colorEnd) else null,
             opacity = live.opacity / PERCENT,
             dimPercent = live.dim,
             blurReferencePx = live.blur,
@@ -255,26 +255,26 @@ private fun defaultBackground(settings: BackgroundSettings, isLowerThird: Boolea
         settings.defaultLowerThirdBackgroundType != Constants.BACKGROUND_FOLLOW_DEFAULT
     ) {
         ResolvedBackground(
-        type = settings.defaultLowerThirdBackgroundType,
-        imagePath = settings.defaultLowerThirdBackgroundImage,
-        videoPath = settings.defaultLowerThirdBackgroundVideo,
-        color = parseHexColor(settings.defaultLowerThirdBackgroundColor),
-        opacity = settings.defaultLowerThirdBackgroundOpacity,
-        dimPercent = settings.defaultLowerThirdBackgroundDim,
-        blurReferencePx = settings.defaultLowerThirdBackgroundBlur,
-        camera = settings.defaultLowerThirdBackgroundCamera,
-    )
+            type = settings.defaultLowerThirdBackgroundType,
+            imagePath = settings.defaultLowerThirdBackgroundImage,
+            videoPath = settings.defaultLowerThirdBackgroundVideo,
+            color = parseHexColor(settings.defaultLowerThirdBackgroundColor),
+            opacity = settings.defaultLowerThirdBackgroundOpacity,
+            dimPercent = settings.defaultLowerThirdBackgroundDim,
+            blurReferencePx = settings.defaultLowerThirdBackgroundBlur,
+            camera = settings.defaultLowerThirdBackgroundCamera,
+        )
     } else {
         ResolvedBackground(
-        type = settings.defaultBackgroundType,
-        imagePath = settings.defaultBackgroundImage,
-        videoPath = settings.defaultBackgroundVideo,
-        color = parseHexColor(settings.defaultBackgroundColor),
-        opacity = settings.defaultBackgroundOpacity,
-        dimPercent = settings.defaultBackgroundDim,
-        blurReferencePx = settings.defaultBackgroundBlur,
-        camera = settings.defaultBackgroundCamera,
-    )
+            type = settings.defaultBackgroundType,
+            imagePath = settings.defaultBackgroundImage,
+            videoPath = settings.defaultBackgroundVideo,
+            color = parseHexColor(settings.defaultBackgroundColor),
+            opacity = settings.defaultBackgroundOpacity,
+            dimPercent = settings.defaultBackgroundDim,
+            blurReferencePx = settings.defaultBackgroundBlur,
+            camera = settings.defaultBackgroundCamera,
+        )
     }
 
 /**
@@ -492,7 +492,7 @@ internal fun BoxScope.PresenterBackgroundLayers(
                 // showing as a light border down each side.
                 .graphicsLayer {
                     scaleX = BACKGROUND_BLUR_OVERSCAN
-                scaleY = BACKGROUND_BLUR_OVERSCAN
+                    scaleY = BACKGROUND_BLUR_OVERSCAN
                 }
                 .blur(blurRadius)
                 .then(backgroundModifier),

@@ -56,7 +56,7 @@ internal fun searchableSections(lyrics: List<String>): List<SearchableSection> {
         when {
             isHeaderLine(line) -> {
                 flush()
-            header = line.trim()
+                header = line.trim()
             }
             isSlideBreak(line) || isLyricDirective(line) -> Unit
             else -> lines += plainLyricLine(ChordTransposer.stripChords(line))

@@ -32,7 +32,7 @@ class SystemSettingsHoverTest {
         val button = onNode(hasText("Text only") and hasClickAction()).performScrollTo()
         button.performMouseInput {
             enter(center)
-        moveTo(center)
+            moveTo(center)
         }
         mainClock.advanceTimeBy(TOOLTIP_DELAY_MS)
         waitForIdle()
@@ -99,7 +99,7 @@ class SystemSettingsHoverTest {
                 val dot = onAllNodesWithTag(STORAGE_STATUS_DOT_TAG)[0].performScrollTo()
                 dot.performMouseInput {
                     enter(center)
-                moveTo(center)
+                    moveTo(center)
                 }
                 mainClock.advanceTimeBy(TOOLTIP_DELAY_MS)
                 waitForIdle()

@@ -187,11 +187,11 @@ internal object KeynoteDrawableParser {
             when (type) {
                 PATH_MOVE_TO -> points.getOrNull(0)?.let {
                     result.moveTo(it.first, it.second)
-                hasContent = true
+                    hasContent = true
                 }
                 PATH_LINE_TO -> points.getOrNull(0)?.let {
                     result.lineTo(it.first, it.second)
-                hasContent = true
+                    hasContent = true
                 }
                 PATH_QUAD_TO -> if (points.size >= QUAD_POINTS) {
                     result.quadTo(points[0].first, points[0].second, points[1].first, points[1].second)

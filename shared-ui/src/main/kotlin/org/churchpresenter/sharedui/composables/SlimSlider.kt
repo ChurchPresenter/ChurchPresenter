@@ -115,11 +115,11 @@ fun SlimSlider(
                     detectHorizontalDragGestures(
                         onDragStart = { offset ->
                             dragging = true
-                        seekToX(offset.x, size.width)
+                            seekToX(offset.x, size.width)
                         },
                         onDragEnd = {
                             dragging = false
-                        currentOnValueChangeFinished?.invoke()
+                            currentOnValueChangeFinished?.invoke()
                         },
                         onDragCancel = { dragging = false },
                         onHorizontalDrag = { change, _ -> seekToX(change.position.x, size.width) },

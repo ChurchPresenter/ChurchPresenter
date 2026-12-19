@@ -111,11 +111,11 @@ class BackdropBandShapeTest {
         var widened = 0
         runComposeUiTest {
             show(band())
-        plain = redPixels()
+            plain = redPixels()
         }
         runComposeUiTest {
             show(band(width = 20))
-        widened = redPixels()
+            widened = redPixels()
         }
 
         assertTrue(plain > 0, "the band is drawn to begin with")
@@ -130,11 +130,11 @@ class BackdropBandShapeTest {
         var tightened = 0
         runComposeUiTest {
             show(band())
-        plain = redPixels()
+            plain = redPixels()
         }
         runComposeUiTest {
             show(band(width = -6))
-        tightened = redPixels()
+            tightened = redPixels()
         }
 
         assertTrue(tightened < plain, "a negative width must take pixels away, got $tightened vs $plain")
@@ -146,11 +146,11 @@ class BackdropBandShapeTest {
         var tall = 0
         runComposeUiTest {
             show(band(width = 16))
-        wide = redPixels()
+            wide = redPixels()
         }
         runComposeUiTest {
             show(band(height = 16))
-        tall = redPixels()
+            tall = redPixels()
         }
 
         // Both add area, and they are not the same area: "Hi" at 40sp is wider than it is tall, so
@@ -170,11 +170,11 @@ class BackdropBandShapeTest {
         // that is only as tall as its line box.
         runComposeUiTest {
             show(band(width = 24, height = 24))
-        square = redPixels()
+            square = redPixels()
         }
         runComposeUiTest {
             show(band(width = 24, height = 24, radius = 24))
-        rounded = redPixels()
+            rounded = redPixels()
         }
 
         assertTrue(rounded < square, "rounding must remove pixels, got $rounded vs $square")
@@ -187,11 +187,11 @@ class BackdropBandShapeTest {
         var explicitSquare = 0
         runComposeUiTest {
             show(band(width = 24, height = 24))
-        zero = redPixels()
+            zero = redPixels()
         }
         runComposeUiTest {
             show(band(width = 24, height = 24, radius = 0))
-        explicitSquare = redPixels()
+            explicitSquare = redPixels()
         }
 
         assertEquals(zero, explicitSquare)
@@ -207,7 +207,7 @@ class BackdropBandShapeTest {
         var blank = 0
         runComposeUiTest {
             show(band(width = 30), text = "\n")
-        blank = redPixels()
+            blank = redPixels()
         }
 
         assertEquals(0, blank, "an empty line must draw nothing")
@@ -230,7 +230,7 @@ class BackdropBandShapeTest {
         var widths = emptyList<Int>()
         runComposeUiTest {
             show(sized(uniform = false), text = ragged)
-        widths = bandWidths()
+            widths = bandWidths()
         }
 
         assertEquals(2, widths.size, "two lines, two bands")
@@ -242,7 +242,7 @@ class BackdropBandShapeTest {
         var widths = emptyList<Int>()
         runComposeUiTest {
             show(sized(uniform = true), text = ragged)
-        widths = bandWidths()
+            widths = bandWidths()
         }
 
         assertEquals(2, widths.size, "two lines, two bands")
@@ -257,11 +257,11 @@ class BackdropBandShapeTest {
         var shared = emptyList<Int>()
         runComposeUiTest {
             show(sized(uniform = false), text = ragged)
-        own = bandWidths()
+            own = bandWidths()
         }
         runComposeUiTest {
             show(sized(uniform = true), text = ragged)
-        shared = bandWidths()
+            shared = bandWidths()
         }
 
         assertEquals(own.max(), shared.first(), "every band should be as wide as the widest line")
@@ -273,11 +273,11 @@ class BackdropBandShapeTest {
         var shared = emptyList<Int>()
         runComposeUiTest {
             show(sized(uniform = false), text = "Hi\nHi")
-        own = bandWidths()
+            own = bandWidths()
         }
         runComposeUiTest {
             show(sized(uniform = true), text = "Hi\nHi")
-        shared = bandWidths()
+            shared = bandWidths()
         }
 
         assertEquals(own, shared, "there is nothing to widen when the lines already match")
@@ -290,7 +290,7 @@ class BackdropBandShapeTest {
         var widths = emptyList<Int>()
         runComposeUiTest {
             show(sized(uniform = true), text = "Hi\n\nHi")
-        widths = bandWidths()
+            widths = bandWidths()
         }
 
         assertEquals(2, widths.size, "the blank line must contribute no band: $widths")
@@ -302,7 +302,7 @@ class BackdropBandShapeTest {
         var inverted = 0
         runComposeUiTest {
             show(band(width = -100, height = -100))
-        inverted = redPixels()
+            inverted = redPixels()
         }
 
         assertEquals(0, inverted, "an inverted band is a rectangle drawn back to front")

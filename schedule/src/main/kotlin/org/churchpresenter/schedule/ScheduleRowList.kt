@@ -396,21 +396,21 @@ private fun BoxScope.ScheduleFileDropOverlay(showCallout: Boolean) {
         // translucent wash is unreadable.
         if (showCallout) {
             Panel(
-            color = AppTheme.colors.primaryContainer,
-            contentColor = AppTheme.colors.onPrimaryContainer,
-            shape = CARD_SHAPE,
-            shadowElevation = FILE_DROP_CALLOUT_ELEVATION,
-        ) {
-            Text(
-                text = stringResource(Res.string.schedule_drop_hint),
-                style = AppTheme.typography.subtitle,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(
-                    horizontal = FILE_DROP_CALLOUT_PADDING_H,
-                    vertical = FILE_DROP_CALLOUT_PADDING_V,
-                ),
-            )
-        }
+                color = AppTheme.colors.primaryContainer,
+                contentColor = AppTheme.colors.onPrimaryContainer,
+                shape = CARD_SHAPE,
+                shadowElevation = FILE_DROP_CALLOUT_ELEVATION,
+            ) {
+                Text(
+                    text = stringResource(Res.string.schedule_drop_hint),
+                    style = AppTheme.typography.subtitle,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(
+                        horizontal = FILE_DROP_CALLOUT_PADDING_H,
+                        vertical = FILE_DROP_CALLOUT_PADDING_V,
+                    ),
+                )
+            }
         }
     }
 }

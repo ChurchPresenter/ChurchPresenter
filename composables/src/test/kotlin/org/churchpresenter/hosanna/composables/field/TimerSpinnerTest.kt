@@ -71,7 +71,7 @@ class TimerSpinnerTest {
         mainClock.advanceTimeByFrame()
         plus(seconds).performMouseInput {
             moveTo(center)
-        press()
+            press()
         }
         mainClock.advanceTimeBy(HoldRepeatDefaults.DELAY_MILLIS + HoldRepeatDefaults.REPEAT_MILLIS * 2)
         val held = value()
@@ -91,7 +91,7 @@ class TimerSpinnerTest {
         val value = spinner(300)
         onAllNodesWithText("05")[0].performMouseInput {
             moveTo(center)
-        scroll(-1f)
+            scroll(-1f)
         }
         waitForIdle()
         assertEquals(360, value())

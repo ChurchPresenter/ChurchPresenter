@@ -92,7 +92,7 @@ class AppPathsDeepTest {
         val host = CalendarHost(
             loadIntoSchedule = { items, rowTiming, _, _, _ ->
                 rows = items
-            timing = rowTiming
+                timing = rowTiming
             },
             currentSchedule = { emptyList() },
         )
@@ -142,7 +142,7 @@ class AppPathsDeepTest {
         var asked = false
         val host = CalendarHost(chooseExportFile = { _, _ ->
             asked = true
-        null
+            null
         })
 
         withCalendar(documentWith(service()), host = host) {

@@ -121,7 +121,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                         },
                         Modifier.padding(top = 3.dp),
                         fontSize = AppTheme.typography.caption.fontSize,
-                            color = colors.dim,
+                        color = colors.dim,
                     )
                 }
                 EditorIconButton(
@@ -175,7 +175,7 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
             Column(
                 Modifier.weight(1f).clip(AppTheme.shapes.l).background(bg).padding(
                     horizontal = 12.dp,
-                vertical = 10.dp,
+                    vertical = 10.dp,
                 ),
             ) {
                 Text(
@@ -209,7 +209,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                         start = 2.dp,
                         end = 2.dp,
                         top = 12.dp,
-                bottom = 6.dp,
+                        bottom = 6.dp,
                     ),
                 )
             }
@@ -247,7 +247,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                         stringResource(if (typeIt) Res.string.bible_editor_type_it else Res.string.bible_editor_view),
                         onClick = { openVerse(state, verse, typeIt) },
                         height = 28.dp,
-                            fontSize = AppTheme.typography.caption.fontSize,
+                        fontSize = AppTheme.typography.caption.fontSize,
                         contentPadding = PaddingValues(horizontal = 11.dp),
                     )
                 }

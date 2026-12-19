@@ -78,7 +78,7 @@ class ResolvedSectionsMemoTest {
         var calls = 0
         val merge = { a: String, b: String ->
             calls++
-        a + b
+            a + b
         }
         val (a, b, c) = listOf(String(charArrayOf('a')), String(charArrayOf('b')), String(charArrayOf('c')))
 

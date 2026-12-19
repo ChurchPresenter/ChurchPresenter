@@ -65,9 +65,9 @@ internal fun songBackgroundName(background: SongBackground): String = when {
     background.mediaPath.isNotBlank() -> File(background.mediaPath).name
     else ->
         SONG_BACKGROUND_COLORS
-        .firstOrNull { !it.own && it.selects(background, SONG_BACKGROUND_NAMED_COLORS) }
-        ?.let { stringResource(it.label) }
-        ?: stringResource(Res.string.song_background_custom_color)
+            .firstOrNull { !it.own && it.selects(background, SONG_BACKGROUND_NAMED_COLORS) }
+            ?.let { stringResource(it.label) }
+            ?: stringResource(Res.string.song_background_custom_color)
 }
 
 /** The line under it: which category, and what dim and blur are set to. */
@@ -114,7 +114,7 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
         val blurred = if (background.blur > 0) {
             fill.graphicsLayer {
                 scaleX = BLUR_OVERSCAN
-            scaleY = BLUR_OVERSCAN
+                scaleY = BLUR_OVERSCAN
             }
                 .blur(backgroundBlurRadius(background.blur, maxWidth))
         } else {

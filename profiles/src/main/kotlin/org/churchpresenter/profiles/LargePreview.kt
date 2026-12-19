@@ -125,13 +125,13 @@ internal fun LargePreview(
                 )
                 if (adjustModel != null) {
                     AdjustSwitch(
-                    adjust,
-                    onAdjustChange,
-                    adjustModel.band != null,
-                    adjustModel.hasBlocks,
-                    boxesOnly = adjustModel.boxesOnly,
-                    noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
-                )
+                        adjust,
+                        onAdjustChange,
+                        adjustModel.band != null,
+                        adjustModel.hasBlocks,
+                        boxesOnly = adjustModel.boxesOnly,
+                        noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
+                    )
                 }
             }
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -139,18 +139,18 @@ internal fun LargePreview(
                 val width = minOf(maxWidth - SIDE_ROOM, maxHeight * output.aspectRatio, LARGEST_PREVIEW)
                 Box(Modifier.width(width)) {
                     CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
-                    CustomizeStagePanel(
-                        pane = pane,
-                        element = element,
-                        settings = draft,
-                        profile = profile,
-                        output = output,
-                        slot = slot,
-                        modifier = Modifier.fillMaxWidth(),
-                        backgroundMode = backgroundMode,
-                    )
-                    if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output)
-                }
+                        CustomizeStagePanel(
+                            pane = pane,
+                            element = element,
+                            settings = draft,
+                            profile = profile,
+                            output = output,
+                            slot = slot,
+                            modifier = Modifier.fillMaxWidth(),
+                            backgroundMode = backgroundMode,
+                        )
+                        if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output)
+                    }
                 }
             }
         }

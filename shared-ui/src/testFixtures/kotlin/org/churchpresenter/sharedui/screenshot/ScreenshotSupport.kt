@@ -252,8 +252,8 @@ fun bothThemes(
     try {
         THEMES.forEach { (suffix, mode) ->
             shootTheme("${section}_${name}_$suffix", mode, shoot) { part ->
-            writeGolden(part, File("$SCREENSHOT_ROOT/$section/${name}_$suffix.png"), trim)
-        }
+                writeGolden(part, File("$SCREENSHOT_ROOT/$section/${name}_$suffix.png"), trim)
+            }
         }
     } finally {
         PARTS.delete()
@@ -340,11 +340,11 @@ private fun BufferedImage.trimmed(margin: Int = 8): BufferedImage {
     val border = buildList {
         for (x in 0 until width) {
             add(getRGB(x, 0))
-        add(getRGB(x, height - 1))
+            add(getRGB(x, height - 1))
         }
         for (y in 0 until height) {
             add(getRGB(0, y))
-        add(getRGB(width - 1, y))
+            add(getRGB(width - 1, y))
         }
     }
     val background = border.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: return this

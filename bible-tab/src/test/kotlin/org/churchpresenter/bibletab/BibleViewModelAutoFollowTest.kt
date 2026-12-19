@@ -97,14 +97,14 @@ class BibleViewModelAutoFollowTest {
         tracks: List<String> = listOf("transcription"),
     ) = model.onEngineScripture(
         EngineScripture(
-        bookId = bookId,
-        chapter = chapter,
-        verseStart = verseStart,
-        verseEnd = verseEnd,
-        verseText = "For God so loved the world.",
-        matchType = matchType,
-        tracks = tracks,
-    ),
+            bookId = bookId,
+            chapter = chapter,
+            verseStart = verseStart,
+            verseEnd = verseEnd,
+            verseText = "For God so loved the world.",
+            matchType = matchType,
+            tracks = tracks,
+        ),
     )
 
     // ── The version being read ──────────────────────────────────────────────────
@@ -130,14 +130,14 @@ class BibleViewModelAutoFollowTest {
         // A row stamped by the engine at the moment it fired knows better than the running answer.
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = 16,
                 verseEnd = null,
-            verseText = "For God so loved the world.",
+                verseText = "For God so loved the world.",
                 matchType = "explicit",
-            detectedVersion = "KJV",
-        ),
+                detectedVersion = "KJV",
+            ),
         )
         vm.onEngineVersion("NASB")
         assertEquals("KJV", vm.detectedReferences.value.single().detectedVersion)
@@ -364,15 +364,15 @@ class BibleViewModelAutoFollowTest {
         // These are the join keys back to the STT transcript and the engine's own detection log.
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = 16,
                 verseEnd = null,
-            verseText = "text",
+                verseText = "text",
                 matchType = "explicit",
-            segmentId = "seg-42",
+                segmentId = "seg-42",
                 sessionId = "2026-07-21_100000",
-        ),
+            ),
         )
         assertEquals("seg-42", vm.lastDetectionSegmentId)
         assertEquals("2026-07-21_100000", vm.lastSessionId)
@@ -382,15 +382,15 @@ class BibleViewModelAutoFollowTest {
     fun `a detection without ids leaves the previous ones alone`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = 16,
                 verseEnd = null,
-            verseText = "t",
+                verseText = "t",
                 matchType = "explicit",
                 segmentId = "seg-1",
                 sessionId = "sess-1",
-        ),
+            ),
         )
         detect("continuation", verseStart = 17) // no ids on this one
         assertEquals("seg-1", vm.lastDetectionSegmentId, "correlation must not be lost mid-session")

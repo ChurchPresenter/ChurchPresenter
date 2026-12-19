@@ -86,7 +86,7 @@ class SourcePropertiesScreenCaptureTest {
             assertFieldShows("600", "the capture height field")
             assertFieldShows("250", "the capture interval input")
         }
-        }
+    }
 
     @Test
     fun `the interval input is suffixed with its unit`() = capturePanel { _ ->

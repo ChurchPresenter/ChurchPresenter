@@ -59,7 +59,7 @@ class CalendarModeDemoTour {
         TestSingletons.latchToTestHome()
         val folder = File(LIBRARY, "CalendarMode").apply {
             deleteRecursively()
-        mkdirs()
+            mkdirs()
         }
         File(folder, "calendar.json").writeText(
             Json { encodeDefaults = true }.encodeToString(CalendarDocument.serializer(), plan()),

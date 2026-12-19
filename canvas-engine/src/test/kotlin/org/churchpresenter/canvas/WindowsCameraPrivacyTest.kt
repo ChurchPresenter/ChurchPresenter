@@ -60,7 +60,7 @@ class WindowsCameraPrivacyTest {
         var asked = false
         val blocked = {
             asked = true
-        true
+            true
         }
         assertEquals(
             CameraFailure.DEVICE_BUSY,

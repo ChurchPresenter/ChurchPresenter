@@ -57,7 +57,7 @@ class CanvasTabScreenshotTest {
         canvasTab(
             seed = {
                 addScene("Sunday Morning")
-            seed()
+                seed()
             },
             settings = settings,
             width = width,
@@ -75,7 +75,7 @@ class CanvasTabScreenshotTest {
         seed = { addSource(source) },
         drive = { vm ->
             vm.selectSource(source.id)
-        waitForIdle()
+            waitForIdle()
         },
     )
 
@@ -141,7 +141,7 @@ class CanvasTabScreenshotTest {
         rootIndex = 1,
         seed = {
             stack()
-        dual()
+            dual()
         },
     ) { _ ->
         onNodeWithTag(CANVAS_SIZE_BUTTON_TAG).performClick()
@@ -191,7 +191,7 @@ class CanvasTabScreenshotTest {
         rootIndex = 1,
         seed = {
             stack()
-        dual()
+            dual()
         },
     ) { _ ->
         onNodeWithTag(CANVAS_SIZE_BUTTON_TAG).performClick()

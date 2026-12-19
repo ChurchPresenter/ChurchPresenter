@@ -70,7 +70,7 @@ class SignageControllerTest {
             withTimeout(SignageWorld.WAIT_MS) {
                 hub.links.messagesFor("player-1").first {
                     order += it
-                it == ServerMessage.Wipe
+                    it == ServerMessage.Wipe
                 }
             }
         }

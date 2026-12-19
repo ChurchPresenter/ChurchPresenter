@@ -62,20 +62,20 @@ class ProjectionFfmpegCardTest {
                 Box(Modifier.fillMaxSize()) {
                     var state by remember { mutableStateOf(initial) }
                     CompositionLocalProvider(LocalPathChooser provides chooser) {
-                    FfmpegCard(
-                        settings = state,
-                        onSettingsChange = { transform ->
-                            state = transform(state)
-                            current = state
-                        },
-                        onProbe = { status },
-                        onApply = {
-                            applied += it
-                        status
-                        },
-                        openUrl = openUrl,
-                        copyText = copyText,
-                    )
+                        FfmpegCard(
+                            settings = state,
+                            onSettingsChange = { transform ->
+                                state = transform(state)
+                                current = state
+                            },
+                            onProbe = { status },
+                            onApply = {
+                                applied += it
+                                status
+                            },
+                            openUrl = openUrl,
+                            copyText = copyText,
+                        )
                     }
                 }
             }
@@ -136,9 +136,9 @@ class ProjectionFfmpegCardTest {
             card(
                 applied = applied,
                 chooser = PathChooser { _, title, directory ->
-                asked += title to directory
-                answer
-            },
+                    asked += title to directory
+                    answer
+                },
             ) { read ->
                 onNodeWithText("Choose ffmpeg").performClick()
                 waitUntil { asked.size == 1 }

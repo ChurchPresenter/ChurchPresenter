@@ -299,64 +299,64 @@ fun ProjectionSettingsTab(
             .background(AppTheme.colors.surfaceVariant)
             .padding(14.dp),
     ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(end = SettingsScrollbarGutter),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-    ScreenAssignmentCard(
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-        onIdentifyScreen = onIdentifyScreen,
-        scenes = scenes,
-        screenDevicesAll = screenDevicesAll,
-        detectedScreens = detectedScreens,
-        devWindowCount = devWindowCount,
-        devWindowedFallback = devWindowedFallback,
-        simulationOn = simulationOn,
-        realWindowCount = realWindowCount,
-        presenterWindowCount = presenterWindowCount,
-        numScreens = numScreens,
-        screenAssignments = screenAssignments,
-        displayOptions = displayOptions,
-    )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(end = SettingsScrollbarGutter),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ScreenAssignmentCard(
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+                onIdentifyScreen = onIdentifyScreen,
+                scenes = scenes,
+                screenDevicesAll = screenDevicesAll,
+                detectedScreens = detectedScreens,
+                devWindowCount = devWindowCount,
+                devWindowedFallback = devWindowedFallback,
+                simulationOn = simulationOn,
+                realWindowCount = realWindowCount,
+                presenterWindowCount = presenterWindowCount,
+                numScreens = numScreens,
+                screenAssignments = screenAssignments,
+                displayOptions = displayOptions,
+            )
 
-    BrowserSourceOutputsCard(
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-        serverUrl = serverUrl,
-        onIdentifyBrowserSource = onIdentifyBrowserSource,
-    )
+            BrowserSourceOutputsCard(
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+                serverUrl = serverUrl,
+                onIdentifyBrowserSource = onIdentifyBrowserSource,
+            )
 
-    NdiOutputsCard(
-        onIdentifyNdi = onIdentifyNdi,
-        status = ndiStatus(),
-        receiverCount = ndiReceiverCount,
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-    )
+            NdiOutputsCard(
+                onIdentifyNdi = onIdentifyNdi,
+                status = ndiStatus(),
+                receiverCount = ndiReceiverCount,
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+            )
 
-    OmtOutputsCard(
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-        onIdentifyOmt = onIdentifyOmt,
-        status = omtStatus(),
-        receiverCount = omtReceiverCount,
-        addressOf = omtAddressOf,
-    )
+            OmtOutputsCard(
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+                onIdentifyOmt = onIdentifyOmt,
+                status = omtStatus(),
+                receiverCount = omtReceiverCount,
+                addressOf = omtAddressOf,
+            )
 
-    // ── Card 2: Audio Output ─────────────────────────────────────────────────
-    AudioOutputCard(proj, vlcProbe, audioDeviceProbe, vlcRecheck, onSettingsChange)
+            // ── Card 2: Audio Output ─────────────────────────────────────────────────
+            AudioOutputCard(proj, vlcProbe, audioDeviceProbe, vlcRecheck, onSettingsChange)
 
-    // ── Card 3: Camera Capture ───────────────────────────────────────────────
-    FfmpegCard(settings = settings, onSettingsChange = onSettingsChange, onProbe = ffmpegProbe)
+            // ── Card 3: Camera Capture ───────────────────────────────────────────────
+            FfmpegCard(settings = settings, onSettingsChange = onSettingsChange, onProbe = ffmpegProbe)
 
-    // ── Card 4: Window Position ──────────────────────────────────────────────
-    WindowPositionCard(proj, windowMockAspect, onSettingsChange)
-    }
-    SettingsScrollbar(scrollState)
+            // ── Card 4: Window Position ──────────────────────────────────────────────
+            WindowPositionCard(proj, windowMockAspect, onSettingsChange)
+        }
+        SettingsScrollbar(scrollState)
     }
 }
 
@@ -523,61 +523,63 @@ private fun AudioDeviceRow(
             ScanningRow(stringResource(Res.string.loading))
         } else {
             Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = stringResource(Res.string.audio_output_device),
-                style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface,
-            )
-
-            Box {
-                var expanded by remember { mutableStateOf(false) }
-                val currentDevice = audioDevices.orEmpty().find { it.id == proj.audioOutputDeviceId }
-                val currentLabel = currentDevice?.description ?: defaultLabel
-
-                // Tagged because the button's own text is the selected device's name, which is
-                // also what the matching menu item reads -- and with no device selected both
-                // read "System Default". There is no text that picks out the button alone.
-                StandardButton(
-                    text = currentLabel,
-                    onClick = { expanded = true },
-                    modifier = Modifier.testTag(AUDIO_DEVICE_BUTTON_TAG),
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = stringResource(Res.string.audio_output_device),
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurface,
                 )
-                Menu(
-                    expanded = expanded,
-                    onDismiss = { expanded = false },
-                ) {
-                    // System default option
-                    MenuItem(
-                        label = defaultLabel,
-                        onClick = {
-                            expanded = false
-                            onSettingsChange { s ->
-                                s.copy(projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = ""))
-                            }
-                        },
+
+                Box {
+                    var expanded by remember { mutableStateOf(false) }
+                    val currentDevice = audioDevices.orEmpty().find { it.id == proj.audioOutputDeviceId }
+                    val currentLabel = currentDevice?.description ?: defaultLabel
+
+                    // Tagged because the button's own text is the selected device's name, which is
+                    // also what the matching menu item reads -- and with no device selected both
+                    // read "System Default". There is no text that picks out the button alone.
+                    StandardButton(
+                        text = currentLabel,
+                        onClick = { expanded = true },
+                        modifier = Modifier.testTag(AUDIO_DEVICE_BUTTON_TAG),
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
-                    // VLC-detected devices
-                    audioDevices.orEmpty().forEach { device ->
+                    Menu(
+                        expanded = expanded,
+                        onDismiss = { expanded = false },
+                    ) {
+                        // System default option
                         MenuItem(
-                            label = device.description,
+                            label = defaultLabel,
                             onClick = {
                                 expanded = false
                                 onSettingsChange { s ->
-                                    s.copy(
-                                        projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = device.id),
-                                    )
+                                    s.copy(projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = ""))
                                 }
                             },
                         )
+                        // VLC-detected devices
+                        audioDevices.orEmpty().forEach { device ->
+                            MenuItem(
+                                label = device.description,
+                                onClick = {
+                                    expanded = false
+                                    onSettingsChange { s ->
+                                        s.copy(
+                                            projectionSettings = s.projectionSettings.copy(
+                                                audioOutputDeviceId = device.id,
+                                            ),
+                                        )
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
             }
-        }
         }
     } else {
         Row(
@@ -772,13 +774,13 @@ internal fun reconcileAssignments(
         val device = usableDevices.getOrNull(npIdx)
         assignments.add(
             ScreenAssignment(
-            targetDisplay = device?.index ?: Constants.KEY_TARGET_NONE,
-            targetBoundsX = device?.boundsX ?: Int.MIN_VALUE,
-            targetBoundsY = device?.boundsY ?: Int.MIN_VALUE,
-            targetBoundsW = device?.boundsW ?: 0,
-            targetBoundsH = device?.boundsH ?: 0,
-            activeProfileId = fallbackProfileId,
-        ),
+                targetDisplay = device?.index ?: Constants.KEY_TARGET_NONE,
+                targetBoundsX = device?.boundsX ?: Int.MIN_VALUE,
+                targetBoundsY = device?.boundsY ?: Int.MIN_VALUE,
+                targetBoundsW = device?.boundsW ?: 0,
+                targetBoundsH = device?.boundsH ?: 0,
+                activeProfileId = fallbackProfileId,
+            ),
         )
         changed = true
     }

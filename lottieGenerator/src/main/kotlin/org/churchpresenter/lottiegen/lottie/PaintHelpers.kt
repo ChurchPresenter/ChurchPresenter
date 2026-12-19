@@ -12,16 +12,16 @@ fun makeFill(color: List<Double>, opacity: Double = 100.0): JsonObject =
         put(
             "c",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", jsonArrayOf(color + listOf(1.0)))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", jsonArrayOf(color + listOf(1.0)))
+            },
         )
         put(
             "o",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(opacity))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", JsonPrimitive(opacity))
+            },
         )
         put("r", JsonPrimitive(1))
         put("bm", JsonPrimitive(0))
@@ -40,9 +40,9 @@ fun makeGradientFill(
     put(
         "o",
         buildJsonObject {
-        put("a", JsonPrimitive(0))
-        put("k", JsonPrimitive(opacity))
-    },
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(opacity))
+        },
     )
     put("r", JsonPrimitive(1))
     put("bm", JsonPrimitive(0))
@@ -50,47 +50,47 @@ fun makeGradientFill(
     put(
         "s",
         buildJsonObject {
-        put("a", JsonPrimitive(0))
-        put("k", jsonArrayOf(startPt))
-    },
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(startPt))
+        },
     )
     put(
         "e",
         buildJsonObject {
-        put("a", JsonPrimitive(0))
-        put("k", jsonArrayOf(endPt))
-    },
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(endPt))
+        },
     )
     put(
         "g",
         buildJsonObject {
-        put("p", JsonPrimitive(2))
-        put(
-            "k",
-            buildJsonObject {
-            put("a", JsonPrimitive(0))
+            put("p", JsonPrimitive(2))
             put(
                 "k",
-                buildJsonArray {
-                // Color stops
-                add(JsonPrimitive(0.0))
-                add(JsonPrimitive(r))
-                add(JsonPrimitive(g))
-                add(JsonPrimitive(b))
-                add(JsonPrimitive(1.0))
-                add(JsonPrimitive(r))
-                add(JsonPrimitive(g))
-                add(JsonPrimitive(b))
-                // Opacity stops
-                add(JsonPrimitive(0.0))
-                add(JsonPrimitive(1.0))
-                add(JsonPrimitive(1.0))
-                add(JsonPrimitive(0.0))
-            },
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put(
+                        "k",
+                        buildJsonArray {
+                            // Color stops
+                            add(JsonPrimitive(0.0))
+                            add(JsonPrimitive(r))
+                            add(JsonPrimitive(g))
+                            add(JsonPrimitive(b))
+                            add(JsonPrimitive(1.0))
+                            add(JsonPrimitive(r))
+                            add(JsonPrimitive(g))
+                            add(JsonPrimitive(b))
+                            // Opacity stops
+                            add(JsonPrimitive(0.0))
+                            add(JsonPrimitive(1.0))
+                            add(JsonPrimitive(1.0))
+                            add(JsonPrimitive(0.0))
+                        },
+                    )
+                },
             )
         },
-        )
-    },
     )
 }
 
@@ -131,9 +131,9 @@ fun makeGradientFillStops(
     put(
         "o",
         buildJsonObject {
-        put("a", JsonPrimitive(0))
-        put("k", JsonPrimitive(opacity))
-    },
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(opacity))
+        },
     )
     put("r", JsonPrimitive(1))
     put("bm", JsonPrimitive(0))
@@ -141,41 +141,41 @@ fun makeGradientFillStops(
     put(
         "s",
         buildJsonObject {
-        put("a", JsonPrimitive(0))
-        put("k", jsonArrayOf(startPt))
-    },
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(startPt))
+        },
     )
     put(
         "e",
         buildJsonObject {
-        put("a", JsonPrimitive(0))
-        put("k", jsonArrayOf(endPt))
-    },
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(endPt))
+        },
     )
     put(
         "g",
         buildJsonObject {
-        put("p", JsonPrimitive(colors.size))
-        put(
-            "k",
-            buildJsonObject {
-            put("a", JsonPrimitive(0))
+            put("p", JsonPrimitive(colors.size))
             put(
                 "k",
-                buildJsonArray {
-                colors.forEachIndexed { i, c ->
-                    add(JsonPrimitive(i * step))
-                    c.take(RGB_CHANNELS).forEach { add(JsonPrimitive(it)) }
-                }
-                stopAlphas.forEachIndexed { i, a ->
-                    add(JsonPrimitive(i * step))
-                    add(JsonPrimitive(a.coerceIn(0.0, 1.0)))
-                }
-            },
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put(
+                        "k",
+                        buildJsonArray {
+                            colors.forEachIndexed { i, c ->
+                                add(JsonPrimitive(i * step))
+                                c.take(RGB_CHANNELS).forEach { add(JsonPrimitive(it)) }
+                            }
+                            stopAlphas.forEachIndexed { i, a ->
+                                add(JsonPrimitive(i * step))
+                                add(JsonPrimitive(a.coerceIn(0.0, 1.0)))
+                            }
+                        },
+                    )
+                },
             )
         },
-        )
-    },
     )
 }
 
@@ -186,23 +186,23 @@ fun makeStroke(color: List<Double>, width: Double, opacity: Double = 100.0, dash
         put(
             "c",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", jsonArrayOf(color + listOf(1.0)))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", jsonArrayOf(color + listOf(1.0)))
+            },
         )
         put(
             "o",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(opacity))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", JsonPrimitive(opacity))
+            },
         )
         put(
             "w",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(width))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", JsonPrimitive(width))
+            },
         )
         put("lc", JsonPrimitive(1))
         put("lj", JsonPrimitive(1))
@@ -223,23 +223,23 @@ fun makeAnimatedStroke(
         put(
             "c",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", jsonArrayOf(color + listOf(1.0)))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", jsonArrayOf(color + listOf(1.0)))
+            },
         )
         put(
             "o",
             buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(opacity))
-        },
+                put("a", JsonPrimitive(0))
+                put("k", JsonPrimitive(opacity))
+            },
         )
         put(
             "w",
             buildJsonObject {
-            put("a", JsonPrimitive(1))
-            put("k", widthKFs)
-        },
+                put("a", JsonPrimitive(1))
+                put("k", widthKFs)
+            },
         )
         put("lc", JsonPrimitive(1))
         put("lj", JsonPrimitive(1))
@@ -254,29 +254,29 @@ fun makeAnimatedStroke(
 private fun makeDashArray(dashPx: Double): JsonArray = buildJsonArray {
     add(
         buildJsonObject {
-        put("n", JsonPrimitive("d"))
-        put("nm", JsonPrimitive("dash"))
-        put(
-            "v",
-            buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(dashPx))
+            put("n", JsonPrimitive("d"))
+            put("nm", JsonPrimitive("dash"))
+            put(
+                "v",
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put("k", JsonPrimitive(dashPx))
+                },
+            )
         },
-        )
-    },
     )
     add(
         buildJsonObject {
-        put("n", JsonPrimitive("g"))
-        put("nm", JsonPrimitive("gap"))
-        put(
-            "v",
-            buildJsonObject {
-            put("a", JsonPrimitive(0))
-            put("k", JsonPrimitive(dashPx))
+            put("n", JsonPrimitive("g"))
+            put("nm", JsonPrimitive("gap"))
+            put(
+                "v",
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put("k", JsonPrimitive(dashPx))
+                },
+            )
         },
-        )
-    },
     )
 }
 

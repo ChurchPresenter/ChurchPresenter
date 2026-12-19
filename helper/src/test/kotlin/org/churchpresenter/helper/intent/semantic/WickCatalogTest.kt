@@ -79,9 +79,9 @@ class WickCatalogTest {
             emptyList()
         } else {
             catalogFile.readLines().filter { it.isNotBlank() }.map {
-            val (target, text, vector) = it.split('\t')
-            Line(target, text, vector)
-        }
+                val (target, text, vector) = it.split('\t')
+                Line(target, text, vector)
+            }
         }
 
     private fun write(items: List<WickCatalogSource.Item>) {

@@ -122,7 +122,7 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.error,
                 )
-        }
+            }
         }
 
         LowerThirdAtemButtons()
@@ -148,8 +148,8 @@ private fun LowerThirdTabScope.LowerThirdAtemButtons() {
                 onClick = {
                     onSettingsChangeState.value { s ->
                         s.copy(
-                    atemSettings = s.atemSettings.copy(goLiveKey = !s.atemSettings.goLiveKey),
-                )
+                            atemSettings = s.atemSettings.copy(goLiveKey = !s.atemSettings.goLiveKey),
+                        )
                     }
                 },
                 hierarchy = ButtonHierarchy.Secondary,
@@ -253,7 +253,7 @@ private fun LowerThirdTabScope.LowerThirdPlayButton() {
                     } else if (animatedProgress.value >= 1f) {
                         scope.launch {
                             animatedProgress.snapTo(0f)
-                        startPlaying()
+                            startPlaying()
                         }
                     } else {
                         startPlaying()

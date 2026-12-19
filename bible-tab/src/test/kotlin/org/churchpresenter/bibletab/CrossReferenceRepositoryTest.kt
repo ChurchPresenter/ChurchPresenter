@@ -39,7 +39,7 @@ class CrossReferenceRepositoryTest {
     private fun repository(json: String = fixture, onLoad: () -> Unit = {}) =
         CrossReferenceRepository {
             onLoad()
-        json.toByteArray()
+            json.toByteArray()
         }
 
     @Test
@@ -125,7 +125,7 @@ class CrossReferenceRepositoryTest {
 
         val second = async {
             repository.ensureLoaded()
-        repository.forVerse(43, 3, 16).size
+            repository.forVerse(43, 3, 16).size
         }
         runCurrent() // second gets to run as far as it can while the load is still blocked
 
